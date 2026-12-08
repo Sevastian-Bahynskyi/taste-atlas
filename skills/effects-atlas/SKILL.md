@@ -50,7 +50,8 @@ Use it as well when the person asks whether an effect looks cheap.
    - **Licences:** link or install third-party components (their CLI, their package). Never paste React Bits, Aceternity, Animate UI, Shadertoy, Lygia or Hydra code into the project. Port the idea in your own code instead (see [`libraries.md`](libraries.md)).
    - Ship a CSS or still poster first and load the shader after the page's main content (LCP). Don't add a 600 KB 3D library for something CSS can do.
    - Apply the checklist below.
-5. **Check it.**
+5. **Check it for slop.** Run the [`slop-detector`](../slop-detector/SKILL.md) quick check on the result (gradient, glow, motion and type tells). A casual "make it cool" is never a licence to improvise: every option must come from the catalog or a cited reference.
+6. **Check it.**
    - Look at it running: a screenshot or the device, at phone width and in both themes.
    - Turn on reduced motion and confirm it still reads.
    - Check text contrast on its lightest and darkest points.
