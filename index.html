@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Effects Atlas</title>
+<meta name="description" content="A live gallery of visual effects for web and app UI: auras, grain, glass, dither, particles, fluids, film, type and transitions, with recipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700;800&family=Barlow+Condensed:ital,wght@1,600;1,800&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
+<link rel="stylesheet" href="skills/effects-atlas/recipes/css/effects.css">
+<style>
+:root { --bg: #f7f6f4; --surf: #fff; --fg: #18171c; --muted: #66636e; --line: #18171c1a; --display: "Figtree", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f0f12; --surf: #19191e; --fg: #f1f0f4; --muted: #a7a4b0; --line: #f1f0f422; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.02; }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 800; }
+p { margin: 0; } a { color: inherit; }
+.lede { color: var(--muted); font-size: 1.1rem; max-width: 64ch; }
+header { display: flex; flex-direction: column; gap: 14px; }
+section { display: flex; flex-direction: column; gap: 16px; } section > p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.tile { background: var(--surf); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.art { position: relative; height: 260px; overflow: hidden; display: grid; place-items: center; isolation: isolate; background: #0c0c10; }
+.info { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.info h3 { font-size: 1rem; font-weight: 800; } .info p { color: var(--muted); font-size: .9rem; }
+.info code { font-size: .78rem; color: var(--muted); }
+.ov { position: relative; z-index: 2; text-align: center; color: #fff; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+.ov.dark { color: #2a1028; } .ov i { font: italic 600 .95rem "Barlow Condensed", sans-serif; } .ov b { font: italic 800 3.2rem/1 "Barlow Condensed", sans-serif; } .ov em { font: italic 800 1.1rem "Barlow Condensed", sans-serif; }
+.fxlbl { position: relative; z-index: 3; font: 900 1.6rem var(--display); color: #fff; } .fxlbl.dark { color: #121218; }
+.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Effects Atlas</h1>
+    <p class="lede">Live visual effects for web and app UI, each with a recipe: shaders in <code>recipes/shaders</code>, CSS in <code>recipes/css/effects.css</code>, canvas effects in <code>recipes/js/effects.js</code>. The agent skill in <a href="skills/effects-atlas/SKILL.md">skills/effects-atlas</a> uses this catalog to propose options and build them.</p>
+  </header>
+  <div id="fx" style="display:flex;flex-direction:column;gap:48px"></div>
+</div>
+<script type="module">
+import { mountShader, textMask, AURA_MOODS, auraUniforms } from "./skills/effects-atlas/recipes/fx-runner.js";
+import { EFFECTS, makeAscii } from "./skills/effects-atlas/recipes/js/effects.js";
+
+const base = "./skills/effects-atlas/recipes/";
+const text = async (p) => (await fetch(base + p)).text();
+const [groups, common] = await Promise.all([fetch(base + "gallery.json").then((r) => r.json()), text("shaders/_common.glsl")]);
+const cache = {};
+const frag = async (name) => (cache[name] ??= await text(`shaders/${name}.frag`));
+
+function screenTexture({ lines, bg = ["#0b0b12", "#141026"] }) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 640; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 1024, 640); bg.forEach((col, i) => g.addColorStop(i / (bg.length - 1), col)); x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
+  x.textAlign = "center"; x.textBaseline = "middle";
+  for (const [t, size, color, y] of lines) { x.font = `900 ${size}px Figtree, system-ui, sans-serif`; x.fillStyle = color; x.fillText(t, 512, 640 * y); }
+  return c;
+}
+
+async function mount(el, it) {
+  if (it.jsAscii) return makeAscii(el);
+  if (it.js) return EFFECTS[it.js](el);
+  if (!it.shader) return null;
+  let src = common + (await frag(it.shader));
+  const opts = { pointer: it.pointer };
+  if (it.shader === "heat-number") {
+    src = common + (await frag("aura")).replace("void main() {", "vec3 auraColor() {").replace("O = vec4(col, 1.0);\n}", "return col;\n}") + (await frag("heat-number"));
+    opts.texture = await textMask(it.heatText); opts.uniforms = auraUniforms(AURA_MOODS[it.mood]);
+  } else if (it.shader === "thermal-number") {
+    opts.texture = await textMask(it.thermalText, { blur: 44, sharp: 8, size: [1024, 512], y: 0.78 });
+    el.addEventListener("click", () => { fx?.dispose(); fx = mountShader(el, src, opts); });
+  } else if (it.moods) {
+    const seq = it.moods.map((m) => auraUniforms(AURA_MOODS[m]));
+    const mix = (a, b, f) => { const e = f * f * (3 - 2 * f); const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((x, i) => x + (b[k][i] - x) * e) : a[k] + (b[k] - a[k]) * e; return o; };
+    opts.uniforms = (t) => { const s = (t / 4) % seq.length, i = Math.floor(s); return mix(seq[i], seq[(i + 1) % seq.length], Math.min(1, (s - i) * 2.2)); };
+  } else if (it.mood) opts.uniforms = auraUniforms(AURA_MOODS[it.mood]);
+  if (it.text) { await document.fonts.ready; opts.texture = screenTexture(it.text); }
+  let fx = mountShader(el, src, opts);
+  return { dispose: () => fx?.dispose() };
+}
+
+const host = document.getElementById("fx"); const mounts = new Map(); const byId = {};
+for (const g of groups) {
+  const sec = document.createElement("section"); sec.innerHTML = `<h2>${g.title}</h2><p>${g.text}</p><div class="grid"></div>`;
+  for (const it of g.items) {
+    byId[it.id] = it;
+    const ov = it.label ? `<div class="ov${it.dark ? " dark" : ""}"><i>${it.label[0]}</i><b>${it.label[1]}</b><em>${it.label[2]}</em></div>` : "";
+    const where = it.shader ? `shaders/${it.shader}.frag` : it.js || it.jsAscii ? "js/effects.js" : "css/effects.css";
+    const tile = document.createElement("article"); tile.className = "tile";
+    tile.innerHTML = `<div class="art ${it.css ?? ""}" data-fx="${it.id}">${it.html ?? ""}${ov}</div><div class="info"><h3>${it.name}</h3><p>${it.blurb}</p><code>${where}</code></div>`;
+    sec.querySelector(".grid").append(tile);
+  }
+  host.append(sec);
+}
+const io = new IntersectionObserver(async (entries) => {
+  for (const e of entries) { const el = e.target;
+    if (e.isIntersecting && !mounts.has(el)) { mounts.set(el, null); try { mounts.set(el, await mount(el, byId[el.dataset.fx])); } catch (err) { console.error(el.dataset.fx, err); } }
+    else if (!e.isIntersecting && mounts.get(el)) { mounts.get(el).dispose(); mounts.delete(el); } }
+}, { rootMargin: "150px 0px" });
+document.querySelectorAll("[data-fx]").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

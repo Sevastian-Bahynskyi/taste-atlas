@@ -1,0 +1,616 @@
+[
+ {
+  "title": "Light and auras",
+  "text": "Fields of light with a shape, drifting noise and moving grain.",
+  "items": [
+   {
+    "id": "aura-horizon",
+    "name": "Horizon aura",
+    "blurb": "An arc of light low on the screen, drifting, with grain and vignette.",
+    "shader": "aura",
+    "mood": "calm",
+    "label": [
+     "This month",
+     "9.624",
+     "Saved"
+    ]
+   },
+   {
+    "id": "aura-ring",
+    "name": "Ring aura",
+    "blurb": "The light closes into a ring with a dark core around a number.",
+    "shader": "aura",
+    "mood": "warning",
+    "label": [
+     "This month",
+     "\u22126.937",
+     "Over"
+    ]
+   },
+   {
+    "id": "aura-blush",
+    "name": "Ring aura, soft",
+    "blurb": "The same ring in blush and plum.",
+    "shader": "aura",
+    "mood": "blush",
+    "label": [
+     "Today",
+     "2 of 2",
+     "Done"
+    ]
+   },
+   {
+    "id": "aura-morning",
+    "name": "Pale aura",
+    "blurb": "A light, warm palette for light themes.",
+    "shader": "aura",
+    "mood": "morning",
+    "label": [
+     "Good morning",
+     "Day 12",
+     "Streak"
+    ],
+    "dark": true
+   },
+   {
+    "id": "aura-moods",
+    "name": "Aura that changes mood",
+    "blurb": "Colours and shape morph between states.",
+    "shader": "aura",
+    "moods": [
+     "calm",
+     "warm",
+     "warning"
+    ]
+   },
+   {
+    "id": "heat-number",
+    "name": "Heat number on aura",
+    "blurb": "A dark core behind the digits, digits filled with flowing heat colours.",
+    "shader": "heat-number",
+    "mood": "blush",
+    "heatText": "1.573"
+   },
+   {
+    "id": "thermal-number",
+    "name": "Thermal number",
+    "blurb": "Heat-camera digits that burn in. Tap to replay.",
+    "shader": "thermal-number",
+    "thermalText": "1.573"
+   },
+   {
+    "id": "living-halo",
+    "name": "Living halo",
+    "blurb": "A ring of light that wobbles and shifts colour.",
+    "shader": "living-halo"
+   },
+   {
+    "id": "two-lights",
+    "name": "Two lights meeting",
+    "blurb": "Two coloured lights drift together and flash white.",
+    "shader": "two-lights"
+   },
+   {
+    "id": "caustics",
+    "name": "Water caustics",
+    "blurb": "Light on the bottom of a pool.",
+    "shader": "caustics"
+   },
+   {
+    "id": "light-shafts",
+    "name": "Light shafts",
+    "blurb": "God rays from above.",
+    "shader": "light-shafts"
+   },
+   {
+    "id": "aurora-curtains",
+    "name": "Aurora curtains",
+    "blurb": "Northern-light curtains with streaks.",
+    "shader": "aurora-curtains"
+   }
+  ]
+ },
+ {
+  "title": "Print textures",
+  "text": "Colour fields turned into dots, dither, ink and letters.",
+  "items": [
+   {
+    "id": "ordered-dither",
+    "name": "Ordered dither",
+    "blurb": "Two inks with a Bayer pattern.",
+    "shader": "ordered-dither"
+   },
+   {
+    "id": "halftone",
+    "name": "Halftone",
+    "blurb": "Two dot screens at different angles on paper.",
+    "shader": "halftone"
+   },
+   {
+    "id": "risograph",
+    "name": "Risograph",
+    "blurb": "Two inks out of register, with speckle.",
+    "shader": "risograph"
+   },
+   {
+    "id": "ascii",
+    "name": "ASCII field",
+    "blurb": "A moving colour field drawn in letters.",
+    "jsAscii": true
+   },
+   {
+    "id": "pixel-mosaic",
+    "name": "Pixel mosaic",
+    "blurb": "A drifting gradient in big soft pixels.",
+    "shader": "pixel-mosaic"
+   }
+  ]
+ },
+ {
+  "title": "Glass and optics",
+  "text": "Seen through a lens, ribbed glass, a prism or a soap film.",
+  "items": [
+   {
+    "id": "liquid-glass-lens",
+    "name": "Liquid glass lens",
+    "blurb": "Refraction and colour fringes. Follows the pointer.",
+    "shader": "liquid-glass-lens",
+    "pointer": true
+   },
+   {
+    "id": "fluted-glass",
+    "name": "Fluted glass",
+    "blurb": "A field behind ribbed glass.",
+    "shader": "fluted-glass"
+   },
+   {
+    "id": "chromatic-edge",
+    "name": "Chromatic edge",
+    "blurb": "Edges split into red, green and blue.",
+    "shader": "chromatic-edge"
+   },
+   {
+    "id": "iridescent-film",
+    "name": "Iridescent film",
+    "blurb": "Pearl with soap-bubble colours.",
+    "shader": "iridescent-film",
+    "pointer": true
+   },
+   {
+    "id": "torch",
+    "name": "Torch",
+    "blurb": "Colour shows only under the pointer.",
+    "shader": "torch",
+    "pointer": true
+   }
+  ]
+ },
+ {
+  "title": "Film, screens and lenses",
+  "text": "Looks borrowed from cameras and old screens.",
+  "items": [
+   {
+    "id": "glitch",
+    "name": "Glitch",
+    "blurb": "RGB split and slices that jump for a moment.",
+    "shader": "glitch",
+    "text": {
+     "lines": [
+      [
+       "SIGNAL",
+       190,
+       "#ffffff",
+       0.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "crt-screen",
+    "name": "CRT screen",
+    "blurb": "Curved glass, scanlines, phosphor glow.",
+    "shader": "crt-screen",
+    "text": {
+     "lines": [
+      [
+       "READY.",
+       150,
+       "#ffb347",
+       0.42
+      ],
+      [
+       "> run effects",
+       64,
+       "#ffd28a",
+       0.66
+      ]
+     ],
+     "bg": [
+      "#100a04",
+      "#1c1006"
+     ]
+    }
+   },
+   {
+    "id": "vhs-tape",
+    "name": "VHS tape",
+    "blurb": "Tracking noise, colour bleed, jitter.",
+    "shader": "vhs-tape",
+    "text": {
+     "lines": [
+      [
+       "PLAY \u25b6",
+       170,
+       "#ffffff",
+       0.5
+      ]
+     ],
+     "bg": [
+      "#ff7a59",
+      "#8a3ffc",
+      "#1b1340"
+     ]
+    }
+   },
+   {
+    "id": "light-leak",
+    "name": "Light leak",
+    "blurb": "Warm film leaks with halation and heavy grain.",
+    "shader": "light-leak"
+   },
+   {
+    "id": "neon-tube",
+    "name": "Neon sign",
+    "blurb": "Glowing tubes with a slight flicker.",
+    "shader": "neon-tube"
+   },
+   {
+    "id": "anamorphic-flare",
+    "name": "Anamorphic flare",
+    "blurb": "A blue horizontal streak, like cinema lenses.",
+    "shader": "anamorphic-flare"
+   },
+   {
+    "id": "bokeh",
+    "name": "Bokeh",
+    "blurb": "Out-of-focus lights drifting.",
+    "shader": "bokeh"
+   }
+  ]
+ },
+ {
+  "title": "Particles",
+  "text": "Many small things moving together.",
+  "items": [
+   {
+    "id": "star-warp",
+    "name": "Star warp",
+    "blurb": "Stars streaking out from the centre.",
+    "shader": "star-warp"
+   },
+   {
+    "id": "dust-motes",
+    "name": "Dust in light",
+    "blurb": "Floating dust motes catching light, with depth.",
+    "shader": "dust-motes"
+   },
+   {
+    "id": "constellation",
+    "name": "Constellation",
+    "blurb": "Drifting points joined by fine lines when close.",
+    "js": "constellation"
+   },
+   {
+    "id": "meteors",
+    "name": "Meteors",
+    "blurb": "Thin streaks falling across a dark card.",
+    "css": "meteors",
+    "html": "<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b class=\"fxlbl\">Launch week</b>"
+   },
+   {
+    "id": "sparkles",
+    "name": "Sparkles",
+    "blurb": "Tiny stars that twinkle around a word.",
+    "css": "sparklesbg",
+    "html": "<div class=\"sparkles\"><i></i><i></i><i></i><i></i><i></i><i></i><b>Magic</b></div>"
+   },
+   {
+    "id": "confetti",
+    "name": "Confetti burst",
+    "blurb": "A celebration burst. Tap to fire again.",
+    "js": "confetti"
+   }
+  ]
+ },
+ {
+  "title": "Patterns from maths",
+  "text": "Noise and geometry turned into images.",
+  "items": [
+   {
+    "id": "plasma",
+    "name": "Plasma",
+    "blurb": "The classic demo-scene colour field.",
+    "shader": "plasma"
+   },
+   {
+    "id": "voronoi-cells",
+    "name": "Voronoi cells",
+    "blurb": "Moving cells like stained glass or foam.",
+    "shader": "voronoi-cells"
+   },
+   {
+    "id": "flow",
+    "name": "Flow field",
+    "blurb": "Thousands of threads following an invisible current.",
+    "js": "flow"
+   },
+   {
+    "id": "topographic",
+    "name": "Topographic lines",
+    "blurb": "Contour lines of a slowly moving landscape.",
+    "shader": "topographic"
+   },
+   {
+    "id": "moire",
+    "name": "Moir\u00e9",
+    "blurb": "Two ring patterns interfering.",
+    "shader": "moire"
+   },
+   {
+    "id": "truchet-tiles",
+    "name": "Truchet tiles",
+    "blurb": "Random quarter-circles forming endless paths.",
+    "shader": "truchet-tiles"
+   },
+   {
+    "id": "kaleidoscope",
+    "name": "Kaleidoscope",
+    "blurb": "Noise mirrored eight ways.",
+    "shader": "kaleidoscope"
+   }
+  ]
+ },
+ {
+  "title": "Fluids and elements",
+  "text": "Smoke, ink, fire, water.",
+  "items": [
+   {
+    "id": "smoke",
+    "name": "Smoke",
+    "blurb": "Soft white smoke curling on black.",
+    "shader": "smoke"
+   },
+   {
+    "id": "ink-in-water",
+    "name": "Ink in water",
+    "blurb": "Blue and magenta ink spreading on paper-white.",
+    "shader": "ink-in-water"
+   },
+   {
+    "id": "fire",
+    "name": "Fire",
+    "blurb": "A flickering flame from layered noise.",
+    "shader": "fire"
+   },
+   {
+    "id": "ripple",
+    "name": "Water ripple",
+    "blurb": "Rings spreading from the pointer.",
+    "shader": "ripple",
+    "pointer": true
+   },
+   {
+    "id": "watercolor",
+    "name": "Watercolour",
+    "blurb": "Pigment pools with darker dried edges on paper.",
+    "shader": "watercolor"
+   }
+  ]
+ },
+ {
+  "title": "Depth and 3D",
+  "text": "Space, perspective, rotating forms.",
+  "items": [
+   {
+    "id": "globe",
+    "name": "Dot globe",
+    "blurb": "A rotating sphere of dots.",
+    "js": "globe"
+   },
+   {
+    "id": "retro-grid",
+    "name": "Retro grid",
+    "blurb": "Synthwave sun and an endless perspective grid.",
+    "shader": "retro-grid"
+   },
+   {
+    "id": "dotgrid",
+    "name": "Dot grid that reacts",
+    "blurb": "Dots push away and light up near the pointer.",
+    "js": "dotgrid"
+   }
+  ]
+ },
+ {
+  "title": "Lines and borders",
+  "text": "Light running along edges and paths.",
+  "items": [
+   {
+    "id": "beam",
+    "name": "Border beam",
+    "blurb": "A short beam of light travelling round a card.",
+    "css": "beambg",
+    "html": "<div class=\"beamcard\"><b>New</b><small>Border beam</small></div>"
+   },
+   {
+    "id": "spot",
+    "name": "Spotlight cards",
+    "blurb": "Borders and surfaces light up near the pointer.",
+    "js": "spot",
+    "css": "spotbg",
+    "html": "<div class=\"spotgrid\"><div class=\"spotcard\">Sync</div><div class=\"spotcard\">Share</div><div class=\"spotcard\">Plan</div><div class=\"spotcard\">Play</div></div>"
+   },
+   {
+    "id": "paths",
+    "name": "Animated beam",
+    "blurb": "Light travelling along lines that connect things.",
+    "css": "pathsbg",
+    "html": "<svg class=\"paths\" viewBox=\"0 0 300 200\" aria-hidden=\"true\"><defs><linearGradient id=\"pb\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#7cf\"/><stop offset=\"1\" stop-color=\"#f6a\"/></linearGradient></defs><path d=\"M40 40 C140 40 160 100 150 100\"/><path d=\"M40 160 C140 160 160 100 150 100\"/><path d=\"M150 100 C200 100 220 60 260 60\"/><path d=\"M150 100 C200 100 220 140 260 140\"/><path class=\"run\" d=\"M40 40 C140 40 160 100 150 100\"/><path class=\"run d2\" d=\"M40 160 C140 160 160 100 150 100\"/><path class=\"run d3\" d=\"M150 100 C200 100 220 60 260 60\"/><path class=\"run d4\" d=\"M150 100 C200 100 220 140 260 140\"/><circle cx=\"40\" cy=\"40\" r=\"10\"/><circle cx=\"40\" cy=\"160\" r=\"10\"/><circle cx=\"150\" cy=\"100\" r=\"14\"/><circle cx=\"260\" cy=\"60\" r=\"10\"/><circle cx=\"260\" cy=\"140\" r=\"10\"/></svg>"
+   },
+   {
+    "id": "gridglow",
+    "name": "Glowing grid",
+    "blurb": "A faint grid with lights running along its lines.",
+    "css": "gridglow",
+    "html": "<i></i><i></i><i></i><b class=\"fxlbl dark\">Build faster</b>"
+   },
+   {
+    "id": "radar",
+    "name": "Radar sweep",
+    "blurb": "A sweeping beam with fading blips.",
+    "css": "radarbg",
+    "html": "<div class=\"radar\"><i></i><b style=\"top:30%;left:62%\"></b><b style=\"top:66%;left:34%;animation-delay:-1.4s\"></b></div>"
+   }
+  ]
+ },
+ {
+  "title": "Type in motion",
+  "text": "Effects on words.",
+  "items": [
+   {
+    "id": "scramble",
+    "name": "Text scramble",
+    "blurb": "Letters decode into words.",
+    "js": "scramble",
+    "css": "typebg",
+    "html": "<div class=\"scr\"></div>"
+   },
+   {
+    "id": "flap",
+    "name": "Split-flap board",
+    "blurb": "An airport board flipping to new words.",
+    "js": "flap",
+    "css": "flapbg",
+    "html": "<div class=\"flap\"></div>"
+   },
+   {
+    "id": "varfont",
+    "name": "Breathing type",
+    "blurb": "A variable font growing wider and bolder.",
+    "css": "typebg",
+    "html": "<div class=\"vf\">Breathe</div>"
+   },
+   {
+    "id": "stroke",
+    "name": "Outline reveal",
+    "blurb": "Letters drawn as an outline, then filled.",
+    "css": "typebg",
+    "html": "<svg class=\"stroke\" viewBox=\"0 0 400 120\" aria-hidden=\"true\"><text x=\"200\" y=\"88\" text-anchor=\"middle\">Hello</text></svg>"
+   },
+   {
+    "id": "wave",
+    "name": "Wave text",
+    "blurb": "Letters rising one after another.",
+    "css": "typebg",
+    "html": "<div class=\"wave\"><span style=\"--i:0\">M</span><span style=\"--i:1\">o</span><span style=\"--i:2\">v</span><span style=\"--i:3\">i</span><span style=\"--i:4\">n</span><span style=\"--i:5\">g</span><span style=\"--i:6\">&nbsp;</span><span style=\"--i:7\">w</span><span style=\"--i:8\">o</span><span style=\"--i:9\">r</span><span style=\"--i:10\">d</span><span style=\"--i:11\">s</span></div>"
+   },
+   {
+    "id": "boil",
+    "name": "Hand-drawn boil",
+    "blurb": "A wobbly line, redrawn a few times a second.",
+    "js": "boil",
+    "css": "boilbg",
+    "html": "<svg class=\"boil\" viewBox=\"0 0 300 160\" aria-hidden=\"true\"><defs><filter id=\"boilf\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.03\" numOctaves=\"2\" seed=\"1\"/><feDisplacementMap in=\"SourceGraphic\" scale=\"6\"/></filter></defs><g filter=\"url(#boilf)\"><circle cx=\"150\" cy=\"80\" r=\"52\"/><path d=\"M95 140 Q150 112 205 140\"/><text x=\"150\" y=\"92\" text-anchor=\"middle\">hi!</text></g></svg>"
+   }
+  ]
+ },
+ {
+  "title": "Transitions",
+  "text": "Ways one image turns into another.",
+  "items": [
+   {
+    "id": "burning-dissolve",
+    "name": "Burning dissolve",
+    "blurb": "Noise eats one image to reveal the next, with a glowing edge.",
+    "shader": "burning-dissolve"
+   },
+   {
+    "id": "pixel-dissolve",
+    "name": "Pixel dissolve",
+    "blurb": "Blocks switch at random.",
+    "shader": "pixel-dissolve"
+   },
+   {
+    "id": "liquid-wipe",
+    "name": "Liquid wipe",
+    "blurb": "A wavy, refracting edge sweeps across.",
+    "shader": "liquid-wipe"
+   }
+  ]
+ },
+ {
+  "title": "Surfaces",
+  "text": "What a card or background is made of.",
+  "items": [
+   {
+    "id": "glass",
+    "name": "Frosted glass, done right",
+    "blurb": "Blur, fine noise, a bright top edge, over moving colour.",
+    "css": "glassbg",
+    "html": "<div class=\"blobs\"><i></i><i></i><i></i></div><div class=\"glass\"><b>Frosted</b><small>blur + grain + edge light</small></div>"
+   },
+   {
+    "id": "clay",
+    "name": "Soft clay",
+    "blurb": "Puffy 3D shapes from inner and outer shadows.",
+    "css": "claybg",
+    "html": "<div class=\"clay\">Play</div><div class=\"clay round\"></div>"
+   },
+   {
+    "id": "emboss",
+    "name": "Embossed paper",
+    "blurb": "Letters pressed into paper.",
+    "css": "embossbg",
+    "html": "<div class=\"emboss\">Pressed</div>"
+   },
+   {
+    "id": "shimmer",
+    "name": "Shimmer loading",
+    "blurb": "A soft light sweeping over placeholders.",
+    "css": "shimbg",
+    "html": "<div class=\"shim\"><i style=\"width:60%\"></i><i></i><i style=\"width:80%\"></i><i style=\"width:45%\"></i></div>"
+   }
+  ]
+ },
+ {
+  "title": "Image treatments",
+  "text": "Effects applied to a picture.",
+  "items": [
+   {
+    "id": "displacement-hover",
+    "name": "Displacement on hover",
+    "blurb": "The picture melts near the pointer.",
+    "shader": "displacement-hover",
+    "pointer": true
+   },
+   {
+    "id": "gradient-map",
+    "name": "Gradient map",
+    "blurb": "A grey image recoloured with two colours (duotone).",
+    "shader": "gradient-map"
+   },
+   {
+    "id": "pixel-sort",
+    "name": "Pixel sorting",
+    "blurb": "Bright pixels dragged into streaks.",
+    "shader": "pixel-sort"
+   },
+   {
+    "id": "posterize",
+    "name": "Posterize",
+    "blurb": "Colour flattened into a few bands.",
+    "shader": "posterize"
+   }
+  ]
+ }
+]
