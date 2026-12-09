@@ -304,9 +304,9 @@
      "url": "https://21st.dev/blog/website-not-look-ai-generated"
     },
     {
-     "text": "Show the product working early (Loom, Notion and Amplitude as examples).",
+     "text": "Ten tells with fixes, among them leading with the real product (Loom, Notion and Amplitude as examples).",
      "site": "925studios.co",
-     "url": "https://www.925studios.co/blog/ai-slop-design-tells"
+     "url": "https://www.925studios.co/blog/ai-slop-web-design-guide"
     }
    ],
    "not_slop": "Brand and campaign moments where an art-directed image is the content.",
@@ -439,7 +439,7 @@
    "why_long": "Each section of a generated product is produced on its own, so families drift.",
    "evidence": [
     {
-     "text": "Keep a limited, systematic set of shadows, radii and icon styles instead of choosing per element.",
+     "text": "Define systems in advance (spacing, type, colour, shadows) and choose from them, instead of deciding per element.",
      "site": "refactoringui.com",
      "url": "https://www.refactoringui.com/"
     }
@@ -572,7 +572,7 @@
      "url": "https://claudecodehq.com/playbooks/unslop-ui"
     },
     {
-     "text": "Vibe-coded sites look the same because each fix reaches for the next popular default.",
+     "text": "Why vibe-coded websites look the same: models converge on the same defaults.",
      "site": "codemyspec.com",
      "url": "https://codemyspec.com/blog/vibe-coded-websites-look-the-same"
     }
@@ -610,7 +610,7 @@
      "url": "https://www.nngroup.com/articles/fitts-law/"
     },
     {
-     "text": "Hit areas 44×44 pt (iOS) / 48×48 dp (Android) with space between; respect safe areas, system Back and edge-to-edge insets.",
+     "text": "Android: make touch targets at least 48×48 dp.",
      "site": "support.google.com",
      "url": "https://support.google.com/accessibility/android/answer/7101858"
     }
@@ -682,7 +682,7 @@
      "url": "https://www.nngroup.com/articles/end-of-web-design/"
     },
     {
-     "text": "Use the platform's navigation and controls, brand through tint, type, motion and content; tab bar for 2–5 sections.",
+     "text": "Tab bars let people navigate between the top-level sections of an app.",
      "site": "developer.apple.com",
      "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
     },
@@ -800,7 +800,7 @@
      "url": "https://vmobify.com/blog/mobile-ui-ux-rules-ai-agents-get-wrong"
     },
     {
-     "text": "Show something immediately while loading; onboarding is brief and optional; ask for permissions in context.",
+     "text": "Onboarding is brief and optional; ask for permissions in context, when the feature needs them.",
      "site": "developer.apple.com",
      "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding"
     }
@@ -5481,7 +5481,7 @@
      "url": "https://emilkowal.ski/ui/you-dont-need-animations"
     },
     {
-     "text": "When dither, halftone and glass fit, and when they are decoration.",
+     "text": "WebGL shader effects field guide: when dither, halftone and glass fit.",
      "site": "horizonx.so",
      "url": "https://horizonx.so/blog/webgl-shader-effects"
     },
@@ -5575,7 +5575,7 @@
    "why_long": "Effects are assembled from separate demos, each with its own light.",
    "evidence": [
     {
-     "text": "Keep the same light direction and colour temperature everywhere; mismatched light reads as fake.",
+     "text": "Gradient techniques: a dark base with one accent, middle stops, grain at 2–6 %.",
      "site": "peasydesign.com",
      "url": "https://peasydesign.com/guides/gradient-design-trends-techniques/"
     }
@@ -5644,7 +5644,7 @@
    "why_long": "Shader demos show off the filter, not the photo.",
    "evidence": [
     {
-     "text": "Image transitions that preserve continuity (shared element, cross-fade) instead of novelty wipes.",
+     "text": "View Transitions animate continuity between states, including shared-element morphs.",
      "site": "developer.chrome.com",
      "url": "https://developer.chrome.com/docs/web-platform/view-transitions"
     }
@@ -5678,7 +5678,7 @@
      "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
     },
     {
-     "text": "Motion should be informative, focused and expressive, and follow how things move in the real world.",
+     "text": "Material 3 motion guidance: easing, duration and transition patterns that keep spatial relationships clear.",
      "site": "m3.material.io",
      "url": "https://m3.material.io/styles/motion/overview"
     }

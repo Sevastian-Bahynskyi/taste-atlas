@@ -115,7 +115,7 @@ S2 · screenshot · [quick](../quick/taste.md#a5-content-is-the-decoration)
 **Why.** Generated pages fill empty slots with ornament because the model has no real assets.
 
 - Lead with the real thing: product screenshot, demo or characteristic image instead of drawn placeholders. ([21st.dev](https://21st.dev/blog/website-not-look-ai-generated))
-- Show the product working early (Loom, Notion and Amplitude as examples). ([925studios.co](https://www.925studios.co/blog/ai-slop-design-tells))
+- Ten tells with fixes, among them leading with the real product (Loom, Notion and Amplitude as examples). ([925studios.co](https://www.925studios.co/blog/ai-slop-web-design-guide))
 
 **Exceptions.** Brand and campaign moments where an art-directed image is the content.
 
@@ -178,7 +178,7 @@ S2 · confirmed · screenshot · [quick](../quick/taste.md#a8-one-style-family)
 
 **Why.** Each section of a generated product is produced on its own, so families drift.
 
-- Keep a limited, systematic set of shadows, radii and icon styles instead of choosing per element. ([refactoringui.com](https://www.refactoringui.com/))
+- Define systems in advance (spacing, type, colour, shadows) and choose from them, instead of deciding per element. ([refactoringui.com](https://www.refactoringui.com/))
 
 **Exceptions.** A deliberate second family for one clearly separate context (an editorial section, a game mode).
 
@@ -254,7 +254,7 @@ S2 · confirmed · screenshot · [quick](../quick/taste.md#a12-no-trend-swap)
 **Why.** Models and design skills converge on the next default as soon as the last one is banned (C8).
 
 - Replace one default with a choice, not another default: swapping purple for cream and terracotta recreates the tell. ([claudecodehq.com](https://claudecodehq.com/playbooks/unslop-ui))
-- Vibe-coded sites look the same because each fix reaches for the next popular default. ([codemyspec.com](https://codemyspec.com/blog/vibe-coded-websites-look-the-same))
+- Why vibe-coded websites look the same: models converge on the same defaults. ([codemyspec.com](https://codemyspec.com/blog/vibe-coded-websites-look-the-same))
 
 **Exceptions.** A swap the owner chose from references.
 

@@ -14,7 +14,7 @@ S2 · screenshot + running app · [quick](../quick/ux-laws.md#h1-fittss-law)
 
 - Touch targets should be large enough for users to select them accurately, have ample spacing, and be placed in areas that allow them to be easily acquired. ([lawsofux.com](https://lawsofux.com/fittss-law/))
 - Fitts's law: large, close targets are faster to acquire; place frequent actions near the user's current focus. ([nngroup.com](https://www.nngroup.com/articles/fitts-law/))
-- Hit areas 44×44 pt (iOS) / 48×48 dp (Android) with space between; respect safe areas, system Back and edge-to-edge insets. ([support.google.com](https://support.google.com/accessibility/android/answer/7101858))
+- Android: make touch targets at least 48×48 dp. ([support.google.com](https://support.google.com/accessibility/android/answer/7101858))
 
 **Exceptions.** Dense pointer-driven desktop tools may use smaller targets within platform minimums (Apple HIG minimum 28×28 pt; WCAG 2.5.8 24 CSS px).
 
@@ -53,7 +53,7 @@ S2 · confirmed · screenshot + running app · [quick](../quick/ux-laws.md#h3-ja
 
 - Users prefer your site to work the same way as all the other sites they already know. ([lawsofux.com](https://lawsofux.com/jakobs-law/))
 - Users spend most of their time on other sites; design for the conventions they learned there. ([nngroup.com](https://www.nngroup.com/articles/end-of-web-design/))
-- Use the platform's navigation and controls, brand through tint, type, motion and content; tab bar for 2–5 sections. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/tab-bars))
+- Tab bars let people navigate between the top-level sections of an app. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/tab-bars))
 - Navigation bars carry 3–5 primary destinations of equal importance. ([m3.material.io](https://m3.material.io/components/navigation-bar/guidelines))
 - On Apple platforms let the system font carry UI and support Dynamic Type; a brand face is for display moments. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/typography))
 
@@ -100,7 +100,7 @@ S2 · running app · [quick](../quick/ux-laws.md#h5-doherty-threshold-and-system
 - Show something as soon as possible; use placeholders while content loads. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/loading))
 - Every interactive element has rest, hover, focus, pressed, disabled, loading and error states; focus is visible. ([github.com](https://github.com/pbakaus/impeccable/blob/main/skill/reference/operate.md))
 - Design all five states (loading as skeleton, empty with a reason and action, error with retry, offline, stale) and test with very long content. ([vmobify.com](https://vmobify.com/blog/mobile-ui-ux-rules-ai-agents-get-wrong))
-- Show something immediately while loading; onboarding is brief and optional; ask for permissions in context. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/onboarding))
+- Onboarding is brief and optional; ask for permissions in context, when the feature needs them. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/onboarding))
 
 **Exceptions.** Background work people did not start (sync) needs status, not instant feedback.
 

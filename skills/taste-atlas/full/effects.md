@@ -14,7 +14,7 @@ S2 · reading · [quick](../quick/effects.md#e1-meaning-hook)
 
 - Add motion purposefully; don't add motion for the sake of adding motion. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/motion))
 - Animate by frequency and purpose; keep UI animations under about 300 ms; no animation on keyboard-initiated actions. ([emilkowal.ski](https://emilkowal.ski/ui/you-dont-need-animations))
-- When dither, halftone and glass fit, and when they are decoration. ([horizonx.so](https://horizonx.so/blog/webgl-shader-effects))
+- WebGL shader effects field guide: when dither, halftone and glass fit. ([horizonx.so](https://horizonx.so/blog/webgl-shader-effects))
 - The AI purple problem: make your UI unmistakable instead of the default gradient. ([dev.to](https://dev.to/jaainil/ai-purple-problem-make-your-ui-unmistakable-3ono))
 - AI slop design tells: the default gradient and decoration without meaning. ([925studios.co](https://www.925studios.co/blog/ai-slop-design-tells))
 
@@ -67,7 +67,7 @@ S3 · screenshot · [quick](../quick/effects.md#e4-light-with-a-source-material-
 
 **Why.** Effects are assembled from separate demos, each with its own light.
 
-- Keep the same light direction and colour temperature everywhere; mismatched light reads as fake. ([peasydesign.com](https://peasydesign.com/guides/gradient-design-trends-techniques/))
+- Gradient techniques: a dark base with one accent, middle stops, grain at 2–6 %. ([peasydesign.com](https://peasydesign.com/guides/gradient-design-trends-techniques/))
 
 **Exceptions.** Stylised brands that use flat colour with no light at all.
 
@@ -105,7 +105,7 @@ S2 · screenshot · [quick](../quick/effects.md#e6-treatments-keep-the-content)
 
 **Why.** Shader demos show off the filter, not the photo.
 
-- Image transitions that preserve continuity (shared element, cross-fade) instead of novelty wipes. ([developer.chrome.com](https://developer.chrome.com/docs/web-platform/view-transitions))
+- View Transitions animate continuity between states, including shared-element morphs. ([developer.chrome.com](https://developer.chrome.com/docs/web-platform/view-transitions))
 
 **Exceptions.** A deliberate print treatment for an editorial brand, chosen with the owner.
 
@@ -125,7 +125,7 @@ S2 · confirmed · running app · [quick](../quick/effects.md#e7-believable-and-
 **Why.** Generated motion is tested once in the happy path.
 
 - Strive for realistic feedback motion that follows people's gestures and expectations; aim for brevity and precision. ([developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/motion))
-- Motion should be informative, focused and expressive, and follow how things move in the real world. ([m3.material.io](https://m3.material.io/styles/motion/overview))
+- Material 3 motion guidance: easing, duration and transition patterns that keep spatial relationships clear. ([m3.material.io](https://m3.material.io/styles/motion/overview))
 
 **Exceptions.** None.
 
