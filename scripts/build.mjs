@@ -47,9 +47,17 @@ function buildRulesMd({ families, rules }) {
   const out = [HEAD, "# Rules", "",
     "Every rule as one checkable line. Mark each **pass**, **fail** or **n/a** with evidence (file:line, screenshot, quoted string). Open the linked quick entry only when you need the check, the exception or the fix; open the full entry only when the quick entry is not enough.", "",
     "- **Severity.** S1 obvious slop or a real barrier; S2 generic, or a real UX cost; S3 polish. Escalate one step on the first screen people see (hero, onboarding, store screenshots) or when it also fails accessibility.",
-    "- **Confidence.** *confirmed*: the owner agreed. *contested*: the owner preferred the flagged version at least once; never a blocker, ask the owner. Unmarked: not yet calibrated.",
+    "- **Confidence.** *confirmed*: the owner agreed in at least one vote or written note; the rule's `calibration` line in `full/` says which. Often that is a single Slop-or-not pair, and the owner agreed with only 11 of 20 pairs overall, so *confirmed* means \"the owner sided with it once\", not \"proven\". *contested*: the owner preferred the flagged version at least once; never a blocker, ask the owner. Unmarked: not yet calibrated.",
     "- **Precedence.** The project's own rules and the owner's marks, then platform conventions (Apple HIG, Material; see H3), then these rules. A native pattern is not slop because its shape matches a tell.",
     "- **Leads, not verdicts.** Confirm on the rendered screen unless code alone proves it. Count a pattern once, with the list of places.", ""];
+  const first = rules.filter((r) => r.first_pass);
+  out.push("## First pass", "",
+    `Check these ${first.length} on every build and every audit, on the rendered screen at phone width and desktop, before anything else. They are the owner-confirmed tells, the accessibility floor and the motion craft that most often fails. Then walk the sections that the change touches; nobody checks ${rules.length} lines honestly in one go.`, "");
+  for (const r of first) {
+    const f = families.find((x) => x.key === r.family);
+    out.push(`- [${r.id}](quick/${f.key}.md#${anchor(r)}) ${r.severity} · ${r.name}`);
+  }
+  out.push("");
   const counts = [];
   for (const [sec, title, intro] of SECTIONS) {
     const fams = families.filter((f) => f.section === sec);

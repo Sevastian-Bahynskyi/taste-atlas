@@ -49,4 +49,4 @@ Each finding: `{id, name, family, severity, confidence, unit, where, evidence, w
 
 ## Done
 
-Every manifest row captured or blocked with a reason; every rule in RULES.md marked for every unit (fail, ask, pass or n/a); every S1/S2 refuted once; the report has a verdict, findings with evidence, patterns, kept decisions and direction questions.
+Every manifest row captured or blocked with a reason; the First pass marked for every unit, and every family the unit uses walked (fail, ask, pass or n/a), the rest listed as not walked; every S1/S2 refuted once; the report has a verdict, findings with evidence, patterns, kept decisions and direction questions.

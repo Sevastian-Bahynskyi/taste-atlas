@@ -5,7 +5,7 @@
 .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: overlay; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
 
-/* Rotating edge glow (the "assistant is thinking" glow) */
+/* Rotating edge glow (the "assistant is thinking" glow). Breaks K8 and G5 by default: only while a real assistant is working, on one element, stopped when it answers (E15). */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .aibg { background: #f4f1f6; }
 .ai { width: 120px; height: 200px; border-radius: 26px; background: #111; position: relative; display: grid; place-items: center; color: #fff; font: 700 .8rem var(--body); }
@@ -13,7 +13,7 @@
 .ai::after { inset: -10px; filter: blur(18px); opacity: .9; }
 @keyframes turn { to { --a: 360deg; } }
 
-/* Lava lamp: blurred blobs drifting and mixing */
+/* Lava lamp: blurred blobs drifting and mixing. Breaks G4 behind content: only when the blobs are the subject (a mood or ambient product), never as a backdrop. */
 .lavabg { background: #fff0f6; }
 .lava { position: absolute; inset: -20%; filter: blur(34px); }
 .lava i { position: absolute; border-radius: 50%; mix-blend-mode: multiply; animation: drift 14s ease-in-out infinite alternate; }
@@ -76,7 +76,7 @@
 .sparkles i:nth-child(1) { top: 6px; left: 12px; } .sparkles i:nth-child(2) { top: 0; right: 30px; animation-delay: -.5s; width: 11px; height: 11px; } .sparkles i:nth-child(3) { bottom: 8px; left: 46%; animation-delay: -1s; width: 13px; height: 13px; }
 .sparkles i:nth-child(4) { bottom: 14px; right: 8px; animation-delay: -1.3s; } .sparkles i:nth-child(5) { top: 44%; left: -6px; animation-delay: -.8s; width: 10px; height: 10px; } .sparkles i:nth-child(6) { top: 20%; right: -4px; animation-delay: -.2s; width: 9px; height: 9px; background: #ff5c8a; }
 @keyframes twinkle { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(90deg); opacity: 1; } }
-/* Border beam */
+/* Border beam. Breaks K8 on more than one card: one beam, on the focal element, for a real state (new, live, selected). */
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .beambg { background: #0b0b10; }
 .beamcard { width: 70%; height: 56%; border-radius: 18px; background: #14141b; border: 1px solid #ffffff14; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; color: #fff; }

@@ -15,7 +15,7 @@ Fields of light with a shape, drifting noise and moving grain.
 | **Aura that changes mood**<br>Colours and shape morph between states. | responsive, meaningful | state changes (good → warning), paged screens | random colour cycling with no meaning | shader `aura.frag` | — |
 | **Heat number on aura**<br>A dark core behind the digits, digits filled with flowing heat colours. | energetic, rewarding | one hero number at a rare moment | body text, repeated labels | shader `heat-number.frag` | [Codrops: WebGL text effects](https://tympanus.net/codrops/tag/text/) |
 | **Thermal number**<br>Heat-camera digits that burn in. Tap to replay. | scientific, surprising | reveal of a key stat, data stories | small text | shader `thermal-number.frag` | [Ditther heat-map look](https://ditther.com/) |
-| **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) |
+| **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy; as the default "AI" look (G5) | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) |
 | **Two lights meeting**<br>Two coloured lights drift together and flash white. | connection, togetherness | two-party products (pairing, matching, sync) | generic decoration | shader `two-lights.frag` | — |
 | **Water caustics**<br>Light on the bottom of a pool. | water, calm, summer | wellness, travel, anything about water | dense UIs | shader `caustics.frag` | original Voronoi caustics; idea: [Inigo Quilez voronoi](https://iquilezles.org/articles/voronoilines/) |
 | **Light shafts**<br>God rays from above. | spiritual, dramatic | rarely: a reveal | ambient decoration (reads as cliché) | shader `light-shafts.frag` | [Codrops: god rays](https://tympanus.net/codrops/?s=god+rays) |
@@ -114,11 +114,11 @@ Light running along edges and paths.
 
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
-| **Border beam**<br>A short beam of light travelling round a card. | precise, premium SaaS | a highlighted card, new features | every card | CSS `css/effects.css` | [Magic UI border beam](https://magicui.design/docs/components/border-beam) |
+| **Border beam**<br>A short beam of light travelling round a card. | precise, premium SaaS | a highlighted card, new features | every card; more than one per page (K8) | CSS `css/effects.css` | [Magic UI border beam](https://magicui.design/docs/components/border-beam) |
 | **Spotlight cards**<br>Borders and surfaces light up near the pointer. | responsive, polished | feature grids on dark | touch (needs fallback) | canvas `js/effects.js` | [Aceternity card spotlight](https://ui.aceternity.com/components/card-spotlight) |
 | **Animated beam**<br>Light travelling along lines that connect things. | systems, integrations | "connects with" diagrams | decoration | CSS `css/effects.css` | [Magic UI animated beam](https://magicui.design/docs/components/animated-beam) |
 | **Glowing grid**<br>A faint grid with lights running along its lines. | engineering, blueprint | dev-tool heroes | soft brands | CSS `css/effects.css` | [Vercel-style grid (Setproduct)](https://www.setproduct.com/blog/complete-guide-to-blueprint-grid-design) |
-| **Radar sweep**<br>A sweeping beam with fading blips. | searching, scanning | search/loading states | idle decoration | CSS `css/effects.css` | — |
+| **Radar sweep**<br>A sweeping beam with fading blips. | searching, scanning | search/loading states | idle decoration; running when nothing is searched (G5, E15) | CSS `css/effects.css` | — |
 
 ## Type in motion
 

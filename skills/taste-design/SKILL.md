@@ -17,28 +17,33 @@ Designs from references, never from the category average. Knowledge lives in [`.
 
 1. From [`references/index.md`](../taste-atlas/references/index.md), pick **one or two qualities** the screen should carry (what it should make people feel or understand).
 2. Inside each quality page, pick references whose **contexts** match this screen; read **Not for** and **Needs**. One technique can serve different purposes in different settings: choose by quality and context, not by effect.
-3. If the atlas has nothing fitting, find real references (live sites, App Store screenshots, the platform's own apps) and say where they came from. Never use something an agent built as a reference.
+3. If the atlas has nothing fitting, find real references (live sites, App Store screenshots, the platform's own apps) and say where they came from. Never use as a reference something an agent built on its own; a build where a named human owned the art direction and the assets counts (say who).
 
 ## 3. Propose directions
 
+- **House-style check first (A13).** Read the last five entries in [`data/outputs.json`](../../data/outputs.json). A direction that matches one of them on three of background, accent, display face and signature effect needs a reason from this product's references, or a different direction.
 - Two or three clearly different directions, each tied to the product's idea and to named references, each with: the quality, the reference, where the focal moment sits (one per screen, A3), the technique and its cost.
 - Recommend one and say why. Show directions on the real screen with real content, in both themes, at phone width: a running page, not a description or a token list.
-- The owner picks. Anything that changes identity (palette, type family, a new effect, the layout of a key screen) waits for that pick.
+- The owner picks. Anything that changes identity (palette, type family, a new effect, the layout of a key screen) waits for that pick. **If the owner can't be reached,** build the recommended direction, mark every identity choice as pending in the report, and don't start a second page on the same identity.
 
 ## 4. Build
 
-- Decide where the assets come from before building: [`techniques/assets.md`](../taste-atlas/techniques/assets.md). If the quality depends on an asset you cannot make well, say so with the direction.
-- Build exactly the chosen direction; lose no existing feature or state.
-- Technique last: [`techniques/README.md`](../taste-atlas/techniques/README.md) for recipes and porting, the linked build paths for the rest. Install or write your own code; never paste restricted code (E10).
+- **Assets are a gate.** Before building, write the asset table: source ([`techniques/assets.md`](../taste-atlas/techniques/assets.md)), licence, pixel size against the largest displayed size × device pixel ratio (at least 1.0), bytes. If the quality depends on an asset you can't make well, say so with the direction.
+- **One signature effect per page.** Every other interactive block is static, CSS-weight or visibly quieter (A3).
+- **Phone first.** Build and check at 390 px, then enhance for desktop. Every gesture works with one thumb, sets `touch-action`, handles `pointercancel`, needs no hover and traps no scroll.
+- Build exactly the chosen direction; lose no existing feature or state. Technique last: [`techniques/README.md`](../taste-atlas/techniques/README.md) for recipes and porting. Install or write your own code; never paste restricted code (E10).
 - Prefer the platform's own material and controls (H3, N4, N11). Ship a still or CSS version first, then the effect.
 
 ## 5. Verify side by side
 
 1. **Against the reference:** the reference and your build open at the same size. Does yours carry the same quality at the same restraint? Write one line on what matches and what does not.
-2. **Against the rules:** walk [`RULES.md`](../taste-atlas/RULES.md) sections 1, 2 and 4 (taste, UX laws and platform floor, motion and effects), then run the scanner and the screenshot tells. The [audit skill](../taste-audit/SKILL.md) has the report format.
-3. **Never grade your own work.** Ask a fresh reviewer (a subagent with only the screenshots, the reference and RULES.md) for the rule pass, and ask the owner for the taste judgement. Compare versions pairwise, never on a scale.
-4. Screens to check: phone width and desktop (or both mobile platforms), light and dark, the largest text size, reduced motion, slow network.
+2. **Against the rules, in this order:** the [RULES.md](../taste-atlas/RULES.md) **First pass** on the rendered screen; the motion craft E7 and E11–E16 for every living effect (hold-then-release, 30 and 120 Hz, idle 5 s, grab mid-flight, screen reader on); the performance gate below; then the scanner (`scripts/scan.mjs`) as a supplement, since it sees only code.
+3. **A fresh reviewer is mandatory.** A subagent gets only the 390 and 1440 screenshots, a 10 s recording or frame strip of each effect, the reference captures and the First pass; no code, no brief. It answers: (a) reference vs build, pairwise: which carries the quality? (b) the three things that look most like an AI made this; (c) the moment that felt broken or unfinished. A second reviewer reads the effect code against E11–E16. Answer every line before "Done". Never grade your own work; compare versions pairwise, never on a scale.
+4. Screens to check: phone width and desktop (or both mobile platforms), light and dark, the largest text size, reduced motion, slow network, no WebGL.
 
 ## Done when
 
-The chosen direction is built one to one, the side-by-side note is written, the rule pass has no S1 fail, contested rules are listed for the owner, and the owner has seen it running.
+- The chosen direction is built one to one, the side-by-side note is written, and the output is added to `data/outputs.json`.
+- The First pass has no S1 fail, every reviewer line has an answer, and contested rules are listed for the owner.
+- **Performance gate** (390 px, 4× CPU throttle): 0 animation frames after 2 s without input and when off screen; under 100 ms of main thread per second in every section; no task over 200 ms; full-screen canvases at DPR ≤ 1.5 on touch; total decoded image memory stated.
+- The owner has seen it running.

@@ -262,3 +262,22 @@ S2 · confirmed · screenshot · [quick](../quick/taste.md#a12-no-trend-swap)
 - Accepted: The project's existing tokens and direction, or a proposal with variants for the owner.
 - Forbidden: Any default from the tell list as a replacement.
 - Verify: The fixed screen passes the tell list and the template test (A2).
+
+### A13 No house style
+
+S2 · reading + screenshot · [quick](../quick/taste.md#a13-no-house-style)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** Every page built with these skills lands on a near-black base, one warm accent, a grotesk plus a mono, and a dark WebGL gallery. Each choice is defensible; together, across outputs, they are a house style people learn to recognise as generated.
+
+**Why.** A skill that removes the category default produces its own; repeated across outputs it becomes the next recognisable AI look.
+
+- Why vibe-coded websites look the same: models converge on the same defaults. ([codemyspec.com](https://codemyspec.com/blog/why-vibe-coded-websites-look-the-same))
+
+**Exceptions.** A product whose own references and brand really are dark with a hot accent, said in the direction with the references named.
+
+**Fix.**
+- Accepted: identity derived from this product's references; the new output recorded in data/outputs.json.
+- Forbidden: changing only the accent hue and keeping everything else.
+- Verify: the new page differs from the last five outputs on at least two of background, accent, display face and signature effect, or the reason is written down.

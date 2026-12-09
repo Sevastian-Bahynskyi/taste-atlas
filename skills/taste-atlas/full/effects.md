@@ -150,7 +150,7 @@ S2 · running app · [quick](../quick/effects.md#e8-performance-budget)
 **Fix.**
 - Accepted: Pausing, capping, one renderer, deferred mount.
 - Forbidden: Lowering quality until banding returns (E5).
-- Verify: The effect holds frame rate on a mid-range Android and stops when off-screen.
+- Verify: 0 rAF at rest and off-screen; < 100 ms/s main thread per section at 4× throttle on the phone profile; no long task over 200 ms; holds frame rate on a mid-range Android.
 
 ### E9 Degrades gracefully
 
@@ -186,3 +186,119 @@ S2 · reading · [quick](../quick/effects.md#e10-licence-clean-build)
 - Accepted: Install or rewrite; record the source.
 - Forbidden: Pasting and 'changing a few lines'.
 - Verify: Every effect's source and licence is known and allows the use.
+
+### E11 Frame-rate independent
+
+S2 · reading + running app · [quick](../quick/effects.md#e11-frame-rate-independent)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** Fixed per-frame steps (`x += 4`, `v *= 0.95`) make motion depend on the display's refresh rate.
+
+**Why.** Effects tuned on a 60 Hz laptop run twice as fast on a 120 Hz phone, or half speed when frames drop.
+
+- requestAnimationFrame callbacks run at the display's refresh rate, which may be 60, 90, 120 Hz or more; use the timestamp to compute progress. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame))
+
+**Exceptions.** A frame-locked animation that is defined by elapsed time already (CSS transitions, the Web Animations API, GSAP).
+
+**Fix.**
+- Accepted: per-frame updates multiplied by a clamped dt; friction as exp(-k·dt).
+- Forbidden: capping the frame rate to hide the difference.
+- Verify: the effect covers the same distance per second at 30 and 120 Hz.
+
+### E12 Release velocity
+
+S2 · running app · [quick](../quick/effects.md#e12-release-velocity)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** Velocity averaged over the whole drag or the last N samples regardless of time.
+
+**Why.** Velocity from stale samples throws the content after the finger has already stopped: it feels broken.
+
+- Animate with springs: velocity from the gesture is handed to the spring so motion continues the finger. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2023/10158/))
+- touch-action and pointercancel: the browser cancels pointer events when it takes over a gesture. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action))
+
+**Exceptions.** None.
+
+**Fix.**
+- Accepted: release velocity from a time window ending at release.
+- Forbidden: a minimum-distance threshold that hides the stale velocity.
+- Verify: a held-then-released drag ends with zero motion; a flick travels in proportion to its speed.
+
+### E13 Gesture hygiene
+
+S2 · running app · [quick](../quick/effects.md#e13-gesture-hygiene)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** Drags scaled by an arbitrary factor, no touch-action, pointercancel ignored, linear resistance at the ends.
+
+**Why.** A gesture that slides away from the thumb, fights the page scroll or sticks after an interruption feels like a web toy, not an object.
+
+- touch-action and pointercancel: the browser cancels pointer events when it takes over a gesture. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action))
+
+**Exceptions.** A deliberate parallax where the content moves slower than the finger and the design says so.
+
+**Fix.**
+- Accepted: 1:1 tracking, touch-action set, pointercancel handled, axis lock, an iOS-style rubber band (d·(1 − 1/(x·0.55/d + 1))).
+- Forbidden: disabling page scroll while the effect is on screen.
+- Verify: the content under the finger stays under it; vertical page scroll across the gesture still works; an interrupted drag settles.
+
+### E14 Settles
+
+S2 · running app · [quick](../quick/effects.md#e14-settles)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** Free-coasting galleries that stop off-centre, or a snap that restarts motion from zero velocity.
+
+**Why.** Motion that stops wherever friction leaves it, or jumps to a snap point, looks unfinished.
+
+- Animate with springs: velocity from the gesture is handed to the spring so motion continues the finger. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2023/10158/))
+- UIScrollView.DecelerationRate.normal: the scroll view's velocity is multiplied by 0.998 every millisecond. ([developer.apple.com](https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate))
+
+**Exceptions.** Free-scrolling content with no natural rest positions (a long feed).
+
+**Fix.**
+- Accepted: projected snap with a spring and velocity handover; iOS-like friction (≈ 0.998 per ms).
+- Forbidden: a timed ease-out to the snap point that ignores the release speed.
+- Verify: every fling lands centred; grabbing mid-flight stops it under the finger.
+
+### E15 Idle cost and pausing
+
+S1 · running app · [quick](../quick/effects.md#e15-idle-cost-and-pausing)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** Galleries that drift forever, heroes that redraw a still picture 60 times a second.
+
+**Why.** Idle animation drains batteries, heats phones and fails WCAG 2.2.2; an effect that never rests also never shows its content still.
+
+- WCAG 2.2.2 Pause, Stop, Hide: moving content that starts automatically and lasts more than five seconds can be paused. ([w3.org](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html))
+
+**Exceptions.** A short ambient loop the person started themselves, with a visible pause.
+
+**Fix.**
+- Accepted: loop stops at rest; drift limited to 5 s or pausable.
+- Forbidden: lowering the frame rate of an endless loop.
+- Verify: 0 rAF callbacks after 2 s without input; nothing auto-moves past 5 s without a pause control.
+
+### E16 Live regions for people, not motion
+
+S2 · running app · [quick](../quick/effects.md#e16-live-regions-for-people-not-motion)
+
+**Calibration.** Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.
+
+**Rule.** aria-live text updated on every frame or every focused item during automatic motion.
+
+**Why.** A screen reader that speaks every few seconds because a gallery drifts makes the page unusable.
+
+- Live regions announce changes; use them for important, user-relevant updates, not constant ones. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions))
+
+**Exceptions.** None.
+
+**Fix.**
+- Accepted: announcements only after user-driven, settled changes.
+- Forbidden: removing the live region and announcing nothing.
+- Verify: 0 announcements while idle; one announcement per user-driven change.

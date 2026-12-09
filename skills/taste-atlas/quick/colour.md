@@ -32,7 +32,7 @@ S2 · contested: check with the owner · grep + screenshot
 - **Why:** The "hacker/cyber" counterpart to the cream default; a listed AI cluster.
 - **Check:** screenshot: near-black base, one acid accent, glow?
 - **Not a fail:** Developer-tool or game brand with that identity and real contrast.
-- **Fix:** A deep tinted neutral base, the accent at lower chroma and used once, glow removed. [Full entry](../full/colour.md#c3-near-black-with-a-neon-accent)
+- **Fix:** Derive base and accent from the product's references (A1); a dark base needs C7's reason; show a light variant beside it. [Full entry](../full/colour.md#c3-near-black-with-a-neon-accent)
 
 ### C4 Accent everywhere, colours that don't agree
 

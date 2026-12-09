@@ -122,3 +122,13 @@ S2 · confirmed · screenshot
 - **Check:** Compare before and after: did the fix introduce a pattern from the tell list or a current trend?
 - **Not a fail:** A swap the owner chose from references.
 - **Fix:** Use the project's tokens and direction; with none, the plainest correct version plus a request for references. [Full entry](../full/taste.md#a12-no-trend-swap)
+
+### A13 No house style
+
+S2 · reading + screenshot
+
+- **Rule:** Palette, display face and signature effect don't repeat the previous outputs built with these skills without a reference-based reason.
+- **Why:** A skill that removes the category default produces its own; repeated across outputs it becomes the next recognisable AI look.
+- **Check:** Open `data/outputs.json`. Compare background, accent, display face and signature effect with the last five entries. Three of four matching is a finding unless the references for this product call for it.
+- **Not a fail:** A product whose own references and brand really are dark with a hot accent, said in the direction with the references named.
+- **Fix:** Go back to this product's references (A1) and derive the identity from them; add the new output to `data/outputs.json`. [Full entry](../full/taste.md#a13-no-house-style)

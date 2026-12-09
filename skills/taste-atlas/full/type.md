@@ -117,7 +117,7 @@ S1 · confirmed · grep + screenshot · [quick](../quick/type.md#t5-italic-serif
 - "Hero font mix: one hero word styled differently from the rest of the headline." ([github.com](https://github.com/AdrianKrebs/design-slop-cop))
 - "serif headline again, second half in orange italics, a little pill label on top". ([youtube.com](https://www.youtube.com/watch?v=GsLhERuoG1Y))
 
-**Not slop.** A headline whose single emphasised word carries the meaning, used once in the whole site.
+**Not slop.** A headline whose single emphasised word carries the meaning, used once in the whole site; or a typographic voice chosen from references for the product (an editorial serif whose italic is part of the brand's type system, used consistently), not one accent word dropped into a sans headline.
 
 **Examples.** Web: H1: "Build software that feels *human*". Mobile: Onboarding title with one italic serif word.
 

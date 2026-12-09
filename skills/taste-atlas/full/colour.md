@@ -73,8 +73,8 @@ S2 · contested: check with the owner · grep + screenshot · [quick](../quick/c
 **Examples.** Web: Dark dev-tool landing with lime accent. Mobile: Fitness app black + neon-lime everything.
 
 **Fix.**
-- Accepted: a deep tinted neutral base, the accent at lower chroma and used once, glow removed.
-- Forbidden: inverting to a light theme only.
+- Accepted: base and accent taken from the product's references; a dark base only with C7's reason, shown beside a light variant.
+- Forbidden: a deep tinted near-black with one warm accent by reflex: that is this skill's own house style (A13).
 - Verify: 4.5:1 text, no halo in the screenshot.
 
 ### C4 Accent everywhere, colours that don't agree

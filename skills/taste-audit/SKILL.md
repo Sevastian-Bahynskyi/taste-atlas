@@ -11,7 +11,7 @@ Finds faults and reports them with evidence. It does not fix anything ([taste-fi
 
 1. **Scan the code.** `node ../taste-atlas/scripts/scan.mjs <paths>` (path relative to this skill) lists candidate tells by ID with `file:line`. A hit is a lead, not a fail.
 2. **Capture.** Screenshots at 390 px and 1280 px (or both mobile platforms), light and dark; the largest text size; reduced motion; a slow-network or empty state where data loads. Record a short video for motion.
-3. **Walk [`RULES.md`](../taste-atlas/RULES.md) top to bottom** and mark every ID. Open a rule's quick entry only when you need its check or its "Not a fail" line; open the full entry only when quick is not enough.
+3. **Walk the [`RULES.md`](../taste-atlas/RULES.md) First pass** on the captures and mark each ID with evidence. Then walk the families the screen actually uses (effects → E1–E16 with frame strips: hold-then-release, idle 5 s, grab mid-flight; copy → W; and so on). Open a rule's quick entry only when you need its check or its "Not a fail" line.
 4. **Refute** each S1 and S2 fail once: inside the exception? the content's demand? the brand's documented choice? a native platform convention (H3)? If so, it is a pass.
 5. **Report** in the format below.
 
@@ -46,9 +46,12 @@ A1 A3 … (IDs only)
 
 ## n/a
 N1–N12: web only. …
+
+## Not walked
+U, H: no flows on this page. …
 ```
 
-Rules for the report: every ID in RULES.md appears exactly once (fail, ask, pass or n/a); every fail has a place and evidence (`file:line`, a screenshot path or a quoted string); order fails by severity, then by how much they change the screen; no prose beyond the verdict and one note per row.
+Rules for the report: every First-pass ID and every ID in the families you walked appears exactly once (fail, ask, pass or n/a); list the families you did not walk under "Not walked" with the reason, never as pass; every fail has a place and evidence (`file:line`, a screenshot path or a quoted string); order fails by severity, then by how much they change the screen; no prose beyond the verdict and one note per row.
 
 ## Rules
 

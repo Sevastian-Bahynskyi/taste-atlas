@@ -5,9 +5,41 @@
 Every rule as one checkable line. Mark each **pass**, **fail** or **n/a** with evidence (file:line, screenshot, quoted string). Open the linked quick entry only when you need the check, the exception or the fix; open the full entry only when the quick entry is not enough.
 
 - **Severity.** S1 obvious slop or a real barrier; S2 generic, or a real UX cost; S3 polish. Escalate one step on the first screen people see (hero, onboarding, store screenshots) or when it also fails accessibility.
-- **Confidence.** *confirmed*: the owner agreed. *contested*: the owner preferred the flagged version at least once; never a blocker, ask the owner. Unmarked: not yet calibrated.
+- **Confidence.** *confirmed*: the owner agreed in at least one vote or written note; the rule's `calibration` line in `full/` says which. Often that is a single Slop-or-not pair, and the owner agreed with only 11 of 20 pairs overall, so *confirmed* means "the owner sided with it once", not "proven". *contested*: the owner preferred the flagged version at least once; never a blocker, ask the owner. Unmarked: not yet calibrated.
 - **Precedence.** The project's own rules and the owner's marks, then platform conventions (Apple HIG, Material; see H3), then these rules. A native pattern is not slop because its shape matches a tell.
 - **Leads, not verdicts.** Confirm on the rendered screen unless code alone proves it. Count a pattern once, with the list of places.
+
+## First pass
+
+Check these 27 on every build and every audit, on the rendered screen at phone width and desktop, before anything else. They are the owner-confirmed tells, the accessibility floor and the motion craft that most often fails. Then walk the sections that the change touches; nobody checks 146 lines honestly in one go.
+
+- [A1](quick/taste.md#a1-direction-from-references) S2 · Direction from references
+- [A3](quick/taste.md#a3-one-focal-moment) S2 · One focal moment
+- [A13](quick/taste.md#a13-no-house-style) S2 · No house style
+- [H14](quick/ux-laws.md#h14-no-dead-ends) S1 · No dead ends
+- [B1](quick/platform.md#b1-text-contrast) S1 · Text contrast
+- [B4](quick/platform.md#b4-flashes-and-pausing) S1 · Flashes and pausing
+- [C1](quick/colour.md#c1-default-ai-palette) S1 · Default AI palette
+- [C8](quick/colour.md#c8-the-tasteful-default-cream-serif-terracotta) S1 · The tasteful default: cream, serif, terracotta
+- [G2](quick/gradients.md#g2-gradient-text) S1 · Gradient text
+- [T3](quick/type.md#t3-uppercase-tracked-eyebrows) S1 · Uppercase tracked eyebrows
+- [T5](quick/type.md#t5-italic-serif-accent-word) S1 · Italic serif accent word
+- [L2](quick/layout.md#l2-centred-hero-pill-huge-h1-two-buttons) S1 · Centred hero: pill, huge H1, two buttons
+- [L3](quick/layout.md#l3-three-equal-feature-cards) S1 · Three equal feature cards
+- [K5](quick/components.md#k5-side-stripe) S1 · Side stripe
+- [I1](quick/icons.md#i1-emoji-as-icons) S1 · Emoji as icons
+- [P3](quick/imagery.md#p3-placeholder-people-and-images) S1 · Placeholder people and images
+- [M6](quick/motion.md#m6-ignores-reduced-motion) S2 · Ignores reduced motion
+- [M7](quick/motion.md#m7-no-pressed-or-focus-state) S1 · No pressed or focus state
+- [W1](quick/copy.md#w1-filler-verbs) S1 · Filler verbs
+- [W2](quick/copy.md#w2-a-headline-that-fits-any-product) S1 · A headline that fits any product
+- [W4](quick/copy.md#w4-fake-testimonials-and-logos) S1 · Fake testimonials and logos
+- [N5](quick/mobile-native.md#n5-small-targets-no-press-feedback) S1 · Small targets, no press feedback
+- [D1](quick/data.md#d1-round-numbers-nobody-measured) S1 · Round numbers nobody measured
+- [X1](quick/code.md#x1-div-buttons) S1 · Div buttons
+- [E7](quick/effects.md#e7-believable-and-bug-free-motion) S2 · Believable and bug-free motion
+- [E12](quick/effects.md#e12-release-velocity) S2 · Release velocity
+- [E15](quick/effects.md#e15-idle-cost-and-pausing) S1 · Idle cost and pausing
 
 ## 1. Taste
 
@@ -25,6 +57,7 @@ What good looks like. Check these first: they decide a direction; the tells only
 - [ ] [A10](quick/taste.md#a10-every-element-earns-its-place) S2 · Nothing appears without a function; no two of the same thing without a reason; structure (borders, numbers, eyebrows, dividers) appears only where it means something. · *confirmed*
 - [ ] [A11](quick/taste.md#a11-the-finish-holds-everywhere) S2 · No seams between parts of one piece; overlaps get a light or translucent edge, not a dark outline; contrast and drawings hold in both themes, at the largest text size and at phone width. · *confirmed*
 - [ ] [A12](quick/taste.md#a12-no-trend-swap) S2 · A fix or a redesign never replaces one default with the next (cream and serif, neumorphism, another safe sans, a grain mesh, a new glass). · *confirmed*
+- [ ] [A13](quick/taste.md#a13-no-house-style) S2 · Palette, display face and signature effect don't repeat the previous outputs built with these skills without a reference-based reason.
 
 ## 2. UX laws and platform floor
 
@@ -209,10 +242,16 @@ Craft rules for any living effect. Motion slop tells (M1 to M7) are in section 3
 - [ ] [E5](quick/effects.md#e5-built-at-quality) S3 · Fields of light are built at shader quality (warped noise, OKLCH blends, grain, no banding); grain and dither are sized in device pixels.
 - [ ] [E6](quick/effects.md#e6-treatments-keep-the-content) S2 · Image effects keep the photo's own colour and structure, and transitions keep continuity; no filters that overwrite a photo, no blocky or wipe transitions.
 - [ ] [E7](quick/effects.md#e7-believable-and-bug-free-motion) S2 · Motion obeys its material (liquid fills from the bottom, the card beneath a swiped card is there), its last frame looks intended, and it never flickers or is cut off. · *confirmed*
-- [ ] [E8](quick/effects.md#e8-performance-budget) S2 · Effects pause off-screen and in hidden tabs, cap the pixel ratio (1.5 full-screen), share one renderer, load after the main content and hold frame rate on a mid-range Android.
+- [ ] [E8](quick/effects.md#e8-performance-budget) S2 · Effects draw nothing when idle or off-screen, cap the pixel ratio (1.5 for full-screen canvases on touch screens), share one renderer, load after the main content, and at 390 px with a 4× CPU throttle cost under 100 ms of main thread per second with no task over 200 ms.
 - [ ] [E9](quick/effects.md#e9-degrades-gracefully) S2 · Every effect has a fallback without WebGL, a touch or idle path for pointer effects, support for reduced transparency on glass, and keeps text contrast at its worst frame.
 - [ ] [E10](quick/effects.md#e10-licence-clean-build) S2 · Effect code is original or installed per its licence; nothing is pasted from learn-only or no-redistribution sources.
+- [ ] [E11](quick/effects.md#e11-frame-rate-independent) S2 · Every integration step uses the frame's elapsed time, so the effect moves at the same speed at 30, 60 and 120 Hz.
+- [ ] [E12](quick/effects.md#e12-release-velocity) S2 · A fling takes its velocity from the last ~80 ms before release; a drag held still and then released never flings.
+- [ ] [E13](quick/effects.md#e13-gesture-hygiene) S2 · Draggable things track the finger 1:1, set touch-action, handle pointercancel and lost capture, lock to one axis, and rubber-band at the ends.
+- [ ] [E14](quick/effects.md#e14-settles) S2 · A fling ends on a snap point through a spring that takes over the release velocity, can be interrupted mid-flight, and coasts like the platform.
+- [ ] [E15](quick/effects.md#e15-idle-cost-and-pausing) S1 · Nothing draws when nothing moves, and nothing moves by itself for more than 5 s beside content unless it can be paused.
+- [ ] [E16](quick/effects.md#e16-live-regions-for-people-not-motion) S2 · Live regions announce only changes the person caused, debounced after motion settles; never idle drift, auto-intros or every passing item.
 
 ---
 
-139 rules. Taste: 12, UX laws and platform floor: 19, Slop tells: 98, Motion and effects: 10. Source: `data/rules.json`.
+146 rules. Taste: 13, UX laws and platform floor: 19, Slop tells: 98, Motion and effects: 16. Source: `data/rules.json`.

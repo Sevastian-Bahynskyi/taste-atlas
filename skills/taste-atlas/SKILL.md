@@ -23,7 +23,7 @@ Where to go for which job:
 
 ## How the layers work
 
-1. **RULES.md** is the checklist: every rule is a stable ID and one pass/fail line. Read it whole; it is short.
+1. **RULES.md** is the checklist: every rule is a stable ID and one pass/fail line. Start with its **First pass** (about 25 rules); walk the other sections the change touches.
 2. **quick/** has one page per family. Open it only when a rule needs its check, its exception ("Not a fail") or its accepted fix.
 3. **full/** has the long material per ID: evidence with sources, examples, calibration, forbidden fixes. Open it only when quick is not enough. Every source is also listed in [`full/sources.md`](full/sources.md).
 

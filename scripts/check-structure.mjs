@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ATLAS = join(ROOT, "skills/taste-atlas");
 const BUDGET = [ // [path regex relative to ROOT, max lines]
   [/^skills\/taste-atlas\/RULES\.md$/, 400],
-  [/^skills\/taste-atlas\/quick\/.+\.md$/, 150],
+  [/^skills\/taste-atlas\/quick\/.+\.md$/, 170], // ~10 lines per rule; effects holds 16 since round 7
   [/^skills\/[^/]+\/SKILL\.md$/, 80],
   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],

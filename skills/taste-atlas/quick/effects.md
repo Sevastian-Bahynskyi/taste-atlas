@@ -76,9 +76,9 @@ S2 · confirmed · running app
 
 S2 · running app
 
-- **Rule:** Effects pause off-screen and in hidden tabs, cap the pixel ratio (1.5 full-screen), share one renderer, load after the main content and hold frame rate on a mid-range Android.
+- **Rule:** Effects draw nothing when idle or off-screen, cap the pixel ratio (1.5 for full-screen canvases on touch screens), share one renderer, load after the main content, and at 390 px with a 4× CPU throttle cost under 100 ms of main thread per second with no task over 200 ms.
 - **Why:** An effect that drains the battery or delays the page costs more than it gives.
-- **Check:** Profile on a mid-range Android: frame rate, GPU time, LCP; count WebGL contexts; scroll the effect off-screen and watch the GPU.
+- **Check:** Chrome DevTools at 390 px, 4× CPU throttle: record 3 s per section at rest and in use (main-thread ms/s, longest task, rAF callbacks per second); count WebGL contexts; scroll the effect off-screen. Then confirm on a mid-range Android.
 - **Fix:** Pause and cap; merge passes into one renderer; ship a still first and mount the effect after LCP. [Full entry](../full/effects.md#e8-performance-budget)
 
 ### E9 Degrades gracefully
@@ -98,3 +98,61 @@ S2 · reading
 - **Why:** A pasted component can make a product unshippable.
 - **Check:** For each effect, find where its code came from and check the licence class in `techniques/libraries.md`.
 - **Fix:** Install through the library's package or CLI, or write your own code from the idea. [Full entry](../full/effects.md#e10-licence-clean-build)
+
+### E11 Frame-rate independent
+
+S2 · reading + running app
+
+- **Rule:** Every integration step uses the frame's elapsed time, so the effect moves at the same speed at 30, 60 and 120 Hz.
+- **Why:** Effects tuned on a 60 Hz laptop run twice as fast on a 120 Hz phone, or half speed when frames drop.
+- **Check:** Read every rAF loop: does each position, velocity or auto-scroll step multiply by dt? Throttle rAF to 30 Hz and run at 120 Hz: same distance per second?
+- **Not a fail:** A frame-locked animation that is defined by elapsed time already (CSS transitions, the Web Animations API, GSAP).
+- **Fix:** Integrate with dt (seconds since the last frame, clamped to ~1/20 s); sub-step springs. [Full entry](../full/effects.md#e11-frame-rate-independent)
+
+### E12 Release velocity
+
+S2 · running app
+
+- **Rule:** A fling takes its velocity from the last ~80 ms before release; a drag held still and then released never flings.
+- **Why:** Velocity from stale samples throws the content after the finger has already stopped: it feels broken.
+- **Check:** Drag, hold still for 400 ms, release: does anything move? Flick quickly: does it travel in proportion?
+- **Fix:** One shared helper: keep pointer samples, at release use only those within 80 ms; none means zero velocity. [Full entry](../full/effects.md#e12-release-velocity)
+
+### E13 Gesture hygiene
+
+S2 · running app
+
+- **Rule:** Draggable things track the finger 1:1, set touch-action, handle pointercancel and lost capture, lock to one axis, and rubber-band at the ends.
+- **Why:** A gesture that slides away from the thumb, fights the page scroll or sticks after an interruption feels like a web toy, not an object.
+- **Check:** On a phone: does the thing under the thumb stay under it? Scroll the page vertically across it: does it hijack? Trigger a system gesture mid-drag: does it recover?
+- **Not a fail:** A deliberate parallax where the content moves slower than the finger and the design says so.
+- **Fix:** Map pointer delta to content movement 1:1 at the point of contact; `touch-action: pan-y` for horizontal carousels; handle pointercancel like pointerup. [Full entry](../full/effects.md#e13-gesture-hygiene)
+
+### E14 Settles
+
+S2 · running app
+
+- **Rule:** A fling ends on a snap point through a spring that takes over the release velocity, can be interrupted mid-flight, and coasts like the platform.
+- **Why:** Motion that stops wherever friction leaves it, or jumps to a snap point, looks unfinished.
+- **Check:** Flick and watch the last 300 ms frame by frame: does it land on a rest position? Grab it mid-flight: does it stop under the finger?
+- **Not a fail:** Free-scrolling content with no natural rest positions (a long feed).
+- **Fix:** Project the target (position + velocity / k), pick the nearest snap point, animate with a critically damped spring from the current velocity. [Full entry](../full/effects.md#e14-settles)
+
+### E15 Idle cost and pausing
+
+S1 · running app
+
+- **Rule:** Nothing draws when nothing moves, and nothing moves by itself for more than 5 s beside content unless it can be paused.
+- **Why:** Idle animation drains batteries, heats phones and fails WCAG 2.2.2; an effect that never rests also never shows its content still.
+- **Check:** Leave the page untouched for 5 s with the effect on screen: rAF callbacks per second (DevTools performance) should be 0; is anything still moving, and can it be paused?
+- **Not a fail:** A short ambient loop the person started themselves, with a visible pause.
+- **Fix:** Stop the loop at rest and restart it on input; ambient drift stops after ≤ 5 s or on first interaction, or gets a visible pause control. [Full entry](../full/effects.md#e15-idle-cost-and-pausing)
+
+### E16 Live regions for people, not motion
+
+S2 · running app
+
+- **Rule:** Live regions announce only changes the person caused, debounced after motion settles; never idle drift, auto-intros or every passing item.
+- **Why:** A screen reader that speaks every few seconds because a gallery drifts makes the page unusable.
+- **Check:** Turn on VoiceOver or TalkBack (or log aria-live mutations): leave the page idle for 20 s, then fling once. How many announcements?
+- **Fix:** Update the live region only after a user-driven change settles (≈ 400 ms debounce); keep visible captions in a non-live element during automatic motion. [Full entry](../full/effects.md#e16-live-regions-for-people-not-motion)

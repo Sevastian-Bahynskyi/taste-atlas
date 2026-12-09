@@ -160,7 +160,8 @@
     "accepted": "References first (see `references/`), then 2–3 clearly different directions on the real screen, then the owner picks.",
     "verify": "Each key choice can be traced to its reference in one sentence.",
     "forbidden": "Inventing an aesthetic without references; approving a token list or palette in text instead of on a real screen."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "A2",
@@ -237,7 +238,8 @@
     "accepted": "Pick the one focal element by the product's idea; every other element drops to plain.",
     "verify": "Squinting shows one first read.",
     "forbidden": "Adding a second hero effect to balance the first."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "A4",
@@ -583,6 +585,36 @@
     "verify": "The fixed screen passes the tell list and the template test (A2).",
     "forbidden": "Any default from the tell list as a replacement."
    }
+  },
+  {
+   "id": "A13",
+   "name": "No house style",
+   "family": "taste",
+   "severity": "S2",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "reading + screenshot",
+   "scan": null,
+   "rule": "Palette, display face and signature effect don't repeat the previous outputs built with these skills without a reference-based reason.",
+   "why": "A skill that removes the category default produces its own; repeated across outputs it becomes the next recognisable AI look.",
+   "how": "Open `data/outputs.json`. Compare background, accent, display face and signature effect with the last five entries. Three of four matching is a finding unless the references for this product call for it.",
+   "fixline": "Go back to this product's references (A1) and derive the identity from them; add the new output to `data/outputs.json`.",
+   "what": "Every page built with these skills lands on a near-black base, one warm accent, a grotesk plus a mono, and a dark WebGL gallery. Each choice is defensible; together, across outputs, they are a house style people learn to recognise as generated.",
+   "why_long": "A skill that removes the category default produces its own; repeated across outputs it becomes the next recognisable AI look.",
+   "evidence": [
+    {
+     "text": "Why vibe-coded websites look the same: models converge on the same defaults.",
+     "site": "codemyspec.com",
+     "url": "https://codemyspec.com/blog/why-vibe-coded-websites-look-the-same"
+    }
+   ],
+   "not_slop": "A product whose own references and brand really are dark with a hot accent, said in the direction with the references named.",
+   "fix": {
+    "accepted": "identity derived from this product's references; the new output recorded in data/outputs.json.",
+    "verify": "the new page differs from the last five outputs on at least two of background, accent, display face and signature effect, or the reason is written down.",
+    "forbidden": "changing only the accent hue and keeping everything else."
+   },
+   "first_pass": true
   },
   {
    "id": "H1",
@@ -1124,7 +1156,8 @@
    "fix": {
     "accepted": "Back or Close everywhere; one next step on every terminal screen.",
     "verify": "Every screen opened from every entry point has a way back and a next step."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "B1",
@@ -1157,7 +1190,8 @@
     "accepted": "Token changes, not local overrides; a scrim for text on images.",
     "verify": "Every text sample measures at or above the threshold in both themes.",
     "forbidden": "A text shadow to rescue contrast."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "B2",
@@ -1251,7 +1285,8 @@
     "accepted": "A pause control, an auto-stop or a still.",
     "verify": "No flash over 3/s in the recording; every long-running motion has a pause.",
     "forbidden": "Hiding the pause control in a menu."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "B5",
@@ -1330,7 +1365,8 @@
     "accepted": "the brand's primary from tokens; with no brand yet, neutrals (near-black, near-white, 2–3 greys) plus one accent chosen by a rule (the product's meaning, the logo, its photography), proposed to the owner.",
     "forbidden": "indigo swapped for teal or orange \"to look different\"; a second accent.",
     "verify": "the accent appears only on the primary action, focus and selection, in both themes."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "C2",
@@ -1390,7 +1426,7 @@
    "rule": "No near-black page with one neon accent and glowing edges, unless that is the brand's identity.",
    "why": "The \"hacker/cyber\" counterpart to the cream default; a listed AI cluster.",
    "how": "screenshot: near-black base, one acid accent, glow?",
-   "fixline": "A deep tinted neutral base, the accent at lower chroma and used once, glow removed.",
+   "fixline": "Derive base and accent from the product's references (A1); a dark base needs C7's reason; show a light variant beside it.",
    "what": "Near-black (#0b0b0b/#111) background with one acid-green/vermilion/cyan neon accent and glowing edges.",
    "detect": "screenshot: near-black bg + single neon accent; grep -rEi \"#(0b0b0b|0a0a0a|111111|0d1117)\" with #(a3e635|22c55e|00ffcc|39ff14|ff4d00)",
    "why_long": "The \"hacker/cyber\" counterpart to the cream default; a listed AI cluster.",
@@ -1415,8 +1451,8 @@
    "web": "Dark dev-tool landing with lime accent.",
    "mobile": "Fitness app black + neon-lime everything.",
    "fix": {
-    "accepted": "a deep tinted neutral base, the accent at lower chroma and used once, glow removed.",
-    "forbidden": "inverting to a light theme only.",
+    "accepted": "base and accent taken from the product's references; a dark base only with C7's reason, shown beside a light variant.",
+    "forbidden": "a deep tinted near-black with one warm accent by reflex: that is this skill's own house style (A13).",
     "verify": "4.5:1 text, no halo in the screenshot."
    }
   },
@@ -1633,7 +1669,8 @@
     "accepted": "palette and faces derived from the product's own references (A1), not from \"warm and editorial\".",
     "forbidden": "replacing it with the previous default (purple, Inter).",
     "verify": "template test; the owner picks between variants."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "C9",
@@ -1761,7 +1798,8 @@
     "accepted": "solid ink; emphasis by size, weight or position. One exception: text filled by a *living* effect for one rare moment, chosen with the owner.",
     "forbidden": "a \"subtle\" two-stop gradient.",
     "verify": "scan G2 = 0 outside an exemption."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "G3",
@@ -2110,7 +2148,8 @@
    "fix": {
     "accepted": "delete the eyebrow, or make it a sentence-case section title; uppercase only for real grouped-list headers and short functional labels.",
     "verify": "scan T3 near zero; titles still orient."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "T4",
@@ -2195,14 +2234,15 @@
      "url": "https://www.youtube.com/watch?v=GsLhERuoG1Y"
     }
    ],
-   "not_slop": "A headline whose single emphasised word carries the meaning, used once in the whole site.",
+   "not_slop": "A headline whose single emphasised word carries the meaning, used once in the whole site; or a typographic voice chosen from references for the product (an editorial serif whose italic is part of the brand's type system, used consistently), not one accent word dropped into a sans headline.",
    "web": "H1: \"Build software that feels *human*\".",
    "mobile": "Onboarding title with one italic serif word.",
    "fix": {
     "accepted": "one typographic voice; emphasis from the words themselves.",
     "forbidden": "a highlight marker or gradient on the word instead.",
     "verify": "the headline reads as one sentence."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "T6",
@@ -2505,7 +2545,8 @@
    "fix": {
     "accepted": "one primary action; the product visible in the first viewport; a layout that follows the content (split, left-aligned, product-led).",
     "verify": "first viewport shows what the product is without reading the headline."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "L3",
@@ -2552,7 +2593,8 @@
     "accepted": "fewer, specific claims each shown with the product (a screenshot crop per claim); a plain list; or one lead feature with smaller supporting ones.",
     "forbidden": "four cards, or bento boxes with the same content.",
     "verify": "each claim has proof beside it."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "L4",
@@ -2996,7 +3038,8 @@
    "fix": {
     "accepted": "tint the surface or add an icon; selection is fill plus a check.",
     "verify": "no thick coloured left border on rounded cards."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "K6",
@@ -3160,7 +3203,8 @@
     "accepted": "the project's icon set, one size per context, tinted like the neighbouring text; user-typed emoji stays.",
     "forbidden": "a different icon family from the rest.",
     "verify": "scan I1 only in user content."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "I2",
@@ -3444,7 +3488,8 @@
    "fix": {
     "accepted": "real people with consent, or remove the section.",
     "verify": "scan P3 = 0."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "P4",
@@ -3782,7 +3827,8 @@
    "fix": {
     "accepted": "honour `prefers-reduced-motion` / Reduce Motion with a still or a cross-fade, never nothing.",
     "verify": "toggle the setting, screenshot."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "M7",
@@ -3827,7 +3873,8 @@
    "fix": {
     "accepted": "visible focus rings (`:focus-visible`), pressed states by role, hover only as an extra.",
     "verify": "tab through the page; tap on device."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "W1",
@@ -3874,7 +3921,8 @@
     "accepted": "say what happens, in the product's nouns: \"Send invoices from your phone\", not \"Supercharge your invoicing\".",
     "forbidden": "synonyms of the filler word.",
     "verify": "scan W1 = 0; read the hero aloud."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "W2",
@@ -3920,7 +3968,8 @@
    "fix": {
     "accepted": "a headline only this product could use, concrete and falsifiable.",
     "verify": "swap the product name: it no longer fits."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "W3",
@@ -4012,7 +4061,8 @@
    "fix": {
     "accepted": "real quotes with consent and full attribution, real logos with permission, or delete the section. Never invent.",
     "verify": "every quote and logo traces to a source."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "W5",
@@ -4893,7 +4943,8 @@
    "fix": {
     "accepted": "44 pt / 48 dp targets, feedback by role (rows highlight, buttons dim or scale slightly).",
     "verify": "tap every control on device; accessibility snapshot."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "N6",
@@ -5247,7 +5298,8 @@
    "fix": {
     "accepted": "real numbers with a source and a date, or none.",
     "verify": "every number traces to a source."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "D2",
@@ -5388,7 +5440,8 @@
    "fix": {
     "accepted": "`<button>` / `<a>` (or the platform's pressable with a role and label); icon-only buttons get an accessible name.",
     "verify": "keyboard and screen reader reach and name every control."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "X2",
@@ -5688,7 +5741,8 @@
     "accepted": "Correct physics and end states; or no motion.",
     "verify": "Frame-by-frame review shows no flicker, jump or wrong end frame.",
     "forbidden": "Hiding a glitch with a fade."
-   }
+   },
+   "first_pass": true
   },
   {
    "id": "E8",
@@ -5698,9 +5752,9 @@
    "confidence": "unverified",
    "check": "running app",
    "scan": null,
-   "rule": "Effects pause off-screen and in hidden tabs, cap the pixel ratio (1.5 full-screen), share one renderer, load after the main content and hold frame rate on a mid-range Android.",
+   "rule": "Effects draw nothing when idle or off-screen, cap the pixel ratio (1.5 for full-screen canvases on touch screens), share one renderer, load after the main content, and at 390 px with a 4× CPU throttle cost under 100 ms of main thread per second with no task over 200 ms.",
    "why": "An effect that drains the battery or delays the page costs more than it gives.",
-   "how": "Profile on a mid-range Android: frame rate, GPU time, LCP; count WebGL contexts; scroll the effect off-screen and watch the GPU.",
+   "how": "Chrome DevTools at 390 px, 4× CPU throttle: record 3 s per section at rest and in use (main-thread ms/s, longest task, rAF callbacks per second); count WebGL contexts; scroll the effect off-screen. Then confirm on a mid-range Android.",
    "fixline": "Pause and cap; merge passes into one renderer; ship a still first and mount the effect after LCP.",
    "what": "Pause off-screen and when the tab is hidden; cap the pixel ratio (1.5 for full-screen fields); keep a handful of WebGL contexts per page at most, because browsers drop the oldest past about 16; mount only near the viewport; share one canvas or renderer and merge post-passes (grain, vignette and aberration in one shader). Test on a mid-range Android: fluid simulations, many particles and full-screen blur cost battery. Animate transform and opacity only; never `transition: all`; keep animations interruptible. Don't add a 600 KB 3D library for something CSS can do.",
    "why_long": "Effects are built and judged on a fast desktop.",
@@ -5719,7 +5773,7 @@
    "not_slop": "None.",
    "fix": {
     "accepted": "Pausing, capping, one renderer, deferred mount.",
-    "verify": "The effect holds frame rate on a mid-range Android and stops when off-screen.",
+    "verify": "0 rAF at rest and off-screen; < 100 ms/s main thread per section at 4× throttle on the phone profile; no long task over 200 ms; holds frame rate on a mid-range Android.",
     "forbidden": "Lowering quality until banding returns (E5)."
    }
   },
@@ -5782,6 +5836,192 @@
     "accepted": "Install or rewrite; record the source.",
     "verify": "Every effect's source and licence is known and allows the use.",
     "forbidden": "Pasting and 'changing a few lines'."
+   }
+  },
+  {
+   "id": "E11",
+   "name": "Frame-rate independent",
+   "family": "effects",
+   "severity": "S2",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "reading + running app",
+   "scan": null,
+   "rule": "Every integration step uses the frame's elapsed time, so the effect moves at the same speed at 30, 60 and 120 Hz.",
+   "why": "Effects tuned on a 60 Hz laptop run twice as fast on a 120 Hz phone, or half speed when frames drop.",
+   "how": "Read every rAF loop: does each position, velocity or auto-scroll step multiply by dt? Throttle rAF to 30 Hz and run at 120 Hz: same distance per second?",
+   "fixline": "Integrate with dt (seconds since the last frame, clamped to ~1/20 s); sub-step springs.",
+   "what": "Fixed per-frame steps (`x += 4`, `v *= 0.95`) make motion depend on the display's refresh rate.",
+   "why_long": "Effects tuned on a 60 Hz laptop run twice as fast on a 120 Hz phone, or half speed when frames drop.",
+   "evidence": [
+    {
+     "text": "requestAnimationFrame callbacks run at the display's refresh rate, which may be 60, 90, 120 Hz or more; use the timestamp to compute progress.",
+     "site": "developer.mozilla.org",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+    }
+   ],
+   "not_slop": "A frame-locked animation that is defined by elapsed time already (CSS transitions, the Web Animations API, GSAP).",
+   "fix": {
+    "accepted": "per-frame updates multiplied by a clamped dt; friction as exp(-k·dt).",
+    "verify": "the effect covers the same distance per second at 30 and 120 Hz.",
+    "forbidden": "capping the frame rate to hide the difference."
+   }
+  },
+  {
+   "id": "E12",
+   "name": "Release velocity",
+   "family": "effects",
+   "severity": "S2",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "running app",
+   "scan": null,
+   "rule": "A fling takes its velocity from the last ~80 ms before release; a drag held still and then released never flings.",
+   "why": "Velocity from stale samples throws the content after the finger has already stopped: it feels broken.",
+   "how": "Drag, hold still for 400 ms, release: does anything move? Flick quickly: does it travel in proportion?",
+   "fixline": "One shared helper: keep pointer samples, at release use only those within 80 ms; none means zero velocity.",
+   "what": "Velocity averaged over the whole drag or the last N samples regardless of time.",
+   "why_long": "Velocity from stale samples throws the content after the finger has already stopped: it feels broken.",
+   "evidence": [
+    {
+     "text": "Animate with springs: velocity from the gesture is handed to the spring so motion continues the finger.",
+     "site": "developer.apple.com",
+     "url": "https://developer.apple.com/videos/play/wwdc2023/10158/"
+    },
+    {
+     "text": "touch-action and pointercancel: the browser cancels pointer events when it takes over a gesture.",
+     "site": "developer.mozilla.org",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action"
+    }
+   ],
+   "not_slop": "None.",
+   "fix": {
+    "accepted": "release velocity from a time window ending at release.",
+    "verify": "a held-then-released drag ends with zero motion; a flick travels in proportion to its speed.",
+    "forbidden": "a minimum-distance threshold that hides the stale velocity."
+   },
+   "first_pass": true
+  },
+  {
+   "id": "E13",
+   "name": "Gesture hygiene",
+   "family": "effects",
+   "severity": "S2",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "running app",
+   "scan": null,
+   "rule": "Draggable things track the finger 1:1, set touch-action, handle pointercancel and lost capture, lock to one axis, and rubber-band at the ends.",
+   "why": "A gesture that slides away from the thumb, fights the page scroll or sticks after an interruption feels like a web toy, not an object.",
+   "how": "On a phone: does the thing under the thumb stay under it? Scroll the page vertically across it: does it hijack? Trigger a system gesture mid-drag: does it recover?",
+   "fixline": "Map pointer delta to content movement 1:1 at the point of contact; `touch-action: pan-y` for horizontal carousels; handle pointercancel like pointerup.",
+   "what": "Drags scaled by an arbitrary factor, no touch-action, pointercancel ignored, linear resistance at the ends.",
+   "why_long": "A gesture that slides away from the thumb, fights the page scroll or sticks after an interruption feels like a web toy, not an object.",
+   "evidence": [
+    {
+     "text": "touch-action and pointercancel: the browser cancels pointer events when it takes over a gesture.",
+     "site": "developer.mozilla.org",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action"
+    }
+   ],
+   "not_slop": "A deliberate parallax where the content moves slower than the finger and the design says so.",
+   "fix": {
+    "accepted": "1:1 tracking, touch-action set, pointercancel handled, axis lock, an iOS-style rubber band (d·(1 − 1/(x·0.55/d + 1))).",
+    "verify": "the content under the finger stays under it; vertical page scroll across the gesture still works; an interrupted drag settles.",
+    "forbidden": "disabling page scroll while the effect is on screen."
+   }
+  },
+  {
+   "id": "E14",
+   "name": "Settles",
+   "family": "effects",
+   "severity": "S2",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "running app",
+   "scan": null,
+   "rule": "A fling ends on a snap point through a spring that takes over the release velocity, can be interrupted mid-flight, and coasts like the platform.",
+   "why": "Motion that stops wherever friction leaves it, or jumps to a snap point, looks unfinished.",
+   "how": "Flick and watch the last 300 ms frame by frame: does it land on a rest position? Grab it mid-flight: does it stop under the finger?",
+   "fixline": "Project the target (position + velocity / k), pick the nearest snap point, animate with a critically damped spring from the current velocity.",
+   "what": "Free-coasting galleries that stop off-centre, or a snap that restarts motion from zero velocity.",
+   "why_long": "Motion that stops wherever friction leaves it, or jumps to a snap point, looks unfinished.",
+   "evidence": [
+    {
+     "text": "Animate with springs: velocity from the gesture is handed to the spring so motion continues the finger.",
+     "site": "developer.apple.com",
+     "url": "https://developer.apple.com/videos/play/wwdc2023/10158/"
+    },
+    {
+     "text": "UIScrollView.DecelerationRate.normal: the scroll view's velocity is multiplied by 0.998 every millisecond.",
+     "site": "developer.apple.com",
+     "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate"
+    }
+   ],
+   "not_slop": "Free-scrolling content with no natural rest positions (a long feed).",
+   "fix": {
+    "accepted": "projected snap with a spring and velocity handover; iOS-like friction (≈ 0.998 per ms).",
+    "verify": "every fling lands centred; grabbing mid-flight stops it under the finger.",
+    "forbidden": "a timed ease-out to the snap point that ignores the release speed."
+   }
+  },
+  {
+   "id": "E15",
+   "name": "Idle cost and pausing",
+   "family": "effects",
+   "severity": "S1",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "running app",
+   "scan": null,
+   "rule": "Nothing draws when nothing moves, and nothing moves by itself for more than 5 s beside content unless it can be paused.",
+   "why": "Idle animation drains batteries, heats phones and fails WCAG 2.2.2; an effect that never rests also never shows its content still.",
+   "how": "Leave the page untouched for 5 s with the effect on screen: rAF callbacks per second (DevTools performance) should be 0; is anything still moving, and can it be paused?",
+   "fixline": "Stop the loop at rest and restart it on input; ambient drift stops after ≤ 5 s or on first interaction, or gets a visible pause control.",
+   "what": "Galleries that drift forever, heroes that redraw a still picture 60 times a second.",
+   "why_long": "Idle animation drains batteries, heats phones and fails WCAG 2.2.2; an effect that never rests also never shows its content still.",
+   "evidence": [
+    {
+     "text": "WCAG 2.2.2 Pause, Stop, Hide: moving content that starts automatically and lasts more than five seconds can be paused.",
+     "site": "w3.org",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+    }
+   ],
+   "not_slop": "A short ambient loop the person started themselves, with a visible pause.",
+   "fix": {
+    "accepted": "loop stops at rest; drift limited to 5 s or pausable.",
+    "verify": "0 rAF callbacks after 2 s without input; nothing auto-moves past 5 s without a pause control.",
+    "forbidden": "lowering the frame rate of an endless loop."
+   },
+   "first_pass": true
+  },
+  {
+   "id": "E16",
+   "name": "Live regions for people, not motion",
+   "family": "effects",
+   "severity": "S2",
+   "confidence": "unverified",
+   "calibration": "Added round 7 (9 Dec 2026) from an independent code review of the guide page; not yet voted on by the owner.",
+   "check": "running app",
+   "scan": null,
+   "rule": "Live regions announce only changes the person caused, debounced after motion settles; never idle drift, auto-intros or every passing item.",
+   "why": "A screen reader that speaks every few seconds because a gallery drifts makes the page unusable.",
+   "how": "Turn on VoiceOver or TalkBack (or log aria-live mutations): leave the page idle for 20 s, then fling once. How many announcements?",
+   "fixline": "Update the live region only after a user-driven change settles (≈ 400 ms debounce); keep visible captions in a non-live element during automatic motion.",
+   "what": "aria-live text updated on every frame or every focused item during automatic motion.",
+   "why_long": "A screen reader that speaks every few seconds because a gallery drifts makes the page unusable.",
+   "evidence": [
+    {
+     "text": "Live regions announce changes; use them for important, user-relevant updates, not constant ones.",
+     "site": "developer.mozilla.org",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions"
+    }
+   ],
+   "not_slop": "None.",
+   "fix": {
+    "accepted": "announcements only after user-driven, settled changes.",
+    "verify": "0 announcements while idle; one announcement per user-driven change.",
+    "forbidden": "removing the live region and announcing nothing."
    }
   }
  ]

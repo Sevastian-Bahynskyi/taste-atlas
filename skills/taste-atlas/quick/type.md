@@ -51,7 +51,7 @@ S1 · confirmed · grep + screenshot
 - **Rule:** Headlines speak in one typographic voice; no single italic-serif or recoloured accent word.
 - **Why:** The post-purple fashion: the model simulates "editorial" with one italic word.
 - **Check:** screenshot: one word in the H1 styled differently?
-- **Not a fail:** A headline whose single emphasised word carries the meaning, used once in the whole site.
+- **Not a fail:** A headline whose single emphasised word carries the meaning, used once in the whole site; or a typographic voice chosen from references for the product (an editorial serif whose italic is part of the brand's type system, used consistently), not one accent word dropped into a sans headline.
 - **Fix:** One voice; emphasis from the words themselves. [Full entry](../full/type.md#t5-italic-serif-accent-word)
 
 ### T6 The new default faces
