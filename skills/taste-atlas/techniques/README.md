@@ -7,6 +7,7 @@ Come here last: quality first, then context, then a reference, then a technique 
 ## Files
 
 - [`catalog.md`](catalog.md): every sketch by family, with its feeling, where it fits, where to avoid it, the recipe file and outside links; then techniques with no recipe yet.
+- [`assets.md`](assets.md): where real images, 3D models and video come from, budgets, licences, and pipelines that worked.
 - [`log.md`](log.md): how each sketch was rated by the owner, rounds 1–4, and the slop-or-not calibration. A hint, not a verdict.
 - [`libraries.md`](libraries.md): where to find more, with licence classes (copyable, install only, learn only).
 - `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2); `shaders/*.frag` (45, sharing `_common.glsl`); `css/effects.css`; `js/effects.js` (canvas and DOM); `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).

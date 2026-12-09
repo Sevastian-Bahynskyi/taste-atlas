@@ -27,6 +27,7 @@ Designs from references, never from the category average. Knowledge lives in [`.
 
 ## 4. Build
 
+- Decide where the assets come from before building: [`techniques/assets.md`](../taste-atlas/techniques/assets.md). If the quality depends on an asset you cannot make well, say so with the direction.
 - Build exactly the chosen direction; lose no existing feature or state.
 - Technique last: [`techniques/README.md`](../taste-atlas/techniques/README.md) for recipes and porting, the linked build paths for the rest. Install or write your own code; never paste restricted code (E10).
 - Prefer the platform's own material and controls (H3, N4, N11). Ship a still or CSS version first, then the effect.

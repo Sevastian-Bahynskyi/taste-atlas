@@ -17,6 +17,7 @@ Where to go for which job:
 | One rule's evidence, examples, forbidden fixes | `full/<family>.md` (linked from each quick entry) |
 | What good looks like, with real examples | [`references/README.md`](references/README.md) |
 | How to build an effect (sketches, not references) | [`techniques/README.md`](techniques/README.md) |
+| Where real images, 3D and video come from | [`techniques/assets.md`](techniques/assets.md) |
 | Scan code for tells | `node scripts/scan.mjs <paths>` |
 | How "good" is decided (method) | [`full/taste.md`](full/taste.md#method-how-good-is-decided) |
 
