@@ -25,6 +25,8 @@ What decides whether an effect feels crafted or generated. The patterns below co
 7. **Glow everywhere:** coloured shadows and halos stacked on glass on gradient.
 8. **Banding and muddy middles:** two-stop sRGB blends between far-apart hues.
 9. **Motion that competes with the content:** anything moving fast behind text you're meant to read.
+10. **Filters that overwrite a photo:** gradient maps, posterize, pixel sorting and displacement on hover replace the image's own colour or structure, and read as a filter app. Optical treatments that keep the photo (a chromatic edge, fluted glass, a lens) were liked.
+11. **Blocky or wipe transitions:** pixel dissolves, liquid wipes and radar sweeps read as dated. A burning dissolve with a lit edge reads as crafted.
 
 ## Craft rules
 
