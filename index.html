@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Effects Atlas</title>
-<meta name="description" content="A live gallery of visual effects for web and app UI: auras, grain, glass, dither, particles, fluids, film, type and transitions, with recipes.">
+<title>Taste Atlas: technique sketches</title>
+<meta name="description" content="Technique sketches for visual effects on web and app UI: auras, grain, glass, dither, particles, fluids, film, type and transitions, each with a recipe. Not references.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700;800&family=Barlow+Condensed:ital,wght@1,600;1,800&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
-<link rel="stylesheet" href="skills/effects-atlas/recipes/css/effects.css">
+<link rel="stylesheet" href="skills/taste-atlas/techniques/recipes/css/effects.css">
 <style>
 :root { --bg: #f7f6f4; --surf: #fff; --fg: #18171c; --muted: #66636e; --line: #18171c1a; --display: "Figtree", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0f0f12; --surf: #19191e; --fg: #f1f0f4; --muted: #a7a4b0; --line: #f1f0f422; color-scheme: dark; } }
@@ -37,16 +37,16 @@ section { display: flex; flex-direction: column; gap: 16px; } section > p { colo
 <body>
 <div class="wrap">
   <header>
-    <h1>Effects Atlas</h1>
-    <p class="lede">Live visual effects for web and app UI, each with a recipe: shaders in <code>recipes/shaders</code>, CSS in <code>recipes/css/effects.css</code>, canvas effects in <code>recipes/js/effects.js</code>. The agent skill in <a href="skills/effects-atlas/SKILL.md">skills/effects-atlas</a> uses this catalog to propose options and build them.</p>
+    <h1>Technique sketches</h1>
+    <p class="lede">Technique sketches, not references: working recipes for visual effects on web and app UI. Shaders in <code>recipes/shaders</code>, CSS in <code>recipes/css/effects.css</code>, canvas effects in <code>recipes/js/effects.js</code>. For what good looks like, start from the references in <a href="skills/taste-atlas/references/README.md">taste-atlas</a>; use a sketch here only to build a quality you already chose.</p>
   </header>
   <div id="fx" style="display:flex;flex-direction:column;gap:48px"></div>
 </div>
 <script type="module">
-import { mountShader, textMask, AURA_MOODS, auraUniforms } from "./skills/effects-atlas/recipes/fx-runner.js";
-import { EFFECTS, makeAscii } from "./skills/effects-atlas/recipes/js/effects.js";
+import { mountShader, textMask, AURA_MOODS, auraUniforms } from "./skills/taste-atlas/techniques/recipes/fx-runner.js";
+import { EFFECTS, makeAscii } from "./skills/taste-atlas/techniques/recipes/js/effects.js";
 
-const base = "./skills/effects-atlas/recipes/";
+const base = "./skills/taste-atlas/techniques/recipes/";
 const text = async (p) => (await fetch(base + p)).text();
 const [groups, common] = await Promise.all([fetch(base + "gallery.json").then((r) => r.json()), text("shaders/_common.glsl")]);
 const cache = {};

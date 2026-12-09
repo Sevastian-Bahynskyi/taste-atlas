@@ -1,0 +1,52 @@
+# Techniques
+
+**Technique sketches, not references.** Working, dependency-free recipes for visual effects (light and auras, print textures, glass and optics, film looks, particles, maths patterns, fluids, depth, borders, moving type, transitions, surfaces, image treatments), written for this repository under MIT. They show *how* something can be built. They do not show what good looks like: that is the job of [`../references/`](../references/README.md).
+
+Come here last: quality first, then context, then a reference, then a technique to build it.
+
+## Files
+
+- [`catalog.md`](catalog.md): every sketch by family, with its feeling, where it fits, where to avoid it, the recipe file and outside links; then techniques with no recipe yet.
+- [`log.md`](log.md): how each sketch was rated by the owner, rounds 1–4, and the slop-or-not calibration. A hint, not a verdict.
+- [`libraries.md`](libraries.md): where to find more, with licence classes (copyable, install only, learn only).
+- `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2); `shaders/*.frag` (45, sharing `_common.glsl`); `css/effects.css`; `js/effects.js` (canvas and DOM); `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).
+
+## Proposing an effect
+
+When someone asks for "something fancy", a background, a glow, a premium feel or a shader:
+
+1. **Read the context:** what the screen is for, the brand tone, the platform (web, React Native with Skia, SwiftUI), the stack in `package.json` (CSS only, Tailwind, Motion, GSAP, three.js, Skia, Paper Shaders) and how much traffic is mobile. The project's own taste and brand files win over this folder.
+2. **Find the quality and a reference first** ([`../references/`](../references/README.md)). Then shortlist **2–4 options**, each with: its name and feeling, where it would sit (behind the hero, a card border, one number), how it is built and the recipe file, 1–3 references, and its cost (performance, motion, accessibility).
+3. **Diversity:** options from different families; at least one CSS or SVG only; at most one that needs WebGL or WebGPU; every option has a meaning hook (E1). Never offer only the flashiest one. Say which you would pick and why.
+4. **Preview when it is cheap:** for a background or hero, a quick live page beats a description. Skip it when the person has already chosen or the effect is small.
+
+## Building one
+
+- Start from the recipe; adapt colours, speed and scale to the brand. Prefer the project's stack: CSS first, then SVG or canvas, then a shader through `recipes/fx-runner.js` or a library already installed.
+- Ship a CSS or still poster first and mount the effect after the main content has painted. Don't add a large 3D library for something CSS can do.
+- Licences: install third-party components through their package or CLI, or write your own code from the idea; never paste restricted code (E10, [`libraries.md`](libraries.md)).
+- Check it against the motion and effects rules in [`../RULES.md`](../RULES.md#4-motion-and-effects) (E1 to E10), text contrast at the worst frame (B1) and flashes and pausing (B4), then run the audit's quick check on the result.
+
+A shader recipe in use:
+
+```js
+import { mountShader } from "./recipes/fx-runner.js";
+const common = await (await fetch("recipes/shaders/_common.glsl")).text();
+const body = await (await fetch("recipes/shaders/caustics.frag")).text();
+const fx = mountShader(document.querySelector(".hero"), common + body);
+// fx.dispose() when done
+```
+
+Every recipe pauses off-screen, caps the pixel ratio, shows a still frame under `prefers-reduced-motion` and frees its WebGL context on dispose. At the end of a smooth shader, `col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;` hides banding.
+
+## Porting
+
+- **React:** mount in `useEffect`, dispose in the cleanup.
+- **React Native:** port the `.frag` to a Skia `RuntimeEffect` (SkSL): `half4 main(float2 xy)` replaces `gl_FragCoord`, and y is flipped; drive time with `useClock`.
+- **SwiftUI:** a Metal `[[stitchable]]` shader with `.colorEffect` or `.layerEffect`, and `TimelineView` for time.
+- **Libraries already in the stack** (Paper Shaders, @react-three/postprocessing, Motion): use their component instead of a raw shader.
+
+## Editing this folder
+
+Keep `recipes/gallery.json` in sync when you add a recipe, and check the gallery page shows it without console errors. Record new ratings in `log.md`.
+- [`showcase/`](showcase/README.md): nine original demos rebuilt from the real references, each rated Good by the owner. Worked examples of how a quality is built; read them, never copy them as a reference.

@@ -1,0 +1,16 @@
+.d-type-object { --ink: #efeee9; --sub: #9a9993; --bg: #111214; background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; }
+.d-type-object .gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.d-type-object .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.d-type-object .scroller { z-index: 2; scrollbar-width: none; }
+.d-type-object .scroller::-webkit-scrollbar { display: none; }
+.d-type-object .top { position: absolute; left: 4.5%; top: 26px; right: 380px; z-index: 3; display: flex; gap: 28px; align-items: baseline; pointer-events: none; font: 500 14px/1 "Inter Tight", sans-serif; }
+.d-type-object .top .a { font-weight: 600; }
+.d-type-object .top .b { color: var(--sub); white-space: pre; }
+.d-type-object .foot { position: absolute; left: 4.5%; right: 4%; bottom: 26px; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; pointer-events: none; }
+.d-type-object .foot .a { margin: 0; max-width: 38ch; font: 400 15px/1.45 "Inter Tight", sans-serif; }
+.d-type-object .foot .b { font: 500 13px/1 "Inter Tight", sans-serif; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.d-type-object .seg { position: absolute; top: 18px; right: 20px; z-index: 4; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.d-type-object .seg button { font: 500 12px/1 "Inter Tight", sans-serif; color: var(--ink); background: transparent; border: 0; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.d-type-object .seg button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.d-type-object .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.d-type-object .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

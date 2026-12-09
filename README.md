@@ -1,74 +1,79 @@
-# Effects Atlas
+# Taste Atlas
 
-An agent skill for **Claude Code** and **Codex** that proposes and builds visual effects for web and app UI. It covers gradients, and also:
-- auras and living light, grain, glass and refraction, chromatic aberration;
-- dither, halftone, risograph and ASCII;
-- particles, fluids, film and CRT looks, light along borders;
-- moving type, transitions and image treatments.
+Agent skills for **Claude Code** and **Codex** that choose good design references, audit web and app UI for AI slop and UX faults, and fix them. One structured knowledge base, read in layers, so an agent can tick rules off instead of guessing.
 
-**Live gallery:** https://sevastian-bahynskyi.github.io/effects-atlas/
+## Where to go
 
-The skill doesn't pick one component for you. When you ask for something fancy, it shortlists 2–4 options that fit your brand. Each option comes with the feeling it gives, where it would sit, how it's built, references and its cost. After you choose, it builds the effect from a working recipe.
+| Job | Go to |
+|---|---|
+| Choose a direction and build it | [`skills/taste-design`](skills/taste-design/SKILL.md) |
+| Audit a screen, a site or an app | [`skills/taste-audit`](skills/taste-audit/SKILL.md) |
+| Fix what the audit found | [`skills/taste-fix`](skills/taste-fix/SKILL.md) |
+| Every rule on one page | [`RULES.md`](skills/taste-atlas/RULES.md) |
+| Real references by quality | [`references/`](skills/taste-atlas/references/README.md) |
+| How to build an effect | [`techniques/`](skills/taste-atlas/techniques/README.md) (sketches, not references) |
+| The index the agent reads first | [`skills/taste-atlas`](skills/taste-atlas/SKILL.md) |
 
 ## What's inside
 
 ```
-skills/effects-atlas/
-  SKILL.md          how the agent works: shortlist → (preview) → build → check
-  catalog.md        every effect by family: feeling, fit, build, references, recipe
-  principles.md     what makes an effect look premium or cheap, with sources
-  libraries.md      where to find more: component libraries, shader collections, tools
-  recipes/
-    fx-runner.js    mounts any fragment shader on an element (WebGL2, no dependencies)
-    shaders/        45 fragment shaders sharing _common.glsl
-    css/effects.css CSS-only effects (edge glow, border beam, progressive blur, meteors…)
-    js/effects.js   canvas and DOM effects (dot grid, constellation, flow field, scramble…)
-    gallery.json    the gallery's index
-index.html          the live gallery (open over HTTP)
+skills/
+  taste-atlas/        the knowledge base (and its index, SKILL.md)
+    RULES.md          L0: every rule as an ID and one checkable line
+    quick/            L1: one page per family: rule, why, check, exception, accepted fix
+    full/             L2: everything per ID: evidence and sources, examples, calibration, forbidden fixes
+    references/       curated real sites, apps and OS features, organised by quality, then context
+    techniques/       technique sketches: recipes, catalog, votes log, libraries and licences
+    scripts/scan.mjs  dependency-free scanner for code-detectable tells
+  taste-design/       choose qualities and references, propose directions, build, verify side by side
+  taste-audit/        scan, walk RULES.md, report every ID as fail / ask / pass / n/a
+  taste-fix/          one family per pass, accepted fixes only, verified on screen
+data/                 the source of the generated pages: rules.json (and refs.json, qualities.json)
+scripts/              build.mjs (generate), check-structure.mjs (verify)
+index.html            a live page of the technique sketches (open over HTTP)
 ```
 
+The rules: 12 taste (A), 14 UX laws (H) from Laws of UX, Nielsen Norman Group and the platform guidelines, 5 platform-floor checks (B) from WCAG 2.2, 98 sourced AI-slop tells (C G T L K I P M W U N D X) and 10 motion and effects rules (E). Each carries a severity and a confidence from the owner's blind before/after votes.
+
+Run the scanner on any project: `node skills/taste-atlas/scripts/scan.mjs src/`.
+
 ## Install
+
+The skills read each other's files, so install all four side by side.
 
 **Claude Code** (user-wide):
 
 ```sh
-git clone https://github.com/Sevastian-Bahynskyi/effects-atlas.git ~/.effects-atlas
-ln -s ~/.effects-atlas/skills/effects-atlas ~/.claude/skills/effects-atlas
+git clone https://github.com/Sevastian-Bahynskyi/taste-atlas.git ~/.taste-atlas
+for s in taste-atlas taste-design taste-audit taste-fix; do ln -s ~/.taste-atlas/skills/$s ~/.claude/skills/$s; done
 ```
 
 **Codex:**
 
 ```sh
-git clone https://github.com/Sevastian-Bahynskyi/effects-atlas.git ~/.effects-atlas
-mkdir -p ~/.codex/skills && ln -s ~/.effects-atlas/skills/effects-atlas ~/.codex/skills/effects-atlas
+git clone https://github.com/Sevastian-Bahynskyi/taste-atlas.git ~/.taste-atlas
+mkdir -p ~/.codex/skills && for s in taste-atlas taste-design taste-audit taste-fix; do ln -s ~/.taste-atlas/skills/$s ~/.codex/skills/$s; done
 ```
 
-**One project only:** copy `skills/effects-atlas` into the project's `.claude/skills/` or `.agents/skills/` folder.
+**One project only:** copy the four folders under `skills/` into the project's `.claude/skills/` or `.agents/skills/` folder.
 
-Or use the skills CLI: `npx skills add Sevastian-Bahynskyi/effects-atlas`.
+Or use the skills CLI: `npx skills add Sevastian-Bahynskyi/taste-atlas`.
 
-## Use a recipe directly
+**Upgrading from effects-atlas:** remove the old `effects-atlas`, `slop-detector` and `unslop` links and install the four above. Tell IDs (C1 to X3) are unchanged.
 
-```js
-import { mountShader } from "./recipes/fx-runner.js";
-const common = await (await fetch("recipes/shaders/_common.glsl")).text();
-const body = await (await fetch("recipes/shaders/caustics.frag")).text();
-const fx = mountShader(document.querySelector(".hero"), common + body);
-// fx.dispose() when done
+## Editing
+
+Rules live in `data/rules.json`; the pages under `RULES.md`, `quick/`, `full/` and `references/` are generated. Edit the data, then:
+
+```sh
+node scripts/build.mjs             # regenerate
+node scripts/check-structure.mjs   # every ID in all layers, links, anchors, orphans, size budgets
 ```
-
-Every recipe:
-- pauses off-screen;
-- caps the pixel ratio;
-- shows a still frame under `prefers-reduced-motion`;
-- frees its WebGL context on dispose.
 
 ## Credits
 
-The recipes were written for this repo. Several are modelled on ideas from:
-- [Paper Shaders](https://shaders.paper.design), [React Bits](https://reactbits.dev), [Aceternity UI](https://ui.aceternity.com) and [Magic UI](https://magicui.design);
-- [Shadertoy](https://www.shadertoy.com), [The Book of Shaders](https://thebookofshaders.com) and [Codrops](https://tympanus.net/codrops/).
+The tells cite their sources inline; quotes are short paraphrases. The tell format and several mobile tells build on Expo's `native-slop` notes (MIT), Draftbit's mobile taste skill (MIT), the `unslop` signs by Damir Sokolovsky (CC BY 4.0), Emil Kowalski's animation skills (MIT) and [impeccable](https://github.com/pbakaus/impeccable). The UX laws follow [Laws of UX](https://lawsofux.com) and [Nielsen Norman Group](https://www.nngroup.com); the platform floor follows [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/), the [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) and [Material 3](https://m3.material.io). The method was learned on a 2026 app redesign where an audit-only pass failed and a references-first pass worked.
 
-See `libraries.md` for licences before you copy anything from those sources.
+The technique recipes were written for this repository. Several are modelled on ideas from [Paper Shaders](https://shaders.paper.design), [Magic UI](https://magicui.design), [The Book of Shaders](https://thebookofshaders.com) and other sources listed in [`techniques/libraries.md`](skills/taste-atlas/techniques/libraries.md); check licences there before you copy anything.
 
 MIT licence.

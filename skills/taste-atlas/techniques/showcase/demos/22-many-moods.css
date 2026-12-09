@@ -1,0 +1,46 @@
+.d-many-moods { font-family: "Inter Tight", system-ui, sans-serif; color: #fff; }
+.d-many-moods .field { position: absolute; inset: 0; background: #e2542a; z-index: 0; }
+.d-many-moods .gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; pointer-events: none; }
+.d-many-moods .words { position: absolute; inset: 0; pointer-events: none; }
+.d-many-moods .words.back { z-index: 1; }
+.d-many-moods .words .w span { display: inline-block; }
+.d-many-moods .words .w { position: absolute; left: 0; right: 0; top: 50%; margin-top: -0.56em; text-align: center; white-space: nowrap;
+  font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 82; font-stretch: 82%;
+  letter-spacing: -0.055em; line-height: 1; will-change: transform; }
+.d-many-moods .info { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.d-many-moods .card { position: absolute; left: 40px; bottom: 44px; width: min(330px, 30%); will-change: transform; }
+.d-many-moods .card h3 { margin: 0 0 6px; font: 600 18px/1.2 "Bricolage Grotesque", sans-serif; letter-spacing: -0.01em; }
+.d-many-moods .card p { margin: 0; font: 400 15px/1.45 "Inter Tight", sans-serif; color: var(--sub); text-wrap: pretty; }
+.d-many-moods .card.macro { left: auto; right: 44px; bottom: auto; top: 46%; width: min(300px, 28%); }
+.d-many-moods .card.macro h3 { font-size: 40px; letter-spacing: -0.03em; line-height: 1; margin-bottom: 12px; }
+.d-many-moods .card.pick { left: 40px; bottom: auto; top: 92px; }
+.d-many-moods .card.pick h3 { font-size: 26px; }
+.d-many-moods .scroller { z-index: 5; scrollbar-width: none; }
+.d-many-moods .scroller::-webkit-scrollbar { display: none; }
+.d-many-moods .ui { position: absolute; inset: 0; z-index: 6; pointer-events: none; --ui-ink: #fbf9f6; color: var(--ui-ink); }
+.d-many-moods .brand { position: absolute; left: 40px; top: 26px; font: 700 24px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.04em; transition: color .3s ease-out; }
+.d-many-moods .pager { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: grid; gap: 8px; }
+.d-many-moods .pager i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; transition: opacity .25s ease-out, transform .25s ease-out; }
+.d-many-moods .pager i.on { opacity: 1; transform: scale(1.35); }
+.d-many-moods .seg { position: absolute; top: 18px; right: 20px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,.16); pointer-events: auto; }
+.d-many-moods .ui[data-dark="false"] .seg { background: rgba(0,0,0,.08); }
+.d-many-moods .seg button { font: 500 12px/1 "Inter Tight", sans-serif; color: var(--ui-ink); background: transparent; border: 0; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.d-many-moods .seg button:hover { background: rgba(255,255,255,.14); }
+.d-many-moods .seg button[aria-pressed="true"] { background: #fbf9f6; color: #1b1b1a; }
+.d-many-moods .seg button:focus-visible, .d-many-moods .dock button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.d-many-moods .dock { position: absolute; left: 50%; bottom: 28px; transform: translate(-50%, 16px); display: flex; align-items: center; gap: 18px; padding: 10px 10px 10px 18px;
+  border-radius: 999px; background: #fbf9f6; color: #1b1b1a; box-shadow: 0 10px 30px rgba(0,0,0,.14); opacity: 0; visibility: hidden; pointer-events: auto;
+  transition: opacity .3s ease-out, transform .45s cubic-bezier(.2,.9,.25,1.05), visibility .3s; }
+.d-many-moods .dock.show { opacity: 1; transform: translate(-50%, 0); visibility: visible; }
+.d-many-moods .sw { display: flex; gap: 6px; }
+.d-many-moods .s { display: flex; align-items: center; gap: 0; background: none; border: 0; padding: 4px; border-radius: 999px; cursor: pointer; color: #1b1b1a; font: 500 13px "Inter Tight", sans-serif; transition: background-color .15s ease-out; }
+.d-many-moods .s:hover { background: rgba(0,0,0,.05); }
+.d-many-moods .s i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: box-shadow .2s ease-out; }
+.d-many-moods .s span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .35s cubic-bezier(.2,.8,.2,1), margin .35s; }
+.d-many-moods .s[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 0 0 2px #fbf9f6, 0 0 0 3.5px #1b1b1a; }
+.d-many-moods .s[aria-pressed="true"] span { max-width: 90px; margin: 0 6px 0 10px; }
+.d-many-moods .buy { font: 600 14px/1 "Inter Tight", sans-serif; background: #1b1b1a; color: #fbf9f6; border: 0; border-radius: 999px; padding: 13px 18px; cursor: pointer; white-space: nowrap; transition: background-color .15s ease-out, transform .15s ease-out; }
+.d-many-moods .buy:hover { background: #333230; }
+.d-many-moods .buy:active { transform: scale(.98); }
+.d-many-moods .buy.done { background: #2f6f43; }
+.d-many-moods[data-ctx="picker"] .card:not(.macro):not(.pick) { bottom: 112px; }

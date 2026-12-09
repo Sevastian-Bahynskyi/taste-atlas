@@ -1,0 +1,154 @@
+[
+ {
+  "id": "q-space",
+  "name": "Content moves through space",
+  "one_line": "Scrolling or dragging moves you (the camera) through the content, instead of sliding a flat page past you.",
+  "signals": [
+   "items sit on a 3D path (helix, drum, tunnel, curved wall) and the scroll or drag travels along it",
+   "near items are sharp and large, far ones recede, blur or fade with distance",
+   "the index itself is the place: there is no separate 'gallery page'",
+   "input maps 1:1 to travel, with inertia when you let go"
+  ],
+  "fails_when": "the 3D is decoration around a flat page, travel is on autoplay, items become unreadable at an angle, or the path is abstract (point clouds, voxel fields) rather than carrying real content."
+ },
+ {
+  "id": "q-control-state",
+  "name": "A control explains its state",
+  "one_line": "Every control shows what it is doing, what it did and why it can't: loading, done, failed, disabled, pending, each visible on the control itself.",
+  "signals": [
+   "the button becomes the progress, then the result (spinner to check, hold-fill that rewinds)",
+   "a disabled control says why, in place",
+   "label text morphs between states instead of swapping (Continue to Confirm)",
+   "pending work lives somewhere visible (a spinner that travels to where the task lives)"
+  ],
+  "fails_when": "state changes are announced by a toast far from the control, animation plays without new information, or bounce and overshoot are added to a control that has nothing to explain."
+ },
+ {
+  "id": "q-glass",
+  "name": "Material that behaves like glass",
+  "one_line": "A surface that bends, magnifies and lights what is behind it, so it reads as a real layer floating above content (Apple Liquid Glass is the benchmark).",
+  "signals": [
+   "refraction and edge lensing, not just a blur",
+   "specular highlight that responds to motion or light",
+   "glass reserved for the controls layer floating over content, never for the content itself",
+   "shape morphs fluidly between states (tab pill stretching, buttons merging)"
+  ],
+  "fails_when": "glass is used as a gimmick object (glass blocks, slats, domes over a page), legibility drops on busy backgrounds, or it's a flat backdrop-filter blur sold as glass."
+ },
+ {
+  "id": "q-type-object",
+  "name": "Type set like an object",
+  "one_line": "Words behave like physical, mechanical things: drums that roll, odometers that count, rings that turn, huge letters that the product passes through.",
+  "signals": [
+   "type on a drum, ring, barrel or split-flap with believable perspective",
+   "numbers roll only when the number means something",
+   "giant display words layered behind and in front of a product or scene",
+   "scroll drives the mechanism directly"
+  ],
+  "fails_when": "letters fall, shatter, fold or cast long shadows for spectacle; the mechanism serves no meaning; type is extruded into heavy 3D slabs."
+ },
+ {
+  "id": "q-scroll-playhead",
+  "name": "Scroll is the playhead",
+  "one_line": "The scroll position (and its speed) scrubs a story: scenes, camera cuts, focus and reading pace follow your thumb exactly, and you can scrub backwards.",
+  "signals": [
+   "pinned sections where the scroll scrubs a camera, a frame sequence or a product turn",
+   "velocity shows up as smear, stretch or skew, then settles when you stop",
+   "reading line or rack focus that follows the scroll",
+   "nothing plays on its own that you would want to control"
+  ],
+  "fails_when": "scroll-jacking fights the user, pins last too long with nothing changing, or animation triggers once and can't be reversed."
+ },
+ {
+  "id": "q-real-scene",
+  "name": "A real object or scene you can visit",
+  "one_line": "The page is a crafted place or thing (a diorama, a room, a robot, a landscape) with real materials and light, and its objects are the navigation.",
+  "signals": [
+   "modelled, lit, art-directed assets with real materials (clay, ice, metal, paper)",
+   "objects in the scene are the buttons (click the monitor, the robot, the house)",
+   "light changes (sun sweep, day to night) tell time or state",
+   "camera moves are directed shots, not free orbit"
+  ],
+  "fails_when": "the 3D is abstract (spheres, knots, point clouds, voxels), low-poly by default rather than by choice, or the scene is a backdrop unrelated to the content."
+ },
+ {
+  "id": "q-colourway",
+  "name": "One product, many moods",
+  "one_line": "A single product is restaged in a sequence of colourways or contexts, each with its own full-bleed world, so variety comes from art direction, not from more components.",
+  "signals": [
+   "one section per colour or variant, the whole page retinting with it",
+   "the product (often 3D) stays central while the world around it changes",
+   "macro material close-ups between the wide shots",
+   "a final picker that lets you choose the mood you just saw"
+  ],
+  "fails_when": "colours are just swatches on a card, the product is a flat cutout, or every section uses the same layout with a different hex."
+ },
+ {
+  "id": "q-art-direction",
+  "name": "Art direction carries the page",
+  "one_line": "A strong, specific visual world (photography, painting, illustration, renders) does the work; the UI around it is quiet and the motion serves the imagery.",
+  "signals": [
+   "a commissioned or generated image world with one consistent style",
+   "transitions made from the world's own material (curtains, clouds, paper, light)",
+   "editorial typography with one expressive accent (serif plus script, a single giant word)",
+   "few UI chrome elements on screen"
+  ],
+  "fails_when": "stock imagery, mixed styles, or a generic SaaS layout with a nice picture pasted in."
+ },
+ {
+  "id": "q-continuity",
+  "name": "Nothing teleports",
+  "one_line": "Elements travel between states and screens (shared-element, morph, sheet push) so you always know where something came from and where it went.",
+  "signals": [
+   "a card expands into the next screen, and shrinks back to where it was",
+   "grid to list where every cell travels to its new place",
+   "sheets and menus grow from the thumb or trigger that opened them",
+   "springs that keep the velocity of your flick"
+  ],
+  "fails_when": "cross-fades between unrelated layouts, every element animating at once, or long choreographed transitions that block input."
+ },
+ {
+  "id": "q-sheet-material",
+  "name": "Transitions made of paper and sheets",
+  "one_line": "Pages change like physical sheets: pushed, torn, peeled, turned, wrapped on a roller, with weight and motion blur.",
+  "signals": [
+   "the outgoing page behaves like a material (tears, peels, wraps, turns)",
+   "motion blur or shading sells the speed",
+   "the effect matches the brand's material world (paper brand, print, packaging)"
+  ],
+  "fails_when": "glass slats, accordions or folding brochures that look like a demo, or a transition longer than the content warrants."
+ },
+ {
+  "id": "q-pointer-purpose",
+  "name": "The pointer touches something real",
+  "one_line": "Cursor or finger interaction affects a believable material (dust, water, a lens, a hand) and reveals or explains something, rather than wobbling decoration.",
+  "signals": [
+   "a loupe or lens that reveals more detail where you point",
+   "a material that reacts (dust blows apart, glass cracks, cloth swells) and settles back",
+   "a gesture that is the entry point (draw a zero to begin)"
+  ],
+  "fails_when": "physics for its own sake (Newton's cradles, swinging lamps, loose lists), cursor trails, or magnets on every button."
+ },
+ {
+  "id": "q-light-focus",
+  "name": "Light and focus give depth",
+  "one_line": "Depth comes from photographic tools (rack focus, depth of field, a moving sun, day and night) instead of drop shadows or parallax layers alone.",
+  "signals": [
+   "focus pulls between foreground and background as you scroll or load",
+   "a light source that moves and casts real shadows across a scene",
+   "time of day used as a state (on/off, open/closed, now/then)"
+  ],
+  "fails_when": "the blur hides content you need, it is a static gaussian behind cards, or the depth map is a cheap 2.5D wobble on a flat photo."
+ },
+ {
+  "id": "q-one-signature",
+  "name": "One signature move, everything else quiet",
+  "one_line": "Each great site has one memorable mechanic carried through the whole page; the rest (type, grid, nav) is restrained and precise.",
+  "signals": [
+   "you can describe the site in one phrase (the dust hologram, the free-fall, the drag wall)",
+   "the signature appears in the hero and returns in later sections and states",
+   "navigation and body text are small, calm and consistent"
+  ],
+  "fails_when": "many unrelated effects stacked on one page, every section gets a new trick, or the signature is a template effect (cursor blob, generic gradient mesh)."
+ }
+]
