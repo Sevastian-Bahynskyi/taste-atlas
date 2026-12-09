@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger</title>
+<style>
+/* Near misses: each line looks like a tell to a naive grep but is not one. */
+:root { --bg: #f4f4f2; --ink: #1d1d1b; --accent: #1f6f5c; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; }
+h1 { font-size: 40px; font-weight: 650; letter-spacing: -.01em; }
+.caption { font-size: 12px; letter-spacing: .02em; }
+.layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 48px); }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; transition: background-color .15s ease-out, transform .15s ease-out; }
+button:focus { outline: none; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:active { transform: scale(.98); }
+.i-spin { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.phone-frame .btn { position: absolute; width: 4px; background: linear-gradient(90deg, #3d3c3b, #6a6967); border-radius: 2px; }
+.card { background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.range::-webkit-slider-thumb { background: #fff; border: 2px solid var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.sw i { transition: transform .3s cubic-bezier(.3,1.2,.4,1); }
+.hero { background: linear-gradient(180deg, #f4f4f2, #e9ece6); }
+@media (prefers-reduced-motion: reduce) { .i-spin { animation-duration: 2s; } button { transition: none; } }
+</style>
+</head>
+<body>
+<header><a href="/">Ledger</a><nav><a href="/invoices">Invoices</a><a href="/clients">Clients</a></nav></header>
+<main>
+<h1>Invoices due this week</h1>
+<p>Three invoices are due by Friday 13 March; Nordisk Træ has paid twice late this year.</p>
+<button type="button" aria-busy="true"><span class="i-spin"></span> Sending reminder</button>
+<button type="button">Send 3 reminders</button>
+<ol class="steps"><li>Pick a client</li><li>Pick the invoices</li><li>Review the email</li></ol>
+<p class="caption">Updated 9 Dec from your bank feed, 412 invoices since May.</p>
+<div class="phone-frame"><span class="btn"></span></div>
+<input class="range" type="range" aria-label="Amount">
+</main>
+<footer>Ledger ApS, Aarhus</footer>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+const c = document.getElementById("c");
+const dpr = Math.min(devicePixelRatio, 1.5);
+c.width = c.clientWidth * dpr;
+let raf = 0, visible = false;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(draw); }).observe(c);
+function draw() { raf = visible ? requestAnimationFrame(draw) : 0; }
+document.querySelector(".steps").addEventListener("click", (e) => e.target.closest("li")?.focus());
+</script>
+</body>
+</html>
