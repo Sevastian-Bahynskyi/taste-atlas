@@ -178,7 +178,8 @@ function refEntry(r, quals, here) {
 
 function refsFiles() {
   const rp = join(DATA, "refs.json"), qp = join(DATA, "qualities.json");
-  if (!existsSync(rp) || !existsSync(qp)) return null;
+  if (!existsSync(rp) || !existsSync(qp)) return { [join(ATLAS, "references", "index.md")]: [HEAD, "# Reference index", "",
+    "No references imported yet. The curated atlas lands as `data/refs.json` and `data/qualities.json`; import it with `node scripts/build.mjs --import-refs <dir>`. How to use references: [README.md](README.md).", ""].join("\n") };
   const refs = JSON.parse(readFileSync(rp, "utf8"));
   const qlist = JSON.parse(readFileSync(qp, "utf8"));
   const errs = checkRefs(refs, qlist);
@@ -210,7 +211,7 @@ function refsFiles() {
     "## By quality", "", "| Quality | What it is | References |", "|---|---|---|"];
   for (const q of qlist) {
     const n = refs.filter((r) => r.qualities.includes(q.id)).length;
-    out.push(`| ${link(q.name, `qualities/${q.id}.md`)} | ${esc(q.one_line)} | ${n} |`);
+    out.push(`| ${link(esc(q.name), `qualities/${q.id}.md`)} | ${esc(q.one_line)} | ${n} |`);
   }
   out.push("", "## By context", "");
   const ctx = new Map();
@@ -220,7 +221,7 @@ function refsFiles() {
   }
   out.push("", "## All references", "", "| Reference | Kind | Qualities | Technique |", "|---|---|---|---|");
   for (const r of refs) {
-    out.push(`| ${link(r.title, `qualities/${r.qualities[0]}.md#${slug(r.title)}`)} | ${esc(r.kind)} | ${r.qualities.map((q) => esc(quals.get(q)?.name || q)).join(", ")} | ${esc(r.technique).slice(0, 90)}${(r.technique || "").length > 90 ? "…" : ""} |`);
+    out.push(`| ${link(esc(r.title), `qualities/${r.qualities[0]}.md#${slug(r.title)}`)} | ${esc(r.kind)} | ${r.qualities.map((q) => esc(quals.get(q)?.name || q)).join(", ")} | ${esc(r.technique).slice(0, 90)}${(r.technique || "").length > 90 ? "…" : ""} |`);
   }
   out.push("");
   files[join(dir, "index.md")] = out.join("\n");
@@ -229,7 +230,7 @@ function refsFiles() {
 
 // ---------- main ----------
 export function allFiles() {
-  return { ...rulesFiles(), ...(refsFiles() || {}) };
+  return { ...rulesFiles(), ...refsFiles() };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

@@ -1,179 +1,177 @@
-# Catalog
+# Technique catalog
 
-Every effect, grouped by family. Each has a working recipe in `recipes/`; the live gallery shows them all.
-
-**Signal** shows how the effect fared in side-by-side ratings: ✅ liked, ❌ disliked, · not yet rated. It is a hint, not a rule.
+**Technique sketches, not references.** Every effect with a working recipe in `recipes/`, grouped by family; the gallery page (`index.html` at the repository root) shows them running. Choose a quality and a reference first ([`../references/`](../references/README.md)); come here for a way to build it. How each sketch was rated: [`log.md`](log.md).
 
 ## Light and auras
 
 Fields of light with a shape, drifting noise and moving grain.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Horizon aura**<br>An arc of light low on the screen, drifting, with grain and vignette. | calm, cinematic, alive | hero or dashboard backdrop under one big number | busy pages; behind long text | shader `aura.frag` | [Paper Shaders mesh](https://shaders.paper.design/mesh-gradient), [Inigo Quilez: domain warping](https://iquilezles.org/articles/warp/) | ✅ |
-| **Ring aura**<br>The light closes into a ring with a dark core around a number. | focused, dramatic | a single figure or state (balance, score, status) | more than one per screen | shader `aura.frag` | [Inigo Quilez: domain warping](https://iquilezles.org/articles/warp/) | ✅ |
-| **Ring aura, soft**<br>The same ring in blush and plum. | soft, warm | light-hearted products, wellbeing | corporate tools | shader `aura.frag` | — | ✅ |
-| **Pale aura**<br>A light, warm palette for light themes. | airy, optimistic | light themes, onboarding | dark UIs | shader `aura.frag` | — | ✅ |
-| **Aura that changes mood**<br>Colours and shape morph between states. | responsive, meaningful | state changes (good → warning), paged screens | random colour cycling with no meaning | shader `aura.frag` | — | ✅ |
-| **Heat number on aura**<br>A dark core behind the digits, digits filled with flowing heat colours. | energetic, rewarding | one hero number at a rare moment | body text, repeated labels | shader `heat-number.frag` | [Codrops: WebGL text effects](https://tympanus.net/codrops/tag/text/) | ✅ |
-| **Thermal number**<br>Heat-camera digits that burn in. Tap to replay. | scientific, surprising | reveal of a key stat, data stories | small text | shader `thermal-number.frag` | [Ditther heat-map look](https://ditther.com/) | ✅ |
-| **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) | ✅ |
-| **Two lights meeting**<br>Two coloured lights drift together and flash white. | connection, togetherness | two-party products (pairing, matching, sync) | generic decoration | shader `two-lights.frag` | — | ✅ |
-| **Water caustics**<br>Light on the bottom of a pool. | water, calm, summer | wellness, travel, anything about water | dense UIs | shader `caustics.frag` | original Voronoi caustics; idea: [Inigo Quilez voronoi](https://iquilezles.org/articles/voronoilines/) | ✅ |
-| **Light shafts**<br>God rays from above. | spiritual, dramatic | rarely: a reveal | ambient decoration (reads as cliché) | shader `light-shafts.frag` | [Codrops: god rays](https://tympanus.net/codrops/?s=god+rays) | ❌ |
-| **Aurora curtains**<br>Northern-light curtains with streaks. | night, nature | — | most UIs (reads as stock wallpaper) | shader `aurora-curtains.frag` | [Aceternity aurora background](https://ui.aceternity.com/components/aurora-background) | ❌ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Horizon aura**<br>An arc of light low on the screen, drifting, with grain and vignette. | calm, cinematic, alive | hero or dashboard backdrop under one big number | busy pages; behind long text | shader `aura.frag` | [Paper Shaders mesh](https://shaders.paper.design/mesh-gradient), [Inigo Quilez: domain warping](https://iquilezles.org/articles/warp/) |
+| **Ring aura**<br>The light closes into a ring with a dark core around a number. | focused, dramatic | a single figure or state (balance, score, status) | more than one per screen | shader `aura.frag` | [Inigo Quilez: domain warping](https://iquilezles.org/articles/warp/) |
+| **Ring aura, soft**<br>The same ring in blush and plum. | soft, warm | light-hearted products, wellbeing | corporate tools | shader `aura.frag` | — |
+| **Pale aura**<br>A light, warm palette for light themes. | airy, optimistic | light themes, onboarding | dark UIs | shader `aura.frag` | — |
+| **Aura that changes mood**<br>Colours and shape morph between states. | responsive, meaningful | state changes (good → warning), paged screens | random colour cycling with no meaning | shader `aura.frag` | — |
+| **Heat number on aura**<br>A dark core behind the digits, digits filled with flowing heat colours. | energetic, rewarding | one hero number at a rare moment | body text, repeated labels | shader `heat-number.frag` | [Codrops: WebGL text effects](https://tympanus.net/codrops/tag/text/) |
+| **Thermal number**<br>Heat-camera digits that burn in. Tap to replay. | scientific, surprising | reveal of a key stat, data stories | small text | shader `thermal-number.frag` | [Ditther heat-map look](https://ditther.com/) |
+| **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) |
+| **Two lights meeting**<br>Two coloured lights drift together and flash white. | connection, togetherness | two-party products (pairing, matching, sync) | generic decoration | shader `two-lights.frag` | — |
+| **Water caustics**<br>Light on the bottom of a pool. | water, calm, summer | wellness, travel, anything about water | dense UIs | shader `caustics.frag` | original Voronoi caustics; idea: [Inigo Quilez voronoi](https://iquilezles.org/articles/voronoilines/) |
+| **Light shafts**<br>God rays from above. | spiritual, dramatic | rarely: a reveal | ambient decoration (reads as cliché) | shader `light-shafts.frag` | [Codrops: god rays](https://tympanus.net/codrops/?s=god+rays) |
+| **Aurora curtains**<br>Northern-light curtains with streaks. | night, nature | — | most UIs (reads as stock wallpaper) | shader `aurora-curtains.frag` | [Aceternity aurora background](https://ui.aceternity.com/components/aurora-background) |
 
 ## Print textures
 
 Colour fields turned into dots, dither, ink and letters.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Ordered dither**<br>Two inks with a Bayer pattern. | retro-computer, crafted | editorial, dev tools, playful brands | premium-luxury tone | shader `ordered-dither.frag` | [Paper Shaders dithering](https://shaders.paper.design), [Codrops: ASCII and dithering](https://tympanus.net/codrops/2026/01/04/efecto-building-real-time-ascii-and-dithering-effects-with-webgl-shaders/) | ✅ |
-| **Halftone**<br>Two dot screens at different angles on paper. | print, comic, editorial | magazines, posters, playful heroes | tiny sizes (moiré on scaling) | shader `halftone.frag` | [Paper Shaders halftone dots](https://shaders.paper.design) | ✅ |
-| **Risograph**<br>Two inks out of register, with speckle. | indie, handmade, warm | creative studios, zines, culture | fintech seriousness | shader `risograph.frag` | — | ✅ |
-| **ASCII field**<br>A moving colour field drawn in letters. | hacker, clever | dev tools, AI products, 404 pages | accessibility-critical text | canvas `js/effects.js` | [Codrops: ASCII and dithering](https://tympanus.net/codrops/2026/01/04/efecto-building-real-time-ascii-and-dithering-effects-with-webgl-shaders/), [Ditther](https://ditther.com/) | ✅ |
-| **Pixel mosaic**<br>A drifting gradient in big soft pixels. | game-like, friendly | loading, transitions, playful brands | luxury | shader `pixel-mosaic.frag` | — | ✅ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Ordered dither**<br>Two inks with a Bayer pattern. | retro-computer, crafted | editorial, dev tools, playful brands | premium-luxury tone | shader `ordered-dither.frag` | [Paper Shaders dithering](https://shaders.paper.design), [Codrops: ASCII and dithering](https://tympanus.net/codrops/2026/01/04/efecto-building-real-time-ascii-and-dithering-effects-with-webgl-shaders/) |
+| **Halftone**<br>Two dot screens at different angles on paper. | print, comic, editorial | magazines, posters, playful heroes | tiny sizes (moiré on scaling) | shader `halftone.frag` | [Paper Shaders halftone dots](https://shaders.paper.design) |
+| **Risograph**<br>Two inks out of register, with speckle. | indie, handmade, warm | creative studios, zines, culture | fintech seriousness | shader `risograph.frag` | — |
+| **ASCII field**<br>A moving colour field drawn in letters. | hacker, clever | dev tools, AI products, 404 pages | accessibility-critical text | canvas `js/effects.js` | [Codrops: ASCII and dithering](https://tympanus.net/codrops/2026/01/04/efecto-building-real-time-ascii-and-dithering-effects-with-webgl-shaders/), [Ditther](https://ditther.com/) |
+| **Pixel mosaic**<br>A drifting gradient in big soft pixels. | game-like, friendly | loading, transitions, playful brands | luxury | shader `pixel-mosaic.frag` | — |
 
 ## Glass and optics
 
 Seen through a lens, ribbed glass, a prism or a soap film.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Liquid glass lens**<br>Refraction and colour fringes. Follows the pointer. | optical, premium, tactile | hero toy, magnifier, iOS-26-like accents | over long text | shader `liquid-glass-lens.frag` | [liquidglass](https://github.com/ybouane/liquidglass) | ✅ |
-| **Fluted glass**<br>A field behind ribbed glass. | architectural, calm | hero backgrounds, cards over imagery | small elements | shader `fluted-glass.frag` | [Reshaders fluted glass](https://reshaders.com/effects) | ✅ |
-| **Chromatic edge**<br>Edges split into red, green and blue. | optical, edgy | a logo or icon moment, lens flavour | body text | shader `chromatic-edge.frag` | [Reshaders chromatic aberration](https://reshaders.com/effects) | ✅ |
-| **Iridescent film**<br>Pearl with soap-bubble colours. | pearl, delicate, luxury | beauty, cosmetics, premium cards | large text on top | shader `iridescent-film.frag` | — | ✅ |
-| **Torch**<br>Colour shows only under the pointer. | discovery, intimacy | reveal sections, dark heroes | touch-only flows (needs an idle path) | shader `torch.frag` | [Aceternity spotlight](https://ui.aceternity.com/components) | ✅ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Liquid glass lens**<br>Refraction and colour fringes. Follows the pointer. | optical, premium, tactile | hero toy, magnifier, iOS-26-like accents | over long text | shader `liquid-glass-lens.frag` | [liquidglass](https://github.com/ybouane/liquidglass) |
+| **Fluted glass**<br>A field behind ribbed glass. | architectural, calm | hero backgrounds, cards over imagery | small elements | shader `fluted-glass.frag` | [Reshaders fluted glass](https://reshaders.com/effects) |
+| **Chromatic edge**<br>Edges split into red, green and blue. | optical, edgy | a logo or icon moment, lens flavour | body text | shader `chromatic-edge.frag` | [Reshaders chromatic aberration](https://reshaders.com/effects) |
+| **Iridescent film**<br>Pearl with soap-bubble colours. | pearl, delicate, luxury | beauty, cosmetics, premium cards | large text on top | shader `iridescent-film.frag` | — |
+| **Torch**<br>Colour shows only under the pointer. | discovery, intimacy | reveal sections, dark heroes | touch-only flows (needs an idle path) | shader `torch.frag` | [Aceternity spotlight](https://ui.aceternity.com/components) |
 
 ## Film, screens and lenses
 
 Looks borrowed from cameras and old screens.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Glitch**<br>RGB split and slices that jump for a moment. | digital, tense | error states, music, gaming | calm products; long loops | shader `glitch.frag` | [Codrops glitch effects](https://tympanus.net/codrops/?s=glitch) | ✅ |
-| **CRT screen**<br>Curved glass, scanlines, phosphor glow. | nostalgic, warm tech | retro products, terminals, games | modern minimal brands | shader `crt-screen.frag` | — | · |
-| **VHS tape**<br>Tracking noise, colour bleed, jitter. | nostalgic, lo-fi | music, video, retro campaigns | premium tone | shader `vhs-tape.frag` | — | · |
-| **Light leak**<br>Warm film leaks with halation and heavy grain. | filmic, warm, human | photography, lifestyle, editorial heroes | data UIs | shader `light-leak.frag` | — | · |
-| **Neon sign**<br>Glowing tubes with a slight flicker. | nightlife, signage | bars, events, gaming | soft brands | shader `neon-tube.frag` | — | · |
-| **Anamorphic flare**<br>A blue horizontal streak, like cinema lenses. | cinematic, sci-fi | launches, film, tech heroes | everyday UI | shader `anamorphic-flare.frag` | — | · |
-| **Bokeh**<br>Out-of-focus lights drifting. | festive, dreamy | celebration, photography | productivity | shader `bokeh.frag` | — | · |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Glitch**<br>RGB split and slices that jump for a moment. | digital, tense | error states, music, gaming | calm products; long loops | shader `glitch.frag` | [Codrops glitch effects](https://tympanus.net/codrops/?s=glitch) |
+| **CRT screen**<br>Curved glass, scanlines, phosphor glow. | nostalgic, warm tech | retro products, terminals, games | modern minimal brands | shader `crt-screen.frag` | — |
+| **VHS tape**<br>Tracking noise, colour bleed, jitter. | nostalgic, lo-fi | music, video, retro campaigns | premium tone | shader `vhs-tape.frag` | — |
+| **Light leak**<br>Warm film leaks with halation and heavy grain. | filmic, warm, human | photography, lifestyle, editorial heroes | data UIs | shader `light-leak.frag` | — |
+| **Neon sign**<br>Glowing tubes with a slight flicker. | nightlife, signage | bars, events, gaming | soft brands | shader `neon-tube.frag` | — |
+| **Anamorphic flare**<br>A blue horizontal streak, like cinema lenses. | cinematic, sci-fi | launches, film, tech heroes | everyday UI | shader `anamorphic-flare.frag` | — |
+| **Bokeh**<br>Out-of-focus lights drifting. | festive, dreamy | celebration, photography | productivity | shader `bokeh.frag` | — |
 
 ## Particles
 
 Many small things moving together.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Star warp**<br>Stars streaking out from the centre. | speed, launch | loading, launch moments | ambient backgrounds | shader `star-warp.frag` | — | · |
-| **Dust in light**<br>Floating dust motes catching light, with depth. | quiet, atmospheric | editorial heroes, storytelling | bright themes | shader `dust-motes.frag` | — | · |
-| **Constellation**<br>Drifting points joined by fine lines when close. | network, connection | data, AI, social graphs | overused in 2015-era sites | canvas `js/effects.js` | [particles.js style](https://vincentgarreau.com/particles.js/) | · |
-| **Meteors**<br>Thin streaks falling across a dark card. | launch, energy | dark hero cards | light themes | CSS `css/effects.css` | [Magic UI meteors](https://magicui.design/docs/components/meteors) | · |
-| **Sparkles**<br>Tiny stars that twinkle around a word. | magic, delight | one highlighted word, success | everywhere | CSS `css/effects.css` | [Magic UI sparkles text](https://magicui.design/docs/components/sparkles-text) | ✅ |
-| **Confetti burst**<br>A celebration burst. Tap to fire again. | celebration | success moments only | repeated actions | canvas `js/effects.js` | [canvas-confetti](https://github.com/catdad/canvas-confetti) | ✅ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Star warp**<br>Stars streaking out from the centre. | speed, launch | loading, launch moments | ambient backgrounds | shader `star-warp.frag` | — |
+| **Dust in light**<br>Floating dust motes catching light, with depth. | quiet, atmospheric | editorial heroes, storytelling | bright themes | shader `dust-motes.frag` | — |
+| **Constellation**<br>Drifting points joined by fine lines when close. | network, connection | data, AI, social graphs | overused in 2015-era sites | canvas `js/effects.js` | [particles.js style](https://vincentgarreau.com/particles.js/) |
+| **Meteors**<br>Thin streaks falling across a dark card. | launch, energy | dark hero cards | light themes | CSS `css/effects.css` | [Magic UI meteors](https://magicui.design/docs/components/meteors) |
+| **Sparkles**<br>Tiny stars that twinkle around a word. | magic, delight | one highlighted word, success | everywhere | CSS `css/effects.css` | [Magic UI sparkles text](https://magicui.design/docs/components/sparkles-text) |
+| **Confetti burst**<br>A celebration burst. Tap to fire again. | celebration | success moments only | repeated actions | canvas `js/effects.js` | [canvas-confetti](https://github.com/catdad/canvas-confetti) |
 
 ## Patterns from maths
 
 Noise and geometry turned into images.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Plasma**<br>The classic demo-scene colour field. | retro demo-scene, loud | music, rave, demo pages | most UIs | shader `plasma.frag` | [The Book of Shaders](https://thebookofshaders.com) | ✅ |
-| **Voronoi cells**<br>Moving cells like stained glass or foam. | organic, structural | science, architecture, games | text-heavy pages | shader `voronoi-cells.frag` | [Inigo Quilez: voronoi](https://iquilezles.org/articles/voronoilines/) | ✅ |
-| **Flow field**<br>Thousands of threads following an invisible current. | generative, fluid | creative-coding heroes, data art | small cards | canvas `js/effects.js` | [Tyler Hobbs: flow fields](https://www.tylerxhobbs.com/words/flow-fields) | ✅ |
-| **Topographic lines**<br>Contour lines of a slowly moving landscape. | outdoors, maps, calm | travel, outdoors, maps, editorial | — | shader `topographic.frag` | — | ✅ |
-| **Moiré**<br>Two ring patterns interfering. | op-art, hypnotic | art, experimental | anything readable (vibrates) | shader `moire.frag` | — | ✅ |
-| **Truchet tiles**<br>Random quarter-circles forming endless paths. | geometric, playful | patterns, loading, brand textures | calm products | shader `truchet-tiles.frag` | — | · |
-| **Kaleidoscope**<br>Noise mirrored eight ways. | psychedelic | music, festivals | most UIs | shader `kaleidoscope.frag` | — | · |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Plasma**<br>The classic demo-scene colour field. | retro demo-scene, loud | music, rave, demo pages | most UIs | shader `plasma.frag` | [The Book of Shaders](https://thebookofshaders.com) |
+| **Voronoi cells**<br>Moving cells like stained glass or foam. | organic, structural | science, architecture, games | text-heavy pages | shader `voronoi-cells.frag` | [Inigo Quilez: voronoi](https://iquilezles.org/articles/voronoilines/) |
+| **Flow field**<br>Thousands of threads following an invisible current. | generative, fluid | creative-coding heroes, data art | small cards | canvas `js/effects.js` | [Tyler Hobbs: flow fields](https://www.tylerxhobbs.com/words/flow-fields) |
+| **Topographic lines**<br>Contour lines of a slowly moving landscape. | outdoors, maps, calm | travel, outdoors, maps, editorial | — | shader `topographic.frag` | — |
+| **Moiré**<br>Two ring patterns interfering. | op-art, hypnotic | art, experimental | anything readable (vibrates) | shader `moire.frag` | — |
+| **Truchet tiles**<br>Random quarter-circles forming endless paths. | geometric, playful | patterns, loading, brand textures | calm products | shader `truchet-tiles.frag` | — |
+| **Kaleidoscope**<br>Noise mirrored eight ways. | psychedelic | music, festivals | most UIs | shader `kaleidoscope.frag` | — |
 
 ## Fluids and elements
 
 Smoke, ink, fire, water.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Smoke**<br>Soft white smoke curling on black. | moody, mysterious | dark heroes, fashion, music | bright themes | shader `smoke.frag` | — | ✅ |
-| **Ink in water**<br>Blue and magenta ink spreading on paper-white. | artistic, organic | creative, editorial, beauty | data UIs | shader `ink-in-water.frag` | — | · |
-| **Fire**<br>A flickering flame from layered noise. | heat, danger, energy | gaming, streaks, warnings | calm products | shader `fire.frag` | — | · |
-| **Water ripple**<br>Rings spreading from the pointer. | water, touch feedback | tap feedback, water brands | long-running backgrounds | shader `ripple.frag` | — | · |
-| **Watercolour**<br>Pigment pools with darker dried edges on paper. | handmade, gentle | children, wellness, invitations | tech | shader `watercolor.frag` | — | ✅ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Smoke**<br>Soft white smoke curling on black. | moody, mysterious | dark heroes, fashion, music | bright themes | shader `smoke.frag` | — |
+| **Ink in water**<br>Blue and magenta ink spreading on paper-white. | artistic, organic | creative, editorial, beauty | data UIs | shader `ink-in-water.frag` | — |
+| **Fire**<br>A flickering flame from layered noise. | heat, danger, energy | gaming, streaks, warnings | calm products | shader `fire.frag` | — |
+| **Water ripple**<br>Rings spreading from the pointer. | water, touch feedback | tap feedback, water brands | long-running backgrounds | shader `ripple.frag` | — |
+| **Watercolour**<br>Pigment pools with darker dried edges on paper. | handmade, gentle | children, wellness, invitations | tech | shader `watercolor.frag` | — |
 
 ## Depth and 3D
 
 Space, perspective, rotating forms.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Dot globe**<br>A rotating sphere of dots. | global, connected | presence, maps, SaaS reach | small screens | canvas `js/effects.js` | [cobe (WebGL globe)](https://github.com/shuding/cobe) | · |
-| **Retro grid**<br>Synthwave sun and an endless perspective grid. | 80s synthwave | music, gaming, retro launches | serious products | shader `retro-grid.frag` | [Magic UI retro grid](https://magicui.design/docs/components/retro-grid) | · |
-| **Dot grid that reacts**<br>Dots push away and light up near the pointer. | interactive, technical | dev tools heroes, portfolio | mobile-first (needs idle path) | canvas `js/effects.js` | [React Bits dot grid](https://reactbits.dev) | · |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Dot globe**<br>A rotating sphere of dots. | global, connected | presence, maps, SaaS reach | small screens | canvas `js/effects.js` | [cobe (WebGL globe)](https://github.com/shuding/cobe) |
+| **Retro grid**<br>Synthwave sun and an endless perspective grid. | 80s synthwave | music, gaming, retro launches | serious products | shader `retro-grid.frag` | [Magic UI retro grid](https://magicui.design/docs/components/retro-grid) |
+| **Dot grid that reacts**<br>Dots push away and light up near the pointer. | interactive, technical | dev tools heroes, portfolio | mobile-first (needs idle path) | canvas `js/effects.js` | [React Bits dot grid](https://reactbits.dev) |
 
 ## Lines and borders
 
 Light running along edges and paths.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Border beam**<br>A short beam of light travelling round a card. | precise, premium SaaS | a highlighted card, new features | every card | CSS `css/effects.css` | [Magic UI border beam](https://magicui.design/docs/components/border-beam) | ✅ |
-| **Spotlight cards**<br>Borders and surfaces light up near the pointer. | responsive, polished | feature grids on dark | touch (needs fallback) | canvas `js/effects.js` | [Aceternity card spotlight](https://ui.aceternity.com/components/card-spotlight) | ✅ |
-| **Animated beam**<br>Light travelling along lines that connect things. | systems, integrations | "connects with" diagrams | decoration | CSS `css/effects.css` | [Magic UI animated beam](https://magicui.design/docs/components/animated-beam) | ✅ |
-| **Glowing grid**<br>A faint grid with lights running along its lines. | engineering, blueprint | dev-tool heroes | soft brands | CSS `css/effects.css` | [Vercel-style grid (Setproduct)](https://www.setproduct.com/blog/complete-guide-to-blueprint-grid-design) | ✅ |
-| **Radar sweep**<br>A sweeping beam with fading blips. | searching, scanning | search/loading states | idle decoration | CSS `css/effects.css` | — | ❌ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Border beam**<br>A short beam of light travelling round a card. | precise, premium SaaS | a highlighted card, new features | every card | CSS `css/effects.css` | [Magic UI border beam](https://magicui.design/docs/components/border-beam) |
+| **Spotlight cards**<br>Borders and surfaces light up near the pointer. | responsive, polished | feature grids on dark | touch (needs fallback) | canvas `js/effects.js` | [Aceternity card spotlight](https://ui.aceternity.com/components/card-spotlight) |
+| **Animated beam**<br>Light travelling along lines that connect things. | systems, integrations | "connects with" diagrams | decoration | CSS `css/effects.css` | [Magic UI animated beam](https://magicui.design/docs/components/animated-beam) |
+| **Glowing grid**<br>A faint grid with lights running along its lines. | engineering, blueprint | dev-tool heroes | soft brands | CSS `css/effects.css` | [Vercel-style grid (Setproduct)](https://www.setproduct.com/blog/complete-guide-to-blueprint-grid-design) |
+| **Radar sweep**<br>A sweeping beam with fading blips. | searching, scanning | search/loading states | idle decoration | CSS `css/effects.css` | — |
 
 ## Type in motion
 
 Effects on words.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Text scramble**<br>Letters decode into words. | hacker, reveal | headlines, loading text | body copy | canvas `js/effects.js` | [Magic UI hyper text](https://magicui.design/docs/components/hyper-text) | ✅ |
-| **Split-flap board**<br>An airport board flipping to new words. | travel, mechanical | departures, counters, timers | long text | canvas `js/effects.js` | — | · |
-| **Breathing type**<br>A variable font growing wider and bolder. | expressive, editorial | one hero word | UI labels | CSS `css/effects.css` | [Roboto Flex](https://fonts.google.com/specimen/Roboto+Flex) | ✅ |
-| **Outline reveal**<br>Letters drawn as an outline, then filled. | drawn, elegant | logo or headline reveal | repeating loops | CSS `css/effects.css` | — | ✅ |
-| **Wave text**<br>Letters rising one after another. | playful | short labels | long headlines | CSS `css/effects.css` | [Fancy Components](https://www.fancycomponents.dev) | ✅ |
-| **Hand-drawn boil**<br>A wobbly line, redrawn a few times a second. | hand-drawn, alive | illustrated brands | precise UIs | canvas `js/effects.js` | — | ✅ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Text scramble**<br>Letters decode into words. | hacker, reveal | headlines, loading text | body copy | canvas `js/effects.js` | [Magic UI hyper text](https://magicui.design/docs/components/hyper-text) |
+| **Split-flap board**<br>An airport board flipping to new words. | travel, mechanical | departures, counters, timers | long text | canvas `js/effects.js` | — |
+| **Breathing type**<br>A variable font growing wider and bolder. | expressive, editorial | one hero word | UI labels | CSS `css/effects.css` | [Roboto Flex](https://fonts.google.com/specimen/Roboto+Flex) |
+| **Outline reveal**<br>Letters drawn as an outline, then filled. | drawn, elegant | logo or headline reveal | repeating loops | CSS `css/effects.css` | — |
+| **Wave text**<br>Letters rising one after another. | playful | short labels | long headlines | CSS `css/effects.css` | [Fancy Components](https://www.fancycomponents.dev) |
+| **Hand-drawn boil**<br>A wobbly line, redrawn a few times a second. | hand-drawn, alive | illustrated brands | precise UIs | canvas `js/effects.js` | — |
 
 ## Transitions
 
 Ways one image turns into another.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Burning dissolve**<br>Noise eats one image to reveal the next, with a glowing edge. | dramatic transition | page or image transitions | frequent navigation | shader `burning-dissolve.frag` | — | ✅ |
-| **Pixel dissolve**<br>Blocks switch at random. | digital transition | game-like, retro | premium | shader `pixel-dissolve.frag` | — | ❌ |
-| **Liquid wipe**<br>A wavy, refracting edge sweeps across. | fluid transition | hero image changes, carousels | dense UIs | shader `liquid-wipe.frag` | — | ❌ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Burning dissolve**<br>Noise eats one image to reveal the next, with a glowing edge. | dramatic transition | page or image transitions | frequent navigation | shader `burning-dissolve.frag` | — |
+| **Pixel dissolve**<br>Blocks switch at random. | digital transition | game-like, retro | premium | shader `pixel-dissolve.frag` | — |
+| **Liquid wipe**<br>A wavy, refracting edge sweeps across. | fluid transition | hero image changes, carousels | dense UIs | shader `liquid-wipe.frag` | — |
 
 ## Surfaces
 
 What a card or background is made of.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Frosted glass, done right**<br>Blur, fine noise, a bright top edge, over moving colour. | soft depth | overlays on rich colour or imagery | plain white pages (needs something behind) | CSS `css/effects.css` | [Josh Comeau: backdrop-filter](https://www.joshwcomeau.com/css/backdrop-filter/) | ✅ |
-| **Soft clay**<br>Puffy 3D shapes from inner and outer shadows. | toy-like, friendly | kids, playful apps | serious products | CSS `css/effects.css` | — | ✅ |
-| **Embossed paper**<br>Letters pressed into paper. | tactile, paper | stationery, invitations | dark themes | CSS `css/effects.css` | — | ✅ |
-| **Shimmer loading**<br>A soft light sweeping over placeholders. | loading, polite | skeleton states | decoration | CSS `css/effects.css` | — | ✅ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Frosted glass, done right**<br>Blur, fine noise, a bright top edge, over moving colour. | soft depth | overlays on rich colour or imagery | plain white pages (needs something behind) | CSS `css/effects.css` | [Josh Comeau: backdrop-filter](https://www.joshwcomeau.com/css/backdrop-filter/) |
+| **Soft clay**<br>Puffy 3D shapes from inner and outer shadows. | toy-like, friendly | kids, playful apps | serious products | CSS `css/effects.css` | — |
+| **Embossed paper**<br>Letters pressed into paper. | tactile, paper | stationery, invitations | dark themes | CSS `css/effects.css` | — |
+| **Shimmer loading**<br>A soft light sweeping over placeholders. | loading, polite | skeleton states | decoration | CSS `css/effects.css` | — |
 
 ## Image treatments
 
 Effects applied to a picture.
 
-| Effect | Feeling | Fits | Avoid | Build | References | Signal |
-|---|---|---|---|---|---|---|
-| **Displacement on hover**<br>The picture melts near the pointer. | liquid, interactive | portfolio images, galleries | product photos that must stay exact | shader `displacement-hover.frag` | [Codrops hover effects](https://tympanus.net/codrops/?s=hover+effect) | ❌ |
-| **Gradient map**<br>A grey image recoloured with two colours (duotone). | editorial, branded photos | unifying mixed photography | skin tones that must stay natural | shader `gradient-map.frag` | — | ❌ |
-| **Pixel sorting**<br>Bright pixels dragged into streaks. | glitch-art, edgy | music, art | calm | shader `pixel-sort.frag` | — | ❌ |
-| **Posterize**<br>Colour flattened into a few bands. | graphic, flat | posters, illustration-like heroes | photography | shader `posterize.frag` | — | ❌ |
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Displacement on hover**<br>The picture melts near the pointer. | liquid, interactive | portfolio images, galleries | product photos that must stay exact | shader `displacement-hover.frag` | [Codrops hover effects](https://tympanus.net/codrops/?s=hover+effect) |
+| **Gradient map**<br>A grey image recoloured with two colours (duotone). | editorial, branded photos | unifying mixed photography | skin tones that must stay natural | shader `gradient-map.frag` | — |
+| **Pixel sorting**<br>Bright pixels dragged into streaks. | glitch-art, edgy | music, art | calm | shader `pixel-sort.frag` | — |
+| **Posterize**<br>Colour flattened into a few bands. | graphic, flat | posters, illustration-like heroes | photography | shader `posterize.frag` | — |
 
 ---
 
-# More effects: references, no recipe yet
+# More techniques: no recipe yet
 
-These effects have no recipe here yet. Build them from the references, keeping licences in mind ([`libraries.md`](libraries.md)). Write your own code from the idea.
+These techniques have no recipe here yet. Build them from the linked docs and demos, keeping licences in mind ([`libraries.md`](libraries.md)); write your own code from the idea (E10).
 
-**Signal:** ★ is close to effects that rated well (living light, grain, print, optics). ⚠ is close to effects that rated poorly.
+**Hint:** ★ is close to techniques that rated well (living light, grain, print, optics). ⚠ is close to techniques that rated poorly.
 
 ## Film and camera
 
