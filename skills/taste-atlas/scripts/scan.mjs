@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Slop scanner: finds code-detectable tells from ../tells.md. No dependencies (Node 18+).
+// Slop scanner: finds code-detectable tells listed in ../RULES.md (details in ../quick/). No dependencies (Node 18+).
 // Usage: node scan.mjs <path ...> [--json] [--only G1,W1] [--max 8]
-// Every hit is a candidate, not a verdict: confirm it on screen and check the tell's "Not slop" line.
+// Every hit is a candidate, not a verdict: confirm it on screen and read the rule's "Not a fail" line in ../quick/.
+// W9 (leftovers) reports under U3; D1 (invented numbers) reports under W4.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 
@@ -11,7 +12,7 @@ const COPY = [...CODE, ".md", ".mdx", ".json", ".yml", ".yaml", ".strings", ".xm
 const STYLE = [".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".astro", ".html", ".css", ".scss", ".less"];
 const RN = [".tsx", ".jsx", ".ts", ".js"];
 
-// id, name, default severity, regex, file types. Keep ids in sync with tells.md.
+// id, name, scanner severity, regex, file types. Ids are rule ids in data/rules.json; check-structure verifies them.
 const RULES = [
   ["C1", "Default AI palette", "S2", /\b(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration|accent)-(?:indigo|violet|purple)-(?:400|500|600|700)\b|#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a855f7|9333ea|a78bfa)\b/i, STYLE],
   ["C2", "Framework default colours", "S3", /#(?:3b82f6|2563eb|ef4444|f59e0b|10b981|22c55e|0ea5e9|f43f5e|64748b|94a3b8)\b/i, STYLE],
@@ -83,7 +84,7 @@ for (const f of files) {
 const order = { S1: 0, S2: 1, S3: 2 };
 const out = [...hits.values()].sort((a, b) => order[a.severity] - order[b.severity] || b.count - a.count);
 if (json) { console.log(JSON.stringify({ scanned: files.length, findings: out }, null, 1)); process.exit(0); }
-console.log(`slop scan: ${files.length} files, ${out.length} tells with candidates (confirm each on screen; see tells.md)\n`);
+console.log(`slop scan: ${files.length} files, ${out.length} tells with candidates (confirm each on screen; rules in RULES.md, checks and exceptions in quick/)\n`);
 for (const h of out) {
   console.log(`${h.severity} ${h.id} ${h.name}: ${h.count}`);
   for (const p of h.places.slice(0, MAX)) console.log(`   ${p.file}:${p.line}  ${p.text}`);
