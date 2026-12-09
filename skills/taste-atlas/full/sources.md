@@ -1,6 +1,6 @@
 # Sources
 
-Everything the tells in [`tells.md`](tells.md) cite, grouped by kind. Collected December 2026. Instagram, TikTok, Reddit and X were not reachable without a login, so short-form evidence comes from YouTube designer videos and Reddit from a published analysis of 3,033 comments.
+Every source the rules cite, grouped by kind; each full entry also cites its sources inline. The slop-tell research was collected in December 2026. Instagram, TikTok, Reddit and X were not reachable without a login, so short-form evidence comes from YouTube designer videos and Reddit from a published analysis of 3,033 comments. Back to [RULES.md](../RULES.md).
 
 ## Reels / short-form and talk videos (YouTube substitutes)
 - https://www.youtube.com/watch?v=DLzzhG1ORm8 - Flux Academy, "Why All AI Generated Designs Look The Same": blue/purple gradients, left-border cards, emoji everywhere, Inter/system font, "clean but forgettable".
@@ -92,3 +92,19 @@ Everything the tells in [`tells.md`](tells.md) cite, grouped by kind. Collected 
 ## Exact file URLs behind the repo bullets (cited in tells.json)
 - https://github.com/pbakaus/impeccable/blob/main/skill/reference/craft-floor.md , .../new-work.md , .../ios.md , .../android.md , .../operate.md , .../typeset.md , and https://github.com/pbakaus/impeccable/blob/main/README.md
 - https://developer.apple.com/design/human-interface-guidelines/onboarding
+
+## Laws, platform guidelines and standards (UX laws, platform floor, taste, motion and effects)
+
+- https://lawsofux.com - Laws of UX (Jon Yablonski): Fitts, Hick, Jakob, Miller, chunking, Doherty, peak-end, Tesler, Postel, aesthetic-usability, goal-gradient, serial position, von Restorff, proximity, common region.
+- https://www.nngroup.com/articles/ten-usability-heuristics/ - Nielsen Norman Group: the ten usability heuristics; plus articles on Fitts's law, chunking, response times, peak-end, aesthetic-usability, progressive disclosure, recognition and recall, working memory, progress indicators, skeleton screens, slips, confirmation dialogs, error messages, user control and freedom, visual hierarchy, form design and Jakob's law ("the end of web design").
+- https://developer.apple.com/design/human-interface-guidelines - Apple Human Interface Guidelines: accessibility (44×44 pt default, 28×28 pt minimum), layout and safe areas, motion, materials and Liquid Glass, tab bars, typography, colour, loading, onboarding, writing, entering data.
+- https://developer.apple.com/documentation/technologyoverviews/liquid-glass - Apple: Liquid Glass, the system material for the control and navigation layer.
+- https://m3.material.io - Material 3: navigation bar, motion, accessible design.
+- https://www.w3.org/WAI/WCAG22/Understanding/ - WCAG 2.2: contrast (1.4.3), non-text contrast (1.4.11), use of colour (1.4.1), reflow (1.4.10), resize text (1.4.4), pause, stop, hide (2.2.2), three flashes (2.3.1), animation from interactions (2.3.3), focus visible (2.4.7), focus not obscured (2.4.11), target size (2.5.8, 2.5.5), error identification and suggestion (3.3.1, 3.3.3), name, role, value (4.1.2).
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion - MDN: reduced motion; also reduced transparency and `env()` safe-area insets.
+- https://web.dev/articles/accessible-tap-targets - web.dev: tap target size and spacing.
+- https://www.refactoringui.com/ - Refactoring UI: hierarchy by size, spacing systems, depth from light.
+- https://vercel.com/design/guidelines - Vercel Web Interface Guidelines: depth, states, motion properties.
+- https://github.com/pbakaus/impeccable - impeccable: anti-pattern lists and craft floor for agent-built UI.
+- https://github.com/anthropics/skills - Anthropic skills, including frontend-design: "avoid generic AI aesthetics".
+
