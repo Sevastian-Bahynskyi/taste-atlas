@@ -83,7 +83,7 @@ S2 · contested: check with the owner · grep · scan `K3` · [quick](../quick/c
 
 ### K4 Border, shadow and tint on one card
 
-S2 · confirmed · grep · [quick](../quick/components.md#k4-border-shadow-and-tint-on-one-card)
+S2 · confirmed · grep · scan `K4` · [quick](../quick/components.md#k4-border-shadow-and-tint-on-one-card)
 
 **Calibration.** Slop-or-not pair 6: the owner preferred the version without it.
 
@@ -155,7 +155,7 @@ S2 · grep + screenshot · [quick](../quick/components.md#k6-buttons-that-dont-a
 
 ### K7 Announcement pill above the headline
 
-S2 · confirmed · grep · [quick](../quick/components.md#k7-announcement-pill-above-the-headline)
+S2 · confirmed · grep · scan `K7` · [quick](../quick/components.md#k7-announcement-pill-above-the-headline)
 
 **Calibration.** Slop-or-not pair 1: the owner preferred the version without it.
 

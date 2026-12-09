@@ -6,7 +6,7 @@ Invented numbers, raw formats, missing authorship, uniform grids. One home per I
 
 ### D1 Round numbers nobody measured
 
-S1 · confirmed · grep · scan `W4` · [quick](../quick/data.md#d1-round-numbers-nobody-measured)
+S1 · confirmed · grep · scan `D1` · [quick](../quick/data.md#d1-round-numbers-nobody-measured)
 
 **Calibration.** Slop-or-not pair 5: the owner preferred the version without it (pair 18: both versions rated good).
 

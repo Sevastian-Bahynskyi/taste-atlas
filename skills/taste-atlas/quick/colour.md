@@ -26,7 +26,7 @@ S2 · grep + screenshot · scan `C2`
 
 ### C3 Near-black with a neon accent
 
-S2 · contested: check with the owner · grep + screenshot
+S2 · contested: check with the owner · grep + screenshot · scan `C3`
 
 - **Rule:** No near-black page with one neon accent and glowing edges, unless that is the brand's identity.
 - **Why:** The "hacker/cyber" counterpart to the cream default; a listed AI cluster.
@@ -76,7 +76,7 @@ S2 · grep + screenshot
 
 ### C8 The tasteful default: cream, serif, terracotta
 
-S1 · confirmed · grep + screenshot
+S1 · confirmed · grep + screenshot · scan `C8`
 
 - **Rule:** Cream page, thin serif, terracotta accent and an italic word appear only when the brand chose them from references.
 - **Why:** After people banned purple/Inter, models and design skills converged on a new default; Claude-style cream/orange now reads as AI.

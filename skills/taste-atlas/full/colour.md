@@ -54,7 +54,7 @@ S2 · grep + screenshot · scan `C2` · [quick](../quick/colour.md#c2-framework-
 
 ### C3 Near-black with a neon accent
 
-S2 · contested: check with the owner · grep + screenshot · [quick](../quick/colour.md#c3-near-black-with-a-neon-accent)
+S2 · contested: check with the owner · grep + screenshot · scan `C3` · [quick](../quick/colour.md#c3-near-black-with-a-neon-accent)
 
 **Calibration.** Slop-or-not pair 7: the owner preferred the near-black page with a neon accent (a developer-tool scene). The owner noted that the examples were crude, which made them hard to judge. Context-dependent: check with the owner.
 
@@ -171,7 +171,7 @@ S2 · grep + screenshot · [quick](../quick/colour.md#c7-always-dark-grey-body)
 
 ### C8 The tasteful default: cream, serif, terracotta
 
-S1 · confirmed · grep + screenshot · [quick](../quick/colour.md#c8-the-tasteful-default-cream-serif-terracotta)
+S1 · confirmed · grep + screenshot · scan `C8` · [quick](../quick/colour.md#c8-the-tasteful-default-cream-serif-terracotta)
 
 **Calibration.** Slop-or-not pair 8: the owner preferred the version without it and added: 'Claude now generates such thing very often'.
 

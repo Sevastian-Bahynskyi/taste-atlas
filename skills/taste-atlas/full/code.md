@@ -6,7 +6,7 @@ Semantics, transitions, finishing metadata. One home per ID: everything known ab
 
 ### X1 Div buttons
 
-S1 · grep · [quick](../quick/code.md#x1-div-buttons)
+S1 · grep · scan `X1` · [quick](../quick/code.md#x1-div-buttons)
 
 **Tell.** Controls built from divs with onClick: no keyboard focus, no roles, icon-only buttons with no label, dialogs without Escape/focus trap.
 
@@ -29,7 +29,7 @@ S1 · grep · [quick](../quick/code.md#x1-div-buttons)
 
 ### X2 transition: all, animated layout
 
-S3 · grep · [quick](../quick/code.md#x2-transition-all-animated-layout)
+S3 · grep · scan `X2` · [quick](../quick/code.md#x2-transition-all-animated-layout)
 
 **Tell.** transition: all / transition-all and animating width/height/top/left instead of transform/opacity.
 

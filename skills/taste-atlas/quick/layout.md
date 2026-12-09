@@ -26,7 +26,7 @@ S1 · confirmed · grep + screenshot
 
 ### L3 Three equal feature cards
 
-S1 · confirmed · grep + screenshot
+S1 · confirmed · grep + screenshot · scan `L3`
 
 - **Rule:** No row of three identical icon, title and two-line cards.
 - **Why:** The most reproduced layout in landing-page training data.
@@ -56,7 +56,7 @@ S2 · grep + screenshot
 
 ### L6 Hero metric opener
 
-S2 · confirmed · grep + screenshot
+S2 · confirmed · grep + screenshot · scan `D1`
 
 - **Rule:** No big-number-and-stats opener unless one measured figure is the point.
 - **Why:** The named default treatment for hero sections.

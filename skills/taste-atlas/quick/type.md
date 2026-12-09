@@ -46,7 +46,7 @@ S2 · grep + screenshot
 
 ### T5 Italic serif accent word
 
-S1 · confirmed · grep + screenshot
+S1 · confirmed · grep + screenshot · scan `T5`
 
 - **Rule:** Headlines speak in one typographic voice; no single italic-serif or recoloured accent word.
 - **Why:** The post-purple fashion: the model simulates "editorial" with one italic word.
@@ -56,7 +56,7 @@ S1 · confirmed · grep + screenshot
 
 ### T6 The new default faces
 
-S2 · grep
+S2 · grep · scan `T6`
 
 - **Rule:** A trend face (Space Grotesk, Instrument, Geist, Fraunces and the rest of the list) is used only with a stated product reason.
 - **Why:** Once Inter was banned the model drifted to the next most-shown faces from Google Fonts examples.
@@ -66,7 +66,7 @@ S2 · grep
 
 ### T7 Numbered sections that aren't steps
 
-S2 · grep
+S2 · grep · scan `T7`
 
 - **Rule:** Numbers like 01 / 02 / 03 appear only where order carries meaning.
 - **Why:** Models use numbers to fake structure and "editorial" feel.
@@ -96,7 +96,7 @@ S2 · grep
 
 ### T10 Micro type
 
-S2 · grep
+S2 · grep · scan `T10`
 
 - **Rule:** No text under 12 px on the web or 11 pt on iOS.
 - **Why:** Model uses tiny uppercase labels as decoration.

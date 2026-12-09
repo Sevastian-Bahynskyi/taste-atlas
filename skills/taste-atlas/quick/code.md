@@ -6,7 +6,7 @@ Semantics, transitions, finishing metadata. Each rule: the check line, why, how 
 
 ### X1 Div buttons
 
-S1 · grep
+S1 · grep · scan `X1`
 
 - **Rule:** Every control is a real button or link (or platform pressable) with a role, an accessible name and keyboard access (WCAG 4.1.2).
 - **Why:** Generators optimise for visual output.
@@ -15,7 +15,7 @@ S1 · grep
 
 ### X2 transition: all, animated layout
 
-S3 · grep
+S3 · grep · scan `X2`
 
 - **Rule:** Transitions name their properties and animate transform and opacity, not layout.
 - **Why:** Lazy CSS default.

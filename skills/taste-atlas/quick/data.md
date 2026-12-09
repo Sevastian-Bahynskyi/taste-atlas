@@ -6,7 +6,7 @@ Invented numbers, raw formats, missing authorship, uniform grids. Each rule: the
 
 ### D1 Round numbers nobody measured
 
-S1 · confirmed · grep · scan `W4`
+S1 · confirmed · grep · scan `D1`
 
 - **Rule:** Every number shown has a source and a date.
 - **Why:** Models invent plausible metrics.

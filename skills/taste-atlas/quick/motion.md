@@ -56,7 +56,7 @@ S2 · grep + screenshot · scan `M5`
 
 ### M6 Ignores reduced motion
 
-S2 · grep
+S2 · grep · scan `M6`
 
 - **Rule:** Every animation honours reduced motion with a still or a cross-fade, never nothing (WCAG 2.3.3, Apple HIG).
 - **Why:** Quality floor ignored.
@@ -65,7 +65,7 @@ S2 · grep
 
 ### M7 No pressed or focus state
 
-S1 · grep
+S1 · grep · scan `M7`
 
 - **Rule:** Every control shows hover, pressed and visible focus states; `outline: none` always has a replacement (WCAG 2.4.7).
 - **Why:** Models stop at default rest state.

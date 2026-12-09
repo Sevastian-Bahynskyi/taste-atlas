@@ -102,7 +102,7 @@ S2 · grep + screenshot · [quick](../quick/type.md#t4-flat-hierarchy-default-sc
 
 ### T5 Italic serif accent word
 
-S1 · confirmed · grep + screenshot · [quick](../quick/type.md#t5-italic-serif-accent-word)
+S1 · confirmed · grep + screenshot · scan `T5` · [quick](../quick/type.md#t5-italic-serif-accent-word)
 
 **Calibration.** Slop-or-not pair 8: the owner preferred the version without it.
 
@@ -128,7 +128,7 @@ S1 · confirmed · grep + screenshot · [quick](../quick/type.md#t5-italic-serif
 
 ### T6 The new default faces
 
-S2 · grep · [quick](../quick/type.md#t6-the-new-default-faces)
+S2 · grep · scan `T6` · [quick](../quick/type.md#t6-the-new-default-faces)
 
 **Tell.** The new default faces: Space Grotesk, Instrument Serif/Sans, Geist, Syne, Fraunces, DM Sans, Plus Jakarta Sans, Outfit, Playfair, Newsreader.
 
@@ -151,7 +151,7 @@ S2 · grep · [quick](../quick/type.md#t6-the-new-default-faces)
 
 ### T7 Numbered sections that aren't steps
 
-S2 · grep · [quick](../quick/type.md#t7-numbered-sections-that-arent-steps)
+S2 · grep · scan `T7` · [quick](../quick/type.md#t7-numbered-sections-that-arent-steps)
 
 **Tell.** Numbered markers 01 / 02 / 03 on sections or steps where order carries no information.
 
@@ -220,7 +220,7 @@ S2 · grep · [quick](../quick/type.md#t9-caps-and-title-case-everywhere)
 
 ### T10 Micro type
 
-S2 · grep · [quick](../quick/type.md#t10-micro-type)
+S2 · grep · scan `T10` · [quick](../quick/type.md#t10-micro-type)
 
 **Tell.** Labels set at 10-11px (or 9-10pt on mobile) to look refined.
 

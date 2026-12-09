@@ -107,7 +107,7 @@ S1 · confirmed · grep · scan `W4` · [quick](../quick/copy.md#w4-fake-testimo
 
 ### W5 Generic CTA labels
 
-S2 · grep · [quick](../quick/copy.md#w5-generic-cta-labels)
+S2 · grep · scan `W5` · [quick](../quick/copy.md#w5-generic-cta-labels)
 
 **Tell.** CTAs like "Get Started", "Learn More", "Get started ->", "Submit", "Continue".
 
@@ -199,7 +199,7 @@ S2 · grep + screenshot · [quick](../quick/copy.md#w8-leading-with-ai)
 
 ### W9 Leftovers
 
-S1 · grep · scan `U3` · [quick](../quick/copy.md#w9-leftovers)
+S1 · grep · scan `W9` · [quick](../quick/copy.md#w9-leftovers)
 
 **Tell.** Lorem ipsum, TODO text, "Your text here", default favicon, 2024 copyright, broken/# links.
 

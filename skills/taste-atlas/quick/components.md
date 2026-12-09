@@ -36,7 +36,7 @@ S2 · contested: check with the owner · grep · scan `K3`
 
 ### K4 Border, shadow and tint on one card
 
-S2 · confirmed · grep
+S2 · confirmed · grep · scan `K4`
 
 - **Rule:** Each surface uses one elevation cue: a surface step, a hairline or one soft shadow, not all three.
 - **Why:** Defaults stack; nobody picks one.
@@ -66,7 +66,7 @@ S2 · grep + screenshot
 
 ### K7 Announcement pill above the headline
 
-S2 · confirmed · grep
+S2 · confirmed · grep · scan `K7`
 
 - **Rule:** No announcement pill above the headline unless the news is real and current.
 - **Why:** Used as a visual stack in templates.

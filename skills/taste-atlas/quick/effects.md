@@ -74,7 +74,7 @@ S2 · confirmed · running app
 
 ### E8 Performance budget
 
-S2 · running app
+S2 · running app · scan `E8`
 
 - **Rule:** Effects draw nothing when idle or off-screen, cap the pixel ratio (1.5 for full-screen canvases on touch screens), share one renderer, load after the main content, and at 390 px with a 4× CPU throttle cost under 100 ms of main thread per second with no task over 200 ms.
 - **Why:** An effect that drains the battery or delays the page costs more than it gives.

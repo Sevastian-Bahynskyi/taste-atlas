@@ -18,7 +18,7 @@ Where to go for which job:
 | What good looks like, with real examples | [`references/README.md`](references/README.md) |
 | How to build an effect (sketches, not references) | [`techniques/README.md`](techniques/README.md) |
 | Where real images, 3D and video come from | [`techniques/assets.md`](techniques/assets.md) |
-| Scan code for tells | `node scripts/scan.mjs <paths>` |
+| Scan code for tells (leads only; what it can't see) | `node scripts/scan.mjs <paths>`, see [`scripts/README.md`](scripts/README.md) |
 | How "good" is decided (method) | [`full/taste.md`](full/taste.md#method-how-good-is-decided) |
 
 ## How the layers work

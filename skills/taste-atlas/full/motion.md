@@ -122,7 +122,7 @@ S2 · grep + screenshot · scan `M5` · [quick](../quick/motion.md#m5-gimmick-mo
 
 ### M6 Ignores reduced motion
 
-S2 · grep · [quick](../quick/motion.md#m6-ignores-reduced-motion)
+S2 · grep · scan `M6` · [quick](../quick/motion.md#m6-ignores-reduced-motion)
 
 **Tell.** Animations without prefers-reduced-motion / Reduce Motion handling.
 
@@ -147,7 +147,7 @@ S2 · grep · [quick](../quick/motion.md#m6-ignores-reduced-motion)
 
 ### M7 No pressed or focus state
 
-S1 · grep · [quick](../quick/motion.md#m7-no-pressed-or-focus-state)
+S1 · grep · scan `M7` · [quick](../quick/motion.md#m7-no-pressed-or-focus-state)
 
 **Tell.** Buttons and links with no hover/active/pressed/focus state, or `outline: none` with no replacement.
 

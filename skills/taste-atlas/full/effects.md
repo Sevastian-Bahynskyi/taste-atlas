@@ -136,7 +136,7 @@ S2 · confirmed · running app · [quick](../quick/effects.md#e7-believable-and-
 
 ### E8 Performance budget
 
-S2 · running app · [quick](../quick/effects.md#e8-performance-budget)
+S2 · running app · scan `E8` · [quick](../quick/effects.md#e8-performance-budget)
 
 **Rule.** Pause off-screen and when the tab is hidden; cap the pixel ratio (1.5 for full-screen fields); keep a handful of WebGL contexts per page at most, because browsers drop the oldest past about 16; mount only near the viewport; share one canvas or renderer and merge post-passes (grain, vignette and aberration in one shader). Test on a mid-range Android: fluid simulations, many particles and full-screen blur cost battery. Animate transform and opacity only; never `transition: all`; keep animations interruptible. Don't add a 600 KB 3D library for something CSS can do.
 

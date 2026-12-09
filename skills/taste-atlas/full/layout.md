@@ -55,7 +55,7 @@ S1 · confirmed · grep + screenshot · [quick](../quick/layout.md#l2-centred-he
 
 ### L3 Three equal feature cards
 
-S1 · confirmed · grep + screenshot · [quick](../quick/layout.md#l3-three-equal-feature-cards)
+S1 · confirmed · grep + screenshot · scan `L3` · [quick](../quick/layout.md#l3-three-equal-feature-cards)
 
 **Calibration.** Slop-or-not pair 2: the owner preferred the version without it.
 
@@ -128,7 +128,7 @@ S2 · grep + screenshot · [quick](../quick/layout.md#l5-same-padding-and-height
 
 ### L6 Hero metric opener
 
-S2 · confirmed · grep + screenshot · [quick](../quick/layout.md#l6-hero-metric-opener)
+S2 · confirmed · grep + screenshot · scan `D1` · [quick](../quick/layout.md#l6-hero-metric-opener)
 
 **Calibration.** Slop-or-not pair 5: the owner preferred the version without it.
 

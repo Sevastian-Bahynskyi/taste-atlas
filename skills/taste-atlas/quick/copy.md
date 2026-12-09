@@ -45,7 +45,7 @@ S1 · confirmed · grep · scan `W4`
 
 ### W5 Generic CTA labels
 
-S2 · grep
+S2 · grep · scan `W5`
 
 - **Rule:** Each button says what happens ('Start a 14-day trial'), not 'Get started' or 'Learn more'.
 - **Why:** Safe label with no commitment to the outcome.
@@ -84,7 +84,7 @@ S2 · grep + screenshot
 
 ### W9 Leftovers
 
-S1 · grep · scan `U3`
+S1 · grep · scan `W9`
 
 - **Rule:** No lorem ipsum, TODOs, placeholder text, `#` links, default favicon or stale year.
 - **Why:** Left over scaffolding.
