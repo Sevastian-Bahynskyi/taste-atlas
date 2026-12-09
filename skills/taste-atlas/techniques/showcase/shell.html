@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>/* Fonts never block the first paint. */
+window.__fontsReady = new Promise((done) => { const l = document.createElement("link"); l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght,SOFT@9..144,200..900,0..100&family=Inter+Tight:wght@300..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Space+Grotesk:wght@300..700&family=Archivo:wdth,wght@62..125,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap";
+  l.onload = () => document.fonts.ready.then(done); l.onerror = done; setTimeout(done, 2500); document.head.append(l); });</script>
+<style>
+:root { --rail: 272px; --bg: #0b0b0c; --surf: #141416; --line: #26262a; --fg: #ecebe8; --muted: #8d8b86; --good: #49a275; --bad: #c45a48; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 13px/1.45 Geist, system-ui, -apple-system, sans-serif; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); overflow: hidden; }
+.rail { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: #0e0e10; }
+.rail header { padding: 18px 18px 12px; }
+.rail h1 { font: 600 15px/1.2 Geist, system-ui, sans-serif; margin: 0; letter-spacing: -0.01em; }
+.rail .sub { color: var(--muted); margin: 4px 0 0; font-size: 12px; }
+.list { flex: 1; overflow: auto; padding: 4px 8px 8px; }
+.group { color: var(--muted); font: 500 10.5px/1 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; padding: 14px 10px 6px; }
+.item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; color: var(--fg); font: inherit; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.item:hover { background: #18181b; }
+.item[aria-current="true"] { background: #1f1f23; }
+.item .dot { width: 7px; height: 7px; border-radius: 50%; background: #333; }
+.item .dot.good { background: var(--good); } .item .dot.bad { background: var(--bad); }
+.info { border-top: 1px solid var(--line); padding: 14px 18px 16px; display: grid; gap: 10px; }
+.info h2 { font: 600 14px/1.25 Geist, system-ui, sans-serif; margin: 0; }
+.info p { margin: 0; color: #c9c7c1; }
+.info .k { color: var(--muted); font: 500 10.5px/1.2 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+.info .refs span { display: block; color: #c9c7c1; }
+.info .refs code { font: 400 11px "Geist Mono", ui-monospace, monospace; color: var(--muted); user-select: all; }
+.vote { display: flex; gap: 6px; }
+.vote button { flex: 1; font: 500 12px Geist, system-ui, sans-serif; color: var(--fg); background: var(--surf); border: 1px solid var(--line); border-radius: 8px; padding: 8px; cursor: pointer; }
+.vote button[aria-pressed="true"][data-v="good"] { background: #173a28; border-color: var(--good); }
+.vote button[aria-pressed="true"][data-v="bad"] { background: #3d1c17; border-color: var(--bad); }
+.info textarea { width: 100%; min-height: 54px; resize: vertical; background: var(--surf); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+.keys { color: var(--muted); font-size: 11px; }
+main { position: relative; min-width: 0; min-height: 0; }
+#stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.err { position: absolute; left: 16px; bottom: 16px; z-index: 50; max-width: 60%; background: #3d1c17; border: 1px solid var(--bad); color: #ffd9d2; padding: 10px 12px; border-radius: 8px; font: 12px "Geist Mono", ui-monospace, monospace; white-space: pre-wrap; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 500 12px "Geist Mono", ui-monospace, monospace; }
+@media (max-width: 900px) { :root { --rail: 0px; } .rail { display: none; } }
+</style>
+<style>
+/*__DEMO_CSS__*/
+</style>
+</head>
+<body>
+<aside class="rail">
+  <header><h1 id="ptitle"></h1><p class="sub" id="psub"></p></header>
+  <nav class="list" id="list" aria-label="Demos"></nav>
+  <section class="info" id="info" aria-live="polite"></section>
+</aside>
+<main><div id="stage"></div></main>
+<script>window.PAGE = /*__META__*/{}; window.DEMOS = [];</script>
+<script>
+/*__DEMOS__*/
+</script>
+<script>
+(async () => {
+  "use strict";
+  window.__page?.dispose?.();
+  const pageAC = new AbortController(), PS = pageAC.signal;
+  const PAGE = window.PAGE, DEMOS = window.DEMOS;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = null, disposed = false;
+  window.__page = { dispose() { disposed = true; pageAC.abort(); current?.stop(); } };
+
+  // ---------- libraries (exact versions) ----------
+  const GS = "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/";
+  const PLUG = ["ScrollTrigger", "SplitText", "Flip", "Draggable", "InertiaPlugin", "Observer", "CustomEase", "MorphSVGPlugin", "DrawSVGPlugin", "ScrambleTextPlugin", "MotionPathPlugin"];
+  const loadScript = (src) => new Promise((res, rej) => {
+    const prev = document.querySelector(`script[data-lib="${src}"]`);
+    if (prev) { prev.dataset.ok ? res() : prev.addEventListener("load", res, { once: true }); return; }
+    const s = document.createElement("script"); s.src = src; s.dataset.lib = src; s.crossOrigin = "anonymous";
+    s.onload = () => { s.dataset.ok = "1"; res(); }; s.onerror = () => rej(new Error("failed to load " + src)); document.head.append(s);
+  });
+  async function loadLibs(names = []) {
+    const want = names.filter((n) => n !== "three");
+    if (want.length && !window.gsap) await loadScript(GS + "gsap.min.js");
+    const plugins = want.filter((n) => PLUG.includes(n));
+    await Promise.all(plugins.map((n) => window[n] ? null : loadScript(GS + n + ".min.js")));
+    if (window.gsap && plugins.length) gsap.registerPlugin(...plugins.map((n) => window[n]).filter(Boolean));
+    if (names.includes("three") && !window.THREE) window.THREE = await import("three");
+  }
+
+  // ---------- votes ----------
+  let state = {};
+  try { const saved = await window.vibe?.load?.(); if (saved && typeof saved === "object") state = JSON.parse(JSON.stringify(saved)); } catch (e) {}
+  if (disposed) return;
+  const save = () => { try { window.vibe?.save?.(state); } catch (e) {} };
+
+  // ---------- rail ----------
+  $("#ptitle").textContent = PAGE.title || "Demos";
+  $("#psub").textContent = PAGE.sub || "";
+  const list = $("#list");
+  const groups = [...new Set(DEMOS.map((d) => d.group || ""))];
+  list.innerHTML = groups.map((g) => `${g ? `<div class="group">${esc(g)}</div>` : ""}` + DEMOS.filter((d) => (d.group || "") === g).map((d) =>
+    `<button class="item" data-id="${esc(d.id)}"><span>${esc(d.title)}</span><i class="dot"></i></button>`).join("")).join("");
+  const paintDots = () => list.querySelectorAll(".item").forEach((b) => { const v = state[b.dataset.id]?.v; b.querySelector(".dot").className = "dot" + (v ? " " + v : ""); });
+  paintDots();
+  list.addEventListener("click", (e) => { const b = e.target.closest(".item"); if (b) show(b.dataset.id); }, { signal: PS });
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("textarea,input")) return;
+    const i = DEMOS.findIndex((d) => d.id === current?.id);
+    if (e.key === "j" || e.key === "ArrowDown" && e.altKey) show(DEMOS[Math.min(DEMOS.length - 1, i + 1)].id);
+    if (e.key === "k" || e.key === "ArrowUp" && e.altKey) show(DEMOS[Math.max(0, i - 1)].id);
+  }, { signal: PS });
+
+  function renderInfo(d) {
+    const s = state[d.id] || {};
+    $("#info").innerHTML = `
+      <h2>${esc(d.title)}</h2>
+      ${d.idea ? `<p>${esc(d.idea)}</p>` : ""}
+      ${d.contexts?.length ? `<div><div class="k">Also works for</div><p>${esc(d.contexts.join(" · "))}</p></div>` : ""}
+      ${d.refs?.length ? `<div class="refs"><div class="k">Reference</div>${d.refs.map((r) => `<span>${esc(r.name)} <code>${esc(r.url)}</code></span>`).join("")}</div>` : ""}
+      ${d.tech ? `<div><div class="k">Built with</div><p>${esc(d.tech)}</p></div>` : ""}
+      <div class="vote"><button data-v="good" aria-pressed="${s.v === "good"}">Good</button><button data-v="bad" aria-pressed="${s.v === "bad"}">Bad</button></div>
+      <textarea placeholder="Note (optional)">${esc(s.note || "")}</textarea>
+      <div class="keys">J / K: next / previous demo</div>`;
+    const info = $("#info");
+    info.querySelectorAll(".vote button").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.v; state[d.id] = { ...(state[d.id] || {}), v: state[d.id]?.v === v ? undefined : v };
+      save(); paintDots(); renderInfo(d);
+    }));
+    info.querySelector("textarea").addEventListener("input", (e) => { state[d.id] = { ...(state[d.id] || {}), note: e.target.value }; save(); });
+  }
+
+  // ---------- demo lifecycle: one live at a time ----------
+  const stage = $("#stage");
+  async function show(id) {
+    const d = DEMOS.find((x) => x.id === id) || DEMOS[0];
+    if (!d || current?.id === d.id) return;
+    current?.stop();
+    list.querySelectorAll(".item").forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === d.id)));
+    renderInfo(d);
+    state._last = d.id; save();
+    const ac = new AbortController(), disposers = [], gl = [];
+    let stopped = false, raf = 0;
+    const host = document.createElement("div");
+    host.className = "demo d-" + d.id; host.style.cssText = "position:absolute;inset:0;overflow:hidden";
+    stage.replaceChildren(host);
+    const ctl = current = { id: d.id, stop() {
+      if (stopped) return; stopped = true; cancelAnimationFrame(raf); ac.abort();
+      if (window.ScrollTrigger) ScrollTrigger.getAll().forEach((t) => t.kill());
+      if (window.gsap) gsap.globalTimeline.clear();
+      for (const f of disposers.splice(0).reverse()) { try { f(); } catch (e) { console.error(e); } }
+      for (const r of gl.splice(0)) { try { r.dispose?.(); r.forceContextLoss?.(); } catch (e) {} }
+      host.remove();
+    } };
+    const loops = new Set();
+    const tick = (t) => { if (stopped) return; raf = requestAnimationFrame(tick); if (document.hidden) return; for (const f of loops) f(t / 1000); };
+    const api = {
+      stage: host, reduced, signal: ac.signal,
+      size: () => ({ w: host.clientWidth, h: host.clientHeight }),
+      on: (target, type, fn, opts = {}) => target.addEventListener(type, fn, { ...opts, signal: ac.signal }),
+      onDispose: (fn) => disposers.push(fn),
+      loop(fn) { loops.add(fn); if (!raf) raf = requestAnimationFrame(tick); return () => loops.delete(fn); },
+      onResize(fn) { const ro = new ResizeObserver(() => fn(api.size())); ro.observe(host); disposers.push(() => ro.disconnect()); },
+      gl(renderer) { gl.push(renderer); return renderer; },
+      // A scroll container filling the stage. Content goes in .content; returns {el, content}.
+      scroller(className = "") { const el = document.createElement("div"); el.className = "scroller " + className;
+        el.style.cssText = "position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain";
+        const content = document.createElement("div"); content.className = "content"; el.append(content); host.append(el); return { el, content }; },
+      three: async () => { await loadLibs(["three"]); return window.THREE; },
+      addon: (path) => import("three/addons/" + path),
+      libs: (names) => loadLibs(names),
+    };
+    host.innerHTML = '<div class="loading">loading</div>';
+    try {
+      await loadLibs(d.libs || []); await window.__fontsReady;
+      if (stopped) return;
+      host.replaceChildren();
+      const r = await d.mount(host, api);
+      if (typeof r === "function") disposers.push(r);
+    } catch (e) {
+      console.error("[" + d.id + "]", e);
+      const box = document.createElement("div"); box.className = "err"; box.textContent = d.id + ": " + (e?.message || e); stage.append(box);
+    }
+  }
+  window.__page.show = show;
+  window.__page.current = () => current?.id;
+  const start = new URLSearchParams(location.search).get("demo") || state._last || DEMOS[0]?.id;
+  if (DEMOS.length) show(start);
+})();
+</script>
+</body>
+</html>

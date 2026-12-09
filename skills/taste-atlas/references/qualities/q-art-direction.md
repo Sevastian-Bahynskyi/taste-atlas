@@ -97,6 +97,5 @@ Also: [Transitions made of paper and sheets](q-sheet-material.md), [Type set lik
 - [Immersive Garden: plaster relief home](q-real-scene.md#immersive-garden-plaster-relief-home): studio or portfolio home; luxury brand storytelling; museum or gallery
 - [Daylight: a page lit by sunlight](q-light-focus.md#daylight-a-page-lit-by-sunlight): calm-tech or wellbeing product; reading / journaling app landing; outdoor or travel brand
 - [Getty: Tracing Art, a painting's life on a timeline](q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): data or archive storytelling; product history / changelog; museum, gallery or heritage
-- [Montfort: descending through cloud](q-space.md#montfort-descending-through-cloud): corporate or holding-company home; B2B or industrial brand; annual report
 - [Ridgeline: real terrain, built by Claude through the Webflow MCP](q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): outdoor, travel or sports brand; route or delivery tracking; data journalism with geography
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): energy, home or utility service; subscription pricing told as a story; real-estate or hospitality at a specific hour

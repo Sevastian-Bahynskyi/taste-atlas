@@ -24,6 +24,5 @@ None yet.
 - [Outpace Studios: work on a curved wall](q-space.md#outpace-studios-work-on-a-curved-wall): portfolio or case-study index; app store / template gallery; product feature carousel
 - [Apple AirPods Pro 3 page](q-scroll-playhead.md#apple-airpods-pro-3-page): hardware product page; app feature tour; annual report / big numbers
 - [Flighty: flight state you read at a glance](q-control-state.md#flighty-flight-state-you-read-at-a-glance): delivery / ride / order tracking; long-running jobs (exports, uploads, builds); booking and travel
-- [Obys Grids S03: a course site that is its own lesson](q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson): course or education landing; design system documentation; onboarding that teaches by showing
 - [Ponpon Mania: an interactive comic as a homepage](q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage): kids, games or entertainment; consumer app with a mascot; onboarding / empty states with characters
 - [Phantom: an infinite wall of work you drag](q-space.md#phantom-an-infinite-wall-of-work-you-drag): portfolio or agency index; photo or asset library; moodboard / inspiration board

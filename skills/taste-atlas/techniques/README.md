@@ -49,3 +49,4 @@ Every recipe pauses off-screen, caps the pixel ratio, shows a still frame under 
 ## Editing this folder
 
 Keep `recipes/gallery.json` in sync when you add a recipe, and check the gallery page shows it without console errors. Record new ratings in `log.md`.
+- [`showcase/`](showcase/README.md): nine original demos rebuilt from the real references, each rated Good by the owner. Worked examples of how a quality is built; read them, never copy them as a reference.

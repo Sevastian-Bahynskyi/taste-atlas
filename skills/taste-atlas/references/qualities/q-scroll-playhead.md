@@ -22,7 +22,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [A real object or scene you can visit](q-real-scene.md), [One product, many moods](q-colourway.md)
 
-- **Why it is good:** A parody product (a cork coaster 'powered by AI') shot like a flagship launch: the coaster turns under the scroll with believable cork texture and light, a sculpted hand catches it, and big confident headlines land between turns. Every scene is one object, one line of copy, one move. The joke works because the craft is completely sincere. Awwwards Site of the Month, Apr 2026.
+- **Why it is good:** A parody product (a cork coaster 'powered by AI') shot like a flagship launch: the coaster turns under the scroll with believable cork texture and light, a sculpted hand catches it, and big confident headlines land between turns. Every scene is one object, one line of copy, one move. The joke works because the craft is completely sincere. Awwwards Site of the Month, Apr 2026. The owner: "extremely well designed, there is a lot we can learn from".
 - **Contexts:** single-product launch; hardware or accessory page; feature-by-feature product tour; April-fools / brand campaign; app onboarding with a hero object
 - **Not for:** Catalogues with many SKUs; pages without one hero object.
 - **Dial:** Subtle: one product turn pinned under a headline. Loud: hand interaction, glowing edge effects, chapter-by-chapter camera.

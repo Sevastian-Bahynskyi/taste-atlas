@@ -24,7 +24,7 @@ Also: [A control explains its state](q-control-state.md)
 
 - **Why it is good:** The web's closest match to a native iOS sheet: it follows your finger 1:1, the page behind scales back and rounds like iOS, it dampens as you drag past the top, snaps to points, and a flick dismisses based on velocity, not only distance. It is invisible craft: you only notice it when other web drawers feel wrong.
 - **Contexts:** mobile web sheets and pickers; filters and sort on a shop; share / action menus; desktop side panels; PWA navigation
-- **Not for:** Primary page content or long forms that need full screen.
+- **Not for:** Primary page content or long forms that need full screen. The owner sees it as a phone pattern first; on desktop prefer an inspector or a dialog.
 - **Dial:** Subtle: a plain bottom sheet with correct drag and velocity. Loud: snap points, scaled background, nested sheets.
 - **Technique:** Pointer drag maps to translateY; release velocity decides dismiss or snap; rubber-band past bounds; background wrapper scales and rounds while open; focus trap and escape via Radix Dialog.
 - **Needs:** None; the quality is in physics and the scaled underlay.

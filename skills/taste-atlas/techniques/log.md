@@ -282,3 +282,24 @@ Round 4 totals: 112 good, 48 bad, 2 without a vote.
 ## Round 4: slop or not
 
 Twenty before/after pairs of crude invented screens tested the tells. The owner agreed with the detector on 11 of 20 pairs (1, 2, 4, 5, 6, 8, 9, 14, 16, 17, 20). They preferred the flagged "before" in pairs 7 (C3, G5, T8), 11 (N7, P2, W6), 12 (N10, K3), 13 (N2, G5) and 19 (N12); rated both versions good in 10, 15 and 18, and both bad in 3. Page note: "In general example were very primitive and poor so it was hard to fully evaluate." On pair 8 (cream, serif, terracotta): "Just claude now generates such thing very often." These votes set each rule's confidence in `data/rules.json`; no rule was deleted.
+
+## Round 5: real references and rebuilt demos (9 Dec 2026)
+
+References: the owner rated all 34 curated references; 32 Good, 2 Bad (Mont-Fort; Obys Grids: "idea is good, but I don't like the style"). The 32 are in `data/refs.json`; the two are removed. Owner notes were folded into the entries (Active Theory: heavy on ordinary laptops; Vaul: a phone pattern first; Oryzo and Why Zero: singled out as exceptional).
+
+Showcase demos (`techniques/showcase/`):
+
+| Id | Quality | Vote | Note |
+|---|---|---|---|
+| control-state | A control explains its state | good | |
+| glass | Material that behaves like glass | good | |
+| continuity | Nothing teleports | good | |
+| live-status | A control explains its state | good | |
+| sheets | Sheets and drawers | good | |
+| taken-apart | Scroll is the playhead | good | |
+| many-moods | One product, many moods | good | |
+| type-object | Type set like an object | good | |
+| work-in-orbit | Content moves through space | good | |
+| dust | The pointer touches something real | bad | "the idea is good, the implementation is bad" (not kept) |
+
+Lesson: execution rebuilt from a real reference and judged side by side scored 9/10, against roughly 60 % for round 4's tiles built from descriptions.

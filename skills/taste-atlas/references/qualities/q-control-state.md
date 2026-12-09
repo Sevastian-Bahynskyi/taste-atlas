@@ -81,6 +81,5 @@ Also: [Nothing teleports](q-continuity.md)
 - [Why Zero: draw a zero to begin](q-pointer-purpose.md#why-zero-draw-a-zero-to-begin): campaign or manifesto site; onboarding gate or unlock moment; education / recruitment storytelling
 - [Apple Liquid Glass (iOS 26 onward)](q-glass.md#apple-liquid-glass-ios-26-onward): mobile tab bar and toolbar; media player controls over artwork; segmented control or slider thumb
 - [Vaul: a drawer that behaves like iOS](q-continuity.md#vaul-a-drawer-that-behaves-like-ios): mobile web sheets and pickers; filters and sort on a shop; share / action menus
-- [Obys Grids S03: a course site that is its own lesson](q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson): course or education landing; design system documentation; onboarding that teaches by showing
 - [Anime.js: a mechanical engine as the homepage](q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage): developer tool or API landing; product anatomy / how it works; settings with a live preview
 - [Terminal Industries: a movie-trailer homepage for yard software](q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software): B2B / industrial SaaS; logistics or mobility; ROI or pricing calculator

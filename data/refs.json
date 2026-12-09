@@ -197,7 +197,7 @@
    "q-real-scene",
    "q-control-state"
   ],
-  "why_good": "The entry is a gesture: a huge green 3D hand follows your pointer and you must draw a zero; a ring fills as you trace, so the control explains its own progress. An accepted stroke seeds a frost shader that spreads from the stroke centre. The marble-and-frost backdrop and sculpted hand look like art direction, not a tech demo. Awwwards Site of the Month, Sep 2026.",
+  "why_good": "The entry is a gesture: a huge green 3D hand follows your pointer and you must draw a zero; a ring fills as you trace, so the control explains its own progress. An accepted stroke seeds a frost shader that spreads from the stroke centre. The marble-and-frost backdrop and sculpted hand look like art direction, not a tech demo. Awwwards Site of the Month, Sep 2026. The owner singled it out: the glass shards, the storytelling and the composition are all exceptional.",
   "contexts": [
    "campaign or manifesto site",
    "onboarding gate or unlock moment",
@@ -401,7 +401,7 @@
    "q-real-scene",
    "q-colourway"
   ],
-  "why_good": "A parody product (a cork coaster 'powered by AI') shot like a flagship launch: the coaster turns under the scroll with believable cork texture and light, a sculpted hand catches it, and big confident headlines land between turns. Every scene is one object, one line of copy, one move. The joke works because the craft is completely sincere. Awwwards Site of the Month, Apr 2026.",
+  "why_good": "A parody product (a cork coaster 'powered by AI') shot like a flagship launch: the coaster turns under the scroll with believable cork texture and light, a sculpted hand catches it, and big confident headlines land between turns. Every scene is one object, one line of copy, one move. The joke works because the craft is completely sincere. Awwwards Site of the Month, Apr 2026. The owner: \"extremely well designed, there is a lot we can learn from\".",
   "contexts": [
    "single-product launch",
    "hardware or accessory page",
@@ -779,7 +779,7 @@
    "desktop side panels",
    "PWA navigation"
   ],
-  "not_for": "Primary page content or long forms that need full screen.",
+  "not_for": "Primary page content or long forms that need full screen. The owner sees it as a phone pattern first; on desktop prefer an inspector or a dialog.",
   "dial": "Subtle: a plain bottom sheet with correct drag and velocity. Loud: snap points, scaled background, nested sheets.",
   "technique": "Pointer drag maps to translateY; release velocity decides dismiss or snap; rubber-band past bounds; background wrapper scales and rounds while open; focus trap and escape via Radix Dialog.",
   "build_path": [
@@ -1006,58 +1006,6 @@
   "checked": "2026-12-09"
  },
  {
-  "id": "obys-grids",
-  "title": "Obys Grids S03: a course site that is its own lesson",
-  "url": "https://grids03.obys.agency/",
-  "kind": "site",
-  "by": "Obys",
-  "built_with": {
-   "stack": [
-    "not disclosed"
-   ],
-   "claude": null,
-   "evidence": [
-    "https://www.awwwards.com/websites/sites_of_the_month/"
-   ]
-  },
-  "qualities": [
-   "q-type-object",
-   "q-control-state",
-   "q-one-signature"
-  ],
-  "why_good": "A design course about grids where the page demonstrates each lesson as you scroll: columns slide in and the giant caption says '4-COLUMN GRID', gutters close and it says '10 PX GUTTER', black bars rearrange into the next composition. Huge grotesk type is used as structure, the lesson list is a precise table with timecodes, photography is black and white. Awwwards Site of the Month, Nov 2026.",
-  "contexts": [
-   "course or education landing",
-   "design system documentation",
-   "onboarding that teaches by showing",
-   "annual report / data story",
-   "settings that preview their effect"
-  ],
-  "not_for": "Warm consumer brands; anything that needs colour and softness.",
-  "dial": "Subtle: a single diagram that redraws as you scroll with a caption. Loud: the entire page re-gridding between chapters.",
-  "technique": "Pinned sections where scroll progress drives CSS grid column widths, gutters and bar positions (FLIP between layouts); oversized captions update with the state; minimal palette.",
-  "build_path": [
-   {
-    "label": "GSAP Flip plugin",
-    "url": "https://gsap.com/docs/v3/Plugins/Flip/"
-   },
-   {
-    "label": "GSAP ScrollTrigger docs",
-    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
-   },
-   {
-    "label": "MDN: CSS scroll-driven animations",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
-   },
-   {
-    "label": "MDN: CSS grid layout",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
-   }
-  ],
-  "assets_needed": "A clear concept to demonstrate, and a confident grotesk typeface.",
-  "checked": "2026-12-09"
- },
- {
   "id": "getty-tracing-art",
   "title": "Getty: Tracing Art, a painting's life on a timeline",
   "url": "https://www.getty.edu/tracingart/",
@@ -1154,58 +1102,6 @@
    }
   ],
   "assets_needed": "A commissioned illustrator and characters drawn as separate layers.",
-  "checked": "2026-12-09"
- },
- {
-  "id": "mont-fort",
-  "title": "Montfort: descending through cloud",
-  "url": "https://mont-fort.com/",
-  "kind": "site",
-  "by": "Immersive Garden",
-  "built_with": {
-   "stack": [
-    "WebGL (custom volumetric clouds)"
-   ],
-   "claude": null,
-   "evidence": [
-    "https://www.awwwards.com/websites/sites_of_the_month/"
-   ]
-  },
-  "qualities": [
-   "q-space",
-   "q-art-direction",
-   "q-light-focus"
-  ],
-  "why_good": "A commodity-trading group (a dull brief) told as one continuous descent: from a snow peak into cloud, through it to a tanker on a misty sea, then over a map, with each division's statement surfacing between cloud layers. One cold palette, wide-tracked caps, tiny UI. The cloud is both the world and the transition, so nothing ever cuts. Awwwards Site of the Month, Jun 2025.",
-  "contexts": [
-   "corporate or holding-company home",
-   "B2B or industrial brand",
-   "annual report",
-   "travel / aviation / maritime",
-   "a calm onboarding with a few chapters"
-  ],
-  "not_for": "Products that need UI screenshots or dense content above the fold.",
-  "dial": "Subtle: a cloud layer that drifts between two sections. Loud: a continuous camera descent through volumetric cloud across the whole page.",
-  "technique": "Scroll drives a camera along a vertical path through layered cloud planes or a raymarched volume; chapter text fades in at fixed depths; atmospheric colour and fog change with depth.",
-  "build_path": [
-   {
-    "label": "GSAP ScrollTrigger docs",
-    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
-   },
-   {
-    "label": "React Three Fiber docs",
-    "url": "https://r3f.docs.pmnd.rs/getting-started/introduction"
-   },
-   {
-    "label": "drei ScrollControls",
-    "url": "https://drei.docs.pmnd.rs/controls/scroll-controls"
-   },
-   {
-    "label": "drei Cloud",
-    "url": "https://drei.docs.pmnd.rs/staging/cloud"
-   }
-  ],
-  "assets_needed": "Matte-painting-grade landscape and object renders that share one light and palette.",
   "checked": "2026-12-09"
  },
  {
@@ -1336,7 +1232,7 @@
    "game or entertainment brand",
    "a single hero object for a premium product"
   ],
-  "not_for": "Anything that must run on low-end devices: it refuses headless/software GPUs ('browser not supported') and needs a GPU-capability fallback.",
+  "not_for": "Anything that must run on low-end devices: it refuses headless/software GPUs ('browser not supported') and needs a GPU-capability fallback. Heavy: the owner found it runs poorly on ordinary laptops, so budget the GPU cost and ship a lighter fallback.",
   "dial": "Subtle: one glass logo object refracting the headline behind it. Loud: a full descent through a scene with work in orbit and chapter navigation.",
   "technique": "Transmission/refraction shader on a ribbon mesh sampling the rendered scene behind it (screen-space refraction with chromatic split); camera path driven by scroll with chapter snapping; project cards as planes on a spiral; foliage as instanced cards with depth of field.",
   "build_path": [

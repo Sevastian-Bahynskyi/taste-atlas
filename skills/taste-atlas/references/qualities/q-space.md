@@ -46,21 +46,6 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 - **Build path:** [GSAP Observer (wheel/touch/drag as one input)](https://gsap.com/docs/v3/Plugins/Observer/) · [Lenis smooth scroll](https://github.com/darkroomengineering/lenis) · [MDN: CSS perspective / 3D transforms](https://developer.mozilla.org/en-US/docs/Web/CSS/perspective) · [Codrops tutorial: smooth horizontal parallax gallery, DOM to WebGL](https://tympanus.net/codrops/2026/02/19/creating-a-smooth-horizontal-parallax-gallery-from-dom-to-webgl/)
 - **Built with:** not disclosed (curved card wall in WebGL/CSS 3D) ([source 1](https://kenisbuilding.com/resources))
 
-### Montfort: descending through cloud
-
-[mont-fort.com](https://mont-fort.com/) · site · Immersive Garden · checked 2026-12-09
-
-Also: [Art direction carries the page](q-art-direction.md), [Light and focus give depth](q-light-focus.md)
-
-- **Why it is good:** A commodity-trading group (a dull brief) told as one continuous descent: from a snow peak into cloud, through it to a tanker on a misty sea, then over a map, with each division's statement surfacing between cloud layers. One cold palette, wide-tracked caps, tiny UI. The cloud is both the world and the transition, so nothing ever cuts. Awwwards Site of the Month, Jun 2025.
-- **Contexts:** corporate or holding-company home; B2B or industrial brand; annual report; travel / aviation / maritime; a calm onboarding with a few chapters
-- **Not for:** Products that need UI screenshots or dense content above the fold.
-- **Dial:** Subtle: a cloud layer that drifts between two sections. Loud: a continuous camera descent through volumetric cloud across the whole page.
-- **Technique:** Scroll drives a camera along a vertical path through layered cloud planes or a raymarched volume; chapter text fades in at fixed depths; atmospheric colour and fog change with depth.
-- **Needs:** Matte-painting-grade landscape and object renders that share one light and palette.
-- **Build path:** [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [React Three Fiber docs](https://r3f.docs.pmnd.rs/getting-started/introduction) · [drei ScrollControls](https://drei.docs.pmnd.rs/controls/scroll-controls) · [drei Cloud](https://drei.docs.pmnd.rs/staging/cloud)
-- **Built with:** WebGL (custom volumetric clouds) ([source 1](https://www.awwwards.com/websites/sites_of_the_month/))
-
 ### Phantom: an infinite wall of work you drag
 
 [phantom.land](https://phantom.land/) · site · Phantom · checked 2026-12-09

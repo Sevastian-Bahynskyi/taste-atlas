@@ -50,4 +50,3 @@ Also: [A real object or scene you can visit](q-real-scene.md), [Art direction ca
 - [Immersive Garden: plaster relief home](q-real-scene.md#immersive-garden-plaster-relief-home): studio or portfolio home; luxury brand storytelling; museum or gallery
 - [Apple AirPods Pro 3 page](q-scroll-playhead.md#apple-airpods-pro-3-page): hardware product page; app feature tour; annual report / big numbers
 - [Apple Music: time-synced lyrics](q-type-object.md#apple-music-time-synced-lyrics): video captions and transcripts; reading mode with a reading line; guided onboarding copy
-- [Montfort: descending through cloud](q-space.md#montfort-descending-through-cloud): corporate or holding-company home; B2B or industrial brand; annual report

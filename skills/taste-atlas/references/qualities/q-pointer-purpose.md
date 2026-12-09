@@ -21,7 +21,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [A real object or scene you can visit](q-real-scene.md), [A control explains its state](q-control-state.md)
 
-- **Why it is good:** The entry is a gesture: a huge green 3D hand follows your pointer and you must draw a zero; a ring fills as you trace, so the control explains its own progress. An accepted stroke seeds a frost shader that spreads from the stroke centre. The marble-and-frost backdrop and sculpted hand look like art direction, not a tech demo. Awwwards Site of the Month, Sep 2026.
+- **Why it is good:** The entry is a gesture: a huge green 3D hand follows your pointer and you must draw a zero; a ring fills as you trace, so the control explains its own progress. An accepted stroke seeds a frost shader that spreads from the stroke centre. The marble-and-frost backdrop and sculpted hand look like art direction, not a tech demo. Awwwards Site of the Month, Sep 2026. The owner singled it out: the glass shards, the storytelling and the composition are all exceptional.
 - **Contexts:** campaign or manifesto site; onboarding gate or unlock moment; education / recruitment storytelling; app intro where a gesture teaches the core action; event countdown
 - **Not for:** Anything users visit repeatedly: a gesture gate is a toll on the second visit.
 - **Dial:** Subtle: a progress ring that fills as you trace a shape on a quiet background. Loud: the 3D hand, frost and the six-stage scroll narrative.

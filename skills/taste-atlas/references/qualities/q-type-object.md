@@ -46,21 +46,6 @@ Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give dept
 - **Build path:** [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) · [Motion scroll-linked animations](https://motion.dev/docs/scroll) · [MDN: WebVTT (timed text)](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)
 - **Built with:** native (iOS, macOS) ([source 1](https://www.apple.com/apple-music/))
 
-### Obys Grids S03: a course site that is its own lesson
-
-[grids03.obys.agency](https://grids03.obys.agency/) · site · Obys · checked 2026-12-09
-
-Also: [A control explains its state](q-control-state.md), [One signature move, everything else quiet](q-one-signature.md)
-
-- **Why it is good:** A design course about grids where the page demonstrates each lesson as you scroll: columns slide in and the giant caption says '4-COLUMN GRID', gutters close and it says '10 PX GUTTER', black bars rearrange into the next composition. Huge grotesk type is used as structure, the lesson list is a precise table with timecodes, photography is black and white. Awwwards Site of the Month, Nov 2026.
-- **Contexts:** course or education landing; design system documentation; onboarding that teaches by showing; annual report / data story; settings that preview their effect
-- **Not for:** Warm consumer brands; anything that needs colour and softness.
-- **Dial:** Subtle: a single diagram that redraws as you scroll with a caption. Loud: the entire page re-gridding between chapters.
-- **Technique:** Pinned sections where scroll progress drives CSS grid column widths, gutters and bar positions (FLIP between layouts); oversized captions update with the state; minimal palette.
-- **Needs:** A clear concept to demonstrate, and a confident grotesk typeface.
-- **Build path:** [GSAP Flip plugin](https://gsap.com/docs/v3/Plugins/Flip/) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) · [MDN: CSS grid layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
-- **Built with:** not disclosed ([source 1](https://www.awwwards.com/websites/sites_of_the_month/))
-
 ## Also shows this quality
 
 - [ERA Residence: editorial real-estate story](q-art-direction.md#era-residence-editorial-real-estate-story): real estate or hospitality; hotel / restaurant; fashion or beauty brand

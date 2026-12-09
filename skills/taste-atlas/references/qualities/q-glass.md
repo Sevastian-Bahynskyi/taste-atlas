@@ -39,7 +39,7 @@ Also: [Content moves through space](q-space.md), [Type set like an object](q-typ
 
 - **Why it is good:** A looping glass ribbon with the studio mark at its head runs down through a dark, flower-strewn forest, and the work spirals around it as you fly down (one of the cards is their 20 Years of Xbox museum). The glass is real lensing: when the ring passes over the pixel headline 'CREATIVE DIGITAL EXPERIENCES' it bends and splits the letters. A small chapter pill at top right ('FLY UP / FLY DOWN') tells you where you are in the descent.
 - **Contexts:** studio or agency portfolio; brand world for a launch; event or festival site; game or entertainment brand; a single hero object for a premium product
-- **Not for:** Anything that must run on low-end devices: it refuses headless/software GPUs ('browser not supported') and needs a GPU-capability fallback.
+- **Not for:** Anything that must run on low-end devices: it refuses headless/software GPUs ('browser not supported') and needs a GPU-capability fallback. Heavy: the owner found it runs poorly on ordinary laptops, so budget the GPU cost and ship a lighter fallback.
 - **Dial:** Subtle: one glass logo object refracting the headline behind it. Loud: a full descent through a scene with work in orbit and chapter navigation.
 - **Technique:** Transmission/refraction shader on a ribbon mesh sampling the rendered scene behind it (screen-space refraction with chromatic split); camera path driven by scroll with chapter snapping; project cards as planes on a spiral; foliage as instanced cards with depth of field.
 - **Needs:** A strong logo or object to cast in glass, and a lit environment for it to refract. Glass over a flat colour looks like nothing.
