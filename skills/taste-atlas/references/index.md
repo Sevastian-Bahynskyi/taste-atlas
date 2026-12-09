@@ -2,4 +2,233 @@
 
 # Reference index
 
-No references imported yet. The curated atlas lands as `data/refs.json` and `data/qualities.json`; import it with `node scripts/build.mjs --import-refs <dir>`. How to use references: [README.md](README.md).
+34 references, 13 qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.
+
+## By quality
+
+| Quality | What it is | References |
+|---|---|---|
+| [Content moves through space](qualities/q-space.md) | Scrolling or dragging moves you (the camera) through the content, instead of sliding a flat page past you. | 7 |
+| [A control explains its state](qualities/q-control-state.md) | Every control shows what it is doing, what it did and why it can't: loading, done, failed, disabled, pending, each visible on the control itself. | 10 |
+| [Material that behaves like glass](qualities/q-glass.md) | A surface that bends, magnifies and lights what is behind it, so it reads as a real layer floating above content (Apple Liquid Glass is the benchmark). | 3 |
+| [Type set like an object](qualities/q-type-object.md) | Words behave like physical, mechanical things: drums that roll, odometers that count, rings that turn, huge letters that the product passes through. | 7 |
+| [Scroll is the playhead](qualities/q-scroll-playhead.md) | The scroll position (and its speed) scrubs a story: scenes, camera cuts, focus and reading pace follow your thumb exactly, and you can scrub backwards. | 10 |
+| [A real object or scene you can visit](qualities/q-real-scene.md) | The page is a crafted place or thing (a diorama, a room, a robot, a landscape) with real materials and light, and its objects are the navigation. | 10 |
+| [One product, many moods](qualities/q-colourway.md) | A single product is restaged in a sequence of colourways or contexts, each with its own full-bleed world, so variety comes from art direction, not from more components. | 3 |
+| [Art direction carries the page](qualities/q-art-direction.md) | A strong, specific visual world (photography, painting, illustration, renders) does the work; the UI around it is quiet and the motion serves the imagery. | 12 |
+| [Nothing teleports](qualities/q-continuity.md) | Elements travel between states and screens (shared-element, morph, sheet push) so you always know where something came from and where it went. | 6 |
+| [Transitions made of paper and sheets](qualities/q-sheet-material.md) | Pages change like physical sheets: pushed, torn, peeled, turned, wrapped on a roller, with weight and motion blur. | 3 |
+| [The pointer touches something real](qualities/q-pointer-purpose.md) | Cursor or finger interaction affects a believable material (dust, water, a lens, a hand) and reveals or explains something, rather than wobbling decoration. | 3 |
+| [Light and focus give depth](qualities/q-light-focus.md) | Depth comes from photographic tools (rack focus, depth of field, a moving sun, day and night) instead of drop shadows or parallax layers alone. | 6 |
+| [One signature move, everything else quiet](qualities/q-one-signature.md) | Each great site has one memorable mechanic carried through the whole page; the rest (type, grid, nav) is restrained and precise. | 8 |
+
+## By context
+
+- **404 / easter-egg page:** [Igloo Inc: dust hologram landing](qualities/q-real-scene.md#igloo-inc-dust-hologram-landing)
+- **a calm onboarding with a few chapters:** [Montfort: descending through cloud](qualities/q-space.md#montfort-descending-through-cloud)
+- **a single hero object for a premium product:** [Active Theory: glass spine, projects in orbit](qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit)
+- **agency or studio home:** [6G Studio: free-fall avatar and helix of work](qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work)
+- **annual report:** [Montfort: descending through cloud](qualities/q-space.md#montfort-descending-through-cloud), [Shopify Editions Winter '26: The Renaissance Edition](qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition)
+- **annual report / big numbers:** [Apple AirPods Pro 3 page](qualities/q-scroll-playhead.md#apple-airpods-pro-3-page)
+- **annual report / data story:** [Obys Grids S03: a course site that is its own lesson](qualities/q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson)
+- **app feature tour:** [Apple AirPods Pro 3 page](qualities/q-scroll-playhead.md#apple-airpods-pro-3-page)
+- **app icon or skin chooser:** [Apple iMac: seven colours, one product](qualities/q-colourway.md#apple-imac-seven-colours-one-product)
+- **app intro where a gesture teaches the core action:** [Why Zero: draw a zero to begin](qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin)
+- **app onboarding where time of day is the state:** [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built)
+- **app onboarding with a hero object:** [Oryzo AI: a cork coaster sold like a launch](qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch)
+- **app store / template gallery:** [Outpace Studios: work on a curved wall](qualities/q-space.md#outpace-studios-work-on-a-curved-wall)
+- **april-fools / brand campaign:** [Oryzo AI: a cork coaster sold like a launch](qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch)
+- **architecture / interior practice:** [Immersive Garden: plaster relief home](qualities/q-real-scene.md#immersive-garden-plaster-relief-home)
+- **b2b / industrial saas:** [Terminal Industries: a movie-trailer homepage for yard software](qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software)
+- **b2b or industrial brand:** [Montfort: descending through cloud](qualities/q-space.md#montfort-descending-through-cloud)
+- **booking and travel:** [Flighty: flight state you read at a glance](qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance)
+- **brand launch with a strong wordmark:** [The Line: wordmark as the stage](qualities/q-type-object.md#the-line-wordmark-as-the-stage)
+- **brand manifesto:** [Pear: a classical-painting world for an SEO agency](qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency)
+- **brand with sub-brands:** [Apple iMac: seven colours, one product](qualities/q-colourway.md#apple-imac-seven-colours-one-product)
+- **brand world for a launch:** [Active Theory: glass spine, projects in orbit](qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit)
+- **calm-tech or wellbeing product:** [Daylight: a page lit by sunlight](qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight)
+- **campaign for a mature brand that wants to surprise:** [Shopify Editions Winter '26: The Renaissance Edition](qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition)
+- **campaign microsite:** [Ponpon Mania: an interactive comic as a homepage](qualities/q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage)
+- **campaign or manifesto site:** [Why Zero: draw a zero to begin](qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin)
+- **case-study pages:** [The Line: wordmark as the stage](qualities/q-type-object.md#the-line-wordmark-as-the-stage)
+- **community or creator brand:** [Ponpon Mania: an interactive comic as a homepage](qualities/q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage)
+- **company or holding landing:** [Igloo Inc: dust hologram landing](qualities/q-real-scene.md#igloo-inc-dust-hologram-landing)
+- **computer-vision or ai product explainer:** [Terminal Industries: a movie-trailer homepage for yard software](qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software)
+- **conference or keynote site:** [Shopify Editions Winter '26: The Renaissance Edition](qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition)
+- **configurator with finishes:** [Meridian Calibre 01: a watch taken apart by the scroll](qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll)
+- **consumer app with a mascot:** [Ponpon Mania: an interactive comic as a homepage](qualities/q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage)
+- **corporate or holding-company home:** [Montfort: descending through cloud](qualities/q-space.md#montfort-descending-through-cloud)
+- **course or education landing:** [Obys Grids S03: a course site that is its own lesson](qualities/q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson)
+- **creative portfolio index:** [6G Studio: free-fall avatar and helix of work](qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work)
+- **dashboards layered over a live map or camera:** [visionOS: glass windows in your room](qualities/q-glass.md#visionos-glass-windows-in-your-room)
+- **data journalism with geography:** [Ridgeline: real terrain, built by Claude through the Webflow MCP](qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp)
+- **data or archive storytelling:** [Getty: Tracing Art, a painting's life on a timeline](qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline)
+- **deep-tech company home:** [Mecha Corporation: isometric robot street](qualities/q-real-scene.md#mecha-corporation-isometric-robot-street)
+- **delivery / ride / order tracking:** [Flighty: flight state you read at a glance](qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance)
+- **delivery, ride or order status:** [Dynamic Island and Live Activities](qualities/q-control-state.md#dynamic-island-and-live-activities)
+- **design system documentation:** [Obys Grids S03: a course site that is its own lesson](qualities/q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson)
+- **desktop side panels:** [Vaul: a drawer that behaves like iOS](qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios)
+- **desktop-class web apps with layered windows:** [visionOS: glass windows in your room](qualities/q-glass.md#visionos-glass-windows-in-your-room)
+- **developer tool or api landing:** [Anime.js: a mechanical engine as the homepage](qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage)
+- **drag to insert in any ordered list (playlists, itineraries, forms):** [Things 3: the Magic Plus button](qualities/q-control-state.md#things-3-the-magic-plus-button)
+- **editorial long-read:** [ERA Residence: editorial real-estate story](qualities/q-art-direction.md#era-residence-editorial-real-estate-story)
+- **editors where new blocks are inserted:** [Things 3: the Magic Plus button](qualities/q-control-state.md#things-3-the-magic-plus-button)
+- **education / recruitment storytelling:** [Why Zero: draw a zero to begin](qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin)
+- **empty states that should feel warm:** [Daylight: a page lit by sunlight](qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight)
+- **energy, home or utility service:** [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built)
+- **event countdown:** [Why Zero: draw a zero to begin](qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin)
+- **event lineup:** [6G Studio: free-fall avatar and helix of work](qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work)
+- **event lineup or speakers:** [Phantom: an infinite wall of work you drag](qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag)
+- **event or festival site:** [Active Theory: glass spine, projects in orbit](qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit)
+- **event venue:** [ERA Residence: editorial real-estate story](qualities/q-art-direction.md#era-residence-editorial-real-estate-story)
+- **event venue map:** [Bruno Simon: drive a toy car through the portfolio](qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio)
+- **explainers in education:** [Meridian Calibre 01: a watch taken apart by the scroll](qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll)
+- **fashion or beauty brand:** [ERA Residence: editorial real-estate story](qualities/q-art-direction.md#era-residence-editorial-real-estate-story)
+- **feature breakdown of an app (layers of a system):** [Meridian Calibre 01: a watch taken apart by the scroll](qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll)
+- **feature index of a big platform:** [Shopify Editions Winter '26: The Renaissance Edition](qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition)
+- **feature tour where each object is a feature:** [Mecha Corporation: isometric robot street](qualities/q-real-scene.md#mecha-corporation-isometric-robot-street)
+- **feature-by-feature product tour:** [Oryzo AI: a cork coaster sold like a launch](qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch)
+- **festival or event:** [The Line: wordmark as the stage](qualities/q-type-object.md#the-line-wordmark-as-the-stage)
+- **film, music or animation portfolio:** [The Line: wordmark as the stage](qualities/q-type-object.md#the-line-wordmark-as-the-stage)
+- **filters and sort on a shop:** [Vaul: a drawer that behaves like iOS](qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios)
+- **fintech / revenue-share explainer:** [Pear: a classical-painting world for an SEO agency](qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency)
+- **floating action that expands into a menu:** [Apple Liquid Glass (iOS 26 onward)](qualities/q-glass.md#apple-liquid-glass-ios-26-onward)
+- **floating panels on a 3d web scene:** [visionOS: glass windows in your room](qualities/q-glass.md#visionos-glass-windows-in-your-room)
+- **game or collectible brand:** [Igloo Inc: dust hologram landing](qualities/q-real-scene.md#igloo-inc-dust-hologram-landing)
+- **game or entertainment brand:** [Active Theory: glass spine, projects in orbit](qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit)
+- **game or simulation marketing:** [Mecha Corporation: isometric robot street](qualities/q-real-scene.md#mecha-corporation-isometric-robot-street)
+- **game or toy brand:** [Bruno Simon: drive a toy car through the portfolio](qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio)
+- **guided onboarding copy:** [Apple Music: time-synced lyrics](qualities/q-type-object.md#apple-music-time-synced-lyrics)
+- **hardware / robotics product landing:** [Mecha Corporation: isometric robot street](qualities/q-real-scene.md#mecha-corporation-isometric-robot-street)
+- **hardware or accessory page:** [Oryzo AI: a cork coaster sold like a launch](qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch)
+- **hardware or product anatomy:** [Meridian Calibre 01: a watch taken apart by the scroll](qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll)
+- **hardware product page:** [Apple AirPods Pro 3 page](qualities/q-scroll-playhead.md#apple-airpods-pro-3-page)
+- **hardware spec pages:** [Anime.js: a mechanical engine as the homepage](qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage)
+- **health or habit progress:** [Flighty: flight state you read at a glance](qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance)
+- **hotel / restaurant:** [ERA Residence: editorial real-estate story](qualities/q-art-direction.md#era-residence-editorial-real-estate-story)
+- **interactive spec sheet:** [Mecha Corporation: isometric robot street](qualities/q-real-scene.md#mecha-corporation-isometric-robot-street)
+- **investor page:** [Terminal Industries: a movie-trailer homepage for yard software](qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software)
+- **kanban or planners:** [Things 3: the Magic Plus button](qualities/q-control-state.md#things-3-the-magic-plus-button)
+- **keynote-style launch:** [Apple AirPods Pro 3 page](qualities/q-scroll-playhead.md#apple-airpods-pro-3-page)
+- **kids, games or entertainment:** [Ponpon Mania: an interactive comic as a homepage](qualities/q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage)
+- **kids' or education product:** [Bruno Simon: drive a toy car through the portfolio](qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio)
+- **live scores:** [Dynamic Island and Live Activities](qualities/q-control-state.md#dynamic-island-and-live-activities)
+- **live sports or events:** [Flighty: flight state you read at a glance](qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance)
+- **logistics or mobility:** [Terminal Industries: a movie-trailer homepage for yard software](qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software)
+- **long-running jobs (exports, uploads, builds):** [Flighty: flight state you read at a glance](qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance)
+- **luxury brand storytelling:** [Immersive Garden: plaster relief home](qualities/q-real-scene.md#immersive-garden-plaster-relief-home)
+- **luxury product launch:** [Meridian Calibre 01: a watch taken apart by the scroll](qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll)
+- **media player controls over artwork:** [Apple Liquid Glass (iOS 26 onward)](qualities/q-glass.md#apple-liquid-glass-ios-26-onward)
+- **media players over imagery:** [visionOS: glass windows in your room](qualities/q-glass.md#visionos-glass-windows-in-your-room)
+- **merch / apparel drop:** [Apple iMac: seven colours, one product](qualities/q-colourway.md#apple-imac-seven-colours-one-product)
+- **mobile tab bar and toolbar:** [Apple Liquid Glass (iOS 26 onward)](qualities/q-glass.md#apple-liquid-glass-ios-26-onward)
+- **mobile web sheets and pickers:** [Vaul: a drawer that behaves like iOS](qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios)
+- **moodboard / inspiration board:** [Phantom: an infinite wall of work you drag](qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag)
+- **multi-step forms and onboarding:** [Family (iOS wallet): fly, don't teleport](qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport)
+- **museum or gallery:** [Immersive Garden: plaster relief home](qualities/q-real-scene.md#immersive-garden-plaster-relief-home)
+- **museum, gallery or heritage:** [Getty: Tracing Art, a painting's life on a timeline](qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline)
+- **music / artist page:** [6G Studio: free-fall avatar and helix of work](qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work)
+- **onboarding / empty states with characters:** [Ponpon Mania: an interactive comic as a homepage](qualities/q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage)
+- **onboarding as a small world to explore:** [Bruno Simon: drive a toy car through the portfolio](qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio)
+- **onboarding gate or unlock moment:** [Why Zero: draw a zero to begin](qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin)
+- **onboarding of a single capability:** [Apple AirPods Pro 3 page](qualities/q-scroll-playhead.md#apple-airpods-pro-3-page)
+- **onboarding story in three beats:** [Pear: a classical-painting world for an SEO agency](qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency)
+- **onboarding that teaches by showing:** [Obys Grids S03: a course site that is its own lesson](qualities/q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson)
+- **order or shipment history:** [Getty: Tracing Art, a painting's life on a timeline](qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline)
+- **outdoor or travel brand:** [Daylight: a page lit by sunlight](qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight)
+- **outdoor, travel or sports brand:** [Ridgeline: real terrain, built by Claude through the Webflow MCP](qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp)
+- **payments and checkout:** [Family (iOS wallet): fly, don't teleport](qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport)
+- **pending / background jobs (uploads, sends):** [Family (iOS wallet): fly, don't teleport](qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport)
+- **personal portfolio:** [Bruno Simon: drive a toy car through the portfolio](qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio)
+- **photo or asset library:** [Phantom: an infinite wall of work you drag](qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag)
+- **pitch or investor page:** [Pear: a classical-painting world for an SEO agency](qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency)
+- **podcast / audio summaries:** [Apple Music: time-synced lyrics](qualities/q-type-object.md#apple-music-time-synced-lyrics)
+- **portfolio index of a few flagship items:** [Igloo Inc: dust hologram landing](qualities/q-real-scene.md#igloo-inc-dust-hologram-landing)
+- **portfolio or agency index:** [Phantom: an infinite wall of work you drag](qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag)
+- **portfolio or case-study index:** [Outpace Studios: work on a curved wall](qualities/q-space.md#outpace-studios-work-on-a-curved-wall)
+- **press logos and quotes:** [Outpace Studios: work on a curved wall](qualities/q-space.md#outpace-studios-work-on-a-curved-wall)
+- **product anatomy / how it works:** [Anime.js: a mechanical engine as the homepage](qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage)
+- **product catalogue for browsing, not searching:** [Phantom: an infinite wall of work you drag](qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag)
+- **product feature carousel:** [Outpace Studios: work on a curved wall](qualities/q-space.md#outpace-studios-work-on-a-curved-wall)
+- **product history / changelog:** [Getty: Tracing Art, a painting's life on a timeline](qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline)
+- **product launch teaser:** [Igloo Inc: dust hologram landing](qualities/q-real-scene.md#igloo-inc-dust-hologram-landing)
+- **product range around a hero object:** [6G Studio: free-fall avatar and helix of work](qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work)
+- **product release notes / changelog:** [Shopify Editions Winter '26: The Renaissance Edition](qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition)
+- **product with variants (colours, finishes, plans):** [Apple iMac: seven colours, one product](qualities/q-colourway.md#apple-imac-seven-colours-one-product)
+- **pwa navigation:** [Vaul: a drawer that behaves like iOS](qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios)
+- **reading / journaling app landing:** [Daylight: a page lit by sunlight](qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight)
+- **reading mode with a reading line:** [Apple Music: time-synced lyrics](qualities/q-type-object.md#apple-music-time-synced-lyrics)
+- **real estate or hospitality:** [ERA Residence: editorial real-estate story](qualities/q-art-direction.md#era-residence-editorial-real-estate-story)
+- **real-estate or hospitality at a specific hour:** [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built)
+- **real-estate site plans:** [Ridgeline: real terrain, built by Claude through the Webflow MCP](qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp)
+- **regional / cultural brand:** [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built)
+- **roi or pricing calculator:** [Terminal Industries: a movie-trailer homepage for yard software](qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software)
+- **route or delivery tracking:** [Ridgeline: real terrain, built by Claude through the Webflow MCP](qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp)
+- **segmented control or slider thumb:** [Apple Liquid Glass (iOS 26 onward)](qualities/q-glass.md#apple-liquid-glass-ios-26-onward)
+- **service business or agency landing:** [Pear: a classical-painting world for an SEO agency](qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency)
+- **settings and confirmations:** [Family (iOS wallet): fly, don't teleport](qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport)
+- **settings screen for light/dark/amber modes:** [Daylight: a page lit by sunlight](qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight)
+- **settings that preview their effect:** [Obys Grids S03: a course site that is its own lesson](qualities/q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson)
+- **settings with a live preview:** [Anime.js: a mechanical engine as the homepage](qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage)
+- **share / action menus:** [Vaul: a drawer that behaves like iOS](qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios)
+- **single-product launch:** [Oryzo AI: a cork coaster sold like a launch](qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch)
+- **spatial or ar interfaces:** [visionOS: glass windows in your room](qualities/q-glass.md#visionos-glass-windows-in-your-room)
+- **step-by-step instructions (cooking, workouts):** [Apple Music: time-synced lyrics](qualities/q-type-object.md#apple-music-time-synced-lyrics)
+- **studio / agency home:** [The Line: wordmark as the stage](qualities/q-type-object.md#the-line-wordmark-as-the-stage)
+- **studio or agency portfolio:** [Active Theory: glass spine, projects in orbit](qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit)
+- **studio or portfolio home:** [Immersive Garden: plaster relief home](qualities/q-real-scene.md#immersive-garden-plaster-relief-home)
+- **subscription pricing told as a story:** [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built)
+- **task / list apps:** [Things 3: the Magic Plus button](qualities/q-control-state.md#things-3-the-magic-plus-button)
+- **team or people strip:** [Outpace Studios: work on a curved wall](qualities/q-space.md#outpace-studios-work-on-a-curved-wall)
+- **technical documentation hero:** [Anime.js: a mechanical engine as the homepage](qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage)
+- **the story of one item through many owners or stages:** [Getty: Tracing Art, a painting's life on a timeline](qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline)
+- **theme picker in an app:** [Apple iMac: seven colours, one product](qualities/q-colourway.md#apple-imac-seven-colours-one-product)
+- **time-of-day / weather states:** [Ridgeline: real terrain, built by Claude through the Webflow MCP](qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp)
+- **timers, workouts, recordings:** [Dynamic Island and Live Activities](qualities/q-control-state.md#dynamic-island-and-live-activities)
+- **travel / aviation / maritime:** [Montfort: descending through cloud](qualities/q-space.md#montfort-descending-through-cloud)
+- **uploads and background jobs:** [Dynamic Island and Live Activities](qualities/q-control-state.md#dynamic-island-and-live-activities)
+- **video captions and transcripts:** [Apple Music: time-synced lyrics](qualities/q-type-object.md#apple-music-time-synced-lyrics)
+- **web app control bar over imagery (approximation):** [Apple Liquid Glass (iOS 26 onward)](qualities/q-glass.md#apple-liquid-glass-ios-26-onward)
+- **web app modals (trays) on desktop:** [Family (iOS wallet): fly, don't teleport](qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport)
+- **web apps with a floating action:** [Things 3: the Magic Plus button](qualities/q-control-state.md#things-3-the-magic-plus-button)
+- **web equivalent: a persistent mini-player or status pill that morphs:** [Dynamic Island and Live Activities](qualities/q-control-state.md#dynamic-island-and-live-activities)
+- **wedding or event identity:** [Immersive Garden: plaster relief home](qualities/q-real-scene.md#immersive-garden-plaster-relief-home)
+
+## All references
+
+| Reference | Kind | Qualities | Technique |
+|---|---|---|---|
+| [Igloo Inc: dust hologram landing](qualities/q-real-scene.md#igloo-inc-dust-hologram-landing) | site | A real object or scene you can visit, The pointer touches something real, Scroll is the playhead | three.js scene with baked lighting; objects exported as volume/point data so they can diss… |
+| [Mecha Corporation: isometric robot street](qualities/q-real-scene.md#mecha-corporation-isometric-robot-street) | site | A real object or scene you can visit, One signature move, everything else quiet | Orthographic camera over a small baked scene; raycast hover/click on objects draws a scree… |
+| [6G Studio: free-fall avatar and helix of work](qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work) | site | Content moves through space, One signature move, everything else quiet, A real object or scene you can visit | Rigged glTF avatar with a slow cloth swell; project cards as textured planes placed on a h… |
+| [Why Zero: draw a zero to begin](qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin) | site | The pointer touches something real, A real object or scene you can visit, A control explains its state | Pointer stroke is tested for a closed loop (total signed angle near 2π, low radius variati… |
+| [Outpace Studios: work on a curved wall](qualities/q-space.md#outpace-studios-work-on-a-curved-wall) | site | Content moves through space, One signature move, everything else quiet | Cards placed on an arc (rotateY per card from its x position) inside a perspective contain… |
+| [ERA Residence: editorial real-estate story](qualities/q-art-direction.md#era-residence-editorial-real-estate-story) | site | Art direction carries the page, Type set like an object | Clip-path mask (arch) scaled with scroll into a full-bleed image; display serif with a scr… |
+| [The Line: wordmark as the stage](qualities/q-type-object.md#the-line-wordmark-as-the-stage) | site | Type set like an object, Art direction carries the page, Transitions made of paper and sheets | Full-bleed video with a colour overlay; giant SVG wordmark layered above; scroll-scrubbed … |
+| [Oryzo AI: a cork coaster sold like a launch](qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch) | site | Scroll is the playhead, A real object or scene you can visit, One product, many moods | Pinned sections where scroll progress drives the product's rotation and camera (three.js, … |
+| [Immersive Garden: plaster relief home](qualities/q-real-scene.md#immersive-garden-plaster-relief-home) | site | A real object or scene you can visit, Light and focus give depth, Art direction carries the page | Relief as a height/normal-mapped plane (or baked geometry) with a moving light following t… |
+| [Apple AirPods Pro 3 page](qualities/q-scroll-playhead.md#apple-airpods-pro-3-page) | site | Scroll is the playhead, Light and focus give depth, One signature move, everything else quiet | Pinned sections with scroll-scrubbed video or image sequences drawn to canvas; large type … |
+| [Apple iMac: seven colours, one product](qualities/q-colourway.md#apple-imac-seven-colours-one-product) | site | One product, many moods, Nothing teleports | Variant picker drives CSS custom properties (accent, background tint) and swaps pre-render… |
+| [Apple Liquid Glass (iOS 26 onward)](qualities/q-glass.md#apple-liquid-glass-ios-26-onward) | os | Material that behaves like glass, A control explains its state, Nothing teleports | On iOS: standard SwiftUI/UIKit components adopt it automatically; custom views use glassEf… |
+| [Family (iOS wallet): fly, don't teleport](qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport) | app | A control explains its state, Nothing teleports | Shared-element transitions between states; text morph that keeps shared glyphs in place; s… |
+| [Flighty: flight state you read at a glance](qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance) | app | A control explains its state, One signature move, everything else quiet | A state machine per item mapped to plain-language labels and colour; deltas shown against … |
+| [Vaul: a drawer that behaves like iOS](qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios) | site | Nothing teleports, A control explains its state | Pointer drag maps to translateY; release velocity decides dismiss or snap; rubber-band pas… |
+| [Apple Music: time-synced lyrics](qualities/q-type-object.md#apple-music-time-synced-lyrics) | app | Type set like an object, Scroll is the playhead, Light and focus give depth | Timed lines and words; active line scales and gains opacity; distance-based blur and opaci… |
+| [Daylight: a page lit by sunlight](qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight) | site | Light and focus give depth, Art direction carries the page | Looping shadow video or blurred SVG leaf shapes as a multiply overlay with slow transform;… |
+| [Pear: a classical-painting world for an SEO agency](qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency) | site | Art direction carries the page, Scroll is the playhead, Transitions made of paper and sheets | Generated painterly stills and short clips (image + video models) exported as frame sequen… |
+| [Meridian Calibre 01: a watch taken apart by the scroll](qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll) | concept | Scroll is the playhead, A real object or scene you can visit, One product, many moods | One persistent three.js canvas across routes; a GSAP ScrollTrigger timeline moves each nam… |
+| [Obys Grids S03: a course site that is its own lesson](qualities/q-type-object.md#obys-grids-s03-a-course-site-that-is-its-own-lesson) | site | Type set like an object, A control explains its state, One signature move, everything else quiet | Pinned sections where scroll progress drives CSS grid column widths, gutters and bar posit… |
+| [Getty: Tracing Art, a painting's life on a timeline](qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline) | site | Scroll is the playhead, Content moves through space, Art direction carries the page | Floating artwork planes at varied depths that part as you scroll; then a pinned section wh… |
+| [Ponpon Mania: an interactive comic as a homepage](qualities/q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage) | site | Art direction carries the page, One signature move, everything else quiet | Layered illustration (separate PNG/SVG or textured planes) with depth-based parallax and i… |
+| [Montfort: descending through cloud](qualities/q-space.md#montfort-descending-through-cloud) | site | Content moves through space, Art direction carries the page, Light and focus give depth | Scroll drives a camera along a vertical path through layered cloud planes or a raymarched … |
+| [Anime.js: a mechanical engine as the homepage](qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage) | site | A real object or scene you can visit, Scroll is the playhead, A control explains its state | Scroll-synced timelines rotate and separate parts; line-art render mode with SVG leader la… |
+| [Terminal Industries: a movie-trailer homepage for yard software](qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software) | site | Art direction carries the page, Scroll is the playhead, A control explains its state | Full-bleed graded video hero; aerial stills with SVG/DOM annotation boxes; pinned chapters… |
+| [Active Theory: glass spine, projects in orbit](qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit) | site | Material that behaves like glass, Content moves through space, Type set like an object | Transmission/refraction shader on a ribbon mesh sampling the rendered scene behind it (scr… |
+| [Phantom: an infinite wall of work you drag](qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag) | site | Content moves through space, One signature move, everything else quiet | Tiles laid out on a grid that wraps modulo its size in both axes; pointer drag plus wheel … |
+| [Bruno Simon: drive a toy car through the portfolio](qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio) | site | A real object or scene you can visit, The pointer touches something real | three.js scene with baked lighting from Blender; simple vehicle physics; camera follows th… |
+| [visionOS: glass windows in your room](qualities/q-glass.md#visionos-glass-windows-in-your-room) | os | Material that behaves like glass, Content moves through space | Glass material that samples the environment behind it and adds a soft specular edge; depth… |
+| [Shopify Editions Winter '26: The Renaissance Edition](qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition) | site | Art direction carries the page, Transitions made of paper and sheets, Type set like an object | Art-directed collage (public-domain paintings + overlays) per chapter; giant display type … |
+| [Ridgeline: real terrain, built by Claude through the Webflow MCP](qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp) | site | Scroll is the playhead, Type set like an object, Art direction carries the page | Heightmap mesh from SRTM data; one fragment shader for contour lines (fwidth keeps lines c… |
+| [Things 3: the Magic Plus button](qualities/q-control-state.md#things-3-the-magic-plus-button) | app | A control explains its state, Nothing teleports | Floating button becomes a drag proxy; list items spring apart to open an insertion gap at … |
+| [Dynamic Island and Live Activities](qualities/q-control-state.md#dynamic-island-and-live-activities) | os | A control explains its state, Nothing teleports | ActivityKit Live Activity with compact, minimal and expanded presentations; updates via pu… |
+| [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built) | concept | Light and focus give depth, A real object or scene you can visit, Art direction carries the page | three.js house scene with baked warm lighting and emissive windows; petal particles kept s… |
