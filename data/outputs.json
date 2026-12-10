@@ -2,6 +2,36 @@
  "about": "Pages built with these skills, newest first. Rule A13 (no house style) compares a new direction with the five newest entries (the top five): background, accent, display face, signature effect. Add every new output here when it ships.",
  "outputs": [
   {
+   "name": "Pace iOS screens (trial B2 run)",
+   "date": "2026-12-10",
+   "bg": "#f2f2f7",
+   "accent": "#d8f23a hi-vis (you + the one action), ink text",
+   "display": "SF Pro (system)",
+   "text": "SF Pro (system)",
+   "mono": "none",
+   "signature": "pace groups as numbered track lanes with your pace on an axis; join state shared by both screens; Liquid Glass control layer"
+  },
+  {
+   "name": "Tally homepage (trial B2 run)",
+   "date": "2026-12-10",
+   "bg": "#f1f4f7",
+   "accent": "#b8322a red ink, only for money owed to the tax office",
+   "display": "Libre Franklin",
+   "text": "Libre Franklin",
+   "mono": "system ui-monospace (raw bank lines only)",
+   "signature": "raw bank lines turn row by row into a ruled ledger that splits each amount into yours / VAT / income tax"
+  },
+  {
+   "name": "Ler landing page (trial B2 run)",
+   "date": "2026-12-10",
+   "bg": "#f4f4f1",
+   "accent": "none (ink actions; colour only from the three glazes)",
+   "display": "Schibsted Grotesk",
+   "text": "Schibsted Grotesk",
+   "mono": "none",
+   "signature": "pottery drawn in section (half cut, half glazed elevation) at true scale; one bowl made over four class weeks, scrubbed by scroll"
+  },
+  {
    "name": "Pace iOS screens (trial B3)",
    "date": "2026-12-10",
    "bg": "#f2f2f7",
