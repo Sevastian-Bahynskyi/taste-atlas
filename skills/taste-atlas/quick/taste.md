@@ -31,7 +31,7 @@ S2 · screenshot
 - **Rule:** Exactly one element per screen carries the richness (a photo, a number, an illustration, one living effect); chrome, controls and body text stay quiet.
 - **Why:** Boldness spent everywhere cancels out; one rich element reads as intent.
 - **Check:** Squint at the screenshot and count the elements that compete to be looked at first.
-- **Not a fail:** Dashboards and tools where the content itself is the focus: then the focal moment is the primary data, not an effect.
+- **Not a fail:** Dashboards and tools where the content itself is the focus: then the focal moment is the primary data, not an effect. One visual language repeated across sections (the same drawing style in the hero, the shop and the classes) is one voice, not several focal moments; the rule counts rich moments per screen.
 - **Fix:** Keep the one element that carries the product's idea; quieten or remove the rest. [Full entry](../full/taste.md#a3-one-focal-moment)
 
 ### A4 Colour has a job
@@ -130,5 +130,5 @@ S2 · reading + screenshot
 - **Rule:** Palette, display face and signature effect don't repeat the previous outputs built with these skills without a reference-based reason.
 - **Why:** A skill that removes the category default produces its own; repeated across outputs it becomes the next recognisable AI look.
 - **Check:** Open `data/outputs.json`. Compare background, accent, display face and signature effect with the last five entries. Three of four matching is a finding unless the references for this product call for it.
-- **Not a fail:** A product whose own references and brand really are dark with a hot accent, said in the direction with the references named.
+- **Not a fail:** A product whose own references and brand really are dark with a hot accent, said in the direction with the references named. Platform conventions are a reference-based reason: native iOS screens share the system ground and SF Pro with every earlier iOS output, and that is not a house style.
 - **Fix:** Go back to this product's references (A1) and derive the identity from them; add the new output to `data/outputs.json`. [Full entry](../full/taste.md#a13-no-house-style)

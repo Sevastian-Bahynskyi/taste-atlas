@@ -5,13 +5,19 @@
 //
 //   node verify.mjs shoot <page> [--out dir]
 //       390×844 (DPR 2, touch) and 1440×900: first screen + full page; dark, reduced motion, 200 % text and 320 px
-//       variants; reports console errors and horizontal overflow.
+//       variants; reports console errors and horizontal overflow. --steps 6 also saves the first screen at 6 scroll
+//       positions per viewport (scroll-NN.png): a full-page shot shows a pinned section as empty space.
+//   node verify.mjs ref <url> [--out dir] [--steps 6]
+//       Capture a live reference for the reviewer: waits for loaders, scrolls in steps with a pause at each, skips
+//       frames that are blank (one flat colour), at 1440 and 390. Keep captures private; never commit them.
 //   node verify.mjs perf <page> [--sections "section, header, footer"]
 //       The performance gate at 390 px with a 4× CPU throttle: rAF callbacks and main-thread ms per second at rest per
 //       section and while scrolling, long tasks, WebGL contexts, canvas sizes, decoded image memory. Exit 1 on a fail.
 //   node verify.mjs strip <page> --sel <css> [--do flick|hold|idle|tap] [--times 0,80,160,...] [--desktop]
 //       A frame strip of one effect for the fresh reviewer. flick = fast horizontal drag; hold = drag, hold still
-//       400 ms, release (must not fling, E12); idle = no input (must stop, E15); tap = click the element.
+//       400 ms, release (must not fling, E12); idle = no input (must stop, E15); tap = click the element;
+//       scroll = scroll the page through the element in steps (scroll-driven effects); play = from page load, no input
+//       (auto-play-once effects).
 //
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
 import { createRequire } from "node:module";
@@ -23,7 +29,7 @@ const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // taste-design "Do
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
-if (!cmd || !target) { console.error("usage: verify.mjs shoot|perf|strip <page> [options]  (see the header)"); process.exit(2); }
+if (!cmd || !target) { console.error("usage: verify.mjs shoot|ref|perf|strip <page> [options]  (see the header)"); process.exit(2); }
 
 const from = process.env.PLAYWRIGHT_FROM || join(process.cwd(), "package.json");
 let chromium;
@@ -66,16 +72,57 @@ async function shoot() {
     ["390-dark", PHONE, { colorScheme: "dark" }], ["1440-dark", DESK, { colorScheme: "dark" }],
     ["390-reduced", PHONE, { reducedMotion: "reduce" }],
     ["320", { ...PHONE, viewport: { width: 320, height: 700 } }, {}],
-    ["390-text200", PHONE, {}, "html{font-size:200%}"],
+    ["390-zoom200", { ...PHONE, viewport: { width: 195, height: 422 }, deviceScaleFactor: 4 }, {}], // 200 % browser zoom at 390 (WCAG 1.4.4)
   ];
   for (const [name, base, extra, css] of runs) {
     const { ctx, page, errors } = await open({ ...base, colorScheme: "light", ...extra });
     if (css) await page.addStyleTag({ content: css });
     await page.waitForTimeout(3000);
     await page.screenshot({ path: join(OUT, `${name}.png`) });
-    if (["390", "1440"].includes(name)) await page.screenshot({ path: join(OUT, `${name}-full.png`), fullPage: true });
+    if (["390", "1440"].includes(name)) {
+      await page.screenshot({ path: join(OUT, `${name}-full.png`), fullPage: true });
+      await scrollShots(page, `${name}-scroll`, +opt("steps", 0));
+    }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     console.log(`${name}: ${over > 0 ? `OVERFLOW ${over}px` : "no overflow"}${errors.length ? `; ${errors.length} errors: ${errors.slice(0, 2).join(" | ")}` : ""}`);
+    await ctx.close();
+  }
+}
+
+// first-screen shots at evenly spaced scroll positions; skips frames that are one flat colour (loaders, blank WebGL)
+async function scrollShots(page, prefix, steps, dwell = 900) {
+  if (!steps) return 0;
+  const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  let kept = 0;
+  for (let i = 0; i <= steps; i++) {
+    await page.evaluate((y) => scrollTo(0, y), Math.round((max * i) / steps));
+    await page.waitForTimeout(dwell);
+    const buf = await page.screenshot();
+    if (await flat(page, buf)) continue;
+    writeFileSync(join(OUT, `${prefix}-${String(i).padStart(2, "0")}.png`), buf);
+    kept++;
+  }
+  return kept;
+}
+async function flat(page, buf) {
+  return page.evaluate(async (b64) => {
+    const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
+    const c = new OffscreenCanvas(48, 48), x = c.getContext("2d"); x.drawImage(img, 0, 0, 48, 48);
+    const d = x.getImageData(0, 0, 48, 48).data; let mn = 255, mx = 0;
+    for (let i = 0; i < d.length; i += 4) { const l = (d[i] + d[i + 1] + d[i + 2]) / 3; mn = Math.min(mn, l); mx = Math.max(mx, l); }
+    return mx - mn < 6;
+  }, buf.toString("base64"));
+}
+
+async function ref() {
+  for (const [name, base] of [["1440", DESK], ["390", PHONE]]) {
+    const ctx = await browser.newContext(base);
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+    await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(6000); // intro loaders and WebGL warm-up
+    const kept = await scrollShots(page, `ref-${name}`, +opt("steps", 6), 1500);
+    console.log(`${name}: ${kept} frames kept${kept ? "" : " (all blank: capture it by hand or in a real browser)"}`);
     await ctx.close();
   }
 }
@@ -128,10 +175,13 @@ async function strip() {
   const act = opt("do", "flick");
   const times = opt("times", "0,80,160,240,320,480,640,800,1000,1300,1600,2000").split(",").map(Number);
   const { ctx, page } = await open(flag("desktop") ? DESK : PHONE);
-  await page.waitForTimeout(3000);
+  if (act !== "play") await page.waitForTimeout(3000); // play: frames start right after load
   const el = await page.$(sel); if (!el) { console.error(`no element for ${sel}`); return 2; }
-  await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
-  const box = await el.boundingBox();
+  if (act === "scroll") { await el.evaluate((e) => e.scrollIntoView({ block: "start" })); await page.waitForTimeout(600); }
+  else if (act !== "play") { await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(600); }
+  const vp = page.viewportSize();
+  // a scroll-driven element moves while scrolling, so its strip shows the whole viewport
+  const box = act === "scroll" ? { x: 0, y: 0, width: vp.width, height: vp.height } : await el.boundingBox();
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   const drag = async (dx, holdMs) => {
     await page.mouse.move(cx, cy); await page.mouse.down();
@@ -144,10 +194,12 @@ async function strip() {
   if (act === "flick") await drag(-box.width * 0.4, 0);
   if (act === "hold") await drag(-box.width * 0.25, 400);
   if (act === "tap") await el.click();
+  const scrolling = act === "scroll" && (async () => { for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, box.height / 6); await page.waitForTimeout(120); } })();
   for (const t of times) {
     const wait = t - (Date.now() - t0); if (wait > 0) await page.waitForTimeout(wait);
     frames.push({ t: Date.now() - t0, b: (await page.screenshot({ clip: box })).toString("base64") });
   }
+  await scrolling;
   await ctx.close();
   const c2 = await browser.newContext({ viewport: { width: 1600, height: 400 } });
   const p2 = await c2.newPage();
@@ -160,7 +212,7 @@ async function strip() {
 }
 
 let code = 0;
-try { code = cmd === "shoot" ? (await shoot(), 0) : cmd === "perf" ? await perf() : cmd === "strip" ? await strip() : 2; }
+try { code = cmd === "shoot" ? (await shoot(), 0) : cmd === "ref" ? (await ref(), 0) : cmd === "perf" ? await perf() : cmd === "strip" ? await strip() : 2; }
 finally { await browser.close(); }
-if (code === 2 && !["shoot", "perf", "strip"].includes(cmd)) console.error(`unknown command ${cmd}`);
+if (code === 2 && !["shoot", "ref", "perf", "strip"].includes(cmd)) console.error(`unknown command ${cmd}`);
 process.exit(code);

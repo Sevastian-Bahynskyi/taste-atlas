@@ -233,7 +233,7 @@
      "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md"
     }
    ],
-   "not_slop": "Dashboards and tools where the content itself is the focus: then the focal moment is the primary data, not an effect.",
+   "not_slop": "Dashboards and tools where the content itself is the focus: then the focal moment is the primary data, not an effect. One visual language repeated across sections (the same drawing style in the hero, the shop and the classes) is one voice, not several focal moments; the rule counts rich moments per screen.",
    "fix": {
     "accepted": "Pick the one focal element by the product's idea; every other element drops to plain.",
     "verify": "Squinting shows one first read.",
@@ -608,7 +608,7 @@
      "url": "https://codemyspec.com/blog/why-vibe-coded-websites-look-the-same"
     }
    ],
-   "not_slop": "A product whose own references and brand really are dark with a hot accent, said in the direction with the references named.",
+   "not_slop": "A product whose own references and brand really are dark with a hot accent, said in the direction with the references named. Platform conventions are a reference-based reason: native iOS screens share the system ground and SF Pro with every earlier iOS output, and that is not a house style.",
    "fix": {
     "accepted": "identity derived from this product's references; the new output recorded in data/outputs.json.",
     "verify": "the new page differs from the last five outputs on at least two of background, accent, display face and signature effect, or the reason is written down.",
@@ -5292,7 +5292,7 @@
      "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md"
     }
    ],
-   "not_slop": "Real, sourced numbers with context.",
+   "not_slop": "Real, sourced numbers with context. On a brief for a fictional or unnamed business, sample figures are allowed when the page labels them as samples (\"sample feed\", \"example month\") and the report lists them as facts for the client to supply.",
    "web": "Hero metrics strip under CTA.",
    "mobile": "Stats tiles on home screen with fake values.",
    "fix": {

@@ -21,7 +21,7 @@ S1 · confirmed · grep · scan `D1` · [quick](../quick/data.md#d1-round-number
 - "Stat tiles with numbers nobody measured"; "trusted by 10,000+" unverified social proof. ([github.com](https://github.com/erkamyaman/unslop-anything/))
 - Hero default: "a big number with a small label, supporting stats, and a gradient accent is the default treatment". ([github.com](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md))
 
-**Not slop.** Real, sourced numbers with context.
+**Not slop.** Real, sourced numbers with context. On a brief for a fictional or unnamed business, sample figures are allowed when the page labels them as samples ("sample feed", "example month") and the report lists them as facts for the client to supply.
 
 **Examples.** Web: Hero metrics strip under CTA. Mobile: Stats tiles on home screen with fake values.
 

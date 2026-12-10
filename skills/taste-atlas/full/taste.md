@@ -77,7 +77,7 @@ S2 · screenshot · [quick](../quick/taste.md#a3-one-focal-moment)
 
 - Spend boldness in one place: one memorable element, everything around it quiet; 'remove one accessory' before leaving the house. ([github.com](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md))
 
-**Exceptions.** Dashboards and tools where the content itself is the focus: then the focal moment is the primary data, not an effect.
+**Exceptions.** Dashboards and tools where the content itself is the focus: then the focal moment is the primary data, not an effect. One visual language repeated across sections (the same drawing style in the hero, the shop and the classes) is one voice, not several focal moments; the rule counts rich moments per screen.
 
 **Fix.**
 - Accepted: Pick the one focal element by the product's idea; every other element drops to plain.
@@ -275,7 +275,7 @@ S2 · reading + screenshot · [quick](../quick/taste.md#a13-no-house-style)
 
 - Why vibe-coded websites look the same: models converge on the same defaults. ([codemyspec.com](https://codemyspec.com/blog/why-vibe-coded-websites-look-the-same))
 
-**Exceptions.** A product whose own references and brand really are dark with a hot accent, said in the direction with the references named.
+**Exceptions.** A product whose own references and brand really are dark with a hot accent, said in the direction with the references named. Platform conventions are a reference-based reason: native iOS screens share the system ground and SF Pro with every earlier iOS output, and that is not a house style.
 
 **Fix.**
 - Accepted: identity derived from this product's references; the new output recorded in data/outputs.json.

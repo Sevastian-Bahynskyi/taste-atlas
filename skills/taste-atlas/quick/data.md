@@ -11,7 +11,7 @@ S1 · confirmed · grep · scan `D1`
 - **Rule:** Every number shown has a source and a date.
 - **Why:** Models invent plausible metrics.
 - **Check:** scan W4; check where 10,000+, 99.9 % and 4.9 come from.
-- **Not a fail:** Real, sourced numbers with context.
+- **Not a fail:** Real, sourced numbers with context. On a brief for a fictional or unnamed business, sample figures are allowed when the page labels them as samples ("sample feed", "example month") and the report lists them as facts for the client to supply.
 - **Fix:** Real numbers with a source and a date, or none. [Full entry](../full/data.md#d1-round-numbers-nobody-measured)
 
 ### D2 Raw formats
