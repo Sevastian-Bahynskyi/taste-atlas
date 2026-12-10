@@ -31,6 +31,7 @@ Designs from references, never from the category average. Knowledge lives in [`.
 
 - **Assets are a gate.** Before building, write the asset table: source ([`techniques/assets.md`](../taste-atlas/techniques/assets.md)), licence, pixel size against the largest displayed size × device pixel ratio (at least 1.0), bytes. If the quality depends on an asset you can't make well, say so with the direction.
 - **One signature effect per page.** Every other interactive block is static, CSS-weight or visibly quieter (A3).
+- **Every section has a point of view.** Quieter is not generic: each section below the first screen passes the template test (A2) on its own. A stock card grid, feature row or shop grid that would fit any product fails, however tidy. Spend the craft on the page first, then verify; the process must not eat the build.
 - **Phone first.** Build and check at 390 px, then enhance for desktop. Every gesture works with one thumb, sets `touch-action`, handles `pointercancel`, needs no hover and traps no scroll.
 - Build exactly the chosen direction; lose no existing feature or state. Technique last: [`techniques/README.md`](../taste-atlas/techniques/README.md) for recipes and porting. Install or write your own code; never paste restricted code (E10).
 - Prefer the platform's own material and controls (H3, N4, N11). Ship a still or CSS version first, then the effect.
@@ -41,8 +42,9 @@ Capture with [`scripts/verify.mjs`](../taste-atlas/scripts/verify.mjs): `shoot` 
 
 1. **Against the reference:** the reference and your build open at the same size. Does yours carry the same quality at the same restraint? Write one line on what matches and what does not.
 2. **Against the rules, in this order:** the [RULES.md](../taste-atlas/RULES.md) **First pass** on the rendered screen; the motion craft E7 and E11–E16 for every living effect (hold-then-release, 30 and 120 Hz, idle 5 s, grab mid-flight, screen reader on); the performance gate below; then the scanner (`scripts/scan.mjs`) as a supplement, since it sees only code.
-3. **A fresh reviewer is mandatory.** A subagent gets only the 390 and 1440 screenshots, a frame strip of each living effect (a still page: its load sequence), the reference captures and the First pass; no code, no brief. It answers: (a) reference vs build, pairwise: which carries the quality? (b) the three things that look most like an AI made this; (c) the moment that felt broken or unfinished. A second reviewer reads the effect code against E11–E16. Answer every line before "Done". Never grade your own work; compare versions pairwise, never on a scale.
-4. Screens to check: phone width and desktop (or both mobile platforms), light and dark, the largest text size, reduced motion, slow network, no WebGL.
+3. **A fresh reviewer is mandatory.** A subagent gets only the 390 and 1440 screenshots, a frame strip of each living effect (a still page: its load sequence), the reference captures and the First pass; no code, no brief. It answers: (a) reference vs build, pairwise: which carries the quality? (b) the three things that look most like an AI made this; (c) the moment that felt broken or unfinished; (d) which section could belong to any product; (e) would a demanding client pick this over a competent default build, and why not. A second reviewer reads the effect code against E11–E16. Answer every line before "Done". Never grade your own work; compare versions pairwise, never on a scale.
+4. **Finish pass:** wrapped or clipped labels, fields that overflow, controls that do nothing (`#` links, an Undo with no effect), every weekday checked against its date's year.
+5. Screens to check: phone width and desktop (or both mobile platforms), light and dark, the largest text size, reduced motion, slow network, no WebGL.
 
 ## Done when
 
