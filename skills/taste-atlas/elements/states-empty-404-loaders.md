@@ -3,11 +3,17 @@
 **Job:** turn a dead end into a next step; show progress honestly.
 
 ## Ways to do it
-**404 pages** (Kopp, 7 of ~80 on Details): https://www.instagram.com/reel/DgvuZ99RW1Z/
-Space Invaders (0:04) · Brick breaker made of the page (0:10) · Tetris of 4s and 0s (0:15) · Warp speed (0:20) · Tilt maze whose walls spell 404 (0:27) · Falling numbers (0:32) · Find the hidden character (0:41).
-**Loaders:** skeletons over spinners (Dzianis); a short preloader ≤ 1.2 s only on first visit (Kopp); roll numbers, don't jump; progress that can't go backwards.
-**Errors:** say what happened and how to fix it, in place; shake + haptic for a wrong code (Arshan 0:07).
-**Empty:** one sentence of why it's empty + the action that fills it; an illustration only if the brand has a voice.
+| Way | What happens | Live |
+|---|---|---|
+| A game made of the 404 | Space Invaders (0:04), brick breaker made of the page (0:10), Tetris of 4s and 0s (0:15), warp speed (0:20), tilt maze that spells 404 (0:27) | Kopp 404 reel, https://www.instagram.com/reel/DgvuZ99RW1Z/ |
+| Falling numbers | 4s and 0s tumble down the screen forever; no game | same reel 0:32 |
+| Find the hidden character | A search game in a wall of stickers | same reel 0:41 |
+| Skeletons over spinners | The loading state already has the final layout | Dzianis motion tips |
+| Short first-visit preloader | ≤ 1.2 s, skipped on revisit, then the text reveals | Kopp hero steps |
+| Rolling numbers, honest progress | Digits roll; progress never goes backwards | [numbers](numbers-data.md) |
+| Error in place, with the fix | Says what happened and how to fix it; shake + haptic for a wrong code | Arshan buttons reel 0:07, https://www.instagram.com/reel/Dgp_nxgSOdu/ |
+| Empty with one action | One sentence of why it's empty and the button that fills it | — |
+| Live state at a glance | The state lives on the item itself (Dynamic Island, Flighty) | references below |
 
 **2 + 1 here:** the third colour on the action that gets people out of the state.
 

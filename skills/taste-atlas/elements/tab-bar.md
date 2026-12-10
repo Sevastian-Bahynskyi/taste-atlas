@@ -5,7 +5,7 @@
 ## Ways to do it
 | Way | What happens | Seen in |
 |---|---|---|
-| Native tabs ★ default | iOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab) | Apple, expo-router `NativeTabs` |
+| Native tabs (the default) | iOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab) | Apple, expo-router `NativeTabs` |
 | Shrinks on scroll ★ | Bar collapses to icons or a pill while reading, comes back on scroll up | Arshan tab reel 0:04 |
 | Floating pill ★ | A detached rounded bar above the content | Arshan 0:05 |
 | Grows into a menu ★ | The bar expands upward into a sheet of more destinations | Arshan 0:07 |
