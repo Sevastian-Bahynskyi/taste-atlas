@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+// Verification captures for taste-design step 5 and taste-audit: screenshots, the performance gate and frame strips.
+// Needs Playwright from your own project (this repo has no dependencies): run it from a folder whose node_modules has
+// `playwright`, or set PLAYWRIGHT_FROM=/path/to/a/package.json. CHROMIUM=/path/to/chrome overrides the browser binary.
+//
+//   node verify.mjs shoot <page> [--out dir]
+//       390×844 (DPR 2, touch) and 1440×900: first screen + full page; dark, reduced motion, 200 % text and 320 px
+//       variants; reports console errors and horizontal overflow.
+//   node verify.mjs perf <page> [--sections "section, header, footer"]
+//       The performance gate at 390 px with a 4× CPU throttle: rAF callbacks and main-thread ms per second at rest per
+//       section and while scrolling, long tasks, WebGL contexts, canvas sizes, decoded image memory. Exit 1 on a fail.
+//   node verify.mjs strip <page> --sel <css> [--do flick|hold|idle|tap] [--times 0,80,160,...] [--desktop]
+//       A frame strip of one effect for the fresh reviewer. flick = fast horizontal drag; hold = drag, hold still
+//       400 ms, release (must not fling, E12); idle = no input (must stop, E15); tap = click the element.
+//
+// <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
+import { createRequire } from "node:module";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // taste-design "Done when"
+const [cmd, target, ...rest] = process.argv.slice(2);
+const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
+const flag = (k) => rest.includes("--" + k);
+if (!cmd || !target) { console.error("usage: verify.mjs shoot|perf|strip <page> [options]  (see the header)"); process.exit(2); }
+
+const from = process.env.PLAYWRIGHT_FROM || join(process.cwd(), "package.json");
+let chromium;
+try { ({ chromium } = createRequire(from)("playwright")); }
+catch { console.error(`playwright not found from ${from}. Install it in your project or set PLAYWRIGHT_FROM.`); process.exit(2); }
+const url = /^https?:/.test(target) ? target : pathToFileURL(resolve(target)).href;
+const OUT = resolve(opt("out", "verify")); mkdirSync(OUT, { recursive: true });
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+  userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1" };
+const DESK = { viewport: { width: 1440, height: 900 } };
+const browser = await chromium.launch({ ...(process.env.CHROMIUM && { executablePath: process.env.CHROMIUM }),
+  args: ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
+
+// counts rAF callbacks, long tasks and WebGL contexts from the first script on
+const PROBE = () => {
+  window.__raf = 0; window.__long = []; window.__gl = 0;
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) => raf((t) => { window.__raf++; cb(t); });
+  try { new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__long.push(Math.round(e.duration)))).observe({ type: "longtask", buffered: true }); } catch {}
+  const gc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (t, ...a) { const c = gc.call(this, t, ...a); if (c && /webgl/.test(t) && !this.__gl) { this.__gl = 1; window.__gl++; } return c; };
+};
+
+async function open(ctxOpts, { probe = false, throttle = 0 } = {}) {
+  const ctx = await browser.newContext(ctxOpts);
+  if (probe) await ctx.addInitScript(PROBE);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(String(e)));
+  let cdp;
+  if (throttle) { cdp = await ctx.newCDPSession(page); await cdp.send("Performance.enable"); await cdp.send("Emulation.setCPUThrottlingRate", { rate: throttle }); }
+  await page.goto(url, { waitUntil: "load" });
+  return { ctx, page, errors, cdp };
+}
+
+async function shoot() {
+  const runs = [
+    ["390", PHONE, {}], ["1440", DESK, {}],
+    ["390-dark", PHONE, { colorScheme: "dark" }], ["1440-dark", DESK, { colorScheme: "dark" }],
+    ["390-reduced", PHONE, { reducedMotion: "reduce" }],
+    ["320", { ...PHONE, viewport: { width: 320, height: 700 } }, {}],
+    ["390-text200", PHONE, {}, "html{font-size:200%}"],
+  ];
+  for (const [name, base, extra, css] of runs) {
+    const { ctx, page, errors } = await open({ ...base, colorScheme: "light", ...extra });
+    if (css) await page.addStyleTag({ content: css });
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: join(OUT, `${name}.png`) });
+    if (["390", "1440"].includes(name)) await page.screenshot({ path: join(OUT, `${name}-full.png`), fullPage: true });
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    console.log(`${name}: ${over > 0 ? `OVERFLOW ${over}px` : "no overflow"}${errors.length ? `; ${errors.length} errors: ${errors.slice(0, 2).join(" | ")}` : ""}`);
+    await ctx.close();
+  }
+}
+
+async function perf() {
+  const { ctx, page, cdp } = await open(PHONE, { probe: true, throttle: 4 });
+  const busy = async () => (await cdp.send("Performance.getMetrics")).metrics.find((m) => m.name === "TaskDuration").value;
+  const measure = async (ms = 3000) => {
+    const r0 = await page.evaluate(() => window.__raf), b0 = await busy();
+    await page.waitForTimeout(ms);
+    const r1 = await page.evaluate(() => window.__raf), b1 = await busy();
+    return { raf: +((r1 - r0) / (ms / 1000)).toFixed(1), ms: Math.round(((b1 - b0) * 1000) / (ms / 1000)) };
+  };
+  await page.waitForTimeout(6000);
+  const sel = opt("sections", "header, section, footer, main > *");
+  const n = await page.evaluate((s) => document.querySelectorAll(s).length, sel);
+  const rows = [["top", await measure()]];
+  for (let i = 0; i < n; i++) {
+    const label = await page.evaluate(([s, i]) => { const e = document.querySelectorAll(s)[i]; e.scrollIntoView({ block: "start" });
+      return e.tagName.toLowerCase() + (e.id ? "#" + e.id : e.className && typeof e.className === "string" ? "." + e.className.split(" ")[0] : "") + ` (${i})`; }, [sel, i]);
+    await page.waitForTimeout(2000); // 2 s without input, then measure
+    rows.push([label, await measure()]);
+  }
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500);
+  const b0 = await busy(), t0 = Date.now();
+  for (let i = 0; i < 24; i++) { await page.mouse.wheel(0, 260); await page.waitForTimeout(120); }
+  const scrollMs = Math.round(((await busy()) - b0) * 1000 / ((Date.now() - t0) / 1000));
+  const info = await page.evaluate(() => ({ long: window.__long, gl: window.__gl,
+    canvases: [...document.querySelectorAll("canvas")].map((c) => `${c.width}x${c.height} (css ${c.clientWidth}x${c.clientHeight})`),
+    imageMB: +([...document.images].reduce((a, i) => a + i.naturalWidth * i.naturalHeight * 4, 0) / 1048576).toFixed(1) }));
+  await ctx.close();
+  const longest = Math.max(0, ...info.long);
+  const fails = [];
+  for (const [name, m] of rows) {
+    if (m.raf > GATE.idleRaf) fails.push(`${name}: ${m.raf} rAF/s at rest (E15)`);
+    if (m.ms > GATE.mainMsPerS) fails.push(`${name}: ${m.ms} ms/s main thread at rest (E8)`);
+  }
+  if (scrollMs > GATE.mainMsPerS) fails.push(`scrolling: ${scrollMs} ms/s main thread (E8)`);
+  if (longest > GATE.longTask) fails.push(`long task ${longest} ms (E8)`);
+  const report = { page: target, rest: Object.fromEntries(rows), scrollMsPerS: scrollMs, longestTask: longest, webglContexts: info.gl, canvases: info.canvases, decodedImageMB: info.imageMB, fails };
+  writeFileSync(join(OUT, "perf.json"), JSON.stringify(report, null, 1) + "\n");
+  console.log(rows.map(([k, m]) => `${k.padEnd(24)} ${String(m.raf).padStart(5)} rAF/s ${String(m.ms).padStart(5)} ms/s`).join("\n"));
+  console.log(`scrolling ${scrollMs} ms/s · longest task ${longest} ms · ${info.gl} WebGL · images ${info.imageMB} MB decoded`);
+  console.log(fails.length ? `GATE FAIL\n- ${fails.join("\n- ")}` : "gate: pass");
+  return fails.length ? 1 : 0;
+}
+
+async function strip() {
+  const sel = opt("sel"); if (!sel) { console.error("strip needs --sel <css>"); return 2; }
+  const act = opt("do", "flick");
+  const times = opt("times", "0,80,160,240,320,480,640,800,1000,1300,1600,2000").split(",").map(Number);
+  const { ctx, page } = await open(flag("desktop") ? DESK : PHONE);
+  await page.waitForTimeout(3000);
+  const el = await page.$(sel); if (!el) { console.error(`no element for ${sel}`); return 2; }
+  await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+  const box = await el.boundingBox();
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  const drag = async (dx, holdMs) => {
+    await page.mouse.move(cx, cy); await page.mouse.down();
+    for (let i = 1; i <= 6; i++) { await page.mouse.move(cx + (dx * i) / 6, cy); await page.waitForTimeout(16); }
+    if (holdMs) await page.waitForTimeout(holdMs);
+    await page.mouse.up();
+  };
+  const frames = [];
+  const t0 = Date.now();
+  if (act === "flick") await drag(-box.width * 0.4, 0);
+  if (act === "hold") await drag(-box.width * 0.25, 400);
+  if (act === "tap") await el.click();
+  for (const t of times) {
+    const wait = t - (Date.now() - t0); if (wait > 0) await page.waitForTimeout(wait);
+    frames.push({ t: Date.now() - t0, b: (await page.screenshot({ clip: box })).toString("base64") });
+  }
+  await ctx.close();
+  const c2 = await browser.newContext({ viewport: { width: 1600, height: 400 } });
+  const p2 = await c2.newPage();
+  await p2.setContent(`<body style="margin:0;background:#777;font:12px system-ui"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px">${frames.map((f) => `<figure style="margin:0;background:#fff"><img src="data:image/png;base64,${f.b}" style="height:260px;display:block"><figcaption style="padding:2px 4px">${f.t} ms</figcaption></figure>`).join("")}</div></body>`);
+  const name = `strip-${act}-${sel.replace(/[^a-z0-9]+/gi, "_")}.png`;
+  await p2.screenshot({ path: join(OUT, name), fullPage: true });
+  await c2.close();
+  console.log(`${name}: ${frames.length} frames (${act})`);
+  return 0;
+}
+
+let code = 0;
+try { code = cmd === "shoot" ? (await shoot(), 0) : cmd === "perf" ? await perf() : cmd === "strip" ? await strip() : 2; }
+finally { await browser.close(); }
+if (code === 2 && !["shoot", "perf", "strip"].includes(cmd)) console.error(`unknown command ${cmd}`);
+process.exit(code);

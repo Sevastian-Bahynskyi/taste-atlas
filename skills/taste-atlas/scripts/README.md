@@ -30,3 +30,15 @@ Detectors are one table (`DETECTORS` in `scan.mjs`): `[id, file types, pattern(s
 ```sh
 node --test test/scan.test.mjs
 ```
+
+# verify.mjs
+
+Captures for the verification step of [taste-design](../../taste-design/SKILL.md) and for [taste-audit](../../taste-audit/SKILL.md). It needs Playwright from your own project (this repository has none): run it where `node_modules/playwright` exists, or set `PLAYWRIGHT_FROM=/path/to/package.json`. `CHROMIUM=/path/to/chrome` picks the browser binary.
+
+```sh
+node verify.mjs shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, 320 px, 200 % text; overflow + console errors
+node verify.mjs perf page.html                        # the performance gate at 390 px, 4× CPU throttle; exit 1 on a fail
+node verify.mjs strip page.html --sel .gallery --do hold   # frame strip: flick | hold (hold still 400 ms, release) | idle | tap
+```
+
+Output goes to `--out` (default `./verify/`). The gate numbers are taste-design's "Done when": 0 animation frames at rest, under 100 ms of main thread per second, no task over 200 ms. Headless GPU numbers say nothing about a mid-range Android; confirm there.

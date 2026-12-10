@@ -186,7 +186,7 @@ S1 · confirmed · grep + screenshot · scan `C8` · [quick](../quick/colour.md#
 - HN thread: "beige/cream colors, orange accents, and serif typefaces" named as AI aesthetics (jjcm, monk_grilla, eddythompson80); others dispute it as pre-AI SaaS rebrand style. ([hn.svelte.dev](https://hn.svelte.dev/item/49117099))
 - Impeccable README: without guidance the model builds "the tasteful default: cream page, thin serif, italic accent, pill buttons." ([github.com](https://github.com/pbakaus/impeccable/blob/main/README.md))
 
-**Not slop.** Editorial/bookshop/hospitality brands where cream+serif is the real identity and was chosen with reference.
+**Not slop.** Editorial/bookshop/hospitality brands where cream+serif is the real identity and was chosen with reference. A serif display face on its own is not C8. When a reference's face or palette is this category's default (a ceramics studio in cream and serif), take the reference's role (quiet, editorial, warm) and choose a face and ground that aren't the default.
 
 **Examples.** Web: Cream page, thin serif headline with one italic word, terracotta CTA. Mobile: Journal app in cream with serif titles and rust accent.
 

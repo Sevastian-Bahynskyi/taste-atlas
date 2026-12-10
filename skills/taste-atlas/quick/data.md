@@ -31,7 +31,7 @@ S2 · confirmed · screenshot + reading
 - **Rule:** A named person, real dates and a way to reach someone appear somewhere.
 - **Why:** Generic generation has nobody to attribute.
 - **Check:** read: any real name, date or screenshot of the real thing?
-- **Not a fail:** Anonymous projects by design.
+- **Not a fail:** Anonymous projects by design. A brief with no real facts (a fictional or unnamed client): leave the slot visibly marked as the client's to fill ("[studio address]", "[founder's name]") or leave it out. Never invent people, addresses, registration numbers or quotes (W4); invented specifics are fake precision, itself a tell.
 - **Fix:** A named person, a date, a place, a contact. [Full entry](../full/data.md#d3-no-author-no-specifics)
 
 ### D4 Uniform grid where real things vary

@@ -1,10 +1,85 @@
 {
- "about": "Pages built with these skills, newest first. Rule A13 (no house style) compares a new direction with the last five entries: background, accent, display face, signature effect. Add every new output here when it ships.",
+ "about": "Pages built with these skills, newest first. Rule A13 (no house style) compares a new direction with the five newest entries (the top five): background, accent, display face, signature effect. Add every new output here when it ships.",
  "outputs": [
-  {"name": "Taste Atlas guide v2", "date": "2026-12-09", "bg": "#0b0b0a", "accent": "#ff6b2c", "display": "Archivo", "text": "Inter Tight", "mono": "Geist Mono", "signature": "WebGL velocity ribbon of reference captures"},
-  {"name": "Taste Atlas guide v1", "date": "2026-12-09", "bg": "#e3eae6", "accent": "#1d7546", "display": "Archivo", "text": "Inter Tight", "mono": "Geist Mono", "signature": "live demo embeds"},
-  {"name": "Taste Atlas demos (showcase)", "date": "2026-12-09", "bg": "#0b0b0c", "accent": "#2f6fde / #e8571f", "display": "Instrument Serif", "text": "Geist", "mono": "Geist Mono", "signature": "ten scroll-driven demos"},
-  {"name": "Taste Atlas (references)", "date": "2026-12-09", "bg": "#0c0c0d", "accent": "#e8dcc4", "display": "Instrument Serif", "text": "Geist", "mono": "Geist Mono", "signature": "reference capture grid"},
-  {"name": "Round 4 effect pages (b1–b9, Slop or not, summary)", "date": "2026-12-08", "bg": "#0e0e10", "accent": "none", "display": "Fraunces", "text": "Geist", "mono": "Geist Mono", "signature": "tile grid of live effects"}
+  {
+   "name": "Pace iOS screens (trial B3)",
+   "date": "2026-12-10",
+   "bg": "#f2f2f7",
+   "accent": "#0a7a6d",
+   "display": "SF Pro (system)",
+   "text": "SF Pro (system)",
+   "mono": "none",
+   "signature": "real OpenStreetMap route drawn on once; Liquid Glass control layer"
+  },
+  {
+   "name": "Tally homepage (trial B2)",
+   "date": "2026-12-10",
+   "bg": "#f6f7f7",
+   "accent": "#ffd23f highlighter (signal only), ink #111416 buttons",
+   "display": "Hanken Grotesk",
+   "text": "Hanken Grotesk",
+   "mono": "none",
+   "signature": "live payment split bar (VAT / income tax / yours)"
+  },
+  {
+   "name": "Ler landing page (trial B1)",
+   "date": "2026-12-09",
+   "bg": "#e4e6e3",
+   "accent": "#22407a",
+   "display": "Albert Sans",
+   "text": "Albert Sans",
+   "mono": "none",
+   "signature": "three.js still life: lathe-thrown glazed stoneware on a shelf under window light, rendered on demand"
+  },
+  {
+   "name": "Taste Atlas guide v2",
+   "date": "2026-12-09",
+   "bg": "#0b0b0a",
+   "accent": "#ff6b2c",
+   "display": "Archivo",
+   "text": "Inter Tight",
+   "mono": "Geist Mono",
+   "signature": "WebGL velocity ribbon of reference captures"
+  },
+  {
+   "name": "Taste Atlas guide v1",
+   "date": "2026-12-09",
+   "bg": "#e3eae6",
+   "accent": "#1d7546",
+   "display": "Archivo",
+   "text": "Inter Tight",
+   "mono": "Geist Mono",
+   "signature": "live demo embeds"
+  },
+  {
+   "name": "Taste Atlas demos (showcase)",
+   "date": "2026-12-09",
+   "bg": "#0b0b0c",
+   "accent": "#2f6fde / #e8571f",
+   "display": "Instrument Serif",
+   "text": "Geist",
+   "mono": "Geist Mono",
+   "signature": "ten scroll-driven demos"
+  },
+  {
+   "name": "Taste Atlas (references)",
+   "date": "2026-12-09",
+   "bg": "#0c0c0d",
+   "accent": "#e8dcc4",
+   "display": "Instrument Serif",
+   "text": "Geist",
+   "mono": "Geist Mono",
+   "signature": "reference capture grid"
+  },
+  {
+   "name": "Round 4 effect pages (b1–b9, Slop or not, summary)",
+   "date": "2026-12-08",
+   "bg": "#0e0e10",
+   "accent": "none",
+   "display": "Fraunces",
+   "text": "Geist",
+   "mono": "Geist Mono",
+   "signature": "tile grid of live effects"
+  }
  ]
 }

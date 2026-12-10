@@ -81,7 +81,7 @@ S1 · confirmed · grep + screenshot · scan `C8`
 - **Rule:** Cream page, thin serif, terracotta accent and an italic word appear only when the brand chose them from references.
 - **Why:** After people banned purple/Inter, models and design skills converged on a new default; Claude-style cream/orange now reads as AI.
 - **Check:** grep cream hexes, `bg-stone-50`, `#d97757`; screenshot: cream, serif H1, one italic orange word?
-- **Not a fail:** Editorial/bookshop/hospitality brands where cream+serif is the real identity and was chosen with reference.
+- **Not a fail:** Editorial/bookshop/hospitality brands where cream+serif is the real identity and was chosen with reference. A serif display face on its own is not C8. When a reference's face or palette is this category's default (a ceramics studio in cream and serif), take the reference's role (quiet, editorial, warm) and choose a face and ground that aren't the default.
 - **Fix:** Palette and faces derived from the product's own references, shown to the owner as variants. [Full entry](../full/colour.md#c8-the-tasteful-default-cream-serif-terracotta)
 
 ### C9 Neobrutalism by reflex

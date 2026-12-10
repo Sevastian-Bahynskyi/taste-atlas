@@ -64,7 +64,7 @@ S2 · confirmed · screenshot + reading · [quick](../quick/data.md#d3-no-author
 - "No author: no named person, note, or sign of who made the page"; "No specificity: no numbers, names, screenshots, or dates". ([21st.dev](https://21st.dev/blog/website-not-look-ai-generated))
 - HN: generic About page; (MassiveQuasar) "even your email address is vibe code". ([hn.svelte.dev](https://hn.svelte.dev/item/45622944))
 
-**Not slop.** Anonymous projects by design.
+**Not slop.** Anonymous projects by design. A brief with no real facts (a fictional or unnamed client): leave the slot visibly marked as the client's to fill ("[studio address]", "[founder's name]") or leave it out. Never invent people, addresses, registration numbers or quotes (W4); invented specifics are fake precision, itself a tell.
 
 **Examples.** Web: About page "We are a passionate team". Mobile: App store listing without owner info.
 

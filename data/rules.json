@@ -1662,7 +1662,7 @@
      "url": "https://github.com/pbakaus/impeccable/blob/main/README.md"
     }
    ],
-   "not_slop": "Editorial/bookshop/hospitality brands where cream+serif is the real identity and was chosen with reference.",
+   "not_slop": "Editorial/bookshop/hospitality brands where cream+serif is the real identity and was chosen with reference. A serif display face on its own is not C8. When a reference's face or palette is this category's default (a ceramics studio in cream and serif), take the reference's role (quiet, editorial, warm) and choose a face and ground that aren't the default.",
    "web": "Cream page, thin serif headline with one italic word, terracotta CTA.",
    "mobile": "Journal app in cream with serif titles and rust accent.",
    "fix": {
@@ -5359,7 +5359,7 @@
      "url": "https://hn.svelte.dev/item/45622944"
     }
    ],
-   "not_slop": "Anonymous projects by design.",
+   "not_slop": "Anonymous projects by design. A brief with no real facts (a fictional or unnamed client): leave the slot visibly marked as the client's to fill (\"[studio address]\", \"[founder's name]\") or leave it out. Never invent people, addresses, registration numbers or quotes (W4); invented specifics are fake precision, itself a tell.",
    "web": "About page \"We are a passionate team\".",
    "mobile": "App store listing without owner info.",
    "fix": {
