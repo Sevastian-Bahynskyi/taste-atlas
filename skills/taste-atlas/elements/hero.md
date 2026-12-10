@@ -21,6 +21,8 @@ No eyebrow label · cut text that does nothing · a real typeface · 3–4 font 
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the third colour on the hero's one button or one highlighted word, nowhere else on the first screen.
+
 ## Build
 Text reveal: split lines, mask each, rise 100% → 0 with a stagger of 40–80 ms. Preloader ≤ 1.2 s, skip on revisit. Media switch: crossfade or `clip-path` wipe on an interval or on hover of the headline words. Shrinking/expanding: scroll-driven `animation-timeline: view()` or Motion `useScroll`.
 

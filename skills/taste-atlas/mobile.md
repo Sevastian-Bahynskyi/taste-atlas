@@ -18,7 +18,7 @@ The atlas gives the ideas; the Expo skills give the how. The project's own desig
 | Materials, semantic colours, HIG styling | `expo-native-ui` |
 | Tokens, consistency, the "looks AI-made, not native" check | `expo-design-system` |
 
-**Not for app screens:** Emil's skill, Impeccable `live`, `scripts/verify.mjs` (all web only).
+**Not for app screens:** Emil's skill, Impeccable `live`, `scripts/verify.mjs` (all web only). Impeccable's `audit` and `adapt` have native references (`audit.native`, `ios`, `android`) and can be used on app screens.
 
 ## Showing options in the app
 Put the 2–3 options behind a dev-menu switch (CoupleGoAI did this for Lists in #1217), show them on the iOS simulator, and send a short screen recording of each. The owner picks; then remove the losers.

@@ -18,4 +18,4 @@ Shrink on press · start at 95 % with a fade, never from zero · grow from the t
 Test these before shipping a flow: back mid-payment pays twice · back closes the whole app · back after send sends again · swipe back wipes the form · back from a deep link leaves the app · back skips screens · back restarts onboarding · back does nothing · back shows login while signed in · back opens a deleted page · back cancels an upload silently · an accidental edge swipe.
 
 ## Hero, 10 steps (Kevin Kopp)
-No eyebrow label · cut text that does nothing · choose a real typeface · 3–4 font sizes max · full-screen imagery when you have it · spread title, text and button across the screen · a simple header · a short preloader (first visit) · reveal the text after it · consider a media switch · make sure it's as good on a phone.
+The list lives on the hero page: [`elements/hero.md`](elements/hero.md). Its removals overlap Impeccable; its additions (full-screen imagery, spread layout, text reveal, media switch) are hero options.

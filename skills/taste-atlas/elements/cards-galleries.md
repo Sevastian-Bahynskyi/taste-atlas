@@ -20,6 +20,8 @@ All recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/gallerie
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the third colour on the active card's indicator or its action.
+
 ## Native
 Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, `react-native-pager-view` for full-page swipes.
 

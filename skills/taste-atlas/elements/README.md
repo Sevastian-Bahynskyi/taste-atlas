@@ -10,6 +10,7 @@ One page per element. Each page says what the element is for, lists the ways to 
 | Toggles, segmented controls, pickers | [toggles-segmented.md](toggles-segmented.md) |
 | Forms and inputs | [forms-inputs.md](forms-inputs.md) |
 | Hero (first screen) | [hero.md](hero.md) |
+| Steps and "how it works" | [steps-how-it-works.md](steps-how-it-works.md) |
 | Lists of services, projects, features | [lists-sections.md](lists-sections.md) |
 | Cards, galleries, carousels | [cards-galleries.md](cards-galleries.md) |
 | Sheets, drawers, modals | [sheets-modals.md](sheets-modals.md) |

@@ -1,6 +1,6 @@
 ---
 name: taste-atlas
-description: Use whenever building or correcting website or mobile-app UI. Triggers include building a component, a screen or a page; fixing one; "make it better", "make it memorable", "this looks generic or AI-made"; "what are the options for X?"; "what style could this be?"; and looking for inspiration. Knows the elements (navigation, tab bar, buttons, toggles, forms, hero, lists, cards and galleries, sheets, footer, backgrounds, text motion, scroll and pointer effects, transitions, numbers, empty and error states, onboarding, logos), each with several ways to build it and live examples. Also knows named styles, 32 live references, and free and paid sources and libraries. Routes craft and checks to Impeccable, Emil Kowalski's skill and the Expo skills.
+description: Use whenever building or correcting website or mobile-app UI. Triggers include building a component, a screen or a page; fixing one; "make it better", "make it memorable", "this looks generic or AI-made"; "what are the options for X?"; "what style could this be?"; and looking for inspiration. Knows the elements (navigation, tab bar, buttons, toggles, forms, hero, steps and how it works, lists, cards and galleries, sheets, footer, backgrounds, text motion, scroll and pointer effects, transitions, numbers, empty and error states, onboarding, logos), each with several ways to build it and live examples. Also knows named styles, 32 live references, and free and paid sources and libraries. Routes craft and checks to Impeccable, Emil Kowalski's skill and the Expo skills.
 ---
 
 # Taste Atlas
@@ -16,7 +16,7 @@ It is not a rulebook. Craft and checks come from the skills in "Who does what" b
 | Build a component ("a pricing toggle", "the tab bar") | Step 4 straight away: 2–3 options, the owner picks, build. Use the project's style if it has one. | [`elements/<x>.md`](elements/README.md), [`sources.md`](sources.md) |
 | Build a screen or a page | Steps 1–5 | [`styles.md`](styles.md) at step 2, [`elements/`](elements/README.md) at step 4 |
 | Fix or polish something | Diagnose with Impeccable `critique` or `audit` (web) or `expo-design-system` (app). Fix the craft faults. For each weak element, offer options instead of only removing things. | [`elements/`](elements/README.md), [`checks.md`](checks.md) |
-| "Looks generic", "feels AI-made", "flat", "grey" | Name the top 3 reasons, one line each. Then propose: a named style, a 2 + 1 palette, and options for the one or two elements that would change it most. Removing things alone is never the answer. | [`problems.md`](problems.md), [`styles.md`](styles.md) |
+| "Looks generic", "feels AI-made", "flat", "grey" | Run Impeccable `critique` (its detector lists the tells), then name the top 3 reasons, one line each. Then propose: a named style, a 2 + 1 palette, and options for the one or two elements that would change it most. Removing things alone is never the answer. | [`problems.md`](problems.md), [`styles.md`](styles.md) |
 | A problem, not a component ("people don't get it", "nobody clicks") | Pick 2–3 moves from different rows, then build the chosen one | [`problems.md`](problems.md) |
 | "What exists?", "show me options", inspiration | Answer with named ways and live links. Offer to open them. | [`elements/`](elements/README.md), [`references/`](references/index.md), [`sources.md`](sources.md) |
 | Choose a style | 3 named styles, each with a 2 + 1 palette, a type pairing and a live example | [`styles.md`](styles.md) |
@@ -30,7 +30,7 @@ It is not a rulebook. Craft and checks come from the skills in "Who does what" b
 2. **Style and palette.** Offer 2–3 named styles from [`styles.md`](styles.md), each with a 2 + 1 palette and a type pairing. Show them on the real content when you can. The owner picks.
 3. **Plain working build.** Use real content, working controls, the picked tokens, and native controls on mobile. No effects yet.
 4. **Element pass.** For each element that deserves it, build 2–3 running options from at least two sources.
-   - Web: show them side by side; Impeccable `live` can cycle them.
+   - Web: show them side by side; Impeccable `generate` or `live` can cycle them.
    - App: put them behind a dev switch on the simulator.
 
    The owner picks; build that one exactly, and lose no feature or state.
@@ -58,7 +58,7 @@ Never paste their code or prompt text, and never copy their images, fonts or log
 
 | Skill | Use it for |
 |---|---|
-| **Impeccable** (`impeccable`) | Product context, the craft floor, and the commands `critique`, `audit`, `polish`, `harden`, `clarify`, `colorize`, `bolder`, `quieter`, `animate`, `live`. **When this flow runs, steps 1–2 belong to the atlas;** call Impeccable by command, not its `new-work` flow. |
+| **Impeccable** (`impeccable`) | Product context, the craft floor, and the commands `critique`, `audit`, `polish`, `harden`, `clarify`, `colorize`, `bolder`, `quieter`, `animate`, `generate`, `live`. Keep its setup (`context`, the craft floor) before UI edits. **When this flow runs, steps 1–2 belong to the atlas:** feed Impeccable the picked style and palette and call it by command, not through its `init`/`new-work` direction flow. Its scores inform the work; the owner's pick decides. |
 | **Emil Kowalski** (`emil-design-eng`) | Web motion and press feel: easing, origin, timing, transitions vs keyframes. Web only. |
 | **apple-design** | Gestures, springs, interruptible motion, materials, on the web |
 | **frontend-design** | Committing to a bold direction and type at step 2 |
@@ -74,13 +74,13 @@ Don't restate what those skills already say. The atlas holds what exists, where 
 - **Read the context first:** what the screen is for, the platform and version, the stack in `package.json`, and the brand files.
 - **Check what the idea needs.** If it depends on photography, film or 3D you don't have, say so with the option, or pick one that runs on type, layout, data or interaction.
 - **Build phone first** (390 px), then desktop. Gestures work with one thumb; nothing needs hover.
-- **One signature moment per page;** everything else supports it.
+- **One signature moment per page;** everything else supports it. If another section must be memorable too, make it the signature and quiet the hero, or give it a quieter version of the same idea.
 - **Never swap one trend for another.** When removing a focal effect, bring 2–4 replacements for the owner to choose from.
 - **Finish pass:** wrapped or clipped labels, overflowing fields, controls that do nothing, dates that don't match their weekday.
 
 ## Files
 
-- [`elements/`](elements/README.md): 19 element pages, each listing ways, live examples, the web and app build, and references.
+- [`elements/`](elements/README.md): 20 element pages, each listing ways, live examples, the web and app build, where the third colour goes, and references.
 - [`problems.md`](problems.md): common problems and different moves for each.
 - [`styles.md`](styles.md): named styles, each with a palette, type and examples.
 - [`sources.md`](sources.md): where to look, free and paid, and how to rebuild from looking.

@@ -11,6 +11,8 @@
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the mark keeps the brand's own colours.
+
 ## Rule
 One appearance per session; the logo in the nav stays still.
 

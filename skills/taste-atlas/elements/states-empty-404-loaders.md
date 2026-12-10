@@ -9,6 +9,8 @@ Space Invaders (0:04) · Brick breaker made of the page (0:10) · Tetris of 4s a
 **Errors:** say what happened and how to fix it, in place; shake + haptic for a wrong code (Arshan 0:07).
 **Empty:** one sentence of why it's empty + the action that fills it; an illustration only if the brand has a voice.
 
+**2 + 1 here:** the third colour on the action that gets people out of the state.
+
 ## Look for more
 Originkit → Loader (31) · Details → filter by 404 / Empty.
 

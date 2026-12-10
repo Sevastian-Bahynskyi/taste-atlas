@@ -18,6 +18,8 @@ Reel https://www.instagram.com/reel/DgtEFA2ItQ-/ (Kopp; all from Details' 400 fo
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the third colour on the footer's one action (sign up, contact).
+
 ## Build
 Curtain: footer `position: sticky; bottom: 0` under a page with a background and `z-index` above. Blur: `backdrop-filter` on the sliding layer (check contrast both themes). Stretch: scroll-driven `scaleY` per letter with `transform-origin: top`.
 

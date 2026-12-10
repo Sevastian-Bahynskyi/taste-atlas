@@ -242,7 +242,8 @@
   "checked": "2026-12-09",
   "elements": [
    "onboarding",
-   "cursor-pointer"
+   "cursor-pointer",
+   "steps-how-it-works"
   ]
  },
  {
@@ -565,7 +566,8 @@
   "checked": "2026-12-09",
   "elements": [
    "scroll-and-pointer-effects",
-   "numbers-data"
+   "numbers-data",
+   "steps-how-it-works"
   ]
  },
  {
@@ -750,7 +752,8 @@
   "checked": "2026-12-09",
   "elements": [
    "transitions",
-   "buttons-controls"
+   "buttons-controls",
+   "forms-inputs"
   ]
  },
  {
@@ -804,7 +807,8 @@
   "checked": "2026-12-09",
   "elements": [
    "numbers-data",
-   "states-empty-404-loaders"
+   "states-empty-404-loaders",
+   "forms-inputs"
   ]
  },
  {
@@ -1075,7 +1079,8 @@
   "assets_needed": "A clean, named, layered model of the product (scripted or modelled). Mesh names drive the animation.",
   "checked": "2026-12-09",
   "elements": [
-   "scroll-and-pointer-effects"
+   "scroll-and-pointer-effects",
+   "steps-how-it-works"
   ]
  },
  {
@@ -1130,7 +1135,8 @@
   "assets_needed": "High-quality collection images and true, sourced stories per stop.",
   "checked": "2026-12-09",
   "elements": [
-   "scroll-and-pointer-effects"
+   "scroll-and-pointer-effects",
+   "steps-how-it-works"
   ]
  },
  {

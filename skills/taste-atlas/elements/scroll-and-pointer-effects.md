@@ -21,6 +21,8 @@
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the effect carries the two main colours; the third marks what the effect points at.
+
 ## Build
 Scroll: CSS scroll-driven animations first; Motion `useScroll` or GSAP ScrollTrigger when it needs pinning. 3D: CSS 3D transforms for carousels and cylinders; three.js/React Three Fiber only for a real scene. Pointer: one rAF loop that runs only while the pointer moves. Approved recipes: [`../techniques/catalog.md`](../techniques/catalog.md).
 

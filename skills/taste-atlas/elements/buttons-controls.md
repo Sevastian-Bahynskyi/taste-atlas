@@ -28,6 +28,8 @@
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the third colour on the primary action only; secondary buttons stay in the two main colours.
+
 ## Build
 - **Feel:** press scale ~0.97 on `:active`/pressIn, 100–160 ms ease-out; exits faster than entrances; never animate from `scale(0)` (Emil's skill has the full list: route to **emil-design-eng**).
 - **Web:** Motion or CSS; rollover text = two stacked copies in an `overflow: clip` box; liquid arrow = SVG path morph or `clip-path`; tick = `stroke-dashoffset`.

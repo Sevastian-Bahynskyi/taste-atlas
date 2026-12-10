@@ -33,6 +33,8 @@ Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.c
 
 ★ = the owner picked it. Owner's earlier gradient marks: grain, dither, halftone, fluted, thermal, aura, caustics, riso, ASCII, lens, iridescent = good; generic AI purple, sunset, candy, chrome-on-everything = bad.
 
+**2 + 1 here:** a background is one of the two main colours (or a texture of it); the third colour never fills a background.
+
 ## Rules of use
 One living background per page; still elsewhere. Pause off-screen and after 2 s idle. Contrast over the texture in both themes. A still image fallback for reduced motion and no WebGL.
 

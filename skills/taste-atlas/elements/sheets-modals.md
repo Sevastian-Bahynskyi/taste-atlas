@@ -12,6 +12,8 @@
 | Glass window | A floating translucent panel over content | native material on iOS; `backdrop-filter` on web (check contrast) |
 | Context menu | Long-press shows actions with a preview | native menu (`@expo/ui`, expo-router Link preview) |
 
+**2 + 1 here:** the third colour on the sheet's confirm action.
+
 ## Pitfalls
 Scroll that leaks behind the sheet; focus not returned on close; a modal for something that should be inline.
 

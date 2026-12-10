@@ -10,6 +10,8 @@
 - **Live preview:** the result updates as they answer.
 - **Permission asks in context**, right before the feature needs them, with a sentence of why.
 
+**2 + 1 here:** the third colour on the continue button; progress in a main colour.
+
 ## Native
 expo-router stack with `gestureEnabled` thought through (see the back-gesture list in [`../checks.md`](../checks.md#back-gesture-bugs-mobile-arshan-adili)); haptics on each completed step.
 

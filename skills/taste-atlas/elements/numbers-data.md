@@ -11,6 +11,8 @@
 - **Scroll-scrubbed big numbers** for a story (Apple AirPods reference).
 - **Real terrain / map as data** (Ridgeline reference: contour lines from elevation data).
 
+**2 + 1 here:** the third colour on the one number or delta that matters.
+
 ## Build
 `font-variant-numeric: tabular-nums`; `Intl.NumberFormat` for units; digits as a vertical strip moved with `transform`. Charts: route to the **dataviz** skill when it's installed.
 

@@ -12,6 +12,8 @@
 
 The owner's note on toys with no job ("Things with weight"): "Most of them are useless". Give the effect a job.
 
+**2 + 1 here:** the cursor label or ring can take the third colour over clickable things only.
+
 ## Build
 One rAF loop only while the pointer moves; `pointer: fine` media query; nothing that hides the system cursor without a reason; nothing on touch.
 

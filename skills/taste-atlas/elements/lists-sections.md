@@ -21,6 +21,8 @@ Reel https://www.instagram.com/reel/DgdzEbsIdqC/ (Kopp)
 
 ★ = the owner picked it.
 
+**2 + 1 here:** the third colour on the hovered or open row, or on its arrow.
+
 ## Build
 Rows = semantic list of links; the effect sits on `:hover`/`:focus-visible` (and a tap state on phones). Scroll unfold: `animation-timeline: view()` with a `@supports` fallback. Cursor image: one absolutely positioned image, lerped with rAF only while hovering.
 

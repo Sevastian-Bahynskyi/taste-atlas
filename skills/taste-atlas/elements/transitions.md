@@ -8,6 +8,8 @@
 - **Paper and sheet material** (reference quality "Transitions made of paper and sheets": push, tear, peel, turn).
 - **Section transitions:** Details has a filter for them (Page Transitions, Section Transitions).
 
+**2 + 1 here:** no third colour in transitions; they carry the surfaces they move.
+
 ## Build
 Keep under 300–400 ms for navigation; longer only for a one-off story. Respect reduced motion: crossfade instead. Never block input during a transition.
 

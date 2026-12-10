@@ -20,6 +20,8 @@
 
 ★ = the owner picked it (10 Dec 2026). Reel: https://www.instagram.com/reel/DgbTe9aIbU8/
 
+**2 + 1 here:** the third colour on the one call to action inside the open menu (Contact, Book, Start), never on every link.
+
 ## Build
 - **Web:** one shared element that changes size is a *layout animation*: Motion `layout`/`layoutId`, or the View Transitions API (`view-transition-name`) with no library. Springs for the grow (Emil: no bounce on chrome unless it's the brand move), `clip-path` for reveals, `inert` + focus trap + Esc + `aria-expanded` for the open state.
 - **Push and drop variants:** transform the page wrapper (`translate`, `scale`, `rotate`) instead of animating layout; keep the menu under it at `z-index` below.
