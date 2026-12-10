@@ -1,0 +1,21 @@
+# Craft basics (owner-added, 10 Dec 2026)
+
+Six short rules the owner chose from the reels. They add to Impeccable and Emil's skill; they don't replace them.
+
+## Colour: 2 + 1 (Diego Aranda)
+Two colours do 90 % of the work. One surprising colour gets 10 %, only on what you want pressed. Pairs from the reel: black/white + lime; navy/cream + coral; forest/beige + electric purple. A page with no third colour is a choice to defend, not a default.
+
+## Spacing scale (Arshan Adili)
+One scale: 4, 8, 12, 16, 24, 32 (then 48, 64 for sections). Related things sit closer. At most three gap sizes on one screen. Bigger text gets more padding. Snap to 8.
+
+## Nested corners (Arshan Adili)
+Inner radius = outer radius − the gap between them. When that nears zero, keep a small radius (2–4) so it doesn't look square. Check on the largest and smallest instance.
+
+## Motion, 10 tips (Dzianis Kravchu; Emil's skill says the same in depth)
+Shrink on press · start at 95 % with a fade, never from zero · grow from the trigger · stagger lists · skeletons over spinners · roll numbers · shake on error · draw the check · exit faster than enter · be optimistic (show the result, sync in the background).
+
+## Back-gesture bugs (mobile, Arshan Adili)
+Test these before shipping a flow: back mid-payment pays twice · back closes the whole app · back after send sends again · swipe back wipes the form · back from a deep link leaves the app · back skips screens · back restarts onboarding · back does nothing · back shows login while signed in · back opens a deleted page · back cancels an upload silently · an accidental edge swipe.
+
+## Hero, 10 steps (Kevin Kopp)
+No eyebrow label · cut text that does nothing · choose a real typeface · 3–4 font sizes max · full-screen imagery when you have it · spread title, text and button across the screen · a simple header · a short preloader (first visit) · reveal the text after it · consider a media switch · make sure it's as good on a phone.

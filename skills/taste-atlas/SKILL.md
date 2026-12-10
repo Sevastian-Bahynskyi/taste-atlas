@@ -1,36 +1,91 @@
 ---
 name: taste-atlas
-description: The shared knowledge base behind taste-design, taste-audit and taste-fix. A one-page checklist of sourced rules (taste, certified UX laws such as Fitts, Hick and Jakob, accessibility and platform floor, 98 AI-slop tells, motion and effects), short and full entries per rule, a curated atlas of real references organised by quality, and technique sketches. Use it directly to answer "which UX law applies here?", "is this AI slop?", "what does good look like for X?", "which reference shows this quality?", or to look up a rule by its ID (C1, H3, N2...).
+description: Use whenever building or correcting website or mobile-app UI. Triggers include building a component, a screen or a page; fixing one; "make it better", "make it memorable", "this looks generic or AI-made"; "what are the options for X?"; "what style could this be?"; and looking for inspiration. Knows the elements (navigation, tab bar, buttons, toggles, forms, hero, lists, cards and galleries, sheets, footer, backgrounds, text motion, scroll and pointer effects, transitions, numbers, empty and error states, onboarding, logos), each with several ways to build it and live examples. Also knows named styles, 32 live references, and free and paid sources and libraries. Routes craft and checks to Impeccable, Emil Kowalski's skill and the Expo skills.
 ---
 
 # Taste Atlas
 
-Where to go for which job:
+The atlas widens what you consider before you build. It answers three questions: what exists out there, how many ways a thing can be done, and where each is live. It also gives a light flow for building with the owner's picks.
 
-| Job | Go to |
+It is not a rulebook. Craft and checks come from the skills in "Who does what" below; the atlas adds the ideas and the owner's taste.
+
+## Route the request
+
+| The ask | Do | Open |
+|---|---|---|
+| Build a component ("a pricing toggle", "the tab bar") | Step 4 straight away: 2–3 options, the owner picks, build. Use the project's style if it has one. | [`elements/<x>.md`](elements/README.md), [`sources.md`](sources.md) |
+| Build a screen or a page | Steps 1–5 | [`styles.md`](styles.md) at step 2, [`elements/`](elements/README.md) at step 4 |
+| Fix or polish something | Diagnose with Impeccable `critique` or `audit` (web) or `expo-design-system` (app). Fix the craft faults. For each weak element, offer options instead of only removing things. | [`elements/`](elements/README.md), [`checks.md`](checks.md) |
+| "Looks generic", "feels AI-made", "flat", "grey" | Name the top 3 reasons, one line each. Then propose: a named style, a 2 + 1 palette, and options for the one or two elements that would change it most. Removing things alone is never the answer. | [`problems.md`](problems.md), [`styles.md`](styles.md) |
+| A problem, not a component ("people don't get it", "nobody clicks") | Pick 2–3 moves from different rows, then build the chosen one | [`problems.md`](problems.md) |
+| "What exists?", "show me options", inspiration | Answer with named ways and live links. Offer to open them. | [`elements/`](elements/README.md), [`references/`](references/index.md), [`sources.md`](sources.md) |
+| Choose a style | 3 named styles, each with a 2 + 1 palette, a type pairing and a live example | [`styles.md`](styles.md) |
+| Mobile app | As above, native first | [`mobile.md`](mobile.md) |
+
+**Before offering options, open the element page.** Offer at least one option you wouldn't reach for by default, and say where each one can be seen live (a URL, or a reel and the second).
+
+## The flow for something new
+
+1. **Idea and structure.** List the sections or screens, with one line each on what it carries. The owner approves the structure before any UI.
+2. **Style and palette.** Offer 2–3 named styles from [`styles.md`](styles.md), each with a 2 + 1 palette and a type pairing. Show them on the real content when you can. The owner picks.
+3. **Plain working build.** Use real content, working controls, the picked tokens, and native controls on mobile. No effects yet.
+4. **Element pass.** For each element that deserves it, build 2–3 running options from at least two sources.
+   - Web: show them side by side; Impeccable `live` can cycle them.
+   - App: put them behind a dev switch on the simulator.
+
+   The owner picks; build that one exactly, and lose no feature or state.
+5. **Check** in one bounded round:
+   - web: Impeccable `audit` and `polish`, then Emil's review;
+   - app: `expo-design-system` and `expo-animation`;
+   - both: [`checks.md`](checks.md).
+
+The owner's picks are the quality gate. Don't grade your own work on a scale, and don't use a Claude judge in place of the owner.
+
+## Colour: 2 + 1
+
+Two colours do 90 % of the work. One surprising colour gets 10 %, only on what you want pressed. Always state the three colours. If a page reads grey, run 2 + 1 again or Impeccable `colorize`. Grey is not taste.
+
+## Look, then rebuild
+
+Paid libraries and prompt shops still show what they sell. For any reference:
+1. Open it live and record it.
+2. Name the element, trigger, timing and states.
+3. Rebuild it from free parts with the product's own content.
+
+Never paste their code or prompt text, and never copy their images, fonts or logos. The full method and every source are in [`sources.md`](sources.md#look-then-rebuild).
+
+## Who does what
+
+| Skill | Use it for |
 |---|---|
-| Choose a direction, then build it | [`../taste-design/SKILL.md`](../taste-design/SKILL.md) |
-| Audit a screen, a site or an app | [`../taste-audit/SKILL.md`](../taste-audit/SKILL.md) |
-| Fix what an audit found | [`../taste-fix/SKILL.md`](../taste-fix/SKILL.md) |
-| Tick every rule, one line each | [`RULES.md`](RULES.md) |
-| One rule's check, exception and fix | `quick/<family>.md` (linked from each line in RULES.md) |
-| One rule's evidence, examples, forbidden fixes | `full/<family>.md` (linked from each quick entry) |
-| What good looks like, with real examples | [`references/README.md`](references/README.md) |
-| How to build an effect (sketches, not references) | [`techniques/README.md`](techniques/README.md) |
-| Where real images, 3D and video come from | [`techniques/assets.md`](techniques/assets.md) |
-| Scan code for tells (leads only; what it can't see) | `node scripts/scan.mjs <paths>`, see [`scripts/README.md`](scripts/README.md) |
-| How "good" is decided (method) | [`full/taste.md`](full/taste.md#method-how-good-is-decided) |
+| **Impeccable** (`impeccable`) | Product context, the craft floor, and the commands `critique`, `audit`, `polish`, `harden`, `clarify`, `colorize`, `bolder`, `quieter`, `animate`, `live`. **When this flow runs, steps 1–2 belong to the atlas;** call Impeccable by command, not its `new-work` flow. |
+| **Emil Kowalski** (`emil-design-eng`) | Web motion and press feel: easing, origin, timing, transitions vs keyframes. Web only. |
+| **apple-design** | Gestures, springs, interruptible motion, materials, on the web |
+| **frontend-design** | Committing to a bold direction and type at step 2 |
+| **Expo skills** | Everything "how" on mobile; see [`mobile.md`](mobile.md) |
+| **The project's design skill** | Brand, the owner's taste, project rules. It always wins. |
 
-## How the layers work
+Don't restate what those skills already say. The atlas holds what exists, where it lives and what the owner liked.
 
-1. **RULES.md** is the checklist: every rule is a stable ID and one pass/fail line. Start with its **First pass** (about 25 rules); walk the other sections the change touches.
-2. **quick/** has one page per family. Open it only when a rule needs its check, its exception ("Not a fail") or its accepted fix.
-3. **full/** has the long material per ID: evidence with sources, examples, calibration, forbidden fixes. Open it only when quick is not enough. Every source is also listed in [`full/sources.md`](full/sources.md).
+**Precedence:** the project's own skill and the owner's marks come first, then platform conventions (Apple HIG, Material, iOS 26 Liquid Glass), then the atlas. A native pattern is never "slop".
 
-Families: taste (A), UX laws (H), platform floor (B), colour (C), gradients (G), type (T), layout (L), components (K), icons (I), imagery (P), motion (M), copy (W), UX patterns (U), mobile-native (N), data (D), code (X), motion and effects (E).
+## Habits worth keeping
 
-## Rules about the rules
+- **Read the context first:** what the screen is for, the platform and version, the stack in `package.json`, and the brand files.
+- **Check what the idea needs.** If it depends on photography, film or 3D you don't have, say so with the option, or pick one that runs on type, layout, data or interaction.
+- **Build phone first** (390 px), then desktop. Gestures work with one thumb; nothing needs hover.
+- **One signature moment per page;** everything else supports it.
+- **Never swap one trend for another.** When removing a focal effect, bring 2–4 replacements for the owner to choose from.
+- **Finish pass:** wrapped or clipped labels, overflowing fields, controls that do nothing, dates that don't match their weekday.
 
-- **Precedence:** the project's own rules and the owner's marks, then platform conventions (Apple HIG, Material), then these rules. A native pattern (iOS 26 floating Liquid Glass tab bar, system materials) is not slop because its shape matches a tell.
-- **Confidence:** each rule is *confirmed* (the owner agreed), *contested* (the owner once preferred the flagged version: ask, never block) or uncalibrated.
-- **IDs are stable.** Never renumber. Rules live in `data/rules.json` at the repository root; the pages here are generated from it.
+## Files
+
+- [`elements/`](elements/README.md): 19 element pages, each listing ways, live examples, the web and app build, and references.
+- [`problems.md`](problems.md): common problems and different moves for each.
+- [`styles.md`](styles.md): named styles, each with a palette, type and examples.
+- [`sources.md`](sources.md): where to look, free and paid, and how to rebuild from looking.
+- [`references/`](references/index.md): 32 owner-approved live references, by element, quality and context.
+- [`checks.md`](checks.md): the owner's craft rules (colour, spacing, corners, motion, back gesture, hero).
+- [`mobile.md`](mobile.md): native first, which Expo skill does what.
+- [`techniques/`](techniques/README.md): this repo's own recipes (45 shaders, galleries, showcase demos), the effects catalog, the library list with licence classes, and asset sourcing.
+- [`scripts/`](scripts/README.md): `verify.mjs` for web captures, frame strips and recording references.

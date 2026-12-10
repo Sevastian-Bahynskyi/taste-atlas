@@ -6,8 +6,8 @@ Galleries and carousels the owner approved, rebuilt as dependency-free modules f
 - stops off screen;
 - respects `prefers-reduced-motion`;
 - keeps vertical swipes for page scroll (`touch-action: pan-y`);
-- draws nothing at rest and settles every fling on a rest position with a spring (E14, E15);
-- takes release speed only from the last 80 ms, so a drag held still never flings: load [`release-velocity.js`](release-velocity.js) before card-deck, curved-wall and demo-carousel (E12).
+- draws nothing at rest and settles every fling on a rest position with a spring;
+- takes release speed only from the last 80 ms, so a drag held still never flings: load [`release-velocity.js`](release-velocity.js) before card-deck, curved-wall and demo-carousel.
 
 Styles are in `galleries.css`, prefixed per recipe.
 
@@ -21,7 +21,7 @@ Styles are in `galleries.css`, prefixed per recipe.
 | [`reorder-list.js`](reorder-list.js) | A short list ordered by dragging the rows; press and hold on touch | Priorities, rankings, settings order | owner brief, round 6 |
 
 **Rules of use**
-- One gallery is the page's focal moment (A3). A second one sits lower and is quieter.
+- One gallery is the page's focal moment. A second one sits lower and is quieter.
 - Feed galleries real pictures (see [`../../assets.md`](../../assets.md)). A velocity ribbon of placeholders is slop with motion.
 - On a phone, the gallery must fit the width and work with a thumb. Hover is never the only way in.
 - Keep one WebGL context alive at a time. `demo-carousel` already does this for live demos.

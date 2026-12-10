@@ -1,0 +1,33 @@
+# Where to look, and how to rebuild what you see
+
+The point of these sources is to know **what exists and what can be built**. A paywall on a prompt or on code does not hide the result: the live site, the preview video or the demo shows it. Look at it, understand it, build your own.
+
+## Look, then rebuild
+1. **Open the reference live** in the browser (vibe-browser, Playwright, or the owner's screen). Record a short clip ([`scripts/verify.mjs`](scripts/README.md) `ref <url>` captures stills and `strip` frame strips; a screen recording catches motion).
+2. **Name what you see:** the element, the trigger (load, scroll, hover, tap, drag), the properties that change (position, scale, clip, blur, colour), the timing (duration, delay, stagger, spring or ease), what stays still.
+3. **Measure, don't guess:** step through the recording frame by frame; read the DOM and CSS in DevTools when the site is public; note sizes at 390 and 1440.
+4. **Rebuild from free parts:** CSS, Motion, GSAP (free), View Transitions, Paper Shaders, three.js, the open registries below; Reanimated, Gesture Handler, Skia and expo-haptics on mobile.
+5. **Make it yours:** the content, palette and type come from the product; the mechanic may come from the reference.
+
+**Licence lines that stay:** don't paste their code or their prompt text into a product; don't copy their images, fonts, logos or 3D files; a mechanic, a layout idea or a timing is free to learn from. Copyable licences (MIT, Apache-2.0, ISC, CC0) may be copied with the notice. Full list with licence classes: [`techniques/libraries.md`](techniques/libraries.md).
+
+## Sources (owner-approved 10 Dec 2026)
+| Source | What you get | Free part | Paid part | Best for |
+|---|---|---|---|---|
+| **Details** (details.so) | Hand-picked details from top live sites, filed by element (hero, footer, navigation, button, services, scroll and page transitions); remix to a prompt; MCP | browse | Pro $9/mo, Vault $19/mo (code + MCP) | finding 3–5 real options for one element |
+| **Supahero** (supahero.io) | 573 hero sections, each linked to the live site | all | — | hero options |
+| **Originkit** (originkit.dev) | 873 animated components: 317 backgrounds, 149 interactive, 118 animations, 95 text, 62 galleries, 44 image, 31 loaders, 30 buttons, 24 cursors; MCP | browse, a few copies a day | Pro $144/yr | effects and backgrounds |
+| **KAWAI DESIGN** (kawai-text-animation.pages.dev) | 100 text animations, Copy Code | all | — | text reveals |
+| **Use & Modify** (usemodify.com) | Hand-picked open-source typefaces | all (check each licence) | — | type with character |
+| **shadcn registry directory** (ui.shadcn.com/docs/directory) | 650+ open registries: React Bits (221 animated), Magic UI, coss ui (Origin UI), Motion Primitives, Cult UI, Kokonut, Fancy, Animata, Aceternity | install with `npx shadcn add @registry/item` | some Pro tiers | real component code |
+| **21st.dev** | 12,000+ community components with prompts | browse; 2 copies/day | $6/mo | discovery (the originals are in the directory above) |
+| **getlayers.ai** (Textura) | Whole-site prompts; 13 free tools (text animation, cursors, ASCII, SVG to 3D, gradients) | free layers + tools | $139+ lifetime | cinematic references, free tools |
+| **MotionSites** | Interactive site designs with prompts | browse | $129 / 3 months | looks to study |
+| **Paper Shaders** (shaders.paper.design) | Grain, dither, halftone, fluted glass, paper, water, liquid metal, mesh gradients | all, Apache-2.0 | — | backgrounds and surfaces |
+| **React Three Fiber** | Real 3D scenes | all, MIT | — | only when 3D is the signature (owner: maybe) |
+| Godly, Awwwards, Land-book, Siteinspire, Mobbin (free: 4 screens/app) | Galleries of live sites and apps | browse | Mobbin full | wide looking |
+
+Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat.
+
+## Install only when a project needs it
+Keep a `taste.json` in the project listing the on-demand tools it uses (for example `{"tools": ["paper-shaders", "details-mcp"]}`); add an MCP with `claude mcp add --scope project …`, remove it with `claude mcp remove …` when the element is done.

@@ -1,0 +1,25 @@
+# Footer
+
+**Job:** a last chance to act (contact, sign up, the next step) and a calm end to the page.
+
+## Ways to do it
+Reel https://www.instagram.com/reel/DgtEFA2ItQ-/ (Kopp; all from Details' 400 footers)
+| Way | At |
+|---|---|
+| Frosted glass ★: the CTA shrinks on scroll, the footer slides over it with a blur | 0:06 |
+| Photo reveal ★: a photo fades in behind, text turns white, the footer rises over it | 0:14 |
+| Stretching letters: the wordmark's letters stretch down to different lengths | 0:22 |
+| Parallax from under an object | 0:30 |
+| Huge logo, half blurred by the footer ★ | 0:38 |
+| Staircase: steps slide in from both sides | 0:49 |
+| Letters turn into photos on hover | 0:58 |
+
+**Also:** the curtain reveal (footer fixed under the page, the page lifts away), a giant wordmark cropped by the viewport, a sitemap set as an index.
+
+★ = the owner picked it.
+
+## Build
+Curtain: footer `position: sticky; bottom: 0` under a page with a background and `z-index` above. Blur: `backdrop-filter` on the sliding layer (check contrast both themes). Stretch: scroll-driven `scaleY` per letter with `transform-origin: top`.
+
+## Look for more
+Details → Footer (≈400) · Godly.

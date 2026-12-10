@@ -58,7 +58,11 @@
    }
   ],
   "assets_needed": "Art-directed 3D models with one consistent material (ice). Without modelled hero objects it collapses into a generic particle demo, which the owner dislikes.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero",
+   "states-empty-404-loaders"
+  ]
  },
  {
   "id": "mecha-corp",
@@ -109,7 +113,11 @@
    }
   ],
   "assets_needed": "A modelled, lit scene of real objects (the product in context). Placeholders kill it.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "navigation-web",
+   "hero"
+  ]
  },
  {
   "id": "sixg-studio",
@@ -168,7 +176,11 @@
    }
   ],
   "assets_needed": "A characterful hero model (person, mascot, product) and real client work. The helix of grey placeholders would be slop.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero",
+   "cards-galleries"
+  ]
  },
  {
   "id": "why-zero",
@@ -227,7 +239,11 @@
    }
   ],
   "assets_needed": "A sculpted, textured hand model and a real material backdrop. A flat SVG hand would make it a toy.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "onboarding",
+   "cursor-pointer"
+  ]
  },
  {
   "id": "outpace-studios",
@@ -278,7 +294,10 @@
    }
   ],
   "assets_needed": "Strong, varied card art (real brand work). Uniform screenshots make the curve read as a carousel.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "cards-galleries"
+  ]
  },
  {
   "id": "era-residence",
@@ -329,7 +348,11 @@
    }
   ],
   "assets_needed": "High-end architectural renders or photography, and a licensed display serif + script pair.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "hero"
+  ]
  },
  {
   "id": "the-line",
@@ -377,7 +400,12 @@
    }
   ],
   "assets_needed": "Real footage and a characterful wordmark.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero",
+   "logos-brand-marks",
+   "type-motion"
+  ]
  },
  {
   "id": "oryzo",
@@ -431,7 +459,11 @@
    }
   ],
   "assets_needed": "A photoreal model of the real product (scanned or modelled) with honest materials.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero",
+   "scroll-and-pointer-effects"
+  ]
  },
  {
   "id": "immersive-garden",
@@ -480,7 +512,11 @@
    }
   ],
   "assets_needed": "A sculpted relief (Blender/ZBrush) baked to normal and AO maps. A procedural noise bump would look cheap.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "backgrounds",
+   "cursor-pointer"
+  ]
  },
  {
   "id": "apple-airpods-pro",
@@ -526,7 +562,11 @@
    }
   ],
   "assets_needed": "Studio renders and film; an image sequence of the product.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "numbers-data"
+  ]
  },
  {
   "id": "apple-imac",
@@ -571,7 +611,11 @@
    }
   ],
   "assets_needed": "The product rendered or shot in every colourway, with matching backgrounds.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "toggles-segmented",
+   "backgrounds"
+  ]
  },
  {
   "id": "apple-liquid-glass",
@@ -638,7 +682,12 @@
    }
   ],
   "assets_needed": "Rich content beneath (photos, artwork, maps). Glass over a flat grey background looks like nothing.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "tab-bar",
+   "buttons-controls",
+   "sheets-modals"
+  ]
  },
  {
   "id": "family-wallet",
@@ -698,7 +747,11 @@
    }
   ],
   "assets_needed": "None beyond a real flow with real states; the craft is in timing and continuity.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "transitions",
+   "buttons-controls"
+  ]
  },
  {
   "id": "flighty",
@@ -748,7 +801,11 @@
    }
   ],
   "assets_needed": "Reliable real-time data. Without it the beautiful state UI lies.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "numbers-data",
+   "states-empty-404-loaders"
+  ]
  },
  {
   "id": "vaul-drawer",
@@ -801,7 +858,10 @@
    }
   ],
   "assets_needed": "None; the quality is in physics and the scaled underlay.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "sheets-modals"
+  ]
  },
  {
   "id": "apple-music-lyrics",
@@ -849,7 +909,10 @@
    }
   ],
   "assets_needed": "Accurate timings for every word or line.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "type-motion"
+  ]
  },
  {
   "id": "daylight-computer",
@@ -890,7 +953,10 @@
    }
   ],
   "assets_needed": "Real photography in natural light; a filmed or rendered shadow plate.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "backgrounds"
+  ]
  },
  {
   "id": "pear",
@@ -941,7 +1007,11 @@
    }
   ],
   "assets_needed": "A large set of images in one controlled painterly style (art-directed generation or commissioned illustration), plus short clips for the transitions. The style must be consistent or it reads as AI slop.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "backgrounds",
+   "hero"
+  ]
  },
  {
   "id": "meridian-calibre",
@@ -1003,7 +1073,10 @@
    }
   ],
   "assets_needed": "A clean, named, layered model of the product (scripted or modelled). Mesh names drive the animation.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "scroll-and-pointer-effects"
+  ]
  },
  {
   "id": "getty-tracing-art",
@@ -1055,7 +1128,10 @@
    }
   ],
   "assets_needed": "High-quality collection images and true, sourced stories per stop.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "scroll-and-pointer-effects"
+  ]
  },
  {
   "id": "ponpon-mania",
@@ -1102,7 +1178,10 @@
    }
   ],
   "assets_needed": "A commissioned illustrator and characters drawn as separate layers.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero"
+  ]
  },
  {
   "id": "animejs",
@@ -1151,7 +1230,11 @@
    }
   ],
   "assets_needed": "A modelled mechanism with separable parts, and a real tool UI to show.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero",
+   "scroll-and-pointer-effects"
+  ]
  },
  {
   "id": "terminal-industries",
@@ -1200,7 +1283,10 @@
    }
   ],
   "assets_needed": "Commissioned film and aerial photography of real operations.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero"
+  ]
  },
  {
   "id": "active-theory",
@@ -1254,7 +1340,10 @@
    }
   ],
   "assets_needed": "A strong logo or object to cast in glass, and a lit environment for it to refract. Glass over a flat colour looks like nothing.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero"
+  ]
  },
  {
   "id": "phantom-land",
@@ -1299,7 +1388,10 @@
    }
   ],
   "assets_needed": "A large body of varied, high-quality work thumbnails.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "cards-galleries"
+  ]
  },
  {
   "id": "bruno-simon",
@@ -1349,7 +1441,11 @@
    }
   ],
   "assets_needed": "A cohesive set of modelled, baked assets in one style.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "hero",
+   "states-empty-404-loaders"
+  ]
  },
  {
   "id": "apple-visionos",
@@ -1398,7 +1494,10 @@
    }
   ],
   "assets_needed": "Rich imagery or live content behind the glass.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "sheets-modals"
+  ]
  },
  {
   "id": "shopify-renaissance",
@@ -1446,7 +1545,11 @@
    }
   ],
   "assets_needed": "Licensed or public-domain paintings, a collage artist, and a torn-paper texture shot for real.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "backgrounds",
+   "type-motion"
+  ]
  },
  {
   "id": "ridgeline",
@@ -1506,7 +1609,11 @@
    }
   ],
   "assets_needed": "Real elevation and GPS data, and a strict palette.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "backgrounds",
+   "numbers-data"
+  ]
  },
  {
   "id": "things3",
@@ -1559,7 +1666,10 @@
    }
   ],
   "assets_needed": "None; the craft is timing, springs and haptics.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "buttons-controls"
+  ]
  },
  {
   "id": "dynamic-island",
@@ -1609,7 +1719,11 @@
    }
   ],
   "assets_needed": "A real, changing state worth glancing at.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "states-empty-404-loaders",
+   "buttons-controls"
+  ]
  },
  {
   "id": "sunseto",
@@ -1659,6 +1773,10 @@
    }
   ],
   "assets_needed": "A modelled scene in one lighting mood; restraint with decorative props.",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "elements": [
+   "onboarding",
+   "backgrounds"
+  ]
  }
 ]

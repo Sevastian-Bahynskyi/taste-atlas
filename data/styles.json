@@ -1,0 +1,2939 @@
+[
+  {
+    "name": "Swiss Style",
+    "aliases": [
+      "International Typographic Style",
+      "Swiss Modernism"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Neo-grotesk type (Helvetica, Akzidenz; free: Inter Tight, Schibsted Grotesk), flush-left ragged-right",
+      "Strict modular grid, lots of white space, asymmetric balance",
+      "Few flat colours: black, white, one signal red (#E30613)",
+      "Objective photography or pure geometric shapes, no ornament",
+      "No texture; motion, if any, is crisp grid-snapped slides"
+    ],
+    "prompt_words": "Swiss International Typographic Style, modular grid, Akzidenz-Grotesk, flush left, asymmetric, red black white",
+    "fits": [
+      "Design studio or portfolio",
+      "Museum or cultural program",
+      "Transit or wayfinding",
+      "Developer docs"
+    ],
+    "avoid": "Fails when the grid is fake (centred hero, random gaps); empty without strong content",
+    "web_build": "CSS Grid with 12 cols and a baseline unit; Inter Tight or Schibsted Grotesk (Google Fonts); no shaders needed",
+    "mobile_note": "Translates well: strict spacing scale, system grotesk, flat colour; no blur or shadow",
+    "examples": [
+      {
+        "title": "Swissted (Mike Joyce posters)",
+        "url": "https://www.swissted.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Museum für Gestaltung Zürich",
+        "url": "https://museum-gestaltung.ch",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Experimental Jetset",
+        "url": "https://www.experimentaljetset.nl",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Bauhaus",
+    "aliases": [
+      "Bauhaus style"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Geometric sans (Futura; free: Jost, League Spartan), lowercase-only headings",
+      "Primary palette: red #D02B2B, yellow #F2C200, blue #1F4E9C, black, off-white",
+      "Circle, square, triangle as building blocks; strong diagonals",
+      "Flat colour blocks, no gradients; occasional paper texture",
+      "Motion: shapes slide or rotate into place on a grid"
+    ],
+    "prompt_words": "Bauhaus poster, primary colours, circle square triangle, geometric sans, lowercase, flat blocks",
+    "fits": [
+      "Education or workshop brand",
+      "Architecture or furniture",
+      "Kids learning app",
+      "Event poster"
+    ],
+    "avoid": "Reads as a pastiche if you only paste circles on cream; keep it structural",
+    "web_build": "CSS shapes and SVG; Jost or League Spartan (Google Fonts); clip-path for triangles",
+    "mobile_note": "Easy: flat shapes as SVG or Skia paths; good for onboarding illustrations",
+    "examples": [
+      {
+        "title": "Bauhaus-Archiv",
+        "url": "https://www.bauhaus.de",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Stiftung Bauhaus Dessau",
+        "url": "https://www.bauhaus-dessau.de",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Bauhaus Kooperation",
+        "url": "https://bauhauskooperation.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Constructivism",
+    "aliases": [
+      "Russian Constructivism",
+      "Soviet avant-garde"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Heavy condensed sans set on diagonals (free: Anton, Oswald, Rubik Mono One)",
+      "Red #C8102E, black, cream #EFE6D2 only",
+      "Photomontage with cut-out figures, megaphone or arrow shapes",
+      "Bold diagonal bars, circles, overlapping planes",
+      "Paper and print grain; motion: hard diagonal wipes"
+    ],
+    "prompt_words": "Russian Constructivist poster, Rodchenko, diagonal composition, red and black, photomontage, condensed sans",
+    "fits": [
+      "Music or festival poster",
+      "Political or civic campaign",
+      "Bold editorial feature",
+      "Sports team drop"
+    ],
+    "avoid": "Political baggage; avoid literal Soviet symbols; weak for calm product UI",
+    "web_build": "CSS transform: rotate on type blocks; SVG masks for photomontage; Paper Shaders GrainGradient for paper",
+    "mobile_note": "Works for posters and splash screens; too loud for everyday app screens",
+    "examples": [
+      {
+        "title": "Tate: Constructivism",
+        "url": "https://www.tate.org.uk/art/art-terms/c/constructivism",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Wikipedia: Constructivism (art)",
+        "url": "https://en.wikipedia.org/wiki/Constructivism_(art)",
+        "check": "ok (200)"
+      },
+      {
+        "title": "MoMA: Rodchenko",
+        "url": "https://www.moma.org/artists/4975",
+        "check": "resolves, bot wall (403); content not verified"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Art Deco",
+    "aliases": [
+      "Deco",
+      "Streamline Moderne"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Tall geometric display caps (free: Poiret One, Limelight, Federo, Italiana)",
+      "Black #0B0B0B, gold #C9A227, emerald #0F5C4D, ivory",
+      "Sunbursts, stepped ziggurats, fan shapes, thin parallel lines",
+      "Symmetric centred layouts with framed borders",
+      "Metallic foil feel; motion: slow line draws and fan reveals"
+    ],
+    "prompt_words": "Art Deco, 1920s, gold line work, sunburst, geometric fan, symmetric, Poiret One caps, black and gold",
+    "fits": [
+      "Hotel, bar or restaurant",
+      "Event invitation",
+      "Fragrance or spirits",
+      "Theatre program"
+    ],
+    "avoid": "Becomes Gatsby party kitsch; thin gold lines vanish on small screens",
+    "web_build": "SVG line patterns, CSS repeating-conic-gradient for sunbursts; Poiret One or Limelight (Google Fonts)",
+    "mobile_note": "Fine for headers and cards; keep line weights >=1pt for legibility",
+    "examples": [
+      {
+        "title": "Claridge's (Deco hotel)",
+        "url": "https://www.claridges.co.uk",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Art Deco Society of New York",
+        "url": "https://www.artdeco.org",
+        "check": "ok (verified by fetch; blocks curl)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Art Nouveau",
+    "aliases": [
+      "Jugendstil",
+      "Modern Style"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Organic hand-drawn display letters (Arnold Böcklin; free: Federant, Almendra Display)",
+      "Muted olive #7A8450, ochre #C99A3B, dusty rose #C98C84, cream",
+      "Whiplash curves, flowers, vines, flowing hair framing a figure",
+      "Ornate frames and arches around a central portrait",
+      "Lithograph texture; motion: vines growing along paths"
+    ],
+    "prompt_words": "Art Nouveau, Alphonse Mucha poster, whiplash curves, floral frame, organic lettering, muted lithograph palette",
+    "fits": [
+      "Tea, perfume or botanical brand",
+      "Wedding stationery",
+      "Bookshop or fantasy book",
+      "Wellness or herbal"
+    ],
+    "avoid": "Heavy ornament kills UI density; clip-art florals read cheap",
+    "web_build": "SVG frames with stroke-dashoffset growth; Federant (Google Fonts); paper grain via SVG feTurbulence",
+    "mobile_note": "Use as frames for hero art only; the ornament does not scale into controls",
+    "examples": [
+      {
+        "title": "Wikipedia: Alphonse Mucha",
+        "url": "https://en.wikipedia.org/wiki/Alphonse_Mucha",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Liberty London",
+        "url": "https://www.libertylondon.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Memphis",
+    "aliases": [
+      "Memphis Milano",
+      "Memphis Group"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Bold blocky or geometric sans (free: Bungee, Righteous)",
+      "Clashing brights: pink #FF6FAE, teal #00B3A4, yellow #FFD23F, black",
+      "Squiggles, confetti, zig-zags, terrazzo chips, thick black outlines",
+      "Off-kilter scattered layout, objects as characters",
+      "Motion: wobble and bounce"
+    ],
+    "prompt_words": "Memphis Milano 1980s, Ettore Sottsass, squiggles, terrazzo, clashing pastels and primaries, thick outlines",
+    "fits": [
+      "Kids or youth brand",
+      "Snack or drink packaging",
+      "Party or event",
+      "Playful SaaS onboarding"
+    ],
+    "avoid": "Easily slides into Corporate Memphis or 2016 startup clip-art",
+    "web_build": "SVG pattern tiles, CSS borders; Bungee (Google Fonts)",
+    "mobile_note": "Good for illustration layers; keep controls plain underneath",
+    "examples": [
+      {
+        "title": "Memphis Milano (official)",
+        "url": "https://memphis.it/en/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Awwwards: Memphis Milano",
+        "url": "https://www.awwwards.com/sites/memphis-milano",
+        "check": "ok (verified by fetch; blocks curl)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use real Sottsass patterns and objects, not people; keep one or two motifs, not all of them"
+  },
+  {
+    "name": "Psychedelic",
+    "aliases": [
+      "60s psychedelic poster",
+      "Fillmore poster"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Melting, space-filling lettering (Wes Wilson; free: Shrikhand, Climate Crisis)",
+      "Vibrating complementaries: orange #FF6A00 on violet #6B2FBF, green on magenta",
+      "Swirls, paisley, op-art rings, liquid light-show blobs",
+      "Text warped to fill shapes; dense full-bleed composition",
+      "Motion: slow hue cycling and warping (shader warp)"
+    ],
+    "prompt_words": "1960s psychedelic concert poster, Wes Wilson lettering, vibrating complementary colours, liquid swirls",
+    "fits": [
+      "Music festival or band",
+      "Craft beer or cannabis",
+      "Record label",
+      "Art event"
+    ],
+    "avoid": "Unreadable at body sizes; flashing hue cycles can trigger photosensitivity",
+    "web_build": "Paper Shaders Warp or Swirl for liquid light; SVG feDisplacementMap on text; Shrikhand (Google Fonts)",
+    "mobile_note": "Splash and posters only; respect Reduce Motion",
+    "examples": [
+      {
+        "title": "King Gizzard & The Lizard Wizard",
+        "url": "https://www.kinggizzardandthelizardwizard.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Family Dog (Fillmore posters)",
+        "url": "https://www.familydog.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Mid-century Modern",
+    "aliases": [
+      "MCM",
+      "1950s modern"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Geometric sans plus loose brush script (free: Jost, Josefin Sans; Pacifico for script)",
+      "Mustard #E1A730, teal #2A7F7A, burnt orange #D35F2E, olive, cream",
+      "Cut-paper shapes, boomerangs, starbursts (Saul Bass style)",
+      "Simple flat illustrations with offset print misregistration",
+      "Motion: Saul Bass-style title cuts and paper slides"
+    ],
+    "prompt_words": "mid-century modern, Saul Bass title sequence, Eames, cut-paper shapes, mustard teal orange, atomic starburst",
+    "fits": [
+      "Furniture or interiors",
+      "Film or podcast titles",
+      "Travel poster",
+      "Coffee brand"
+    ],
+    "avoid": "Overused on Etsy-style posters; muted palette can look dated",
+    "web_build": "SVG cut shapes with small offset duplicates for misregistration; Jost (Google Fonts)",
+    "mobile_note": "Good for illustrations and empty states",
+    "examples": [
+      {
+        "title": "Eames Office",
+        "url": "https://www.eamesoffice.com",
+        "check": "resolves, bot wall (403); content not verified"
+      },
+      {
+        "title": "Art of the Title: Saul Bass",
+        "url": "https://www.artofthetitle.com/designer/saul-bass/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Herman Miller",
+        "url": "https://www.hermanmiller.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Swiss Punk",
+    "aliases": [
+      "New Wave typography",
+      "Weingart style"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Grotesk type broken up: mixed weights, letterspacing, stepped lines (free: Inter Tight + Space Mono)",
+      "Black and white plus one or two overprint colours",
+      "Layered film halftones, collage, rules and dots",
+      "Grid kept but deliberately violated; text blocks at angles",
+      "Motion: layers sliding on different axes"
+    ],
+    "prompt_words": "Swiss Punk, Wolfgang Weingart, April Greiman New Wave, layered typography, broken grid, halftone film layers",
+    "fits": [
+      "Design school or conference",
+      "Music label",
+      "Experimental portfolio",
+      "Zine"
+    ],
+    "avoid": "Unusable for forms and long reading; looks random without a grid underneath",
+    "web_build": "CSS Grid with overlapping areas, mix-blend-mode: multiply; Paper Shaders HalftoneDots on photos",
+    "mobile_note": "Web only for full effect; app can borrow headers",
+    "examples": [
+      {
+        "title": "April Greiman / Made in Space",
+        "url": "https://www.madeinspace.la",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Letterform Archive",
+        "url": "https://letterformarchive.org",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Grunge Typography",
+    "aliases": [
+      "Punk grunge",
+      "Ray Gun style",
+      "90s grunge"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Distressed, mixed, overlapping type (free: Special Elite, Rubik Distressed)",
+      "Dirty neutrals: black, newsprint #E9E4D8, rust #8B3A1E",
+      "Torn edges, ink smears, photocopied photos",
+      "Text over images, broken columns, cropped letters",
+      "Texture heavy; motion: jittery frame-by-frame"
+    ],
+    "prompt_words": "90s grunge typography, David Carson Ray Gun, distressed type, layered overlapping text, torn paper",
+    "fits": [
+      "Music or skate brand",
+      "Streetwear drop",
+      "Zine",
+      "Festival"
+    ],
+    "avoid": "Accessibility disaster for body text; cheap grunge brushes look like 2005 templates",
+    "web_build": "SVG feTurbulence + feDisplacementMap on text; scanned textures as mask-image",
+    "mobile_note": "Headers and posters only",
+    "examples": [
+      {
+        "title": "David Carson Design",
+        "url": "https://www.davidcarsondesign.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Wikipedia: Ray Gun magazine",
+        "url": "https://en.wikipedia.org/wiki/Ray_Gun_(magazine)",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "70s Retro",
+    "aliases": [
+      "Groovy",
+      "Seventies revival"
+    ],
+    "family": "historical-movement",
+    "marks": [
+      "Soft heavy serifs (Cooper Black; free: Caprasimo, Fraunces Black)",
+      "Brown #5A3A22, orange #E86A1C, mustard #E8B22B, cream",
+      "Rounded rainbow stripes, arches, wavy lines",
+      "Chunky rounded layouts, pill buttons",
+      "Motion: bouncy, soft overshoot"
+    ],
+    "prompt_words": "70s retro, groovy, Cooper Black, rainbow stripes, warm brown orange mustard, rounded",
+    "fits": [
+      "Food and drink",
+      "Coffee or bakery",
+      "Lifestyle podcast",
+      "Retail packaging"
+    ],
+    "avoid": "Saturated by 2021-23 rebrands; can feel like a template",
+    "web_build": "CSS repeating stripes, SVG arches; Caprasimo (Google Fonts)",
+    "mobile_note": "Translates well; rounded type and pill controls are native-friendly",
+    "examples": [
+      {
+        "title": "Burger King",
+        "url": "https://www.bk.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "JKR: Burger King rebrand",
+        "url": "https://jkrglobal.com/work/burger-king",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Pair the warmth with a modern grid and real photography; drop the rainbow if it isn't earned"
+  },
+  {
+    "name": "Y2K",
+    "aliases": [
+      "Y2K futurism",
+      "Millennium aesthetic"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Wide techno type (free: Michroma, Syncopate) and bubble logos",
+      "Silver #C0C4CC, icy blue #8FD3FF, bubblegum pink #FF7AC8, lime",
+      "Chrome blobs, translucent jelly plastic, orbits and stars",
+      "Glossy buttons, lens flares, blobby frames",
+      "Motion: spinning 3D logos, shine sweeps"
+    ],
+    "prompt_words": "Y2K aesthetic, chrome blobs, translucent iMac plastic, wide techno font, icy blue and pink, glossy",
+    "fits": [
+      "Fashion or beauty",
+      "Music release",
+      "Gen Z social app",
+      "Merch"
+    ],
+    "avoid": "Becomes costume if every element is chrome; dated quickly",
+    "web_build": "Paper Shaders LiquidMetal for chrome; CSS gradients for gloss; Michroma (Google Fonts)",
+    "mobile_note": "Splash, stickers and icons; keep core UI modern",
+    "examples": [
+      {
+        "title": "CARI Institute",
+        "url": "https://cari.institute",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Y2K Aesthetic Institute",
+        "url": "https://y2kaestheticinstitute.tumblr.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Juicy Couture",
+        "url": "https://www.juicycouture.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Pick one Y2K material (chrome or jelly) and pair it with clean modern type"
+  },
+  {
+    "name": "Frutiger Aero",
+    "aliases": [
+      "Web 2.0 gloss",
+      "Aero"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Humanist sans (Frutiger, Segoe; free: Source Sans 3)",
+      "Sky blue #4FC3F7, grass green #7CCB3A, white, aqua",
+      "Bubbles, water drops, glossy orbs, aurora swooshes, fish and leaves",
+      "Glass panels with reflections, rounded glossy buttons",
+      "Motion: floating bubbles, gentle light sweeps"
+    ],
+    "prompt_words": "Frutiger Aero, Windows Vista, glossy bubbles, blue sky green grass, water droplets, humanist sans",
+    "fits": [
+      "Nostalgia campaign",
+      "Eco or water brand",
+      "Kids or casual game",
+      "Music visualizer"
+    ],
+    "avoid": "Pure nostalgia; looks like 2008 stock art if overdone",
+    "web_build": "CSS radial-gradient highlights, SVG bubbles, backdrop-filter glass; Source Sans 3",
+    "mobile_note": "Works in game-like apps; hurts contrast in productivity apps",
+    "examples": [
+      {
+        "title": "CARI: Frutiger Aero",
+        "url": "https://cari.institute/aesthetics/frutiger-aero",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Frutiger Aero Community",
+        "url": "https://frutigeraero.org",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use the optimism (sky, water, gloss) but keep contrast and modern spacing"
+  },
+  {
+    "name": "Vaporwave",
+    "aliases": [
+      "Vaporwave aesthetic",
+      "Seapunk-adjacent"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Times New Roman italic, katakana, VT323 pixel type",
+      "Pink #FF71CE, cyan #01CDFE, violet #B967FF, mint #05FFA1",
+      "Greek busts, palm trees, Windows 95 windows, sunset grids",
+      "Collaged low-res 3D and stock imagery",
+      "VHS scan lines, chromatic aberration; slow looping motion"
+    ],
+    "prompt_words": "vaporwave, Windows 95, Greek bust, pink cyan sunset grid, katakana, VHS scanlines, Macintosh Plus",
+    "fits": [
+      "Music release",
+      "Meme or parody campaign",
+      "Retro game",
+      "Art project"
+    ],
+    "avoid": "Ironic by nature; neon gradients on dark land in AI default slop",
+    "web_build": "CSS perspective grid, SVG filters for RGB split; VT323 (Google Fonts)",
+    "mobile_note": "Web only or game skin",
+    "examples": [
+      {
+        "title": "Wikipedia: Vaporwave",
+        "url": "https://en.wikipedia.org/wiki/Vaporwave",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Bandcamp: vaporwave tag",
+        "url": "https://bandcamp.com/tag/vaporwave",
+        "check": "resolves, bot wall (200); content not verified"
+      },
+      {
+        "title": "Windows 93",
+        "url": "https://www.windows93.net",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Commit to the irony and source imagery; never use it as a generic 'retro' gradient"
+  },
+  {
+    "name": "Skeuomorphism",
+    "aliases": [
+      "Skeuomorphic UI",
+      "Realistic UI",
+      "Tactile realism"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "System type (SF Pro, Lucida Grande; free: Inter)",
+      "Natural material colours: leather, brushed metal, felt, wood",
+      "Real-world objects: dials, knobs, stitched leather, paper",
+      "Inner and drop shadows, bevels, specular highlights",
+      "Motion: physical switches, dial rotation with haptics"
+    ],
+    "prompt_words": "skeuomorphic UI, realistic knobs and dials, brushed metal, leather texture, physical controls, iOS 6",
+    "fits": [
+      "Camera or audio app",
+      "Music instrument or synth",
+      "Hardware companion",
+      "Calculator or utility"
+    ],
+    "avoid": "Heavy textures date fast; fake stitching looks cheap",
+    "web_build": "CSS layered box-shadows and gradients; SVG for dials; images for real textures",
+    "mobile_note": "Strong on native: SwiftUI shapes + haptics; Skia for metal; feels premium on camera apps",
+    "examples": [
+      {
+        "title": "Halide camera",
+        "url": "https://www.halide.cam",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Lux (camera apps)",
+        "url": "https://lux.camera",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Poolsuite",
+        "url": "https://poolsuite.net",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Flat Design",
+    "aliases": [
+      "Flat UI",
+      "Flat 2.0"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Rounded or geometric sans (free: Nunito, DM Sans)",
+      "Saturated solid colours: green #58CC02, blue #1CB0F6, red #FF4B4B",
+      "Simple vector icons and characters, no gradients",
+      "Card and list layouts, large tap targets",
+      "Motion: simple pops and slides"
+    ],
+    "prompt_words": "flat design, solid colours, no shadows, simple vector icons, rounded sans, bright saturated",
+    "fits": [
+      "Learning app",
+      "Government service",
+      "Utility app",
+      "Dashboard"
+    ],
+    "avoid": "Generic and anonymous; low affordance on buttons",
+    "web_build": "Plain CSS; Nunito or DM Sans (Google Fonts)",
+    "mobile_note": "Native-friendly by default",
+    "examples": [
+      {
+        "title": "Duolingo",
+        "url": "https://www.duolingo.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "GOV.UK",
+        "url": "https://www.gov.uk",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Give it one owned colour and a character, add slight depth on buttons (Flat 2.0)"
+  },
+  {
+    "name": "Material Design",
+    "aliases": [
+      "Material You",
+      "Material 3",
+      "Material 3 Expressive"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Roboto Flex or Google Sans",
+      "Dynamic tonal palettes from a seed colour (tonal 10-99)",
+      "Rounded containers, FABs, chips, shape morphing",
+      "Elevation via tonal surface, not heavy shadows",
+      "Motion: spring-based container transforms"
+    ],
+    "prompt_words": "Material 3 Expressive, dynamic colour, tonal surfaces, rounded containers, shape morph, Roboto Flex",
+    "fits": [
+      "Android app",
+      "Productivity tool",
+      "Admin panel",
+      "Utility"
+    ],
+    "avoid": "Every app looks like a Google app; dated M2 shadows",
+    "web_build": "Material Web components; @material/material-color-utilities for palettes; Roboto Flex",
+    "mobile_note": "Native on Android (Jetpack Compose Material 3); feels foreign on iOS",
+    "examples": [
+      {
+        "title": "Material Design 3",
+        "url": "https://m3.material.io",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Android",
+        "url": "https://www.android.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Lo-fi Web 1.0",
+    "aliases": [
+      "Geocities",
+      "Old web",
+      "Indie web"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Times New Roman, Comic Sans, Arial, blue underlined links",
+      "Tiled backgrounds, web-safe colours (#0000FF, #FF00FF, #00FF00)",
+      "Animated GIFs, under-construction signs, hit counters",
+      "Tables, marquees, centred text, hr rules",
+      "Motion: blinking text, marquees"
+    ],
+    "prompt_words": "1990s Geocities web page, tiled background, animated gifs, Times New Roman, blue links, marquee, under construction",
+    "fits": [
+      "Personal site",
+      "Fan or hobby page",
+      "Parody or campaign",
+      "Indie game"
+    ],
+    "avoid": "Pure nostalgia; real accessibility issues with blinking",
+    "web_build": "Plain HTML tables, <marquee> or CSS animation; GifCities for GIFs",
+    "mobile_note": "Web only",
+    "examples": [
+      {
+        "title": "Space Jam (1996)",
+        "url": "https://www.spacejam.com/1996/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Cameron's World",
+        "url": "https://www.cameronsworld.net",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Neocities",
+        "url": "https://neocities.org",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Pixel Art",
+    "aliases": [
+      "8-bit",
+      "16-bit",
+      "Retro game"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Bitmap type (free: Press Start 2P, Silkscreen, Pixelify Sans, Jersey 10)",
+      "Limited palettes (PICO-8 16 colours, NES palette)",
+      "Hard-edged sprites, tiles, no anti-aliasing",
+      "Grid-snapped layout at integer scales",
+      "Motion: frame-by-frame sprite loops, stepped easing"
+    ],
+    "prompt_words": "pixel art, 16-bit sprites, PICO-8 palette, Press Start 2P, integer scale, no anti-aliasing",
+    "fits": [
+      "Game or game studio",
+      "Dev tool landing",
+      "Kids app",
+      "Rewards and achievements"
+    ],
+    "avoid": "Blurry upscaling ruins it; mixing pixel sizes looks amateur",
+    "web_build": "image-rendering: pixelated; CSS steps() easing; Pixelify Sans (Google Fonts)",
+    "mobile_note": "Works natively; render sprites at integer scale",
+    "examples": [
+      {
+        "title": "Stardew Valley",
+        "url": "https://www.stardewvalley.net",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Celeste",
+        "url": "https://www.celestegame.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Pixel Joint",
+        "url": "https://pixeljoint.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Dither / 1-bit",
+    "aliases": [
+      "1-bit",
+      "Bitmap dither",
+      "Low-fi dither"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Bitmap or mono type (free: Departure Mono, Silkscreen)",
+      "Two colours only: ink #111 and paper #F2F0E8, or Mac black/white",
+      "Ordered Bayer or error-diffusion dither on photos",
+      "Grid-aligned panels with 1px rules",
+      "Motion: dither threshold animation"
+    ],
+    "prompt_words": "1-bit dithered image, Bayer ordered dither, black and white, Mac System 1, Return of the Obra Dinn",
+    "fits": [
+      "Low-tech or sustainability site",
+      "Game",
+      "Indie hardware",
+      "Editorial feature"
+    ],
+    "avoid": "Photos of faces turn muddy; overused as a 'retro' default",
+    "web_build": "Paper Shaders Dithering / ImageDithering; Departure Mono (open source)",
+    "mobile_note": "Pre-render dithered assets; Skia RuntimeEffect for live dither",
+    "examples": [
+      {
+        "title": "Low-tech Magazine (solar)",
+        "url": "https://solar.lowtechmagazine.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Return of the Obra Dinn",
+        "url": "https://obradinn.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Playdate",
+        "url": "https://play.date",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "ASCII / Terminal",
+    "aliases": [
+      "Terminal UI",
+      "TUI aesthetic",
+      "Monospace"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Monospace only (free: JetBrains Mono, IBM Plex Mono, Departure Mono)",
+      "Black #0C0C0C with green #33FF66 or amber #FFB000, or light paper theme",
+      "ASCII art, box-drawing characters, cursors, prompts",
+      "Character-grid layout, keyboard hints",
+      "Motion: typing, text scramble, blinking cursor"
+    ],
+    "prompt_words": "terminal UI, ASCII art, monospace, box-drawing characters, blinking cursor, green on black CRT",
+    "fits": [
+      "Developer tool",
+      "CLI product",
+      "Hacker event",
+      "AI agent product"
+    ],
+    "avoid": "Green-on-black hacker cliché; hard for non-technical users",
+    "web_build": "CSS ch units and monospace grid; JetBrains Mono (Google Fonts); play.core for ASCII animation",
+    "mobile_note": "Feasible in app with a mono font; best on web",
+    "examples": [
+      {
+        "title": "Charm",
+        "url": "https://charm.sh",
+        "check": "ok (200)"
+      },
+      {
+        "title": "play.core (ertdfgcvb)",
+        "url": "https://play.ertdfgcvb.xyz",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use amber or paper palettes, real character grid, and real terminal content"
+  },
+  {
+    "name": "Glitch Art",
+    "aliases": [
+      "Glitch",
+      "Datamosh"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Mono or grotesk type with RGB-split duplicates",
+      "RGB primaries #FF0040, #00FFFF on black",
+      "Pixel sorting, scan lines, block corruption, datamosh smears",
+      "Sliced and offset image strips",
+      "Motion: short bursts of corruption, not constant"
+    ],
+    "prompt_words": "glitch art, RGB split, pixel sorting, datamosh, scanlines, corrupted jpeg blocks",
+    "fits": [
+      "Music release",
+      "Gaming",
+      "Security brand",
+      "Film title"
+    ],
+    "avoid": "Constant glitch is noise; can trigger photosensitivity",
+    "web_build": "SVG feOffset + blend for RGB split; canvas pixel sorting; CSS clip-path slices",
+    "mobile_note": "Short transitions only; honour Reduce Motion",
+    "examples": [
+      {
+        "title": "Beyond Resolution (Rosa Menkman)",
+        "url": "https://beyondresolution.info",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Wikipedia: Glitch art",
+        "url": "https://en.wikipedia.org/wiki/Glitch_art",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Trigger glitch on interaction, keep resting state clean"
+  },
+  {
+    "name": "Cyberpunk",
+    "aliases": [
+      "Cyberpunk UI",
+      "Neo-Tokyo"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Condensed tech sans (free: Rajdhani, Orbitron, Share Tech Mono), Japanese kana",
+      "Yellow #FCEE0A, cyan #00F0FF, magenta #FF003C on black",
+      "Angled corners, HUD frames, warning stripes, glitch",
+      "Dense HUD overlays on night city imagery",
+      "Motion: scan lines, flicker, glitch cuts"
+    ],
+    "prompt_words": "Cyberpunk 2077 UI, neon yellow cyan magenta, angled HUD frames, kanji, glitch, night city",
+    "fits": [
+      "Game",
+      "Esports team",
+      "Music event",
+      "Hardware gaming brand"
+    ],
+    "avoid": "Neon on near-black is an AI default; reads as cosplay",
+    "web_build": "CSS clip-path angled corners; SVG HUD frames; Rajdhani (Google Fonts)",
+    "mobile_note": "Game UIs only; too loud for daily apps",
+    "examples": [
+      {
+        "title": "Cyberpunk 2077",
+        "url": "https://www.cyberpunk.net",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Ghostrunner 2",
+        "url": "https://www.ghostrunnergame.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Use the yellow-led CD Projekt palette and hard-angled geometry, not generic neon glow"
+  },
+  {
+    "name": "Retro-futurism",
+    "aliases": [
+      "Atompunk",
+      "Space age",
+      "Raygun gothic"
+    ],
+    "family": "digital-era",
+    "marks": [
+      "Wide extended sans (Eurostile; free: Michroma, Audiowide)",
+      "Cream #F1E6CF, orange #E65C2E, teal #2F8F8B, CRT green",
+      "Rockets, ring planets, CRT monitors, chunky dials",
+      "Rounded TV-frame panels, mid-century illustration",
+      "Motion: CRT power-on, analog dial sweeps"
+    ],
+    "prompt_words": "retro-futurism, 1950s space age, Fallout Pip-Boy, Eurostile, CRT screen, rockets, cream orange teal",
+    "fits": [
+      "Game",
+      "Hardware or audio gadget",
+      "Science museum",
+      "Podcast"
+    ],
+    "avoid": "Leans on licensed nostalgia; can look like a Fallout fan page",
+    "web_build": "CSS curved CRT frames, SVG; Michroma (Google Fonts); Paper Shaders for scanline grain",
+    "mobile_note": "Good for gadget companion apps",
+    "examples": [
+      {
+        "title": "Fallout",
+        "url": "https://fallout.bethesda.net",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Lumon Industries (Severance)",
+        "url": "https://lumon-industries.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Analogue",
+        "url": "https://www.analogue.co",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Neumorphism",
+    "aliases": [
+      "Soft UI",
+      "New skeuomorphism"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Rounded geometric sans (free: Manrope, Poppins)",
+      "Single mid-light base colour #E0E5EC with same-hue shadows",
+      "Extruded and pressed-in controls from paired light/dark shadows",
+      "Minimal flat layout, large round knobs",
+      "Motion: press-in state changes"
+    ],
+    "prompt_words": "neumorphism, soft UI, extruded buttons, same-colour shadows, light grey base",
+    "fits": [
+      "Smart home controls",
+      "Music player concept",
+      "Calculator",
+      "Hardware remote"
+    ],
+    "avoid": "Contrast fails WCAG; buttons look disabled; Dribbble-only",
+    "web_build": "box-shadow: 9px 9px 16px #A3B1C6, -9px -9px 16px #FFFFFF; neumorphism.io generator",
+    "mobile_note": "Avoid for real apps; use only for one hero control",
+    "examples": [
+      {
+        "title": "Neumorphism.io generator",
+        "url": "https://neumorphism.io",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Hype4: Neumorphism",
+        "url": "https://hype4.academy/articles/design/neumorphism-in-user-interfaces",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Add an accent colour and visible borders or labels; use on a single control, not whole screens"
+  },
+  {
+    "name": "Glassmorphism",
+    "aliases": [
+      "Frosted glass UI"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Clean sans (free: Inter)",
+      "Translucent white rgba(255,255,255,0.15) over vivid blobs",
+      "Frosted cards with 1px light borders",
+      "Floating card stacks over colourful background",
+      "Motion: parallax blobs behind glass"
+    ],
+    "prompt_words": "glassmorphism, frosted glass card, backdrop blur, translucent, colourful blurred background",
+    "fits": [
+      "Weather or music widget",
+      "Overlay controls on media",
+      "OS-like dashboards"
+    ],
+    "avoid": "The AI default: purple-blue blobs + glass cards on everything; poor text contrast",
+    "web_build": "backdrop-filter: blur(20px) saturate(1.4); keep a fallback solid background",
+    "mobile_note": "iOS: .ultraThinMaterial; Android: blur via RenderEffect; Expo: expo-blur",
+    "examples": [
+      {
+        "title": "Hype4: Glassmorphism",
+        "url": "https://hype4.academy/articles/design/glassmorphism-in-user-interfaces",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Apple macOS",
+        "url": "https://www.apple.com/macos/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Glass only over real content (photos, maps, video), never over decorative blobs; check contrast"
+  },
+  {
+    "name": "Liquid Glass",
+    "aliases": [
+      "Apple Liquid Glass"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "SF Pro (system); web stand-in: Inter",
+      "Content colour shows through; tint follows content",
+      "Lens-like refraction and specular rim highlights",
+      "Floating controls and tab bars that morph and shrink on scroll",
+      "Motion: gooey morphing between control states"
+    ],
+    "prompt_words": "Apple Liquid Glass, iOS 26, refractive lens, specular highlight, floating morphing tab bar",
+    "fits": [
+      "iOS apps",
+      "Media and maps controls",
+      "Toolbars over content"
+    ],
+    "avoid": "Over-tinted panels on busy content become unreadable; fake versions look like 2021 glass",
+    "web_build": "SVG feDisplacementMap + backdrop-filter (Chromium only); Paper Shaders FlutedGlass for variants",
+    "mobile_note": "Native: SwiftUI .glassEffect() on iOS 26; Expo expo-glass-effect; Android has no equivalent",
+    "examples": [
+      {
+        "title": "Apple Developer: Liquid Glass",
+        "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Apple Newsroom (WWDC 2025)",
+        "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use the system material for controls only; keep content layer solid"
+  },
+  {
+    "name": "Claymorphism",
+    "aliases": [
+      "Clay UI",
+      "Soft 3D UI"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Rounded friendly sans (free: Nunito, Fredoka)",
+      "Pastels: lilac #C9B6FF, peach #FFC9A9, mint #B5EAD7",
+      "Puffy rounded cards with outer + double inner shadows",
+      "Soft 3D clay illustrations",
+      "Motion: squishy press, springy bounce"
+    ],
+    "prompt_words": "claymorphism, puffy clay cards, inner shadows, pastel, soft 3D, rounded",
+    "fits": [
+      "Kids or learning app",
+      "Finance for beginners",
+      "Casual game",
+      "Onboarding"
+    ],
+    "avoid": "Childish for serious products; pastel 3D blobs are an AI favourite",
+    "web_build": "Layered box-shadow (outer + two inset); Spline for 3D assets",
+    "mobile_note": "Use 3D assets as images; Reanimated springs for squish",
+    "examples": [
+      {
+        "title": "Hype4: Claymorphism",
+        "url": "https://hype4.academy/articles/design/claymorphism-in-user-interfaces",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Smashing: Claymorphism",
+        "url": "https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Pick an owned non-pastel palette and keep controls flat; let clay live in illustrations"
+  },
+  {
+    "name": "Chrome / Liquid Metal",
+    "aliases": [
+      "Chrome type",
+      "Liquid chrome",
+      "Metal 3D"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Heavy wide display (free: Unbounded, Syne ExtraBold) rendered as chrome",
+      "Silver gradient #F5F5F5-#8A8F98-#2B2E33 with sky reflections",
+      "Mercury blobs, melted metal letterforms",
+      "Single hero object on black or white",
+      "Motion: flowing reflections, morphing blobs"
+    ],
+    "prompt_words": "liquid chrome, mercury, metallic 3D type, reflective silver, liquid metal",
+    "fits": [
+      "Music release",
+      "Fashion drop",
+      "Jewellery",
+      "Tech launch"
+    ],
+    "avoid": "Chrome on black is a fast AI default; cheap gradient chrome looks flat",
+    "web_build": "Paper Shaders LiquidMetal; or three.js with an environment map",
+    "mobile_note": "Skia shader or pre-rendered video",
+    "examples": [
+      {
+        "title": "Paper Shaders: Liquid Metal",
+        "url": "https://shaders.paper.design/liquid-metal",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Chrome Hearts",
+        "url": "https://www.chromehearts.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use real environment reflections and one hero object; keep the rest of the page quiet"
+  },
+  {
+    "name": "3D Clay / Toy",
+    "aliases": [
+      "Toy 3D",
+      "Diorama icons",
+      "Soft 3D"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Rounded sans (free: Nunito, Fredoka)",
+      "Bright toy palette with soft studio lighting",
+      "Chunky rounded 3D objects with matte plastic or clay finish",
+      "Isolated objects as icons or dioramas",
+      "Motion: wobble and spin on hover"
+    ],
+    "prompt_words": "3D clay icons, toy-like rounded 3D objects, soft studio light, matte plastic, diorama",
+    "fits": [
+      "Travel or marketplace icons",
+      "Onboarding",
+      "Kids learning",
+      "Feature grids"
+    ],
+    "avoid": "Generic Blender 3D icon packs are slop; inconsistent lighting looks fake",
+    "web_build": "Spline or three.js for live 3D; pre-render PNG/WebP sprites for performance",
+    "mobile_note": "Pre-rendered images or Lottie; Rive for interactive",
+    "examples": [
+      {
+        "title": "Airbnb 2025 release (3D icons)",
+        "url": "https://news.airbnb.com/airbnb-2025-summer-release/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Spline",
+        "url": "https://www.spline.design",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Model one coherent icon family with the same light, camera and material"
+  },
+  {
+    "name": "Grainy Gradients",
+    "aliases": [
+      "Noisy gradients",
+      "Grain gradient"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Clean sans or serif on top (free: Instrument Sans, Instrument Serif)",
+      "Warm or moody two-to-three-stop gradients #FF7A59-#6A4CFF-#0F172A",
+      "Visible film grain over the gradient",
+      "Large soft shapes as backgrounds only",
+      "Motion: slow drift"
+    ],
+    "prompt_words": "grainy gradient, film grain noise, soft blurred colour field, analog texture",
+    "fits": [
+      "Music or podcast",
+      "Wellness",
+      "Creative portfolio",
+      "Event"
+    ],
+    "avoid": "Purple-blue grain on everything is default slop",
+    "web_build": "Paper Shaders GrainGradient; or SVG feTurbulence noise over CSS gradient",
+    "mobile_note": "Pre-render or Skia shader; static image is fine",
+    "examples": [
+      {
+        "title": "Paper Shaders: Grain Gradient",
+        "url": "https://shaders.paper.design/grain-gradient",
+        "check": "ok (200)"
+      },
+      {
+        "title": "CSS-Tricks: Grainy Gradients",
+        "url": "https://css-tricks.com/grainy-gradients/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Pull colours from the brand or photo, not purple-blue; keep grain visible but fine"
+  },
+  {
+    "name": "Gradient Mesh / Aura",
+    "aliases": [
+      "Mesh gradient",
+      "Aura gradient",
+      "Stripe gradient"
+    ],
+    "family": "material-surface",
+    "marks": [
+      "Neo-grotesk (free: Inter, Geist)",
+      "Four-to-six colour mesh, e.g. Stripe #635BFF, #FF5996, #FFCB57, #00D4FF",
+      "Soft blended colour fields, glowing edges",
+      "Gradient behind clean white or dark UI",
+      "Motion: slow flowing mesh"
+    ],
+    "prompt_words": "animated mesh gradient, aura glow, soft blended colour field, Stripe-style",
+    "fits": [
+      "Fintech or SaaS hero",
+      "AI product",
+      "Event",
+      "Music"
+    ],
+    "avoid": "The 'AI startup' default; looks identical across sites",
+    "web_build": "Paper Shaders MeshGradient; or CSS layered radial-gradients",
+    "mobile_note": "Skia shader or static image",
+    "examples": [
+      {
+        "title": "Stripe",
+        "url": "https://stripe.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Paper Shaders: Mesh Gradient",
+        "url": "https://shaders.paper.design/mesh-gradient",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Apple Intelligence",
+        "url": "https://www.apple.com/apple-intelligence/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Derive colours from the product, confine the mesh to one area, keep it slow"
+  },
+  {
+    "name": "Bento Grid",
+    "aliases": [
+      "Bento box layout"
+    ],
+    "family": "tech-ui",
+    "marks": [
+      "Neo-grotesk (free: Inter, Geist)",
+      "Neutral base with one accent per tile",
+      "Rounded tiles of mixed sizes in a tight grid",
+      "Each tile one feature: stat, image, mini-demo",
+      "Motion: tiles animate on hover"
+    ],
+    "prompt_words": "bento grid layout, mixed-size rounded tiles, feature tiles, Apple keynote style",
+    "fits": [
+      "Product feature page",
+      "Portfolio",
+      "Dashboard home",
+      "Year-in-review"
+    ],
+    "avoid": "Default SaaS landing pattern; empty tiles filled with icons",
+    "web_build": "CSS Grid with grid-template-areas; container queries per tile",
+    "mobile_note": "Collapses to a single column; works as a widget-like home screen",
+    "examples": [
+      {
+        "title": "Bento Grids gallery",
+        "url": "https://bentogrids.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Apple iPhone",
+        "url": "https://www.apple.com/iphone/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Fill every tile with a real product moment, vary content type, not just icons"
+  },
+  {
+    "name": "Dark SaaS",
+    "aliases": [
+      "Linear style",
+      "Dev-tool dark",
+      "Vercel aesthetic"
+    ],
+    "family": "tech-ui",
+    "marks": [
+      "Inter Display or Geist, tight tracking",
+      "Near-black #08090A, grey text #8A8F98, one accent glow",
+      "Hairline borders, gradient-stroke cards, soft glows behind product shots",
+      "Centred hero with product screenshot, logo wall, feature grid",
+      "Motion: subtle reveals, border beams"
+    ],
+    "prompt_words": "Linear-style dark landing page, near-black, hairline borders, subtle glow, Inter Display, product screenshot",
+    "fits": [
+      "Developer tool",
+      "B2B SaaS",
+      "AI product",
+      "Infrastructure"
+    ],
+    "avoid": "Neon-on-near-black is the AI default; every startup looks the same",
+    "web_build": "CSS borders + radial-gradient glows; Geist (open source) or Inter",
+    "mobile_note": "Native dark mode with system type works",
+    "examples": [
+      {
+        "title": "Linear",
+        "url": "https://linear.app",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Vercel",
+        "url": "https://vercel.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Raycast",
+        "url": "https://www.raycast.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Lead with real product UI, cut the glow, pick an owned accent and a non-Inter typeface"
+  },
+  {
+    "name": "Neo-grotesk Minimal",
+    "aliases": [
+      "Swiss minimal",
+      "Helvetica minimal"
+    ],
+    "family": "typographic",
+    "marks": [
+      "One neo-grotesk family (free: Inter, Geist, Hanken Grotesk, Instrument Sans)",
+      "Black, white, one grey; occasional single accent",
+      "Large type, thin rules, generous whitespace",
+      "Text-first layouts, small images",
+      "Motion: almost none"
+    ],
+    "prompt_words": "minimal neo-grotesk, black and white, big type, thin rules, generous whitespace",
+    "fits": [
+      "Studio or portfolio",
+      "Type foundry",
+      "Furniture brand",
+      "Docs"
+    ],
+    "avoid": "Can feel empty and anonymous",
+    "web_build": "CSS only; Inter or Hanken Grotesk (Google Fonts)",
+    "mobile_note": "Native-friendly",
+    "examples": [
+      {
+        "title": "Vitsœ",
+        "url": "https://www.vitsoe.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Klim Type Foundry",
+        "url": "https://www.klim.co.nz",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Are.na",
+        "url": "https://www.are.na",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Earn it with great typography and content; choose a grotesk with character"
+  },
+  {
+    "name": "Blueprint / Technical",
+    "aliases": [
+      "Technical drawing",
+      "Blueprint design",
+      "Engineering diagram"
+    ],
+    "family": "tech-ui",
+    "marks": [
+      "Mono and technical sans (free: IBM Plex Mono, Martian Mono, Space Grotesk)",
+      "Blueprint blue #1E3A8A with white lines, or white with blue #2563EB lines",
+      "Dimension lines, callouts, exploded views, crosshairs",
+      "Grid paper background, numbered annotations",
+      "Motion: lines drawing in"
+    ],
+    "prompt_words": "blueprint technical drawing, dimension lines, exploded view, grid paper, callout labels, mono font",
+    "fits": [
+      "Hardware product",
+      "Developer docs",
+      "Architecture",
+      "Explainer"
+    ],
+    "avoid": "Fake diagrams with meaningless labels",
+    "web_build": "SVG with stroke-dasharray animation; CSS background grid; IBM Plex Mono",
+    "mobile_note": "SVG diagrams work well; keep lines >=1pt",
+    "examples": [
+      {
+        "title": "Teenage Engineering",
+        "url": "https://teenage.engineering",
+        "check": "ok (200)"
+      },
+      {
+        "title": "McMaster-Carr (CAD line drawings)",
+        "url": "https://www.mcmaster.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Making Software (Dan Hollick)",
+        "url": "https://www.makingsoftware.com",
+        "check": "resolves, bot wall (429); content not verified"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Industrial Minimal",
+    "aliases": [
+      "Braun / Dieter Rams",
+      "Teenage Engineering style",
+      "Dot-matrix industrial"
+    ],
+    "family": "tech-ui",
+    "marks": [
+      "Grotesk plus dot-matrix display (free: Doto, Space Mono)",
+      "Off-white #F2F2F0, black, one signal orange #FF5000 or red",
+      "Product-photo-led, labels and numbers like hardware markings",
+      "Strict grid, modular cards like device panels",
+      "Motion: mechanical, stepped"
+    ],
+    "prompt_words": "Dieter Rams Braun industrial design, Teenage Engineering, dot-matrix type, orange accent, hardware labels",
+    "fits": [
+      "Hardware or gadget",
+      "Audio app",
+      "Companion app",
+      "Minimal productivity"
+    ],
+    "avoid": "Copies Nothing/TE so closely it looks derivative",
+    "web_build": "CSS grid; Doto (Google Fonts) for dot-matrix; real product photos",
+    "mobile_note": "Very good on native: mono numbers, haptics, dials",
+    "examples": [
+      {
+        "title": "Teenage Engineering",
+        "url": "https://teenage.engineering",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Nothing",
+        "url": "https://nothing.tech",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Braun",
+        "url": "https://www.braun.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Tech-noir",
+    "aliases": [
+      "Defense-tech aesthetic",
+      "Dark industrial"
+    ],
+    "family": "tech-ui",
+    "marks": [
+      "Condensed or technical sans plus mono (free: Inter Tight, IBM Plex Mono)",
+      "Black, graphite #1A1A1A, bone white, muted signal orange or green",
+      "Cinematic dark photography of hardware, fog and night light",
+      "Sparse, serious layouts with mission-like copy",
+      "Motion: slow cinematic video, scan lines"
+    ],
+    "prompt_words": "tech-noir, dark cinematic hardware photography, defense-tech, graphite and bone, mono labels",
+    "fits": [
+      "Defense or deep-tech",
+      "Robotics",
+      "Security software",
+      "Aerospace"
+    ],
+    "avoid": "Menacing for consumer products; dark plus mono turns into hacker cliché",
+    "web_build": "Full-bleed video, CSS; IBM Plex Mono (Google Fonts)",
+    "mobile_note": "Dark theme with system type",
+    "examples": [
+      {
+        "title": "Anduril",
+        "url": "https://www.anduril.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Palantir",
+        "url": "https://www.palantir.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Needs real cinematic photography; without it, it's just a dark template"
+  },
+  {
+    "name": "Soft UI Pastel",
+    "aliases": [
+      "Pastel UI",
+      "Calm UI"
+    ],
+    "family": "tech-ui",
+    "marks": [
+      "Rounded friendly sans (free: Nunito, Quicksand, DM Sans)",
+      "Pastels: butter #FFE9A8, peach #FFD3B6, sky #BDE0FE, lavender #CDB4DB",
+      "Rounded cards, soft shadows, cute characters",
+      "Spacious layouts, big friendly buttons",
+      "Motion: gentle springs and breathing"
+    ],
+    "prompt_words": "soft pastel UI, rounded cards, calm, cute character, gentle, friendly sans",
+    "fits": [
+      "Wellness or meditation",
+      "Habit tracker",
+      "Couples or social app",
+      "Kids"
+    ],
+    "avoid": "Generic AI wellness look; low contrast text",
+    "web_build": "CSS; Nunito (Google Fonts); Rive or Lottie characters",
+    "mobile_note": "Native-friendly; check contrast on pastel backgrounds",
+    "examples": [
+      {
+        "title": "Headspace",
+        "url": "https://www.headspace.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Finch",
+        "url": "https://finchcare.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Use one strong ink colour for text and a distinctive character; avoid lavender-by-default"
+  },
+  {
+    "name": "Data-art",
+    "aliases": [
+      "Data humanism",
+      "Generative data art"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Neutral sans plus mono labels (free: IBM Plex Sans/Mono)",
+      "Palette encodes data; often light paper or deep ink",
+      "Hand-drawn or generative marks, glyph legends",
+      "Dense, explorable compositions with annotations",
+      "Motion: data morphing and scrollytelling"
+    ],
+    "prompt_words": "data art, data humanism, Giorgia Lupi, hand-drawn data glyphs, generative visualization, annotated",
+    "fits": [
+      "Annual report or wrap-up",
+      "Journalism",
+      "Museum installation",
+      "Personal stats"
+    ],
+    "avoid": "Pretty but meaningless charts; unlabeled decoration",
+    "web_build": "D3, Observable Plot, canvas or WebGL; Scrollama for scrollytelling",
+    "mobile_note": "Skia or Victory Native for charts; keep interaction simple",
+    "examples": [
+      {
+        "title": "Giorgia Lupi",
+        "url": "https://www.giorgialupi.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "The Pudding",
+        "url": "https://pudding.cool",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Fathom",
+        "url": "https://fathom.info",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Kinetic Typography",
+    "aliases": [
+      "Motion type",
+      "Kinetic type"
+    ],
+    "family": "typographic",
+    "marks": [
+      "Variable fonts (free: Anybody, Big Shoulders Display, Roboto Flex, Climate Crisis)",
+      "Usually high contrast: black/white plus one accent",
+      "Type is the image: stretching, splitting, looping",
+      "Full-bleed type, minimal other content",
+      "Motion is the point: scroll-linked width, weight, position"
+    ],
+    "prompt_words": "kinetic typography, variable font animation, scroll-driven type, stretching letters, full-bleed type",
+    "fits": [
+      "Studio or agency",
+      "Event or festival",
+      "Music",
+      "Brand launch"
+    ],
+    "avoid": "Gratuitous motion kills reading; motion sickness",
+    "web_build": "GSAP (free, incl. SplitText) or CSS scroll-driven animations; variable fonts from Google Fonts",
+    "mobile_note": "Short sequences with Reanimated; respect Reduce Motion",
+    "examples": [
+      {
+        "title": "DIA Studio",
+        "url": "https://dia.studio",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Locomotive",
+        "url": "https://www.locomotive.ca",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Future Medieval",
+    "aliases": [
+      "Neo-medieval",
+      "Medieval Modern",
+      "New Medieval"
+    ],
+    "family": "typographic",
+    "marks": [
+      "Blackletter (free: UnifrakturCook, Pirata One, Grenze Gotisch, Jacquard 24)",
+      "Bold contrasting colours: blood red #B3001B, gold #D4A017, ultramarine #1F3FBF, black",
+      "Medieval iconography: knights, heraldry, illuminated initials, woodcuts",
+      "Manuscript layouts mixed with digital effects (chrome, pixel, glitch)",
+      "Texture of vellum or woodcut; motion: rare"
+    ],
+    "prompt_words": "Future Medieval, blackletter, illuminated initials, heraldry, woodcut, bold contrasting colours, digital effects",
+    "fits": [
+      "Music or metal band",
+      "Streetwear",
+      "Game or fantasy",
+      "Craft beer"
+    ],
+    "avoid": "Blackletter at body size is unreadable; can read as far-right if careless",
+    "web_build": "UnifrakturCook / Pirata One (Google Fonts); SVG woodcut art; Paper Shaders dithering for digital mix",
+    "mobile_note": "Headings and covers only; system type for body",
+    "examples": [
+      {
+        "title": "It's Nice That: Future Medieval",
+        "url": "https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Kittl: Future Medieval",
+        "url": "https://www.kittl.com/blogs/future-medieval-design-stl/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Europeana gallery",
+        "url": "https://www.europeana.eu/galleries/25808-design-trend-future-medieval",
+        "check": "ok (verified by fetch; blocks curl)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Micrographics",
+    "aliases": [
+      "Technical micro type",
+      "Spec-label graphics"
+    ],
+    "family": "typographic",
+    "marks": [
+      "Tiny mono and technical type (free: Geist Mono, Martian Mono, Space Mono)",
+      "Mostly black/white, one signal colour like safety orange #FF5F1F",
+      "Barcodes (Libre Barcode 128), registration marks, timestamps, part numbers",
+      "Dense label clusters around a big hero element",
+      "Motion: ticking numbers, scanning"
+    ],
+    "prompt_words": "micrographics, tiny technical type, barcodes, spec labels, registration marks, industrial symbols, timestamps",
+    "fits": [
+      "Sports or streetwear",
+      "Hardware",
+      "Event identity",
+      "Tech product"
+    ],
+    "avoid": "Fake noise labels with no meaning; illegible at phone sizes",
+    "web_build": "CSS grid of small labels; Libre Barcode 128 + Martian Mono (Google Fonts)",
+    "mobile_note": "Use sparingly as texture; keep 11pt minimum for real info",
+    "examples": [
+      {
+        "title": "It's Nice That: 2026 trends (Micrographics)",
+        "url": "https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Astrae Studio",
+        "url": "https://astrae.studio",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Blotch",
+    "aliases": [
+      "Shape-shifter logos",
+      "Melting type",
+      "Liquid letterforms"
+    ],
+    "family": "typographic",
+    "marks": [
+      "Swollen, melting or leaking letterforms with ink-pooled joints",
+      "Often one flat colour on a contrasting ground: black on #F4F1EA, or bright on black",
+      "Blurred or dripping edges, fluid counters",
+      "Single wordmark as the main graphic",
+      "Motion: letters morph and pour"
+    ],
+    "prompt_words": "Blotch, shape-shifter logo, swollen melting letterforms, ink-pooled joints, liquid wordmark",
+    "fits": [
+      "Fashion or beauty wordmark",
+      "Drinks brand",
+      "Music",
+      "Art event"
+    ],
+    "avoid": "Wrecks legibility in UI; becomes AI 'melty' noise",
+    "web_build": "SVG goo filter (feGaussianBlur + feColorMatrix) on bold faces like Bagel Fat One; Paper Shaders Metaballs",
+    "mobile_note": "Logo and splash only; ship as Lottie or SVG",
+    "examples": [
+      {
+        "title": "King & Partners: Skims",
+        "url": "https://www.kingandpartners.com/work/skims/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "It's Nice That: Other wordmark",
+        "url": "https://www.itsnicethat.com/articles/cash-and-carry-other-graphic-design-project-120825",
+        "check": "ok (200)"
+      },
+      {
+        "title": "It's Nice That: Chantelle Pulp",
+        "url": "https://www.itsnicethat.com/articles/monotype-chantelle-pulp-graphic-design-project-080126",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Type Collage",
+    "aliases": [
+      "Pick and mix type",
+      "Ransom-note type",
+      "Scavenged letters"
+    ],
+    "family": "typographic",
+    "marks": [
+      "Mixed letters from many sources (free: Rubik Dirt, Abril Fatface, Bowlby One)",
+      "Paper colours with black ink and one bright",
+      "Cut-out letters, scanned found type",
+      "Words built from mismatched glyphs",
+      "Motion: letters swap and shuffle"
+    ],
+    "prompt_words": "type collage, pick and mix lettering, ransom note, scavenged letters, mismatched glyphs, zine",
+    "fits": [
+      "Bar or restaurant",
+      "Music",
+      "Zine",
+      "Youth campaign"
+    ],
+    "avoid": "Hard to read; ransom-note cliché",
+    "web_build": "Per-letter spans with different fonts; scanned letter images",
+    "mobile_note": "Logos and posters only",
+    "examples": [
+      {
+        "title": "It's Nice That: Trobar identity",
+        "url": "https://www.itsnicethat.com/articles/design-office-fun-trobar-graphic-design-project-210725",
+        "check": "ok (200)"
+      },
+      {
+        "title": "It's Nice That: Slide Tackle Font",
+        "url": "https://www.itsnicethat.com/articles/los-crises-slide-tackle-font-graphic-design-project-040825",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Risograph",
+    "aliases": [
+      "Riso print",
+      "Riso"
+    ],
+    "family": "graphic-print",
+    "marks": [
+      "Chunky grotesk or hand type (free: Archivo Black, Space Grotesk)",
+      "Riso inks: fluo pink #FF48B0, blue #0078BF, yellow #FFE800, teal #00838A",
+      "Overprinting with multiply, misregistration, grain",
+      "Two-to-three colour illustrations",
+      "Texture is key; motion: slight registration shifts"
+    ],
+    "prompt_words": "risograph print, fluorescent pink and blue overprint, misregistration, grain, two-colour",
+    "fits": [
+      "Zine or publication",
+      "Event poster",
+      "Bakery or coffee",
+      "Studio portfolio"
+    ],
+    "avoid": "Fake riso without grain or overprint reads flat",
+    "web_build": "mix-blend-mode: multiply; offset layers; Paper Shaders GrainGradient/HalftoneDots; Stencil.wiki for ink colours",
+    "mobile_note": "Pre-render assets; multiply blending in Skia",
+    "examples": [
+      {
+        "title": "Risotto Studio",
+        "url": "https://www.risottostudio.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Stencil.wiki (riso colours)",
+        "url": "https://stencil.wiki",
+        "check": "ok (200)"
+      },
+      {
+        "title": "HATO",
+        "url": "https://hato.co",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Halftone Print",
+    "aliases": [
+      "Halftone",
+      "Pop art halftone",
+      "Ben-Day dots"
+    ],
+    "family": "graphic-print",
+    "marks": [
+      "Comic or bold sans (free: Bangers, Archivo Black)",
+      "CMYK or limited spot colours: cyan #00AEEF, magenta #EC008C, yellow #FFF200",
+      "Visible dot screens on photos and fills",
+      "Bold outlines, speech bubbles (pop art) or newsprint photos",
+      "Motion: dot size scaling"
+    ],
+    "prompt_words": "halftone dots, Ben-Day dots, pop art, CMYK print, newsprint, Lichtenstein",
+    "fits": [
+      "Comic or entertainment",
+      "Editorial feature",
+      "Music poster",
+      "Retro brand"
+    ],
+    "avoid": "Pop art cliché; dots too fine vanish on screens",
+    "web_build": "Paper Shaders HalftoneDots; CSS radial-gradient dot patterns",
+    "mobile_note": "Pre-rendered images; Skia shader for live",
+    "examples": [
+      {
+        "title": "Roy Lichtenstein Foundation",
+        "url": "https://www.lichtensteinfoundation.org",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Paper Shaders: Halftone Dots",
+        "url": "https://shaders.paper.design/halftone-dots",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Photocopy / Xerox",
+    "aliases": [
+      "Xerox aesthetic",
+      "Low-ink",
+      "Copy-machine"
+    ],
+    "family": "graphic-print",
+    "marks": [
+      "Typewriter or grotesk (free: Courier Prime, Archivo)",
+      "Greyscale with toner black, occasional one spot colour",
+      "Faded ink, toner streaks, scanner debris, crumpled pages",
+      "Collaged pages, skewed scans",
+      "Motion: scan bar passing"
+    ],
+    "prompt_words": "photocopy aesthetic, xerox texture, low ink, toner streaks, scanner debris, greyscale zine",
+    "fits": [
+      "Record label or club",
+      "Zine",
+      "Fashion lookbook",
+      "Indie brand"
+    ],
+    "avoid": "Looks broken if used on UI elements",
+    "web_build": "Scanned textures as mask-image; SVG feTurbulence; Paper Shaders Dithering in greyscale",
+    "mobile_note": "Pre-rendered imagery only",
+    "examples": [
+      {
+        "title": "It's Nice That: Pressure Systems (Xerox identity)",
+        "url": "https://www.itsnicethat.com/articles/they-that-do-pressure-systems-graphic-design-project-111124",
+        "check": "ok (200)"
+      },
+      {
+        "title": "It's Nice That: 2026 trends",
+        "url": "https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Sticker / Badge",
+    "aliases": [
+      "Sticker bomb",
+      "Badge design"
+    ],
+    "family": "graphic-print",
+    "marks": [
+      "Fat display type (free: Bowlby One, Dela Gothic One)",
+      "Bright solids with white die-cut borders",
+      "Stickers with drop shadows and peeled corners, patches, stamps",
+      "Scattered overlapping sticker layouts",
+      "Motion: drag, peel and slap-down"
+    ],
+    "prompt_words": "sticker design, white die-cut border, sticker bomb collage, badges, patches, bright",
+    "fits": [
+      "Community or creator app",
+      "Merch store",
+      "Kids",
+      "Event"
+    ],
+    "avoid": "Random sticker clutter; cheap emoji-sticker look",
+    "web_build": "SVG with outline stroke + drop-shadow filter; draggable via pointer events",
+    "mobile_note": "Works great natively: stickers as images with drag gestures",
+    "examples": [
+      {
+        "title": "Sticker Mule",
+        "url": "https://www.stickermule.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "mmm.page",
+        "url": "https://mmm.page",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Editorial Serif",
+    "aliases": [
+      "Magazine style",
+      "Literary serif"
+    ],
+    "family": "editorial",
+    "marks": [
+      "High-contrast serif headlines (free: Instrument Serif, Fraunces, Newsreader, EB Garamond)",
+      "Paper white or warm off-white with black ink",
+      "Big photography, pull quotes, drop caps",
+      "Column-based layouts, generous margins",
+      "Motion: almost none"
+    ],
+    "prompt_words": "editorial magazine layout, high-contrast serif, pull quotes, drop caps, large photography, columns",
+    "fits": [
+      "Publication or blog",
+      "Fashion or lifestyle",
+      "Hospitality",
+      "Long-form content"
+    ],
+    "avoid": "Cream + serif + terracotta is the AI 'tasteful' default",
+    "web_build": "CSS columns and grid; Instrument Serif or Newsreader (Google Fonts)",
+    "mobile_note": "Native reading views translate well",
+    "examples": [
+      {
+        "title": "Kinfolk",
+        "url": "https://www.kinfolk.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Cereal",
+        "url": "https://readcereal.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "The New Yorker",
+        "url": "https://www.newyorker.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Use real art direction and photos, avoid terracotta accents, pick a serif with character"
+  },
+  {
+    "name": "Grid-heavy Swiss Revival",
+    "aliases": [
+      "Neo-Swiss",
+      "Grid revival"
+    ],
+    "family": "editorial",
+    "marks": [
+      "Grotesk in many sizes (free: Inter Tight, Schibsted Grotesk; paid: Neue Montreal)",
+      "Black/white plus bold one-colour fields",
+      "Visible grids, index numbers, thin rules",
+      "Dense index-like lists, oversized type blocks",
+      "Motion: hover reveals of images in lists"
+    ],
+    "prompt_words": "neo-Swiss grid, visible rules, index list, oversized grotesk, black white and one bold colour",
+    "fits": [
+      "Studio portfolio",
+      "Cultural institution",
+      "Archive or index",
+      "Agency"
+    ],
+    "avoid": "Every agency site looks like this; easy to look cold",
+    "web_build": "CSS Grid, subgrid; Inter Tight (Google Fonts)",
+    "mobile_note": "List-heavy layouts work natively",
+    "examples": [
+      {
+        "title": "Studio Dumbar",
+        "url": "https://studiodumbar.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Order",
+        "url": "https://www.order.design",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Pentagram",
+        "url": "https://www.pentagram.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use a distinctive grotesk and real content density"
+  },
+  {
+    "name": "Newspaper / Broadsheet",
+    "aliases": [
+      "Broadsheet",
+      "Newsprint"
+    ],
+    "family": "editorial",
+    "marks": [
+      "Blackletter masthead plus serif body (free: UnifrakturMaguntia, Old Standard TT, Libre Caslon)",
+      "Newsprint #F4F1EA with black, maybe one red",
+      "Columns, rules, datelines, small halftone photos",
+      "Multi-column dense layout, headline hierarchy",
+      "Motion: none or page-flip"
+    ],
+    "prompt_words": "newspaper broadsheet layout, masthead, columns, rules, dateline, newsprint, serif",
+    "fits": [
+      "News or newsletter",
+      "Recap or digest",
+      "Event program",
+      "Content-heavy site"
+    ],
+    "avoid": "Columns break on phones; fake newspaper gimmick",
+    "web_build": "CSS columns + grid; Old Standard TT (Google Fonts); Paper Shaders HalftoneDots for photos",
+    "mobile_note": "Single column with masthead and rules",
+    "examples": [
+      {
+        "title": "The New York Times",
+        "url": "https://www.nytimes.com",
+        "check": "resolves, bot wall (403); content not verified"
+      },
+      {
+        "title": "The Guardian",
+        "url": "https://www.theguardian.com",
+        "check": "resolves, bot wall (403); content not verified"
+      },
+      {
+        "title": "Semafor",
+        "url": "https://www.semafor.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Neue Zürcher Zeitung",
+        "url": "https://www.nzz.ch",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Dark Luxury",
+    "aliases": [
+      "Luxury noir",
+      "Quiet dark luxury"
+    ],
+    "family": "editorial",
+    "marks": [
+      "Thin high-contrast serif or wide caps (free: Bodoni Moda, Cormorant, Italiana)",
+      "Black #0A0A0A, warm grey, bronze or champagne #C8A96B",
+      "Large product photography in low light",
+      "Huge margins, few words, slow pacing",
+      "Motion: slow fades and video"
+    ],
+    "prompt_words": "dark luxury, black, thin serif, champagne accent, low-key product photography, generous whitespace",
+    "fits": [
+      "Car or watch brand",
+      "Fragrance",
+      "Hotel",
+      "Premium audio"
+    ],
+    "avoid": "Black + gold is a cliché; dark plus thin type kills readability",
+    "web_build": "CSS; Bodoni Moda (Google Fonts); full-bleed video",
+    "mobile_note": "Dark theme with large imagery",
+    "examples": [
+      {
+        "title": "Lamborghini",
+        "url": "https://www.lamborghini.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "McLaren",
+        "url": "https://www.mclaren.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Byredo",
+        "url": "https://www.byredo.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Let photography do the work; skip gold gradients"
+  },
+  {
+    "name": "Corporate Memphis",
+    "aliases": [
+      "Alegria",
+      "Big Tech art",
+      "Flat people"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Rounded geometric sans (Poppins and friends)",
+      "Flat pastels: purple #6C63FF, coral #FF6584, teal",
+      "Faceless flat people with huge limbs and tiny heads",
+      "Scenes of collaboration on laptops, floating plants",
+      "Motion: simple loops"
+    ],
+    "prompt_words": "Corporate Memphis, flat people, oversized limbs, Alegria, pastel",
+    "fits": [
+      "Avoid for brand work; at most internal docs"
+    ],
+    "avoid": "Signals generic tech; universally seen as bland",
+    "web_build": "Humaaans or unDraw assets; CSS",
+    "mobile_note": "Easy but discouraged",
+    "examples": [
+      {
+        "title": "Wikipedia: Corporate Memphis",
+        "url": "https://en.wikipedia.org/wiki/Corporate_Memphis",
+        "check": "ok (200)"
+      },
+      {
+        "title": "BUCK: Facebook Alegria",
+        "url": "https://buck.co/work/facebook-alegria",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Humaaans",
+        "url": "https://www.humaaans.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Don't. If you need people, commission an illustrator with a personal hand or use photography"
+  },
+  {
+    "name": "Hand-drawn Doodle",
+    "aliases": [
+      "Doodle",
+      "Sketchy UI"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Handwriting (free: Caveat, Kalam, Excalifont/Virgil)",
+      "Mostly black ink on white with one or two marker colours",
+      "Wobbly lines, arrows, scribbles, underlines",
+      "Loose layouts with annotations on top of UI",
+      "Motion: line boil, draw-on strokes"
+    ],
+    "prompt_words": "hand-drawn doodle, sketchy lines, marker annotations, wobbly arrows, handwriting font",
+    "fits": [
+      "Whiteboard or note tools",
+      "Food and drink",
+      "Education",
+      "Kids"
+    ],
+    "avoid": "Childish for serious tools; fake handwriting fonts look fake",
+    "web_build": "Rough.js for sketchy shapes; perfect-freehand for strokes; Caveat (Google Fonts)",
+    "mobile_note": "Good with Skia paths; Rive for boiling lines",
+    "examples": [
+      {
+        "title": "Excalidraw",
+        "url": "https://excalidraw.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "tldraw",
+        "url": "https://www.tldraw.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Oatly",
+        "url": "https://www.oatly.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Naive Design",
+    "aliases": [
+      "Naive style",
+      "Childlike drawing",
+      "Human craft"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Hand-lettered or wobbly type (free: Gaegu, Patrick Hand), drawn by a real hand",
+      "Crayon-like primaries on off-white",
+      "Wobbly drawings, uneven lines, naive figures",
+      "Loose, imperfect composition",
+      "Motion: stop-motion jitter"
+    ],
+    "prompt_words": "naive design, childlike drawings, wobbly hand-made lines, crayon colours, imperfect",
+    "fits": [
+      "Food or drink packaging",
+      "Indie brand",
+      "Kids",
+      "Campaign against AI polish"
+    ],
+    "avoid": "AI-faked naivety reads instantly; inconsistent hand is noise",
+    "web_build": "Scanned drawings as SVG; CSS steps() jitter",
+    "mobile_note": "Pre-drawn assets, Lottie for jitter",
+    "examples": [
+      {
+        "title": "Oatly",
+        "url": "https://www.oatly.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Kittl: 2027 trends (human craft)",
+        "url": "https://www.kittl.com/blogs/graphic-design-trends-2027/",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Real drawings by a person; one consistent hand"
+  },
+  {
+    "name": "Kawaii",
+    "aliases": [
+      "Cute style",
+      "Japanese cute"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Rounded Japanese-style sans (free: M PLUS Rounded 1c, Zen Maru Gothic, Mochiy Pop One)",
+      "Pastel pink #FFB7C5, cream, mint, baby blue",
+      "Chubby characters with dot eyes and blush cheeks",
+      "Rounded badges, speech bubbles, sparkles",
+      "Motion: bounce, squish, blink"
+    ],
+    "prompt_words": "kawaii, chibi characters, pastel pink, blush cheeks, rounded Japanese font, sparkles",
+    "fits": [
+      "Kids or teen app",
+      "Stationery or merch",
+      "Pet or companion app",
+      "Casual game"
+    ],
+    "avoid": "Infantilising for serious apps",
+    "web_build": "SVG characters; Rive for interactive; M PLUS Rounded 1c (Google Fonts)",
+    "mobile_note": "Great natively with Rive/Lottie and haptics",
+    "examples": [
+      {
+        "title": "Sumikko Gurashi (San-X)",
+        "url": "https://www.san-x.co.jp/sumikko/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Sanrio",
+        "url": "https://www.sanrio.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Finch",
+        "url": "https://finchcare.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Isometric",
+    "aliases": [
+      "Isometric illustration",
+      "Iso 3D"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Clean sans (free: Inter, Manrope)",
+      "Soft flat colours with three shade levels per surface",
+      "30-degree isometric objects, rooms, cities",
+      "Diorama scenes, modular tiles",
+      "Motion: small objects moving in the scene"
+    ],
+    "prompt_words": "isometric illustration, 30-degree projection, diorama, flat shaded, modular tiles",
+    "fits": [
+      "Explainer or infographic",
+      "Game",
+      "Infrastructure product",
+      "City or map"
+    ],
+    "avoid": "2017 SaaS-hero cliché",
+    "web_build": "SVG with isometric transforms; three.js orthographic camera",
+    "mobile_note": "Pre-rendered or Rive",
+    "examples": [
+      {
+        "title": "Monument Valley",
+        "url": "https://www.monumentvalleygame.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Townscaper",
+        "url": "https://www.townscapergame.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use for real spatial content (maps, systems), not decorative heroes"
+  },
+  {
+    "name": "Western / Americana",
+    "aliases": [
+      "Western",
+      "Ranchcore",
+      "Workwear Americana"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Wood-type slab and Tuscan faces (free: Rye, Sancreek, Ewert, Holtwood One SC)",
+      "Leather brown #6B4226, denim #2E4A6B, rust #A0522D, cream",
+      "Wanted-poster layouts, stars, rope, horseshoes, badges",
+      "Centred poster layouts with ornaments",
+      "Texture: paper, leather, letterpress"
+    ],
+    "prompt_words": "Western Americana, wood type, Tuscan slab, wanted poster, leather and denim, letterpress",
+    "fits": [
+      "Outdoor or workwear brand",
+      "BBQ or whiskey",
+      "Country music",
+      "Ranch or travel"
+    ],
+    "avoid": "Theme-park kitsch; can feel exclusionary",
+    "web_build": "Rye / Sancreek (Google Fonts); SVG ornaments; paper textures",
+    "mobile_note": "Headings and badges only",
+    "examples": [
+      {
+        "title": "Stetson",
+        "url": "https://www.stetson.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Filson",
+        "url": "https://www.filson.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Red Wing Heritage",
+        "url": "https://www.redwingheritage.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Gothic / Occult",
+    "aliases": [
+      "Dark gothic",
+      "Occult",
+      "Metal aesthetic"
+    ],
+    "family": "illustrative",
+    "marks": [
+      "Blackletter and spiky metal faces (free: Pirata One, New Rocker, Metal Mania)",
+      "Black, bone #E8E1D3, blood red #8B0000, chrome or pewter",
+      "Skulls, moons, sigils, engravings, candles",
+      "Symmetric altar-like compositions",
+      "Texture: engraving and grain; motion: smoke or flicker"
+    ],
+    "prompt_words": "gothic occult, blackletter, engraving, skulls and moons, black and blood red, sigils",
+    "fits": [
+      "Metal band or merch",
+      "Drinks brand",
+      "Horror game",
+      "Tattoo studio"
+    ],
+    "avoid": "Edgy for its own sake; symbol misuse",
+    "web_build": "Pirata One (Google Fonts); SVG engravings; Paper Shaders for smoke/grain",
+    "mobile_note": "Splash and headers; dark theme",
+    "examples": [
+      {
+        "title": "Liquid Death",
+        "url": "https://liquiddeath.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Ghost (band)",
+        "url": "https://www.ghost-official.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Killstar",
+        "url": "https://www.killstar.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Japandi / Quiet Minimal",
+    "aliases": [
+      "Japandi",
+      "Quiet luxury",
+      "Wabi-sabi minimal"
+    ],
+    "family": "organic-craft",
+    "marks": [
+      "Light sans or mincho serif (free: Zen Kaku Gothic New, Shippori Mincho)",
+      "Warm neutrals: oat #E9E3D9, clay #B9A58E, charcoal #2B2B2B, ink",
+      "Natural materials: linen, wood, stone, ceramics",
+      "Calm asymmetric layouts, much empty space",
+      "Motion: slow fades only"
+    ],
+    "prompt_words": "Japandi, wabi-sabi, quiet minimal, warm neutrals, natural materials, mincho serif, empty space",
+    "fits": [
+      "Furniture or home goods",
+      "Skincare",
+      "Hotel or spa",
+      "Tea or ceramics"
+    ],
+    "avoid": "Turns beige and anonymous; cream + serif default",
+    "web_build": "CSS; Shippori Mincho (Google Fonts); real product photography",
+    "mobile_note": "Native-friendly; quiet transitions",
+    "examples": [
+      {
+        "title": "MUJI",
+        "url": "https://www.muji.eu",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Aesop",
+        "url": "https://www.aesop.com",
+        "check": "resolves, bot wall (403); content not verified"
+      },
+      {
+        "title": "Karimoku Case",
+        "url": "https://www.karimoku-case.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Real material photography and one warm ink colour; avoid generic beige stock"
+  },
+  {
+    "name": "Organic / Biophilic",
+    "aliases": [
+      "Biophilic design",
+      "Natural organic"
+    ],
+    "family": "organic-craft",
+    "marks": [
+      "Soft serif or humanist sans (free: Fraunces, Young Serif, Figtree)",
+      "Forest #2F4F3A, moss #7C8B4A, sand #E6D8B8, sky",
+      "Blobs, leaf shapes, topographic lines, natural photography",
+      "Flowing curved sections, rounded corners",
+      "Motion: growing, swaying, flowing"
+    ],
+    "prompt_words": "organic biophilic design, natural greens, leaf shapes, topographic lines, flowing curves, nature photography",
+    "fits": [
+      "Outdoor brand",
+      "Sustainability",
+      "Food or farm",
+      "Wellness"
+    ],
+    "avoid": "Greenwashing; random blob shapes",
+    "web_build": "SVG blob paths; topographic lines via SVG or canvas noise; Fraunces (Google Fonts)",
+    "mobile_note": "Native-friendly",
+    "examples": [
+      {
+        "title": "Patagonia",
+        "url": "https://www.patagonia.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Allbirds",
+        "url": "https://www.allbirds.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Use real nature photography and real material textures instead of decorative blobs"
+  },
+  {
+    "name": "Folk / Elemental Folk",
+    "aliases": [
+      "Folk art",
+      "Scandinavian folk",
+      "Elemental folk"
+    ],
+    "family": "organic-craft",
+    "marks": [
+      "Chunky serifs or hand-cut letters (free: Fraunces, Alegreya)",
+      "Bright folk palette: red #D7263D, green #2E8B57, ochre #E3A72F, black",
+      "Floral repeats, birds, hearts, symmetry, linocut texture",
+      "Pattern-heavy surfaces, centred motifs",
+      "Texture: linocut, block print"
+    ],
+    "prompt_words": "folk art pattern, Scandinavian folk, linocut, symmetrical florals, bold red green ochre",
+    "fits": [
+      "Homeware and textiles",
+      "Food or bakery",
+      "Craft market",
+      "Seasonal campaign"
+    ],
+    "avoid": "Cultural appropriation risk; pattern overload",
+    "web_build": "SVG pattern tiles; Fraunces (Google Fonts)",
+    "mobile_note": "Patterns as backgrounds and illustrations",
+    "examples": [
+      {
+        "title": "Marimekko",
+        "url": "https://www.marimekko.com",
+        "check": "resolves, bot wall (429); content not verified"
+      },
+      {
+        "title": "Wikipedia: Josef Frank",
+        "url": "https://en.wikipedia.org/wiki/Josef_Frank_(architect)",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Vistaprint 2026 trends (Elemental Folk)",
+        "url": "https://www.vistaprint.com/hub/graphic-design-trends",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Cut-paper",
+    "aliases": [
+      "Paper cut-out",
+      "Papercraft"
+    ],
+    "family": "organic-craft",
+    "marks": [
+      "Bold rounded or hand-cut type (free: Bagel Fat One)",
+      "Paper colours with real shadows between layers",
+      "Torn and cut edges, layered depth, folds",
+      "Scenes built in stacked paper planes",
+      "Motion: stop-motion or parallax layers"
+    ],
+    "prompt_words": "cut paper, papercraft, layered paper with soft shadows, torn edges, stop-motion",
+    "fits": [
+      "Kids or education",
+      "Storytelling site",
+      "Craft brand",
+      "Game"
+    ],
+    "avoid": "Fake paper texture without real shadows looks flat",
+    "web_build": "Stacked layers with drop-shadow filters and parallax; photographed paper; WebGL torn-paper effects",
+    "mobile_note": "Layered images with parallax; Lottie for stop-motion",
+    "examples": [
+      {
+        "title": "Awwwards: Miranda Paper Portfolio",
+        "url": "https://www.awwwards.com/sites/miranda-paper-portfolio",
+        "check": "ok (verified by fetch; blocks curl)"
+      },
+      {
+        "title": "ellusion Creative (paper film)",
+        "url": "https://ellusioncreative.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Media Molecule (Tearaway)",
+        "url": "https://www.mediamolecule.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Scrapbook / Collage",
+    "aliases": [
+      "Scrapbook",
+      "Mixed-media collage"
+    ],
+    "family": "organic-craft",
+    "marks": [
+      "Typewriter plus handwriting (free: Special Elite, Caveat)",
+      "Paper, kraft and photo colours with tape and stamps",
+      "Taped photos, torn paper, notes, receipts",
+      "Overlapping, rotated elements on a canvas",
+      "Motion: drag, drop, pin"
+    ],
+    "prompt_words": "scrapbook collage, taped photos, torn paper, handwritten notes, stamps, rotated overlapping",
+    "fits": [
+      "Personal or couples memories app",
+      "Travel",
+      "Portfolio",
+      "Food"
+    ],
+    "avoid": "Clutter kills scanability; stock tape textures look cheap",
+    "web_build": "Absolute-positioned rotated elements; real scanned textures; pointer-drag",
+    "mobile_note": "Strong natively with drag gestures and photos",
+    "examples": [
+      {
+        "title": "Awwwards: SEATED",
+        "url": "https://www.awwwards.com/sites/seated",
+        "check": "ok (verified by fetch; blocks curl)"
+      },
+      {
+        "title": "Awwwards: Collage",
+        "url": "https://www.awwwards.com/sites/collage-hand-crafted-objects",
+        "check": "ok (verified by fetch; blocks curl)"
+      },
+      {
+        "title": "mmm.page",
+        "url": "https://mmm.page",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Brutalism",
+    "aliases": [
+      "Web brutalism",
+      "Raw web"
+    ],
+    "family": "maximal-experimental",
+    "marks": [
+      "Default system type (Times, Arial, Courier) or free Terminal Grotesque (Velvetyne)",
+      "Browser defaults: white, black, blue links, raw colours",
+      "Exposed HTML structure, no decoration",
+      "Dense, unpolished, text-first layouts",
+      "Motion: none"
+    ],
+    "prompt_words": "web brutalism, raw HTML, system fonts, default blue links, no decoration, dense text",
+    "fits": [
+      "Personal site",
+      "Art project",
+      "News aggregator",
+      "Archive"
+    ],
+    "avoid": "Hostile for consumer products",
+    "web_build": "Plain HTML and minimal CSS",
+    "mobile_note": "Web only",
+    "examples": [
+      {
+        "title": "Brutalist Websites",
+        "url": "https://brutalistwebsites.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Craigslist",
+        "url": "https://www.craigslist.org",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Drudge Report",
+        "url": "https://www.drudgereport.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Neo-brutalism",
+    "aliases": [
+      "Neubrutalism",
+      "Neo-brutal"
+    ],
+    "family": "maximal-experimental",
+    "marks": [
+      "Bold grotesk (free: Space Grotesk, Archivo Black, Lexend Mega)",
+      "Flat brights: yellow #FFDC58, pink #FF90E8, mint #A3E635 with black",
+      "Thick black outlines, hard offset shadows (4px 4px 0 #000)",
+      "Chunky blocky cards and buttons",
+      "Motion: buttons press down into their shadow"
+    ],
+    "prompt_words": "neo-brutalism, thick black borders, hard offset shadow, flat bright colours, chunky buttons",
+    "fits": [
+      "Creator tools",
+      "Indie SaaS",
+      "Youth brand",
+      "Portfolio"
+    ],
+    "avoid": "Became a template look by 2023",
+    "web_build": "CSS border + box-shadow: 4px 4px 0 #000; neobrutalism.dev components",
+    "mobile_note": "Translates well natively; nice press animation",
+    "examples": [
+      {
+        "title": "Gumroad",
+        "url": "https://www.gumroad.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Neobrutalism components",
+        "url": "https://neobrutalism.dev",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "med",
+    "slop_fix": "Choose a distinctive palette and type, use the press affordance with purpose"
+  },
+  {
+    "name": "Anti-design",
+    "aliases": [
+      "Ugly design",
+      "Anti-UX"
+    ],
+    "family": "maximal-experimental",
+    "marks": [
+      "Clashing faces, default fonts, distorted type",
+      "Deliberately jarring colours",
+      "Broken hierarchy, overlapping elements, odd cursors",
+      "Unconventional navigation",
+      "Motion: unexpected, erratic"
+    ],
+    "prompt_words": "anti-design, deliberately ugly, clashing fonts, broken grid, chaotic, unconventional navigation",
+    "fits": [
+      "Art collective",
+      "Fashion drop",
+      "Art school",
+      "Experimental portfolio"
+    ],
+    "avoid": "Becomes plain bad without intent; terrible for tasks",
+    "web_build": "CSS freedom: absolute positioning, custom cursors; any font",
+    "mobile_note": "Web only",
+    "examples": [
+      {
+        "title": "MSCHF",
+        "url": "https://mschf.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Yale School of Art",
+        "url": "https://www.art.yale.edu",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Balenciaga",
+        "url": "https://www.balenciaga.com",
+        "check": "resolves, bot wall (403); content not verified"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Acid Graphics",
+    "aliases": [
+      "Acid design",
+      "Neo-rave"
+    ],
+    "family": "maximal-experimental",
+    "marks": [
+      "Wide or warped display (free: Unbounded, Syne) and gothic accents",
+      "Black with acid green #B6FF00, chrome, UV purple",
+      "Chrome 3D shapes, wireframes, rave flyers, distorted type",
+      "Dense poster layouts, rotated text",
+      "Motion: warp, glitch, strobe"
+    ],
+    "prompt_words": "acid graphics, rave flyer, chrome 3D, acid green on black, warped wide type, wireframes",
+    "fits": [
+      "Club or music event",
+      "Streetwear",
+      "Game",
+      "Fashion"
+    ],
+    "avoid": "Neon on black is an AI default; strobing harms users",
+    "web_build": "Paper Shaders LiquidMetal/Warp; three.js wireframes; Unbounded (Google Fonts)",
+    "mobile_note": "Splash and media only",
+    "examples": [
+      {
+        "title": "AIGA Eye on Design: Acid Graphics",
+        "url": "https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "daisyUI trends: Acid Graphics",
+        "url": "https://trends.daisyui.com/trend/acid-graphics/",
+        "check": "ok (200)"
+      },
+      {
+        "title": "It's Nice That: Folch Acid Grotesk",
+        "url": "https://www.itsnicethat.com/articles/folch-josep-puy-acid-house-acid-grotesk-graphic-design-111219",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "high",
+    "slop_fix": "Use a real rave-flyer reference, chrome and wire geometry, not just neon glow"
+  },
+  {
+    "name": "Maximalism",
+    "aliases": [
+      "Dopamine design",
+      "More is more"
+    ],
+    "family": "maximal-experimental",
+    "marks": [
+      "Mixed expressive faces (free: Bricolage Grotesque, Abril Fatface)",
+      "Saturated clashing colours, many at once",
+      "Patterns on patterns, big imagery, layered ornament",
+      "Dense full-bleed composition",
+      "Motion: lots, layered"
+    ],
+    "prompt_words": "maximalism, dopamine colours, patterns on patterns, bold layered, saturated clashing",
+    "fits": [
+      "Fashion",
+      "Retail",
+      "Festival",
+      "Art"
+    ],
+    "avoid": "Exhausting; hides the product",
+    "web_build": "CSS layering, SVG patterns; Bricolage Grotesque (Google Fonts)",
+    "mobile_note": "Marketing screens only",
+    "examples": [
+      {
+        "title": "Walala Studio (Camille Walala)",
+        "url": "https://www.camillewalala.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Gentle Monster",
+        "url": "https://www.gentlemonster.com",
+        "check": "resolves, bot wall (202); content not verified"
+      },
+      {
+        "title": "Dolce & Gabbana",
+        "url": "https://www.dolcegabbana.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  },
+  {
+    "name": "Tropical / Y2K Bubble",
+    "aliases": [
+      "Bubble type",
+      "Tropical pop",
+      "Juicy"
+    ],
+    "family": "maximal-experimental",
+    "marks": [
+      "Inflated bubble letters (free: Rubik Bubbles, Titan One, Chewy)",
+      "Juicy brights: mango #FFB300, coral #FF6B6B, lagoon #00C2C7, hot pink",
+      "Jelly gloss, fruit, palm leaves, sparkles",
+      "Rounded fun layouts, curvy section dividers",
+      "Motion: bouncy, jiggly"
+    ],
+    "prompt_words": "Y2K bubble letters, tropical fruit colours, glossy jelly, palm leaves, juicy, bouncy",
+    "fits": [
+      "Drinks or snacks",
+      "Beauty or body care",
+      "Summer campaign",
+      "Youth app"
+    ],
+    "avoid": "Sugary; hard to make serious",
+    "web_build": "SVG wavy dividers; CSS gloss highlights; Rubik Bubbles (Google Fonts)",
+    "mobile_note": "Good for promo screens and stickers",
+    "examples": [
+      {
+        "title": "poppi",
+        "url": "https://drinkpoppi.com",
+        "check": "ok (200)"
+      },
+      {
+        "title": "Sol de Janeiro",
+        "url": "https://www.soldejaneiro.com",
+        "check": "ok (200)"
+      }
+    ],
+    "slop_risk": "low"
+  }
+]

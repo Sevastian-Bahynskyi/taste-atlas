@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Verifies the atlas structure. No dependencies (Node 18+). Exit 1 on any failure.
 //   node scripts/check-structure.mjs
-// Checks: every rule has its line in RULES.md, a quick entry, a full entry, a fix and evidence; generated files are
-// up to date; every relative link and anchor resolves; no orphan pages; size budgets; scanner ids exist; no images
-// in references.
+// Checks: generated files are up to date; every relative link and anchor resolves; no orphan pages; size budgets;
+// every reference names known elements; no images in references.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,9 +11,12 @@ import { allFiles, slug } from "./build.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ATLAS = join(ROOT, "skills/taste-atlas");
 const BUDGET = [ // [path regex relative to ROOT, max lines]
-  [/^skills\/taste-atlas\/RULES\.md$/, 400],
-  [/^skills\/taste-atlas\/quick\/.+\.md$/, 170], // ~10 lines per rule; effects holds 16 since round 7
-  [/^skills\/[^/]+\/SKILL\.md$/, 80],
+  [/^skills\/[^/]+\/SKILL\.md$/, 150],
+  [/^skills\/taste-atlas\/elements\/.+\.md$/, 90], // generated reference block included
+  [/^skills\/taste-atlas\/styles\.md$/, 140],
+  [/^skills\/taste-atlas\/styles\/.+\.md$/, 240], // one family per page, read one at a time; digital eras hold 13
+  [/^skills\/taste-atlas\/(sources|problems)\.md$/, 120],
+  [/^skills\/taste-atlas\/(checks|mobile)\.md$/, 60],
   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],
 ];
@@ -30,30 +32,6 @@ function walk(dir, out = []) {
     if (statSync(p).isDirectory()) walk(p, out); else out.push(p);
   }
   return out;
-}
-
-// 1. rules: line, quick, full, fix, evidence
-const data = JSON.parse(read(join(ROOT, "data/rules.json")));
-const rules = data.rules.filter((r) => !r.retired);
-const fams = new Map(data.families.map((f) => [f.key, f]));
-const rulesMd = read(join(ATLAS, "RULES.md"));
-const ids = new Set();
-for (const r of rules) {
-  if (ids.has(r.id)) fail(`${r.id}: duplicate id`); ids.add(r.id);
-  if (!fams.has(r.family)) { fail(`${r.id}: unknown family ${r.family}`); continue; }
-  const lines = rulesMd.split("\n").filter((l) => l.startsWith(`- [ ] [${r.id}](`));
-  if (lines.length !== 1) fail(`${r.id}: ${lines.length} lines in RULES.md (want 1)`);
-  for (const layer of ["quick", "full"]) {
-    const p = join(ATLAS, layer, r.family + ".md");
-    const n = existsSync(p) ? read(p).split("\n").filter((l) => l === `### ${r.id} ${r.name}`).length : 0;
-    if (n !== 1) fail(`${r.id}: ${n} entries in ${layer}/${r.family}.md (want 1)`);
-  }
-  for (const k of ["rule", "why", "how", "fixline", "what", "why_long", "not_slop"]) if (!r[k]) fail(`${r.id}: missing ${k}`);
-  if (!r.fix?.accepted || !r.fix?.verify) fail(`${r.id}: fix needs accepted and verify`);
-  if (!r.evidence?.length || r.evidence.some((e) => !/^https?:\/\//.test(e.url))) fail(`${r.id}: needs evidence with http(s) urls`);
-  if (!["confirmed", "contested", "unverified"].includes(r.confidence)) fail(`${r.id}: confidence must be confirmed, contested or unverified`);
-  if (r.confidence === "contested" && r.severity === "S1") fail(`${r.id}: contested rules are never S1`);
-  if (!/^S[123]$/.test(r.severity)) fail(`${r.id}: bad severity`);
 }
 
 // 2. generated files up to date
@@ -105,10 +83,6 @@ while (queue.length) {
   }
 }
 for (const p of mdFiles) if (!reach.has(p) && p !== join(ROOT, "AGENTS.md")) fail(`orphan page (no link reaches it): ${rel(p)}`);
-for (const layer of ["quick", "full"]) for (const f of readdirSync(join(ATLAS, layer))) {
-  if (!f.endsWith(".md") || f === "sources.md") continue;
-  if (!fams.has(f.replace(/\.md$/, ""))) fail(`${layer}/${f}: no family in data/rules.json`);
-}
 
 // 5. size budgets
 for (const p of mdFiles) {
@@ -116,10 +90,15 @@ for (const p of mdFiles) {
   for (const [re, max] of BUDGET) if (re.test(r) && n > max) fail(`${r}: ${n} lines (budget ${max})`);
 }
 
-// 6. scanner ids exist
-const scan = read(join(ATLAS, "scripts/scan.mjs"));
-for (const m of scan.matchAll(/^\s*\["([A-Z]+\d+)",/gm)) if (!ids.has(m[1])) fail(`scan.mjs: id ${m[1]} is not a rule`);
-for (const r of rules) if (r.scan && !new RegExp(`\\["${r.scan}",`).test(scan)) fail(`${r.id}: scan key ${r.scan} not in scan.mjs`);
+// 6. every reference names elements that have a page
+const elDir = join(ATLAS, "elements");
+const elPages = new Set(existsSync(elDir) ? readdirSync(elDir).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")) : []);
+const refsPath = join(ROOT, "data/refs.json");
+const refs = existsSync(refsPath) ? JSON.parse(read(refsPath)) : [];
+for (const r of refs) {
+  if (!r.elements?.length) fail(`data/refs.json: ${r.id} has no elements`);
+  for (const e of r.elements || []) if (!elPages.has(e)) fail(`data/refs.json: ${r.id} names element ${e}, which has no page`);
+}
 
 // 7. references are text and links only
 const refDir = join(ATLAS, "references");
@@ -128,6 +107,5 @@ if (existsSync(refDir)) for (const p of walk(refDir)) {
   if (/!\[|<img\b|<video\b/i.test(read(p))) fail(`${rel(p)}: images are not allowed in references`);
 }
 
-const count = (sec) => rules.filter((r) => fams.get(r.family)?.section === sec).length;
 if (fails.length) { console.error(`check-structure: ${fails.length} problem(s)\n  ` + fails.join("\n  ")); process.exit(1); }
-console.log(`check-structure: ok. ${rules.length} rules (taste ${count("taste")}, ux ${count("ux")}, tells ${count("tells")}, effects ${count("effects")}); ${mdFiles.length} pages; ${Object.keys(gen).length} generated files current; links, anchors, budgets and scanner ids ok.`);
+console.log(`check-structure: ok. ${elPages.size - 1} element pages, ${refs.length} references; ${mdFiles.length} pages; ${Object.keys(gen).length} generated files.`);

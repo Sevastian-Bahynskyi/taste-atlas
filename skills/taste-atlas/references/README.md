@@ -9,16 +9,16 @@ Index of everything: [index.md](index.md), with one generated page per quality i
 1. **Quality first.** What should the screen make people feel or understand? Pick one or two qualities from the index (for example "content moves through space", "a control explains its state"). A quality is the *why*.
 2. **Then context.** Inside the quality page, find references whose **contexts** match where you are working (a landing hero, onboarding, settings, a product story). The same quality works in many contexts, and one technique can serve different qualities in different places: an effect is not a use case. Read **Not for** before you commit.
 3. **Then technique.** Only now read **Technique**, **Needs** and **Build path**. If the reference depends on assets you don't have (art-directed renders, real product photos), it is the wrong reference for this project, however good it is.
-4. **Set the dial.** Each reference says how it scales from subtle to loud. Product UI usually sits at the subtle end; one focal moment per screen (A3, E2).
+4. **Set the dial.** Each reference says how it scales from subtle to loud. Product UI usually sits at the subtle end; one focal moment per screen.
 
-Bring two or three references per decision, not one: the owner picks, and the pick is the direction (A1).
+Bring two or three references per decision, not one: the owner picks, and the pick is the direction.
 
 ## How to use one
 
-- **Link, never copy.** Study the live page; build from the linked official docs or library examples in your own code (E10). No screenshots of references go into a product or into this repository: references here are text and links only.
+- **Link, never copy.** Study the live page; build from the linked official docs or library examples in your own code. No screenshots of references go into a product or into this repository: references here are text and links only.
 - **Build side by side.** Keep the reference open next to your build at the same size. Compare the quality, not the pixels: does yours carry the same idea, at the same restraint?
-- **Check it against the rules.** A build from a reference still passes [`../RULES.md`](../RULES.md): taste (A), UX laws (H), the platform floor (B) and motion and effects (E). A reference never licenses a tell it does not need.
-- **Native beats imitation.** When the platform has the thing (iOS Liquid Glass for glass, system sheets, the system tab bar), use the platform's own version (H3, N11).
+- **Check the build, not the reference.** A build from a reference still goes through the craft check in [`../checks.md`](../checks.md) and the skills it routes to (Impeccable, Emil, Expo). A reference never licenses a fault it does not need.
+- **Native beats imitation.** When the platform has the thing (iOS Liquid Glass for glass, system sheets, the system tab bar), use the platform's own version.
 
 ## Entry fields
 

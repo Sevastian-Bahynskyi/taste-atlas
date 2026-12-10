@@ -1,6 +1,6 @@
 # Technique catalog
 
-**Technique sketches, not references.** Every effect with a working recipe in `recipes/`, grouped by family; the gallery page (`index.html` at the repository root) shows them running. Choose a quality and a reference first ([`../references/`](../references/README.md)); come here for a way to build it. How each sketch was rated: [`log.md`](log.md).
+**Technique sketches, not references.** Every effect with a working recipe in `recipes/`, grouped by family; the gallery page (`index.html` at the repository root) shows them running. Start from the element page ([`../elements/`](../elements/README.md)) or a reference ([`../references/`](../references/index.md)); come here for a way to build an effect. The owner's ratings are ★ on the element pages. ✗ marks an effect the owner rated no: don't offer it unless asked.
 
 ## Light and auras
 
@@ -15,11 +15,11 @@ Fields of light with a shape, drifting noise and moving grain.
 | **Aura that changes mood**<br>Colours and shape morph between states. | responsive, meaningful | state changes (good → warning), paged screens | random colour cycling with no meaning | shader `aura.frag` | — |
 | **Heat number on aura**<br>A dark core behind the digits, digits filled with flowing heat colours. | energetic, rewarding | one hero number at a rare moment | body text, repeated labels | shader `heat-number.frag` | [Codrops: WebGL text effects](https://tympanus.net/codrops/tag/text/) |
 | **Thermal number**<br>Heat-camera digits that burn in. Tap to replay. | scientific, surprising | reveal of a key stat, data stories | small text | shader `thermal-number.frag` | [Ditther heat-map look](https://ditther.com/) |
-| **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy; as the default "AI" look (G5) | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) |
+| **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy; as the default "AI" look | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) |
 | **Two lights meeting**<br>Two coloured lights drift together and flash white. | connection, togetherness | two-party products (pairing, matching, sync) | generic decoration | shader `two-lights.frag` | — |
 | **Water caustics**<br>Light on the bottom of a pool. | water, calm, summer | wellness, travel, anything about water | dense UIs | shader `caustics.frag` | original Voronoi caustics; idea: [Inigo Quilez voronoi](https://iquilezles.org/articles/voronoilines/) |
-| **Light shafts**<br>God rays from above. | spiritual, dramatic | rarely: a reveal | ambient decoration (reads as cliché) | shader `light-shafts.frag` | [Codrops: god rays](https://tympanus.net/codrops/?s=god+rays) |
-| **Aurora curtains**<br>Northern-light curtains with streaks. | night, nature | — | most UIs (reads as stock wallpaper) | shader `aurora-curtains.frag` | [Aceternity aurora background](https://ui.aceternity.com/components/aurora-background) |
+| ✗ **Light shafts**<br>God rays from above. | spiritual, dramatic | rarely: a reveal | ambient decoration (reads as cliché) | shader `light-shafts.frag` | [Codrops: god rays](https://tympanus.net/codrops/?s=god+rays) |
+| ✗ **Aurora curtains**<br>Northern-light curtains with streaks. | night, nature | — | most UIs (reads as stock wallpaper) | shader `aurora-curtains.frag` | [Aceternity aurora background](https://ui.aceternity.com/components/aurora-background) |
 
 ## Print textures
 
@@ -114,11 +114,11 @@ Light running along edges and paths.
 
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
-| **Border beam**<br>A short beam of light travelling round a card. | precise, premium SaaS | a highlighted card, new features | every card; more than one per page (K8) | CSS `css/effects.css` | [Magic UI border beam](https://magicui.design/docs/components/border-beam) |
+| **Border beam**<br>A short beam of light travelling round a card. | precise, premium SaaS | a highlighted card, new features | every card; more than one per page | CSS `css/effects.css` | [Magic UI border beam](https://magicui.design/docs/components/border-beam) |
 | **Spotlight cards**<br>Borders and surfaces light up near the pointer. | responsive, polished | feature grids on dark | touch (needs fallback) | canvas `js/effects.js` | [Aceternity card spotlight](https://ui.aceternity.com/components/card-spotlight) |
 | **Animated beam**<br>Light travelling along lines that connect things. | systems, integrations | "connects with" diagrams | decoration | CSS `css/effects.css` | [Magic UI animated beam](https://magicui.design/docs/components/animated-beam) |
 | **Glowing grid**<br>A faint grid with lights running along its lines. | engineering, blueprint | dev-tool heroes | soft brands | CSS `css/effects.css` | [Vercel-style grid (Setproduct)](https://www.setproduct.com/blog/complete-guide-to-blueprint-grid-design) |
-| **Radar sweep**<br>A sweeping beam with fading blips. | searching, scanning | search/loading states | idle decoration; running when nothing is searched (G5, E15) | CSS `css/effects.css` | — |
+| ✗ **Radar sweep**<br>A sweeping beam with fading blips. | searching, scanning | search/loading states | idle decoration; running when nothing is searched | CSS `css/effects.css` | — |
 
 ## Type in motion
 
@@ -140,8 +140,8 @@ Ways one image turns into another.
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
 | **Burning dissolve**<br>Noise eats one image to reveal the next, with a glowing edge. | dramatic transition | page or image transitions | frequent navigation | shader `burning-dissolve.frag` | — |
-| **Pixel dissolve**<br>Blocks switch at random. | digital transition | game-like, retro | premium | shader `pixel-dissolve.frag` | — |
-| **Liquid wipe**<br>A wavy, refracting edge sweeps across. | fluid transition | hero image changes, carousels | dense UIs | shader `liquid-wipe.frag` | — |
+| ✗ **Pixel dissolve**<br>Blocks switch at random. | digital transition | game-like, retro | premium | shader `pixel-dissolve.frag` | — |
+| ✗ **Liquid wipe**<br>A wavy, refracting edge sweeps across. | fluid transition | hero image changes, carousels | dense UIs | shader `liquid-wipe.frag` | — |
 
 ## Surfaces
 
@@ -160,16 +160,16 @@ Effects applied to a picture.
 
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
-| **Displacement on hover**<br>The picture melts near the pointer. | liquid, interactive | portfolio images, galleries | product photos that must stay exact | shader `displacement-hover.frag` | [Codrops hover effects](https://tympanus.net/codrops/?s=hover+effect) |
-| **Gradient map**<br>A grey image recoloured with two colours (duotone). | editorial, branded photos | unifying mixed photography | skin tones that must stay natural | shader `gradient-map.frag` | — |
-| **Pixel sorting**<br>Bright pixels dragged into streaks. | glitch-art, edgy | music, art | calm | shader `pixel-sort.frag` | — |
-| **Posterize**<br>Colour flattened into a few bands. | graphic, flat | posters, illustration-like heroes | photography | shader `posterize.frag` | — |
+| ✗ **Displacement on hover**<br>The picture melts near the pointer. | liquid, interactive | portfolio images, galleries | product photos that must stay exact | shader `displacement-hover.frag` | [Codrops hover effects](https://tympanus.net/codrops/?s=hover+effect) |
+| ✗ **Gradient map**<br>A grey image recoloured with two colours (duotone). | editorial, branded photos | unifying mixed photography | skin tones that must stay natural | shader `gradient-map.frag` | — |
+| ✗ **Pixel sorting**<br>Bright pixels dragged into streaks. | glitch-art, edgy | music, art | calm | shader `pixel-sort.frag` | — |
+| ✗ **Posterize**<br>Colour flattened into a few bands. | graphic, flat | posters, illustration-like heroes | photography | shader `posterize.frag` | — |
 
 ---
 
 # More techniques: no recipe yet
 
-These techniques have no recipe here yet. Build them from the linked docs and demos, keeping licences in mind ([`libraries.md`](libraries.md)); write your own code from the idea (E10).
+These techniques have no recipe here yet. Build them from the linked docs and demos, keeping licences in mind ([`libraries.md`](libraries.md)); write your own code from the idea.
 
 **Hint:** ★ is close to techniques that rated well (living light, grain, print, optics). ⚠ is close to techniques that rated poorly.
 
@@ -179,7 +179,7 @@ These techniques have no recipe here yet. Build them from the linked docs and de
 |---|---|---|---|
 | **Halation** ★ | Red-orange glow bleeding round highlights (CineStill). Night, cinematic. Cliché when every edge glows. | Threshold highlights, blur twice (r, 2.5r), tint (1.0, 0.34, 0.08), screen-blend; tint only the halo. | [Dehancer: halation](https://blog.dehancer.com/articles/halation/) · [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) |
 | **Bloom** ★ | Light spilling past bright pixels. Cliché as a blanket haze. | Mip-chain bloom in linear/HDR; threshold ≥ 0.8, intensity < 0.5. | [three.js UnrealBloom](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_postprocessing_unreal_bloom.html) · [react-postprocessing](https://github.com/pmndrs/react-postprocessing) |
-| **Lens flare (ghosts + starburst)** | Sun, stage, sci-fi. Only with a real light source. | Ghosts along source→centre, starburst, chromatic fringe; 3–6 faint ghosts. | [three.js WebGPU lensflare](https://github.com/mrdoob/three.js/blob/dev/examples/webgpu_postprocessing_lensflare.html) · [r3f-ultimate-lens-flare (CC0)](https://github.com/ektogamat/r3f-ultimate-lens-flare) |
+| **Lens flare (ghosts + starburst)** | Sun, stage, sci-fi. Only with a real light source. | Ghosts along source→centre, starburst, chromatic fringe; 3–6 faint ghosts. | [three.js WebGPU lensflare](https://github.com/mrdoob/three.js/blob/dev/examples/webgpu_postprocessing_lensflare.html) · [r3f-ultimate-lens-flare](https://github.com/ektogamat/r3f-ultimate-lens-flare) |
 | **Tilt-shift** ★ | Toy-like, miniature. Maps, product shots. | Vertical progressive-blur mask, soft falloff, slightly raised saturation. | [shaders.com](https://shaders.com/docs/components) |
 | **Lens distortion + vignette** | Shot through glass; draws focus inward. | Barrel k ≈ 0.02–0.08 plus vignette; keep it almost invisible. | [shaders.com](https://shaders.com/docs/components) |
 | **Animated film grain** ★ | Analogue, expensive print. | One device pixel, 2–6 %, refreshed at 12–24 fps, monochrome. | [CSS-Tricks grainy gradients](https://css-tricks.com/grainy-gradients/) · [fffuel gggrain](https://www.fffuel.co/gggrain/) |

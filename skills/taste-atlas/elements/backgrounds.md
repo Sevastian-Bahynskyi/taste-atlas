@@ -1,0 +1,52 @@
+# Backgrounds and surfaces
+
+**Job:** give a section depth and mood without fighting the content; colour and texture, not decoration.
+
+## Ways to do it
+Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.com/reel/DffEWqKhKWo/ (times from his on-screen timer)
+| Way | At | Build |
+|---|---|---|
+| Felt texture | 0:00 | photo texture or noise + normal-ish shading |
+| Fluted glass ★ | 0:01 | Paper Shaders `FlutedGlass`, or repeating gradient + `backdrop-filter` |
+| Thermal gradients ★ | 0:02 | Paper Shaders heatmap-style gradient / gradient map |
+| Water ripples | 0:03 | Paper Shaders `Water`, or a displacement shader |
+| Speckled graphite ★ | 0:04 | noise + specks shader, or a texture |
+| Single-hue landscapes | 0:05 | duotone photograph |
+| Blueprint grids | 0:07 | CSS grid lines + labels |
+| Halftone | 0:08 | Paper Shaders `Halftone` |
+| Grainy gradients ★ | 0:09 | Paper Shaders `GrainGradient` / SVG `feTurbulence` grain |
+| Grass texture | 0:10 | photo texture |
+| Dithered images ★ | 0:11 | Paper Shaders `Dithering` / `ImageDithering` |
+| Paper texture ★ | 0:12 | Paper Shaders `PaperTexture` |
+| Contour lines ★ | 0:13 | marching squares on noise, or SVG |
+| Cloud sky ★ | 0:14 | photo, or a cloud shader (Originkit has one) |
+| Pixel mosaics | 0:15 | pixelate shader / CSS `image-rendering` |
+| Lens distortion | 0:16 | refraction shader |
+| Stippled gradients ★ | 0:18 | stipple/dot shader |
+| Square-dot grids ★ | 0:19 | `radial-gradient` dot grid |
+| Blurred photos ★ | 0:20 | photo + heavy blur, colour from the brand |
+| Iridescent shapes ★ | 0:20 | thin-film shader / Paper `LiquidMetal` tinted |
+| Impressionist paintings ★ | 0:22 | public-domain paintings (Met, Rijksmuseum open access) |
+| ASCII and pixels | 0:24 | ASCII shader (getlayers has a free tool) |
+
+**From the repos reel** (Cindy, https://www.instagram.com/reel/DdrK2xeJY15/): moving gradients ★ (0:41), liquid metal logo ★ (0:48, Paper `LiquidMetal` / liquid.paper.design), 3D scenes ★ (0:27, React Three Fiber).
+
+★ = the owner picked it. Owner's earlier gradient marks: grain, dither, halftone, fluted, thermal, aura, caustics, riso, ASCII, lens, iridescent = good; generic AI purple, sunset, candy, chrome-on-everything = bad.
+
+## Rules of use
+One living background per page; still elsewhere. Pause off-screen and after 2 s idle. Contrast over the texture in both themes. A still image fallback for reduced motion and no WebGL.
+
+## Look for more
+Originkit → Background (317) · React Bits backgrounds · Paper Shaders gallery (shaders.paper.design) · getlayers free tools · [`../techniques/catalog.md`](../techniques/catalog.md) (45 recipe shaders here).
+
+<!-- refs:start (generated from data/refs.json) -->
+## References
+
+- [Immersive Garden: plaster relief home](../references/qualities/q-real-scene.md#immersive-garden-plaster-relief-home): https://immersive-g.com/
+- [Apple iMac: seven colours, one product](../references/qualities/q-colourway.md#apple-imac-seven-colours-one-product): https://www.apple.com/imac/
+- [Daylight: a page lit by sunlight](../references/qualities/q-light-focus.md#daylight-a-page-lit-by-sunlight): https://daylightcomputer.com/
+- [Pear: a classical-painting world for an SEO agency](../references/qualities/q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency): https://pear.no/
+- [Shopify Editions Winter '26: The Renaissance Edition](../references/qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition): https://www.shopify.com/editions/winter2026
+- [Ridgeline: real terrain, built by Claude through the Webflow MCP](../references/qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): https://topography.webflow.io/
+- [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](../references/qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): https://sunset.mengto.here.now/
+<!-- refs:end -->

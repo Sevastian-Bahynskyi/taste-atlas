@@ -1,0 +1,27 @@
+# Elements
+
+One page per element. Each page says what the element is for, lists the ways to do it (named, with where you can see each one live and the second in the reel), how to build it on the web and in the app, where to look for more, and its live references. ★ marks the owner's picks.
+
+| Element | Page |
+|---|---|
+| Navigation (web) | [navigation-web.md](navigation-web.md) |
+| Tab bar and app navigation | [tab-bar.md](tab-bar.md) |
+| Buttons and controls | [buttons-controls.md](buttons-controls.md) |
+| Toggles, segmented controls, pickers | [toggles-segmented.md](toggles-segmented.md) |
+| Forms and inputs | [forms-inputs.md](forms-inputs.md) |
+| Hero (first screen) | [hero.md](hero.md) |
+| Lists of services, projects, features | [lists-sections.md](lists-sections.md) |
+| Cards, galleries, carousels | [cards-galleries.md](cards-galleries.md) |
+| Sheets, drawers, modals | [sheets-modals.md](sheets-modals.md) |
+| Footer | [footer.md](footer.md) |
+| Backgrounds and surfaces | [backgrounds.md](backgrounds.md) |
+| Text and type in motion | [type-motion.md](type-motion.md) |
+| Scroll, 3D and pointer effects | [scroll-and-pointer-effects.md](scroll-and-pointer-effects.md) |
+| Cursor and pointer | [cursor-pointer.md](cursor-pointer.md) |
+| Page, section and state transitions | [transitions.md](transitions.md) |
+| Numbers, stats, data | [numbers-data.md](numbers-data.md) |
+| Empty states, errors, 404, loaders | [states-empty-404-loaders.md](states-empty-404-loaders.md) |
+| Onboarding and first run | [onboarding.md](onboarding.md) |
+| Logos and brand marks in motion | [logos-brand-marks.md](logos-brand-marks.md) |
+
+**Adding to a page:** a new way needs a name, one line of what you see, where it's live (URL, or reel + second) and how to build it. When the owner rates one, mark it ★ or remove it.

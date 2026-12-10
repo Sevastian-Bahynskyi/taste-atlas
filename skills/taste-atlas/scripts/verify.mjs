@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verification captures for taste-design step 5 and taste-audit: screenshots, the performance gate and frame strips.
+// Captures for web work: screenshots at phone and desktop, idle and main-thread cost, frame strips, live reference captures.
 // Needs Playwright from your own project (this repo has no dependencies): run it from a folder whose node_modules has
 // `playwright`, or set PLAYWRIGHT_FROM=/path/to/a/package.json. CHROMIUM=/path/to/chrome overrides the browser binary.
 //
@@ -15,7 +15,7 @@
 //       section and while scrolling, long tasks, WebGL contexts, canvas sizes, decoded image memory. Exit 1 on a fail.
 //   node verify.mjs strip <page> --sel <css> [--do flick|hold|idle|tap] [--times 0,80,160,...] [--desktop]
 //       A frame strip of one effect for the fresh reviewer. flick = fast horizontal drag; hold = drag, hold still
-//       400 ms, release (must not fling, E12); idle = no input (must stop, E15); tap = click the element;
+//       400 ms, release (must not fling); idle = no input (must stop); tap = click the element;
 //       scroll = scroll the page through the element in steps (scroll-driven effects); play = from page load, no input
 //       (auto-play-once effects).
 //
@@ -25,7 +25,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // taste-design "Done when"
+const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // healthy numbers
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
@@ -157,7 +157,7 @@ async function perf() {
   const longest = Math.max(0, ...info.long);
   const fails = [];
   for (const [name, m] of rows) {
-    if (m.raf > GATE.idleRaf) fails.push(`${name}: ${m.raf} rAF/s at rest (E15)`);
+    if (m.raf > GATE.idleRaf) fails.push(`${name}: ${m.raf} rAF/s at rest`);
     if (m.ms > GATE.mainMsPerS) fails.push(`${name}: ${m.ms} ms/s main thread at rest (E8)`);
   }
   if (scrollMs > GATE.mainMsPerS) fails.push(`scrolling: ${scrollMs} ms/s main thread (E8)`);

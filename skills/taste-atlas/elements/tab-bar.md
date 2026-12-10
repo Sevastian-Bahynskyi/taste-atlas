@@ -1,0 +1,34 @@
+# Tab bar and app navigation (mobile)
+
+**Job:** move between the app's 3–5 main places with one thumb, and always show where you are.
+
+## Ways to do it
+| Way | What happens | Seen in |
+|---|---|---|
+| Native tabs ★ default | iOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab) | Apple, expo-router `NativeTabs` |
+| Shrinks on scroll ★ | Bar collapses to icons or a pill while reading, comes back on scroll up | Arshan tab reel 0:04 |
+| Floating pill ★ | A detached rounded bar above the content | Arshan 0:05 |
+| Grows into a menu ★ | The bar expands upward into a sheet of more destinations | Arshan 0:07 |
+| Swipe between tabs ★ | Pager: tabs follow the finger, indicator slides | Arshan 0:08 |
+| Animated tab icons | Icon plays a short state change when selected | Arshan 0:10 |
+| Search at the bottom ★ | Search field sits by the thumb, rises with the keyboard | Arshan 0:11 |
+| Side drawer pushes screen | Drawer slides the whole screen over | Arshan 0:12 |
+| Hold a tab for shortcuts ★ | Long-press opens quick actions (like a context menu) | Arshan 0:14 |
+| Big title collapses ★ | Large title shrinks into the nav bar on scroll | Arshan 0:16 (native on iOS) |
+| Swipe back anywhere ★ | Full-screen back gesture, not only the edge | Arshan 0:17 |
+
+★ = the owner picked it. Reel: https://www.instagram.com/reel/Dgtu1cRyLXi/
+
+## Build (Expo / React Native)
+- **Native first:** `expo-router` NativeTabs, native stack large titles, `headerSearchBarOptions` (route to the **expo-router** and **expo-native-ui** skills).
+- **Custom only for a brand moment:** Reanimated + Gesture Handler (pager: `react-native-pager-view` or `react-native-tab-view`), `expo-haptics` on selection, `useAnimatedScrollHandler` for shrink-on-scroll (route to **expo-animation**).
+- **Web version:** bottom bar with `position: fixed` + `env(safe-area-inset-bottom)`; scroll direction via one passive listener.
+
+## Pitfalls
+Custom bar that loses the native minimise and accessibility; swipe-back that fights horizontal carousels; the back-gesture bugs in [`../checks.md`](../checks.md#back-gesture-bugs-mobile-arshan-adili).
+
+<!-- refs:start (generated from data/refs.json) -->
+## References
+
+- [Apple Liquid Glass (iOS 26 onward)](../references/qualities/q-glass.md#apple-liquid-glass-ios-26-onward): https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/
+<!-- refs:end -->
