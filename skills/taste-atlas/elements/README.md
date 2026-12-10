@@ -1,6 +1,6 @@
 # Elements
 
-One page per element. Each page says what the element is for, lists the ways to do it (named, with where you can see each one live and the second in the reel), how to build it on the web and in the app, where to look for more, and its live references. ★ marks the owner's picks.
+One page per element. Each page says what the element is for, lists the ways to do it (named, with where you can see each one live and the second in the reel), how to build it on the web and in the app, where to look for more, and its live references. ★ marks the owner's picks. The ways are starting points: adopt one, adapt one to the product, or combine them into something new ([SKILL.md](../SKILL.md#use-it-as-experience-not-a-menu)).
 
 | Element | Page |
 |---|---|

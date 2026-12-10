@@ -22,7 +22,20 @@ It is not a rulebook. Craft and checks come from the skills in "Who does what" b
 | Choose a style | 3 named styles, each with a 2 + 1 palette, a type pairing and a live example | [`styles.md`](styles.md) |
 | Mobile app | As above, native first | [`mobile.md`](mobile.md) |
 
-**Before offering options, open the element page.** Offer at least one option you wouldn't reach for by default, and say where each one can be seen live (a URL, or a reel and the second).
+## Use it as experience, not a menu
+
+The pages are what a well-travelled designer has seen: what exists, what can be built, and with which parts. Read them before you think, then think about this product. The answer is often something no page lists.
+
+- **Start from the job:** what the screen must do, for whom, and with what content. A reference earns its place only if it serves that.
+- **Decide what each option is:**
+  - *Adopt:* a known way fits as it is (a native tab bar, a checkout like Stripe's). Say so; reinventing a solved pattern is not creativity.
+  - *Adapt:* take the mechanism from a reference and move it onto this product's content, brand and platform.
+  - *Invent:* combine two references, or change one thing about a known way (its trigger, material, scale or timing), until it becomes something new.
+- **Offer 2–3 options that differ in kind, and make at least one adapted or invented.** For each, name what it grew from and where that can be seen live (a URL, or a reel and the second).
+- **Leave a reference out** when it fights the content, the platform or the brand. A reel the owner liked shows an idea they like, not something every product needs.
+- **The ★ marks show the owner's taste.** Use them as a compass for new ideas, not a list to repeat.
+
+Open the element page before offering options, so you start from everything that exists rather than the first idea that comes to mind.
 
 ## The flow for something new
 
