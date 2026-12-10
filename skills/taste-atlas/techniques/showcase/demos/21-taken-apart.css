@@ -15,7 +15,9 @@
 .d-taken-apart .brand .mark { font: 600 17px/1 Archivo, sans-serif; font-stretch: 112%; letter-spacing: 0.02em; }
 .d-taken-apart .brand .model { font: 500 12px "Geist Mono", monospace; color: var(--ink2); }
 .d-taken-apart .copy { position: absolute; left: 40px; bottom: 64px; width: min(370px, 34%); z-index: 3; pointer-events: none; transition: opacity .18s ease-out, transform .32s cubic-bezier(.2,.8,.2,1); }
-.d-taken-apart .copy.swap { opacity: 0; transform: translateY(6px); transition-duration: .12s; }
+/* guide override: sequential, never both: out in 160 ms, then the new text in over 220 ms */
+.d-taken-apart .copy { transition: opacity .22s ease-out, transform .32s cubic-bezier(.2,.8,.2,1); }
+.d-taken-apart .copy.swap { opacity: 0; transform: translateY(-8px); transition: opacity .16s ease-in, transform .16s ease-in; }
 .d-taken-apart .count { font: 300 76px/0.9 Archivo, sans-serif; font-stretch: 88%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
 .d-taken-apart .count .of { font-size: 22px; letter-spacing: 0; color: var(--ink2); margin-left: 4px; }
 .d-taken-apart .title { font: 500 30px/1.08 Archivo, sans-serif; letter-spacing: -0.02em; margin: 0 0 10px; text-wrap: balance; }

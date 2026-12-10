@@ -3,8 +3,9 @@
 .d-control-state button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .d-control-state button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .d-control-state .cs-room { position: absolute; inset: 0; display: grid; place-items: center; }
-.d-control-state .cs-fit { width: 410px; height: 828px; transform-origin: 50% 50%; display: grid; place-items: center; margin-top: -18px; }
-.d-control-state .cs-cap { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font: 500 13px/1.3 "Inter Tight", sans-serif; color: #6f6f73; min-height: 17px; }
+/* guide override: absolutely centred in the band set by doFit (a grid item taller than its grid never centres) */
+.d-control-state .cs-fit { position: absolute; left: 50%; top: 50%; width: 410px; height: 828px; transform-origin: 50% 50%; display: grid; place-items: center; }
+.d-control-state .cs-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; margin: 0; text-align: center; font: 500 13px/1.3 "Inter Tight", sans-serif; color: #6f6f73; min-height: 17px; text-wrap: balance; }
 
 /* device: titanium rim, black bezel, concentric screen */
 .d-control-state .cs-phone { position: relative; width: 399px; height: 822px; border-radius: 66px; padding: 12px;

@@ -139,7 +139,17 @@
       const fit = stage.querySelector(".cs-fit"), screen = stage.querySelector(".cs-screen"), app = stage.querySelector(".cs-app"),
         scrim = stage.querySelector(".cs-scrim"), trayHost = stage.querySelector(".cs-trayhost"), cap = stage.querySelector(".cs-cap");
       let scale = 1;
-      const doFit = ({ w, hgt }) => { scale = Math.min(1, (hgt - 70) / 828, (w - 40) / 410); fit.style.transform = `scale(${scale})`; };
+      // guide override: the device sits in the band between the context switch (on narrow stages it spans the top)
+      // and a caption strip below it, centred and scaled to that band's height, so the button is never cut off and the
+      // caption never lies on the device
+      const seg0 = stage.querySelector(".cs-seg");
+      const doFit = ({ w, hgt }) => {
+        const narrowS = w < 640, top = narrowS && seg0 ? seg0.offsetTop + seg0.offsetHeight + 12 : 18, bot = narrowS ? 56 : 48;
+        const band = Math.max(200, hgt - top - bot);
+        scale = Math.min(1, band / 828, (w - 32) / 410);
+        fit.style.top = (top + band / 2).toFixed(1) + "px";
+        fit.style.transform = `translate(-50%,-50%) scale(${scale})`;
+      };
       api.onResize(({ w, h: hh }) => doFit({ w, hgt: hh })); doFit({ w: api.size().w, hgt: api.size().h });
       const local = (el) => { const a = el.getBoundingClientRect(), s = screen.getBoundingClientRect(); return { x: (a.left - s.left) / scale, y: (a.top - s.top) / scale, w: a.width / scale, h: a.height / scale }; };
       let capMorph = null;

@@ -1,4 +1,6 @@
-/* 21 · Scroll is the playhead — a camera lens taken apart by the scroll.
+/* guide-work/v2/demos-override: copy of taste-atlas 21-taken-apart; the playhead starts where it is set (no fly-in from
+   the intro when a page starts it mid-story) and the chapter text swaps out (160 ms) before the new text fades in (220 ms).
+   21 · Scroll is the playhead — a camera lens taken apart by the scroll.
    Reference: Meridian Calibre 01 ("Time, taken apart"), Apple AirPods Pro 3.
    What makes the references feel crafted:
    1. One object fills the frame and the scroll scrubs it part by part; every stage has a single line of copy
@@ -361,7 +363,7 @@ DEMOS.push({
         elN.textContent = n; elTitle.textContent = t; elLine.textContent = l; elCta.textContent = c.cta; elCta.classList.toggle("on", showCta);
         copy.classList.toggle("hero", s === -1);
         copy.classList.remove("swap");
-      }, R ? 0 : 140);
+      }, R ? 0 : 160);
       specRows.forEach((r, i) => r.classList.toggle("cur", i === s));
     }
     function applyCtx() {
@@ -373,7 +375,7 @@ DEMOS.push({
     }
 
     // ---------------- input ----------------
-    let pT = 0, pS = 0, mx = 0, my = 0, mxS = 0, myS = 0;
+    let pT = 0, pS = 0, mx = 0, my = 0, mxS = 0, myS = 0, firstFrame = true;
     const readScroll = () => { const max = scroller.scrollHeight - scroller.clientHeight; pT = max > 0 ? scroller.scrollTop / max : 0; };
     api.on(scroller, "scroll", readScroll, { passive: true });
     api.on(stage, "pointermove", (e) => { const r = stage.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; });
@@ -391,6 +393,7 @@ DEMOS.push({
     api.loop((t) => {
       const dt = Math.min(0.05, t - last); last = t;
       readScroll();
+      if (firstFrame) { firstFrame = false; pS = pT; } // start where the playhead is, not from the intro
       pS = R ? pT : pS + (pT - pS) * (1 - Math.exp(-dt * 7));
       mxS += (mx - mxS) * (1 - Math.exp(-dt * 3)); myS += (my - myS) * (1 - Math.exp(-dt * 3));
       const p = pS;
