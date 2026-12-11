@@ -2,6 +2,8 @@
 
 **Job:** get someone to the first moment of value fast, and teach the one gesture or idea that matters.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#onboarding) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 - **A gesture that teaches the product:** draw a zero to begin (Why Zero reference).
 - **Time of day as state:** the screen reflects the real moment (Sunseto reference).

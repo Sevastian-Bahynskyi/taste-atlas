@@ -2,6 +2,8 @@
 
 **Job:** the page's one signature moment: it should explain or reveal something, not just move.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#scroll-and-pointer-effects) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 **Dzianis, 9 effects** (all are getlayers.ai layers; open them live): https://www.instagram.com/reel/DguzRP6OJqi/
 | Way | Live reference | At |
@@ -16,7 +18,7 @@
 | Ripple distortion | getlayers.ai/layer/herbier-blanc | 0:36 |
 | Hover image preview | getlayers.ai/layer/halden | 0:41 |
 
-**Owner-approved earlier** ("Scroll in depth"): hyperspace poster tunnel, tilted drum, can-label swap, genie pinch list, cursor swarm build, layered zoom-through, block tunnel glide, spline gallery walk, diorama dolly, inside an image tube, sticky grid assemble, scrubbed bento, elastic lag wall, velocity skew stack, waypoint traveller, layout formations, cover flow, stacking cards with depth, expand to full bleed, tilted route map, ghost trails, pinned horizontal ribbon, page-turn book. Rejected: tea-box turn, contour-map camera, frame-sequence vase.
+**Owner-approved ("Scroll in depth", every one ★ loved on 11 Dec, seen live):** `r4-page-tilt-plane` (the page leans back into a plane: the 3D fly-through), `r4-hyperspace-poster-tunnel`, `r4-tilted-drum`, `r4-genie-pinch-list`, `r4-cursor-swarm-build`, `r4-can-label-swap`, `r4-layered-zoom-through`, `r4-block-tunnel-glide`, `r4-spline-gallery-walk`, `r4-diorama-dolly`, `r4-inside-image-tube`, `r4-sticky-grid-assemble`, `r4-scrubbed-bento`, `r4-elastic-lag-wall`, `r4-velocity-skew-stack`, `r4-waypoint-traveller`, `r4-layout-formations`, `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed`, `r4-tilted-route-map`, `r4-ghost-trails-type`, `r4-pinned-horizontal-ribbon`, `r4-page-turn-book`. Rejected live: `r4-tea-box-turn`, `r4-contour-map-camera`, `r4-frame-sequence-vase`. All in the [library](../library/INDEX.md#scroll-and-pointer-effects), running code included.
 **Owner's note on physics toys** ("Things with weight"): "Most of them are useless": a toy without a job fails.
 
 ★ = the owner picked it.
@@ -38,4 +40,5 @@ Reanimated scroll handlers + Skia for shaders; keep it to one screen.
 - [Meridian Calibre 01: a watch taken apart by the scroll](../references/qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll): https://meridian-mu-brown.vercel.app/
 - [Getty: Tracing Art, a painting's life on a timeline](../references/qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): https://www.getty.edu/tracingart/
 - [Anime.js: a mechanical engine as the homepage](../references/qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage): https://animejs.com/
+- (candidate) [ITom Dev: a hand-drawn corridor of doors](../references/qualities/q-real-scene.md#itom-dev-a-hand-drawn-corridor-of-doors): https://itomdev.com/
 <!-- refs:end -->

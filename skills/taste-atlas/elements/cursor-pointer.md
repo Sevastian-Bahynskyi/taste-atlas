@@ -2,6 +2,8 @@
 
 **Job:** make pointing feel alive only where it reveals or explains something; desktop only.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#cursor-pointer) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 - **Image follows the cursor** over a list (Kopp lists 0:54, Paris by Emily).
 - **Image trail** (Dzianis 0:05, getlayers.ai/layer/dantora).

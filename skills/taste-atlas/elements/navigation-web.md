@@ -2,6 +2,8 @@
 
 **Job:** show where you are and get you anywhere in one or two moves, then get out of the way of the content.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#navigation-web) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | What happens | Seen in |
 |---|---|---|
@@ -37,4 +39,5 @@ Menu that traps scroll on iOS; morph that drops focus; hover-only reveals on tou
 ## References
 
 - [Mecha Corporation: isometric robot street](../references/qualities/q-real-scene.md#mecha-corporation-isometric-robot-street): https://mechacorp.ai/
+- (candidate) [ITom Dev: a hand-drawn corridor of doors](../references/qualities/q-real-scene.md#itom-dev-a-hand-drawn-corridor-of-doors): https://itomdev.com/
 <!-- refs:end -->

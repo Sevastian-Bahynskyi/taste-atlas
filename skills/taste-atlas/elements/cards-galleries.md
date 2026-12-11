@@ -2,18 +2,23 @@
 
 **Job:** browse a set of things (work, products, photos) and pick one, quickly, on a phone too.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#cards-galleries) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | Seen in / recipe |
 |---|---|
-| 3D carousel on a cylinder ★ | Dzianis effects 0:16 (getlayers.ai/layer/stride) |
-| Curved wall of cards | Outpace Studios (reference) · recipe `curved-wall.js` |
-| Infinite drag wall | Phantom (reference) |
-| Velocity ribbon (cards lean with speed) | recipe `velocity-ribbon.js` |
-| Card deck you throw | recipe `card-deck.js` |
+| 3D carousel on a cylinder ★ | Dzianis effects 0:16 (getlayers.ai/layer/stride) · demo `r4-tilted-drum` (★) |
+| Curved wall of cards ★ | Outpace Studios (reference, ★ loved 11 Dec) · demo `r4-curved-shop-wall` · recipe `curved-wall.js` |
+| Infinite drag wall ★ | Phantom (reference, ★ loved 11 Dec) · candidate: Juan Mora Romero's Lab (juanmoraromero.com) |
+| Globe / sphere of items ★ | demo `r4-sphere-index` (★ "this is what I was looking for") · candidate: goodgrowth.com |
+| Helix of work ★ | 6G Studio (reference, ★ loved 11 Dec) |
+| Projects on a bent arc | candidate: mathiasadolfsson.dev |
+| Velocity ribbon (cards lean with speed) ★ | demo `r4-velocity-gallery` ("Love it") · recipe `velocity-ribbon.js` |
+| Card deck you throw | demo `r4-throw-stack` · recipe `card-deck.js` |
 | Before / after slider | recipe `before-after.js` |
 | Demo carousel with a stage | recipe `demo-carousel.js` |
 | Reorder by drag | recipe `reorder-list.js` |
-| Cover flow, stacking cards with depth, expand to full bleed | owner-approved in "Scroll in depth" |
+| Cover flow, stacking cards with depth, expand to full bleed ★ | demos `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed` |
 | Image mask reveal ★ | Dzianis effects 0:21 (getlayers.ai/layer/northwall) |
 
 All recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/galleries/README.md) (phone-first, no dependencies, release velocity measured in an 80 ms window).
@@ -28,7 +33,11 @@ Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, 
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
-- [6G Studio: free-fall avatar and helix of work](../references/qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): https://6g-studio.com/
-- [Outpace Studios: work on a curved wall](../references/qualities/q-space.md#outpace-studios-work-on-a-curved-wall): https://outpacestudios.com/
-- [Phantom: an infinite wall of work you drag](../references/qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag): https://phantom.land/
+- ★ [6G Studio: free-fall avatar and helix of work](../references/qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): https://6g-studio.com/
+- ★ [Outpace Studios: work on a curved wall](../references/qualities/q-space.md#outpace-studios-work-on-a-curved-wall): https://outpacestudios.com/
+- ★ [Phantom: an infinite wall of work you drag](../references/qualities/q-space.md#phantom-an-infinite-wall-of-work-you-drag): https://phantom.land/
+- ★ [Daiki Fujita: an ice shard that holds the work](../references/qualities/q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): https://daikifujita.com/
+- (candidate) [Goodgrowth: projects on a globe, a CD spinning at the centre](../references/qualities/q-space.md#goodgrowth-projects-on-a-globe-a-cd-spinning-at-the-centre): https://goodgrowth.com/
+- (candidate) [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](../references/qualities/q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): https://mathiasadolfsson.dev/
+- (candidate) [Juan Mora Romero: an endless Lab you drag](../references/qualities/q-space.md#juan-mora-romero-an-endless-lab-you-drag): https://juanmoraromero.com/
 <!-- refs:end -->

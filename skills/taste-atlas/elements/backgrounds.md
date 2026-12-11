@@ -2,6 +2,8 @@
 
 **Job:** give a section depth and mood without fighting the content; colour and texture, not decoration.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#backgrounds) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.com/reel/DffEWqKhKWo/ (times from his on-screen timer)
 | Way | At | Build |

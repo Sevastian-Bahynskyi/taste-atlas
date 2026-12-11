@@ -2,6 +2,8 @@
 
 **Job:** turn a dead end into a next step; show progress honestly.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#states-empty-404-loaders) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | What happens | Live |
 |---|---|---|

@@ -1,6 +1,6 @@
 ---
 name: taste-atlas
-description: Use whenever building or correcting website or mobile-app UI. Triggers include building a component, a screen or a page; fixing one; "make it better", "make it memorable", "this looks generic or AI-made"; "what are the options for X?"; "what style could this be?"; and looking for inspiration. Knows the elements (navigation, tab bar, buttons, toggles, forms, hero, steps and how it works, lists, cards and galleries, sheets, footer, backgrounds, text motion, scroll and pointer effects, transitions, numbers, empty and error states, onboarding, logos), each with several ways to build it and live examples. Also knows named styles, 32 live references, and free and paid sources and libraries. Routes craft and checks to Impeccable, Emil Kowalski's skill and the Expo skills.
+description: Use whenever building or correcting website or mobile-app UI. Triggers include building a component, a screen or a page; fixing one; "make it better", "make it memorable", "this looks generic or AI-made"; "what are the options for X?"; "what style could this be?"; and looking for inspiration. Knows the elements (navigation, tab bar, buttons, toggles, forms, hero, steps and how it works, lists, cards and galleries, sheets, footer, backgrounds, text motion, scroll and pointer effects, transitions, numbers, empty and error states, onboarding, logos), each with several ways to build it and live examples. Also knows named styles, 37 live references, and free and paid sources and libraries. Routes craft and checks to Impeccable, Emil Kowalski's skill and the Expo skills.
 ---
 
 # Taste Atlas
@@ -18,7 +18,7 @@ It is not a rulebook. Craft and checks come from the skills in "Who does what" b
 | Fix or polish something | Diagnose with Impeccable `critique` or `audit` (web) or `expo-design-system` (app). Fix the craft faults. For each weak element, offer options instead of only removing things. | [`elements/`](elements/README.md), [`checks.md`](checks.md) |
 | "Looks generic", "feels AI-made", "flat", "grey" | Run Impeccable `critique` (its detector lists the tells), then name the top 3 reasons, one line each. Then propose: a named style, a 2 + 1 palette, and options for the one or two elements that would change it most. Removing things alone is never the answer. | [`problems.md`](problems.md), [`styles.md`](styles.md) |
 | A problem, not a component ("people don't get it", "nobody clicks") | Pick 2–3 moves from different rows, then build the chosen one | [`problems.md`](problems.md) |
-| "What exists?", "show me options", inspiration | Answer with named ways and live links. Offer to open them. | [`elements/`](elements/README.md), [`references/`](references/index.md), [`sources.md`](sources.md) |
+| "What exists?", "show me options", inspiration | Start from the owner's liked entries, then named ways and live links. Offer to open or run them. | [`library/INDEX.md`](library/INDEX.md), [`elements/`](elements/README.md), [`references/`](references/index.md), [`sources.md`](sources.md) |
 | Choose a style | 3 named styles, each with a 2 + 1 palette, a type pairing and a live example | [`styles.md`](styles.md) |
 | Mobile app | As above, native first | [`mobile.md`](mobile.md) |
 
@@ -35,7 +35,16 @@ The pages are what a well-travelled designer has seen: what exists, what can be 
 - **Leave a reference out** when it fights the content, the platform or the brand. A reel the owner liked shows an idea they like, not something every product needs.
 - **The ★ marks show the owner's taste.** Use them as a compass for new ideas, not a list to repeat.
 
-Open the element page before offering options, so you start from everything that exists rather than the first idea that comes to mind.
+**Start from what the owner already liked.** Before offering options for an element, read that element's block in [`library/INDEX.md`](library/INDEX.md): `sed -n '/^## cards-galleries/,/^## /p' library/INDEX.md`, or `grep -i "<name>"` (every alias is on the line). Offer from its ★ and ✓ entries first, then add adapted or invented ones; don't re-offer a ✗ unless asked. Then open the element page, so you also see everything else that exists.
+
+**Keep it cheap:** grep the index or read one element block, never the whole library or `demos/`. Open a demo file only when you build that thing. To show one running: `library/view.html?id=<id>` ([how](library/README.md#see-it-live)).
+
+## Owner verdicts
+
+- Every verdict records how the owner saw the thing: `live`, `preview` (clip, capture, reel) or `unseen`. A "no" given unseen is not a ban (`?` in the index): show it and ask again.
+- Two verdicts that disagree on one effect (same id, or ids joined by an alias): ask again with it running. The newest does not silently win.
+- A project ban names an index id. A review page plays the thing (a running demo or a recorded clip), never only an outbound link.
+- Record new verdicts in `library/verdicts.json`, then `node scripts/build-library.mjs`. Details: [`library/README.md`](library/README.md#verdict-rules).
 
 ## The flow for something new
 
@@ -93,11 +102,12 @@ Don't restate what those skills already say. The atlas holds what exists, where 
 
 ## Files
 
+- [`library/`](library/README.md): every demo, reference and idea the owner judged, with verdicts (how seen), aliases and running code; [`INDEX.md`](library/INDEX.md) by element.
 - [`elements/`](elements/README.md): 20 element pages, each listing ways, live examples, the web and app build, where the third colour goes, and references.
 - [`problems.md`](problems.md): common problems and different moves for each.
 - [`styles.md`](styles.md): named styles, each with a palette, type and examples.
 - [`sources.md`](sources.md): where to look, free and paid, and how to rebuild from looking.
-- [`references/`](references/index.md): 32 owner-approved live references, by element, quality and context.
+- [`references/`](references/index.md): 37 live references (32 owner-approved, 5 candidates), by element, quality and context.
 - [`checks.md`](checks.md): the owner's craft rules (colour, spacing, corners, motion, back gesture, hero).
 - [`mobile.md`](mobile.md): native first, which Expo skill does what.
 - [`techniques/`](techniques/README.md): this repo's own recipes (45 shaders, galleries, showcase demos), the effects catalog, the library list with licence classes, and asset sourcing.

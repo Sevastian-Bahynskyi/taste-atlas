@@ -2,6 +2,8 @@
 
 **Job:** get correct input with the least effort and no surprises; checkout, sign-up, settings.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#forms-inputs) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | What happens | Live |
 |---|---|---|

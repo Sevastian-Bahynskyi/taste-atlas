@@ -2,8 +2,10 @@
 
 **Job:** make a number legible and believable, and show how it changed.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#numbers-data) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
-- **Odometer / rolling digits:** digits roll, never jump (owner-approved in "Type that moves"). Tabular figures always.
+- **Odometer / rolling digits:** digits roll, never jump (owner-approved in "Type that moves": demo `r4-odometer`). Tabular figures always.
 - **Count up once** when the number enters view; never loop.
 - **Delta against a baseline:** "+12 min vs scheduled" (Flighty reference) beats a bare number.
 - **State in words and colour:** a plain-language label per state, colour as a second channel.

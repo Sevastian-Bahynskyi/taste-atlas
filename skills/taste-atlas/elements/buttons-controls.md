@@ -2,6 +2,8 @@
 
 **Job:** say what will happen, react the instant you touch it, and show what it is doing, did, or why it can't.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#buttons-controls) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 **State on the control (app and web)**: reel https://www.instagram.com/reel/Dgp_nxgSOdu/ (Arshan)
 | Way | What happens | At |

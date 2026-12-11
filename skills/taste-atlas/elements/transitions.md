@@ -2,6 +2,8 @@
 
 **Job:** show where something came from and where it went, so nothing teleports.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#transitions) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 - **Shared element / morph:** a card grows into its page; a button grows into its screen (Arshan button 0:09). Web: View Transitions API (`document.startViewTransition`, cross-document `@view-transition`), Motion `layoutId`. Native: expo-router shared transitions / Reanimated layout animations.
 - **Sheet push / pop**, **curtain wipe** (`clip-path`), **page drop** (Kopp nav 0:58), **diagonal page move** (Kopp nav 0:44), **zoom-through**.

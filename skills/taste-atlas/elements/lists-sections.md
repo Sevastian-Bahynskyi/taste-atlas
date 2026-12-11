@@ -2,6 +2,8 @@
 
 **Job:** let people scan many items quickly and open the one they want; it's where most templates look identical.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#lists-sections) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 Reel https://www.instagram.com/reel/DgdzEbsIdqC/ (Kopp)
 | Way | Example site | At |

@@ -2,6 +2,8 @@
 
 **Job:** switch between a few options and show the current one at a glance (monthly/yearly, list/grid, a colourway).
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#toggles-segmented) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | What happens | Build |
 |---|---|---|

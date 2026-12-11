@@ -2,6 +2,8 @@
 
 **Job:** move between the app's 3–5 main places with one thumb, and always show where you are.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#tab-bar) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | What happens | Seen in |
 |---|---|---|

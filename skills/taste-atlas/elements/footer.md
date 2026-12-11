@@ -2,6 +2,8 @@
 
 **Job:** a last chance to act (contact, sign up, the next step) and a calm end to the page.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#footer) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 Reel https://www.instagram.com/reel/DgtEFA2ItQ-/ (Kopp; all from Details' 400 footers)
 | Way | At |

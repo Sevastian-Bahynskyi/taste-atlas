@@ -2,6 +2,8 @@
 
 **Job:** say what this is and why it matters in one look, and set the page's one signature.
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#hero) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 **Openings**: reel https://www.instagram.com/reel/DggL9gwqxbW/ (Kopp)
 | Way | At |
@@ -34,7 +36,7 @@ Supahero (573 heroes, free, each links to the live site) · Details → Hero · 
 
 - [Igloo Inc: dust hologram landing](../references/qualities/q-real-scene.md#igloo-inc-dust-hologram-landing): https://www.igloo.inc/
 - [Mecha Corporation: isometric robot street](../references/qualities/q-real-scene.md#mecha-corporation-isometric-robot-street): https://mechacorp.ai/
-- [6G Studio: free-fall avatar and helix of work](../references/qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): https://6g-studio.com/
+- ★ [6G Studio: free-fall avatar and helix of work](../references/qualities/q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): https://6g-studio.com/
 - [ERA Residence: editorial real-estate story](../references/qualities/q-art-direction.md#era-residence-editorial-real-estate-story): https://www.era-residence.com/
 - [The Line: wordmark as the stage](../references/qualities/q-type-object.md#the-line-wordmark-as-the-stage): https://thelinestudio.com/
 - [Oryzo AI: a cork coaster sold like a launch](../references/qualities/q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch): https://oryzo.ai/
@@ -44,4 +46,5 @@ Supahero (573 heroes, free, each links to the live site) · Details → Hero · 
 - [Terminal Industries: a movie-trailer homepage for yard software](../references/qualities/q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software): https://terminal-industries.com/
 - [Active Theory: glass spine, projects in orbit](../references/qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit): https://activetheory.net/
 - [Bruno Simon: drive a toy car through the portfolio](../references/qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio): https://bruno-simon.com/
+- ★ [Daiki Fujita: an ice shard that holds the work](../references/qualities/q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): https://daikifujita.com/
 <!-- refs:end -->

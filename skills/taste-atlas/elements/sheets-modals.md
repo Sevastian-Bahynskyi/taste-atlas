@@ -2,6 +2,8 @@
 
 **Job:** show a focused task on top of the context, and let people leave the way they expect (swipe down, tap outside, Esc).
 
+**Owner's verdicts first:** [library block](../library/INDEX.md#sheets-modals) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+
 ## Ways to do it
 | Way | What happens | Build |
 |---|---|---|
