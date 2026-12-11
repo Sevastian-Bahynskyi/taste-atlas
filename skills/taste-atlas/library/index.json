@@ -11,6 +11,138 @@
  "entries": [
   {
    "aliases": [
+    "bent arc",
+    "circular gallery",
+    "bent strip",
+    "curved strip",
+    "project arc"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r10-bend-arc",
+   "kind": "demo",
+   "hand": true,
+   "name": "Projects on a bent arc",
+   "feel": "Wide project frames wrap a drum that curves away on both sides; drag or scroll throws it with inertia, the pictures slide inside their frames, colour splits with speed and it settles on the centre frame.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · planes bent onto a cylinder in the vertex shader · texture parallax, RGB split and stretch from velocity",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Mathias Adolfsson portfolio and React Bits Circular Gallery (ideas only)",
+    "url": "https://mathiasadolfsson.dev/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "mathias-adolfsson",
+    "idea-bent-strip"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page, New builds (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r10-bend-arc.js"
+  },
+  {
+   "aliases": [
+    "refraction",
+    "ice shard",
+    "iridescent glass",
+    "hold to dream",
+    "text ring",
+    "hold to thaw",
+    "glass block"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r10-ice-shard",
+   "kind": "demo",
+   "hand": true,
+   "name": "Ice shard that holds the work",
+   "feel": "A chipped block of frosted ice turns slowly over big type and a violet glow, refracting both; press and hold and it thaws clear, turns to face you and shows what is frozen inside.",
+   "element": "hero",
+   "family": "showpieces",
+   "lab_kind": "hold",
+   "tech": "three.js · procedural chipped mesh with creased normals · MeshPhysicalMaterial transmission, IOR 1.31, dispersion, iridescence · PMREM studio env",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Daiki Fujita portfolio (idea only)",
+    "url": "https://daikifujita.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "daikifujita"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page, New builds (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r10-ice-shard.js"
+  },
+  {
+   "aliases": [
+    "spiral gallery",
+    "spiral",
+    "images around the headline",
+    "vortex gallery",
+    "light trails"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r10-spiral-gallery",
+   "kind": "demo",
+   "hand": true,
+   "name": "Spiral gallery around a headline",
+   "feel": "Small round pictures ride a log spiral out from the headline and toward you; the outer ones smear into coloured light trails. Scroll or drag turns it, hover lifts one.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · log spiral in depth · radial zoom-blur pass with per-channel lengths (the colour trails)",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Spiral gallery in Charles Liu's reel (idea only)",
+    "url": "https://www.instagram.com/p/DgnST0zRoB8/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "idea-spiral-gallery"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page, New builds (played inside the page)",
+     "note": "first priority: I want to get it"
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r10-spiral-gallery.js"
+  },
+  {
+   "aliases": [
     "marquee"
    ],
    "refs": [],
@@ -6303,114 +6435,6 @@
    ],
    "status": "ask",
    "demo": "demos/micro-interactions/r4-accordion-gallery.js"
-  },
-  {
-   "aliases": [
-    "bent arc",
-    "circular gallery",
-    "bent strip",
-    "curved strip",
-    "project arc"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r10-bend-arc",
-   "kind": "demo",
-   "hand": true,
-   "name": "Projects on a bent arc",
-   "feel": "Wide project frames wrap a drum that curves away on both sides; drag or scroll throws it with inertia, the pictures slide inside their frames, colour splits with speed and it settles on the centre frame.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · planes bent onto a cylinder in the vertex shader · texture parallax, RGB split and stretch from velocity",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "Mathias Adolfsson portfolio and React Bits Circular Gallery (ideas only)",
-    "url": "https://mathiasadolfsson.dev/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "mathias-adolfsson",
-    "idea-bent-strip"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r10-bend-arc.js"
-  },
-  {
-   "aliases": [
-    "refraction",
-    "ice shard",
-    "iridescent glass",
-    "hold to dream",
-    "text ring",
-    "hold to thaw",
-    "glass block"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r10-ice-shard",
-   "kind": "demo",
-   "hand": true,
-   "name": "Ice shard that holds the work",
-   "feel": "A chipped block of frosted ice turns slowly over big type and a violet glow, refracting both; press and hold and it thaws clear, turns to face you and shows what is frozen inside.",
-   "element": "hero",
-   "family": "showpieces",
-   "lab_kind": "hold",
-   "tech": "three.js · procedural chipped mesh with creased normals · MeshPhysicalMaterial transmission, IOR 1.31, dispersion, iridescence · PMREM studio env",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "Daiki Fujita portfolio (idea only)",
-    "url": "https://daikifujita.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "daikifujita"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r10-ice-shard.js"
-  },
-  {
-   "aliases": [
-    "spiral gallery",
-    "spiral",
-    "images around the headline",
-    "vortex gallery",
-    "light trails"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r10-spiral-gallery",
-   "kind": "demo",
-   "hand": true,
-   "name": "Spiral gallery around a headline",
-   "feel": "Small round pictures ride a log spiral out from the headline and toward you; the outer ones smear into coloured light trails. Scroll or drag turns it, hover lifts one.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "scroll",
-   "tech": "three.js · log spiral in depth · radial zoom-blur pass with per-channel lengths (the colour trails)",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "Spiral gallery in Charles Liu's reel (idea only)",
-    "url": "https://www.instagram.com/p/DgnST0zRoB8/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "idea-spiral-gallery"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r10-spiral-gallery.js"
   },
   {
    "aliases": [],

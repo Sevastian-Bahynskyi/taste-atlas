@@ -2,7 +2,7 @@
 
 # Library index
 
-277 entries: 113 runnable demos, 44 loved, 161 good, 1 to ask again, 12 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+277 entries: 113 runnable demos, 47 loved, 161 good, 1 to ask again, 9 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -100,6 +100,7 @@ Nothing judged here yet: start from the element page.
 Page: [../elements/hero.md](../elements/hero.md)
 
 **Already liked**
+- ★ r10-ice-shard · Ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring, hold to thaw, glass block · loved 2026-12-11 live · demo demos/showpieces/r10-ice-shard.js · rebuilds daikifujita
 - ★ daikifujita · Daiki Fujita: an ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring · loved 2026-12-11 live "crazy… if we could build this it would be extremely valuable"; loved 2026-12-11 preview · rebuilt as r10-ice-shard · live daikifujita.com
 - ★ sixg-studio · 6G Studio: free-fall avatar and helix of work · aka helix, 6G, spiral of work, car:helix, zero gravity, orbit · loved 2026-12-11 live "loves 6g-studio.com (helix)"; loved 2026-12-11 preview; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live 6g-studio.com
 - ★ idea-before-after-hero · Before/after hero: drag a divider and a line sketch turns into the finished photo hero (Charles Liu part 2 at 0:06, demo by motionsites.ai) · aka before/after hero, before after hero, before and after, comparison slider, divider reveal, sketch to photo · loved 2026-12-11 preview "i want them as well" · code techniques/recipes/galleries/before-after.js · live instagram.com/p/DgnST0zRoB8
@@ -120,9 +121,6 @@ Page: [../elements/hero.md](../elements/hero.md)
 - ✓ r4-b-glass-objects-grid · Glass objects over an editorial grid · good 2026-12-09 preview · clip private (lab only) · ref apple-visionos
 - ✓ reel-hero-minimal-hero-reveal · Minimal hero reveal (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DggL9gwqxbW/ at 15s
 - ✓ reel-repos-3d-scenes-react-three-fiber · 3D scenes (React Three Fiber) (Cindy) · good 2026-12-10 preview · live instagram.com/reel/DdrK2xeJY15/ at 27s
-
-**Not judged yet**
-- · r10-ice-shard · Ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring, hold to thaw, glass block · not judged · demo demos/showpieces/r10-ice-shard.js · rebuilds daikifujita
 
 **Rejected**
 - ✗ r4-depth-map-painting · Painted landscape with a depth map · bad 2026-12-09 live · no code kept
@@ -166,6 +164,8 @@ Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 
 **Already liked**
+- ★ r10-bend-arc · Projects on a bent arc · aka bent arc, circular gallery, bent strip, curved strip, project arc · loved 2026-12-11 live · demo demos/showpieces/r10-bend-arc.js · rebuilds mathias-adolfsson, idea-bent-strip
+- ★ r10-spiral-gallery · Spiral gallery around a headline · aka spiral gallery, spiral, images around the headline, vortex gallery, light trails · loved 2026-12-11 live "first priority: I want to get it" · demo demos/showpieces/r10-spiral-gallery.js · rebuilds idea-spiral-gallery
 - ★ r4-barrel-marquee · Marquee wrapped on a barrel · aka marquee · loved 2026-12-11 live "picked as THE display for the 20 elements on the site"; good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
 - ★ r4-clothesline-prints · Prints on a line · aka clothesline · loved 2026-12-11 live; good 2026-12-09 live · demo demos/cursor-physics/r4-clothesline-prints.js
 - ★ r4-cover-flow · Cover flow on the scrollbar · aka cover flow · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-cover-flow.js · ref outpace-studios
@@ -199,8 +199,6 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**
-- · r10-bend-arc · Projects on a bent arc · aka bent arc, circular gallery, bent strip, curved strip, project arc · not judged · demo demos/showpieces/r10-bend-arc.js · rebuilds mathias-adolfsson, idea-bent-strip
-- · r10-spiral-gallery · Spiral gallery around a headline · aka spiral gallery, spiral, images around the headline, vortex gallery, light trails · not judged · demo demos/showpieces/r10-spiral-gallery.js · rebuilds idea-spiral-gallery
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards
 - · idea-gsap-seamless-loop · Endless loop with momentum (GSAP seamless loop helper) · aka marquee · not judged · live gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop
