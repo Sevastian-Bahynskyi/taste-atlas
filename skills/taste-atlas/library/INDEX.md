@@ -2,7 +2,7 @@
 
 # Library index
 
-278 entries: 113 runnable demos, 48 loved, 161 good, 1 to ask again, 9 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+279 entries: 114 runnable demos, 48 loved, 161 good, 1 to ask again, 10 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -239,7 +239,7 @@ Page: [../elements/footer.md](../elements/footer.md)
 Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 
 **Already liked**
-- ★ grainient-supply · Grainient: what premium gradients look like · loved 2026-12-11 live "these are what premium gradients look like" · live grainient.supply
+- ★ grainient-supply · Grainient: what premium gradients look like · loved 2026-12-11 live "these are what premium gradients look like" · rebuilt as r11-grain-palettes · live grainient.supply
 - ✓ r4-glass-card-refract · Glass card over an article · aka refraction · good 2026-12-09 live · demo demos/shader-elements/r4-glass-card-refract.js · ref active-theory
 - ✓ r4-ink-bleed-article · Ink bleeding into an article photo · good 2026-12-09 live · demo demos/shader-elements/r4-ink-bleed-article.js
 - ✓ r4-papercut-ridges · Papercut ridges with real shadows · good 2026-12-09 live · demo demos/depth-3d/r4-papercut-ridges.js · ref immersive-garden
@@ -264,6 +264,9 @@ Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 - ✓ reel-bg-stippled-gradients · Stippled gradients (Charles) · good 2026-12-10 preview · live instagram.com/reel/DffEWqKhKWo/ at 18s
 - ✓ reel-bg-thermal-gradients · Thermal gradients (Charles) · good 2026-12-10 preview · live instagram.com/reel/DffEWqKhKWo/ at 2s
 - ✓ reel-repos-moving-gradients · Moving gradients (Cindy) · good 2026-12-10 preview · live instagram.com/reel/DdrK2xeJY15/ at 42s
+
+**Not judged yet**
+- · r11-grain-palettes · Premium gradient palettes · not judged · demo demos/showpieces/r11-grain-palettes.js · rebuilds grainient-supply
 
 **Rejected**
 - ✗ r4-glass-block-wall · Glass block wall over a poster · bad 2026-12-09 live · no code kept
