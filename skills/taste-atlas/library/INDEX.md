@@ -2,7 +2,7 @@
 
 # Library index
 
-274 entries: 110 runnable demos, 33 loved, 166 good, 1 to ask again, 15 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+274 entries: 110 runnable demos, 44 loved, 161 good, 1 to ask again, 9 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -11,7 +11,7 @@
 
 ## Ask the owner again
 
-- ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
+- ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 ## navigation-web
 
@@ -100,8 +100,8 @@ Nothing judged here yet: start from the element page.
 Page: [../elements/hero.md](../elements/hero.md)
 
 **Already liked**
-- ★ daikifujita · Daiki Fujita: an ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring · loved 2026-12-11 live "crazy… if we could build this it would be extremely valuable" · live daikifujita.com
-- ★ sixg-studio · 6G Studio: free-fall avatar and helix of work · aka helix, 6G, spiral of work, car:helix, zero gravity, orbit · loved 2026-12-11 live "loves 6g-studio.com (helix)"; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live 6g-studio.com
+- ★ daikifujita · Daiki Fujita: an ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring · loved 2026-12-11 live "crazy… if we could build this it would be extremely valuable"; loved 2026-12-11 preview · live daikifujita.com
+- ★ sixg-studio · 6G Studio: free-fall avatar and helix of work · aka helix, 6G, spiral of work, car:helix, zero gravity, orbit · loved 2026-12-11 live "loves 6g-studio.com (helix)"; loved 2026-12-11 preview; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live 6g-studio.com
 - ★ idea-before-after-hero · Before/after hero: drag a divider and a line sketch turns into the finished photo hero (Charles Liu part 2 at 0:06, demo by motionsites.ai) · aka before/after hero, before after hero, before and after, comparison slider, divider reveal, sketch to photo · loved 2026-12-11 preview "i want them as well" · code techniques/recipes/galleries/before-after.js · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-clay-diorama · Cottage diorama, sun sweeping · aka diorama · good 2026-12-09 live · demo demos/depth-3d/r4-clay-diorama.js · ref igloo-inc, immersive-garden, daylight-computer, bruno-simon, sunseto
 - ✓ r4-rack-focus · Rack focus across four layers · aka rack focus · good 2026-12-09 live · demo demos/depth-3d/r4-rack-focus.js
@@ -163,45 +163,45 @@ Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 
 **Already liked**
-- ★ r4-cover-flow · Cover flow on the scrollbar · aka cover flow · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-cover-flow.js · ref outpace-studios
-- ★ r4-elastic-lag-wall · Elastic columns on a tilted wall · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-elastic-lag-wall.js · ref phantom-land
-- ★ r4-layout-formations · Scatter, grid, fan · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-layout-formations.js
+- ★ r4-barrel-marquee · Marquee wrapped on a barrel · aka marquee · loved 2026-12-11 live "picked as THE display for the 20 elements on the site"; good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
+- ★ r4-clothesline-prints · Prints on a line · aka clothesline · loved 2026-12-11 live; good 2026-12-09 live · demo demos/cursor-physics/r4-clothesline-prints.js
+- ★ r4-cover-flow · Cover flow on the scrollbar · aka cover flow · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-cover-flow.js · ref outpace-studios
+- ★ r4-curved-shop-wall · Product wall curving round you · aka curved wall, concave wall · loved 2026-12-11 live; good 2026-12-09 live · demo demos/depth-3d/r4-curved-shop-wall.js · code techniques/recipes/galleries/curved-wall.js · ref outpace-studios
+- ★ r4-elastic-lag-wall · Elastic columns on a tilted wall · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-elastic-lag-wall.js · ref phantom-land
+- ★ r4-layout-formations · Scatter, grid, fan · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-layout-formations.js
 - ★ r4-scrubbed-bento · Bento that reflows with the scroll · aka bento · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-scrubbed-bento.js
-- ★ r4-sphere-index · Sphere index with a near-item focus · aka globe, globe carousel, sphere, infinite menu, spinning globe menu, car:sphere · loved 2026-12-11 live "this is what I was looking for"; no 2026-12-10 unseen "React Bits did not load on the phone"; good 2026-12-09 live · demo demos/depth-3d/r4-sphere-index.js · ref sixg-studio
-- ★ r4-spline-gallery-walk · Gallery along a camera spline · aka camera path · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-spline-gallery-walk.js · ref sixg-studio
-- ★ r4-stacking-cards-depth · Cards stack and recede · aka stacking cards, card deck · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-stacking-cards-depth.js · code techniques/recipes/galleries/card-deck.js
+- ★ r4-sphere-index · Sphere index with a near-item focus · aka globe, globe carousel, sphere, infinite menu, spinning globe menu, car:sphere · loved 2026-12-11 live "this is what I was looking for"; loved 2026-12-11 live; no 2026-12-10 unseen "React Bits did not load on the phone"; good 2026-12-09 live · demo demos/depth-3d/r4-sphere-index.js · ref sixg-studio
+- ★ r4-spline-gallery-walk · Gallery along a camera spline · aka camera path · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-spline-gallery-walk.js · ref sixg-studio
+- ★ r4-stacking-cards-depth · Cards stack and recede · aka stacking cards, card deck · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-stacking-cards-depth.js · code techniques/recipes/galleries/card-deck.js
 - ★ r4-sticky-grid-assemble · Grid assembles tile by tile · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-sticky-grid-assemble.js
-- ★ r4-tilted-drum · Drum of cards, gently tilted · aka cylinder, cylinder carousel, 3D cylinder, 3D carousel, tilted drum, drum, stride (getlayers), car:cyl, carousel ring · loved 2026-12-11 live "the whole page"; good 2026-12-10 preview; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 live · demo demos/scroll-3d/r4-tilted-drum.js · ref sixg-studio, outpace-studios · live instagram.com/reel/DguzRP6OJqi/ at 16s
-- ★ r4-velocity-gallery · Gallery that smears with scroll speed · aka velocity ribbon, speed smear · good 2026-12-09 live "Love it" · demo demos/shader-elements/r4-velocity-gallery.js · code techniques/recipes/galleries/velocity-ribbon.js · ref phantom-land
+- ★ r4-throw-stack · Throwable card stack · aka card deck, swipe deck · loved 2026-12-11 live; good 2026-12-09 live · demo demos/cursor-physics/r4-throw-stack.js · ref things3
+- ★ r4-tilted-drum · Drum of cards, gently tilted · aka cylinder, cylinder carousel, 3D cylinder, 3D carousel, tilted drum, drum, stride (getlayers), car:cyl, carousel ring · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; loved 2026-12-11 preview; good 2026-12-10 preview; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 live · demo demos/scroll-3d/r4-tilted-drum.js · ref sixg-studio, outpace-studios · live instagram.com/reel/DguzRP6OJqi/ at 16s
+- ★ r4-velocity-gallery · Gallery that smears with scroll speed · aka velocity ribbon, speed smear · loved 2026-12-11 live; good 2026-12-09 live "Love it" · demo demos/shader-elements/r4-velocity-gallery.js · code techniques/recipes/galleries/velocity-ribbon.js · ref phantom-land
 - ★ r4-velocity-skew-stack · Velocity skew, then settle · aka speed smear · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-velocity-skew-stack.js
-- ★ outpace-studios · Outpace Studios: work on a curved wall · aka curved wall, Outpace, concave wall, car:wall · loved 2026-12-11 live "loves outpacestudios.com (curved wall)"; good 2026-12-09 preview · live outpacestudios.com
-- ★ phantom-land · Phantom: an infinite wall of work you drag · aka drag wall, infinite drag wall, infinite canvas, Phantom, car:drag · loved 2026-12-11 live "loves phantom.land (drag wall)"; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live phantom.land
-- ★ idea-spiral-gallery · Spiral gallery: the images sit on a spiral around the headline instead of a grid, and turn with scroll (Charles Liu part 2 at 0:18, by Basit A. Khan) · aka spiral gallery, spiral, images around the headline · loved 2026-12-11 preview "i want them as well" · live instagram.com/p/DgnST0zRoB8
-- ✓ r4-barrel-marquee · Marquee wrapped on a barrel · aka marquee · good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
+- ★ goodgrowth · Goodgrowth: projects on a globe, a CD spinning at the centre · aka globe, globe carousel · loved 2026-12-11 preview · live goodgrowth.com
+- ★ juan-mora-romero · Juan Mora Romero: an endless Lab you drag · aka drag wall, infinite drag wall, infinite canvas · loved 2026-12-11 preview · live juanmoraromero.com
+- ★ mathias-adolfsson · Mathias Adolfsson: projects on a bent arc, a barrel gallery inside · aka bent arc, circular gallery · loved 2026-12-11 preview · live mathiasadolfsson.dev
+- ★ outpace-studios · Outpace Studios: work on a curved wall · aka curved wall, Outpace, concave wall, car:wall · loved 2026-12-11 live "loves outpacestudios.com (curved wall)"; loved 2026-12-11 preview; good 2026-12-09 preview · live outpacestudios.com
+- ★ phantom-land · Phantom: an infinite wall of work you drag · aka drag wall, infinite drag wall, infinite canvas, Phantom, car:drag · loved 2026-12-11 live "loves phantom.land (drag wall)"; loved 2026-12-11 preview "picked as THE display for the 71 styles on the site"; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live phantom.land
+- ★ idea-bent-strip · Bent strip (circular gallery): a strip that bends like a wheel · aka bent arc, circular gallery · loved 2026-12-11 preview · live reactbits.dev/components/circular-gallery
+- ★ idea-card-swap · Card swap: a 3D stack sends the front card to the back · aka card deck, swipe deck · loved 2026-12-11 preview · live reactbits.dev/components/card-swap
+- ★ idea-dome-gallery · Dome gallery: images inside a sphere, drag to look around · aka dome, dome gallery, car:dome · loved 2026-12-11 preview; no 2026-12-10 unseen "React Bits did not load on the phone" · live reactbits.dev/components/dome-gallery
+- ★ idea-spiral-gallery · Spiral gallery: the images sit on a spiral around the headline instead of a grid, and turn with scroll (Charles Liu part 2 at 0:18, by Basit A. Khan) · aka spiral gallery, spiral, images around the headline · loved 2026-12-11 preview "i want them as well"; loved 2026-12-11 preview · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-cloth-posters · Posters hanging like cloth · aka cloth · good 2026-12-09 live · demo demos/depth-3d/r4-cloth-posters.js
-- ✓ r4-clothesline-prints · Prints on a line · aka clothesline · good 2026-12-09 live · demo demos/cursor-physics/r4-clothesline-prints.js
-- ✓ r4-curved-shop-wall · Product wall curving round you · aka curved wall, concave wall · good 2026-12-09 live · demo demos/depth-3d/r4-curved-shop-wall.js · code techniques/recipes/galleries/curved-wall.js · ref outpace-studios
 - ✓ r4-deck-unfold · A deck that unfolds along an arc · good 2026-12-09 live · demo demos/micro-interactions/r4-deck-unfold.js
-- ✓ r4-throw-stack · Throwable card stack · aka card deck, swipe deck · good 2026-12-09 live · demo demos/cursor-physics/r4-throw-stack.js · ref things3
 - ✓ showcase-work-in-orbit · Work in orbit (6G Studio, Phantom Land) · aka orbit · good 2026-12-09 live · code techniques/showcase/demos/24-work-in-orbit.js
 - ✓ reel-fx-image-mask-reveal · Image mask reveal (Dzianis) · aka mask reveal, northwall (getlayers) · good 2026-12-10 preview · live instagram.com/reel/DguzRP6OJqi/ at 21s
 
 **Ask again**
-- ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
+- ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**
-- · goodgrowth · Goodgrowth: projects on a globe, a CD spinning at the centre · aka globe, globe carousel · candidate, not judged · live goodgrowth.com
-- · juan-mora-romero · Juan Mora Romero: an endless Lab you drag · aka drag wall, infinite drag wall, infinite canvas · candidate, not judged · live juanmoraromero.com
-- · mathias-adolfsson · Mathias Adolfsson: projects on a bent arc, a barrel gallery inside · aka bent arc, circular gallery · candidate, not judged · live mathiasadolfsson.dev
-- · idea-bent-strip · Bent strip (circular gallery): a strip that bends like a wheel · aka bent arc, circular gallery · not judged · live reactbits.dev/components/circular-gallery
-- · idea-card-swap · Card swap: a 3D stack sends the front card to the back · aka card deck, swipe deck · not judged · live reactbits.dev/components/card-swap
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards
 - · idea-gsap-seamless-loop · Endless loop with momentum (GSAP seamless loop helper) · aka marquee · not judged · live gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop
 - · idea-keen-3d-wheel · Keen Slider 3D ring and iOS-style wheel picker · aka 3D carousel, carousel ring · not judged · live keen-slider.io/examples
 - · idea-style-drum · Style drum: every style on a cylinder, names stretch with speed (invented, not built) · aka drum · not judged
 - · idea-swiper-effects · Swiper's named effects: coverflow, cube, cards, flip · aka cover flow · not judged · live swiperjs.com/demos
-- ? idea-dome-gallery · Dome gallery: images inside a sphere, drag to look around · aka dome, dome gallery, car:dome · no 2026-12-10 unseen "React Bits did not load on the phone" · live reactbits.dev/components/dome-gallery
 
 **Rejected**
 - ✗ r4-dropped-prints · Prints that drop · bad 2026-12-09 live · no code kept
@@ -324,10 +324,10 @@ Page: [../elements/scroll-and-pointer-effects.md](../elements/scroll-and-pointer
 - ★ r4-can-label-swap · Can that turns and changes flavour · aka turntable, product on scroll · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-can-label-swap.js · ref oryzo, apple-airpods-pro, apple-imac, meridian-calibre
 - ★ r4-cursor-swarm-build · Swarm of cursors builds the page · aka swarm, agentic build, cursors build the page, multiplayer cursors · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-cursor-swarm-build.js
 - ★ r4-diorama-dolly · Scroll-cut camera shots · aka diorama, camera path · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-diorama-dolly.js · ref mecha-corp
-- ★ r4-hyperspace-poster-tunnel · Poster tunnel · aka fly-through, hyperspace, tunnel, poster tunnel, warp speed, infinite corridor · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-hyperspace-poster-tunnel.js
+- ★ r4-hyperspace-poster-tunnel · Poster tunnel · aka fly-through, hyperspace, tunnel, poster tunnel, warp speed, infinite corridor · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-hyperspace-poster-tunnel.js
 - ★ r4-inside-image-tube · Inside a tube of pictures · aka tunnel · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-inside-image-tube.js
-- ★ r4-layered-zoom-through · Layered zoom-through · aka fly-through · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-layered-zoom-through.js · ref getty-tracing-art
-- ★ r4-page-tilt-plane · Page leans back into a plane · aka fly-through, page tilt, page leans back, 3D page, page into a plane · loved 2026-12-11 live "the whole page" · demo demos/scroll-3d/r4-page-tilt-plane.js
+- ★ r4-layered-zoom-through · Layered zoom-through · aka fly-through · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-layered-zoom-through.js · ref getty-tracing-art
+- ★ r4-page-tilt-plane · Page leans back into a plane · aka fly-through, page tilt, page leans back, 3D page, page into a plane · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live · demo demos/scroll-3d/r4-page-tilt-plane.js
 - ★ r4-page-turn-book · Book that turns its own pages · aka page turn · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-page-turn-book.js
 - ★ r4-pinned-horizontal-ribbon · Pinned horizontal run with a counter ribbon · aka horizontal scroll · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-pinned-horizontal-ribbon.js · ref getty-tracing-art
 - ★ r4-tilted-route-map · Route across a tilted map · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-tilted-route-map.js · ref ridgeline
@@ -383,13 +383,13 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 
 **Already liked**
 - ★ r4-expand-to-full-bleed · Card opens to full bleed · aka shared element · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-expand-to-full-bleed.js · ref era-residence
+- ★ r4-zoom-through-grid · Zoom through an app grid into a screen · loved 2026-12-11 live; good 2026-12-09 live · demo demos/shader-elements/r4-zoom-through-grid.js
 - ★ idea-liquid-distortion · Liquid distortion: a picture melts into the next one, liquid and slow (Charles Liu part 2 at 0:10, demo by motionsites.ai) · aka liquid distortion, image melt, melt transition, liquid image · loved 2026-12-11 preview "i want them as well"; loved 2026-12-11 preview "the premium version in the reel is extremely good; the ch…" · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-flip-grid-list · Grid to list, every cell travels · aka grid to list · good 2026-12-09 live · demo demos/micro-interactions/r4-flip-grid-list.js · ref things3
 - ✓ r4-shared-expand · Photo expands to the whole frame · aka shared element · good 2026-12-09 live · demo demos/micro-interactions/r4-shared-expand.js
 - ✓ r4-sheet-push-transition · Screen push with motion blur · good 2026-12-09 live · demo demos/shader-elements/r4-sheet-push-transition.js · ref the-line
 - ✓ r4-stack-nav · Push and pop with a parallax underlay · good 2026-12-09 live · demo demos/micro-interactions/r4-stack-nav.js · ref vaul-drawer
 - ✓ r4-torn-sheet-transition · Paper sheet torn away to the next page · good 2026-12-09 live · demo demos/shader-elements/r4-torn-sheet-transition.js · ref shopify-renaissance
-- ✓ r4-zoom-through-grid · Zoom through an app grid into a screen · good 2026-12-09 live · demo demos/shader-elements/r4-zoom-through-grid.js
 - ✓ showcase-continuity · Nothing teleports (Things 3, Vaul) · aka shared element · good 2026-12-09 live · code techniques/showcase/demos/13-continuity.js
 - ✓ family-wallet · Family (iOS wallet): fly, don't teleport · good 2026-12-09 preview · live benji.org/family-values
 - ✓ r4-b-island-fly-in · Fly into the island house · aka fly-through · good 2026-12-09 preview · clip private (lab only) · ref bruno-simon

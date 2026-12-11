@@ -11,6 +11,45 @@
  "entries": [
   {
    "aliases": [
+    "marquee"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-barrel-marquee",
+   "kind": "demo",
+   "name": "Marquee wrapped on a barrel",
+   "feel": "Cards ride a cylinder: they bow away at the edges and fringe with colour when you speed them up.",
+   "element": "cards-galleries",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · cylindrical remap, repeat texture",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: wavy infinite carousels with GLSL",
+    "url": "https://tympanus.net/codrops/2025/11/26/creating-wavy-infinite-carousels-in-react-three-fiber-with-glsl-shaders/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)",
+     "note": "picked as THE display for the 20 elements on the site"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/shader-elements/r4-barrel-marquee.js"
+  },
+  {
+   "aliases": [
     "fly-through",
     "tunnel"
    ],
@@ -100,6 +139,44 @@
   },
   {
    "aliases": [
+    "clothesline"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-clothesline-prints",
+   "kind": "demo",
+   "name": "Prints on a line",
+   "feel": "Brush past them and each print swings on its own pin.",
+   "element": "cards-galleries",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · coupled pendulums",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Pendulum model (Wikipedia: Pendulum)",
+    "url": "https://en.wikipedia.org/wiki/Pendulum"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/cursor-physics/r4-clothesline-prints.js"
+  },
+  {
+   "aliases": [
     "cover flow"
    ],
    "refs": [
@@ -128,6 +205,12 @@
      "seen": "live",
      "where": "chat, the whole Scroll in depth page",
      "note": "the whole page"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
     },
     {
      "v": "good",
@@ -180,6 +263,50 @@
    ],
    "status": "loved",
    "demo": "demos/scroll-3d/r4-cursor-swarm-build.js"
+  },
+  {
+   "aliases": [
+    "curved wall",
+    "concave wall"
+   ],
+   "refs": [
+    "outpace-studios"
+   ],
+   "live": [],
+   "id": "r4-curved-shop-wall",
+   "kind": "demo",
+   "name": "Product wall curving round you",
+   "feel": "Three rows of ceramics bend around a cylinder; the rows drift at different speeds.",
+   "element": "cards-galleries",
+   "family": "depth-3d",
+   "lab_kind": "drag",
+   "tech": "three.js · cylinder layout",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: a 3D product grid in react-three-fiber",
+    "url": "https://tympanus.net/codrops/2026/02/24/from-flat-to-spatial-creating-a-3d-product-grid-with-react-three-fiber/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "code": "../techniques/recipes/galleries/curved-wall.js",
+   "status": "loved",
+   "demo": "demos/depth-3d/r4-curved-shop-wall.js"
   },
   {
    "aliases": [
@@ -253,6 +380,12 @@
      "seen": "live",
      "where": "chat, the whole Scroll in depth page",
      "note": "the whole page"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
     },
     {
      "v": "good",
@@ -419,6 +552,12 @@
      "note": "the whole page"
     },
     {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
      "v": "good",
      "date": "2026-12-09",
      "seen": "live",
@@ -499,6 +638,12 @@
      "note": "the whole page"
     },
     {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
      "v": "good",
      "date": "2026-12-09",
      "seen": "live",
@@ -534,6 +679,12 @@
      "seen": "live",
      "where": "chat, the whole Scroll in depth page",
      "note": "the whole page"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
     },
     {
      "v": "good",
@@ -577,6 +728,12 @@
      "seen": "live",
      "where": "chat, the whole Scroll in depth page",
      "note": "the whole page"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
     }
    ],
    "status": "loved",
@@ -742,6 +899,12 @@
      "note": "this is what I was looking for"
     },
     {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
      "v": "no",
      "date": "2026-12-10",
      "seen": "unseen",
@@ -792,6 +955,12 @@
      "note": "the whole page"
     },
     {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
      "v": "good",
      "date": "2026-12-09",
      "seen": "live",
@@ -830,6 +999,12 @@
      "seen": "live",
      "where": "chat, the whole Scroll in depth page",
      "note": "the whole page"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
     },
     {
      "v": "good",
@@ -881,6 +1056,47 @@
   },
   {
    "aliases": [
+    "card deck",
+    "swipe deck"
+   ],
+   "refs": [
+    "things3"
+   ],
+   "live": [],
+   "id": "r4-throw-stack",
+   "kind": "demo",
+   "name": "Throwable card stack",
+   "feel": "Flick the top card away with real momentum; the next one settles in.",
+   "element": "cards-galleries",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "DOM · velocity throw, springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Fling physics, card stack UI ours",
+    "url": "https://gsap.com/docs/v3/Plugins/InertiaPlugin/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/cursor-physics/r4-throw-stack.js"
+  },
+  {
+   "aliases": [
     "cylinder",
     "cylinder carousel",
     "3D cylinder",
@@ -920,6 +1136,18 @@
      "seen": "live",
      "where": "chat, the whole Scroll in depth page",
      "note": "the whole page"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page): Stride page clip and Dzianis reel clip"
     },
     {
      "v": "good",
@@ -1008,6 +1236,12 @@
    },
    "licence": "original code",
    "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
     {
      "v": "good",
      "date": "2026-12-09",
@@ -1101,6 +1335,42 @@
    "demo": "demos/scroll-3d/r4-waypoint-traveller.js"
   },
   {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-zoom-through-grid",
+   "kind": "demo",
+   "name": "Zoom through an app grid into a screen",
+   "feel": "The grid rushes past with radial streaks until one tile becomes the whole next screen.",
+   "element": "transitions",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · radial zoom blur between two textures",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "three.js postprocessing transition example",
+    "url": "https://threejs.org/examples/#webgl_postprocessing_transition"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/shader-elements/r4-zoom-through-grid.js"
+  },
+  {
    "aliases": [
     "refraction",
     "ice shard",
@@ -1124,6 +1394,88 @@
      "seen": "live",
      "where": "chat",
      "note": "crazy… if we could build this it would be extremely valuable"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "globe",
+    "globe carousel"
+   ],
+   "refs": [],
+   "live": [
+    "https://goodgrowth.com/"
+   ],
+   "id": "goodgrowth",
+   "kind": "ref",
+   "name": "Goodgrowth: projects on a globe, a CD spinning at the centre",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "drag wall",
+    "infinite drag wall",
+    "infinite canvas"
+   ],
+   "refs": [],
+   "live": [
+    "https://juanmoraromero.com/"
+   ],
+   "id": "juan-mora-romero",
+   "kind": "ref",
+   "name": "Juan Mora Romero: an endless Lab you drag",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "bent arc",
+    "circular gallery"
+   ],
+   "refs": [],
+   "live": [
+    "https://mathiasadolfsson.dev/"
+   ],
+   "id": "mathias-adolfsson",
+   "kind": "ref",
+   "name": "Mathias Adolfsson: projects on a bent arc, a barrel gallery inside",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
     }
    ],
    "status": "loved",
@@ -1152,6 +1504,12 @@
      "seen": "live",
      "where": "chat",
      "note": "loves outpacestudios.com (curved wall)"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
     },
     {
      "v": "good",
@@ -1187,6 +1545,13 @@
      "seen": "live",
      "where": "chat",
      "note": "loves phantom.land (drag wall)"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)",
+     "note": "picked as THE display for the 71 styles on the site"
     },
     {
      "v": "no",
@@ -1232,6 +1597,12 @@
      "note": "loves 6g-studio.com (helix)"
     },
     {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
      "v": "no",
      "date": "2026-12-10",
      "seen": "unseen",
@@ -1275,6 +1646,86 @@
     }
    ],
    "code": "../techniques/recipes/galleries/before-after.js",
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "bent arc",
+    "circular gallery"
+   ],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/circular-gallery"
+   ],
+   "id": "idea-bent-strip",
+   "kind": "idea",
+   "name": "Bent strip (circular gallery): a strip that bends like a wheel",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "card deck",
+    "swipe deck"
+   ],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/card-swap"
+   ],
+   "id": "idea-card-swap",
+   "kind": "idea",
+   "name": "Card swap: a 3D stack sends the front card to the back",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "dome",
+    "dome gallery",
+    "car:dome"
+   ],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/dome-gallery"
+   ],
+   "id": "idea-dome-gallery",
+   "kind": "idea",
+   "name": "Dome gallery: images inside a sphere, drag to look around",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
+    },
+    {
+     "v": "no",
+     "date": "2026-12-10",
+     "seen": "unseen",
+     "where": "Atlas Site Picks page, carousel 02 (link to React Bits) [car:dome]",
+     "note": "React Bits did not load on the phone"
+    }
+   ],
    "status": "loved",
    "demo": null
   },
@@ -1333,6 +1784,12 @@
      "seen": "preview",
      "where": "reel instagram.com/p/DgnST0zRoB8 (Charles Liu, 10 effects part 2), sent in chat",
      "note": "i want them as well"
+    },
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "Carousel Review page (everything played inside the page)"
     }
    ],
    "status": "loved",
@@ -1399,38 +1856,6 @@
    ],
    "status": "good",
    "demo": "demos/kinetic-type/r4-axis-specimen.js"
-  },
-  {
-   "aliases": [
-    "marquee"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r4-barrel-marquee",
-   "kind": "demo",
-   "name": "Marquee wrapped on a barrel",
-   "feel": "Cards ride a cylinder: they bow away at the edges and fringe with colour when you speed them up.",
-   "element": "cards-galleries",
-   "family": "shader-elements",
-   "lab_kind": "pointer",
-   "tech": "WebGL shader · cylindrical remap, repeat texture",
-   "libs": [],
-   "gl": true,
-   "source": {
-    "label": "Codrops: wavy infinite carousels with GLSL",
-    "url": "https://tympanus.net/codrops/2025/11/26/creating-wavy-infinite-carousels-in-react-three-fiber-with-glsl-shaders/"
-   },
-   "licence": "original code",
-   "verdicts": [
-    {
-     "v": "good",
-     "date": "2026-12-09",
-     "seen": "live",
-     "where": "lab review page \"Shaders on the page\""
-    }
-   ],
-   "status": "good",
-   "demo": "demos/shader-elements/r4-barrel-marquee.js"
   },
   {
    "aliases": [],
@@ -2021,38 +2446,6 @@
   },
   {
    "aliases": [
-    "clothesline"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r4-clothesline-prints",
-   "kind": "demo",
-   "name": "Prints on a line",
-   "feel": "Brush past them and each print swings on its own pin.",
-   "element": "cards-galleries",
-   "family": "cursor-physics",
-   "lab_kind": "pointer",
-   "tech": "Canvas 2D · coupled pendulums",
-   "libs": [],
-   "gl": false,
-   "source": {
-    "label": "Pendulum model (Wikipedia: Pendulum)",
-    "url": "https://en.wikipedia.org/wiki/Pendulum"
-   },
-   "licence": "original code",
-   "verdicts": [
-    {
-     "v": "good",
-     "date": "2026-12-09",
-     "seen": "live",
-     "where": "lab review page \"Things with weight\""
-    }
-   ],
-   "status": "good",
-   "demo": "demos/cursor-physics/r4-clothesline-prints.js"
-  },
-  {
-   "aliases": [
     "command palette"
    ],
    "refs": [],
@@ -2174,44 +2567,6 @@
    ],
    "status": "good",
    "demo": "demos/kinetic-type/r4-curved-loop-drag.js"
-  },
-  {
-   "aliases": [
-    "curved wall",
-    "concave wall"
-   ],
-   "refs": [
-    "outpace-studios"
-   ],
-   "live": [],
-   "id": "r4-curved-shop-wall",
-   "kind": "demo",
-   "name": "Product wall curving round you",
-   "feel": "Three rows of ceramics bend around a cylinder; the rows drift at different speeds.",
-   "element": "cards-galleries",
-   "family": "depth-3d",
-   "lab_kind": "drag",
-   "tech": "three.js · cylinder layout",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "Codrops: a 3D product grid in react-three-fiber",
-    "url": "https://tympanus.net/codrops/2026/02/24/from-flat-to-spatial-creating-a-3d-product-grid-with-react-three-fiber/"
-   },
-   "licence": "original code; three.js MIT",
-   "verdicts": [
-    {
-     "v": "good",
-     "date": "2026-12-09",
-     "seen": "live",
-     "where": "lab review page \"Depth\""
-    }
-   ],
-   "code": "../techniques/recipes/galleries/curved-wall.js",
-   "status": "good",
-   "demo": "demos/depth-3d/r4-curved-shop-wall.js"
   },
   {
    "aliases": [],
@@ -3797,41 +4152,6 @@
   },
   {
    "aliases": [
-    "card deck",
-    "swipe deck"
-   ],
-   "refs": [
-    "things3"
-   ],
-   "live": [],
-   "id": "r4-throw-stack",
-   "kind": "demo",
-   "name": "Throwable card stack",
-   "feel": "Flick the top card away with real momentum; the next one settles in.",
-   "element": "cards-galleries",
-   "family": "cursor-physics",
-   "lab_kind": "drag",
-   "tech": "DOM · velocity throw, springs",
-   "libs": [],
-   "gl": false,
-   "source": {
-    "label": "Fling physics, card stack UI ours",
-    "url": "https://gsap.com/docs/v3/Plugins/InertiaPlugin/"
-   },
-   "licence": "original code",
-   "verdicts": [
-    {
-     "v": "good",
-     "date": "2026-12-09",
-     "seen": "live",
-     "where": "lab review page \"Things with weight\""
-    }
-   ],
-   "status": "good",
-   "demo": "demos/cursor-physics/r4-throw-stack.js"
-  },
-  {
-   "aliases": [
     "turntable"
    ],
    "refs": [
@@ -4030,36 +4350,6 @@
    ],
    "status": "good",
    "demo": "demos/shader-elements/r4-xray-blueprint.js"
-  },
-  {
-   "aliases": [],
-   "refs": [],
-   "live": [],
-   "id": "r4-zoom-through-grid",
-   "kind": "demo",
-   "name": "Zoom through an app grid into a screen",
-   "feel": "The grid rushes past with radial streaks until one tile becomes the whole next screen.",
-   "element": "transitions",
-   "family": "shader-elements",
-   "lab_kind": "loop",
-   "tech": "WebGL shader · radial zoom blur between two textures",
-   "libs": [],
-   "gl": true,
-   "source": {
-    "label": "three.js postprocessing transition example",
-    "url": "https://threejs.org/examples/#webgl_postprocessing_transition"
-   },
-   "licence": "original code",
-   "verdicts": [
-    {
-     "v": "good",
-     "date": "2026-12-09",
-     "seen": "live",
-     "where": "lab review page \"Shaders on the page\""
-    }
-   ],
-   "status": "good",
-   "demo": "demos/shader-elements/r4-zoom-through-grid.js"
   },
   {
    "aliases": [
@@ -5986,6 +6276,13 @@
      "note": "i want them as well; the 9 Dec demo of the same pattern was rated bad live: ask which version"
     },
     {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "Carousel Review page (everything played inside the page)",
+     "note": "resolves the 9 Dec bad: loved our demo live and the Summits clip"
+    },
+    {
      "v": "bad",
      "date": "2026-12-09",
      "seen": "live",
@@ -6030,24 +6327,6 @@
   },
   {
    "aliases": [
-    "globe",
-    "globe carousel"
-   ],
-   "refs": [],
-   "live": [
-    "https://goodgrowth.com/"
-   ],
-   "id": "goodgrowth",
-   "kind": "ref",
-   "name": "Goodgrowth: projects on a globe, a CD spinning at the centre",
-   "element": "cards-galleries",
-   "candidate": true,
-   "verdicts": [],
-   "status": "open",
-   "demo": null
-  },
-  {
-   "aliases": [
     "infinite corridor",
     "clothesline"
    ],
@@ -6060,77 +6339,6 @@
    "name": "ITom Dev: a hand-drawn corridor of doors",
    "element": "scroll-and-pointer-effects",
    "candidate": true,
-   "verdicts": [],
-   "status": "open",
-   "demo": null
-  },
-  {
-   "aliases": [
-    "drag wall",
-    "infinite drag wall",
-    "infinite canvas"
-   ],
-   "refs": [],
-   "live": [
-    "https://juanmoraromero.com/"
-   ],
-   "id": "juan-mora-romero",
-   "kind": "ref",
-   "name": "Juan Mora Romero: an endless Lab you drag",
-   "element": "cards-galleries",
-   "candidate": true,
-   "verdicts": [],
-   "status": "open",
-   "demo": null
-  },
-  {
-   "aliases": [
-    "bent arc",
-    "circular gallery"
-   ],
-   "refs": [],
-   "live": [
-    "https://mathiasadolfsson.dev/"
-   ],
-   "id": "mathias-adolfsson",
-   "kind": "ref",
-   "name": "Mathias Adolfsson: projects on a bent arc, a barrel gallery inside",
-   "element": "cards-galleries",
-   "candidate": true,
-   "verdicts": [],
-   "status": "open",
-   "demo": null
-  },
-  {
-   "aliases": [
-    "bent arc",
-    "circular gallery"
-   ],
-   "refs": [],
-   "live": [
-    "https://reactbits.dev/components/circular-gallery"
-   ],
-   "id": "idea-bent-strip",
-   "kind": "idea",
-   "name": "Bent strip (circular gallery): a strip that bends like a wheel",
-   "element": "cards-galleries",
-   "verdicts": [],
-   "status": "open",
-   "demo": null
-  },
-  {
-   "aliases": [
-    "card deck",
-    "swipe deck"
-   ],
-   "refs": [],
-   "live": [
-    "https://reactbits.dev/components/card-swap"
-   ],
-   "id": "idea-card-swap",
-   "kind": "idea",
-   "name": "Card swap: a 3D stack sends the front card to the back",
-   "element": "cards-galleries",
    "verdicts": [],
    "status": "open",
    "demo": null
@@ -6238,32 +6446,6 @@
    "element": "cards-galleries",
    "verdicts": [],
    "status": "open",
-   "demo": null
-  },
-  {
-   "aliases": [
-    "dome",
-    "dome gallery",
-    "car:dome"
-   ],
-   "refs": [],
-   "live": [
-    "https://reactbits.dev/components/dome-gallery"
-   ],
-   "id": "idea-dome-gallery",
-   "kind": "idea",
-   "name": "Dome gallery: images inside a sphere, drag to look around",
-   "element": "cards-galleries",
-   "verdicts": [
-    {
-     "v": "no",
-     "date": "2026-12-10",
-     "seen": "unseen",
-     "where": "Atlas Site Picks page, carousel 02 (link to React Bits) [car:dome]",
-     "note": "React Bits did not load on the phone"
-    }
-   ],
-   "status": "unseen",
    "demo": null
   },
   {
