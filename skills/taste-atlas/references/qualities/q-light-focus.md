@@ -45,6 +45,22 @@ Also: [A real object or scene you can visit](q-real-scene.md), [Art direction ca
 - **Build path:** [three.js glTF loading](https://threejs.org/manual/#en/load-gltf) · [three.js lighting and shadows manual](https://threejs.org/manual/#en/lights) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
 - **Built with:** three.js, WebGL scene with baked dusk lighting. Claude: Meng To: 'I recorded a 47-minute tutorial on how I use Opus 5.5 to create designs with gorgeous three.js scenes'; per the createmotion listing he used the Mobbin MCP for UI references. Skills/prompts beyond that are in the video, not in text. ([source 1](https://x.com/MengTo/status/2103491024287084744), [source 2](https://createmotion.io/landings/sites/))
 
+### Grainient: what premium gradients look like
+
+[grainient.supply](https://grainient.supply/) · library · Basit A. Khan (Grainient) · checked 2026-12-11
+
+Also: [One product, many moods](q-colourway.md)
+
+- **Owner:** ★ loved, 2026-12-11, seen live
+- **Why it is good:** Hundreds of gradients that never look like the AI default: each is light falling on a tinted near-black or pale ground, chroma peaking mid-ramp and fading to a near-white core, one firm edge and a long soft tail, most of the frame left dark, and fine luminance grain that also kills banding. Measured in detail in gradients.md.
+- **Contexts:** hero or section background; product launch; music, film or event; app onboarding and paywall backdrops; wallpapers and covers
+- **Not for:** Behind long text; behind controls; as a fill for text, buttons or bars.
+- **Dial:** Subtle: a still lit edge with grain behind a headline. Loud: a slow silk or ring shader that leans toward the pointer.
+- **Technique:** Rebuild, don't download: grain-light.frag (lit edge, horizon, ring), grain-silk.frag, grain-mesh.frag with the 18 OKLCH palettes in grain-palettes.js, or grain-gradient.css for a still.
+- **Needs:** None: the gradients are generated. Their files are paid; look, then rebuild.
+- **Build path:** [Premium gradient rules and palettes (this repo)](https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/gradients.md) · [OKLab (Björn Ottosson)](https://bottosson.github.io/posts/oklab/)
+- **Built with:** Framer, pre-rendered 4K–12K stills, video loops, a WebGL shader tool (shader.grainient.supply) ([source 1](https://grainient.supply/collections), [source 2](https://shader.grainient.supply/))
+
 ## Also shows this quality
 
 - [Immersive Garden: plaster relief home](q-real-scene.md#immersive-garden-plaster-relief-home): studio or portfolio home; luxury brand storytelling; museum or gallery

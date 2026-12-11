@@ -16,7 +16,7 @@ Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.c
 | Single-hue landscapes | 0:05 | duotone photograph |
 | Blueprint grids | 0:07 | CSS grid lines + labels |
 | Halftone | 0:08 | Paper Shaders `Halftone` |
-| Grainy gradients ★ | 0:09 | Paper Shaders `GrainGradient` / SVG `feTurbulence` grain |
+| Grainy gradients ★ | 0:09 | [premium gradients](#premium-gradients): `grain-light/mesh/silk.frag`, or `grain-gradient.css`; Paper Shaders `GrainGradient` |
 | Grass texture | 0:10 | photo texture |
 | Dithered images ★ | 0:11 | Paper Shaders `Dithering` / `ImageDithering` |
 | Paper texture ★ | 0:12 | Paper Shaders `PaperTexture` |
@@ -33,12 +33,16 @@ Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.c
 
 **From the repos reel** (Cindy, https://www.instagram.com/reel/DdrK2xeJY15/): moving gradients ★ (0:41), liquid metal logo ★ (0:48, Paper `LiquidMetal` / liquid.paper.design), 3D scenes ★ (0:27, React Three Fiber).
 
-★ = the owner picked it. Owner's earlier gradient marks: grain, dither, halftone, fluted, thermal, aura, caustics, riso, ASCII, lens, iridescent = good; generic AI purple, sunset, candy, chrome-on-everything = bad.
+★ = the owner picked it. Owner's earlier gradient marks: grain, dither, halftone, fluted, thermal, aura, caustics, riso, ASCII, lens, iridescent = good; generic AI purple, sunset, candy, chrome-on-everything = bad. Those were bad gradients, not a ban on gradients: see [Premium gradients](#premium-gradients).
 
 **2 + 1 here:** a background is one of the two main colours (or a texture of it); the third colour never fills a background.
 
 ## Rules of use
 One living background per page; still elsewhere. Pause off-screen and after 2 s idle. Contrast over the texture in both themes. A still image fallback for reduced motion and no WebGL.
+
+## Premium gradients
+
+Gradients are not the problem; bad gradients are. The rules (light on a ground, the OKLCH light ramp, grain and dither, shapes, motion, type), 18 palettes, and the shader and CSS recipes, all measured from grainient.supply (★ loved): [`../gradients.md`](../gradients.md).
 
 ## Look for more
 Originkit → Background (317) · React Bits backgrounds · Paper Shaders gallery (shaders.paper.design) · getlayers free tools · [`../techniques/catalog.md`](../techniques/catalog.md) (45 recipe shaders here).
@@ -53,4 +57,5 @@ Originkit → Background (317) · React Bits backgrounds · Paper Shaders galler
 - [Shopify Editions Winter '26: The Renaissance Edition](../references/qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition): https://www.shopify.com/editions/winter2026
 - [Ridgeline: real terrain, built by Claude through the Webflow MCP](../references/qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): https://topography.webflow.io/
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](../references/qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): https://sunset.mengto.here.now/
+- ★ [Grainient: what premium gradients look like](../references/qualities/q-light-focus.md#grainient-what-premium-gradients-look-like): https://grainient.supply/
 <!-- refs:end -->

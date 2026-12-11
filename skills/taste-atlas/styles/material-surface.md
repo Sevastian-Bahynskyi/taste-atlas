@@ -108,27 +108,27 @@ Also called Toy 3D, Diorama icons, Soft 3D. Slop risk: high. Do it well: Model o
 
 ## Grainy Gradients
 
-Also called Noisy gradients, Grain gradient. Slop risk: high. Do it well: Pull colours from the brand or photo, not purple-blue; keep grain visible but fine.
+Also called Noisy gradients, Grain gradient. Slop risk: med. Do it well: Follow the premium gradient rules (gradients.md): light on a dark or pale ground, OKLab, mono grain, dither.
 
 - Clean sans or serif on top (free: Instrument Sans, Instrument Serif)
-- Warm or moody two-to-three-stop gradients #FF7A59-#6A4CFF-#0F172A
-- Visible film grain over the gradient
+- A light ramp in OKLCH: tinted near-black ground, chroma peaking mid-ramp, a near-white core (gradients.md)
+- Visible luminance film grain over the gradient, strongest in the midtones
 - Large soft shapes as backgrounds only
 - Motion: slow drift
 
 - **Prompt words:** grainy gradient, film grain noise, soft blurred colour field, analog texture
 - **Fits:** Music or podcast; Wellness; Creative portfolio; Event
-- **Avoid:** Purple-blue grain on everything is default slop
-- **Web:** Paper Shaders GrainGradient; or SVG feTurbulence noise over CSS gradient
+- **Avoid:** Bad gradients, not gradients: purple-blue at equal lightness, sRGB mixing, a saturated core, colour grain
+- **Web:** techniques/recipes/shaders/grain-light.frag (or grain-silk, grain-mesh) with grain-palettes.js; CSS: recipes/css/grain-gradient.css; Paper Shaders GrainGradient
 - **App:** Pre-render or Skia shader; static image is fine
-- **See it:** [Paper Shaders: Grain Gradient](https://shaders.paper.design/grain-gradient) · [CSS-Tricks: Grainy Gradients](https://css-tricks.com/grainy-gradients/)
+- **See it:** [Grainient (grainient.supply)](https://grainient.supply/) · [Paper Shaders: Grain Gradient](https://shaders.paper.design/grain-gradient) · [CSS-Tricks: Grainy Gradients](https://css-tricks.com/grainy-gradients/)
 
 ## Gradient Mesh / Aura
 
-Also called Mesh gradient, Aura gradient, Stripe gradient. Slop risk: high. Do it well: Derive colours from the product, confine the mesh to one area, keep it slow.
+Also called Mesh gradient, Aura gradient, Stripe gradient. Slop risk: high. Do it well: Derive colours from the product, leave one corner quiet, give it one firm fold, keep it slow and moving (a still CSS blob mesh reads as a template).
 
 - Neo-grotesk (free: Inter, Geist)
-- Four-to-six colour mesh, e.g. Stripe #635BFF, #FF5996, #FFCB57, #00D4FF
+- Four-colour mesh over a pale or dark ground, neighbouring hues under 90 degrees apart, mixed in OKLab
 - Soft blended colour fields, glowing edges
 - Gradient behind clean white or dark UI
 - Motion: slow flowing mesh
@@ -136,6 +136,6 @@ Also called Mesh gradient, Aura gradient, Stripe gradient. Slop risk: high. Do i
 - **Prompt words:** animated mesh gradient, aura glow, soft blended colour field, Stripe-style
 - **Fits:** Fintech or SaaS hero; AI product; Event; Music
 - **Avoid:** The 'AI startup' default; looks identical across sites
-- **Web:** Paper Shaders MeshGradient; or CSS layered radial-gradients
+- **Web:** techniques/recipes/shaders/grain-mesh.frag; CSS poster: recipes/css/grain-gradient.css .gg--mesh; Paper Shaders MeshGradient
 - **App:** Skia shader or static image
 - **See it:** [Stripe](https://stripe.com) · [Paper Shaders: Mesh Gradient](https://shaders.paper.design/mesh-gradient) · [Apple Intelligence](https://www.apple.com/apple-intelligence/)

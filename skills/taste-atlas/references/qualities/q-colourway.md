@@ -35,3 +35,4 @@ Also: [Nothing teleports](q-continuity.md)
 
 - [Oryzo AI: a cork coaster sold like a launch](q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch): single-product launch; hardware or accessory page; feature-by-feature product tour
 - [Meridian Calibre 01: a watch taken apart by the scroll](q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll): hardware or product anatomy; feature breakdown of an app (layers of a system); luxury product launch
+- [Grainient: what premium gradients look like](q-light-focus.md#grainient-what-premium-gradients-look-like): hero or section background; product launch; music, film or event

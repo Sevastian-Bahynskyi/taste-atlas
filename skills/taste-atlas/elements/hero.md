@@ -47,4 +47,5 @@ Supahero (573 heroes, free, each links to the live site) · Details → Hero · 
 - [Active Theory: glass spine, projects in orbit](../references/qualities/q-glass.md#active-theory-glass-spine-projects-in-orbit): https://activetheory.net/
 - [Bruno Simon: drive a toy car through the portfolio](../references/qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio): https://bruno-simon.com/
 - ★ [Daiki Fujita: an ice shard that holds the work](../references/qualities/q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): https://daikifujita.com/
+- ★ [Grainient: what premium gradients look like](../references/qualities/q-light-focus.md#grainient-what-premium-gradients-look-like): https://grainient.supply/
 <!-- refs:end -->

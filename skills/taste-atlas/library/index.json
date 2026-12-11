@@ -1566,6 +1566,29 @@
    "demo": null
   },
   {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://grainient.supply/"
+   ],
+   "id": "grainient-supply",
+   "kind": "ref",
+   "name": "Grainient: what premium gradients look like",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "these are what premium gradients look like"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
    "aliases": [
     "drag wall",
     "infinite drag wall",

@@ -110,5 +110,6 @@ Don't restate what those skills already say. The atlas holds what exists, where 
 - [`references/`](references/index.md): 37 live references (32 owner-approved, 5 candidates), by element, quality and context.
 - [`checks.md`](checks.md): the owner's craft rules (colour, spacing, corners, motion, back gesture, hero).
 - [`mobile.md`](mobile.md): native first, which Expo skill does what.
-- [`techniques/`](techniques/README.md): this repo's own recipes (39 shaders, galleries, showcase demos), the effects catalog, the library list with licence classes, and asset sourcing.
+- [`techniques/`](techniques/README.md): this repo's own recipes (42 shaders, galleries, showcase demos), the effects catalog, the library list with licence classes, and asset sourcing.
+- [`gradients.md`](gradients.md): what a premium gradient is (measured from grainient.supply), 18 OKLCH palettes, and the shader and CSS recipes. Gradients aren't slop; bad gradients are.
 - [`scripts/`](scripts/README.md): `verify.mjs` for web captures, frame strips and recording references.

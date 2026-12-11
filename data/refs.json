@@ -2061,5 +2061,57 @@
    "scroll-and-pointer-effects",
    "navigation-web"
   ]
+ },
+ {
+  "id": "grainient-supply",
+  "title": "Grainient: what premium gradients look like",
+  "url": "https://grainient.supply/",
+  "kind": "library",
+  "by": "Basit A. Khan (Grainient)",
+  "built_with": {
+   "stack": [
+    "Framer",
+    "pre-rendered 4K–12K stills",
+    "video loops",
+    "a WebGL shader tool (shader.grainient.supply)"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://grainient.supply/collections",
+    "https://shader.grainient.supply/"
+   ]
+  },
+  "qualities": [
+   "q-light-focus",
+   "q-colourway"
+  ],
+  "why_good": "Hundreds of gradients that never look like the AI default: each is light falling on a tinted near-black or pale ground, chroma peaking mid-ramp and fading to a near-white core, one firm edge and a long soft tail, most of the frame left dark, and fine luminance grain that also kills banding. Measured in detail in gradients.md.",
+  "contexts": [
+   "hero or section background",
+   "product launch",
+   "music, film or event",
+   "app onboarding and paywall backdrops",
+   "wallpapers and covers"
+  ],
+  "not_for": "Behind long text; behind controls; as a fill for text, buttons or bars.",
+  "dial": "Subtle: a still lit edge with grain behind a headline. Loud: a slow silk or ring shader that leans toward the pointer.",
+  "technique": "Rebuild, don't download: grain-light.frag (lit edge, horizon, ring), grain-silk.frag, grain-mesh.frag with the 18 OKLCH palettes in grain-palettes.js, or grain-gradient.css for a still.",
+  "build_path": [
+   {
+    "label": "Premium gradient rules and palettes (this repo)",
+    "url": "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/gradients.md"
+   },
+   {
+    "label": "OKLab (Björn Ottosson)",
+    "url": "https://bottosson.github.io/posts/oklab/"
+   }
+  ],
+  "assets_needed": "None: the gradients are generated. Their files are paid; look, then rebuild.",
+  "checked": "2026-12-11",
+  "elements": [
+   "backgrounds",
+   "hero"
+  ],
+  "owner_mark": "★ loved, 2026-12-11, seen live"
  }
 ]

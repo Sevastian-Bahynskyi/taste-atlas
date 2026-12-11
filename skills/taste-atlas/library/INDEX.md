@@ -2,7 +2,7 @@
 
 # Library index
 
-277 entries: 113 runnable demos, 47 loved, 161 good, 1 to ask again, 9 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+278 entries: 113 runnable demos, 48 loved, 161 good, 1 to ask again, 9 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -239,6 +239,7 @@ Page: [../elements/footer.md](../elements/footer.md)
 Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 
 **Already liked**
+- ★ grainient-supply · Grainient: what premium gradients look like · loved 2026-12-11 live "these are what premium gradients look like" · live grainient.supply
 - ✓ r4-glass-card-refract · Glass card over an article · aka refraction · good 2026-12-09 live · demo demos/shader-elements/r4-glass-card-refract.js · ref active-theory
 - ✓ r4-ink-bleed-article · Ink bleeding into an article photo · good 2026-12-09 live · demo demos/shader-elements/r4-ink-bleed-article.js
 - ✓ r4-papercut-ridges · Papercut ridges with real shadows · good 2026-12-09 live · demo demos/depth-3d/r4-papercut-ridges.js · ref immersive-garden
