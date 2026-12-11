@@ -383,7 +383,7 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 
 **Already liked**
 - ★ r4-expand-to-full-bleed · Card opens to full bleed · aka shared element · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-expand-to-full-bleed.js · ref era-residence
-- ★ idea-liquid-distortion · Liquid distortion: a picture melts into the next one, liquid and slow (Charles Liu part 2 at 0:10, demo by motionsites.ai) · aka liquid distortion, image melt, melt transition, liquid image · loved 2026-12-11 preview "i want them as well" · live instagram.com/p/DgnST0zRoB8
+- ★ idea-liquid-distortion · Liquid distortion: a picture melts into the next one, liquid and slow (Charles Liu part 2 at 0:10, demo by motionsites.ai) · aka liquid distortion, image melt, melt transition, liquid image · loved 2026-12-11 preview "i want them as well"; loved 2026-12-11 preview "the premium version in the reel is extremely good; the ch…" · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-flip-grid-list · Grid to list, every cell travels · aka grid to list · good 2026-12-09 live · demo demos/micro-interactions/r4-flip-grid-list.js · ref things3
 - ✓ r4-shared-expand · Photo expands to the whole frame · aka shared element · good 2026-12-09 live · demo demos/micro-interactions/r4-shared-expand.js
 - ✓ r4-sheet-push-transition · Screen push with motion blur · good 2026-12-09 live · demo demos/shader-elements/r4-sheet-push-transition.js · ref the-line
