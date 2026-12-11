@@ -2061,5 +2061,50 @@
    "scroll-and-pointer-effects",
    "navigation-web"
   ]
+ },
+ {
+  "id": "aligncanvas",
+  "title": "AlignCanvas: a library of glass-edged galleries and carousels",
+  "url": "https://aligncanvas.com/",
+  "kind": "site",
+  "by": "AlignCanvas",
+  "built_with": {
+   "stack": [
+    "WebGL2 (own renderer)",
+    "ES modules, no framework"
+   ],
+   "claude": null,
+   "evidence": []
+  },
+  "qualities": [
+   "q-glass",
+   "q-space"
+  ],
+  "why_good": "Over 160 motion templates for a set of pictures, and nearly all of them are one card system with different placements: rows, rings, columns, tilted walls, crossing lanes, twisting bands. What makes them feel premium is the frame itself: its left and right (or top and bottom) rims behave like thick liquid glass, pulling the cards out in streaks, swelling them into the corners and splitting them into a rainbow fringe, on a quiet #f4f4f4 ground. Every layout loops seamlessly and can be dragged.",
+  "contexts": [
+   "portfolio or agency index",
+   "product launch or feature tour",
+   "photo or asset library",
+   "moodboard / inspiration board"
+  ],
+  "not_for": "Pages where the pictures must be read in full at the edges; dense data.",
+  "dial": "Subtle: a plain row or feed with narrow glass rims. Loud: the ring carousel or tilted wall with wide, milky, dispersive rims.",
+  "technique": "One parametric engine: each layout is a function placing card i in 3D for the scroll position (position, rotation, scale, cylinder bend, depth blur, shade); cards render to a texture, then a post pass bends the frame's rims like glass (content pulled from the band's inner edge across it, magnified along the rim, seven-tap dispersion, mip blur, haze). Drag and wheel scrub the same position.",
+  "build_path": [
+   {
+    "label": "Taste Atlas rebuild: library/demos/showpieces/_align.js (shared engine) and r11-align-* presets",
+    "url": "https://github.com/Sevastian-Bahynskyi/taste-atlas"
+   },
+   {
+    "label": "three.js WebGLRenderTarget (render, then post-process)",
+    "url": "https://threejs.org/docs/#api/en/renderers/WebGLRenderTarget"
+   }
+  ],
+  "assets_needed": "A set of 8 to 20 strong pictures in one aspect (4:5 suits most layouts); a light, calm ground so the glass reads.",
+  "checked": "2026-12-11",
+  "elements": [
+   "cards-galleries"
+  ],
+  "owner_mark": "★ loved, 2026-12-11, seen live"
  }
 ]

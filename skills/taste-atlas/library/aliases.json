@@ -122,6 +122,26 @@
   "glass block": ["r10-ice-shard"],
   "bent strip": ["r10-bend-arc"],
   "curved strip": ["r10-bend-arc"],
-  "project arc": ["r10-bend-arc"]
+  "project arc": ["r10-bend-arc"],
+  "flip trio": ["r11-align-flip-trio"],
+  "glass gallery": ["r11-align-glass-gallery"],
+  "glass row": ["r11-align-glass-gallery"],
+  "amphitheater": ["r11-align-amphitheater"],
+  "amphitheatre": ["r11-align-amphitheater"],
+  "twist band": ["r11-align-twist-band"],
+  "flare duo": ["r11-align-flare-duo"],
+  "side push": ["r11-align-side-push"],
+  "slide push": ["r11-align-side-push"],
+  "glass carousel": ["r11-align-glass-carousel"],
+  "orb marquee": ["r11-align-orb-marquee"],
+  "marquee": ["r11-align-marquee"],
+  "bent marquee": ["r11-align-marquee"],
+  "glass feed": ["r11-align-glass-feed"],
+  "glass stream": ["r11-align-glass-stream"],
+  "melt row": ["r11-align-melt-row"],
+  "crossfire": ["r11-align-crossfire"],
+  "masonry": ["r11-align-masonry"],
+  "tilt grid": ["r11-align-tilt-grid"],
+  "aligncanvas layouts": ["r11-align-flip-trio", "r11-align-glass-gallery", "r11-align-amphitheater", "r11-align-twist-band", "r11-align-flare-duo", "r11-align-side-push", "r11-align-glass-carousel", "r11-align-orb-marquee", "r11-align-marquee", "r11-align-glass-feed", "r11-align-glass-stream", "r11-align-melt-row", "r11-align-crossfire", "r11-align-masonry", "r11-align-tilt-grid"]
  }
 }
