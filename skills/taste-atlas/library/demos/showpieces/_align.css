@@ -1,0 +1,9 @@
+/* Hand-written: shared styles of the r11-align-* demos (the host gets the .align class). */
+.lib-stage .host.align { outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; font-family: "Geist", system-ui, sans-serif; container-type: size; }
+.lib-stage .host.align.ay { touch-action: pan-x; }
+.lib-stage .host.align.grab { cursor: grabbing; }
+.lib-stage .host.align .lab { position: absolute; pointer-events: none; font: 500 9px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #6d6d70; display: flex; align-items: center; gap: 6px; }
+.lib-stage .host.align .lab b { width: 9px; height: 9px; border-radius: 50%; background: #1b1b1d; display: inline-block; }
+.lib-stage .host.align .lab.tl { left: 4.5%; top: 4%; color: #1b1b1d; } .lib-stage .host.align .lab.tr { right: 4.5%; top: 4%; }
+.lib-stage .host.align .lab.bl { left: 4.5%; bottom: 4%; } .lib-stage .host.align .lab.br { right: 4.5%; bottom: 4%; }
+@container (max-width: 380px) { .lib-stage .host.align .lab { font-size: 8px; } }

@@ -76,3 +76,19 @@ Also: [Type set like an object](q-type-object.md), [A real object or scene you c
 - **Needs:** Real project logos or marks that read when bent by glass, and one strong object idea; the type and grid carry the rest.
 - **Build path:** [Codrops: Daiki Fujita Portfolio 2026](https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/) · [three.js MeshPhysicalMaterial (transmission, dispersion)](https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial) · [three.js manual](https://threejs.org/manual/)
 - **Built with:** three.js, WebGL, GLSL, Framer (pages, CMS, hosting) with custom React components, Lenis, TypeScript, Web Audio API (all sound synthesised live), Blender (dream-mode enemies) ([source 1](https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/), [source 2](https://www.awwwards.com/sites/daiki-fujita-portfolio))
+
+### AlignCanvas: a library of glass-edged galleries and carousels
+
+[aligncanvas.com](https://aligncanvas.com/) · site · AlignCanvas · checked 2026-12-11
+
+Also: [Content moves through space](q-space.md)
+
+- **Owner:** ★ loved, 2026-12-11, seen live
+- **Why it is good:** Over 160 motion templates for a set of pictures, and nearly all of them are one card system with different placements: rows, rings, columns, tilted walls, crossing lanes, twisting bands. What makes them feel premium is the frame itself: its left and right (or top and bottom) rims behave like thick liquid glass, pulling the cards out in streaks, swelling them into the corners and splitting them into a rainbow fringe, on a quiet #f4f4f4 ground. Every layout loops seamlessly and can be dragged.
+- **Contexts:** portfolio or agency index; product launch or feature tour; photo or asset library; moodboard / inspiration board
+- **Not for:** Pages where the pictures must be read in full at the edges; dense data.
+- **Dial:** Subtle: a plain row or feed with narrow glass rims. Loud: the ring carousel or tilted wall with wide, milky, dispersive rims.
+- **Technique:** One parametric engine: each layout is a function placing card i in 3D for the scroll position (position, rotation, scale, cylinder bend, depth blur, shade); cards render to a texture, then a post pass bends the frame's rims like glass (content pulled from the band's inner edge across it, magnified along the rim, seven-tap dispersion, mip blur, haze). Drag and wheel scrub the same position.
+- **Needs:** A set of 8 to 20 strong pictures in one aspect (4:5 suits most layouts); a light, calm ground so the glass reads.
+- **Build path:** [Taste Atlas rebuild: library/demos/showpieces/_align.js (shared engine) and r11-align-* presets](https://github.com/Sevastian-Bahynskyi/taste-atlas) · [three.js WebGLRenderTarget (render, then post-process)](https://threejs.org/docs/#api/en/renderers/WebGLRenderTarget)
+- **Built with:** WebGL2 (own renderer), ES modules, no framework

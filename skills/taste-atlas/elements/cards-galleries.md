@@ -40,4 +40,5 @@ Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, 
 - (candidate) [Goodgrowth: projects on a globe, a CD spinning at the centre](../references/qualities/q-space.md#goodgrowth-projects-on-a-globe-a-cd-spinning-at-the-centre): https://goodgrowth.com/
 - (candidate) [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](../references/qualities/q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): https://mathiasadolfsson.dev/
 - (candidate) [Juan Mora Romero: an endless Lab you drag](../references/qualities/q-space.md#juan-mora-romero-an-endless-lab-you-drag): https://juanmoraromero.com/
+- ★ [AlignCanvas: a library of glass-edged galleries and carousels](../references/qualities/q-glass.md#aligncanvas-a-library-of-glass-edged-galleries-and-carousels): https://aligncanvas.com/
 <!-- refs:end -->
