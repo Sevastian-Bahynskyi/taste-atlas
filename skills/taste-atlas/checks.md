@@ -14,8 +14,8 @@ Inner radius = outer radius − the gap between them. When that nears zero, keep
 ## Motion, 10 tips (Dzianis Kravchu; Emil's skill says the same in depth)
 Shrink on press · start at 95 % with a fade, never from zero · grow from the trigger · stagger lists · skeletons over spinners · roll numbers · shake on error · draw the check · exit faster than enter · be optimistic (show the result, sync in the background).
 
-## No pulsing dots (owner rule, 11 Dec 2026)
-Never put a pulsing, breathing or ping-ringed dot or circle anywhere: "live" status dots, notification pings, glowing beacons, radar rings, breathing halos. It is pure AI slop. A live or active state is shown by the thing itself (its content moving, a label, a colour change that holds still). Remove any you find while touching a screen.
+## No status dots (owner rule, 11–12 Dec 2026)
+Never put a little coloured dot before a label to mark a state, still or animated: "● Live", "● Online", "● New", "● High risk", pulsing or breathing dots, ping rings, glowing beacons, radar rings, breathing halos. It is pure AI slop. A live or active state is shown by the thing itself (its content moving, the label's own words or weight, a colour change on the element). Dots that ARE content stay (a map point, a chart marker, a node in a diagram, a colour swatch). Remove any status dot you find while touching a screen.
 
 ## No side accent bars (owner rule, 11 Dec 2026)
 Never mark a card, callout, quote or list item with a coloured bar down one edge (border-left stripe, inset box-shadow stripe). It is an AI-slop smell. Use the content, a heading colour, a tag or the whole surface instead.
