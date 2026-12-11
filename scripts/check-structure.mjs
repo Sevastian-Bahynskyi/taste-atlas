@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { allFiles, slug } from "./build.mjs";
+import { libraryFiles } from "./build-library.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ATLAS = join(ROOT, "skills/taste-atlas");
@@ -19,6 +20,8 @@ const BUDGET = [ // [path regex relative to ROOT, max lines]
   [/^skills\/taste-atlas\/(checks|mobile)\.md$/, 60],
   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],
+  [/^skills\/taste-atlas\/library\/INDEX\.md$/, 500], // grep it or read one element block; never whole
+  [/^skills\/taste-atlas\/library\/README\.md$/, 80],
 ];
 const fails = [];
 const fail = (m) => fails.push(m);
@@ -37,6 +40,15 @@ function walk(dir, out = []) {
 // 2. generated files up to date
 const gen = allFiles();
 for (const [p, c] of Object.entries(gen)) if (!existsSync(p) || read(p) !== c) fail(`stale generated file: ${rel(p)} (run node scripts/build.mjs)`);
+
+// 2b. library index up to date, every demo it names exists, no code for a rejected entry
+const lib = libraryFiles();
+for (const [p, c] of Object.entries(lib)) if (!existsSync(p) || read(p) !== c) fail(`stale library file: ${rel(p)} (run node scripts/build-library.mjs)`);
+const libIdx = JSON.parse(Object.values(lib)[1]);
+for (const e of libIdx.entries) {
+  if (e.demo && !existsSync(join(ATLAS, "library", e.demo))) fail(`library: ${e.id} names a missing demo ${e.demo}`);
+  if (e.status === "rejected" && existsSync(join(ATLAS, "library/demos", e.family || "-", e.id + ".js"))) fail(`library: ${e.id} is rejected but its code is still in demos/`);
+}
 
 // 3. links and anchors
 const mdFiles = [join(ROOT, "README.md"), join(ROOT, "AGENTS.md"), ...walk(join(ROOT, "skills")).filter((p) => p.endsWith(".md"))];

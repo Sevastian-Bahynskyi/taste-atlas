@@ -1,0 +1,7668 @@
+{
+ "generated_by": "scripts/build-library.mjs",
+ "marks": {
+  "loved": "★",
+  "good": "✓",
+  "ask": "⚠",
+  "open": "·",
+  "unseen": "?",
+  "rejected": "✗"
+ },
+ "entries": [
+  {
+   "aliases": [
+    "fly-through",
+    "tunnel"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-block-tunnel-glide",
+   "kind": "demo",
+   "name": "Pale block city, camera glide",
+   "feel": "A calm flight low over rows of cream blocks; the scroll scrubs the glide and the end dissolves into white.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "three.js InstancedMesh · fog · camera on scroll",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "YouTube Short: isometric block tunnel hero",
+    "url": "https://www.youtube.com/shorts/UURv8pJolrY"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-block-tunnel-glide.js"
+  },
+  {
+   "aliases": [
+    "turntable",
+    "product on scroll"
+   ],
+   "refs": [
+    "oryzo",
+    "apple-airpods-pro",
+    "apple-imac",
+    "meridian-calibre"
+   ],
+   "live": [],
+   "id": "r4-can-label-swap",
+   "kind": "demo",
+   "name": "Can that turns and changes flavour",
+   "feel": "A can spins with the scroll; each time the plain back faces you, the label underneath quietly becomes the next flavour.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "three.js · canvas label texture · swap on the hidden side",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Instagram reel (product spin with label swap)",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-can-label-swap.js"
+  },
+  {
+   "aliases": [
+    "cover flow"
+   ],
+   "refs": [
+    "outpace-studios"
+   ],
+   "live": [],
+   "id": "r4-cover-flow",
+   "kind": "demo",
+   "name": "Cover flow on the scrollbar",
+   "feel": "Sleeves swing out of the middle as you scroll, the centre one facing you square and reflecting in the floor.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · scroll-driven index · box-reflect",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "scroll-driven-animations.style: cover flow",
+    "url": "https://scroll-driven-animations.style/demos/cover-flow/css/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-cover-flow.js"
+  },
+  {
+   "aliases": [
+    "swarm",
+    "agentic build",
+    "cursors build the page",
+    "multiplayer cursors"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-cursor-swarm-build",
+   "kind": "demo",
+   "name": "Swarm of cursors builds the page",
+   "feel": "Named cursors fly in, drag out each block of a landing page like a selection, and leave it standing.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "DOM + SVG · bezier paths · clip-path",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel (swarm of cursors builds the layout)",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-cursor-swarm-build.js"
+  },
+  {
+   "aliases": [
+    "diorama",
+    "camera path"
+   ],
+   "refs": [
+    "mecha-corp"
+   ],
+   "live": [],
+   "id": "r4-diorama-dolly",
+   "kind": "demo",
+   "name": "Scroll-cut camera shots",
+   "feel": "Four authored shots of a tabletop still life: wide, push-in, orbit, top-down. Scrolling moves between them and the camera rests on each.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "three.js · keyframed camera · soft shadows",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: How to build cinematic 3D scroll experiences",
+    "url": "https://tympanus.net/codrops/2025/11/19/how-to-build-cinematic-3d-scro"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-diorama-dolly.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "phantom-land"
+   ],
+   "live": [],
+   "id": "r4-elastic-lag-wall",
+   "kind": "demo",
+   "name": "Elastic columns on a tilted wall",
+   "feel": "Three columns of plates trail the scroll by different amounts, stretching apart as you move and re-aligning when you stop.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Per-column lag · CSS 3D tilt",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Elastic grid scroll",
+    "url": "https://tympanus.net/codrops/2025/06/03/elastic-grid-scroll-creating-l"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-elastic-lag-wall.js"
+  },
+  {
+   "aliases": [
+    "shared element"
+   ],
+   "refs": [
+    "era-residence"
+   ],
+   "live": [],
+   "id": "r4-expand-to-full-bleed",
+   "kind": "demo",
+   "name": "Card opens to full bleed",
+   "feel": "A small framed picture grows to fill the screen while its headline splits and swings away on either side.",
+   "element": "transitions",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "clip-path inset · parallax inner image · CSS 3D words",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: Scroll Expand",
+    "url": "https://reactbits.dev/animations/scroll-expand"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-expand-to-full-bleed.js"
+  },
+  {
+   "aliases": [
+    "genie",
+    "pinch list"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-genie-pinch-list",
+   "kind": "demo",
+   "name": "Genie-pinch reading list",
+   "feel": "A list of cards squeezes toward the edge it is travelling to, then springs flat the moment you stop.",
+   "element": "lists-sections",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Canvas 2D slice warp · velocity spring",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel (genie-pinch card list)",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-genie-pinch-list.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-ghost-trails-type",
+   "kind": "demo",
+   "name": "Ghost trails of outlined type",
+   "feel": "A word glides along a looping path through depth and leaves a fading chain of outlined copies behind it.",
+   "element": "type-motion",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Path history · stroke-only text · CSS 3D",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Scroll-driven ghost trails",
+    "url": "https://tympanus.net/codrops/2026/10/13/scroll-driven-ghost-trails/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-ghost-trails-type.js"
+  },
+  {
+   "aliases": [
+    "fly-through",
+    "hyperspace",
+    "tunnel",
+    "poster tunnel",
+    "warp speed",
+    "infinite corridor"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-hyperspace-poster-tunnel",
+   "kind": "demo",
+   "name": "Poster tunnel",
+   "feel": "You fly down a pale corridor of posters; the lens stretches when you scroll fast and relaxes when you stop.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "three.js · camera on scroll · velocity FOV",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Instagram reel (hyperspace tunnel of media panels)",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-hyperspace-poster-tunnel.js"
+  },
+  {
+   "aliases": [
+    "tunnel"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-inside-image-tube",
+   "kind": "demo",
+   "name": "Inside a tube of pictures",
+   "feel": "You stand inside a ring of plates that turns with the scroll; when you scroll hard the lens pulls wide and the ring seems to bend around you.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · inside-out ring · velocity perspective",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Reactive depth, a scroll-driven image tube",
+    "url": "https://tympanus.net/codrops/2026/02/17/reactive-depth-building-a-scro"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-inside-image-tube.js"
+  },
+  {
+   "aliases": [
+    "fly-through"
+   ],
+   "refs": [
+    "getty-tracing-art"
+   ],
+   "live": [],
+   "id": "r4-layered-zoom-through",
+   "kind": "demo",
+   "name": "Layered zoom-through",
+   "feel": "Scroll carries you through a valley layer by layer: each ridge swells, softens out of focus and slips past you.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS transforms · per-layer blur and fog",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Building a layered zoom scroll",
+    "url": "https://tympanus.net/codrops/2025/10/29/building-a-layered-zoom-scroll/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-layered-zoom-through.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-layout-formations",
+   "kind": "demo",
+   "name": "Scatter, grid, fan",
+   "feel": "Twelve plates start thrown across the room, snap into a tidy grid, then fan out in an arc, each leaving a moment after the last.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · seeded scatter · formation interpolation",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: On-scroll layout formations",
+    "url": "https://tympanus.net/codrops/2024/09/18/exploration-of-on-scroll-layou"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-layout-formations.js"
+  },
+  {
+   "aliases": [
+    "fly-through",
+    "page tilt",
+    "page leans back",
+    "3D page",
+    "page into a plane"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-page-tilt-plane",
+   "kind": "demo",
+   "name": "Page leans back into a plane",
+   "feel": "The whole page lies down into depth while its copy keeps scrolling, and the far edge fades into fog.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · eased scroll progress",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel (page tilting into a 3D plane)",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-page-tilt-plane.js"
+  },
+  {
+   "aliases": [
+    "page turn"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-page-turn-book",
+   "kind": "demo",
+   "name": "Book that turns its own pages",
+   "feel": "A small book opens from its cover and each leaf swings over the spine in turn as you scroll, with the page shading as it passes upright.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D leaves · hinge at the spine",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Own idea, after the scroll-driven demos at scroll-driven-animations.style",
+    "url": "https://scroll-driven-animations.style/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-page-turn-book.js"
+  },
+  {
+   "aliases": [
+    "horizontal scroll"
+   ],
+   "refs": [
+    "getty-tracing-art"
+   ],
+   "live": [],
+   "id": "r4-pinned-horizontal-ribbon",
+   "kind": "demo",
+   "name": "Pinned horizontal run with a counter ribbon",
+   "feel": "Plates slide sideways through a shallow curve of depth while a huge headline ribbon drifts the other way, rotating against them.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Pinned horizontal track · CSS 3D · counter-motion",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "scroll-driven-animations.style: horizontal section",
+    "url": "https://scroll-driven-animations.style/demos/horizontal-section/css/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-pinned-horizontal-ribbon.js"
+  },
+  {
+   "aliases": [
+    "bento"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-scrubbed-bento",
+   "kind": "demo",
+   "name": "Bento that reflows with the scroll",
+   "feel": "Five plates keep their place in a bento grid while it re-cuts itself three times, driven directly by the scrollbar.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "GSAP ScrollTrigger scrub · timeline of rects",
+   "libs": [
+    "ScrollTrigger"
+   ],
+   "gl": false,
+   "source": {
+    "label": "GSAP demo: scrubbed bento gallery",
+    "url": "https://demos.gsap.com/demo/scrubbed-bento-gallery"
+   },
+   "licence": "original code; GSAP standard licence (free)",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-scrubbed-bento.js"
+  },
+  {
+   "aliases": [
+    "globe",
+    "globe carousel",
+    "sphere",
+    "infinite menu",
+    "spinning globe menu",
+    "car:sphere"
+   ],
+   "refs": [
+    "sixg-studio"
+   ],
+   "live": [],
+   "id": "r4-sphere-index",
+   "kind": "demo",
+   "name": "Sphere index with a near-item focus",
+   "feel": "Twenty-four plates ride a turning sphere; whichever faces you swells and gets named.",
+   "element": "cards-galleries",
+   "family": "depth-3d",
+   "lab_kind": "drag",
+   "tech": "three.js · Fibonacci sphere",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Infinite Menu (idea only)",
+    "url": "https://reactbits.dev/components/infinite-menu"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "this is what I was looking for"
+    },
+    {
+     "v": "no",
+     "date": "2026-12-10",
+     "seen": "unseen",
+     "where": "Atlas Site Picks page, carousel 03 (link to React Bits) [car:sphere]",
+     "note": "React Bits did not load on the phone"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/depth-3d/r4-sphere-index.js"
+  },
+  {
+   "aliases": [
+    "camera path"
+   ],
+   "refs": [
+    "sixg-studio"
+   ],
+   "live": [],
+   "id": "r4-spline-gallery-walk",
+   "kind": "demo",
+   "name": "Gallery along a camera spline",
+   "feel": "The camera follows a looping path between framed pictures, looking ahead into each bend and leaning a little into the turns.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "three.js CatmullRomCurve3 · look-ahead · banking",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: scroll-driven 3D gallery on an authored camera path",
+    "url": "https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-ga"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-spline-gallery-walk.js"
+  },
+  {
+   "aliases": [
+    "stacking cards",
+    "card deck"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-stacking-cards-depth",
+   "kind": "demo",
+   "name": "Cards stack and recede",
+   "feel": "Each step slides up over the last; the ones underneath shrink, tip back and darken, so the pile reads as depth.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "position: sticky · CSS 3D · depth shading",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "scroll-driven-animations.style: stacking cards",
+    "url": "https://scroll-driven-animations.style/demos/stacking-cards/css/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "code": "../techniques/recipes/galleries/card-deck.js",
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-stacking-cards-depth.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-sticky-grid-assemble",
+   "kind": "demo",
+   "name": "Grid assembles tile by tile",
+   "feel": "Plates fall into a pinned grid from the outside in, one after another; once complete the whole grid leans back and titles itself.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · staggered scroll progress",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Sticky grid scroll",
+    "url": "https://tympanus.net/codrops/2026/03/02/sticky-grid-scroll-building-a-"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-sticky-grid-assemble.js"
+  },
+  {
+   "aliases": [
+    "cylinder",
+    "cylinder carousel",
+    "3D cylinder",
+    "3D carousel",
+    "tilted drum",
+    "drum",
+    "stride (getlayers)",
+    "car:cyl",
+    "carousel ring"
+   ],
+   "refs": [
+    "sixg-studio",
+    "outpace-studios"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/DguzRP6OJqi/ at 16s"
+   ],
+   "id": "r4-tilted-drum",
+   "kind": "demo",
+   "name": "Drum of cards, gently tilted",
+   "feel": "One long strip of posters wraps a tilted drum, so the type genuinely curves away; scrolling turns it and it settles on a card.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · 64 slices of one canvas strip",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel (cards bent around a tilted cylinder)",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Dzianis · 9 effects at 16s"
+    },
+    {
+     "v": "no",
+     "date": "2026-12-10",
+     "seen": "unseen",
+     "where": "Atlas Site Picks page, carousel 01 (link to getlayers.ai/layer/stride) [car:cyl]",
+     "note": "links did not open from inside the review page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-tilted-drum.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "ridgeline"
+   ],
+   "live": [],
+   "id": "r4-tilted-route-map",
+   "kind": "demo",
+   "name": "Route across a tilted map",
+   "feel": "A dotted route draws itself across a paper map lying at an angle; the map slides under a calm marker and pins stand up as you pass them.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "SVG path length · CSS 3D map plane",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Responsive scroll-triggered path animations",
+    "url": "https://tympanus.net/codrops/2025/12/17/building-responsive-scroll-tri"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-tilted-route-map.js"
+  },
+  {
+   "aliases": [
+    "velocity ribbon",
+    "speed smear"
+   ],
+   "refs": [
+    "phantom-land"
+   ],
+   "live": [],
+   "id": "r4-velocity-gallery",
+   "kind": "demo",
+   "name": "Gallery that smears with scroll speed",
+   "feel": "Colour channels pull apart and the frames stretch when you flick; at rest they snap clean.",
+   "element": "cards-galleries",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · scroll velocity",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: scroll-driven WebGL distortion",
+    "url": "https://tympanus.net/codrops/2025/06/05/how-to-create-responsive-and-seo-friendly-webgl-text/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\"",
+     "note": "Love it"
+    }
+   ],
+   "code": "../techniques/recipes/galleries/velocity-ribbon.js",
+   "status": "loved",
+   "demo": "demos/shader-elements/r4-velocity-gallery.js"
+  },
+  {
+   "aliases": [
+    "speed smear"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-velocity-skew-stack",
+   "kind": "demo",
+   "name": "Velocity skew, then settle",
+   "feel": "Poster rows lean with how fast you scroll, lower rows lagging a beat behind the upper ones, and ease flat the moment you stop.",
+   "element": "cards-galleries",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Scroll velocity · per-row smoothing · CSS 3D",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP demo: velocity skew",
+    "url": "https://demos.gsap.com/demo/velocity-skew"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-velocity-skew-stack.js"
+  },
+  {
+   "aliases": [
+    "camera path"
+   ],
+   "refs": [
+    "getty-tracing-art"
+   ],
+   "live": [],
+   "id": "r4-waypoint-traveller",
+   "kind": "demo",
+   "name": "One plate across four waypoints",
+   "feel": "A single plate is handed from slot to slot as you scroll, resizing, turning over and landing in each section's frame.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Measured waypoints · CSS 3D flip",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Consecutive scroll animations",
+    "url": "https://tympanus.net/codrops/2024/11/20/consecutive-scroll-animations-"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat, the whole Scroll in depth page",
+     "note": "the whole page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/scroll-3d/r4-waypoint-traveller.js"
+  },
+  {
+   "aliases": [
+    "refraction",
+    "ice shard",
+    "iridescent glass",
+    "hold to dream",
+    "text ring"
+   ],
+   "refs": [],
+   "live": [
+    "https://daikifujita.com/"
+   ],
+   "id": "daikifujita",
+   "kind": "ref",
+   "name": "Daiki Fujita: an ice shard that holds the work",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "crazy… if we could build this it would be extremely valuable"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "curved wall",
+    "Outpace",
+    "concave wall",
+    "car:wall"
+   ],
+   "refs": [],
+   "live": [
+    "https://outpacestudios.com/"
+   ],
+   "id": "outpace-studios",
+   "kind": "ref",
+   "name": "Outpace Studios: work on a curved wall",
+   "element": "cards-galleries",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "loves outpacestudios.com (curved wall)"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "drag wall",
+    "infinite drag wall",
+    "infinite canvas",
+    "Phantom",
+    "car:drag"
+   ],
+   "refs": [],
+   "live": [
+    "https://phantom.land/"
+   ],
+   "id": "phantom-land",
+   "kind": "ref",
+   "name": "Phantom: an infinite wall of work you drag",
+   "element": "cards-galleries",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "loves phantom.land (drag wall)"
+    },
+    {
+     "v": "no",
+     "date": "2026-12-10",
+     "seen": "unseen",
+     "where": "Atlas Site Picks page, carousel 07 (link to phantom.land) [car:drag]",
+     "note": "links did not open from inside the review page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "helix",
+    "6G",
+    "spiral of work",
+    "car:helix",
+    "zero gravity",
+    "orbit"
+   ],
+   "refs": [],
+   "live": [
+    "https://6g-studio.com/"
+   ],
+   "id": "sixg-studio",
+   "kind": "ref",
+   "name": "6G Studio: free-fall avatar and helix of work",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "loves 6g-studio.com (helix)"
+    },
+    {
+     "v": "no",
+     "date": "2026-12-10",
+     "seen": "unseen",
+     "where": "Atlas Site Picks page, carousel 05 (link to 6g-studio.com) [car:helix]",
+     "note": "links did not open from inside the review page"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-anagram-shuffle",
+   "kind": "demo",
+   "name": "Letters swap places along arcs",
+   "feel": "The same six letters trade seats to spell a different word, lifting over each other as they go.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "own FLIP-style layout · arc paths",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: shuffle",
+    "url": "https://reactbits.dev/text-animations/shuffle"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-anagram-shuffle.js"
+  },
+  {
+   "aliases": [
+    "variable font"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-axis-specimen",
+   "kind": "demo",
+   "name": "Four axes at once on a specimen sheet",
+   "feel": "Weight, optical size, softness and wonk drift independently; the sliders below tell you what the letters are doing.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "variable font (Fraunces) · wght / opsz / SOFT / WONK",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Fraunces variable font specimen (Undercase Type)",
+    "url": "https://fraunces.undercase.xyz/"
+   },
+   "licence": "original code; Fraunces (SIL OFL) via Google Fonts",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-axis-specimen.js"
+  },
+  {
+   "aliases": [
+    "marquee"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-barrel-marquee",
+   "kind": "demo",
+   "name": "Marquee wrapped on a barrel",
+   "feel": "Cards ride a cylinder: they bow away at the edges and fringe with colour when you speed them up.",
+   "element": "cards-galleries",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · cylindrical remap, repeat texture",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: wavy infinite carousels with GLSL",
+    "url": "https://tympanus.net/codrops/2025/11/26/creating-wavy-infinite-carousels-in-react-three-fiber-with-glsl-shaders/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-barrel-marquee.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-bead-curtain",
+   "kind": "demo",
+   "name": "Bead curtain",
+   "feel": "A doorway of beads that parts and clatters back behind you.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · verlet strings",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Verlet strings with neighbour coupling",
+    "url": "https://en.wikipedia.org/wiki/Verlet_integration"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-bead-curtain.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-bracket-hug",
+   "kind": "demo",
+   "name": "Brackets that hug",
+   "feel": "Four corner brackets spring onto whatever you point at.",
+   "element": "cursor-pointer",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "DOM · four corner springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: Target cursor",
+    "url": "https://reactbits.dev/animations/target-cursor"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-bracket-hug.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-broom-letters",
+   "kind": "demo",
+   "name": "Letters swept aside",
+   "feel": "Each letter has weight; push through and they spring home, rattling.",
+   "element": "type-motion",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "DOM · per-letter springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP quickTo springs, repulsion field ours",
+    "url": "https://gsap.com/docs/v3/GSAP/gsap.quickTo()/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-broom-letters.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "family-wallet"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 11s"
+   ],
+   "id": "r4-btn-copied",
+   "kind": "demo",
+   "name": "Copy says Copied for a second",
+   "feel": "The pill re-measures itself for the new word, turns green, and settles back before you forget what it did.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "measured width transition",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 11s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-copied.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 12s"
+   ],
+   "id": "r4-btn-grey-why",
+   "kind": "demo",
+   "name": "The grey button explains itself",
+   "feel": "Press the disabled button and it answers back in words, then wakes the moment the missing step is done.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "state transitions · anchored hint",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 12s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-grey-why.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "things3"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 9s"
+   ],
+   "id": "r4-btn-grow-screen",
+   "kind": "demo",
+   "name": "Button grows into the next screen",
+   "feel": "The terracotta pill swells to fill the phone, radius flattening as it goes, and the page lands on it.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "WAAPI rect morph",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 9s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-grow-screen.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-btn-heart-pop",
+   "kind": "demo",
+   "name": "Heart pop with ring, sparks and a counter roll",
+   "feel": "A press squeezes the heart, release throws a ring and six sparks, and the count rolls up like an odometer.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "WAAPI · SVG · haptic on real taps",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-heart-pop.js"
+  },
+  {
+   "aliases": [
+    "hold to confirm"
+   ],
+   "refs": [
+    "why-zero"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 4s"
+   ],
+   "id": "r4-btn-hold-fill",
+   "kind": "demo",
+   "name": "Hold to confirm, rewinds if you let go",
+   "feel": "The fill follows your thumb and, if you slip, drains back with weight instead of snapping.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "drag",
+   "tech": "rAF progress · CSS transform",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 4s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-hold-fill.js"
+  },
+  {
+   "aliases": [
+    "liquid glass"
+   ],
+   "refs": [
+    "apple-liquid-glass"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 18s"
+   ],
+   "id": "r4-btn-liquid-glass",
+   "kind": "demo",
+   "name": "Glass pill over moving water",
+   "feel": "A blur-and-saturate pill that squeezes under the thumb, swells into a scrubber and picks up whatever is behind it.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "backdrop-filter · spring width",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 18s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\"",
+     "note": "Luggy but the idea is good"
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-liquid-glass.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "things3"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 14s"
+   ],
+   "id": "r4-btn-plus-fan",
+   "kind": "demo",
+   "name": "Plus button fans into three actions",
+   "feel": "The plus turns to a cross while three actions rise on a shallow arc, nearest first, and fold back the other way.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "WAAPI stagger · arc offsets",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 14s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-plus-fan.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 7s"
+   ],
+   "id": "r4-btn-shake-code",
+   "kind": "demo",
+   "name": "Wrong code shakes and flushes red",
+   "feel": "Six boxes lurch sideways, settle with damping, then empty themselves for another go. Try 482913.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "WAAPI damped keyframes",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 7s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-shake-code.js"
+  },
+  {
+   "aliases": [
+    "slide to pay"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 6s"
+   ],
+   "id": "r4-btn-slide-confirm",
+   "kind": "demo",
+   "name": "Slide to pay, with a spring back",
+   "feel": "A grey shimmer invites the drag; let go early and the thumb returns with a little give.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "drag",
+   "tech": "pointer events · own spring",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 6s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-slide-confirm.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "family-wallet"
+   ],
+   "live": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/ at 3s"
+   ],
+   "id": "r4-btn-spinner-check",
+   "kind": "demo",
+   "name": "Button becomes a spinner, then a check",
+   "feel": "The label steps aside, the pill pulls in to a circle, and the result arrives as a drawn tick.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS transitions · SVG stroke draw",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 11 tap buttons at 3s"
+    },
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-btn-spinner-check.js"
+  },
+  {
+   "aliases": [
+    "diorama"
+   ],
+   "refs": [
+    "igloo-inc",
+    "immersive-garden",
+    "daylight-computer",
+    "bruno-simon",
+    "sunseto"
+   ],
+   "live": [],
+   "id": "r4-clay-diorama",
+   "kind": "demo",
+   "name": "Cottage diorama, sun sweeping",
+   "feel": "A matte clay miniature on a plinth; the shadows slowly walk round the cottage.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · shadow maps",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: shadow map",
+    "url": "https://threejs.org/examples/#webgl_shadowmap"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-clay-diorama.js"
+  },
+  {
+   "aliases": [
+    "cloth"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-cloth-banner",
+   "kind": "demo",
+   "name": "Printed cloth banner",
+   "feel": "A silk-screened banner that the wind and your cursor push around.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · 3D verlet cloth",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Verlet cloth (Jakobsen 2001), print texture by us",
+    "url": "https://codepen.io/rudtjd2548/pen/rNrxopK"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-cloth-banner.js"
+  },
+  {
+   "aliases": [
+    "cloth"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-cloth-posters",
+   "kind": "demo",
+   "name": "Posters hanging like cloth",
+   "feel": "Posters hang from a rod; when the row moves, the cloth lags and ripples from the bottom.",
+   "element": "cards-galleries",
+   "family": "depth-3d",
+   "lab_kind": "drag",
+   "tech": "three.js · vertex shader",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: cloth posters",
+    "url": "https://tympanus.net/codrops/2026/11/17/cloth-posters-webgpu/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-cloth-posters.js"
+  },
+  {
+   "aliases": [
+    "clothesline"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-clothesline-prints",
+   "kind": "demo",
+   "name": "Prints on a line",
+   "feel": "Brush past them and each print swings on its own pin.",
+   "element": "cards-galleries",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · coupled pendulums",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Pendulum model (Wikipedia: Pendulum)",
+    "url": "https://en.wikipedia.org/wiki/Pendulum"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-clothesline-prints.js"
+  },
+  {
+   "aliases": [
+    "command palette"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-cmdk-grow",
+   "kind": "demo",
+   "name": "Command palette grows out of its trigger",
+   "feel": "The search pill swells into a list, rows arrive one after another, and a highlight glides between them.",
+   "element": "navigation-web",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS size morph · gliding highlight",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Raycast / Linear command menu pattern",
+    "url": "https://linear.app/method"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-cmdk-grow.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-coin-flick",
+   "kind": "demo",
+   "name": "Coin flick",
+   "feel": "Flick up to toss; it spins, bounces twice and picks a side.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · projected rigid spin",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP Physics2DPlugin demo idea; own spin model",
+    "url": "https://gsap.com/docs/v3/Plugins/Physics2DPlugin/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-coin-flick.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-context-origin",
+   "kind": "demo",
+   "name": "Context menu that opens from your thumb",
+   "feel": "The photo lifts, the rest softens, and the menu scales up from exactly where you pressed, not from its middle.",
+   "element": "sheets-modals",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "transform-origin from touch point",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "iOS context menu (UIContextMenuInteraction) behaviour",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-context-origin.js"
+  },
+  {
+   "aliases": [
+    "marquee"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-curved-loop-drag",
+   "kind": "demo",
+   "name": "Looping text on an elastic curve",
+   "feel": "A line of type loops along a string you can pull; it rings back to a calm bend.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "drag",
+   "tech": "SVG textPath · spring control point",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: curved loop",
+    "url": "https://reactbits.dev/text-animations/curved-loop"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-curved-loop-drag.js"
+  },
+  {
+   "aliases": [
+    "curved wall",
+    "concave wall"
+   ],
+   "refs": [
+    "outpace-studios"
+   ],
+   "live": [],
+   "id": "r4-curved-shop-wall",
+   "kind": "demo",
+   "name": "Product wall curving round you",
+   "feel": "Three rows of ceramics bend around a cylinder; the rows drift at different speeds.",
+   "element": "cards-galleries",
+   "family": "depth-3d",
+   "lab_kind": "drag",
+   "tech": "three.js · cylinder layout",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: a 3D product grid in react-three-fiber",
+    "url": "https://tympanus.net/codrops/2026/02/24/from-flat-to-spatial-creating-a-3d-product-grid-with-react-three-fiber/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "code": "../techniques/recipes/galleries/curved-wall.js",
+   "status": "good",
+   "demo": "demos/depth-3d/r4-curved-shop-wall.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-deck-unfold",
+   "kind": "demo",
+   "name": "A deck that unfolds along an arc",
+   "feel": "Five prints leave the pile on separate curves for x and y, turning to follow the line as they settle.",
+   "element": "cards-galleries",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "GSAP · split x/y eases",
+   "libs": [
+    "gsap"
+   ],
+   "gl": false,
+   "source": {
+    "label": "Codrops: thumbnail stack to strip (motion path idea)",
+    "url": "https://tympanus.net/codrops/"
+   },
+   "licence": "original code; GSAP standard licence (free)",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-deck-unfold.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "the-line"
+   ],
+   "live": [],
+   "id": "r4-depth-layers",
+   "kind": "demo",
+   "name": "Extruded word with parallax depth",
+   "feel": "Thirty thin layers behind one face; as the view drifts, the word reveals its thickness.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "pointer",
+   "tech": "stacked DOM layers · shifted by pointer",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: depth text",
+    "url": "https://reactbits.dev/text-animations/depth-text"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-depth-layers.js"
+  },
+  {
+   "aliases": [
+    "grid to list"
+   ],
+   "refs": [
+    "things3"
+   ],
+   "live": [],
+   "id": "r4-flip-grid-list",
+   "kind": "demo",
+   "name": "Grid to list, every cell travels",
+   "feel": "Photos slide to their row positions while the captions step aside and return, so nothing blinks.",
+   "element": "transitions",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "GSAP Flip · nested",
+   "libs": [
+    "Flip"
+   ],
+   "gl": false,
+   "source": {
+    "label": "GSAP Flip docs and demos (greensock.com/flip)",
+    "url": "https://gsap.com/docs/v3/Plugins/Flip/"
+   },
+   "licence": "original code; GSAP standard licence (free)",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-flip-grid-list.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-focus-pull-load",
+   "kind": "demo",
+   "name": "Focus pull on a product card",
+   "feel": "The card arrives out of focus, hunts past sharp once, and settles.",
+   "element": "states-empty-404-loaders",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · disc blur with bokeh",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "GSAP ScrollTrigger blur-to-sharp reveals",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-focus-pull-load.js"
+  },
+  {
+   "aliases": [
+    "dock"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-gauss-dock",
+   "kind": "demo",
+   "name": "Gaussian dock",
+   "feel": "Icons swell with a proper bell curve; neighbours make room.",
+   "element": "navigation-web",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "DOM · springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP demo: macOS dock effect",
+    "url": "https://demos.gsap.com/demo/macos-dock-effect"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-gauss-dock.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "meridian-calibre",
+    "animejs"
+   ],
+   "live": [],
+   "id": "r4-gear-train",
+   "kind": "demo",
+   "name": "Matte gear train that really meshes",
+   "feel": "Five gears of different sizes turn at their true ratios, teeth fitting, shadows on the plate.",
+   "element": "steps-how-it-works",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "three.js · extruded shapes",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Orrery and gear trains (mechanism reference)",
+    "url": "https://en.wikipedia.org/wiki/Orrery"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-gear-train.js"
+  },
+  {
+   "aliases": [
+    "refraction"
+   ],
+   "refs": [
+    "active-theory"
+   ],
+   "live": [],
+   "id": "r4-glass-card-refract",
+   "kind": "demo",
+   "name": "Glass card over an article",
+   "feel": "A pane of glass drifts across the text and bends every line it passes over.",
+   "element": "backgrounds",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · canvas texture",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Fluid Glass",
+    "url": "https://reactbits.dev/components/fluid-glass"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-glass-card-refract.js"
+  },
+  {
+   "aliases": [
+    "refraction"
+   ],
+   "refs": [
+    "active-theory"
+   ],
+   "live": [],
+   "id": "r4-glass-rod-type",
+   "kind": "demo",
+   "name": "Glass rod over a wordmark",
+   "feel": "Letters flip and stretch as a bar of cast glass slides across them.",
+   "element": "type-motion",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · transmission",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: warping 3D text inside a glass torus",
+    "url": "https://tympanus.net/codrops/2025/03/13/warping-3d-text-inside-a-glass-torus/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-glass-rod-type.js"
+  },
+  {
+   "aliases": [
+    "liquid glass"
+   ],
+   "refs": [
+    "apple-liquid-glass",
+    "apple-visionos"
+   ],
+   "live": [],
+   "id": "r4-glass-tab-thumb",
+   "kind": "demo",
+   "name": "Glass thumb on a segmented control",
+   "feel": "A lens of glass slides between tabs, stretching as it moves and magnifying the label under it.",
+   "element": "toggles-segmented",
+   "family": "shader-elements",
+   "lab_kind": "tap",
+   "tech": "WebGL shader · spring-driven lens",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Glass Surface",
+    "url": "https://reactbits.dev/components/glass-surface"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\"",
+     "note": "But I preffer the IOS native way. Their liqud glass should be the best referebce overall"
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-glass-tab-thumb.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "family-wallet"
+   ],
+   "live": [],
+   "id": "r4-icon-morph",
+   "kind": "demo",
+   "name": "Icons that reshape rather than swap",
+   "feel": "Every icon is the same three strokes; a tap slides their ends to new places, so a menu becomes a tick without a cut.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "own stroke interpolation · SVG",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Animated icon morphs (Lottie-style hamburger/play/check families)",
+    "url": "https://lottiefiles.com/featured"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-icon-morph.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-ink-bleed-article",
+   "kind": "demo",
+   "name": "Ink bleeding into an article photo",
+   "feel": "Dark ink creeps through paper fibres, pools at its edge, then the colour comes up behind it.",
+   "element": "backgrounds",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · warped arrival-time field",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: stylized water effects (watercolour mechanics)",
+    "url": "https://tympanus.net/codrops/2025/03/04/creating-stylized-water-effects-with-react-three-fiber/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-ink-bleed-article.js"
+  },
+  {
+   "aliases": [
+    "dynamic island"
+   ],
+   "refs": [
+    "family-wallet",
+    "flighty",
+    "dynamic-island"
+   ],
+   "live": [],
+   "id": "r4-island-states",
+   "kind": "demo",
+   "name": "Island that changes shape per state",
+   "feel": "One black capsule grows from idle to timer, call and music; old contents blur out as new ones focus in.",
+   "element": "states-empty-404-loaders",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS size morph · blur cross-resolve",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Apple Dynamic Island (iPhone 14 Pro) interaction pattern",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-island-states.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-jelly-slab",
+   "kind": "demo",
+   "name": "Jelly slab",
+   "feel": "A lime jelly on a plate: poke it, drag it, watch it settle.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · soft-body verlet",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Soft-body verlet (Jakobsen 2001)",
+    "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-jelly-slab.js"
+  },
+  {
+   "aliases": [
+    "karaoke"
+   ],
+   "refs": [
+    "apple-music-lyrics"
+   ],
+   "live": [],
+   "id": "r4-karaoke-caption",
+   "kind": "demo",
+   "name": "Karaoke caption with a gliding pill",
+   "feel": "Words arrive in time and a cream pill glides from one to the next, resizing to fit each.",
+   "element": "type-motion",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "measured spans · CSS transform",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 10 laws of the universe, app edition",
+    "url": "https://www.instagram.com/reel/Dglj1ZKuoqe/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-karaoke-caption.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-lanyard-tag",
+   "kind": "demo",
+   "name": "Lanyard pass",
+   "feel": "A visitor pass swings on its strap; grab it and let go.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · verlet rope",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Verlet lanyard (React Bits Lanyard, 2D reading)",
+    "url": "https://reactbits.dev/components/lanyard"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-lanyard-tag.js"
+  },
+  {
+   "aliases": [
+    "magnetic button"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-magnet-buttons",
+   "kind": "demo",
+   "name": "Magnetic buttons",
+   "feel": "Buttons lean toward your finger and their labels lean further.",
+   "element": "buttons-controls",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "DOM · springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP demo: magnetic button, overwrite modes",
+    "url": "https://demos.gsap.com/demo/magnetic-button-overwrite-modes"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-magnet-buttons.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-marker-notes",
+   "kind": "demo",
+   "name": "Marker circle and underline on keywords",
+   "feel": "A felt-tip loops the key word and underlines the phrase, strokes wobbling like a real hand.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "SVG paths · dash-offset draw · jittered ellipse",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP DrawSVG docs (technique done with dasharray)",
+    "url": "https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-marker-notes.js"
+  },
+  {
+   "aliases": [
+    "marquee"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-marquee-path",
+   "kind": "demo",
+   "name": "Marquee on a curve that reads your scroll",
+   "feel": "Two lines ride an S-curve; scroll one way and they speed and lean, scroll back and they reverse.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "scroll",
+   "tech": "SVG textPath · velocity skew",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: infinite marquee along an SVG path",
+    "url": "https://tympanus.net/codrops/2025/06/17/building-an-infinite-marquee-along-an-svg-path-with-react-motion/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-marquee-path.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "family-wallet",
+    "dynamic-island"
+   ],
+   "live": [],
+   "id": "r4-morph-surface",
+   "kind": "demo",
+   "name": "One surface: button, then input, then menu",
+   "feel": "A single cream pill reshapes itself for each job, keeping its bottom edge planted so it grows toward you.",
+   "element": "buttons-controls",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS size morph · layered contents",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Rauno Freiberg: morphing surface prototypes",
+    "url": "https://rauno.me/craft"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-morph-surface.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-node-cables",
+   "kind": "demo",
+   "name": "Slack cables",
+   "feel": "Drag a node and its cables swing and sag like real leads.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · verlet cables",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Catenary sag (Wikipedia) · node-editor UI",
+    "url": "https://en.wikipedia.org/wiki/Catenary"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-node-cables.js"
+  },
+  {
+   "aliases": [
+    "odometer",
+    "rolling digits"
+   ],
+   "refs": [
+    "animejs"
+   ],
+   "live": [],
+   "id": "r4-odometer",
+   "kind": "demo",
+   "name": "Odometer for numbers that mean something",
+   "feel": "Digits roll down masked columns with the carry cascading; three real distances take turns.",
+   "element": "numbers-data",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "masked digit strips · springs with staggered carry",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: count up",
+    "url": "https://reactbits.dev/text-animations/count-up"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-odometer.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-overprint-letters",
+   "kind": "demo",
+   "name": "Two-ink halftone inside the letters",
+   "feel": "Misregistered yellow and red dots drift across a heavy word, like a riso print breathing.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "Canvas 2D · dot screens · text as a mask",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: masked heading (print texture instead of gradient)",
+    "url": "https://reactbits.dev/text-animations/masked-heading"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-overprint-letters.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "immersive-garden"
+   ],
+   "live": [],
+   "id": "r4-papercut-ridges",
+   "kind": "demo",
+   "name": "Papercut ridges with real shadows",
+   "feel": "Six sheets of cut paper stand a finger apart; a low light drifts and the shadows between them lengthen.",
+   "element": "backgrounds",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · extruded shapes · shadows",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: shadow map (papercut layering)",
+    "url": "https://threejs.org/examples/#webgl_shadowmap"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-papercut-ridges.js"
+  },
+  {
+   "aliases": [
+    "particle text"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-particle-hold",
+   "kind": "demo",
+   "name": "Particle word that assembles and holds",
+   "feel": "Embers drift into a word, breathe in place, and shy away from the pointer.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · sampled glyph pixels · springs + noise",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: particle text",
+    "url": "https://reactbits.dev/text-animations/particle-text"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-particle-hold.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-peg-field",
+   "kind": "demo",
+   "name": "Field of pegs that rise and turn",
+   "feel": "A quiet grid of matte pegs lifts and twists where the cursor passes, each a beat late.",
+   "element": "backgrounds",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · InstancedMesh",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: rendering many objects with instances",
+    "url": "https://tympanus.net/codrops/2025/07/10/three-js-instances-rendering-multiple-objects-simultaneously/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-peg-field.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-quality-meter",
+   "kind": "demo",
+   "name": "Confusing to polished, one screen",
+   "feel": "One hotel page tidied in five steps; the score climbs as clutter drops out, buttons agree and one accent is left.",
+   "element": "states-empty-404-loaders",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS state variables · transitions",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 10 laws of the universe, app edition",
+    "url": "https://www.instagram.com/reel/Dglj1ZKuoqe/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\"",
+     "note": "Why is this j cluded here?"
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-quality-meter.js"
+  },
+  {
+   "aliases": [
+    "rack focus"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-rack-focus",
+   "kind": "demo",
+   "name": "Rack focus across four layers",
+   "feel": "Focus pulls from a far window to a print, a card, then a leaf in the foreground.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "CSS 3D · blur by depth",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Depth-of-field and rack-focus technique (film)",
+    "url": "https://en.wikipedia.org/wiki/Rack_focus"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-rack-focus.js"
+  },
+  {
+   "aliases": [
+    "rack focus"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-rack-focus-frame",
+   "kind": "demo",
+   "name": "Rack focus with a springing frame",
+   "feel": "One word is sharp at a time; a bracket swims between them and resizes to fit.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "DOM rects · spring on x, y, w, h",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: true focus",
+    "url": "https://reactbits.dev/text-animations/true-focus"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-rack-focus-frame.js"
+  },
+  {
+   "aliases": [
+    "rack focus"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-rack-focus-scroll",
+   "kind": "demo",
+   "name": "Rack focus through a landscape",
+   "feel": "Scroll and the focus plane walks from the reeds to the far ridge; everything else melts into bokeh.",
+   "element": "scroll-and-pointer-effects",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · depth-of-field gather",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "three.js postprocessing DOF example",
+    "url": "https://threejs.org/examples/#webgl_postprocessing_dof2"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-rack-focus-scroll.js"
+  },
+  {
+   "aliases": [
+    "text ring"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-ring-scroll",
+   "kind": "demo",
+   "name": "Type on a ring that spins with scroll",
+   "feel": "A sentence wraps a tilted ring; scroll turns it faster, and the far side reads backwards in the dim.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D ring · scroll velocity",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: on-scroll 3D circle text (three.js)",
+    "url": "https://tympanus.net/codrops/2025/02/03/building-an-on-scroll-3d-circle-text-animation-with-three-js-and-shaders/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-ring-scroll.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-room-scan",
+   "kind": "demo",
+   "name": "A room revealed by a laser scan",
+   "feel": "A scanner ticks outward; the room appears as points, hot at the front, cooling behind.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · Points · shader",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: dynamic points",
+    "url": "https://threejs.org/examples/#webgl_points_dynamic"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-room-scan.js"
+  },
+  {
+   "aliases": [
+    "drum"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-scroll-drum",
+   "kind": "demo",
+   "name": "Departures on a rotating drum",
+   "feel": "A column of place names rolls past a fixed reading line like a mechanical board.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D · scroll-driven rotation",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: 3D scroll-driven text animations",
+    "url": "https://tympanus.net/codrops/2025/11/04/creating-3d-scroll-driven-text-animations-with-css-and-gsap/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-scroll-drum.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "apple-music-lyrics"
+   ],
+   "live": [],
+   "id": "r4-scroll-handoff",
+   "kind": "demo",
+   "name": "Phrases handed off with rack focus",
+   "feel": "Each phrase arrives fast and settles slow, then leaves out of focus as the next one resolves.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "scroll",
+   "tech": "GSAP ScrollTrigger · asymmetric eases",
+   "libs": [
+    "ScrollTrigger"
+   ],
+   "gl": false,
+   "source": {
+    "label": "Codrops: kinetic typography with GSAP",
+    "url": "https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/"
+   },
+   "licence": "original code; GSAP standard licence (free)",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-scroll-handoff.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "apple-music-lyrics"
+   ],
+   "live": [],
+   "id": "r4-scroll-reading-line",
+   "kind": "demo",
+   "name": "Reading line with blur falloff",
+   "feel": "Words sharpen as your eye reaches them; the unread text waits out of focus.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "scroll",
+   "tech": "scroll position · per-word opacity + blur",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: scroll reveal",
+    "url": "https://reactbits.dev/text-animations/scroll-reveal"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-scroll-reading-line.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-scroll-roller-bend",
+   "kind": "demo",
+   "name": "Page wraps onto a roller as you scroll",
+   "feel": "The article bows around a cylinder in proportion to scroll speed, then lies flat again.",
+   "element": "scroll-and-pointer-effects",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · cylindrical remap",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: scroll-reactive WebGL text and images",
+    "url": "https://tympanus.net/codrops/2025/06/05/how-to-create-responsive-and-seo-friendly-webgl-text/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-scroll-roller-bend.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-sdf-morph",
+   "kind": "demo",
+   "name": "Word turns into another word",
+   "feel": "Ebb pours into Flow: the outlines blend as one continuous shape instead of dissolving.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "Canvas 2D · signed distance fields blended per pixel",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "MorphSVG docs (goal); done here with SDF interpolation",
+    "url": "https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-sdf-morph.js"
+  },
+  {
+   "aliases": [
+    "shared element"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-shared-expand",
+   "kind": "demo",
+   "name": "Photo expands to the whole frame",
+   "feel": "The tapped tile grows from where it sits, corners easing out, and folds back into the same slot.",
+   "element": "transitions",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "GSAP Flip · class swap",
+   "libs": [
+    "Flip"
+   ],
+   "gl": false,
+   "source": {
+    "label": "GSAP Flip docs: fullscreen gallery pattern",
+    "url": "https://gsap.com/docs/v3/Plugins/Flip/"
+   },
+   "licence": "original code; GSAP standard licence (free)",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-shared-expand.js"
+  },
+  {
+   "aliases": [
+    "bottom sheet"
+   ],
+   "refs": [
+    "family-wallet",
+    "vaul-drawer"
+   ],
+   "live": [],
+   "id": "r4-sheet-drag",
+   "kind": "demo",
+   "name": "Sheet that lands where your flick was heading",
+   "feel": "Drag the handle and let go: it projects your speed forward and settles on the nearest stop, the page behind easing back.",
+   "element": "sheets-modals",
+   "family": "micro-interactions",
+   "lab_kind": "drag",
+   "tech": "pointer velocity · own spring",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Apple Maps / Material bottom sheet detents; velocity projection after Apple's WWDC18 'Designing Fluid Interfaces'",
+    "url": "https://developer.apple.com/videos/play/wwdc2018/803/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-sheet-drag.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "the-line"
+   ],
+   "live": [],
+   "id": "r4-sheet-push-transition",
+   "kind": "demo",
+   "name": "Screen push with motion blur",
+   "feel": "A detail screen rises over the list; both smear along the move and snap clean.",
+   "element": "transitions",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · two screens as textures",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "three.js postprocessing transition example",
+    "url": "https://threejs.org/examples/#webgl_postprocessing_transition"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-sheet-push-transition.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-slingshot-gong",
+   "kind": "demo",
+   "name": "Slingshot and gong",
+   "feel": "Draw the band back, see the arc, let go; the gong swings when hit.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · band spring, projectile, pendulum",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Bend, aim, fling (Eiffel Tower catapult, 2026)",
+    "url": "https://tympanus.net/codrops/2026/09/01/bend-aim-fling-turning-the-eiffel-tower-into-a-catapult-with-three-js/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-slingshot-gong.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-split-mask-lines",
+   "kind": "demo",
+   "name": "Line mask reveal, descender-safe",
+   "feel": "Lines rise out of a clean cut and leave upward; resize and it re-sets itself.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "GSAP SplitText (autoSplit) · overflow masks",
+   "libs": [
+    "SplitText"
+   ],
+   "gl": false,
+   "source": {
+    "label": "Motion: split text mask",
+    "url": "https://motion.dev/examples/js-split-text-mask"
+   },
+   "licence": "original code; GSAP standard licence (free)",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-split-mask-lines.js"
+  },
+  {
+   "aliases": [
+    "loupe"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-square-lens-specsheet",
+   "kind": "demo",
+   "name": "Square loupe over a spec sheet",
+   "feel": "A hard-edged loupe magnifies the fine print and shows the engineer's markup hidden under it.",
+   "element": "cursor-pointer",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · two textures, chromatic loupe",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: mouse-following square lens",
+    "url": "https://tympanus.net/codrops/2026/08/25/building-a-mouse-following-square-lens-effect-with-three-js-and-glsl/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-square-lens-specsheet.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-squash-drop",
+   "kind": "demo",
+   "name": "Squash-and-stretch letter drop",
+   "feel": "Each letter stretches as it falls, flattens on the landing and settles; small, not cartoonish.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "analytic bounce · velocity-driven scale",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP CustomEase docs (squash curves)",
+    "url": "https://gsap.com/docs/v3/Eases/CustomEase/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-squash-drop.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "vaul-drawer"
+   ],
+   "live": [],
+   "id": "r4-stack-nav",
+   "kind": "demo",
+   "name": "Push and pop with a parallax underlay",
+   "feel": "The new screen slides in over a list that drifts back and dims; drag it away and it follows your finger.",
+   "element": "transitions",
+   "family": "micro-interactions",
+   "lab_kind": "drag",
+   "tech": "own spring · pointer drag",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "iOS navigation controller transition (UINavigationController)",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-bars"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-stack-nav.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "animejs"
+   ],
+   "live": [],
+   "id": "r4-stepper-draw",
+   "kind": "demo",
+   "name": "Stepper whose line draws itself",
+   "feel": "The connector fills left to right, the node fills, the tick is drawn, then the step's card slides in behind it.",
+   "element": "steps-how-it-works",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS transforms · stroke-dash tick",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Checkout stepper pattern (Stripe, Linear onboarding)",
+    "url": "https://stripe.com/docs/payments/checkout"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-stepper-draw.js"
+  },
+  {
+   "aliases": [
+    "sticker peel"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-sticker-peel",
+   "kind": "demo",
+   "name": "Sticker peel",
+   "feel": "A die-cut sticker lifts at the corner and folds over with a curl.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · fold reflection",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: Sticker peel",
+    "url": "https://reactbits.dev/animations/sticker-peel"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-sticker-peel.js"
+  },
+  {
+   "aliases": [
+    "sticker peel"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-sticker-peel-glsl",
+   "kind": "demo",
+   "name": "Sticker peeling off a laptop lid",
+   "feel": "Drag the corner toward the middle and the vinyl rolls back over itself, showing its backing.",
+   "element": "scroll-and-pointer-effects",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · cylinder peel, front and back faces",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Page-curl and peel shaders (technique)",
+    "url": "https://en.wikipedia.org/wiki/Page_curl"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-sticker-peel-glsl.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-stretchy-tabs",
+   "kind": "demo",
+   "name": "Stretchy tab indicator",
+   "feel": "The leading edge races ahead and the trailing edge catches up.",
+   "element": "toggles-segmented",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "DOM · two-edge springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Squash-and-stretch selection pill (Disney principle), UI pattern ours",
+    "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-stretchy-tabs.js"
+  },
+  {
+   "aliases": [
+    "liquid glass"
+   ],
+   "refs": [
+    "apple-liquid-glass"
+   ],
+   "live": [],
+   "id": "r4-tab-liquid",
+   "kind": "demo",
+   "name": "Tab pill that stretches between tabs",
+   "feel": "The leading edge leaves first, the trailing edge follows a beat later, and the label inside inverts as the pill passes.",
+   "element": "tab-bar",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "two-edge springs · duplicated label mask",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Common iOS tab indicator pattern; stretch treatment after Rauno's and Emil Kowalski's tab demos",
+    "url": "https://emilkowal.ski/ui"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\"",
+     "note": "Yes, not bad, simillat to what ios native apps already do"
+    }
+   ],
+   "status": "good",
+   "demo": "demos/micro-interactions/r4-tab-liquid.js"
+  },
+  {
+   "aliases": [
+    "card deck",
+    "swipe deck"
+   ],
+   "refs": [
+    "things3"
+   ],
+   "live": [],
+   "id": "r4-throw-stack",
+   "kind": "demo",
+   "name": "Throwable card stack",
+   "feel": "Flick the top card away with real momentum; the next one settles in.",
+   "element": "cards-galleries",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "DOM · velocity throw, springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Fling physics, card stack UI ours",
+    "url": "https://gsap.com/docs/v3/Plugins/InertiaPlugin/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-throw-stack.js"
+  },
+  {
+   "aliases": [
+    "turntable"
+   ],
+   "refs": [
+    "oryzo",
+    "meridian-calibre"
+   ],
+   "live": [],
+   "id": "r4-tin-turntable",
+   "kind": "demo",
+   "name": "Coffee tin on a turntable",
+   "feel": "A matte tin with a printed label turns slowly on a pedestal; drag to spin it faster.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "drag",
+   "tech": "three.js · canvas label",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: shadow maps and lathe geometry",
+    "url": "https://threejs.org/examples/#webgl_shadowmap"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/depth-3d/r4-tin-turntable.js"
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "shopify-renaissance"
+   ],
+   "live": [],
+   "id": "r4-torn-sheet-transition",
+   "kind": "demo",
+   "name": "Paper sheet torn away to the next page",
+   "feel": "A kraft sheet rips along a ragged line, both halves slide off and a poster is underneath.",
+   "element": "transitions",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · noise tear edge, two layers",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: dissolve effect with shaders",
+    "url": "https://tympanus.net/codrops/2025/02/17/implementing-a-dissolve-effect-with-shaders-and-particles-in-three-js/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-torn-sheet-transition.js"
+  },
+  {
+   "aliases": [
+    "loupe"
+   ],
+   "refs": [
+    "why-zero"
+   ],
+   "live": [],
+   "id": "r4-trailing-loupe",
+   "kind": "demo",
+   "name": "Trailing loupe",
+   "feel": "A magnifier on a handle: your hand leads and the glass drags behind.",
+   "element": "cursor-pointer",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · two-point verlet, magnifier",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Lens-on-a-handle, verlet link ours",
+    "url": "https://en.wikipedia.org/wiki/Verlet_integration"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/cursor-physics/r4-trailing-loupe.js"
+  },
+  {
+   "aliases": [
+    "speed smear",
+    "variable font"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-velocity-stretch",
+   "kind": "demo",
+   "name": "Type stretches with scroll speed",
+   "feel": "A fast flick pulls the names tall and thin; they settle back as you slow down.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "scroll",
+   "tech": "scroll velocity · scaleY + tracking",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP ScrollTrigger docs (velocity)",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-velocity-stretch.js"
+  },
+  {
+   "aliases": [
+    "text ring"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-word-ring-ticker",
+   "kind": "demo",
+   "name": "Rolling word ticker on a 3D ring",
+   "feel": "The service word ticks over on a barrel that overshoots and settles; you can spin it yourself.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "drag",
+   "tech": "CSS 3D ring · spring · drag",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP Observer docs",
+    "url": "https://gsap.com/docs/v3/Plugins/Observer/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/kinetic-type/r4-word-ring-ticker.js"
+  },
+  {
+   "aliases": [
+    "reveal under the cursor"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-xray-blueprint",
+   "kind": "demo",
+   "name": "Pointer trail reveals the blueprint",
+   "feel": "Move across the product shot and the drawing of its insides is left behind, fading as the trail does.",
+   "element": "scroll-and-pointer-effects",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · 2D trail mask",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: dual-scene fluid X-ray reveal",
+    "url": "https://tympanus.net/codrops/2026/03/23/building-a-dual-scene-fluid-x-ray-reveal-effect-in-three-js/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\"",
+     "note": "Buggy"
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-xray-blueprint.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-zoom-through-grid",
+   "kind": "demo",
+   "name": "Zoom through an app grid into a screen",
+   "feel": "The grid rushes past with radial streaks until one tile becomes the whole next screen.",
+   "element": "transitions",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · radial zoom blur between two textures",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "three.js postprocessing transition example",
+    "url": "https://threejs.org/examples/#webgl_postprocessing_transition"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "good",
+   "demo": "demos/shader-elements/r4-zoom-through-grid.js"
+  },
+  {
+   "aliases": [
+    "shared element"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "showcase-continuity",
+   "kind": "showcase",
+   "name": "Nothing teleports (Things 3, Vaul)",
+   "element": "transitions",
+   "code": "../techniques/showcase/demos/13-continuity.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "showcase-control-state",
+   "kind": "showcase",
+   "name": "A control explains its state (Family wallet, Things 3)",
+   "element": "buttons-controls",
+   "code": "../techniques/showcase/demos/11-control-state.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "liquid glass"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "showcase-glass",
+   "kind": "showcase",
+   "name": "Material that behaves like glass (Apple Liquid Glass)",
+   "element": "backgrounds",
+   "code": "../techniques/showcase/demos/12-glass.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "showcase-live-status",
+   "kind": "showcase",
+   "name": "Live status on the control (Flighty, Live Activities)",
+   "element": "states-empty-404-loaders",
+   "code": "../techniques/showcase/demos/14-live-status.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "showcase-many-moods",
+   "kind": "showcase",
+   "name": "One product, many moods (Apple iMac, Oryzo)",
+   "element": "hero",
+   "code": "../techniques/showcase/demos/22-many-moods.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "bottom sheet"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "showcase-sheets",
+   "kind": "showcase",
+   "name": "Sheets that keep their place (Vaul, iOS sheets)",
+   "element": "sheets-modals",
+   "code": "../techniques/showcase/demos/15-sheets.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "product on scroll"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "showcase-taken-apart",
+   "kind": "showcase",
+   "name": "Object taken apart by the scroll (Meridian, AirPods Pro)",
+   "element": "scroll-and-pointer-effects",
+   "code": "../techniques/showcase/demos/21-taken-apart.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "showcase-type-object",
+   "kind": "showcase",
+   "name": "Type set like an object (Active Theory, The Line)",
+   "element": "type-motion",
+   "code": "../techniques/showcase/demos/23-type-object.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "orbit"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "showcase-work-in-orbit",
+   "kind": "showcase",
+   "name": "Work in orbit (6G Studio, Phantom Land)",
+   "element": "cards-galleries",
+   "code": "../techniques/showcase/demos/24-work-in-orbit.js",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "orbit"
+   ],
+   "refs": [],
+   "live": [
+    "https://activetheory.net/"
+   ],
+   "id": "active-theory",
+   "kind": "ref",
+   "name": "Active Theory: glass spine, projects in orbit",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)",
+     "note": "Should be careful, because this particular example is poorly optimised and not all laptops handle it well."
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://animejs.com/"
+   ],
+   "id": "animejs",
+   "kind": "ref",
+   "name": "Anime.js: a mechanical engine as the homepage",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "product on scroll"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.apple.com/airpods-pro/"
+   ],
+   "id": "apple-airpods-pro",
+   "kind": "ref",
+   "name": "Apple AirPods Pro 3 page",
+   "element": "scroll-and-pointer-effects",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.apple.com/imac/"
+   ],
+   "id": "apple-imac",
+   "kind": "ref",
+   "name": "Apple iMac: seven colours, one product",
+   "element": "toggles-segmented",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "liquid glass"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+   ],
+   "id": "apple-liquid-glass",
+   "kind": "ref",
+   "name": "Apple Liquid Glass (iOS 26 onward)",
+   "element": "tab-bar",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "karaoke"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.apple.com/apple-music/"
+   ],
+   "id": "apple-music-lyrics",
+   "kind": "ref",
+   "name": "Apple Music: time-synced lyrics",
+   "element": "type-motion",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.apple.com/apple-vision-pro/"
+   ],
+   "id": "apple-visionos",
+   "kind": "ref",
+   "name": "visionOS: glass windows in your room",
+   "element": "sheets-modals",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://bruno-simon.com/"
+   ],
+   "id": "bruno-simon",
+   "kind": "ref",
+   "name": "Bruno Simon: drive a toy car through the portfolio",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://daylightcomputer.com/"
+   ],
+   "id": "daylight-computer",
+   "kind": "ref",
+   "name": "Daylight: a page lit by sunlight",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "dynamic island"
+   ],
+   "refs": [],
+   "live": [
+    "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+   ],
+   "id": "dynamic-island",
+   "kind": "ref",
+   "name": "Dynamic Island and Live Activities",
+   "element": "states-empty-404-loaders",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.era-residence.com/"
+   ],
+   "id": "era-residence",
+   "kind": "ref",
+   "name": "ERA Residence: editorial real-estate story",
+   "element": "scroll-and-pointer-effects",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://benji.org/family-values"
+   ],
+   "id": "family-wallet",
+   "kind": "ref",
+   "name": "Family (iOS wallet): fly, don't teleport",
+   "element": "transitions",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://flighty.com/"
+   ],
+   "id": "flighty",
+   "kind": "ref",
+   "name": "Flighty: flight state you read at a glance",
+   "element": "numbers-data",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.getty.edu/tracingart/"
+   ],
+   "id": "getty-tracing-art",
+   "kind": "ref",
+   "name": "Getty: Tracing Art, a painting's life on a timeline",
+   "element": "scroll-and-pointer-effects",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.igloo.inc/"
+   ],
+   "id": "igloo-inc",
+   "kind": "ref",
+   "name": "Igloo Inc: dust hologram landing",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://immersive-g.com/"
+   ],
+   "id": "immersive-garden",
+   "kind": "ref",
+   "name": "Immersive Garden: plaster relief home",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://mechacorp.ai/"
+   ],
+   "id": "mecha-corp",
+   "kind": "ref",
+   "name": "Mecha Corporation: isometric robot street",
+   "element": "navigation-web",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "product on scroll"
+   ],
+   "refs": [],
+   "live": [
+    "https://meridian-mu-brown.vercel.app/"
+   ],
+   "id": "meridian-calibre",
+   "kind": "ref",
+   "name": "Meridian Calibre 01: a watch taken apart by the scroll",
+   "element": "scroll-and-pointer-effects",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "product on scroll"
+   ],
+   "refs": [],
+   "live": [
+    "https://oryzo.ai/"
+   ],
+   "id": "oryzo",
+   "kind": "ref",
+   "name": "Oryzo AI: a cork coaster sold like a launch",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)",
+     "note": "exterme;y well deisgned, there is a lot we can learn from"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://pear.no/"
+   ],
+   "id": "pear",
+   "kind": "ref",
+   "name": "Pear: a classical-painting world for an SEO agency",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://ponpon-mania.com/"
+   ],
+   "id": "ponpon-mania",
+   "kind": "ref",
+   "name": "Ponpon Mania: an interactive comic as a homepage",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://topography.webflow.io/"
+   ],
+   "id": "ridgeline",
+   "kind": "ref",
+   "name": "Ridgeline: real terrain, built by Claude through the Webflow MCP",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.shopify.com/editions/winter2026"
+   ],
+   "id": "shopify-renaissance",
+   "kind": "ref",
+   "name": "Shopify Editions Winter '26: The Renaissance Edition",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://sunset.mengto.here.now/"
+   ],
+   "id": "sunseto",
+   "kind": "ref",
+   "name": "Sunseto: keep today's sun for tonight (Meng To, Claude-built)",
+   "element": "onboarding",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://terminal-industries.com/"
+   ],
+   "id": "terminal-industries",
+   "kind": "ref",
+   "name": "Terminal Industries: a movie-trailer homepage for yard software",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://thelinestudio.com/"
+   ],
+   "id": "the-line",
+   "kind": "ref",
+   "name": "The Line: wordmark as the stage",
+   "element": "hero",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://culturedcode.com/things/"
+   ],
+   "id": "things3",
+   "kind": "ref",
+   "name": "Things 3: the Magic Plus button",
+   "element": "buttons-controls",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "bottom sheet"
+   ],
+   "refs": [],
+   "live": [
+    "https://vaul.emilkowal.ski/"
+   ],
+   "id": "vaul-drawer",
+   "kind": "ref",
+   "name": "Vaul: a drawer that behaves like iOS",
+   "element": "sheets-modals",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)",
+     "note": "not sure if it is needd for pc, but for phones - nice"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "refraction",
+    "ice shard"
+   ],
+   "refs": [],
+   "live": [
+    "https://why.zero.university/"
+   ],
+   "id": "why-zero",
+   "kind": "ref",
+   "name": "Why Zero: draw a zero to begin",
+   "element": "onboarding",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)",
+     "note": "not only everything on this website is incredible, glass shards, storytelling, composition, this is crazy, very good"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "daylight-computer",
+    "ridgeline",
+    "sunseto"
+   ],
+   "live": [],
+   "id": "r4-b-desk-day-night",
+   "kind": "clip",
+   "name": "Day to night lighting",
+   "feel": "The same 3D room relit from day to lamp-light as you move.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/sRpObIP50MY"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "igloo-inc",
+    "mecha-corp",
+    "bruno-simon"
+   ],
+   "live": [],
+   "id": "r4-b-desk-scene-nav",
+   "kind": "clip",
+   "name": "Desk scene as navigation",
+   "feel": "The camera flies to the monitor, the phone or the pinboard: each object is a page.",
+   "element": "navigation-web",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/sRpObIP50MY"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "apple-visionos"
+   ],
+   "live": [],
+   "id": "r4-b-glass-objects-grid",
+   "kind": "clip",
+   "name": "Glass objects over an editorial grid",
+   "feel": "Refractive 3D objects float above a tidy grid of projects.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/2PlB1chOo9c"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "fly-through"
+   ],
+   "refs": [
+    "bruno-simon"
+   ],
+   "live": [],
+   "id": "r4-b-island-fly-in",
+   "kind": "clip",
+   "name": "Fly into the island house",
+   "feel": "A low-poly island; the camera flies through the door into the rooms.",
+   "element": "transitions",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/xQfkK6L624o"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-b-noise-logo-intro",
+   "kind": "clip",
+   "name": "Noise-dissolve logo intro",
+   "feel": "The wordmark condenses out of grain before the page appears.",
+   "element": "logos-brand-marks",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/UURv8pJolrY"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 20s"
+   ],
+   "id": "reel-bg-blurred-photos",
+   "kind": "reel",
+   "name": "Blurred photos (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 20s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 14s"
+   ],
+   "id": "reel-bg-cloud-sky",
+   "kind": "reel",
+   "name": "Cloud sky (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 14s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 13s"
+   ],
+   "id": "reel-bg-contour-lines",
+   "kind": "reel",
+   "name": "Contour lines (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 13s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 11s"
+   ],
+   "id": "reel-bg-dithered-images",
+   "kind": "reel",
+   "name": "Dithered images (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 11s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 1s"
+   ],
+   "id": "reel-bg-fluted-glass",
+   "kind": "reel",
+   "name": "Fluted glass (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 1s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 8s"
+   ],
+   "id": "reel-bg-grainy-gradients",
+   "kind": "reel",
+   "name": "Grainy gradients (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 8s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 22s"
+   ],
+   "id": "reel-bg-impressionist-paintings",
+   "kind": "reel",
+   "name": "Impressionist paintings (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 22s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "iridescent glass"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 20s"
+   ],
+   "id": "reel-bg-iridescent-shapes",
+   "kind": "reel",
+   "name": "Iridescent shapes (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 20s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 12s"
+   ],
+   "id": "reel-bg-paper-texture",
+   "kind": "reel",
+   "name": "Paper texture (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 12s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 4s"
+   ],
+   "id": "reel-bg-speckled-graphite",
+   "kind": "reel",
+   "name": "Speckled graphite (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 4s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 19s"
+   ],
+   "id": "reel-bg-square-dot-grids",
+   "kind": "reel",
+   "name": "Square-dot grids (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 19s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 18s"
+   ],
+   "id": "reel-bg-stippled-gradients",
+   "kind": "reel",
+   "name": "Stippled gradients (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 18s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/ at 2s"
+   ],
+   "id": "reel-bg-thermal-gradients",
+   "kind": "reel",
+   "name": "Thermal gradients (Charles)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Charles · 22 backgrounds at 2s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgi0rGOIn31/ at 15s"
+   ],
+   "id": "reel-btnweb-arrow-reveal",
+   "kind": "reel",
+   "name": "Arrow reveal (Kopp)",
+   "element": "buttons-controls",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 11 hover buttons at 15s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgi0rGOIn31/ at 5s"
+   ],
+   "id": "reel-btnweb-liquid-arrow",
+   "kind": "reel",
+   "name": "Liquid arrow (Kopp)",
+   "element": "buttons-controls",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 11 hover buttons at 5s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "liquid glass"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgi0rGOIn31/ at 22s"
+   ],
+   "id": "reel-btnweb-liquid-glass",
+   "kind": "reel",
+   "name": "Liquid glass (Kopp)",
+   "element": "buttons-controls",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 11 hover buttons at 22s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgtEFA2ItQ-/ at 6s"
+   ],
+   "id": "reel-footer-frosted-glass-slides-over-the-cta",
+   "kind": "reel",
+   "name": "Frosted glass slides over the CTA (Kopp)",
+   "element": "footer",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 7 footers at 6s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgtEFA2ItQ-/ at 38s"
+   ],
+   "id": "reel-footer-huge-logo-half-blurred",
+   "kind": "reel",
+   "name": "Huge logo half blurred (Kopp)",
+   "element": "footer",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 7 footers at 38s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgtEFA2ItQ-/ at 14s"
+   ],
+   "id": "reel-footer-photo-fades-in-behind",
+   "kind": "reel",
+   "name": "Photo fades in behind (Kopp)",
+   "element": "footer",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 7 footers at 14s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "mask reveal",
+    "northwall (getlayers)"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DguzRP6OJqi/ at 21s"
+   ],
+   "id": "reel-fx-image-mask-reveal",
+   "kind": "reel",
+   "name": "Image mask reveal (Dzianis)",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Dzianis · 9 effects at 21s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DggL9gwqxbW/ at 15s"
+   ],
+   "id": "reel-hero-minimal-hero-reveal",
+   "kind": "reel",
+   "name": "Minimal hero reveal (Kopp)",
+   "element": "hero",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 7 heroes at 15s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgdzEbsIdqC/ at 13s"
+   ],
+   "id": "reel-lists-diagonal-entry-rows-scale-in",
+   "kind": "reel",
+   "name": "Diagonal entry, rows scale in (Kopp)",
+   "element": "lists-sections",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 lists at 13s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgdzEbsIdqC/ at 21s"
+   ],
+   "id": "reel-lists-rows-expand-sideways-big-numbers",
+   "kind": "reel",
+   "name": "Rows expand sideways, big numbers (Kopp)",
+   "element": "lists-sections",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 lists at 21s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgdzEbsIdqC/ at 5s"
+   ],
+   "id": "reel-lists-rows-unfold-on-scroll",
+   "kind": "reel",
+   "name": "Rows unfold on scroll (Kopp)",
+   "element": "lists-sections",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 lists at 5s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 16s"
+   ],
+   "id": "reel-navapp-big-title-collapses",
+   "kind": "reel",
+   "name": "Big title collapses (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 16s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 5s"
+   ],
+   "id": "reel-navapp-floating-pill",
+   "kind": "reel",
+   "name": "Floating pill (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 5s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 7s"
+   ],
+   "id": "reel-navapp-grows-into-a-menu",
+   "kind": "reel",
+   "name": "Grows into a menu (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 7s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 14s"
+   ],
+   "id": "reel-navapp-hold-a-tab-for-shortcuts",
+   "kind": "reel",
+   "name": "Hold a tab for shortcuts (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 14s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 11s"
+   ],
+   "id": "reel-navapp-search-at-the-bottom",
+   "kind": "reel",
+   "name": "Search at the bottom (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 11s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 4s"
+   ],
+   "id": "reel-navapp-shrinks-on-scroll",
+   "kind": "reel",
+   "name": "Shrinks on scroll (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 4s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 17s"
+   ],
+   "id": "reel-navapp-swipe-back-anywhere",
+   "kind": "reel",
+   "name": "Swipe back anywhere (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 17s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/ at 8s"
+   ],
+   "id": "reel-navapp-swipe-between-tabs",
+   "kind": "reel",
+   "name": "Swipe between tabs (Arshan)",
+   "element": "tab-bar",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Arshan · 10 tab bars at 8s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "morphing nav"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/ at 32s"
+   ],
+   "id": "reel-navweb-bottom-morphing-navigation",
+   "kind": "reel",
+   "name": "Bottom morphing navigation (Kopp)",
+   "element": "navigation-web",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 navigations (your favourite: the morphs) at 32s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/ at 44s"
+   ],
+   "id": "reel-navweb-diagonal-full-screen",
+   "kind": "reel",
+   "name": "Diagonal full screen (Kopp)",
+   "element": "navigation-web",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 navigations (your favourite: the morphs) at 44s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "morphing nav"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/ at 53s"
+   ],
+   "id": "reel-navweb-minimal-top-morph-pill",
+   "kind": "reel",
+   "name": "Minimal top morph (pill) (Kopp)",
+   "element": "navigation-web",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 navigations (your favourite: the morphs) at 53s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "morphing nav"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/ at 6s"
+   ],
+   "id": "reel-navweb-morphing-navigation",
+   "kind": "reel",
+   "name": "Morphing navigation (Kopp)",
+   "element": "navigation-web",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 navigations (your favourite: the morphs) at 6s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/ at 67s"
+   ],
+   "id": "reel-navweb-push-down-drawer",
+   "kind": "reel",
+   "name": "Push-down drawer (Kopp)",
+   "element": "navigation-web",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 navigations (your favourite: the morphs) at 67s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "morphing nav"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/ at 13s"
+   ],
+   "id": "reel-navweb-top-morphing-navigation",
+   "kind": "reel",
+   "name": "Top morphing navigation (Kopp)",
+   "element": "navigation-web",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Kopp · 10 navigations (your favourite: the morphs) at 13s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DdrK2xeJY15/ at 27s"
+   ],
+   "id": "reel-repos-3d-scenes-react-three-fiber",
+   "kind": "reel",
+   "name": "3D scenes (React Three Fiber) (Cindy)",
+   "element": "hero",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Cindy · 4 repos at 27s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DdrK2xeJY15/ at 48s"
+   ],
+   "id": "reel-repos-liquid-metal-logo",
+   "kind": "reel",
+   "name": "Liquid metal logo (Cindy)",
+   "element": "logos-brand-marks",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Cindy · 4 repos at 48s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/reel/DdrK2xeJY15/ at 42s"
+   ],
+   "id": "reel-repos-moving-gradients",
+   "kind": "reel",
+   "name": "Moving gradients (Cindy)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "good",
+     "date": "2026-12-10",
+     "seen": "preview",
+     "where": "Taste Atlas Sources page, picked from Cindy · 4 repos at 42s"
+    }
+   ],
+   "status": "good",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "flighty"
+   ],
+   "live": [],
+   "id": "r4-progress-goal-gradient",
+   "kind": "demo",
+   "name": "A bar that starts a little full",
+   "feel": "Two identical forms race; the one that begins at fifteen per cent and quickens toward the end finishes first.",
+   "element": "numbers-data",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "rAF easing curves · SVG-free bars",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 10 laws of the universe, app edition",
+    "url": "https://www.instagram.com/reel/Dglj1ZKuoqe/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "note",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\"",
+     "note": "I don’t get it why is this included here?"
+    }
+   ],
+   "status": "open",
+   "demo": "demos/micro-interactions/r4-progress-goal-gradient.js"
+  },
+  {
+   "aliases": [
+    "globe",
+    "globe carousel"
+   ],
+   "refs": [],
+   "live": [
+    "https://goodgrowth.com/"
+   ],
+   "id": "goodgrowth",
+   "kind": "ref",
+   "name": "Goodgrowth: projects on a globe, a CD spinning at the centre",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "infinite corridor",
+    "clothesline"
+   ],
+   "refs": [],
+   "live": [
+    "https://itomdev.com/"
+   ],
+   "id": "itom-dev",
+   "kind": "ref",
+   "name": "ITom Dev: a hand-drawn corridor of doors",
+   "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "drag wall",
+    "infinite drag wall",
+    "infinite canvas"
+   ],
+   "refs": [],
+   "live": [
+    "https://juanmoraromero.com/"
+   ],
+   "id": "juan-mora-romero",
+   "kind": "ref",
+   "name": "Juan Mora Romero: an endless Lab you drag",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "bent arc",
+    "circular gallery"
+   ],
+   "refs": [],
+   "live": [
+    "https://mathiasadolfsson.dev/"
+   ],
+   "id": "mathias-adolfsson",
+   "kind": "ref",
+   "name": "Mathias Adolfsson: projects on a bent arc, a barrel gallery inside",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "bent arc",
+    "circular gallery"
+   ],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/circular-gallery"
+   ],
+   "id": "idea-bent-strip",
+   "kind": "idea",
+   "name": "Bent strip (circular gallery): a strip that bends like a wheel",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "card deck",
+    "swipe deck"
+   ],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/card-swap"
+   ],
+   "id": "idea-card-swap",
+   "kind": "idea",
+   "name": "Card swap: a 3D stack sends the front card to the back",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "orbit"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "idea-element-orbits",
+   "kind": "idea",
+   "name": "Element orbits: rings of cards you scroll down through (invented, not built)",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/bounce-cards"
+   ],
+   "id": "idea-fanned-cards",
+   "kind": "idea",
+   "name": "Fanned cards that spring apart when touched",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/flowing-menu"
+   ],
+   "id": "idea-flowing-rows",
+   "kind": "idea",
+   "name": "Flowing rows: touching a row runs a marquee of its images",
+   "element": "lists-sections",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "marquee"
+   ],
+   "refs": [],
+   "live": [
+    "https://gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop"
+   ],
+   "id": "idea-gsap-seamless-loop",
+   "kind": "idea",
+   "name": "Endless loop with momentum (GSAP seamless loop helper)",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "3D carousel",
+    "carousel ring"
+   ],
+   "refs": [],
+   "live": [
+    "https://keen-slider.io/examples"
+   ],
+   "id": "idea-keen-3d-wheel",
+   "kind": "idea",
+   "name": "Keen Slider 3D ring and iOS-style wheel picker",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "drum"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "idea-style-drum",
+   "kind": "idea",
+   "name": "Style drum: every style on a cylinder, names stretch with speed (invented, not built)",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "cover flow"
+   ],
+   "refs": [],
+   "live": [
+    "https://swiperjs.com/demos"
+   ],
+   "id": "idea-swiper-effects",
+   "kind": "idea",
+   "name": "Swiper's named effects: coverflow, cube, cards, flip",
+   "element": "cards-galleries",
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "dome",
+    "dome gallery",
+    "car:dome"
+   ],
+   "refs": [],
+   "live": [
+    "https://reactbits.dev/components/dome-gallery"
+   ],
+   "id": "idea-dome-gallery",
+   "kind": "idea",
+   "name": "Dome gallery: images inside a sphere, drag to look around",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-10",
+     "seen": "unseen",
+     "where": "Atlas Site Picks page, carousel 02 (link to React Bits) [car:dome]",
+     "note": "React Bits did not load on the phone"
+    }
+   ],
+   "status": "unseen",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-accordion-brochure",
+   "kind": "demo",
+   "name": "Folded brochure opening flat",
+   "feel": "Four panels unfold from a zigzag stack to a flat sheet, each one lit by its own tilt.",
+   "element": "transitions",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · analytic zigzag fold with perspective",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Paper-fold UI transitions (technique)",
+    "url": "https://en.wikipedia.org/wiki/Accordion_fold"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-accordion-gallery",
+   "kind": "demo",
+   "name": "Accordion gallery with an upright label",
+   "feel": "One panel takes the room, the others thin to slats, and the name turns from sideways to upright as it opens.",
+   "element": "cards-galleries",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS flex-grow transition",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: expanding image accordion pattern",
+    "url": "https://tympanus.net/codrops/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-btn-bouncy-switch",
+   "kind": "demo",
+   "name": "Switch that stretches and overshoots",
+   "feel": "The thumb elongates in motion, overshoots the end stop and settles, while amber floods in behind it.",
+   "element": "toggles-segmented",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "own spring · velocity squash",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Instagram reel: 11 app buttons that don't feel like AI slop",
+    "url": "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "ridgeline"
+   ],
+   "live": [],
+   "id": "r4-contour-map-camera",
+   "kind": "demo",
+   "name": "Contour map with a scroll camera",
+   "feel": "A procedural topographic map stays still while the camera tips, drops and rises to three summits; labels and elevations appear only when it arrives.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Canvas marching squares · CSS 3D camera keyframes",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Scroll-driven SVG map with camera moves",
+    "url": "https://tympanus.net/codrops/2026/05/21/creating-scroll-driven-svg-map"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-cradle-control",
+   "kind": "demo",
+   "name": "Newton's cradle",
+   "feel": "Lift one or two balls and let the click travel through.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · pendulums with collisions",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Newton's cradle (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Newton%27s_cradle"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-depth-map-painting",
+   "kind": "demo",
+   "name": "Painted landscape with a depth map",
+   "feel": "A flat painting gains parallax; near trees slide over far ridges.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · depth map",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: depth-of-field and depth maps",
+    "url": "https://threejs.org/examples/#webgl_postprocessing_dof2"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "immersive-garden"
+   ],
+   "live": [],
+   "id": "r4-depth-relight-poster",
+   "kind": "demo",
+   "name": "Depth-mapped photo, relit by the pointer",
+   "feel": "Near ridges slide further than far ones and a small lamp rakes light across them.",
+   "element": "hero",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · depth map, normals, point light",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: relighting images with depth maps",
+    "url": "https://tympanus.net/codrops/2026/08/19/relighting-images-with-depth-maps-and-three-js/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-detent-dial",
+   "kind": "demo",
+   "name": "Detent dial",
+   "feel": "A knurled knob with clicks you feel as lag, and a flick that spins on.",
+   "element": "buttons-controls",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · detent potential, inertia",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Rotary encoder with detents (hardware reference)",
+    "url": "https://en.wikipedia.org/wiki/Rotary_encoder"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-dipole-needles",
+   "kind": "demo",
+   "name": "Compass-needle field",
+   "feel": "Needles swing round a small magnet and settle with a little torsion lag.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · torsion springs, dipole field",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: Magnet lines; dipole field maths ours",
+    "url": "https://reactbits.dev/backgrounds/magnet-lines"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-dither-scrim",
+   "kind": "demo",
+   "name": "Dithered scrim that sweeps off a hero",
+   "feel": "A one-bit black veil breaks into a dotted edge and leaves the photo behind it.",
+   "element": "hero",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · Bayer 8x8 threshold",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Dither Veil",
+    "url": "https://reactbits.dev/animations/dither-veil"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\"",
+     "note": "No"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-dropped-prints",
+   "kind": "demo",
+   "name": "Prints that drop",
+   "feel": "Wave across the tile and prints tumble down onto the shelf.",
+   "element": "cards-galleries",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · rigid bodies on a floor",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: gravity-based mouse trail that bounces (2026)",
+    "url": "https://tympanus.net/codrops/2026/05/20/made-with-gsap-building-a-fun-gravity-based-mouse-trail/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-exposure-gallery",
+   "kind": "demo",
+   "name": "Prints coming up in the developer",
+   "feel": "Each photo sits blown out near the edges of the frame and develops to full tone as it reaches the middle.",
+   "element": "cards-galleries",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · per-panel exposure and scale settle",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: scroll-revealed WebGL gallery",
+    "url": "https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-falling-letters",
+   "kind": "demo",
+   "name": "Letters that fall and stack",
+   "feel": "Each letter is a real box; they drop, tumble, and settle into a heap before the page resets.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "own 2D rigid-body solver · DOM letters",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: falling text",
+    "url": "https://reactbits.dev/text-animations/falling-text"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-fold-hinge",
+   "kind": "demo",
+   "name": "Letters fold shut on a hinge",
+   "feel": "Each letter's lower half swings up over its upper half in a rolling wave, then opens again.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "CSS 3D · two-sided half-glyphs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: fold text",
+    "url": "https://reactbits.dev/text-animations/fold-text"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "apple-airpods-pro"
+   ],
+   "live": [],
+   "id": "r4-frame-sequence-vase",
+   "kind": "demo",
+   "name": "Frame sequence: a vase on the wheel",
+   "feel": "Forty procedurally drawn frames play back with the scrollbar: a faceted vase rises on the wheel, then turns under a fixed light.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "Pre-rendered canvas frames · scroll scrub",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP ScrollTrigger docs: image sequence scrubbing",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-glass-block-wall",
+   "kind": "demo",
+   "name": "Glass block wall over a poster",
+   "feel": "Every block bends its own piece of the poster; a band of light slides across the wall.",
+   "element": "backgrounds",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · per-cell refraction",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: infinite liquid glass grid",
+    "url": "https://tympanus.net/codrops/2026/09/08/building-an-infinite-liquid-glass-grid-with-three-js-webgpu-and-tsl/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-glass-dome-page",
+   "kind": "demo",
+   "name": "Glass dome on a printed page",
+   "feel": "A paperweight slides over an index page and magnifies the small type under it.",
+   "element": "scroll-and-pointer-effects",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · transmission",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: physical transmission",
+    "url": "https://threejs.org/examples/#webgl_materials_physical_transmission"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-glass-slat-transition",
+   "kind": "demo",
+   "name": "Glass slats turning between two stories",
+   "feel": "Eight panes of glass pivot one after another, bending the picture as each one turns.",
+   "element": "transitions",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · staggered slat lenses",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Gradient Blinds",
+    "url": "https://reactbits.dev/backgrounds/gradient-blinds"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-halftone-press-proof",
+   "kind": "demo",
+   "name": "Newsprint photo resolving from coarse dots",
+   "feel": "The picture starts as a few big ink dots and tightens to a fine screen as you scroll.",
+   "element": "scroll-and-pointer-effects",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · rotated halftone, scroll-driven cell size",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Halftone reveal",
+    "url": "https://reactbits.dev/animations/halftone-reveal"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-heat-haze-sign",
+   "kind": "demo",
+   "name": "Heat haze over a roadside sign",
+   "feel": "Warm air rises off the tarmac and wobbles the sign above it, strongest at the horizon.",
+   "element": "backgrounds",
+   "family": "shader-elements",
+   "lab_kind": "loop",
+   "tech": "WebGL shader · rising noise displacement",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Heatwave",
+    "url": "https://reactbits.dev/backgrounds/heatwave"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-heavy-sliders",
+   "kind": "demo",
+   "name": "Heavy sliders",
+   "feel": "Each thumb lags like it has mass, and the string rings when you let go.",
+   "element": "buttons-controls",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Elastic slider pattern, spring model ours",
+    "url": "https://tympanus.net/codrops/2014/12/15/elastic-svg-elements/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "igloo-inc"
+   ],
+   "live": [],
+   "id": "r4-knot-scatter",
+   "kind": "demo",
+   "name": "Point knot that scatters from the cursor",
+   "feel": "Six thousand points hold a trefoil; the cursor parts them, and they spring home.",
+   "element": "backgrounds",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · Points · springs",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Instagram reel: particle model disintegration",
+    "url": "https://www.instagram.com/reel/DgS-GIaSB0z/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-lathe-vase",
+   "kind": "demo",
+   "name": "Vase thrown on a wheel, shaped by the cursor",
+   "feel": "A speckled matte vase spins; moving the cursor pushes its profile in and out, with the outline drawn beside it.",
+   "element": "scroll-and-pointer-effects",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · lathe, live profile",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js docs: LatheGeometry",
+    "url": "https://threejs.org/docs/#api/en/geometries/LatheGeometry"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-lenticular-postcard",
+   "kind": "demo",
+   "name": "Lenticular postcard",
+   "feel": "Tilt the card and the picture flips lens by lens, with a faint colour fringe at the seam.",
+   "element": "cards-galleries",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · interlaced lenticules",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Lenticular printing (technique)",
+    "url": "https://en.wikipedia.org/wiki/Lenticular_printing"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-long-shadow",
+   "kind": "demo",
+   "name": "A word casting a long shadow from a slow light",
+   "feel": "The sun wanders and the shadow stretches and swings, always pointing away from it.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · stamped alpha copies along a light vector",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "MDN: text-shadow (idea), ray stepping written from scratch",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-shadow"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-loose-list",
+   "kind": "demo",
+   "name": "Loosening list",
+   "feel": "Fling the list and the gaps open; hit the end and it stretches back.",
+   "element": "lists-sections",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "DOM · inertia, overscroll, velocity stretch",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP Draggable + InertiaPlugin docs; overscroll curve ours",
+    "url": "https://gsap.com/docs/v3/Plugins/Draggable/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-monochord",
+   "kind": "demo",
+   "name": "Plucked strings",
+   "feel": "Cross a string and it rings in real wave modes.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · 1D wave equation",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: Elastic SVG elements (2014), here a modal wave string",
+    "url": "https://tympanus.net/codrops/2014/12/15/elastic-svg-elements/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-pinned-web",
+   "kind": "demo",
+   "name": "Pinned web",
+   "feel": "A hairline mesh, pinned at the edge, that your finger stretches and releases.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · spring mesh",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: Elastic mesh",
+    "url": "https://reactbits.dev/animations/elastic-mesh"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "igloo-inc"
+   ],
+   "live": [],
+   "id": "r4-portrait-points",
+   "kind": "demo",
+   "name": "Portrait as a point cloud",
+   "feel": "A drawn face lifts into five thousand points you can walk around.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · Points",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: points and BufferGeometry",
+    "url": "https://threejs.org/examples/#webgl_points_dynamic"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-print-registration",
+   "kind": "demo",
+   "name": "Print plates snapping into register",
+   "feel": "Four ink plates drift apart; bring the pointer near the product and they lock together.",
+   "element": "backgrounds",
+   "family": "shader-elements",
+   "lab_kind": "pointer",
+   "tech": "WebGL shader · CMYK halftone plates",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "Codrops: interactive WebGL backgrounds with Bayer dithering",
+    "url": "https://tympanus.net/codrops/2025/07/30/interactive-webgl-backgrounds-a-quick-guide-to-bayer-dithering/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-prism-wall",
+   "kind": "demo",
+   "name": "Wall of turning prisms, four pictures",
+   "feel": "Nine slats turn in a ripple, and the picture on their faces becomes the next one.",
+   "element": "cards-galleries",
+   "family": "depth-3d",
+   "lab_kind": "tap",
+   "tech": "three.js · textured boxes",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "Codrops: kinetic image animations in react-three-fiber",
+    "url": "https://tympanus.net/codrops/2025/07/09/how-to-create-kinetic-image-animations-with-react-three-fiber/"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-progressive-blur-feed",
+   "kind": "demo",
+   "name": "Progressive blur under header and tab bar",
+   "feel": "The list dissolves smoothly into blur as it slides under the glass edges, no hard band.",
+   "element": "tab-bar",
+   "family": "shader-elements",
+   "lab_kind": "scroll",
+   "tech": "WebGL shader · variable-radius disc blur",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "React Bits: Gradual Blur",
+    "url": "https://reactbits.dev/animations/gradual-blur"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Shaders on the page\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-pull-chain",
+   "kind": "demo",
+   "name": "Pull-chain lamp",
+   "feel": "Tug the bead chain and the room lights up on release.",
+   "element": "toggles-segmented",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "Canvas 2D · verlet chain",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Verlet chain, pull-switch UI ours",
+    "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-resize-reflow",
+   "kind": "demo",
+   "name": "Words find their new line",
+   "feel": "The column narrows and widens; every word glides to where it now belongs.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "DOM measure · spring per word",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Motion: resize-safe split text",
+    "url": "https://motion.dev/examples/js-split-text-resize"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-rubber-reel",
+   "kind": "demo",
+   "name": "Rubber-band reel",
+   "feel": "A photo strip with real momentum and a stretch at both ends.",
+   "element": "cards-galleries",
+   "family": "cursor-physics",
+   "lab_kind": "drag",
+   "tech": "DOM · inertia + rubber band",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "GSAP InertiaPlugin docs, rubber-band curve ours",
+    "url": "https://gsap.com/docs/v3/Plugins/InertiaPlugin/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-shatter-mend",
+   "kind": "demo",
+   "name": "Word that breaks into shards and mends",
+   "feel": "A tap throws the letters apart; the pieces tumble, hover, then fly home one cluster at a time.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "tap",
+   "tech": "Canvas 2D · sampled cells as triangles and squares · springs",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: interactive text destruction",
+    "url": "https://tympanus.net/codrops/2025/07/22/interactive-text-destruction-with-three-js-webgpu-and-tsl/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-slice-align",
+   "kind": "demo",
+   "name": "Slices slide into alignment",
+   "feel": "A word arrives as eight misregistered strips that lock together, hold, then slip apart the other way.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "loop",
+   "tech": "clip-path strips · expo in-out stagger",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Original idea, after slit-scan title cards",
+    "url": "https://en.wikipedia.org/wiki/Slit-scan_photography"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-sphere-pile",
+   "kind": "demo",
+   "name": "Sphere pile in a tray",
+   "feel": "Matte spheres rain into a tray, settle in a heap, and get shoved by a puck.",
+   "element": "scroll-and-pointer-effects",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "three.js · own sphere physics",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "three.js examples: Rapier instancing",
+    "url": "https://threejs.org/examples/#physics_rapier_instancing"
+   },
+   "licence": "original code; three.js MIT",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-stacked-type",
+   "kind": "demo",
+   "name": "Type extruded from 48 stacked planes",
+   "feel": "A heavy wordmark gets real thickness from layers of itself, and turns to show the edge.",
+   "element": "type-motion",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "CSS 3D · stacked layers",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "CSS 3D stacked-layer extrusion technique",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-swinging-lamp",
+   "kind": "demo",
+   "name": "Swinging lamp",
+   "feel": "A hanging lamp you can bat; the pool of light sweeps across the wall.",
+   "element": "scroll-and-pointer-effects",
+   "family": "cursor-physics",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · verlet cord, masked light",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Torch reveal with a pendulum; spotlight reference",
+    "url": "https://en.wikipedia.org/wiki/Pendulum"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Things with weight\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [
+    "meridian-calibre"
+   ],
+   "live": [],
+   "id": "r4-tea-box-turn",
+   "kind": "demo",
+   "name": "Tea box turned by the scroll",
+   "feel": "A paper box in real CSS 3D rotates through its faces; the light on each side is computed from where it points, and captions follow the turn.",
+   "element": "scroll-and-pointer-effects",
+   "family": "scroll-3d",
+   "lab_kind": "scroll",
+   "tech": "CSS 3D cuboid · computed face shading",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "scroll-driven-animations.style: 3D object explorer",
+    "url": "https://scroll-driven-animations.style/demos/3d-shoe-explorer/css/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Scroll in depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-text-wraps-shape",
+   "kind": "demo",
+   "name": "Paragraph that reflows around a moving shape",
+   "feel": "Every line finds the room left beside the disc; the paragraph is re-set live as it passes.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · per-line slot layout",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "MDN: shape-outside (idea), layout written from scratch",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/shape-outside"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-voxel-dunes",
+   "kind": "demo",
+   "name": "Dune flyover from a height map",
+   "feel": "A camera glides low over sand dunes drawn column by column from a single height map.",
+   "element": "backgrounds",
+   "family": "depth-3d",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · voxel-space terrain",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Voxel Space terrain rendering (Comanche, 1992)",
+    "url": "https://en.wikipedia.org/wiki/Voxel_Space"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-warp-horizon",
+   "kind": "demo",
+   "name": "Wall of type receding to a vanishing point",
+   "feel": "The words lean into depth; the vanishing point slides and the whole sign swings with it.",
+   "element": "type-motion",
+   "family": "kinetic-type",
+   "lab_kind": "pointer",
+   "tech": "Canvas 2D · column slices in perspective",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "React Bits: warp text",
+    "url": "https://reactbits.dev/text-animations/warp-text"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Type that moves\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "showcase-dust",
+   "kind": "showcase",
+   "name": "dust",
+   "element": "hero",
+   "code": null,
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "Taste Atlas demos page",
+     "note": "the idea is good, the implementation is bad"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://mont-fort.com/"
+   ],
+   "id": "mont-fort",
+   "kind": "ref",
+   "name": "Montfort: descending through cloud",
+   "element": "scroll-and-pointer-effects",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://grids03.obys.agency/"
+   ],
+   "id": "obys-grids",
+   "kind": "ref",
+   "name": "Obys Grids S03: a course site that is its own lesson",
+   "element": "steps-how-it-works",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "Taste Atlas references page (captures)",
+     "note": "Idea is good to bring something, but I don't like the style or grids. It is good though in terms of creativity"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "tunnel"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-b-block-tunnel-hero",
+   "kind": "clip",
+   "name": "Block tunnel hero",
+   "feel": "Scroll pulls the camera through a corridor of white blocks.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/UURv8pJolrY"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-b-glass-cap-hero",
+   "kind": "clip",
+   "name": "Glass object hero",
+   "feel": "One refractive object turns slowly over a flat colour field.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/2PlB1chOo9c"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-b-point-cloud-head",
+   "kind": "clip",
+   "name": "Point-cloud portrait",
+   "feel": "A head made of dots turns as the section scrolls.",
+   "element": "hero",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/UURv8pJolrY"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r4-b-room-particles-morph",
+   "kind": "clip",
+   "name": "Particles morph inside a room",
+   "feel": "Particles form shapes on a wall inside a 3D room portfolio.",
+   "element": "backgrounds",
+   "family": "depth-3d",
+   "lab_kind": "loop",
+   "tech": "source clip, private (third-party footage)",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Source reel",
+    "url": "https://www.youtube.com/shorts/xQfkK6L624o"
+   },
+   "licence": "third-party footage, private judging only",
+   "verdicts": [
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "preview",
+     "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  }
+ ]
+}

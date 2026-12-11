@@ -1,0 +1,16 @@
+{
+ "_about": "Hand-kept owner verdicts that are not in the lab's vote files (chat, review pages read with read_answers). Each: target (a library id, or car:<key> / reel:<group>:<second> which curation.json maps to an id, or page:<lab page> for a whole page), v (loved | good | bad | no), date, seen (live | preview | unseen), where, note. Never delete one: add a newer verdict and let the generator show both.",
+ "verdicts": [
+  {"target": "car:cyl", "v": "no", "date": "2026-12-10", "seen": "unseen", "where": "Atlas Site Picks page, carousel 01 (link to getlayers.ai/layer/stride)", "note": "links did not open from inside the review page"},
+  {"target": "car:dome", "v": "no", "date": "2026-12-10", "seen": "unseen", "where": "Atlas Site Picks page, carousel 02 (link to React Bits)", "note": "React Bits did not load on the phone"},
+  {"target": "car:sphere", "v": "no", "date": "2026-12-10", "seen": "unseen", "where": "Atlas Site Picks page, carousel 03 (link to React Bits)", "note": "React Bits did not load on the phone"},
+  {"target": "car:helix", "v": "no", "date": "2026-12-10", "seen": "unseen", "where": "Atlas Site Picks page, carousel 05 (link to 6g-studio.com)", "note": "links did not open from inside the review page"},
+  {"target": "car:drag", "v": "no", "date": "2026-12-10", "seen": "unseen", "where": "Atlas Site Picks page, carousel 07 (link to phantom.land)", "note": "links did not open from inside the review page"},
+  {"target": "sixg-studio", "v": "loved", "date": "2026-12-11", "seen": "live", "where": "chat", "note": "loves 6g-studio.com (helix)"},
+  {"target": "outpace-studios", "v": "loved", "date": "2026-12-11", "seen": "live", "where": "chat", "note": "loves outpacestudios.com (curved wall)"},
+  {"target": "phantom-land", "v": "loved", "date": "2026-12-11", "seen": "live", "where": "chat", "note": "loves phantom.land (drag wall)"},
+  {"target": "r4-sphere-index", "v": "loved", "date": "2026-12-11", "seen": "live", "where": "chat", "note": "this is what I was looking for"},
+  {"target": "page:b1-scroll-3d", "v": "loved", "date": "2026-12-11", "seen": "live", "where": "chat, the whole Scroll in depth page", "note": "the whole page", "skip_rejected": true},
+  {"target": "daikifujita", "v": "loved", "date": "2026-12-11", "seen": "live", "where": "chat", "note": "crazy… if we could build this it would be extremely valuable"}
+ ]
+}

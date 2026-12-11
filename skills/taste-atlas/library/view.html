@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library viewer</title>
+<style>
+:root { --bg: #0e0e10; --surf: #17171a; --line: #2c2c31; --fg: #ecebe8; --muted: #9a9893; --accent: #e8e2d0;
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 400 15px/1.45 var(--sans); }
+a { color: var(--accent); }
+.one { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.one .stage { flex: 1; min-height: 0; }
+.one.tile { align-items: center; justify-content: center; }
+.one.tile .stage { flex: none; width: min(100vw, 440px); height: 320px; border-radius: 16px; overflow: hidden; }
+.bar { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surf); font-size: 13px; }
+.one.tile .bar { position: fixed; left: 0; right: 0; bottom: 0; }
+.bar b { font-weight: 650; } .bar .m { color: var(--muted); } .bar .k { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bar details { flex-basis: 100%; color: var(--muted); } .bar summary { cursor: pointer; }
+.bar button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--sans); cursor: pointer; margin-left: auto; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font: 700 1.6rem/1.1 var(--sans); margin: 0 0 6px; } .lead { color: var(--muted); margin: 0 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.card { background: var(--surf); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.card .stage { height: 320px; }
+.card .info { padding: 10px 12px 12px; font-size: 13px; } .card .info p { margin: 4px 0 0; color: var(--muted); }
+.stage { position: relative; background: #000; }
+.poster { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: #0b0b0d; color: var(--fg); border: 0; width: 100%; font: 600 14px var(--sans); cursor: pointer; }
+.err { position: absolute; inset: 0; z-index: 6; padding: 14px; font: 500 12px var(--mono); color: #ffb4a6; background: #1a0d0b; overflow: auto; white-space: pre-wrap; }
+ul.links { columns: 2 240px; padding-left: 18px; } ul.links li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+// view.html?id=<id>              one demo at the size it was made for (440 × 320; add &size=fill to fill the screen, fine for most canvas and WebGL demos)
+// view.html?element=<element>    every runnable demo of an element page, as tiles
+// view.html?family=<family>      every demo of a family (scroll-3d, kinetic-type, cursor-physics, micro-interactions, shader-elements, depth-3d)
+// view.html                      the list
+const app = document.getElementById("app");
+const q = new URLSearchParams(location.search);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const HINT = { scroll: "scroll inside", pointer: "move or drag", tap: "tap", drag: "drag", loop: "plays by itself" };
+const idx = await (await fetch(new URL("index.json", import.meta.url))).json();
+const runnable = idx.entries.filter((e) => e.demo);
+const verdictText = (e) => e.verdicts.filter((v) => v.v !== "note" || v.note).map((v) => `${v.v} ${v.date} (${v.seen})${v.note ? ` "${esc(v.note)}"` : ""}`).join(" · ") || "not judged";
+
+async function mountInto(stage, e) {
+  try { const mod = await import("./" + e.demo); return await mod.mount(stage, { onError: (err) => showErr(stage, e, err) }); }
+  catch (err) { showErr(stage, e, err); return null; }
+}
+function showErr(stage, e, err) { console.error(`[view ${e.id}]`, err); const d = document.createElement("div"); d.className = "err"; d.textContent = `${e.id}: ${err && (err.stack || err.message || err)}`; stage.append(d); }
+
+async function one(id) {
+  const e = idx.entries.find((x) => x.id === id);
+  if (!e) { app.innerHTML = `<div class="wrap"><h1>No entry "${esc(id)}"</h1><p class="lead">Search library/INDEX.md for its name.</p></div>`; return; }
+  document.title = e.name;
+  const tile = q.get("size") !== "fill";
+  app.innerHTML = `<div class="one${tile ? " tile" : ""}"><div class="stage"></div>
+    <div class="bar"><span>${esc(idx.marks[e.status])}</span><b>${esc(e.name)}</b><span class="k">${esc(e.id)}</span>${e.lab_kind ? `<span class="m">${esc(HINT[e.lab_kind] || "")}</span>` : ""}
+    <button type="button" id="size">${tile ? "Fill the screen" : "Tile size"}</button>
+    <details><summary>About</summary><p>${esc(e.feel || "")}</p><p>Verdicts: ${verdictText(e)}</p>${e.source?.url ? `<p>Idea from: ${esc(e.source.label)} ${esc(e.source.url)}</p>` : ""}<p>Code: ${esc(e.demo || e.code || "none kept")}</p></details></div></div>`;
+  document.getElementById("size").onclick = () => { q.set("size", tile ? "fill" : "tile"); location.search = q.toString(); };
+  if (!e.demo) { app.querySelector(".stage").innerHTML = `<div class="err" style="color:var(--muted);background:var(--bg)">No runnable demo for this entry (${esc(e.kind)}, ${esc(e.status)}). ${e.live?.length ? "See it at: " + e.live.map(esc).join(", ") : ""}</div>`; return; }
+  window.__demo = await mountInto(app.querySelector(".stage"), e);
+}
+
+function grid(list, title) {
+  app.innerHTML = `<div class="wrap"><h1>${esc(title)}</h1><p class="lead">${list.length} demos. Each runs while it is on screen; WebGL ones two at a time. <a href="view.html">All lists</a></p><div class="grid"></div></div>`;
+  const g = app.querySelector(".grid"), live = new Map(), gl = [];
+  const stop = (id) => { const c = live.get(id); if (!c) return; live.delete(id); const i = gl.indexOf(id); if (i >= 0) gl.splice(i, 1); c.then((d) => d?.destroy()); };
+  const start = (e, stage) => { if (live.has(e.id)) return; stage.querySelector(".poster")?.remove(); if (e.gl) { if (gl.length >= 2) stop(gl[0]); gl.push(e.id); } live.set(e.id, mountInto(stage, e)); };
+  for (const e of list) {
+    const card = document.createElement("article"); card.className = "card";
+    card.innerHTML = `<div class="stage"></div><div class="info"><b>${esc(idx.marks[e.status])} ${esc(e.name)}</b> <a href="view.html?id=${esc(e.id)}">open</a><p>${esc(e.id)} · ${esc(HINT[e.lab_kind] || "")}</p></div>`;
+    g.append(card);
+    const stage = card.querySelector(".stage");
+    new IntersectionObserver(([x]) => {
+      if (x.isIntersecting) { if (e.gl && gl.length >= 2) { if (!stage.querySelector(".poster")) { const b = document.createElement("button"); b.className = "poster"; b.textContent = "Tap to run (WebGL)"; b.onclick = () => start(e, stage); stage.append(b); } } else start(e, stage); }
+      else stop(e.id);
+    }, { rootMargin: "100px 0px" }).observe(stage);
+  }
+}
+
+if (q.get("id")) await one(q.get("id"));
+else if (q.get("element")) grid(runnable.filter((e) => e.element === q.get("element")), q.get("element"));
+else if (q.get("family")) grid(runnable.filter((e) => e.family === q.get("family")), q.get("family"));
+else {
+  const count = (k, v) => runnable.filter((e) => e[k] === v).length;
+  const els = [...new Set(runnable.map((e) => e.element))], fams = [...new Set(runnable.map((e) => e.family))];
+  app.innerHTML = `<div class="wrap"><h1>Library</h1><p class="lead">${runnable.length} runnable demos. The full index, with verdicts and rejected entries, is INDEX.md.</p>
+    <h2>By element</h2><ul class="links">${els.map((x) => `<li><a href="?element=${x}">${x}</a> (${count("element", x)})</li>`).join("")}</ul>
+    <h2>By family</h2><ul class="links">${fams.map((x) => `<li><a href="?family=${x}">${x}</a> (${count("family", x)})</li>`).join("")}</ul></div>`;
+}
+</script>
+</body>
+</html>
