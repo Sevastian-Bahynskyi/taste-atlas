@@ -17,6 +17,9 @@ Shrink on press · start at 95 % with a fade, never from zero · grow from the t
 ## No pulsing dots (owner rule, 11 Dec 2026)
 Never put a pulsing, breathing or ping-ringed dot or circle anywhere: "live" status dots, notification pings, glowing beacons, radar rings, breathing halos. It is pure AI slop. A live or active state is shown by the thing itself (its content moving, a label, a colour change that holds still). Remove any you find while touching a screen.
 
+## No side accent bars (owner rule, 11 Dec 2026)
+Never mark a card, callout, quote or list item with a coloured bar down one edge (border-left stripe, inset box-shadow stripe). It is an AI-slop smell. Use the content, a heading colour, a tag or the whole surface instead.
+
 ## Back-gesture bugs (mobile, Arshan Adili)
 Test these before shipping a flow: back mid-payment pays twice · back closes the whole app · back after send sends again · swipe back wipes the form · back from a deep link leaves the app · back skips screens · back restarts onboarding · back does nothing · back shows login while signed in · back opens a deleted page · back cancels an upload silently · an accidental edge swipe.
 
