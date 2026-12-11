@@ -259,12 +259,6 @@
     "shader": "light-leak"
    },
    {
-    "id": "neon-tube",
-    "name": "Neon sign",
-    "blurb": "Glowing tubes with a slight flicker.",
-    "shader": "neon-tube"
-   },
-   {
     "id": "anamorphic-flare",
     "name": "Anamorphic flare",
     "blurb": "A blue horizontal streak, like cinema lenses.",
@@ -327,12 +321,6 @@
   "text": "Noise and geometry turned into images.",
   "items": [
    {
-    "id": "plasma",
-    "name": "Plasma",
-    "blurb": "The classic demo-scene colour field.",
-    "shader": "plasma"
-   },
-   {
     "id": "voronoi-cells",
     "name": "Voronoi cells",
     "blurb": "Moving cells like stained glass or foam.",
@@ -355,19 +343,9 @@
     "name": "Moir\u00e9",
     "blurb": "Two ring patterns interfering.",
     "shader": "moire"
-   },
-   {
-    "id": "truchet-tiles",
-    "name": "Truchet tiles",
-    "blurb": "Random quarter-circles forming endless paths.",
-    "shader": "truchet-tiles"
-   },
-   {
-    "id": "kaleidoscope",
-    "name": "Kaleidoscope",
-    "blurb": "Noise mirrored eight ways.",
-    "shader": "kaleidoscope"
    }
+
+
   ]
  },
  {
@@ -385,12 +363,6 @@
     "name": "Ink in water",
     "blurb": "Blue and magenta ink spreading on paper-white.",
     "shader": "ink-in-water"
-   },
-   {
-    "id": "fire",
-    "name": "Fire",
-    "blurb": "A flickering flame from layered noise.",
-    "shader": "fire"
    },
    {
     "id": "ripple",
@@ -416,12 +388,6 @@
     "name": "Dot globe",
     "blurb": "A rotating sphere of dots.",
     "js": "globe"
-   },
-   {
-    "id": "retro-grid",
-    "name": "Retro grid",
-    "blurb": "Synthwave sun and an endless perspective grid.",
-    "shader": "retro-grid"
    },
    {
     "id": "dotgrid",

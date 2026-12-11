@@ -10,7 +10,7 @@ Come here last: quality first, then context, then a reference, then a technique 
 - [`assets.md`](assets.md): where real images, 3D models and video come from, budgets, licences, and pipelines that worked.
 - [`libraries.md`](libraries.md): where to find more, with licence classes (copyable, install only, learn only).
 - [`recipes/galleries/`](recipes/galleries/README.md): approved galleries and carousels (velocity ribbon, curved wall, card deck, before/after, demo carousel, reorder list), phone-first, no dependencies.
-- `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2); `shaders/*.frag` (45, sharing `_common.glsl`); `css/effects.css`; `js/effects.js` (canvas and DOM); `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).
+- `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2); `shaders/*.frag` (39, sharing `_common.glsl`); `css/effects.css`; `js/effects.js` (canvas and DOM); `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).
 
 ## Proposing an effect
 

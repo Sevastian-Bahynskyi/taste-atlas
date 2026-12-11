@@ -55,7 +55,6 @@ Looks borrowed from cameras and old screens.
 | **CRT screen**<br>Curved glass, scanlines, phosphor glow. | nostalgic, warm tech | retro products, terminals, games | modern minimal brands | shader `crt-screen.frag` | — |
 | **VHS tape**<br>Tracking noise, colour bleed, jitter. | nostalgic, lo-fi | music, video, retro campaigns | premium tone | shader `vhs-tape.frag` | — |
 | **Light leak**<br>Warm film leaks with halation and heavy grain. | filmic, warm, human | photography, lifestyle, editorial heroes | data UIs | shader `light-leak.frag` | — |
-| **Neon sign**<br>Glowing tubes with a slight flicker. | nightlife, signage | bars, events, gaming | soft brands | shader `neon-tube.frag` | — |
 | **Anamorphic flare**<br>A blue horizontal streak, like cinema lenses. | cinematic, sci-fi | launches, film, tech heroes | everyday UI | shader `anamorphic-flare.frag` | — |
 | **Bokeh**<br>Out-of-focus lights drifting. | festive, dreamy | celebration, photography | productivity | shader `bokeh.frag` | — |
 
@@ -78,23 +77,19 @@ Noise and geometry turned into images.
 
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
-| **Plasma**<br>The classic demo-scene colour field. | retro demo-scene, loud | music, rave, demo pages | most UIs | shader `plasma.frag` | [The Book of Shaders](https://thebookofshaders.com) |
 | **Voronoi cells**<br>Moving cells like stained glass or foam. | organic, structural | science, architecture, games | text-heavy pages | shader `voronoi-cells.frag` | [Inigo Quilez: voronoi](https://iquilezles.org/articles/voronoilines/) |
 | **Flow field**<br>Thousands of threads following an invisible current. | generative, fluid | creative-coding heroes, data art | small cards | canvas `js/effects.js` | [Tyler Hobbs: flow fields](https://www.tylerxhobbs.com/words/flow-fields) |
 | **Topographic lines**<br>Contour lines of a slowly moving landscape. | outdoors, maps, calm | travel, outdoors, maps, editorial | — | shader `topographic.frag` | — |
 | **Moiré**<br>Two ring patterns interfering. | op-art, hypnotic | art, experimental | anything readable (vibrates) | shader `moire.frag` | — |
-| **Truchet tiles**<br>Random quarter-circles forming endless paths. | geometric, playful | patterns, loading, brand textures | calm products | shader `truchet-tiles.frag` | — |
-| **Kaleidoscope**<br>Noise mirrored eight ways. | psychedelic | music, festivals | most UIs | shader `kaleidoscope.frag` | — |
 
 ## Fluids and elements
 
-Smoke, ink, fire, water.
+Smoke, ink, water.
 
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
 | **Smoke**<br>Soft white smoke curling on black. | moody, mysterious | dark heroes, fashion, music | bright themes | shader `smoke.frag` | — |
 | **Ink in water**<br>Blue and magenta ink spreading on paper-white. | artistic, organic | creative, editorial, beauty | data UIs | shader `ink-in-water.frag` | — |
-| **Fire**<br>A flickering flame from layered noise. | heat, danger, energy | gaming, streaks, warnings | calm products | shader `fire.frag` | — |
 | **Water ripple**<br>Rings spreading from the pointer. | water, touch feedback | tap feedback, water brands | long-running backgrounds | shader `ripple.frag` | — |
 | **Watercolour**<br>Pigment pools with darker dried edges on paper. | handmade, gentle | children, wellness, invitations | tech | shader `watercolor.frag` | — |
 
@@ -105,7 +100,6 @@ Space, perspective, rotating forms.
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
 | **Dot globe**<br>A rotating sphere of dots. | global, connected | presence, maps, SaaS reach | small screens | canvas `js/effects.js` | [cobe (WebGL globe)](https://github.com/shuding/cobe) |
-| **Retro grid**<br>Synthwave sun and an endless perspective grid. | 80s synthwave | music, gaming, retro launches | serious products | shader `retro-grid.frag` | [Magic UI retro grid](https://magicui.design/docs/components/retro-grid) |
 | **Dot grid that reacts**<br>Dots push away and light up near the pointer. | interactive, technical | dev tools heroes, portfolio | mobile-first (needs idle path) | canvas `js/effects.js` | [React Bits dot grid](https://reactbits.dev) |
 
 ## Lines and borders

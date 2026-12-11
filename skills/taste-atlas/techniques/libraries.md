@@ -34,9 +34,9 @@ Where to find more effects, and what you may do with them. **Link or install; ne
 
 | Source | Licence | Strongest for |
 |---|---|---|
-| [React Bits](https://reactbits.dev) | MIT + Commons Clause | The widest free set of WebGL backgrounds (Galaxy, Plasma, Liquid Ether, Dot Grid, Grid Distortion, Light Pillar) and text effects |
+| [React Bits](https://reactbits.dev) | MIT + Commons Clause | The widest free set of WebGL backgrounds (Galaxy, Liquid Ether, Dot Grid, Grid Distortion, Light Pillar) and text effects |
 | [Aceternity UI](https://ui.aceternity.com) | Custom | Beams, lamp, glowing effect, sparkles, meteors, world map, pixelated canvas |
-| [Magic UI](https://magicui.design) | MIT | Border beam, animated beam, globe, flickering grid, retro grid, meteors, confetti |
+| [Magic UI](https://magicui.design) | MIT | Border beam, animated beam, globe, flickering grid, meteors, confetti |
 | [Motion Primitives](https://motion-primitives.com) | MIT | Text scramble, border trail, text shimmer, spotlight |
 | [Fancy Components](https://www.fancycomponents.dev) | MIT | Variable-font text, breathing text, gooey filter |
 | [Animate UI](https://animate-ui.com) | MIT + Commons Clause | Backgrounds (stars, bubbles), animated primitives |
