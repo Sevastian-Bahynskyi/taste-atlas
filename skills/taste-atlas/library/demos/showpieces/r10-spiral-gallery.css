@@ -1,0 +1,24 @@
+/* Hand-written: styles of r10-spiral-gallery, scoped to .t-r10-spiral-gallery. */
+.t-r10-spiral-gallery { background: #fbfbfa; }
+.t-r10-spiral-gallery .host { outline: none; touch-action: none; user-select: none; -webkit-user-select: none; font-family: "Geist", system-ui, sans-serif; color: #111; container-type: size; }
+.t-r10-spiral-gallery .mark { position: absolute; left: 22px; top: 18px; font: 700 17px/.92 "Geist", sans-serif; letter-spacing: -.04em; z-index: 2; pointer-events: none; }
+.t-r10-spiral-gallery .menu { all: unset; position: absolute; right: 18px; top: 16px; z-index: 2; display: flex; align-items: center; gap: 22px; padding: 8px 10px 8px 14px; border-radius: 9px;
+  background: #ececea; font: 500 12px "Geist", sans-serif; cursor: pointer; }
+.t-r10-spiral-gallery .menu i { width: 12px; height: 12px; background: radial-gradient(circle, #111 1.3px, transparent 1.6px) 0 0 / 6px 6px; }
+.t-r10-spiral-gallery .head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: min(330px, 46cqw); text-align: center; pointer-events: none; display: grid; justify-items: center; gap: 16px; }
+.t-r10-spiral-gallery .head h2 { margin: 0; font: 600 clamp(12px, 1.55cqw, 21px)/1.18 "Geist", sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+.t-r10-spiral-gallery .head h2 span { color: #a3a3a0; }
+.t-r10-spiral-gallery .cta { pointer-events: auto; padding: 7px 12px; border-radius: 6px; background: #111; color: #fff; text-decoration: none; font: 500 clamp(10px, .95cqw, 12.5px) "Geist", sans-serif; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.t-r10-spiral-gallery .cta:hover { transform: scale(1.05); }
+.t-r10-spiral-gallery .tag { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.t-r10-spiral-gallery .tag > * { position: absolute; white-space: nowrap; }
+.t-r10-spiral-gallery .tag b { left: 0; bottom: 4px; transform: translateX(-50%); font: 600 10px "Geist Mono", monospace; letter-spacing: .06em; background: #111; color: #fff; padding: 4px 7px; border-radius: 99px; margin-bottom: 52px; }
+.t-r10-spiral-gallery .tag span { left: 0; top: 0; transform: translate(-50%, 58px); font: 500 12px "Geist", sans-serif; background: #fffd; padding: 3px 8px; border-radius: 99px; backdrop-filter: blur(6px); }
+.t-r10-spiral-gallery .lift .tag { opacity: 1; }
+.t-r10-spiral-gallery .hint { position: absolute; left: 22px; bottom: 18px; z-index: 2; font: 500 10.5px "Geist Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #8b8b88; transition: opacity .6s; pointer-events: none; }
+.t-r10-spiral-gallery .used .hint { opacity: 0; }
+@container (max-width: 560px) {
+  .t-r10-spiral-gallery .head { width: 36cqw; gap: 8px; } .t-r10-spiral-gallery .head h2 { font-size: 10px; } .t-r10-spiral-gallery .cta { font-size: 9px; padding: 5px 8px; }
+  .t-r10-spiral-gallery .mark { left: 14px; top: 12px; font-size: 13px; } .t-r10-spiral-gallery .menu { right: 12px; top: 10px; gap: 12px; padding: 6px 8px 6px 10px; font-size: 11px; }
+  .t-r10-spiral-gallery .hint { left: 14px; bottom: 10px; font-size: 9px; }
+}

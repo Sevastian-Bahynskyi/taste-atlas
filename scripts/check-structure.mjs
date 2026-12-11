@@ -48,6 +48,10 @@ const libIdx = JSON.parse(Object.values(lib)[1]);
 for (const e of libIdx.entries) {
   if (e.demo && !existsSync(join(ATLAS, "library", e.demo))) fail(`library: ${e.id} names a missing demo ${e.demo}`);
   if (e.status === "rejected" && existsSync(join(ATLAS, "library/demos", e.family || "-", e.id + ".js"))) fail(`library: ${e.id} is rejected but its code is still in demos/`);
+  if (e.hand && e.demo && existsSync(join(ATLAS, "library", e.demo))) { // hand-made: same module contract as the generated demos
+    const src = read(join(ATLAS, "library", e.demo));
+    if (!src.includes(`id: "${e.id}"`) || !/export const tile\b/.test(src) || !/export const mount\b/.test(src)) fail(`library: ${e.demo} must export tile (id "${e.id}") and mount`);
+  }
 }
 
 // 3. links and anchors

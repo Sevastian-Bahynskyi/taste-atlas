@@ -32,4 +32,4 @@ export const tile = {
   },
 };
 
-export const mount = (el, opts = {}) => run(tile, el, { ...opts, css: [new URL("./r4-shared-expand.css", import.meta.url).href, new URL("./_kit.css", import.meta.url).href] });
+export const mount = (el, opts = {}) => run(tile, el, { ...opts, css: [new URL("./_kit.css", import.meta.url).href, new URL("./r4-shared-expand.css", import.meta.url).href] });

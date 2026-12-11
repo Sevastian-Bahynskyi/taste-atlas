@@ -27,7 +27,7 @@ demo.destroy(); // stops its loops, removes listeners, frees WebGL
 
 - `mount(el, opts) → Promise<{ destroy(), host, tile }>`. `opts.reduced` overrides `prefers-reduced-motion`; `opts.fonts: false` skips the Google Fonts link; `opts.onError(e)` hears a runtime error.
 - Each module exports `tile`: the original object (id, name, feel, kind, libs, `mount(host, api)`). [`runtime.js`](runtime.js) is the `api` it was written against: `loop`, `on`, `canvas`, `shader`, `three`, `scrollArea`, `gsap`, `photo`, `pointer`/`ptr`. Libraries load from jsDelivr at exact versions (GSAP 3.13.0, three.js 0.170.0).
-- Helpers shared by a family live in `demos/<family>/_kit.js` and `_kit.css`; a demo's own styles are in `<id>.css`, scoped to `.t-<id>`.
+- Helpers shared by a family live in `demos/<family>/_kit.js` and `_kit.css`; a demo's own styles are in `<id>.css`, scoped to `.t-<id>`. A module loads `_kit.css` first and its own CSS after it, so its rules win over the kit's resets at equal specificity.
 - The code is original (written for the lab from the idea named in each file's header). Pictures are painted stand-ins (`api.photo`): a real build needs the product's own images.
 - Building for real: keep the mechanism, port it to the project's stack (React `useEffect` mount and cleanup; Reanimated or Skia on mobile), and use the real content.
 
@@ -46,4 +46,5 @@ On 10 Dec the owner answered "No" to five carousels (cylinder, dome, globe, heli
 
 - New verdict from chat or a page: add it to [`verdicts.json`](verdicts.json) (target id, v, date, seen, where, note); never delete an old one.
 - New name for an effect: add it to [`aliases.json`](aliases.json). Element placement and same-effect merges: [`curation.json`](curation.json).
-- Then `node scripts/build-library.mjs` (rebuilds index.json and INDEX.md from the committed files). With the private lab: `node scripts/build-library.mjs --lab <lab dir>` also refreshes `lab.json` and the demo modules. `node scripts/check-structure.mjs` checks the library is up to date.
+- Hand-made demos (built here, not in the lab; the `showpieces` family): write `demos/<family>/<id>.js` (+ `<id>.css`) to the same module contract, then add the entry to [`handmade.json`](handmade.json) (id, family, element, kind, libs, name, feel, tech, source, licence, and `rebuilds`: the idea or reference ids it rebuilds; their INDEX.md lines then say "rebuilt as <id>", and `view.html?id=<that idea>` opens the rebuild). The generator indexes them and never deletes or rewrites their folder; a rebuild starts unjudged (the owner's verdict on the original stays on the original).
+- Then `node scripts/build-library.mjs` (rebuilds index.json and INDEX.md from the committed files). With the private lab: `node scripts/build-library.mjs --lab <lab dir>` also refreshes `lab.json` and the lab's demo modules (hand-made families are kept). `node scripts/check-structure.mjs` checks the library is up to date.

@@ -36,12 +36,12 @@ ul.links { columns: 2 240px; padding-left: 18px; } ul.links li { margin: 2px 0; 
 <script type="module">
 // view.html?id=<id>              one demo at the size it was made for (440 × 320; add &size=fill to fill the screen, fine for most canvas and WebGL demos)
 // view.html?element=<element>    every runnable demo of an element page, as tiles
-// view.html?family=<family>      every demo of a family (scroll-3d, kinetic-type, cursor-physics, micro-interactions, shader-elements, depth-3d)
+// view.html?family=<family>      every demo of a family (scroll-3d, kinetic-type, cursor-physics, micro-interactions, shader-elements, depth-3d, showpieces)
 // view.html                      the list
 const app = document.getElementById("app");
 const q = new URLSearchParams(location.search);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const HINT = { scroll: "scroll inside", pointer: "move or drag", tap: "tap", drag: "drag", loop: "plays by itself" };
+const HINT = { scroll: "scroll inside", pointer: "move or drag", tap: "tap", drag: "drag", loop: "plays by itself", hold: "press and hold" };
 const idx = await (await fetch(new URL("index.json", import.meta.url))).json();
 const runnable = idx.entries.filter((e) => e.demo);
 const verdictText = (e) => e.verdicts.filter((v) => v.v !== "note" || v.note).map((v) => `${v.v} ${v.date} (${v.seen})${v.note ? ` "${esc(v.note)}"` : ""}`).join(" · ") || "not judged";
@@ -53,7 +53,8 @@ async function mountInto(stage, e) {
 function showErr(stage, e, err) { console.error(`[view ${e.id}]`, err); const d = document.createElement("div"); d.className = "err"; d.textContent = `${e.id}: ${err && (err.stack || err.message || err)}`; stage.append(d); }
 
 async function one(id) {
-  const e = idx.entries.find((x) => x.id === id);
+  let e = idx.entries.find((x) => x.id === id);
+  if (e && !e.demo && e.rebuilt_as?.length) e = idx.entries.find((x) => x.id === e.rebuilt_as[0]) || e; // an idea or reference opens its rebuild
   if (!e) { app.innerHTML = `<div class="wrap"><h1>No entry "${esc(id)}"</h1><p class="lead">Search library/INDEX.md for its name.</p></div>`; return; }
   document.title = e.name;
   const tile = q.get("size") !== "fill";
