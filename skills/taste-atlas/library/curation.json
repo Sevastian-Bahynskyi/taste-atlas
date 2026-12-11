@@ -143,7 +143,8 @@
  "recipes": {
   "velocity-ribbon.js": "r4-velocity-gallery",
   "curved-wall.js": "r4-curved-shop-wall",
-  "card-deck.js": "r4-stacking-cards-depth"
+  "card-deck.js": "r4-stacking-cards-depth",
+  "before-after.js": "idea-before-after-hero"
  },
  "ideas": [
   {"id": "idea-dome-gallery", "key": "car:dome", "name": "Dome gallery: images inside a sphere, drag to look around", "element": "cards-galleries", "live": "https://reactbits.dev/components/dome-gallery"},
@@ -155,6 +156,18 @@
   {"id": "idea-keen-3d-wheel", "key": "car:keen", "name": "Keen Slider 3D ring and iOS-style wheel picker", "element": "cards-galleries", "live": "https://keen-slider.io/examples"},
   {"id": "idea-gsap-seamless-loop", "key": "car:loop", "name": "Endless loop with momentum (GSAP seamless loop helper)", "element": "cards-galleries", "live": "https://gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop"},
   {"id": "idea-style-drum", "key": "car:drum", "name": "Style drum: every style on a cylinder, names stretch with speed (invented, not built)", "element": "cards-galleries", "live": null},
-  {"id": "idea-element-orbits", "key": "car:orbit", "name": "Element orbits: rings of cards you scroll down through (invented, not built)", "element": "cards-galleries", "live": null}
+  {"id": "idea-element-orbits", "key": "car:orbit", "name": "Element orbits: rings of cards you scroll down through (invented, not built)", "element": "cards-galleries", "live": null},
+  {"id": "idea-before-after-hero", "key": "reel:charles2:before-after", "name": "Before/after hero: drag a divider and a line sketch turns into the finished photo hero (Charles Liu part 2 at 0:06, demo by motionsites.ai)", "element": "hero", "live": "https://www.instagram.com/p/DgnST0zRoB8/"},
+  {"id": "idea-liquid-distortion", "key": "reel:charles2:liquid", "name": "Liquid distortion: a picture melts into the next one, liquid and slow (Charles Liu part 2 at 0:10, demo by motionsites.ai)", "element": "transitions", "live": "https://www.instagram.com/p/DgnST0zRoB8/"},
+  {"id": "idea-spiral-gallery", "key": "reel:charles2:spiral", "name": "Spiral gallery: the images sit on a spiral around the headline instead of a grid, and turn with scroll (Charles Liu part 2 at 0:18, by Basit A. Khan)", "element": "cards-galleries", "live": "https://www.instagram.com/p/DgnST0zRoB8/"},
+  {"id": "idea-x-light-shafts", "key": "catalog:light-shafts", "name": "Light shafts (god rays from above) (catalog ✗; shader recipe kept in techniques/recipes)", "element": "backgrounds"},
+  {"id": "idea-x-aurora-curtains", "key": "catalog:aurora-curtains", "name": "Aurora curtains (catalog ✗; shader recipe kept in techniques/recipes)", "element": "backgrounds"},
+  {"id": "idea-x-radar-sweep", "key": "catalog:radar-sweep", "name": "Radar sweep (catalog ✗; shader recipe kept in techniques/recipes)", "element": "states-empty-404-loaders"},
+  {"id": "idea-x-pixel-dissolve", "key": "catalog:pixel-dissolve", "name": "Pixel dissolve (catalog ✗; shader recipe kept in techniques/recipes)", "element": "transitions"},
+  {"id": "idea-x-liquid-wipe", "key": "catalog:liquid-wipe", "name": "Liquid wipe: a wavy refracting edge sweeps across (catalog ✗; shader recipe kept in techniques/recipes)", "element": "transitions"},
+  {"id": "idea-x-displacement-hover", "key": "catalog:displacement-hover", "name": "Displacement on hover: the picture melts near the pointer (catalog ✗; shader recipe kept in techniques/recipes)", "element": "cards-galleries"},
+  {"id": "idea-x-gradient-map", "key": "catalog:gradient-map", "name": "Gradient map (duotone) (catalog ✗; shader recipe kept in techniques/recipes)", "element": "backgrounds"},
+  {"id": "idea-x-pixel-sorting", "key": "catalog:pixel-sorting", "name": "Pixel sorting (catalog ✗; shader recipe kept in techniques/recipes)", "element": "backgrounds"},
+  {"id": "idea-x-posterize", "key": "catalog:posterize", "name": "Posterize (catalog ✗; shader recipe kept in techniques/recipes)", "element": "backgrounds"}
  ]
 }

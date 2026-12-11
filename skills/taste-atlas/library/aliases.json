@@ -94,6 +94,27 @@
   "reveal under the cursor": ["r4-xray-blueprint"],
   "text ring": ["r4-ring-scroll", "r4-word-ring-ticker", "daikifujita"],
   "variable font": ["r4-axis-specimen", "r4-velocity-stretch"],
-  "particle text": ["r4-particle-hold"]
+  "particle text": ["r4-particle-hold"],
+  "before/after hero": ["idea-before-after-hero"],
+  "before after hero": ["idea-before-after-hero"],
+  "before and after": ["idea-before-after-hero"],
+  "comparison slider": ["idea-before-after-hero"],
+  "divider reveal": ["idea-before-after-hero"],
+  "sketch to photo": ["idea-before-after-hero"],
+  "liquid distortion": ["idea-liquid-distortion", "idea-x-displacement-hover"],
+  "image melt": ["idea-liquid-distortion"],
+  "melt transition": ["idea-liquid-distortion"],
+  "liquid image": ["idea-liquid-distortion"],
+  "spiral gallery": ["idea-spiral-gallery"],
+  "spiral": ["idea-spiral-gallery"],
+  "images around the headline": ["idea-spiral-gallery"],
+  "image accordion": ["r4-accordion-gallery"],
+  "accordion": ["r4-accordion-gallery"],
+  "accordion gallery": ["r4-accordion-gallery"],
+  "expanding strips": ["r4-accordion-gallery"],
+  "Summits accordion": ["r4-accordion-gallery"],
+  "liquid wipe": ["idea-x-liquid-wipe"],
+  "displacement on hover": ["idea-x-displacement-hover"],
+  "displacement": ["idea-x-displacement-hover"]
  }
 }

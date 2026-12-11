@@ -1249,6 +1249,89 @@
    "demo": null
   },
   {
+   "aliases": [
+    "before/after hero",
+    "before after hero",
+    "before and after",
+    "comparison slider",
+    "divider reveal",
+    "sketch to photo"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/p/DgnST0zRoB8/"
+   ],
+   "id": "idea-before-after-hero",
+   "kind": "idea",
+   "name": "Before/after hero: drag a divider and a line sketch turns into the finished photo hero (Charles Liu part 2 at 0:06, demo by motionsites.ai)",
+   "element": "hero",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "reel instagram.com/p/DgnST0zRoB8 (Charles Liu, 10 effects part 2), sent in chat",
+     "note": "i want them as well"
+    }
+   ],
+   "code": "../techniques/recipes/galleries/before-after.js",
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "liquid distortion",
+    "image melt",
+    "melt transition",
+    "liquid image"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/p/DgnST0zRoB8/"
+   ],
+   "id": "idea-liquid-distortion",
+   "kind": "idea",
+   "name": "Liquid distortion: a picture melts into the next one, liquid and slow (Charles Liu part 2 at 0:10, demo by motionsites.ai)",
+   "element": "transitions",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "reel instagram.com/p/DgnST0zRoB8 (Charles Liu, 10 effects part 2), sent in chat",
+     "note": "i want them as well"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "spiral gallery",
+    "spiral",
+    "images around the headline"
+   ],
+   "refs": [],
+   "live": [
+    "https://www.instagram.com/p/DgnST0zRoB8/"
+   ],
+   "id": "idea-spiral-gallery",
+   "kind": "idea",
+   "name": "Spiral gallery: the images sit on a spiral around the headline instead of a grid, and turn with scroll (Charles Liu part 2 at 0:18, by Basit A. Khan)",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "reel instagram.com/p/DgnST0zRoB8 (Charles Liu, 10 effects part 2), sent in chat",
+     "note": "i want them as well"
+    }
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
    "aliases": [],
    "refs": [],
    "live": [],
@@ -5863,6 +5946,49 @@
    "demo": null
   },
   {
+   "aliases": [
+    "image accordion",
+    "accordion",
+    "accordion gallery",
+    "expanding strips",
+    "Summits accordion"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r4-accordion-gallery",
+   "kind": "demo",
+   "name": "Accordion gallery with an upright label",
+   "feel": "One panel takes the room, the others thin to slats, and the name turns from sideways to upright as it opens.",
+   "element": "cards-galleries",
+   "family": "micro-interactions",
+   "lab_kind": "tap",
+   "tech": "CSS flex-grow transition",
+   "libs": [],
+   "gl": false,
+   "source": {
+    "label": "Codrops: expanding image accordion pattern",
+    "url": "https://tympanus.net/codrops/"
+   },
+   "licence": "original code",
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "preview",
+     "where": "reel instagram.com/p/DgnST0zRoB8 (Charles Liu, 10 effects part 2), sent in chat, image accordion at 0:28 (Summits: tall strips with numbers, the hovered strip stretches open, giant letters across)",
+     "note": "i want them as well; the 9 Dec demo of the same pattern was rated bad live: ask which version"
+    },
+    {
+     "v": "bad",
+     "date": "2026-12-09",
+     "seen": "live",
+     "where": "lab review page \"Buttons that explain\""
+    }
+   ],
+   "status": "ask",
+   "demo": "demos/micro-interactions/r4-accordion-gallery.js"
+  },
+  {
    "aliases": [],
    "refs": [
     "flighty"
@@ -6158,36 +6284,6 @@
      "date": "2026-12-09",
      "seen": "live",
      "where": "lab review page \"Shaders on the page\""
-    }
-   ],
-   "status": "rejected",
-   "demo": null
-  },
-  {
-   "aliases": [],
-   "refs": [],
-   "live": [],
-   "id": "r4-accordion-gallery",
-   "kind": "demo",
-   "name": "Accordion gallery with an upright label",
-   "feel": "One panel takes the room, the others thin to slats, and the name turns from sideways to upright as it opens.",
-   "element": "cards-galleries",
-   "family": "micro-interactions",
-   "lab_kind": "tap",
-   "tech": "CSS flex-grow transition",
-   "libs": [],
-   "gl": false,
-   "source": {
-    "label": "Codrops: expanding image accordion pattern",
-    "url": "https://tympanus.net/codrops/"
-   },
-   "licence": "original code",
-   "verdicts": [
-    {
-     "v": "bad",
-     "date": "2026-12-09",
-     "seen": "live",
-     "where": "lab review page \"Buttons that explain\""
     }
    ],
    "status": "rejected",
@@ -7659,6 +7755,192 @@
      "date": "2026-12-09",
      "seen": "preview",
      "where": "lab review page \"Depth\""
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-aurora-curtains",
+   "kind": "idea",
+   "name": "Aurora curtains (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "liquid distortion",
+    "displacement on hover",
+    "displacement"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-displacement-hover",
+   "kind": "idea",
+   "name": "Displacement on hover: the picture melts near the pointer (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "cards-galleries",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-gradient-map",
+   "kind": "idea",
+   "name": "Gradient map (duotone) (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-light-shafts",
+   "kind": "idea",
+   "name": "Light shafts (god rays from above) (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [
+    "liquid wipe"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-liquid-wipe",
+   "kind": "idea",
+   "name": "Liquid wipe: a wavy refracting edge sweeps across (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "transitions",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-pixel-dissolve",
+   "kind": "idea",
+   "name": "Pixel dissolve (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "transitions",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-pixel-sorting",
+   "kind": "idea",
+   "name": "Pixel sorting (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-posterize",
+   "kind": "idea",
+   "name": "Posterize (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "backgrounds",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
+    }
+   ],
+   "status": "rejected",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "idea-x-radar-sweep",
+   "kind": "idea",
+   "name": "Radar sweep (catalog ✗; shader recipe kept in techniques/recipes)",
+   "element": "states-empty-404-loaders",
+   "verdicts": [
+    {
+     "v": "no",
+     "date": "2026-12-08",
+     "seen": "live",
+     "where": "effects gallery (techniques/catalog.md ✗)",
+     "note": "date approximate: first recorded when the catalog was written"
     }
    ],
    "status": "rejected",

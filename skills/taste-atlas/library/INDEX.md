@@ -2,12 +2,16 @@
 
 # Library index
 
-262 entries: 109 runnable demos, 30 loved, 166 good, 0 to ask again, 15 not judged (or judged unseen), 51 rejected. How it works: [README.md](README.md).
+274 entries: 110 runnable demos, 33 loved, 166 good, 1 to ask again, 15 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
 **Line:** mark id · name · aka other names · verdicts, newest first (verdict date seen-as) · demo or code path · ref (reference ids) · live (where to see the original).
 **Marks:** ★ loved · ✓ good · ⚠ conflicting verdicts, ask the owner again · · not judged · ? judged only without seeing it (not a ban) · ✗ rejected after seeing it (no code kept).
+
+## Ask the owner again
+
+- ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 ## navigation-web
 
@@ -98,6 +102,7 @@ Page: [../elements/hero.md](../elements/hero.md)
 **Already liked**
 - ★ daikifujita · Daiki Fujita: an ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring · loved 2026-12-11 live "crazy… if we could build this it would be extremely valuable" · live daikifujita.com
 - ★ sixg-studio · 6G Studio: free-fall avatar and helix of work · aka helix, 6G, spiral of work, car:helix, zero gravity, orbit · loved 2026-12-11 live "loves 6g-studio.com (helix)"; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live 6g-studio.com
+- ★ idea-before-after-hero · Before/after hero: drag a divider and a line sketch turns into the finished photo hero (Charles Liu part 2 at 0:06, demo by motionsites.ai) · aka before/after hero, before after hero, before and after, comparison slider, divider reveal, sketch to photo · loved 2026-12-11 preview "i want them as well" · code techniques/recipes/galleries/before-after.js · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-clay-diorama · Cottage diorama, sun sweeping · aka diorama · good 2026-12-09 live · demo demos/depth-3d/r4-clay-diorama.js · ref igloo-inc, immersive-garden, daylight-computer, bruno-simon, sunseto
 - ✓ r4-rack-focus · Rack focus across four layers · aka rack focus · good 2026-12-09 live · demo demos/depth-3d/r4-rack-focus.js
 - ✓ r4-room-scan · A room revealed by a laser scan · good 2026-12-09 live · demo demos/depth-3d/r4-room-scan.js
@@ -171,6 +176,7 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ★ r4-velocity-skew-stack · Velocity skew, then settle · aka speed smear · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-velocity-skew-stack.js
 - ★ outpace-studios · Outpace Studios: work on a curved wall · aka curved wall, Outpace, concave wall, car:wall · loved 2026-12-11 live "loves outpacestudios.com (curved wall)"; good 2026-12-09 preview · live outpacestudios.com
 - ★ phantom-land · Phantom: an infinite wall of work you drag · aka drag wall, infinite drag wall, infinite canvas, Phantom, car:drag · loved 2026-12-11 live "loves phantom.land (drag wall)"; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 preview · live phantom.land
+- ★ idea-spiral-gallery · Spiral gallery: the images sit on a spiral around the headline instead of a grid, and turn with scroll (Charles Liu part 2 at 0:18, by Basit A. Khan) · aka spiral gallery, spiral, images around the headline · loved 2026-12-11 preview "i want them as well" · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-barrel-marquee · Marquee wrapped on a barrel · aka marquee · good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
 - ✓ r4-cloth-posters · Posters hanging like cloth · aka cloth · good 2026-12-09 live · demo demos/depth-3d/r4-cloth-posters.js
 - ✓ r4-clothesline-prints · Prints on a line · aka clothesline · good 2026-12-09 live · demo demos/cursor-physics/r4-clothesline-prints.js
@@ -179,6 +185,9 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ✓ r4-throw-stack · Throwable card stack · aka card deck, swipe deck · good 2026-12-09 live · demo demos/cursor-physics/r4-throw-stack.js · ref things3
 - ✓ showcase-work-in-orbit · Work in orbit (6G Studio, Phantom Land) · aka orbit · good 2026-12-09 live · code techniques/showcase/demos/24-work-in-orbit.js
 - ✓ reel-fx-image-mask-reveal · Image mask reveal (Dzianis) · aka mask reveal, northwall (getlayers) · good 2026-12-10 preview · live instagram.com/reel/DguzRP6OJqi/ at 21s
+
+**Ask again**
+- ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**
 - · goodgrowth · Goodgrowth: projects on a globe, a CD spinning at the centre · aka globe, globe carousel · candidate, not judged · live goodgrowth.com
@@ -195,12 +204,12 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ? idea-dome-gallery · Dome gallery: images inside a sphere, drag to look around · aka dome, dome gallery, car:dome · no 2026-12-10 unseen "React Bits did not load on the phone" · live reactbits.dev/components/dome-gallery
 
 **Rejected**
-- ✗ r4-accordion-gallery · Accordion gallery with an upright label · bad 2026-12-09 live · no code kept
 - ✗ r4-dropped-prints · Prints that drop · bad 2026-12-09 live · no code kept
 - ✗ r4-exposure-gallery · Prints coming up in the developer · bad 2026-12-09 live · no code kept
 - ✗ r4-lenticular-postcard · Lenticular postcard · bad 2026-12-09 live · no code kept
 - ✗ r4-prism-wall · Wall of turning prisms, four pictures · bad 2026-12-09 live · no code kept
 - ✗ r4-rubber-reel · Rubber-band reel · bad 2026-12-09 live · no code kept
+- ✗ idea-x-displacement-hover · Displacement on hover: the picture melts near the pointer (catalog ✗; shader recipe kept in techniques/recipes) · aka liquid distortion, displacement on hover, displacement · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## sheets-modals
 
@@ -259,6 +268,11 @@ Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 - ✗ r4-print-registration · Print plates snapping into register · bad 2026-12-09 live · no code kept
 - ✗ r4-voxel-dunes · Dune flyover from a height map · bad 2026-12-09 live · no code kept
 - ✗ r4-b-room-particles-morph · Particles morph inside a room · bad 2026-12-09 preview · clip private (lab only)
+- ✗ idea-x-aurora-curtains · Aurora curtains (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-gradient-map · Gradient map (duotone) (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-light-shafts · Light shafts (god rays from above) (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-pixel-sorting · Pixel sorting (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-posterize · Posterize (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## type-motion
 
@@ -369,6 +383,7 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 
 **Already liked**
 - ★ r4-expand-to-full-bleed · Card opens to full bleed · aka shared element · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-expand-to-full-bleed.js · ref era-residence
+- ★ idea-liquid-distortion · Liquid distortion: a picture melts into the next one, liquid and slow (Charles Liu part 2 at 0:10, demo by motionsites.ai) · aka liquid distortion, image melt, melt transition, liquid image · loved 2026-12-11 preview "i want them as well" · live instagram.com/p/DgnST0zRoB8
 - ✓ r4-flip-grid-list · Grid to list, every cell travels · aka grid to list · good 2026-12-09 live · demo demos/micro-interactions/r4-flip-grid-list.js · ref things3
 - ✓ r4-shared-expand · Photo expands to the whole frame · aka shared element · good 2026-12-09 live · demo demos/micro-interactions/r4-shared-expand.js
 - ✓ r4-sheet-push-transition · Screen push with motion blur · good 2026-12-09 live · demo demos/shader-elements/r4-sheet-push-transition.js · ref the-line
@@ -382,6 +397,8 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 **Rejected**
 - ✗ r4-accordion-brochure · Folded brochure opening flat · bad 2026-12-09 live · no code kept
 - ✗ r4-glass-slat-transition · Glass slats turning between two stories · bad 2026-12-09 live · no code kept
+- ✗ idea-x-liquid-wipe · Liquid wipe: a wavy refracting edge sweeps across (catalog ✗; shader recipe kept in techniques/recipes) · aka liquid wipe · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-pixel-dissolve · Pixel dissolve (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## numbers-data
 
@@ -404,6 +421,9 @@ Page: [../elements/states-empty-404-loaders.md](../elements/states-empty-404-loa
 - ✓ r4-quality-meter · Confusing to polished, one screen · good 2026-12-09 live "Why is this j cluded here?" · demo demos/micro-interactions/r4-quality-meter.js
 - ✓ showcase-live-status · Live status on the control (Flighty, Live Activities) · good 2026-12-09 live · code techniques/showcase/demos/14-live-status.js
 - ✓ dynamic-island · Dynamic Island and Live Activities · aka dynamic island · good 2026-12-09 preview · live developer.apple.com/design/human-interface-guidelines/live-activities
+
+**Rejected**
+- ✗ idea-x-radar-sweep · Radar sweep (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## onboarding
 
