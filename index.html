@@ -77,6 +77,7 @@ async function mount(el, it) {
     const mix = (a, b, f) => { const e = f * f * (3 - 2 * f); const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((x, i) => x + (b[k][i] - x) * e) : a[k] + (b[k] - a[k]) * e; return o; };
     opts.uniforms = (t) => { const s = (t / 4) % seq.length, i = Math.floor(s); return mix(seq[i], seq[(i + 1) % seq.length], Math.min(1, (s - i) * 2.2)); };
   } else if (it.mood) opts.uniforms = auraUniforms(AURA_MOODS[it.mood]);
+  else if (it.uniforms) opts.uniforms = it.uniforms;
   if (it.text) { await document.fonts.ready; opts.texture = screenTexture(it.text); }
   let fx = mountShader(el, src, opts);
   return { dispose: () => fx?.dispose() };
