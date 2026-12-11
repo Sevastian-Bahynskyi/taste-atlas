@@ -171,10 +171,11 @@ export const tile = {
         else { const w = 7.5, acc = (target - pos) * w * w - 2 * w * vel; vel += acc * dt; pos += vel * dt; if (Math.abs(target - pos) < 1e-4 && Math.abs(vel) < 1e-3) keyed = false; }
       }
       const sp = reduced ? 0 : clamp(vel / 14, -1, 1);
+      const io = reduced ? 1 : 1 - Math.pow(1 - clamp((t - 0.15) / 1.5), 3), Rk = R / (0.12 + 0.88 * io); // opens flat, then bends
       for (let i = 0; i < NP; i++) {
         let x = i * STEP - pos; x = ((x % L) + L * 1.5) % L - L / 2;
         const u = cards[i].material.uniforms;
-        u.uX.value = x; u.uStretch.value = 1 + Math.abs(sp) * 0.06; u.uSplit.value = sp * 0.012; u.uR.value = R * (1 - Math.abs(sp) * 0.12);
+        u.uX.value = x; u.uStretch.value = 1 + Math.abs(sp) * 0.06; u.uSplit.value = sp * 0.012; u.uR.value = Rk * (1 - Math.abs(sp) * 0.12);
         cards[i].renderOrder = -Math.abs(x);
       }
       const idx = ((Math.round(pos / STEP) % NP) + NP) % NP;

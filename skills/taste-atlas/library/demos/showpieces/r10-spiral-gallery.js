@@ -156,7 +156,7 @@ export const tile = {
     host.querySelector(".cta").addEventListener("click", (e) => e.preventDefault(), { signal: api.signal });
 
     // --- input: wheel and drag push a velocity that decays (inertia) ---
-    let vel = 0, phase = 0.37, drag = null, lastUse = -1e9;
+    let vel = reduced ? 0 : 0.32, phase = 0.37, drag = null, lastUse = -1e9; // it opens with a sweep inward that slows to the idle drift
     const used = () => { lastUse = performance.now(); host.classList.add("used"); };
     api.on(host, "wheel", (e) => { e.preventDefault(); const dy = (e.deltaMode === 1 ? 32 : 1) * (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX);
       if (reduced) phase += dy * 0.00008; else vel = clamp(vel + dy * 0.00012, -0.6, 0.6); used(); }, { passive: false });
@@ -176,7 +176,7 @@ export const tile = {
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), QZ = new THREE.Quaternion(), G = new THREE.Quaternion(), P = new THREE.Vector3(), P2 = new THREE.Vector3(),
       S = new THREE.Vector3(), AX = new THREE.Vector3(), ZA = new THREE.Vector3(0, 0, 1), wp = new THREE.Vector3(), E = new THREE.Euler();
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-    const hov = new Float32Array(N); let hovered = -1, aspect = 1, spin = 0, flowDir = 1;
+    const hov = new Float32Array(N); let hovered = -1, aspect = 1, spin = 0, flowDir = 1, lastHw = 0;
     const TURNS = 2.05, R0 = 1.02, R1 = 3.35, KS = Math.log(R1 / R0), GH = new THREE.Quaternion();
     const at = (u, out, breath, wind) => { // spiral point for u (plane coords, then turned by G)
       const arrive = smooth(clamp((u - 0.8) / 0.2));
@@ -206,6 +206,9 @@ export const tile = {
     };
     api.loop((t, dt) => {
       aspect = host.clientWidth / Math.max(1, host.clientHeight);
+      // the headline is sized to the spiral's inner turn, so the pictures always pass around it, never over it
+      const unitPx = host.clientHeight / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z), hw = Math.round(2.15 * R0 * Math.min(1, aspect * 0.6 + 0.16) * unitPx);
+      if (hw !== lastHw) { lastHw = hw; host.style.setProperty("--hw", hw + "px"); host.classList.toggle("tight", hw < 200); }
       G.setFromEuler(E.set(0.12, -0.32, 0.04)); GH.identity().slerp(G, 0.5);
       const slow = hovered >= 0 ? 0.2 : 1;
       vel *= Math.exp(-dt * (drag ? 6 : 1.6));

@@ -210,6 +210,21 @@ export const tile = {
     const chip = new THREE.Mesh(chipG, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, transmission: 1, thickness: 1.2, ior: 1.31, dispersion: 8,
       iridescence: 1, iridescenceIOR: 1.4, iridescenceThicknessRange: [250, 700], clearcoat: 1, envMapIntensity: 1.6, flatShading: true }));
     chip.scale.setScalar(0.12); scene.add(chip);
+    // flecks of frost drifting round it: tiny twinkling points (additive, no depth write)
+    const NF = 70, fr = rng(99), fp = new Float32Array(NF * 3), fs = new Float32Array(NF);
+    for (let i = 0; i < NF; i++) { const a = fr() * Math.PI * 2, y = (fr() - 0.5) * 2.4, rr = 1.05 + fr() * 1.1; fp.set([Math.cos(a) * rr, y, Math.sin(a) * rr * 0.6], i * 3); fs[i] = fr(); }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.BufferAttribute(fp, 3)); fg.setAttribute("aSeed", new THREE.BufferAttribute(fs, 1));
+    const flecks = new THREE.Points(fg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uHold: { value: 0 } },
+      vertexShader: `attribute float aSeed; uniform float uTime, uPx, uHold; varying float vA; varying float vS;
+        void main(){ vec3 p = position; float t = uTime * (.15 + aSeed * .2) + aSeed * 40.; p.y += sin(t) * .12; p.xz *= 1. + uHold * .35;
+          vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+          vA = pow(.5 + .5 * sin(uTime * (1.2 + aSeed * 2.5) + aSeed * 30.), 6.) * (.35 + .65 * aSeed); vS = aSeed;
+          gl_PointSize = (2. + aSeed * 5.) * uPx * (6. / -mv.z); }`,
+      fragmentShader: `varying float vA; varying float vS; void main(){ vec2 q = gl_PointCoord * 2. - 1.; float d = length(q);
+          float star = max(0., 1. - d) + .6 * max(0., 1. - abs(q.x) * 9.) * max(0., 1. - abs(q.y)) + .6 * max(0., 1. - abs(q.y) * 9.) * max(0., 1. - abs(q.x));
+          vec3 tint = mix(vec3(1.), .6 + .4 * cos(6.28 * (vS + vec3(0., .33, .67))), .35);
+          gl_FragColor = vec4(tint * star * vA, 1.); }` }));
+    rig.add(flecks);
 
     // --- DOM: frame, cursor ring with progress, caption ---
     host.insertAdjacentHTML("beforeend", `
@@ -261,6 +276,9 @@ export const tile = {
       ice.thickness = 1.5 - 0.5 * c; ice.dispersion = 3 + 3 * c; ice.iridescence = 0.55 + 0.3 * c;
       spark.material.emissiveIntensity = 0.35 * c;
       ring.rotation.y += reduced ? 0 : dt * 0.12; ring.material.opacity = 0.85 - 0.6 * c;
+      flecks.material.uniforms.uTime.value = reduced ? 3 : t; flecks.material.uniforms.uHold.value = c;
+      const intro = reduced ? 1 : clamp(t / 1.6), io = 1 - Math.pow(1 - intro, 3);   // the shard arrives: grows in and settles
+      spin.scale.setScalar(0.82 + 0.18 * io); spin.position.y = (1 - io) * -0.25;
       const ca = reduced ? 1.2 : t * 0.45; chip.position.set(Math.cos(ca) * 1.75, 0.95 + Math.sin(ca * 1.3) * 0.12, Math.sin(ca) * 0.9); chip.rotation.set(t * 0.7, t * 0.5, 0);
       // background: marquee, glow follows the shard on screen and floods out on thaw
       scroll += reduced ? 0 : dt * (0.035 - 0.025 * c); bgU.uScroll.value = scroll; bgU.uTime.value = reduced ? 0 : t; bgU.uHold.value = c;
