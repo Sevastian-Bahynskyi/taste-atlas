@@ -1604,6 +1604,32 @@
    "demo": null
   },
   {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://grainient.supply/"
+   ],
+   "id": "grainient-supply",
+   "kind": "ref",
+   "name": "Grainient: what premium gradients look like",
+   "element": "backgrounds",
+   "candidate": false,
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-11",
+     "seen": "live",
+     "where": "chat",
+     "note": "these are what premium gradients look like"
+    }
+   ],
+   "rebuilt_as": [
+    "r11-grain-palettes"
+   ],
+   "status": "loved",
+   "demo": null
+  },
+  {
    "aliases": [
     "drag wall",
     "infinite drag wall",
@@ -6953,6 +6979,33 @@
    "verdicts": [],
    "status": "open",
    "demo": "demos/showpieces/r11-align-twist-band.js"
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [],
+   "id": "r11-grain-palettes",
+   "kind": "demo",
+   "hand": true,
+   "name": "Premium gradient palettes",
+   "feel": "Eighteen gradients built the way grainient.supply's are: light on a tinted dark or pale ground, a light ramp in OKLCH, soft forms with one firm edge, film grain. Flip with the arrows, the keys or a swipe; each breathes slowly and leans toward the pointer; Still CSS shows the no-WebGL version.",
+   "element": "backgrounds",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "WebGL2 · grain-light, grain-silk, grain-mesh.frag · OKLab ramp, gamut-mapped · domain warp · luminance film grain + TPDF dither · CSS still: grain-gradient.css",
+   "libs": [],
+   "gl": true,
+   "source": {
+    "label": "grainient.supply (looked at and measured, then rebuilt)",
+    "url": "https://grainient.supply/"
+   },
+   "licence": "original code",
+   "rebuilds": [
+    "grainient-supply"
+   ],
+   "verdicts": [],
+   "status": "open",
+   "demo": "demos/showpieces/r11-grain-palettes.js"
   },
   {
    "aliases": [],

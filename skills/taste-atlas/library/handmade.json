@@ -162,6 +162,15 @@
    "rebuilds": ["aligncanvas"],
    "source": { "label": "AlignCanvas, Tilt Grid template (look only)", "url": "https://aligncanvas.com/" },
    "licence": "original code; three.js MIT"
+  },
+  {
+   "id": "r11-grain-palettes", "family": "showpieces", "element": "backgrounds", "kind": "drag", "gl": true, "libs": [],
+   "name": "Premium gradient palettes",
+   "feel": "Eighteen gradients built the way grainient.supply's are: light on a tinted dark or pale ground, a light ramp in OKLCH, soft forms with one firm edge, film grain. Flip with the arrows, the keys or a swipe; each breathes slowly and leans toward the pointer; Still CSS shows the no-WebGL version.",
+   "tech": "WebGL2 · grain-light, grain-silk, grain-mesh.frag · OKLab ramp, gamut-mapped · domain warp · luminance film grain + TPDF dither · CSS still: grain-gradient.css",
+   "rebuilds": ["grainient-supply"],
+   "source": { "label": "grainient.supply (looked at and measured, then rebuilt)", "url": "https://grainient.supply/" },
+   "licence": "original code"
   }
  ]
 }

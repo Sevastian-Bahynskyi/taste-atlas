@@ -50,7 +50,7 @@
 | [Claymorphism](styles/material-surface.md#claymorphism) | Puffy rounded cards with outer + double inner shadows | **high** |
 | [Chrome / Liquid Metal](styles/material-surface.md#chrome--liquid-metal) | Mercury blobs, melted metal letterforms | **med** |
 | [3D Clay / Toy](styles/material-surface.md#3d-clay--toy) | Chunky rounded 3D objects with matte plastic or clay finish | **high** |
-| [Grainy Gradients](styles/material-surface.md#grainy-gradients) | Visible film grain over the gradient | **high** |
+| [Grainy Gradients](styles/material-surface.md#grainy-gradients) | Visible luminance film grain over the gradient, strongest in the midtones | **med** |
 | [Gradient Mesh / Aura](styles/material-surface.md#gradient-mesh--aura) | Soft blended colour fields, glowing edges | **high** |
 
 ## [Tech and product UI](styles/tech-ui.md)
