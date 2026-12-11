@@ -2,7 +2,7 @@
 
 # Library index
 
-295 entries: 129 runnable demos, 49 loved, 161 good, 1 to ask again, 25 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+295 entries: 129 runnable demos, 55 loved, 161 good, 1 to ask again, 19 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -166,6 +166,12 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 **Already liked**
 - ★ r10-bend-arc · Projects on a bent arc · aka bent arc, circular gallery, bent strip, curved strip, project arc · loved 2026-12-11 live · demo demos/showpieces/r10-bend-arc.js · rebuilds mathias-adolfsson, idea-bent-strip
 - ★ r10-spiral-gallery · Spiral gallery around a headline · aka spiral gallery, spiral, images around the headline, vortex gallery, light trails · loved 2026-12-11 live "first priority: I want to get it" · demo demos/showpieces/r10-spiral-gallery.js · rebuilds idea-spiral-gallery
+- ★ r11-align-crossfire · Crossfire: four lanes of photos crossing at different depths · aka crossfire, aligncanvas layouts · loved 2026-12-12 live · demo demos/showpieces/r11-align-crossfire.js · rebuilds aligncanvas
+- ★ r11-align-flip-trio · Flip trio: cards flip round as they take the middle · aka flip trio, aligncanvas layouts · loved 2026-12-12 live · demo demos/showpieces/r11-align-flip-trio.js · rebuilds aligncanvas
+- ★ r11-align-glass-gallery · Glass gallery: a row bent by liquid-glass rims · aka glass gallery, glass row, aligncanvas layouts · loved 2026-12-12 live · demo demos/showpieces/r11-align-glass-gallery.js · rebuilds aligncanvas
+- ★ r11-align-masonry · Masonry: mixed-shape columns drifting opposite ways · aka masonry, aligncanvas layouts · loved 2026-12-12 live · demo demos/showpieces/r11-align-masonry.js · rebuilds aligncanvas
+- ★ r11-align-melt-row · Melt row: photos gliding into milky glass · aka melt row, aligncanvas layouts · loved 2026-12-12 live · demo demos/showpieces/r11-align-melt-row.js · rebuilds aligncanvas
+- ★ r11-align-tilt-grid · Tilt grid: an endless tilted wall edged in glass · aka tilt grid, aligncanvas layouts · loved 2026-12-12 live · demo demos/showpieces/r11-align-tilt-grid.js · rebuilds aligncanvas
 - ★ r4-barrel-marquee · Marquee wrapped on a barrel · loved 2026-12-11 live "picked as THE display for the 20 elements on the site"; good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
 - ★ r4-clothesline-prints · Prints on a line · aka clothesline · loved 2026-12-11 live; good 2026-12-09 live · demo demos/cursor-physics/r4-clothesline-prints.js
 - ★ r4-cover-flow · Cover flow on the scrollbar · aka cover flow · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-cover-flow.js · ref outpace-studios
@@ -201,19 +207,13 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 
 **Not judged yet**
 - · r11-align-amphitheater · Amphitheater: tiers of photos curving round you · aka amphitheater, amphitheatre, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-amphitheater.js · rebuilds aligncanvas
-- · r11-align-crossfire · Crossfire: four lanes of photos crossing at different depths · aka crossfire, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-crossfire.js · rebuilds aligncanvas
 - · r11-align-flare-duo · Flare duo: a wide card wiped by a flaring edge · aka flare duo, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-flare-duo.js · rebuilds aligncanvas
-- · r11-align-flip-trio · Flip trio: cards flip round as they take the middle · aka flip trio, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-flip-trio.js · rebuilds aligncanvas
 - · r11-align-glass-carousel · Glass carousel: a ring of curved cards around you · aka glass carousel, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-carousel.js · rebuilds aligncanvas
 - · r11-align-glass-feed · Glass feed: a vertical feed melting into the top and bottom · aka glass feed, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-feed.js · rebuilds aligncanvas
-- · r11-align-glass-gallery · Glass gallery: a row bent by liquid-glass rims · aka glass gallery, glass row, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-gallery.js · rebuilds aligncanvas
 - · r11-align-glass-stream · Glass stream: three columns streaming opposite ways through glass · aka glass stream, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-stream.js · rebuilds aligncanvas
 - · r11-align-marquee · Marquee: two curved ribbons of photos crossing · aka marquee, bent marquee, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-marquee.js · rebuilds aligncanvas
-- · r11-align-masonry · Masonry: mixed-shape columns drifting opposite ways · aka masonry, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-masonry.js · rebuilds aligncanvas
-- · r11-align-melt-row · Melt row: photos gliding into milky glass · aka melt row, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-melt-row.js · rebuilds aligncanvas
 - · r11-align-orb-marquee · Orb marquee: round photos stretched by thin glass · aka orb marquee, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-orb-marquee.js · rebuilds aligncanvas
 - · r11-align-side-push · Side push: each photo shoves the last off with a motion blur · aka side push, slide push, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-side-push.js · rebuilds aligncanvas
-- · r11-align-tilt-grid · Tilt grid: an endless tilted wall edged in glass · aka tilt grid, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-tilt-grid.js · rebuilds aligncanvas
 - · r11-align-twist-band · Twist band: rows of screens up a twisting ribbon · aka twist band, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-twist-band.js · rebuilds aligncanvas
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards

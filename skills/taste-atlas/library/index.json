@@ -142,6 +142,247 @@
    "demo": "demos/showpieces/r10-spiral-gallery.js"
   },
   {
+   "aliases": [
+    "crossfire",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-crossfire",
+   "kind": "demo",
+   "hand": true,
+   "name": "Crossfire: four lanes of photos crossing at different depths",
+   "feel": "Four lanes of photos cross in an X at different depths and stream past each other in opposite directions.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · four rotated lanes with alternating direction, depth per lane and a slight curve · group pose",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Crossfire template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-crossfire.js"
+  },
+  {
+   "aliases": [
+    "flip trio",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-flip-trio",
+   "kind": "demo",
+   "hand": true,
+   "name": "Flip trio: cards flip round as they take the middle",
+   "feel": "Three cards step along; each one flips round to face you as it takes the middle, the side ones showing their mirrored backs, while the frame edges smear into glass.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · rotation tied to slot offset (180° per slot) · double-sided cards · step motion · edge glass",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Flip Trio template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-flip-trio.js"
+  },
+  {
+   "aliases": [
+    "glass gallery",
+    "glass row",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-glass-gallery",
+   "kind": "demo",
+   "hand": true,
+   "name": "Glass gallery: a row bent by liquid-glass rims",
+   "feel": "A clean row of photos steps along while the left and right rims of the frame bend them like thick liquid glass: streaks, swelling, a rainbow fringe.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · edge-glass post pass (streak, bulge, 7-tap dispersion, mip soften) · step motion with spring snap",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Glass Gallery template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-glass-gallery.js"
+  },
+  {
+   "aliases": [
+    "masonry",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-masonry",
+   "kind": "demo",
+   "hand": true,
+   "name": "Masonry: mixed-shape columns drifting opposite ways",
+   "feel": "Columns of photos in mixed shapes drift in opposite directions and melt into glass at the top and bottom.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · shared r11 align engine · per-card size and crop (cover) · columns wrap on their own summed heights · top and bottom edge glass",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Masonry template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-masonry.js"
+  },
+  {
+   "aliases": [
+    "melt row",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-melt-row",
+   "kind": "demo",
+   "hand": true,
+   "name": "Melt row: photos gliding into milky glass",
+   "feel": "One row of photos glides sideways and melts into deep, milky glass at both sides of the frame, smearing into colour.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · edge-glass post pass at full refraction · flow motion with inertia",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Melt Row template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-melt-row.js"
+  },
+  {
+   "aliases": [
+    "tilt grid",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-tilt-grid",
+   "kind": "demo",
+   "hand": true,
+   "name": "Tilt grid: an endless tilted wall edged in glass",
+   "feel": "An endless wall of photos, tilted back like a table top, rolls away from you; all four edges of the frame bend it like glass.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · shared r11 align engine · grid on a plane tilted 40° (group pose) wrapping by rows · far shade and blur · edge glass on four rims",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Tilt Grid template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-tilt-grid.js"
+  },
+  {
    "aliases": [],
    "refs": [],
    "live": [],
@@ -6531,38 +6772,6 @@
   },
   {
    "aliases": [
-    "crossfire",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-crossfire",
-   "kind": "demo",
-   "hand": true,
-   "name": "Crossfire: four lanes of photos crossing at different depths",
-   "feel": "Four lanes of photos cross in an X at different depths and stream past each other in opposite directions.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · four rotated lanes with alternating direction, depth per lane and a slight curve · group pose",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Crossfire template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-crossfire.js"
-  },
-  {
-   "aliases": [
     "flare duo",
     "aligncanvas layouts"
    ],
@@ -6592,38 +6801,6 @@
    "verdicts": [],
    "status": "open",
    "demo": "demos/showpieces/r11-align-flare-duo.js"
-  },
-  {
-   "aliases": [
-    "flip trio",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-flip-trio",
-   "kind": "demo",
-   "hand": true,
-   "name": "Flip trio: cards flip round as they take the middle",
-   "feel": "Three cards step along; each one flips round to face you as it takes the middle, the side ones showing their mirrored backs, while the frame edges smear into glass.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · rotation tied to slot offset (180° per slot) · double-sided cards · step motion · edge glass",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Flip Trio template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-flip-trio.js"
   },
   {
    "aliases": [
@@ -6688,39 +6865,6 @@
    "verdicts": [],
    "status": "open",
    "demo": "demos/showpieces/r11-align-glass-feed.js"
-  },
-  {
-   "aliases": [
-    "glass gallery",
-    "glass row",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-glass-gallery",
-   "kind": "demo",
-   "hand": true,
-   "name": "Glass gallery: a row bent by liquid-glass rims",
-   "feel": "A clean row of photos steps along while the left and right rims of the frame bend them like thick liquid glass: streaks, swelling, a rainbow fringe.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · edge-glass post pass (streak, bulge, 7-tap dispersion, mip soften) · step motion with spring snap",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Glass Gallery template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-glass-gallery.js"
   },
   {
    "aliases": [
@@ -6789,70 +6933,6 @@
   },
   {
    "aliases": [
-    "masonry",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-masonry",
-   "kind": "demo",
-   "hand": true,
-   "name": "Masonry: mixed-shape columns drifting opposite ways",
-   "feel": "Columns of photos in mixed shapes drift in opposite directions and melt into glass at the top and bottom.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "scroll",
-   "tech": "three.js · shared r11 align engine · per-card size and crop (cover) · columns wrap on their own summed heights · top and bottom edge glass",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Masonry template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-masonry.js"
-  },
-  {
-   "aliases": [
-    "melt row",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-melt-row",
-   "kind": "demo",
-   "hand": true,
-   "name": "Melt row: photos gliding into milky glass",
-   "feel": "One row of photos glides sideways and melts into deep, milky glass at both sides of the frame, smearing into colour.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · edge-glass post pass at full refraction · flow motion with inertia",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Melt Row template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-melt-row.js"
-  },
-  {
-   "aliases": [
     "orb marquee",
     "aligncanvas layouts"
    ],
@@ -6915,38 +6995,6 @@
    "verdicts": [],
    "status": "open",
    "demo": "demos/showpieces/r11-align-side-push.js"
-  },
-  {
-   "aliases": [
-    "tilt grid",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-tilt-grid",
-   "kind": "demo",
-   "hand": true,
-   "name": "Tilt grid: an endless tilted wall edged in glass",
-   "feel": "An endless wall of photos, tilted back like a table top, rolls away from you; all four edges of the frame bend it like glass.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "scroll",
-   "tech": "three.js · shared r11 align engine · grid on a plane tilted 40° (group pose) wrapping by rows · far shade and blur · edge glass on four rims",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Tilt Grid template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-tilt-grid.js"
   },
   {
    "aliases": [
