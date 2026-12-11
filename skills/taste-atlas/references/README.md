@@ -35,6 +35,6 @@ node scripts/build.mjs --import-refs <folder>
 The import drops private fields (`captures`, `owner_signal`) and refuses entries with missing fields, unknown qualities or non-http links.
 
 - `qualities.json`: `[{id, name, one_line, signals: [..], fails_when}]`, at most about 15.
-- `refs.json`: `[{id, title, url, kind, by, qualities: [1–3 ids], why_good, contexts: [..], not_for, dial, technique, build_path: [{label, url}], assets_needed, built_with: {stack, claude, evidence}, checked}]`. A reference's full entry lives on its first quality's page; its other qualities link to it.
+- `refs.json`: `[{id, title, url, kind, by, qualities: [1–3 ids], why_good, contexts: [..], not_for, dial, technique, build_path: [{label, url}], assets_needed, built_with: {stack, claude, evidence}, checked, elements: [..], owner_mark?, status?: "candidate"}]`. A reference's full entry lives on its first quality's page; its other qualities link to it.
 
-All references here were checked live and rated Good by the owner on 9 Dec 2026 (two rated Bad were removed). Worked examples rebuilt from them are in [`../techniques/showcase/`](../techniques/showcase/README.md).
+The first 32 references were checked live and rated Good by the owner on 9 Dec 2026 (two rated Bad were removed); ★ marks the ones the owner later said they love (seen live). Entries with `status: "candidate"` were added from the owner's finds but not yet judged: show one live before you lean on it. Every verdict, with how it was seen, is in [`../library/INDEX.md`](../library/INDEX.md). Worked examples rebuilt from them are in [`../techniques/showcase/`](../techniques/showcase/README.md).

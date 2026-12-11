@@ -91,6 +91,22 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 - **Build path:** [Three.js Journey (Bruno Simon's course)](https://threejs-journey.com/) · [three.js glTF loading](https://threejs.org/manual/#en/load-gltf) · [Blender manual: baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html)
 - **Built with:** three.js, vehicle physics, Blender (baked lighting) ([source 1](https://www.awwwards.com/websites/sites_of_the_month/), [source 2](https://threejs-journey.com/))
 
+### ITom Dev: a hand-drawn corridor of doors
+
+[itomdev.com](https://itomdev.com/) · site · Tomasz 'ITom' Szmajda · checked 2026-12-11
+
+Also: [Content moves through space](q-space.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** There is no menu: you walk down a hand-drawn 3D corridor and each door opens a section of the work (about, an illustrated rooftop with project panels, an ocean with signposts). Scroll moves the camera, so it plays like a game while staying a portfolio. The owner also noted a clothesline gallery (11 Dec).
+- **Contexts:** personal or studio portfolio; game or illustration brand; a playful about page
+- **Not for:** Anything people must scan quickly; brands without an illustrator.
+- **Dial:** Subtle: one corridor scrolled toward a few doors. Loud: rooms behind every door with their own scenes.
+- **Technique:** Scroll drives a camera down a 3D corridor built in Blender; doors are the navigation; custom shaders paint-reveal the sketched elements; compressed 3D assets keep it light on phones.
+- **Needs:** Hand-drawn or consistently styled 3D illustration; without it, a corridor is a generic tunnel.
+- **Build path:** [DesignRush: ITom Dev website design](https://www.designrush.com/best-designs/websites/itom-dev-website-design) · [React Three Fiber docs](https://r3f.docs.pmnd.rs/) · [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** React, Next.js, three.js / React Three Fiber, GSAP, custom shaders, Blender, Figma ([source 1](https://www.designrush.com/best-designs/websites/itom-dev-website-design), [source 2](https://www.landing.love/sites/itomdev/))
+
 ## Also shows this quality
 
 - [6G Studio: free-fall avatar and helix of work](q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): creative portfolio index; agency or studio home; music / artist page
@@ -98,3 +114,4 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 - [Oryzo AI: a cork coaster sold like a launch](q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch): single-product launch; hardware or accessory page; feature-by-feature product tour
 - [Meridian Calibre 01: a watch taken apart by the scroll](q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll): hardware or product anatomy; feature breakdown of an app (layers of a system); luxury product launch
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): energy, home or utility service; subscription pricing told as a story; real-estate or hospitality at a specific hour
+- [Daiki Fujita: an ice shard that holds the work](q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation

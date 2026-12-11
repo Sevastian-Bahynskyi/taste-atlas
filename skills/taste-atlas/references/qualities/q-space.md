@@ -22,6 +22,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [One signature move, everything else quiet](q-one-signature.md), [A real object or scene you can visit](q-real-scene.md)
 
+- **Owner:** ★ loved, 2026-12-11, seen live
 - **Why it is good:** One idea carries everything: a 3D avatar falls through the centre while the client work orbits him in a helix, reflected on his jacket. A 'Zero gravity' switch inverts the page and lets the cards float free, with the music slowing. Client logos and nav stay tiny and calm, so the falling figure is the brand.
 - **Contexts:** creative portfolio index; agency or studio home; music / artist page; event lineup; product range around a hero object
 - **Not for:** Corporate B2B, accessibility-critical flows, slow devices without a static fallback.
@@ -37,6 +38,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md), [A real o
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
+- **Owner:** ★ loved, 2026-12-11, seen live
 - **Why it is good:** The whole case-study index is one ribbon of cards bent around you like the inside of a cylinder, moving sideways as you scroll; cards at the edges turn away in true perspective. Everything else (headline, one button, client logos) is small and quiet on white, so the curve is the only signature. Restraint is what makes it feel premium rather than gimmicky.
 - **Contexts:** portfolio or case-study index; app store / template gallery; product feature carousel; team or people strip; press logos and quotes
 - **Not for:** Long lists where people search or compare; text-heavy cards.
@@ -52,6 +54,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
+- **Owner:** ★ loved, 2026-12-11, seen live
 - **Why it is good:** The homepage is the whole portfolio: an endless grid of project tiles you drag in any direction with inertia, tiles wrapping seamlessly, each a different medium (3D characters, packaging, apps, posters). Small mono captions under each tile and a floating pill nav (Work / About / Careers) are the only chrome. It turns browsing into exploring without hiding anything.
 - **Contexts:** portfolio or agency index; photo or asset library; moodboard / inspiration board; event lineup or speakers; product catalogue for browsing, not searching
 - **Not for:** Search-and-compare shopping or anything with an order users must follow.
@@ -61,8 +64,57 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 - **Build path:** [GSAP Observer (wheel/touch/drag as one input)](https://gsap.com/docs/v3/Plugins/Observer/) · [GSAP Draggable + InertiaPlugin](https://gsap.com/docs/v3/Plugins/Draggable/) · [MDN: Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
 - **Built with:** WebGL grid (engine not disclosed)
 
+### Goodgrowth: projects on a globe, a CD spinning at the centre
+
+[goodgrowth.com](https://goodgrowth.com/) · site · Matt Stone (sound: Lane Fujita) · checked 2026-12-11
+
+Also: [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The portfolio boots like a late-90s console (Insert Disc, a preloader counter with zeros for the O's), then shows the work as a strip wrapped round a globe you scroll or swipe, with a CD spinning at the centre that also answers the scroll. Snapping is tuned so every rest pose lands cleanly; a screen-space Bayer dither gives the whole thing a print-like lo-fi look.
+- **Contexts:** portfolio index; a catalogue of 10–30 items with a theme; launch page with a nostalgic concept
+- **Not for:** Search or comparison; products without a playful concept to carry the console metaphor.
+- **Dial:** Subtle: a globe strip of projects that snaps per item. Loud: boot sequence, spinning disc, sound and dithered sky.
+- **Technique:** Orthographic camera so meridians stay clean near the poles; the project band is one texture atlas shifted by latitude; the rotation ratio makes one project step advance the meridians exactly one step; on mobile a swipe commits exactly one step from where the gesture began; a shared Bayer dither runs in screen space.
+- **Needs:** Project thumbnails that survive a texture atlas, and a concept (here the console) that justifies the globe.
+- **Build path:** [Codrops: Goodgrowth case study](https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/) · [three.js OrthographicCamera](https://threejs.org/docs/#api/en/cameras/OrthographicCamera) · [GSAP Observer](https://gsap.com/docs/v3/Plugins/Observer/)
+- **Built with:** three.js, GSAP, Lenis, Vite, Web Audio API, Cinema4D (GLB models) ([source 1](https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/))
+
+### Mathias Adolfsson: projects on a bent arc, a barrel gallery inside
+
+[mathiasadolfsson.dev](https://mathiasadolfsson.dev/) · site · Mathias Adolfsson · checked 2026-12-11
+
+Also: [Nothing teleports](q-continuity.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Project images sit on a 180° oval arc in one full-screen WebGPU scene; the hovered slide bulges toward the cursor and the camera tilts a little. Opening a project expands its slide into the case-study backdrop, where a vertical barrel gallery bends with scroll speed and flattens at rest, so motion explains speed instead of decorating.
+- **Contexts:** portfolio index; case-study gallery; media archive browsed by scrolling
+- **Not for:** Short lists (the arc needs enough items), and phones where hover bulge is the only feedback.
+- **Dial:** Subtle: flat slides on a gentle arc. Loud: bulge to the cursor, camera tilt, barrel bend with speed.
+- **Technique:** Each slide's loop position is wrapped, turned into an angle and mapped to x, z and y-rotation; the arc radius grows with the project count; a vertex shader bends every plane to the same circle (uWrapAmount). One rAF loop lerps carousel, tilt and light; GSAP runs timed transitions.
+- **Needs:** A dozen or more strong project images; compressed textures for phones.
+- **Build path:** [Codrops: Mathias Adolfsson '26](https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/) · [three.js WebGPURenderer and TSL](https://threejs.org/docs/#api/en/renderers/webgpu/WebGPURenderer)
+- **Built with:** Nuxt, three.js WebGPURenderer + TSL (WebGL2 fallback), GSAP, Tailwind, Sanity, Mux, KTX2 textures ([source 1](https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/))
+
+### Juan Mora Romero: an endless Lab you drag
+
+[juanmoraromero.com](https://juanmoraromero.com/) · site · Juan Mora Romero · checked 2026-12-11
+
+Also: [The pointer touches something real](q-pointer-purpose.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The Lab is a draggable field with no edges: one arrangement repeats in every direction, so the experiments feel like a place you wander. A chromatic channel split grows with drag or scroll speed and fades after you stop, and the About page hangs posters that ripple like cloth. Awwwards Honorable Mention.
+- **Contexts:** lab or experiments page; moodboard; archive of many small pieces
+- **Not for:** Content with an order to follow, or few items (the repetition shows).
+- **Dial:** Subtle: a pannable tiled field. Loud: speed-driven channel split and cloth posters.
+- **Technique:** One arrangement in a fixed cluster; only a viewer offset changes, and each frame computes which whole-tile copies are on screen; a wrap folds the offset back into one tile to avoid precision drift; planes are pooled and real links follow them. The split samples the texture three times with per-channel offsets driven by a decaying energy value.
+- **Needs:** Many varied pieces of work; a field of few items repeats visibly.
+- **Build path:** [Codrops: Juan Mora Romero '26](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/) · [GSAP Observer](https://gsap.com/docs/v3/Plugins/Observer/)
+- **Built with:** Next.js 16, React 19, React Three Fiber, GSAP, Tailwind 4, Vitest ([source 1](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/), [source 2](https://www.awwwards.com/sites/juan-mora-romero))
+
 ## Also shows this quality
 
 - [Getty: Tracing Art, a painting's life on a timeline](q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): data or archive storytelling; product history / changelog; museum, gallery or heritage
 - [Active Theory: glass spine, projects in orbit](q-glass.md#active-theory-glass-spine-projects-in-orbit): studio or agency portfolio; brand world for a launch; event or festival site
 - [visionOS: glass windows in your room](q-glass.md#visionos-glass-windows-in-your-room): spatial or AR interfaces; media players over imagery; dashboards layered over a live map or camera
+- [ITom Dev: a hand-drawn corridor of doors](q-real-scene.md#itom-dev-a-hand-drawn-corridor-of-doors): personal or studio portfolio; game or illustration brand; a playful about page

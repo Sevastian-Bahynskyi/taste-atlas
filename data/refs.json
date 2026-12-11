@@ -180,7 +180,8 @@
   "elements": [
    "hero",
    "cards-galleries"
-  ]
+  ],
+  "owner_mark": "★ loved, 2026-12-11, seen live"
  },
  {
   "id": "why-zero",
@@ -298,7 +299,8 @@
   "checked": "2026-12-09",
   "elements": [
    "cards-galleries"
-  ]
+  ],
+  "owner_mark": "★ loved, 2026-12-11, seen live"
  },
  {
   "id": "era-residence",
@@ -1397,7 +1399,8 @@
   "checked": "2026-12-09",
   "elements": [
    "cards-galleries"
-  ]
+  ],
+  "owner_mark": "★ loved, 2026-12-11, seen live"
  },
  {
   "id": "bruno-simon",
@@ -1783,6 +1786,280 @@
   "elements": [
    "onboarding",
    "backgrounds"
+  ]
+ },
+ {
+  "id": "daikifujita",
+  "title": "Daiki Fujita: an ice shard that holds the work",
+  "url": "https://daikifujita.com/",
+  "kind": "site",
+  "by": "Daiki Fujita",
+  "built_with": {
+   "stack": [
+    "three.js",
+    "WebGL",
+    "GLSL",
+    "Framer (pages, CMS, hosting) with custom React components",
+    "Lenis",
+    "TypeScript",
+    "Web Audio API (all sound synthesised live)",
+    "Blender (dream-mode enemies)"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/",
+    "https://www.awwwards.com/sites/daiki-fujita-portfolio"
+   ]
+  },
+  "qualities": [
+   "q-glass",
+   "q-type-object",
+   "q-real-scene"
+  ],
+  "why_good": "The portfolio is one object: a glassy ice shard with the project logos slowly turning inside it and a ring of letters orbiting it, naming the work in view. Touching (on phones, holding) the shard breaks it into three works with a window into the dream between them; the refraction bends the real page behind it, so the glass reads as a material, not a filter. Big editorial type on a warm off-white grid sits behind, and a second 'Dream' mode is a full 3D game. The owner, 11 Dec: \"crazy… if we could build this it would be extremely valuable\".",
+  "contexts": [
+   "portfolio or studio index of a few flagship projects",
+   "product launch teaser around one object",
+   "hero that doubles as navigation",
+   "an easter-egg or second mode of a site"
+  ],
+  "not_for": "Dense lists, anything that must be fast on low-end phones, or a brand without one object worth holding.",
+  "dial": "Subtle: one refracting shard with logos inside over editorial type. Loud: shard that shatters into the works, an orbiting letter ring, sound and a second playable mode.",
+  "technique": "The shard is generated in the browser from a softened sphere shaped by two layers of noise and cut by random planes. A custom 'page painter' draws the layout behind it onto a 2D canvas, which becomes the texture the ice refracts, so the real page bends through it; dispersion traces each colour channel separately, so logo edges fringe like crystal. Three.js, WebGL and GLSL drive the ice and the dream world; Web Audio synthesises every sound.",
+  "build_path": [
+   {
+    "label": "Codrops: Daiki Fujita Portfolio 2026",
+    "url": "https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/"
+   },
+   {
+    "label": "three.js MeshPhysicalMaterial (transmission, dispersion)",
+    "url": "https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial"
+   },
+   {
+    "label": "three.js manual",
+    "url": "https://threejs.org/manual/"
+   }
+  ],
+  "assets_needed": "Real project logos or marks that read when bent by glass, and one strong object idea; the type and grid carry the rest.",
+  "checked": "2026-12-11",
+  "elements": [
+   "hero",
+   "logos-brand-marks",
+   "cards-galleries"
+  ],
+  "owner_mark": "★ loved, 2026-12-11, seen live"
+ },
+ {
+  "id": "goodgrowth",
+  "title": "Goodgrowth: projects on a globe, a CD spinning at the centre",
+  "url": "https://goodgrowth.com/",
+  "kind": "site",
+  "by": "Matt Stone (sound: Lane Fujita)",
+  "status": "candidate",
+  "built_with": {
+   "stack": [
+    "three.js",
+    "GSAP",
+    "Lenis",
+    "Vite",
+    "Web Audio API",
+    "Cinema4D (GLB models)"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/"
+   ]
+  },
+  "qualities": [
+   "q-space",
+   "q-one-signature"
+  ],
+  "why_good": "The portfolio boots like a late-90s console (Insert Disc, a preloader counter with zeros for the O's), then shows the work as a strip wrapped round a globe you scroll or swipe, with a CD spinning at the centre that also answers the scroll. Snapping is tuned so every rest pose lands cleanly; a screen-space Bayer dither gives the whole thing a print-like lo-fi look.",
+  "contexts": [
+   "portfolio index",
+   "a catalogue of 10–30 items with a theme",
+   "launch page with a nostalgic concept"
+  ],
+  "not_for": "Search or comparison; products without a playful concept to carry the console metaphor.",
+  "dial": "Subtle: a globe strip of projects that snaps per item. Loud: boot sequence, spinning disc, sound and dithered sky.",
+  "technique": "Orthographic camera so meridians stay clean near the poles; the project band is one texture atlas shifted by latitude; the rotation ratio makes one project step advance the meridians exactly one step; on mobile a swipe commits exactly one step from where the gesture began; a shared Bayer dither runs in screen space.",
+  "build_path": [
+   {
+    "label": "Codrops: Goodgrowth case study",
+    "url": "https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/"
+   },
+   {
+    "label": "three.js OrthographicCamera",
+    "url": "https://threejs.org/docs/#api/en/cameras/OrthographicCamera"
+   },
+   {
+    "label": "GSAP Observer",
+    "url": "https://gsap.com/docs/v3/Plugins/Observer/"
+   }
+  ],
+  "assets_needed": "Project thumbnails that survive a texture atlas, and a concept (here the console) that justifies the globe.",
+  "checked": "2026-12-11",
+  "elements": [
+   "cards-galleries"
+  ]
+ },
+ {
+  "id": "mathias-adolfsson",
+  "title": "Mathias Adolfsson: projects on a bent arc, a barrel gallery inside",
+  "url": "https://mathiasadolfsson.dev/",
+  "kind": "site",
+  "by": "Mathias Adolfsson",
+  "status": "candidate",
+  "built_with": {
+   "stack": [
+    "Nuxt",
+    "three.js WebGPURenderer + TSL (WebGL2 fallback)",
+    "GSAP",
+    "Tailwind",
+    "Sanity",
+    "Mux",
+    "KTX2 textures"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/"
+   ]
+  },
+  "qualities": [
+   "q-space",
+   "q-continuity"
+  ],
+  "why_good": "Project images sit on a 180° oval arc in one full-screen WebGPU scene; the hovered slide bulges toward the cursor and the camera tilts a little. Opening a project expands its slide into the case-study backdrop, where a vertical barrel gallery bends with scroll speed and flattens at rest, so motion explains speed instead of decorating.",
+  "contexts": [
+   "portfolio index",
+   "case-study gallery",
+   "media archive browsed by scrolling"
+  ],
+  "not_for": "Short lists (the arc needs enough items), and phones where hover bulge is the only feedback.",
+  "dial": "Subtle: flat slides on a gentle arc. Loud: bulge to the cursor, camera tilt, barrel bend with speed.",
+  "technique": "Each slide's loop position is wrapped, turned into an angle and mapped to x, z and y-rotation; the arc radius grows with the project count; a vertex shader bends every plane to the same circle (uWrapAmount). One rAF loop lerps carousel, tilt and light; GSAP runs timed transitions.",
+  "build_path": [
+   {
+    "label": "Codrops: Mathias Adolfsson '26",
+    "url": "https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/"
+   },
+   {
+    "label": "three.js WebGPURenderer and TSL",
+    "url": "https://threejs.org/docs/#api/en/renderers/webgpu/WebGPURenderer"
+   }
+  ],
+  "assets_needed": "A dozen or more strong project images; compressed textures for phones.",
+  "checked": "2026-12-11",
+  "elements": [
+   "cards-galleries"
+  ]
+ },
+ {
+  "id": "juan-mora-romero",
+  "title": "Juan Mora Romero: an endless Lab you drag",
+  "url": "https://juanmoraromero.com/",
+  "kind": "site",
+  "by": "Juan Mora Romero",
+  "status": "candidate",
+  "built_with": {
+   "stack": [
+    "Next.js 16",
+    "React 19",
+    "React Three Fiber",
+    "GSAP",
+    "Tailwind 4",
+    "Vitest"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/",
+    "https://www.awwwards.com/sites/juan-mora-romero"
+   ]
+  },
+  "qualities": [
+   "q-space",
+   "q-pointer-purpose"
+  ],
+  "why_good": "The Lab is a draggable field with no edges: one arrangement repeats in every direction, so the experiments feel like a place you wander. A chromatic channel split grows with drag or scroll speed and fades after you stop, and the About page hangs posters that ripple like cloth. Awwwards Honorable Mention.",
+  "contexts": [
+   "lab or experiments page",
+   "moodboard",
+   "archive of many small pieces"
+  ],
+  "not_for": "Content with an order to follow, or few items (the repetition shows).",
+  "dial": "Subtle: a pannable tiled field. Loud: speed-driven channel split and cloth posters.",
+  "technique": "One arrangement in a fixed cluster; only a viewer offset changes, and each frame computes which whole-tile copies are on screen; a wrap folds the offset back into one tile to avoid precision drift; planes are pooled and real links follow them. The split samples the texture three times with per-channel offsets driven by a decaying energy value.",
+  "build_path": [
+   {
+    "label": "Codrops: Juan Mora Romero '26",
+    "url": "https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/"
+   },
+   {
+    "label": "GSAP Observer",
+    "url": "https://gsap.com/docs/v3/Plugins/Observer/"
+   }
+  ],
+  "assets_needed": "Many varied pieces of work; a field of few items repeats visibly.",
+  "checked": "2026-12-11",
+  "elements": [
+   "cards-galleries"
+  ]
+ },
+ {
+  "id": "itom-dev",
+  "title": "ITom Dev: a hand-drawn corridor of doors",
+  "url": "https://itomdev.com/",
+  "kind": "site",
+  "by": "Tomasz 'ITom' Szmajda",
+  "status": "candidate",
+  "built_with": {
+   "stack": [
+    "React",
+    "Next.js",
+    "three.js / React Three Fiber",
+    "GSAP",
+    "custom shaders",
+    "Blender",
+    "Figma"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.designrush.com/best-designs/websites/itom-dev-website-design",
+    "https://www.landing.love/sites/itomdev/"
+   ]
+  },
+  "qualities": [
+   "q-real-scene",
+   "q-space"
+  ],
+  "why_good": "There is no menu: you walk down a hand-drawn 3D corridor and each door opens a section of the work (about, an illustrated rooftop with project panels, an ocean with signposts). Scroll moves the camera, so it plays like a game while staying a portfolio. The owner also noted a clothesline gallery (11 Dec).",
+  "contexts": [
+   "personal or studio portfolio",
+   "game or illustration brand",
+   "a playful about page"
+  ],
+  "not_for": "Anything people must scan quickly; brands without an illustrator.",
+  "dial": "Subtle: one corridor scrolled toward a few doors. Loud: rooms behind every door with their own scenes.",
+  "technique": "Scroll drives a camera down a 3D corridor built in Blender; doors are the navigation; custom shaders paint-reveal the sketched elements; compressed 3D assets keep it light on phones.",
+  "build_path": [
+   {
+    "label": "DesignRush: ITom Dev website design",
+    "url": "https://www.designrush.com/best-designs/websites/itom-dev-website-design"
+   },
+   {
+    "label": "React Three Fiber docs",
+    "url": "https://r3f.docs.pmnd.rs/"
+   },
+   {
+    "label": "GSAP ScrollTrigger",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "Hand-drawn or consistently styled 3D illustration; without it, a corridor is a generic tunnel.",
+  "checked": "2026-12-11",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "navigation-web"
   ]
  }
 ]

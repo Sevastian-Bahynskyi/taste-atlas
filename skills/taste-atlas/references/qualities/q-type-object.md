@@ -52,3 +52,4 @@ Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give dept
 - [Active Theory: glass spine, projects in orbit](q-glass.md#active-theory-glass-spine-projects-in-orbit): studio or agency portfolio; brand world for a launch; event or festival site
 - [Shopify Editions Winter '26: The Renaissance Edition](q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition): product release notes / changelog; feature index of a big platform; conference or keynote site
 - [Ridgeline: real terrain, built by Claude through the Webflow MCP](q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): outdoor, travel or sports brand; route or delivery tracking; data journalism with geography
+- [Daiki Fujita: an ice shard that holds the work](q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation

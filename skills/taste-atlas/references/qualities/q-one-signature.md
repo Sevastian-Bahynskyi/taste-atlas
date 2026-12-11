@@ -26,3 +26,4 @@ None yet.
 - [Flighty: flight state you read at a glance](q-control-state.md#flighty-flight-state-you-read-at-a-glance): delivery / ride / order tracking; long-running jobs (exports, uploads, builds); booking and travel
 - [Ponpon Mania: an interactive comic as a homepage](q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage): kids, games or entertainment; consumer app with a mascot; onboarding / empty states with characters
 - [Phantom: an infinite wall of work you drag](q-space.md#phantom-an-infinite-wall-of-work-you-drag): portfolio or agency index; photo or asset library; moodboard / inspiration board
+- [Goodgrowth: projects on a globe, a CD spinning at the centre](q-space.md#goodgrowth-projects-on-a-globe-a-cd-spinning-at-the-centre): portfolio index; a catalogue of 10–30 items with a theme; launch page with a nostalgic concept

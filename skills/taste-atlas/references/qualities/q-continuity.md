@@ -38,3 +38,4 @@ Also: [A control explains its state](q-control-state.md)
 - [Family (iOS wallet): fly, don't teleport](q-control-state.md#family-ios-wallet-fly-dont-teleport): payments and checkout; multi-step forms and onboarding; settings and confirmations
 - [Things 3: the Magic Plus button](q-control-state.md#things-3-the-magic-plus-button): task / list apps; drag to insert in any ordered list (playlists, itineraries, forms); kanban or planners
 - [Dynamic Island and Live Activities](q-control-state.md#dynamic-island-and-live-activities): delivery, ride or order status; timers, workouts, recordings; uploads and background jobs
+- [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): portfolio index; case-study gallery; media archive browsed by scrolling

@@ -60,3 +60,19 @@ Also: [Content moves through space](q-space.md)
 - **Needs:** Rich imagery or live content behind the glass.
 - **Build path:** [HIG: Materials](https://developer.apple.com/design/human-interface-guidelines/materials) · [WWDC25 219: Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/) · [MDN backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter)
 - **Built with:** visionOS glass material, SwiftUI, RealityKit ([source 1](https://developer.apple.com/design/human-interface-guidelines/materials))
+
+### Daiki Fujita: an ice shard that holds the work
+
+[daikifujita.com](https://daikifujita.com/) · site · Daiki Fujita · checked 2026-12-11
+
+Also: [Type set like an object](q-type-object.md), [A real object or scene you can visit](q-real-scene.md)
+
+- **Owner:** ★ loved, 2026-12-11, seen live
+- **Why it is good:** The portfolio is one object: a glassy ice shard with the project logos slowly turning inside it and a ring of letters orbiting it, naming the work in view. Touching (on phones, holding) the shard breaks it into three works with a window into the dream between them; the refraction bends the real page behind it, so the glass reads as a material, not a filter. Big editorial type on a warm off-white grid sits behind, and a second 'Dream' mode is a full 3D game. The owner, 11 Dec: "crazy… if we could build this it would be extremely valuable".
+- **Contexts:** portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation; an easter-egg or second mode of a site
+- **Not for:** Dense lists, anything that must be fast on low-end phones, or a brand without one object worth holding.
+- **Dial:** Subtle: one refracting shard with logos inside over editorial type. Loud: shard that shatters into the works, an orbiting letter ring, sound and a second playable mode.
+- **Technique:** The shard is generated in the browser from a softened sphere shaped by two layers of noise and cut by random planes. A custom 'page painter' draws the layout behind it onto a 2D canvas, which becomes the texture the ice refracts, so the real page bends through it; dispersion traces each colour channel separately, so logo edges fringe like crystal. Three.js, WebGL and GLSL drive the ice and the dream world; Web Audio synthesises every sound.
+- **Needs:** Real project logos or marks that read when bent by glass, and one strong object idea; the type and grid carry the rest.
+- **Build path:** [Codrops: Daiki Fujita Portfolio 2026](https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/) · [three.js MeshPhysicalMaterial (transmission, dispersion)](https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial) · [three.js manual](https://threejs.org/manual/)
+- **Built with:** three.js, WebGL, GLSL, Framer (pages, CMS, hosting) with custom React components, Lenis, TypeScript, Web Audio API (all sound synthesised live), Blender (dream-mode enemies) ([source 1](https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/), [source 2](https://www.awwwards.com/sites/daiki-fujita-portfolio))

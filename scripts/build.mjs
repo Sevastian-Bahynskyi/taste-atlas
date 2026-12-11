@@ -58,6 +58,8 @@ function refEntry(r, quals, here) {
   out.push(`${link(r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), r.url)}${meta ? " · " + meta : ""}${r.checked ? " · checked " + r.checked : ""}`, "");
   const other = (r.qualities || []).filter((q) => q !== here);
   if (other.length) out.push(`Also: ${other.map((q) => link(quals.get(q)?.name || q, q + ".md")).join(", ")}`, "");
+  if (r.owner_mark) out.push(`- **Owner:** ${r.owner_mark}`);
+  if (r.status === "candidate") out.push("- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.");
   out.push(`- **Why it is good:** ${r.why_good}`);
   out.push(`- **Contexts:** ${(r.contexts || []).join("; ")}`);
   if (r.not_for) out.push(`- **Not for:** ${r.not_for}`);
@@ -106,7 +108,7 @@ function refsFiles() {
   }
   // index: qualities, then contexts, then every reference
   const out = [HEAD, "# Reference index", "",
-    `${refs.length} references, ${qlist.length} qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.`, "",
+    `${refs.length} references (${refs.filter((r) => r.status === "candidate").length} candidates not yet judged; ★ = the owner loves it), ${qlist.length} qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.`, "",
     "## By quality", "", "| Quality | What it is | References |", "|---|---|---|"];
   for (const q of qlist) {
     const n = refs.filter((r) => r.qualities.includes(q.id)).length;
@@ -126,7 +128,7 @@ function refsFiles() {
   }
   out.push("", "## All references", "", "| Reference | Kind | Qualities | Technique |", "|---|---|---|---|");
   for (const r of refs) {
-    out.push(`| ${link(esc(r.title), `qualities/${r.qualities[0]}.md#${slug(r.title)}`)} | ${esc(r.kind)} | ${r.qualities.map((q) => esc(quals.get(q)?.name || q)).join(", ")} | ${esc(r.technique).slice(0, 90)}${(r.technique || "").length > 90 ? "…" : ""} |`);
+    out.push(`| ${r.owner_mark ? "★ " : r.status === "candidate" ? "(candidate) " : ""}${link(esc(r.title), `qualities/${r.qualities[0]}.md#${slug(r.title)}`)} | ${esc(r.kind)} | ${r.qualities.map((q) => esc(quals.get(q)?.name || q)).join(", ")} | ${esc(r.technique).slice(0, 90)}${(r.technique || "").length > 90 ? "…" : ""} |`);
   }
   out.push("");
   files[join(dir, "index.md")] = out.join("\n");
@@ -144,7 +146,7 @@ function elementFiles() {
     if (!f.endsWith(".md") || f === "README.md") continue;
     const p = join(dir, f), el = f.replace(/\.md$/, "");
     const rs = refs.filter((r) => (r.elements || []).includes(el));
-    const block = rs.length ? [START, "## References", "", ...rs.map((r) => `- ${link(r.title, `../references/qualities/${r.qualities[0]}.md#${slug(r.title)}`)}: ${r.url}`), END].join("\n") : "";
+    const block = rs.length ? [START, "## References", "", ...rs.map((r) => `- ${r.owner_mark ? "★ " : r.status === "candidate" ? "(candidate) " : ""}${link(r.title, `../references/qualities/${r.qualities[0]}.md#${slug(r.title)}`)}: ${r.url}`), END].join("\n") : "";
     let text = readFileSync(p, "utf8");
     const a = text.indexOf(START), b = text.indexOf(END);
     if (a >= 0 && b > a) text = text.slice(0, a).replace(/\n+$/, "\n") + (block ? "\n" + block : "") + text.slice(b + END.length).replace(/^\n*/, "\n");
