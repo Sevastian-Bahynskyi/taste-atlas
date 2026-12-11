@@ -47,6 +47,33 @@
    "licence": "original code; three.js MIT"
   },
   {
+   "id": "r11-align-amphitheater", "family": "showpieces", "element": "cards-galleries", "kind": "drag", "gl": true, "libs": ["three"],
+   "name": "Amphitheater: tiers of photos curving round you",
+   "feel": "Rows of photos rise in tiers around you like the seats of an amphitheatre, curving on their arcs and gliding round while a soft band of light sweeps along them.",
+   "tech": "three.js · shared r11 align engine · concentric arcs of concave-bent cards, tiers scaled to the same angular size · camera inside the bowl with a slow sway · light sweep",
+   "rebuilds": ["aligncanvas"],
+   "source": { "label": "AlignCanvas, Amphitheatre template (look only)", "url": "https://aligncanvas.com/" },
+   "licence": "original code; three.js MIT"
+  },
+  {
+   "id": "r11-align-twist-band", "family": "showpieces", "element": "cards-galleries", "kind": "scroll", "gl": true, "libs": ["three"],
+   "name": "Twist band: rows of screens up a twisting ribbon",
+   "feel": "Rows of screens ride up a curved band that twists like a ribbon in the air, each row turning and shading as it climbs.",
+   "tech": "three.js · shared r11 align engine · cards bent onto a band, the band twisted by a sine of height · leaning group pose · turn shading",
+   "rebuilds": ["aligncanvas"],
+   "source": { "label": "AlignCanvas, Twist Band template (look only)", "url": "https://aligncanvas.com/" },
+   "licence": "original code; three.js MIT"
+  },
+  {
+   "id": "r11-align-flare-duo", "family": "showpieces", "element": "cards-galleries", "kind": "drag", "gl": true, "libs": ["three"],
+   "name": "Flare duo: a wide card wiped by a flaring edge",
+   "feel": "A wide card on a quiet framed page; the next picture wipes across it from the left, its leading edge flaring up and toward you like a bent sheet of glass, then relaxing as it lands.",
+   "tech": "three.js · shared r11 align engine · wipe with a vertex-shader flare at the leading edge (swell, lift, rim shade, stretch, soften) · step motion · contact shadow",
+   "rebuilds": ["aligncanvas"],
+   "source": { "label": "AlignCanvas, Flare Duo template (look only)", "url": "https://aligncanvas.com/" },
+   "licence": "original code; three.js MIT"
+  },
+  {
    "id": "r11-align-side-push", "family": "showpieces", "element": "cards-galleries", "kind": "drag", "gl": true, "libs": ["three"],
    "name": "Side push: each photo shoves the last off with a motion blur",
    "feel": "A row of photos where each new one pushes the last off the frame with a quick, motion-blurred shove; the side rims are narrow glass.",
@@ -74,6 +101,15 @@
    "licence": "original code; three.js MIT"
   },
   {
+   "id": "r11-align-marquee", "family": "showpieces", "element": "cards-galleries", "kind": "drag", "gl": true, "libs": ["three"],
+   "name": "Marquee: two curved ribbons of photos crossing",
+   "feel": "Two ribbons of photos wrap around unseen cylinders, tilted so they cross in an X, and scroll past each other in opposite directions.",
+   "tech": "three.js · shared r11 align engine · cards on tilted cylinders (Rz·Ry chain), bent to the cylinder · side fade and shade · surge in the flow",
+   "rebuilds": ["aligncanvas"],
+   "source": { "label": "AlignCanvas, Bent Marquee template (look only)", "url": "https://aligncanvas.com/" },
+   "licence": "original code; three.js MIT"
+  },
+  {
    "id": "r11-align-glass-feed", "family": "showpieces", "element": "cards-galleries", "kind": "scroll", "gl": true, "libs": ["three"],
    "name": "Glass feed: a vertical feed melting into the top and bottom",
    "feel": "A vertical feed of photos rises steadily and melts into liquid glass at the top and bottom of the frame.",
@@ -98,6 +134,15 @@
    "tech": "three.js · shared r11 align engine · edge-glass post pass at full refraction · flow motion with inertia",
    "rebuilds": ["aligncanvas"],
    "source": { "label": "AlignCanvas, Melt Row template (look only)", "url": "https://aligncanvas.com/" },
+   "licence": "original code; three.js MIT"
+  },
+  {
+   "id": "r11-align-crossfire", "family": "showpieces", "element": "cards-galleries", "kind": "drag", "gl": true, "libs": ["three"],
+   "name": "Crossfire: four lanes of photos crossing at different depths",
+   "feel": "Four lanes of photos cross in an X at different depths and stream past each other in opposite directions.",
+   "tech": "three.js · shared r11 align engine · four rotated lanes with alternating direction, depth per lane and a slight curve · group pose",
+   "rebuilds": ["aligncanvas"],
+   "source": { "label": "AlignCanvas, Crossfire template (look only)", "url": "https://aligncanvas.com/" },
    "licence": "original code; three.js MIT"
   },
   {

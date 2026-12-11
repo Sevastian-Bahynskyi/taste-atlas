@@ -18,7 +18,7 @@
 //
 // Use: export const tile = alignTile({...meta, preset}); mount via run(tile, el, { css: [_align.css] }).
 import { clamp, damp } from "./_kit.js";
-export { clamp };
+export { clamp, damp };
 import { picture } from "./_align-pics.js";
 
 export const TAU = Math.PI * 2, PI = Math.PI, D2R = PI / 180;
@@ -59,7 +59,7 @@ void main(){
   if (uEdge < .999) { float de = (x - uEdge) * uSize.x, ae = max(fwidth(de), 1e-4); mask *= 1. - smoothstep(-ae, ae, de); x = mix(x, uEdge - (uEdge - x) * .45, vG); }
   if (mask < .002) discard;
   vec2 uv = uCrop.xy + vec2(x, vUv.y) * uCrop.zw;
-  float bias = uBlur * 5. + uPre * 4.5 * (1. - smoothstep(0., .45, vUv.x));
+  float bias = uBlur * 5. + uPre * 4.5 * (1. - smoothstep(0., .45, vUv.x)) + uFlare * vG * 2.5;
   vec3 c;
   if (uMb > .0005) {                 // motion blur along the row
     c = vec3(0.); for (int k = -3; k <= 3; k++) c += texture2D(uTex, uv + vec2(float(k) * uMb, 0.), bias).rgb; c /= 7.;
@@ -216,7 +216,7 @@ async function mountAlign(host, api, P) {
     for (let i = 0; i < pool.length; i++) {
       const mesh = pool[i], U = mesh.material.uniforms;
       if (i >= E.m) { mesh.visible = false; if (shadows[i]) shadows[i].visible = false; continue; }
-      Object.assign(tmp, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, b: 1, blur: 0, bend: 0, w: E.w, h: E.h, img: i, mb: 0, order: 0, eu: 1, flare: 0, pre: 0, rot: null });
+      Object.assign(tmp, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, b: 1, blur: 0, bend: 0, w: E.w, h: E.h, img: i, mb: 0, order: 0, eu: 1, flare: 0, pre: 0, rot: null, shadow: 1 });
       const L = P.layout(i, E, tmp) || tmp;
       mesh.visible = L.o > 0.002;
       if (!mesh.visible) { if (shadows[i]) shadows[i].visible = false; continue; }
@@ -227,7 +227,7 @@ async function mountAlign(host, api, P) {
       const ca = L.w / L.h; if (Math.abs(ca - asp) < 1e-3) U.uCrop.value.set(0, 0, 1, 1); else if (ca > asp) { const sy = asp / ca; U.uCrop.value.set(0, (1 - sy) / 2, 1, sy); } else { const sx = ca / asp; U.uCrop.value.set((1 - sx) / 2, 0, sx, 1); }
       const sh = shadows[i];
       if (sh) { sh.visible = true; sh.position.set(L.x, L.y - L.h * 0.06, L.z - 0.02); sh.rotation.copy(mesh.rotation); sh.scale.set(L.s * 1.25, L.s * 1.35, 1); sh.renderOrder = L.order - 1;
-        const S = sh.material.uniforms; S.uSize.value.set(L.w, L.h); S.uO.value = L.o; S.uBend.value = 0; }
+        const S = sh.material.uniforms; S.uSize.value.set(L.w, L.h); S.uO.value = L.o * L.shadow; S.uBend.value = 0; sh.visible = S.uO.value > 0.002; }
     }
     renderer.setRenderTarget(rt); renderer.render(scene, camera);
     renderer.setRenderTarget(null); renderer.render(postScene, postCam);

@@ -142,9 +142,7 @@
    "demo": "demos/showpieces/r10-spiral-gallery.js"
   },
   {
-   "aliases": [
-    "marquee"
-   ],
+   "aliases": [],
    "refs": [],
    "live": [],
    "id": "r4-barrel-marquee",
@@ -1525,12 +1523,17 @@
    "rebuilt_as": [
     "r11-align-flip-trio",
     "r11-align-glass-gallery",
+    "r11-align-amphitheater",
+    "r11-align-twist-band",
+    "r11-align-flare-duo",
     "r11-align-side-push",
     "r11-align-glass-carousel",
     "r11-align-orb-marquee",
+    "r11-align-marquee",
     "r11-align-glass-feed",
     "r11-align-glass-stream",
     "r11-align-melt-row",
+    "r11-align-crossfire",
     "r11-align-masonry",
     "r11-align-tilt-grid"
    ],
@@ -2716,9 +2719,7 @@
    "demo": "demos/micro-interactions/r4-context-origin.js"
   },
   {
-   "aliases": [
-    "marquee"
-   ],
+   "aliases": [],
    "refs": [],
    "live": [],
    "id": "r4-curved-loop-drag",
@@ -3305,9 +3306,7 @@
    "demo": "demos/kinetic-type/r4-marker-notes.js"
   },
   {
-   "aliases": [
-    "marquee"
-   ],
+   "aliases": [],
    "refs": [],
    "live": [],
    "id": "r4-marquee-path",
@@ -6473,6 +6472,103 @@
   },
   {
    "aliases": [
+    "amphitheater",
+    "amphitheatre",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-amphitheater",
+   "kind": "demo",
+   "hand": true,
+   "name": "Amphitheater: tiers of photos curving round you",
+   "feel": "Rows of photos rise in tiers around you like the seats of an amphitheatre, curving on their arcs and gliding round while a soft band of light sweeps along them.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · concentric arcs of concave-bent cards, tiers scaled to the same angular size · camera inside the bowl with a slow sway · light sweep",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Amphitheatre template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [],
+   "status": "open",
+   "demo": "demos/showpieces/r11-align-amphitheater.js"
+  },
+  {
+   "aliases": [
+    "crossfire",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-crossfire",
+   "kind": "demo",
+   "hand": true,
+   "name": "Crossfire: four lanes of photos crossing at different depths",
+   "feel": "Four lanes of photos cross in an X at different depths and stream past each other in opposite directions.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · four rotated lanes with alternating direction, depth per lane and a slight curve · group pose",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Crossfire template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [],
+   "status": "open",
+   "demo": "demos/showpieces/r11-align-crossfire.js"
+  },
+  {
+   "aliases": [
+    "flare duo",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-flare-duo",
+   "kind": "demo",
+   "hand": true,
+   "name": "Flare duo: a wide card wiped by a flaring edge",
+   "feel": "A wide card on a quiet framed page; the next picture wipes across it from the left, its leading edge flaring up and toward you like a bent sheet of glass, then relaxing as it lands.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · wipe with a vertex-shader flare at the leading edge (swell, lift, rim shade, stretch, soften) · step motion · contact shadow",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Flare Duo template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [],
+   "status": "open",
+   "demo": "demos/showpieces/r11-align-flare-duo.js"
+  },
+  {
+   "aliases": [
     "flip trio",
     "aligncanvas layouts"
    ],
@@ -6631,6 +6727,39 @@
    "verdicts": [],
    "status": "open",
    "demo": "demos/showpieces/r11-align-glass-stream.js"
+  },
+  {
+   "aliases": [
+    "marquee",
+    "bent marquee",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-marquee",
+   "kind": "demo",
+   "hand": true,
+   "name": "Marquee: two curved ribbons of photos crossing",
+   "feel": "Two ribbons of photos wrap around unseen cylinders, tilted so they cross in an X, and scroll past each other in opposite directions.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · cards on tilted cylinders (Rz·Ry chain), bent to the cylinder · side fade and shade · surge in the flow",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Bent Marquee template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [],
+   "status": "open",
+   "demo": "demos/showpieces/r11-align-marquee.js"
   },
   {
    "aliases": [
@@ -6794,6 +6923,38 @@
    "demo": "demos/showpieces/r11-align-tilt-grid.js"
   },
   {
+   "aliases": [
+    "twist band",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-twist-band",
+   "kind": "demo",
+   "hand": true,
+   "name": "Twist band: rows of screens up a twisting ribbon",
+   "feel": "Rows of screens ride up a curved band that twists like a ribbon in the air, each row turning and shading as it climbs.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · shared r11 align engine · cards bent onto a band, the band twisted by a sine of height · leaning group pose · turn shading",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Twist Band template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [],
+   "status": "open",
+   "demo": "demos/showpieces/r11-align-twist-band.js"
+  },
+  {
    "aliases": [],
    "refs": [
     "flighty"
@@ -6887,9 +7048,7 @@
    "demo": null
   },
   {
-   "aliases": [
-    "marquee"
-   ],
+   "aliases": [],
    "refs": [],
    "live": [
     "https://gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop"

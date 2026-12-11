@@ -13,7 +13,7 @@ export const tile = alignTile({
   tech: "three.js · shared r11 align engine · ring of concave-bent cards, camera inside the ring, 58° lens · edge glass · flow motion",
   source: { label: "AlignCanvas, Glass Carousel template (look only)", url: "https://aligncanvas.com/" },
   preset: {
-    label: "A ring of cards turning around you", fov: 58, cardH: 1.07, aspect: 0.8, segs: 48, minAsp: 1.15,
+    label: "A ring of cards turning around you", fov: 58, cardH: 1.2, aspect: 0.8, segs: 48, minAsp: 1.15,
     glass: { l: 1, r: 1, w: 0.3, refr: 0.8, bulge: 0.45, disp: 0.95, soft: 0.35, haze: 0.5, hl: 0.25 },
     motion: { kind: "flow", speed: N / 30, dragScale: 0.8 },
     pitch: () => 1.0,

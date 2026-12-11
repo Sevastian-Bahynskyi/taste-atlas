@@ -2,7 +2,7 @@
 
 # Library index
 
-288 entries: 123 runnable demos, 48 loved, 161 good, 1 to ask again, 19 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+293 entries: 128 runnable demos, 48 loved, 161 good, 1 to ask again, 24 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -166,7 +166,7 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 **Already liked**
 - ★ r10-bend-arc · Projects on a bent arc · aka bent arc, circular gallery, bent strip, curved strip, project arc · loved 2026-12-11 live · demo demos/showpieces/r10-bend-arc.js · rebuilds mathias-adolfsson, idea-bent-strip
 - ★ r10-spiral-gallery · Spiral gallery around a headline · aka spiral gallery, spiral, images around the headline, vortex gallery, light trails · loved 2026-12-11 live "first priority: I want to get it" · demo demos/showpieces/r10-spiral-gallery.js · rebuilds idea-spiral-gallery
-- ★ r4-barrel-marquee · Marquee wrapped on a barrel · aka marquee · loved 2026-12-11 live "picked as THE display for the 20 elements on the site"; good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
+- ★ r4-barrel-marquee · Marquee wrapped on a barrel · loved 2026-12-11 live "picked as THE display for the 20 elements on the site"; good 2026-12-09 live · demo demos/shader-elements/r4-barrel-marquee.js
 - ★ r4-clothesline-prints · Prints on a line · aka clothesline · loved 2026-12-11 live; good 2026-12-09 live · demo demos/cursor-physics/r4-clothesline-prints.js
 - ★ r4-cover-flow · Cover flow on the scrollbar · aka cover flow · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; good 2026-12-09 live · demo demos/scroll-3d/r4-cover-flow.js · ref outpace-studios
 - ★ r4-curved-shop-wall · Product wall curving round you · aka curved wall, concave wall · loved 2026-12-11 live; good 2026-12-09 live · demo demos/depth-3d/r4-curved-shop-wall.js · code techniques/recipes/galleries/curved-wall.js · ref outpace-studios
@@ -181,7 +181,7 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ★ r4-tilted-drum · Drum of cards, gently tilted · aka cylinder, cylinder carousel, 3D cylinder, 3D carousel, tilted drum, drum, stride (getlayers), car:cyl, carousel ring · loved 2026-12-11 live "the whole page"; loved 2026-12-11 live; loved 2026-12-11 preview; good 2026-12-10 preview; no 2026-12-10 unseen "links did not open from inside the review page"; good 2026-12-09 live · demo demos/scroll-3d/r4-tilted-drum.js · ref sixg-studio, outpace-studios · live instagram.com/reel/DguzRP6OJqi/ at 16s
 - ★ r4-velocity-gallery · Gallery that smears with scroll speed · aka velocity ribbon, speed smear · loved 2026-12-11 live; good 2026-12-09 live "Love it" · demo demos/shader-elements/r4-velocity-gallery.js · code techniques/recipes/galleries/velocity-ribbon.js · ref phantom-land
 - ★ r4-velocity-skew-stack · Velocity skew, then settle · aka speed smear · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-velocity-skew-stack.js
-- ★ aligncanvas · AlignCanvas: a library of glass-edged galleries and carousels · loved 2026-12-11 live "I want you to be able to build all of it" · rebuilt as r11-align-flip-trio, r11-align-glass-gallery, r11-align-side-push, r11-align-glass-carousel, r11-align-orb-marquee, r11-align-glass-feed, r11-align-glass-stream, r11-align-melt-row, r11-align-masonry, r11-align-tilt-grid · live aligncanvas.com
+- ★ aligncanvas · AlignCanvas: a library of glass-edged galleries and carousels · loved 2026-12-11 live "I want you to be able to build all of it" · rebuilt as r11-align-flip-trio, r11-align-glass-gallery, r11-align-amphitheater, r11-align-twist-band, r11-align-flare-duo, r11-align-side-push, r11-align-glass-carousel, r11-align-orb-marquee, r11-align-marquee, r11-align-glass-feed, r11-align-glass-stream, r11-align-melt-row, r11-align-crossfire, r11-align-masonry, r11-align-tilt-grid · live aligncanvas.com
 - ★ goodgrowth · Goodgrowth: projects on a globe, a CD spinning at the centre · aka globe, globe carousel · loved 2026-12-11 preview · live goodgrowth.com
 - ★ juan-mora-romero · Juan Mora Romero: an endless Lab you drag · aka drag wall, infinite drag wall, infinite canvas · loved 2026-12-11 preview · live juanmoraromero.com
 - ★ mathias-adolfsson · Mathias Adolfsson: projects on a bent arc, a barrel gallery inside · aka bent arc, circular gallery · loved 2026-12-11 preview · rebuilt as r10-bend-arc · live mathiasadolfsson.dev
@@ -200,19 +200,24 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**
+- · r11-align-amphitheater · Amphitheater: tiers of photos curving round you · aka amphitheater, amphitheatre, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-amphitheater.js · rebuilds aligncanvas
+- · r11-align-crossfire · Crossfire: four lanes of photos crossing at different depths · aka crossfire, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-crossfire.js · rebuilds aligncanvas
+- · r11-align-flare-duo · Flare duo: a wide card wiped by a flaring edge · aka flare duo, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-flare-duo.js · rebuilds aligncanvas
 - · r11-align-flip-trio · Flip trio: cards flip round as they take the middle · aka flip trio, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-flip-trio.js · rebuilds aligncanvas
 - · r11-align-glass-carousel · Glass carousel: a ring of curved cards around you · aka glass carousel, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-carousel.js · rebuilds aligncanvas
 - · r11-align-glass-feed · Glass feed: a vertical feed melting into the top and bottom · aka glass feed, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-feed.js · rebuilds aligncanvas
 - · r11-align-glass-gallery · Glass gallery: a row bent by liquid-glass rims · aka glass gallery, glass row, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-gallery.js · rebuilds aligncanvas
 - · r11-align-glass-stream · Glass stream: three columns streaming opposite ways through glass · aka glass stream, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-glass-stream.js · rebuilds aligncanvas
+- · r11-align-marquee · Marquee: two curved ribbons of photos crossing · aka marquee, bent marquee, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-marquee.js · rebuilds aligncanvas
 - · r11-align-masonry · Masonry: mixed-shape columns drifting opposite ways · aka masonry, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-masonry.js · rebuilds aligncanvas
 - · r11-align-melt-row · Melt row: photos gliding into milky glass · aka melt row, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-melt-row.js · rebuilds aligncanvas
 - · r11-align-orb-marquee · Orb marquee: round photos stretched by thin glass · aka orb marquee, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-orb-marquee.js · rebuilds aligncanvas
 - · r11-align-side-push · Side push: each photo shoves the last off with a motion blur · aka side push, slide push, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-side-push.js · rebuilds aligncanvas
 - · r11-align-tilt-grid · Tilt grid: an endless tilted wall edged in glass · aka tilt grid, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-tilt-grid.js · rebuilds aligncanvas
+- · r11-align-twist-band · Twist band: rows of screens up a twisting ribbon · aka twist band, aligncanvas layouts · not judged · demo demos/showpieces/r11-align-twist-band.js · rebuilds aligncanvas
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards
-- · idea-gsap-seamless-loop · Endless loop with momentum (GSAP seamless loop helper) · aka marquee · not judged · live gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop
+- · idea-gsap-seamless-loop · Endless loop with momentum (GSAP seamless loop helper) · not judged · live gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop
 - · idea-keen-3d-wheel · Keen Slider 3D ring and iOS-style wheel picker · aka 3D carousel, carousel ring · not judged · live keen-slider.io/examples
 - · idea-style-drum · Style drum: every style on a cylinder, names stretch with speed (invented, not built) · aka drum · not judged
 - · idea-swiper-effects · Swiper's named effects: coverflow, cube, cards, flip · aka cover flow · not judged · live swiperjs.com/demos
@@ -297,12 +302,12 @@ Page: [../elements/type-motion.md](../elements/type-motion.md)
 - ✓ r4-anagram-shuffle · Letters swap places along arcs · good 2026-12-09 live · demo demos/kinetic-type/r4-anagram-shuffle.js
 - ✓ r4-axis-specimen · Four axes at once on a specimen sheet · aka variable font · good 2026-12-09 live · demo demos/kinetic-type/r4-axis-specimen.js
 - ✓ r4-broom-letters · Letters swept aside · good 2026-12-09 live · demo demos/cursor-physics/r4-broom-letters.js
-- ✓ r4-curved-loop-drag · Looping text on an elastic curve · aka marquee · good 2026-12-09 live · demo demos/kinetic-type/r4-curved-loop-drag.js
+- ✓ r4-curved-loop-drag · Looping text on an elastic curve · good 2026-12-09 live · demo demos/kinetic-type/r4-curved-loop-drag.js
 - ✓ r4-depth-layers · Extruded word with parallax depth · good 2026-12-09 live · demo demos/kinetic-type/r4-depth-layers.js · ref the-line
 - ✓ r4-glass-rod-type · Glass rod over a wordmark · aka refraction · good 2026-12-09 live · demo demos/depth-3d/r4-glass-rod-type.js · ref active-theory
 - ✓ r4-karaoke-caption · Karaoke caption with a gliding pill · aka karaoke · good 2026-12-09 live · demo demos/micro-interactions/r4-karaoke-caption.js · ref apple-music-lyrics
 - ✓ r4-marker-notes · Marker circle and underline on keywords · good 2026-12-09 live · demo demos/kinetic-type/r4-marker-notes.js
-- ✓ r4-marquee-path · Marquee on a curve that reads your scroll · aka marquee · good 2026-12-09 live · demo demos/kinetic-type/r4-marquee-path.js
+- ✓ r4-marquee-path · Marquee on a curve that reads your scroll · good 2026-12-09 live · demo demos/kinetic-type/r4-marquee-path.js
 - ✓ r4-overprint-letters · Two-ink halftone inside the letters · good 2026-12-09 live · demo demos/kinetic-type/r4-overprint-letters.js
 - ✓ r4-particle-hold · Particle word that assembles and holds · aka particle text · good 2026-12-09 live · demo demos/kinetic-type/r4-particle-hold.js
 - ✓ r4-rack-focus-frame · Rack focus with a springing frame · aka rack focus · good 2026-12-09 live · demo demos/kinetic-type/r4-rack-focus-frame.js
