@@ -61,3 +61,15 @@
   .shaders-head, .shaders-list { max-width: none; }
   .shaders-hud { display: none; }
 }
+/* phone: names wrap and size to the width (the lit one widens and shifts, so leave it room), the number column
+   narrows, and the big counter drops to the foot of the stage as a hairline outline behind the list, so it never covers a name */
+@media (max-width: 700px) {
+  .shaders-fam-h { padding-left: 36px; }
+  .shaders-row { padding-left: 36px; }
+  .shaders-row-n { top: .75em; }
+  .shaders-row-t { max-width: calc(100% - 14px); white-space: normal; text-wrap: balance; font-size: clamp(30px, 9.6vw, 44px); line-height: .96; }
+  .shaders-row.is-on .shaders-row-t { transform: translateX(8px); }
+  .shaders-count { top: auto; bottom: 24px; }
+  .shaders-count-n { font-size: 96px; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--b) 30%, transparent); }
+  .shaders-count span { opacity: .5; }
+}

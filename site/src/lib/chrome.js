@@ -173,7 +173,7 @@ function buildNav(atlas) {
   const row = (href, label, meta, data = "") =>
     `<li><a class="chrome-row" href="${href}" ${data} data-cursor="Go"><span class="chrome-row-t">${esc(label)}</span><span class="chrome-row-m">${esc(meta)}</span></a></li>`;
   menu.innerHTML = `
-    <div class="chrome-menu-in">
+    <div class="chrome-menu-in" data-lenis-prevent>
       <nav class="chrome-col chrome-col-sec" aria-label="Sections">
         <h2 class="label">Page</h2>
         <ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}</ol>

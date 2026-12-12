@@ -32,6 +32,8 @@
 .wn-project .wn-dot { background: var(--pop); }
 
 .wn-frontend:hover .wn-name, .wn-frontend.is-busy .wn-name { font-variation-settings: "wdth" 112, "wght" 800; }
+/* the longest name swells less, so a busy project skill does not run into Platform beside it */
+.wn-project:hover .wn-name, .wn-project:focus-visible .wn-name, .wn-project.is-busy .wn-name { font-variation-settings: "wdth" 100, "wght" 800; }
 .wn-atlas { padding: 0; justify-content: center; gap: 6px; width: calc(var(--rc) * var(--u) * 2px); height: calc(var(--rc) * var(--u) * 2px); border-radius: 50%; background: var(--b); color: var(--k); box-shadow: 0 0 0 calc(8px * var(--u)) var(--k), 0 0 80px -10px color-mix(in srgb, var(--b) 40%, transparent); z-index: 3; }
 .wn-atlas .wn-name { font-size: clamp(20px, 2.2vw, 36px); line-height: .9; font-variation-settings: "wdth" 70, "wght" 900; color: var(--k); }
 .wn-atlas:hover .wn-name, .wn-atlas.is-busy .wn-name { font-variation-settings: "wdth" 96, "wght" 900; }
@@ -194,12 +196,12 @@
   .works-net { display: flex; flex-direction: column; align-items: stretch; row-gap: var(--s4); }
   .works-side { display: contents; }
   .works-side-k { order: 1; margin: 0; }
-  .works-jobs { order: 2; display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; border: 0; scrollbar-width: none; scroll-snap-type: x proximity; }
-  .works-jobs::-webkit-scrollbar { display: none; }
-  .works-jobs li { flex: none; scroll-snap-align: start; }
-  .works-job { grid-template-columns: auto auto; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; }
+  /* the six jobs wrap inside the gutters instead of a strip that runs off both edges */
+  .works-jobs { order: 2; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+  .works-jobs li { flex: none; max-width: 100%; }
+  .works-job { grid-template-columns: auto auto; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; }
   .works-job .wj-i { display: none; }
-  .wj-n { font-size: 15px; }
+  .wj-n { font-size: 14px; }
   .wj-p { left: 14px; right: 14px; bottom: 5px; }
   .works-job[aria-pressed="true"] { border-color: var(--b); }
   .works-map { order: 3; aspect-ratio: 400 / 780; margin: 0 calc(-1 * var(--gutter) + 6px); }
@@ -224,7 +226,8 @@
   .works-prec li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .works-refs-head { grid-template-columns: 1fr; row-gap: var(--s4); }
   .works-refs-side { justify-self: start; }
-  .works-ref-t { flex-direction: column; gap: 4px; }
+  .works-ref-t { flex-direction: column; align-items: stretch; gap: 4px; }
+  .works-ref-t em { white-space: normal; }
   .works-ref-t b { white-space: normal; font-size: 24px; }
   .works-ref-more > span { flex-direction: column; gap: 0; }
 }

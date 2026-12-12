@@ -115,6 +115,8 @@
    "--on-pop": "#2C3320",
    "--display": "'Almendra Display', Georgia, serif",
    "--mono": "'Almendra', Georgia, serif",
+   "--numerals": "'Almendra', Georgia, serif",
+   "--numerals-wght": "700",
    "--radius": "28px",
    "--display-transform": "none",
    "--display-wdth": "100",
@@ -126,7 +128,8 @@
    "Almendra+Display",
    "Almendra:wght@400;700"
   ],
-  "note": "Cream and deep olive with an ochre accent, curvy ornate shapes and lithograph grain."
+  "note": "Cream and deep olive with an ochre accent, curvy ornate shapes and lithograph grain.",
+  "logo": "base"
  },
  "Memphis": {
   "tokens": {
@@ -271,7 +274,8 @@
    "--on-pop": "#2A170A",
    "--display": "'Caprasimo', Cooper Black, serif",
    "--mono": "'Fraunces', Georgia, serif",
-   "--radius": "999px",
+   "--radius": "24px",
+   "--radius-ctl": "999px",
    "--display-transform": "none",
    "--display-wdth": "100",
    "--motif": "repeating-linear-gradient(180deg, rgba(232,106,28,.09) 0 24px, rgba(232,178,43,.10) 24px 48px, transparent 48px 160px)",
@@ -297,7 +301,8 @@
    "--on-pop": "#0E1630",
    "--display": "'Michroma', Eurostile, sans-serif",
    "--mono": "'Exo 2', Trebuchet MS, sans-serif",
-   "--radius": "999px",
+   "--radius": "20px",
+   "--radius-ctl": "999px",
    "--display-transform": "uppercase",
    "--display-wdth": "125",
    "--motif": "radial-gradient(60vmax 40vmax at 15% 0%, rgba(143,211,255,.55), transparent 65%), radial-gradient(40vmax 30vmax at 95% 10%, rgba(255,122,200,.30), transparent 65%)",
@@ -775,7 +780,7 @@
    "--k3": "#1E2848",
    "--b": "#FFF3EA",
    "--b2": "#cac3c0",
-   "--dim": "#939094",
+   "--dim": "#aaa5a6",
    "--line": "#FFF3EA22",
    "--pop": "#FF7A59",
    "--on-pop": "#0F172A",
@@ -784,7 +789,7 @@
    "--radius": "16px",
    "--display-transform": "none",
    "--display-wdth": "100",
-   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E'), radial-gradient(60vmax 60vmax at 0% 0%, rgba(255,122,89,.35), transparent 60%), radial-gradient(60vmax 50vmax at 100% 20%, rgba(106,76,255,.40), transparent 60%)",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%20.22%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E'), radial-gradient(60vmax 60vmax at 0% 0%, rgba(255,122,89,.35), transparent 60%), radial-gradient(60vmax 50vmax at 100% 20%, rgba(106,76,255,.40), transparent 60%)",
    "--title-shadow": "none",
    "--border-w": "1px"
   },
@@ -1115,6 +1120,8 @@
    "--on-pop": "#0A0A0A",
    "--display": "'Rubik Wet Paint', Impact, sans-serif",
    "--mono": "'Space Grotesk', Helvetica Neue, sans-serif",
+   "--numerals": "'Rubik', 'Space Grotesk', sans-serif",
+   "--numerals-wght": "800",
    "--radius": "36px",
    "--display-transform": "none",
    "--display-wdth": "100",
@@ -1124,7 +1131,8 @@
   },
   "fonts": [
    "Rubik+Wet+Paint",
-   "Space+Grotesk:wght@400;500;700"
+   "Space+Grotesk:wght@400;500;700",
+   "Rubik:wght@800"
   ],
   "note": "One flat ink on bone paper with dripping letterforms, soft ink-bleed and blobby corners."
  },

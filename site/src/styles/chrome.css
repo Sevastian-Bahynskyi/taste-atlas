@@ -49,8 +49,12 @@
   background: var(--k2); color: var(--b); visibility: hidden; clip-path: inset(0 0 100% 0);
 }
 .chrome-menu::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(to top, color-mix(in srgb, var(--k) 70%, transparent), transparent); pointer-events: none; }
+/* The page list sizes its type to the menu's height (min(680px, 78vh), the same as height() in chrome.js) so all
+   eleven rows and the foot fit; on a short or narrow screen the index scrolls under the bottom fade
+   (data-lenis-prevent lets the wheel and touch reach it while Lenis is stopped). */
+.chrome-menu { --menu-h: min(680px, 78vh); }
 .chrome-menu-in {
-  height: 100%; padding: 104px var(--gutter) 28px; display: grid;
+  height: 100%; padding: 96px var(--gutter) 28px; display: grid; overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); grid-template-rows: 1fr auto; column-gap: 48px; row-gap: 16px;
 }
 .chrome-col { min-width: 0; }
@@ -65,7 +69,7 @@
 .chrome-row:hover, .chrome-row:focus-visible { color: var(--pop); outline: none; }
 .chrome-row:hover .chrome-row-m, .chrome-row:focus-visible .chrome-row-m { color: var(--pop); }
 .chrome-col-sec .chrome-row { padding: 2px 0 4px; border-bottom-color: transparent; }
-.chrome-col-sec .chrome-row-t { font: 400 clamp(30px, 3.2vw, 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
+.chrome-col-sec .chrome-row-t { font: 400 clamp(24px, min(3.2vw, (var(--menu-h) - 270px) / 11.6), 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
 .chrome-col-sec .chrome-row:hover .chrome-row-t { font-variation-settings: "wdth" 120, "wght" 800; }
 .chrome-col-sec .chrome-row-t { transition: font-variation-settings .35s var(--chrome-ease); }
 .chrome-col-el ol { columns: 2; column-gap: 32px; }
@@ -125,7 +129,22 @@
 .chrome-search-foot kbd { margin-right: 4px; }
 
 @media (max-width: 1023px) {
-  .chrome-menu-in { grid-template-columns: 1fr 1fr; overflow: auto; }
+  .chrome-menu-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .chrome-col-sec .chrome-row-t { font-size: 30px; }
   .chrome-col-el { grid-column: 1 / -1; grid-row: 2; }
   .chrome-find span { display: none; }
+}
+/* a phone: the pill carries the docked wordmark, search, Index and the section number only (the name would push
+   it past the screen edge), with tighter buttons, so it ends well inside the right gutter */
+@media (max-width: 480px) {
+  .chrome-btn { padding: 0 12px; }
+  .chrome-open { width: auto; }
+  .chrome-nav.has-where .chrome-where { width: 46px; padding: 0 12px; justify-content: center; }
+  .chrome-where-t { display: none; }
+}
+/* a phone: one column, so the elements and style families keep their counts inside the gutters */
+@media (max-width: 600px) {
+  .chrome-menu-in { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .chrome-col-el { grid-row: auto; }
+  .chrome-col-el ol { columns: 1; }
 }

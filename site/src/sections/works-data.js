@@ -28,17 +28,17 @@ export const NODES = [
     at: [236, 340], ph: [62, 232] },
   { id: "project", name: "Your project skill", short: "Project", role: "brand · taste · rules", rs: "brand · rules", kick: "Always wins", mass: 1.2,
     does: "Brand, your taste, the project's rules. It always wins, and its lime line runs into the atlas.",
-    at: [400, 58], ph: [200, 190] },
+    at: [378, 58], ph: [200, 190] },
   { id: "platform", name: "Platform", short: "Platform", role: "HIG · Material · Liquid Glass", rs: "HIG · Material", kick: "Second in line", mass: 1.2,
     does: "Apple HIG, Material, iOS 26 Liquid Glass. Conventions come before the atlas. A native pattern is never slop.",
-    at: [660, 58], ph: [338, 232] },
+    at: [690, 58], ph: [338, 232] },
   { id: "atlas", name: "Taste Atlas", short: "Taste Atlas", role: "", rs: "", kick: "The centre", mass: 3.2, center: true,
     does: "What exists, where it lives and what you've liked: 20 elements, 173 ways, 71 styles, 37 live references. It routes craft and checks outward.",
     at: [500, 336], ph: [200, 410] },
   { id: "impeccable", name: "Impeccable", short: "Impeccable", role: "craft floor · critique · audit", rs: "critique · audit", kick: "Hands off to", mass: 1,
     does: "Product context, the craft floor, and the commands. It gets the picked style and palette; its scores inform, your pick decides.",
     cmds: ["critique", "audit", "polish", "harden", "clarify", "colorize", "bolder", "quieter", "animate", "generate", "live"],
-    at: [846, 150], ph: [306, 592] },
+    at: [850, 166], ph: [306, 592] },
   { id: "frontend", name: "frontend-design", short: "frontend-design", role: "bold direction · type", rs: "direction · type", kick: "Hands off to", mass: 1,
     does: "Committing to a bold direction and type, at step 2, once a named style is on the table.",
     at: [834, 338], ph: [94, 592] },
@@ -55,9 +55,10 @@ export const NODES = [
 ];
 
 // Lines. bend bows the curve (fraction of its length, sign picks the side). win = the lime line.
+// Options: dot ends the line at each node's dot on the phone, pbend is the bow there.
 export const EDGES = [
   ["you", "agent", 0.1, "the ask goes down, options come back"],
-  ["agent", "project", -0.14, "read first"],
+  ["agent", "project", -0.14, "read first", false, { dot: true, pbend: -0.8 }],
   ["project", "atlas", 0, "it overrides the atlas", true],
   ["platform", "atlas", 0.04, "conventions come second"],
   ["agent", "atlas", 0.08, "the route"],
@@ -66,7 +67,7 @@ export const EDGES = [
   ["atlas", "emil", 0.1, "motion review after the pick"],
   ["atlas", "apple", 0.1, "gestures and materials on the web"],
   ["atlas", "expo", -0.1, "the how on mobile, native first"],
-].map(([a, b, bend, say, win]) => ({ a, b, bend, say, win: !!win }));
+].map(([a, b, bend, say, win, o = {}]) => ({ a, b, bend, say, win: !!win, ...o }));
 
 // A hop: [from, to, packet label, log line, options]
 // options: par (starts with the previous hop), hold (ms working at the destination), cmd (shown under the name

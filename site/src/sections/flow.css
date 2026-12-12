@@ -36,10 +36,11 @@
 .flow-yes:active { transform: scale(.97); }
 
 /* hold to ship */
-.flow-hold { position: relative; overflow: hidden; display: grid; place-items: center; width: 260px; height: 60px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--pop) 60%, transparent); background: var(--k); color: var(--b); font: 600 15px var(--mono); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; transition: transform .16s var(--e); }
-.flow-hold > * { grid-area: 1 / 1; }
+.flow-hold { position: relative; overflow: hidden; display: grid; place-items: center; width: 260px; height: 60px; padding: 0; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--pop) 60%, transparent); background: var(--k); color: var(--b); font: 600 15px var(--mono); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; transition: transform .16s var(--e); }
+/* the label and the done state share one cell; the fill is absolute and covers the whole pill, so it stays out of the grid */
+.flow-hold > :not(.flow-hold-fill) { grid-area: 1 / 1; }
 .flow-hold.is-holding { transform: scale(.97); }
-.flow-hold-fill { --p: 0; position: absolute; inset: 0; background: var(--pop); clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+.flow-hold-fill { --p: 0; position: absolute; inset: 0; border-radius: inherit; background: var(--pop); clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
 .flow-hold-t { position: relative; mix-blend-mode: difference; color: var(--b); }
 .flow-hold-done { position: relative; display: flex; align-items: center; gap: 8px; color: var(--on-pop); opacity: 0; }
 .flow-hold-done svg { width: 22px; height: 22px; fill: none; stroke: var(--on-pop); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -157,16 +158,18 @@
 .flow-ink { --acc: var(--b); position: absolute; left: 0; top: 0; z-index: 2; border-radius: 50%; pointer-events: none; transform-origin: 50% 50%; background: radial-gradient(closest-side, transparent calc(100% - 34px), var(--acc) calc(100% - 12px), transparent 100%); }
 
 /* three nav options float over the page */
-.flow-opts { --scrim: 1; position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; gap: 4.4cqh; padding: 0 4cqw; background: rgb(11 11 12 / calc(var(--scrim) * .84)); }
+.flow-opts { --scrim: 1; position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; gap: 4.4cqh; padding: 0 4cqw; background: rgb(11 11 12 / calc(var(--scrim) * .9)); }
 .flow-opts:not(.is-on) { pointer-events: none; }
 .flow-opt { display: flex; flex-direction: column; align-items: stretch; gap: 3.2cqh; padding: 0; border: 0; background: none; color: var(--b); font: inherit; text-align: left; cursor: pointer; }
-.flow-opt-n { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--b2); padding-left: 2px; }
+/* each name sits on its own solid chip, so the ghosted page under the scrim never reads through it */
+.flow-opt-n { align-self: flex-start; padding: 6px 9px 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--k); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--b2); transition: background-color .2s, color .2s, border-color .2s; }
 .flow-opt-b { position: relative; display: block; height: 8.6cqh; color: var(--pi); }
-.flow-opt-b::before { content: ""; position: absolute; inset: -1.6cqh calc(var(--u) * -1.6); z-index: -1; border-radius: 10px; background: var(--pp); box-shadow: 0 18px 40px -14px rgb(0 0 0 / .7); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s; }
+.flow-opt-b::before { content: ""; position: absolute; inset: -1.6cqh calc(var(--u) * -1.6); z-index: -1; border-radius: 10px; background: var(--pp); box-shadow: 0 18px 40px -14px rgb(0 0 0 / .7); }
 .flow-opt-b > .flow-nv { position: relative; }
 .flow-opt { transition: transform .2s var(--e); }
 .flow-opt:hover { transform: translateY(-3px); }
-.flow-opt:hover .flow-opt-b::before, .flow-opt.is-pick .flow-opt-b::before { outline-color: var(--pop); }
+/* the pick shows on the name chip, not as a ring round the strip: a lime box there fought the cursor ring */
+.flow-opt:hover .flow-opt-n, .flow-opt:focus-visible .flow-opt-n, .flow-opt.is-pick .flow-opt-n { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
 .flow-opt:active { transform: scale(.98); }
 .flow-opt-b { isolation: isolate; }
 

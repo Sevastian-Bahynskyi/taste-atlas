@@ -355,7 +355,10 @@
 .styles-p-risk { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--b2); }
 .styles-p-risk[data-risk="high"] { border-color: var(--b2); color: var(--b); }
 .styles-p-note { margin: var(--s4) 0 0; font: 400 14px/1.55 var(--mono); color: var(--b2); max-width: 44ch; text-wrap: pretty; }
-.styles-tape { display: flex; height: 28px; margin-top: var(--s5); border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.styles-tape { position: relative; display: flex; height: 28px; margin-top: var(--s5); border-radius: 8px; overflow: hidden; }
+/* a hairline over the swatches, so a near-black ground never melts into the page */
+.styles-tape::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 26%, transparent); pointer-events: none; }
+.styles-tape i + i { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--b) 26%, transparent); }
 .styles-tape i { flex: 1; transition: background-color .35s cubic-bezier(.2,.8,.2,1), flex-grow .4s cubic-bezier(.2,.8,.2,1); }
 .styles-tape i:nth-child(1) { flex-grow: 4.5; } .styles-tape i:nth-child(2) { flex-grow: 4.5; } .styles-tape i:nth-child(3) { flex-grow: 1; }
 .is-moving .styles-tape i { flex-grow: 1; }
@@ -387,6 +390,17 @@
   .styles-lede { position: static; margin-top: var(--s5); }
   .styles-panel { grid-template-columns: 1fr 1fr; }
   .styles-p-marks { grid-column: 1 / -1; }
+}
+/* phone: the heading scales to the width (and may break rather than clip), the sheet is one column, and the wall's
+   caption sits on its own solid band at the foot of the wall instead of printing over the posters */
+@media (max-width: 700px) {
+  .styles-h { font-size: clamp(44px, 16.4vw, 88px); }
+  .styles-h-line { white-space: normal; }
+  .styles-panel { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .styles-hud { left: 0; right: 0; bottom: 0; flex-wrap: wrap; align-items: baseline; row-gap: 6px; column-gap: var(--s3); padding: 12px var(--gutter) 14px; background: var(--k); border-top: 1px solid var(--line); }
+  .styles-hud-n { white-space: nowrap; }
+  .styles-hud-name { flex: 1 1 0; min-width: 0; font-size: 20px; }
+  .styles-hud-keys { flex: 1 0 100%; margin-left: 0 !important; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .styles-is-term .styles-fig::after { animation: none; } .styles-name { transform: none; } }
 

@@ -90,7 +90,6 @@ function card() {
       <div class="thinks-p-sentence"><p>This invoice was deleted a minute ago.</p><span>Restore it</span></div>
       <div class="thinks-p-footer"><b>TIDEWATER</b></div>
       <div class="thinks-p-sticky"><span>Ready when you are</span><span class="thinks-p-sticky-b">Get paid</span></div>
-      <ol class="thinks-p-tags"></ol>
     </div>`;
 }
 
@@ -105,6 +104,7 @@ export function mountProblems(root, problems) {
     </div>
     <div class="thinks-p-right">
       <div class="thinks-p-stage">${card()}</div>
+      <ol class="thinks-p-tags" aria-hidden="true"></ol>
       <div class="thinks-p-moves">
         <p class="thinks-p-moves-h"><span class="label">Moves, not a fix</span><span class="thinks-p-count label"></span></p>
         <ol class="thinks-p-mlist" aria-live="polite"></ol>
@@ -120,7 +120,9 @@ export function mountProblems(root, problems) {
   roll.innerHTML = [..."1,204"].map((ch) => (ch === "," ? "<i>,</i>" : `<span class="thinks-p-col"><span>${[..."0123456789"].map((d) => `<span>${d}</span>`).join("")}</span></span>`)).join("");
   const strips = [...roll.querySelectorAll(".thinks-p-col > span")];
   const ORIG = { p: p.textContent, btn: btnT.textContent, h: h.textContent };
-  let timers = [], cur = -1, loops = [];
+  let timers = [], cur = -1, loops = [], onScreen = false;
+  // a move's loop only ticks while the card is on screen (its CSS loops pause with .is-off)
+  const loop = (fn, ms) => loops.push(setInterval(() => { if (onScreen) fn(); }, ms));
 
   const clear = () => { timers.forEach(clearTimeout); timers = []; loops.forEach(clearInterval); loops = []; };
   const later = (ms, fn) => timers.push(setTimeout(fn, reduced ? 0 : ms));
@@ -131,20 +133,20 @@ export function mountProblems(root, problems) {
     label: () => swapText(btnT, "Send my first invoice"),
     roll: () => {
       const go = () => { "1204".split("").forEach((d, i) => gsap.fromTo(strips[i], { yPercent: 0 }, { yPercent: -d * 10, duration: reduced ? 0 : 1.2, ease: "out", delay: reduced ? 0 : i * 0.08 })); };
-      go(); loops.push(setInterval(go, 4200));
+      go(); loop(go, 4200);
     },
     state: () => {
       const b = cardEl.querySelector(".thinks-p-btn");
       const cyc = () => { b.dataset.s = "load"; setTimeout(() => { b.dataset.s = "done"; }, 900); setTimeout(() => { b.dataset.s = ""; }, 2400); };
-      cyc(); loops.push(setInterval(cyc, 3200));
+      cyc(); loop(cyc, 3200);
     },
     story: () => {
       const T = ["Draft it.", "Send it.", "Get paid."]; let k = 0;
       const step = () => { cardEl.dataset.step = k % 3; swapText(h, T[k % 3]); k++; };
-      step(); loops.push(setInterval(step, 1500));
+      step(); loop(step, 1500);
     },
-    pinned: () => { let k = 0; const step = () => { cardEl.dataset.pin = k++ % 3; }; step(); loops.push(setInterval(step, 1300)); },
-    tabs: () => { const tabs = cardEl.querySelectorAll(".thinks-p-seg i"); let k = 0; const step = () => { k = (k + 1) % 3; tabs.forEach((t, i) => t.classList.toggle("is-on", i === k)); cardEl.dataset.tab = k; }; loops.push(setInterval(step, 1400)); },
+    pinned: () => { let k = 0; const step = () => { cardEl.dataset.pin = k++ % 3; }; step(); loop(step, 1300); },
+    tabs: () => { const tabs = cardEl.querySelectorAll(".thinks-p-seg i"); let k = 0; const step = () => { k = (k + 1) % 3; tabs.forEach((t, i) => t.classList.toggle("is-on", i === k)); cardEl.dataset.tab = k; }; loop(step, 1400); },
   };
 
   function reset() {
@@ -192,7 +194,8 @@ export function mountProblems(root, problems) {
   let started = false;
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !started) { started = true; pick(1); }
-    if (!e.isIntersecting) cardEl.classList.add("is-off"); else cardEl.classList.remove("is-off");
+    onScreen = e.isIntersecting;
+    cardEl.classList.toggle("is-off", !onScreen);
   }, { threshold: 0.25 }).observe(root.querySelector(".thinks-p-stage"));
 }
 

@@ -168,13 +168,35 @@ DEMOS.tabs = (root, { atlas }) => {
   ];
   const names = ["Home", "Search", "New", "You"];
   const rows = atlas.elements.map((e, i) => X(`<div class="@tabs-row"><i></i><span><b>${e.title.split(/,| and | \(/)[0]}</b><em>${e.ways.length} ways${e.ways.some((w) => w.star) ? " · ★ " + e.ways.filter((w) => w.star).length : ""}</em></span><small>${String(i + 1).padStart(2, "0")}</small></div>`)).join("");
-  root.innerHTML = X(`<div class="@tabs-screen" data-rb-nodrag><div class="@tabs-feed"><p class="@tabs-h">Library</p>${rows}</div>
+  root.innerHTML = X(`<div class="@tabs-screen" data-rb-nodrag><div class="@tabs-feed"><p class="@tabs-h">Library</p>${rows}</div><i class="@tabs-band" aria-hidden="true"></i>
     <div class="@tabs-bar"><span class="@tabs-ind"></span>${icons.map((p, i) => `<button type="button" class="@tabs-btn" aria-label="${names[i]}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></button>`).join("")}</div></div>`);
   const q = (s) => root.querySelector(C(s));
   const screen = q("@tabs-screen"), feed = q("@tabs-feed"), bar = q("@tabs-bar"), ind = q("@tabs-ind"), btns = [...root.querySelectorAll(C("@tabs-btn"))];
   let active = 0, mini = false, s = 0, touched = false;
   const att = ctl();
-  const maxS = () => Math.max(0, feed.offsetHeight - screen.offsetHeight + 80);
+  const rowEls = [...feed.querySelectorAll(C("@tabs-row"))];
+  // Fit a whole number of rows above the pill's band: pick the count that needs the least stretch or squeeze, spread
+  // the leftover into row padding and gaps, and put the scrim's solid edge (--cut) right after the last whole row.
+  let cut = 0;
+  function fit() {
+    screen.style.removeProperty("--pad"); screen.style.removeProperty("--gap");
+    const H = screen.offsetHeight, top = rowEls[0].offsetTop, rh = rowEls[0].offsetHeight;
+    if (!H || !rh) return;
+    const zone = bar.offsetTop - 10 - top; // room for rows between the heading and the pill
+    const per = (zone + 6) / (rh + 6);
+    let n = Math.max(1, Math.floor(per));
+    if (per - n > 0.6 && (zone - (n + 1) * 4) / (n + 1) >= rh - 12) n += 1; // squeeze one more in rather than stretch a lot
+    n = Math.min(n, rowEls.length);
+    const gap = clamp(6 + (zone - n * (rh + 6)) / (2 * n), 4, 14);
+    const pad = clamp(8 + (zone - n * (rh + gap)) / (2 * n), 2, 18);
+    screen.style.setProperty("--gap", gap.toFixed(2) + "px"); screen.style.setProperty("--pad", pad.toFixed(2) + "px");
+    const last = rowEls[n - 1];
+    cut = last.offsetTop + last.offsetHeight + gap;
+    screen.style.setProperty("--cut", cut.toFixed(1) + "px");
+  }
+  const ro = new ResizeObserver(() => fit()); ro.observe(screen);
+  document.fonts?.ready.then(fit); // row heights settle once the faces are in
+  const maxS = () => { const l = rowEls[rowEls.length - 1]; return Math.max(0, l.offsetTop + l.offsetHeight + 6 - (cut || screen.offsetHeight - 84)); };
   function place(animate = true) {
     const b = btns[active];
     if (!mini && !animate) gsap.set(bar, { clipPath: `inset(0px 0px 0px 0px round ${bar.offsetHeight / 2}px)` });
@@ -202,8 +224,8 @@ DEMOS.tabs = (root, { atlas }) => {
   const up = () => { drag = null; }; screen.addEventListener("pointerup", up); screen.addEventListener("pointercancel", up);
   touch(root, () => { touched = true; att.clear(); });
   const loop = () => { if (touched) return; scrollTo(s + 170, 1.3); att.after(1700, () => { scrollTo(s + 120, 1); att.after(1500, () => { scrollTo(s - 140, 1); att.after(1500, () => { scrollTo(0, 1.2); att.after(1800, loop); }); }); }); };
-  requestAnimationFrame(() => place(false));
-  return { start() { place(false); if (!touched) att.after(700, loop); }, stop() { att.clear(); } };
+  requestAnimationFrame(() => { fit(); place(false); });
+  return { start() { fit(); place(false); if (!touched) att.after(700, loop); }, stop() { att.clear(); } };
 };
 
 /* ---------------- Buttons: Hold to confirm ★ → Spinner, then check ★ (lime) ---------------- */
@@ -382,23 +404,25 @@ DEMOS.hero = (root) => {
   root.innerHTML = X(`<div class="@hero"><div class="@hero-bar" aria-hidden="true"><span>tasteatlas.dev</span></div>
     <div class="@hero-view" aria-hidden="true">
       <div class="@hero-main"><p class="@hero-k">a site that moves like its name</p><h4><span class="@hero-line"><span>Make it</span></span><span class="@hero-line"><span>kinetic.</span></span></h4></div>
-      <div class="@hero-logo">TA</div><div class="@hero-swipe"></div>
+      <b class="@hero-mark">TA</b><div class="@hero-logo">TA</div><div class="@hero-swipe"></div>
     </div><button type="button" class="@hero-replay" data-rb-nodrag>Replay</button></div>`);
   const q = (s) => root.querySelector(C(s));
-  const logo = q("@hero-logo"), swipe = q("@hero-swipe"), lines = [...root.querySelectorAll(C("@hero-line > span"))], k = q("@hero-k");
-  const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.4 });
-  tl.set(lines, { yPercent: 115 }).set(k, { opacity: 0 }).set(logo, { opacity: 1, scale: 0.86 }).set(swipe, { clipPath: "inset(0% 100% 0% 0%)" })
+  const logo = q("@hero-logo"), mark = q("@hero-mark"), swipe = q("@hero-swipe"), lines = [...root.querySelectorAll(C("@hero-line > span"))], k = q("@hero-k");
+  // At rest the card shows the finished first screen (mark, kicker, headline). The reveal is the preloader mark
+  // popping, a wipe that hands over to the page, and the headline rising line by line. It plays on hover or Replay.
+  const tl = gsap.timeline({ paused: true });
+  tl.set(lines, { yPercent: 115 }).set([k, mark], { opacity: 0 }).set(logo, { opacity: 1, scale: 0.86 }).set(swipe, { clipPath: "inset(0% 100% 0% 0%)" })
     .to(logo, { scale: 1.08, duration: 0.28, ease: "out" }).to(logo, { scale: 1, duration: 0.3, ease: "snap" })
     .to(swipe, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "inOut" }, "+=0.15")
-    .set(logo, { opacity: 0 })
+    .set(logo, { opacity: 0 }).set(mark, { opacity: 1 })
     .to(swipe, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.45, ease: "inOut" })
     .to(lines, { yPercent: 0, duration: 0.8, ease: "out", stagger: 0.09 }, "-=0.25")
-    .to(k, { opacity: 1, duration: 0.5, ease: "out" }, "-=0.5")
-    .to([...lines, k], { opacity: 0, duration: 0.3, ease: "out" }, "+=2")
-    .set([...lines, k], { opacity: 1 });
-  q("@hero-replay").addEventListener("click", () => tl.restart());
-  tl.progress(0.62).pause();
-  return { start() { if (!reduced) tl.play(); }, stop() { tl.pause(); } };
+    .to(k, { opacity: 1, duration: 0.5, ease: "out" }, "-=0.5");
+  tl.progress(1);
+  const replay = () => { if (reduced) return; tl.restart(); };
+  q("@hero-replay").addEventListener("click", replay);
+  root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !tl.isActive()) replay(); });
+  return { start() {}, stop() {} };
 };
 
 /* ---------------- Steps: Numbered rows that expand ★ ---------------- */

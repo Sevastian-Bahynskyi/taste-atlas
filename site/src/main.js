@@ -38,3 +38,7 @@ document.fonts?.ready.then(() => { fontsIn = true; settle(); });
 
 // Compile every recipe that can run while the page is idle after the intro.
 setTimeout(() => warm(recipeNames.filter((n) => !droppedShaders.has(n))), 3500);
+
+// ?wear=<Style name> puts a style on at load (shareable looks, and the review sweep uses it).
+const wearParam = new URLSearchParams(location.search).get("wear");
+if (wearParam) import("./lib/skin.js").then(({ isSkinnable, wearStyle }) => { if (isSkinnable(wearParam)) setTimeout(() => wearStyle(wearParam), 1200); });

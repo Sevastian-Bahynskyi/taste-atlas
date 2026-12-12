@@ -93,7 +93,17 @@ export default {
       if (focus) opts[i].focus({ preventScroll: true });
       stage?.show(LAYOUTS[i].make(), { gsap, fade: 0.55 });
     }
+    // the phone strip's edge fades follow its scroll: none at an end it has reached
+    const strip = listEl.parentElement;
+    const ends = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      strip.classList.toggle("is-off-start", strip.scrollLeft > 4);
+      strip.classList.toggle("is-at-end", max <= 4 || strip.scrollLeft >= max - 4);
+    };
+    strip.addEventListener("scroll", ends, { passive: true });
+    addEventListener("resize", ends);
     paintNow(0, 0);
+    ends();
     opts.forEach((b) => b.addEventListener("click", () => choose(+b.dataset.i)));
     el.querySelectorAll(".ways-arrow").forEach((b) => b.addEventListener("click", () => choose(cur + +b.dataset.d)));
     listEl.addEventListener("keydown", (e) => {

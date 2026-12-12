@@ -69,6 +69,10 @@
   .ways-nav { grid-area: nav; margin: 0; }
   .ways-pick { grid-area: pick; margin: 0; padding: 0; border: 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .ways-pick::-webkit-scrollbar { display: none; }
+  /* the strip says it scrolls: its edges fade where more chips wait (ways.js flips the ends as it moves) */
+  .ways-pick { --fl: 0px; --fr: 56px; scroll-padding-inline: var(--gutter); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
+  .ways-pick.is-off-start { --fl: 40px; }
+  .ways-pick.is-at-end { --fr: 0px; }
   .ways-list { display: flex; gap: var(--s2); width: max-content; }
   .ways-opt { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; scroll-snap-align: center; white-space: nowrap; }
   .ways-opt.is-on { transform: none; background: var(--b); color: var(--k); border-color: var(--b); }

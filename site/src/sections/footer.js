@@ -81,9 +81,20 @@ export default {
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
 
     if (!reduced) {
-      gsap.fromTo(panel, { yPercent: -28 }, {
-        yPercent: 0, ease: "none",
-        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true, invalidateOnRefresh: true },
+      // The curtain follows the footer's live box (0 when its top meets the screen's foot, 1 when its foot does),
+      // not trigger positions: sections above change height after the last refresh, and the panel then stopped
+      // short of the page end (at 390, 7 px of black under the glass).
+      let near = false, last = -1;
+      panel.style.transform = "translate3d(0,-28%,0)";
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; }).observe(el);
+      onFrame(() => {
+        if (!near) return;
+        const r = el.getBoundingClientRect();
+        let p = Math.round(Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)) * 1e4) / 1e4;
+        if (p > 0.999) p = 1;
+        if (p === last) return;
+        last = p;
+        panel.style.transform = p === 1 ? "none" : `translate3d(0,${(-28 * (1 - p)).toFixed(3)}%,0)`;
       });
       /* Fo02 drip: each letter stretches down its own length, from the top edge, scrubbed by scroll. */
       const drip = gsap.timeline({ scrollTrigger: { trigger: el.querySelector(".footer-markwrap"), start: "top bottom", end: () => `+=${Math.max(200, el.offsetHeight * 0.55)}`, scrub: 0.6, invalidateOnRefresh: true } });

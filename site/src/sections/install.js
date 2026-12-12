@@ -55,7 +55,6 @@ export default {
             </div>`).join("")}
           <ul class="install-notes">
             <li>Also install what it hands off to: Impeccable, emil-design-eng, apple-design, frontend-design, Expo.</li>
-            <li>From round 7? Remove the taste-design, taste-audit and taste-fix links.</li>
             <li>MIT. <a href="${REPO}" target="_blank" rel="noopener" data-cursor="Open">Read the source</a>.</li>
           </ul>
         </div>
@@ -217,6 +216,32 @@ function mountReplay(el, session) {
     offscreen = !e.isIntersecting;
     if (e.isIntersecting && !running && !done) play();
   }, { threshold: 0.35 }).observe(term);
+
+  // The window is as tall as the finished session (measured from a hidden copy of its final lines), so it never
+  // ends on a block of empty panel; a session taller than the cap scrolls inside it as it types.
+  const ghost = document.createElement("ol");
+  ghost.className = "install-lines install-ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  session.forEach((line, i) => {
+    const { li, target, text } = render(line, i);
+    target.textContent = text;
+    li.querySelector(".install-st")?.replaceChildren();
+    if (li.dataset.opt === "B") li.classList.add("is-pick");
+    ghost.append(li);
+  });
+  ghost.lastElementChild?.querySelector(".install-x")?.after(caret.cloneNode());
+  term.append(ghost);
+  let lastW = 0;
+  const fit = () => {
+    if (!term.offsetWidth) return;
+    lastW = term.offsetWidth;
+    const cap = Math.max(520, Math.round(innerHeight * 0.72));
+    list.style.height = Math.min(cap, ghost.offsetHeight) + "px";
+    if (running || done) list.scrollTop = list.scrollHeight;
+  };
+  new ResizeObserver(() => { if (term.offsetWidth !== lastW) fit(); }).observe(term);
+  document.fonts?.ready.then(fit);
+  fit();
 }
 
 /* ------------------------------------------------------------ I04 caustics floor */

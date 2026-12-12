@@ -29,14 +29,20 @@
 .elements-nav-pill.is-x i + i { transform: rotate(-45deg); }
 
 /* tab bar */
-.elements-tabs-screen { overflow: hidden; border-radius: inherit; cursor: ns-resize; touch-action: none; }
-.elements-tabs-feed { padding: 18px 16px 120px; display: flex; flex-direction: column; gap: 6px; will-change: transform; }
+/* The pill floats over the feed, but it owns the bottom band: a scrim that turns solid at --cut (set by the demo to the
+   gap below the last row that fits whole) so at rest every row above it reads in full and nothing peeks round the pill.
+   It is a real element, not a pseudo one, so the barrel's canvas copy of the card paints it too. */
+.elements-tabs-screen { overflow: hidden; border-radius: inherit; cursor: ns-resize; touch-action: none; --cut: calc(100% - 84px); }
+.elements-tabs-band { position: absolute; left: 0; right: 0; bottom: 0; top: var(--cut); z-index: 1; pointer-events: none; background: var(--k); }
+/* the band's soft top edge, over the gap above it (empty at rest; the barrel's canvas copy skips gradients) */
+.elements-tabs-band::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--gap, 6px); background: linear-gradient(to bottom, color-mix(in srgb, var(--k) 0%, transparent), var(--k)); }
+.elements-tabs-feed { padding: 18px 16px 120px; display: flex; flex-direction: column; gap: var(--gap, 6px); will-change: transform; }
 .elements-tabs-h { margin: 0 0 8px; font: 900 13cqh/0.9 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; }
-.elements-tabs-row { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 8px; border-radius: 10px; background: var(--k2); }
+.elements-tabs-row { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: var(--pad, 8px) 8px; border-radius: 10px; background: var(--k2); }
 .elements-tabs-row i { width: 36px; height: 36px; border-radius: 8px; background: var(--k3); }
 .elements-tabs-row:nth-of-type(3n+2) i { background: var(--pop); }
 .elements-tabs-row span { display: flex; flex-direction: column; min-width: 0; }
-.elements-tabs-row b { font: 600 13px var(--mono); }
+.elements-tabs-row b { font: 600 13px var(--mono); overflow-wrap: anywhere; }
 .elements-tabs-row em { font: 400 11px var(--mono); font-style: normal; color: var(--dim); }
 .elements-tabs-row small { font: 500 10px var(--mono); color: var(--dim); }
 .elements-tabs-bar { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: 2; display: flex; padding: 6px; gap: 2px; border-radius: 999px; background: color-mix(in srgb, var(--k3) 88%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); clip-path: inset(0 round 999px); }
@@ -98,6 +104,7 @@
 .elements-hero-line > span { display: block; }
 .elements-hero-line + .elements-hero-line > span { color: var(--pop); }
 .elements-hero-k { margin: 0; font: 400 11px var(--mono); color: var(--dim); }
+.elements-hero-mark { position: absolute; left: 7cqw; top: 6cqw; font: 900 clamp(18px, 9cqh, 44px)/.9 var(--display); font-variation-settings: "wdth" 60; }
 .elements-hero-logo { position: absolute; inset: 0; display: grid; place-items: center; font: 900 20cqh var(--display); font-variation-settings: "wdth" 60; opacity: 0; }
 .elements-hero-swipe { position: absolute; inset: 0; background: var(--pop); clip-path: inset(0 100% 0 0); }
 .elements-hero-replay { position: absolute; right: 20px; bottom: 20px; font: 500 11px var(--mono); color: var(--dim); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--k2); }

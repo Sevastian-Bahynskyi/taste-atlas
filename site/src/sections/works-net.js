@@ -86,6 +86,8 @@ export function mountNet(el, refs) {
     map.style.setProperty("--rc", RC);
     for (const n of NL) {
       if (!n.center && !n.roleEl.classList.contains("is-cmd")) n.roleEl.textContent = roleFor(n);
+      const dot = n.el.querySelector(".wn-dot");
+      n.dotDy = dot && u ? (n.el.offsetHeight / 2 - (dot.offsetTop + dot.offsetHeight / 2)) / u : 0;
       const [hx, hy] = phone ? n.ph : n.at;
       n.hx = hx; n.hy = hy;
       if (assembled || reduced) { n.x = hx; n.y = hy; n.vx = n.vy = 0; }
@@ -93,9 +95,14 @@ export function mountNet(el, refs) {
     for (const e of E) { e.rest = Math.hypot(e.B.hx - e.A.hx, e.B.hy - e.A.hy); const [ix, iy] = idealCp(e); e.cx = ix; e.cy = iy; }
     dirty = true;
   };
+  // Where a line meets a node: its centre, or, for a short line between two labels on the phone, its dot
+  // (both ends would otherwise hide under the label boxes and leave a stub floating between them).
+  const dotEnd = (e) => phone && e.dot;
+  const ey = (e, n) => (dotEnd(e) ? n.y - n.dotDy : n.y);
   const idealCp = (e) => {
-    const mx = (e.A.x + e.B.x) / 2, my = (e.A.y + e.B.y) / 2, dx = e.B.x - e.A.x, dy = e.B.y - e.A.y;
-    return [mx - dy * e.bend, my + dx * e.bend];
+    const ay = ey(e, e.A), by = ey(e, e.B), bend = phone && e.pbend != null ? e.pbend : e.bend;
+    const mx = (e.A.x + e.B.x) / 2, my = (ay + by) / 2, dx = e.B.x - e.A.x, dy = by - ay;
+    return [mx - dy * bend, my + dx * bend];
   };
 
   /* ---------------------------------------------------------------- state */
@@ -398,6 +405,7 @@ export function mountNet(el, refs) {
     dirty = true;
   }, { threshold: [0, 0.3] }).observe(map);
   new ResizeObserver(() => layout()).observe(map);
+  document.fonts?.ready.then(() => layout()); // label heights, and so the dot offsets, change once the faces load
   PHONE.addEventListener?.("change", () => { layout(); placeRefLabels(); });
 
   const assemble = () => {
@@ -486,7 +494,7 @@ export function mountNet(el, refs) {
   };
   const qp = (e, t, rev) => {
     const A = rev ? e.B : e.A, B = rev ? e.A : e.B, v = 1 - t;
-    return [v * v * A.x + 2 * v * t * e.cx + t * t * B.x, v * v * A.y + 2 * v * t * e.cy + t * t * B.y];
+    return [v * v * A.x + 2 * v * t * e.cx + t * t * B.x, v * v * ey(e, A) + 2 * v * t * e.cy + t * t * ey(e, B)];
   };
 
   const draw = () => {
@@ -500,7 +508,7 @@ export function mountNet(el, refs) {
       if (!e.A.shown || !e.B.shown) continue;
       const on = focus && (e.a === focus || e.b === focus);
       const dim = focus && !on ? 0.35 : 1;
-      ctx.beginPath(); ctx.moveTo(e.A.x, e.A.y); ctx.quadraticCurveTo(e.cx, e.cy, e.B.x, e.B.y);
+      ctx.beginPath(); ctx.moveTo(e.A.x, ey(e, e.A)); ctx.quadraticCurveTo(e.cx, e.cy, e.B.x, ey(e, e.B));
       if (e.win) { ctx.strokeStyle = pop; ctx.globalAlpha = dim; ctx.lineWidth = 2.4 * px; ctx.stroke(); }
       else {
         ctx.strokeStyle = COL.bone; ctx.globalAlpha = 0.2 * dim; ctx.lineWidth = 1.2 * px; ctx.stroke();
@@ -542,7 +550,7 @@ export function mountNet(el, refs) {
         ctx.strokeStyle = h.c;
         // the whole line lights the moment the message leaves, then the beam runs it
         ctx.globalAlpha = 0.3 * Math.min(1, (run.rt - h.start) / 160); ctx.lineWidth = 1.6 * px;
-        ctx.beginPath(); ctx.moveTo(e.A.x, e.A.y); ctx.quadraticCurveTo(e.cx, e.cy, e.B.x, e.B.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(e.A.x, ey(e, e.A)); ctx.quadraticCurveTo(e.cx, e.cy, e.B.x, ey(e, e.B)); ctx.stroke();
         for (let k = 0; k < segs; k++) {
           const t0 = p - tail * (1 - k / segs), t1 = p - tail * (1 - (k + 1) / segs);
           if (t1 <= 0) continue;

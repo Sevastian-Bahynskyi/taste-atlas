@@ -16,6 +16,10 @@ body { margin: 0; color: var(--b); background: transparent; font: 16px/1.5 var(-
 ::selection { background: var(--pop); color: var(--on-pop); }
 canvas.stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
 #app, main, header, footer, .layer { position: relative; z-index: 2; }
+/* Nothing in the page may widen it sideways: a phone browser grows the layout viewport to the widest element even
+   with body overflow-x hidden, which pushed every fixed layer (nav pill, index) past the screen edge. clip, not
+   hidden: it makes no scroll container, so sticky stages keep working. */
+#app { overflow-x: clip; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }

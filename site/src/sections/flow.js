@@ -80,7 +80,7 @@ export default {
             ${STEPS.map((s, i) => `<div class="flow-ctl" data-i="${i}">
               ${i === 1 ? `<div class="flow-chips" role="group" aria-label="Pick a style">${STYLES.map((t) => `<button type="button" class="flow-chip" data-k="${t.k}" aria-pressed="false"><span class="flow-chip-n flow-tok" data-style="${t.k}">${t.name}</span><span class="flow-chip-sw" aria-hidden="true">${t.sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span></button>`).join("")}</div>` : ""}
               ${s.yes ? `<button type="button" class="flow-yes" data-i="${i}"><span>${s.yes}</span>${ARROW}</button>` : `
-              <button type="button" class="flow-hold" data-cursor="Hold"><span class="flow-hold-fill"></span><span class="flow-hold-t">Hold to ship</span><span class="flow-hold-done">${TICK}<span>Shipped</span></span></button>`}
+              <button type="button" class="flow-hold"><span class="flow-hold-fill"></span><span class="flow-hold-t">Hold to ship</span><span class="flow-hold-done">${TICK}<span>Shipped</span></span></button>`}
             </div>`).join("")}
           </div>
           <div class="flow-stage">
@@ -109,13 +109,40 @@ export default {
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l);
+      loadFaces();
     }, { rootMargin: "1600px 0px" });
     io.observe(el);
 
     run(el);
   },
 };
+
+/* ------------------------------------------------------------ the style faces */
+// Every face that lands in document.fonts makes the browser lay out all the text on the page again. Through a
+// stylesheet link a dozen faces arrived one by one while How it thinks scrolled past, each costing a frame. They
+// are loaded off the document and added together, so the page re-lays out once. Latin only: the mock is English.
+async function loadFaces() {
+  try {
+    const css = await (await fetch(FONTS)).text();
+    const faces = [];
+    for (const [, body] of css.matchAll(/@font-face\s*\{([^}]*)\}/g)) {
+      const get = (k) => (body.match(new RegExp(`${k}:\\s*([^;]+);`)) || [])[1]?.trim();
+      const range = get("unicode-range") || "", fam = get("font-family")?.replace(/['"]/g, ""), src = get("src");
+      if (!fam || !src || (range && !/U\+0000-00FF/i.test(range))) continue;
+      faces.push(new FontFace(fam, src, { style: get("font-style") || "normal", weight: get("font-weight") || "400", display: "swap", ...(range ? { unicodeRange: range } : {}) }));
+    }
+    if (!faces.length) throw new Error("no faces");
+    await Promise.all(faces.map((f) => f.load()));
+    // That one re-layout waits for the page to rest (no scroll for a moment), and never longer than 4 s.
+    let quiet = 0;
+    const add = () => { removeEventListener("scroll", wait); clearTimeout(quiet); clearTimeout(cap); faces.forEach((f) => document.fonts.add(f)); };
+    const wait = () => { clearTimeout(quiet); quiet = setTimeout(add, 260); };
+    const cap = setTimeout(add, 4000);
+    addEventListener("scroll", wait, { passive: true }); wait();
+  } catch {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l);
+  }
+}
 
 /* ------------------------------------------------------------ rough pencil geometry */
 function rng(seed) {
@@ -310,7 +337,7 @@ function run(el) {
       .set(top, { autoAlpha: 1 })
       .fromTo(top, { clipPath: `circle(0px at ${o.x}px ${o.y}px)` }, { clipPath: `circle(${r}px at ${o.x}px ${o.y}px)`, duration: reduced ? 0 : 0.95, ease: "inOut" }, 0)
       .to(ink, { scale: 1, duration: reduced ? 0 : 0.95, ease: "inOut" }, 0)
-      .to(ink, { autoAlpha: 0, duration: 0.25 }, reduced ? 0 : 0.8);
+      .to(ink, { autoAlpha: 0, duration: reduced ? 0 : 0.34, ease: "power2.in" }, reduced ? 0 : 0.36); // gone before the ring reaches the far edge
   };
 
   /* build: each sketch outline is swept into its real element by one pen edge */

@@ -56,8 +56,12 @@
 .footer-panel::after { content: ""; display: block; height: 0; }
 
 @media (max-width: 1023px) {
-  .footer-top, .footer-index { grid-template-columns: 1fr; row-gap: 32px; }
+  .footer-top, .footer-index { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .footer-act { justify-self: start; }
+}
+/* a phone: the elements list is one column, so every name and its count shows in full */
+@media (max-width: 600px) {
+  .footer-col-el ol { columns: 1; }
 }
 
 /* ------------------------------------------------------------------ egg: `slop` (deliberately everything we ban) */

@@ -11,13 +11,14 @@ import { tile } from "../lib/stage.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /* Slop tells, pinned to the grey page. ax/ay: point on the anchor (0..1); dx/dy: label offset from it (px). */
+/* m: the same note on a phone, where the page is one column and each label gets its own line of air in it. */
 const NOTES = [
-  { at: "nav", ax: 1, ay: 0.5, dx: 64, dy: 52, text: "Glass pill nav. Blur as decoration." },
-  { at: "eyebrow", ax: 0, ay: 0.5, dx: -96, dy: -46, text: "Eyebrow label. Centred everything." },
-  { at: "grad", ax: 1, ay: 0.55, dx: 96, dy: 44, text: "Gradient text. Emphasis on autopilot." },
-  { at: "purple", ax: 0, ay: 0.6, dx: -112, dy: 64, text: "Purple gradient. Every model's first colour." },
-  { at: "cards", ax: 0.92, ay: 0, dx: 40, dy: -46, text: "Three identical cards. Why three?" },
-  { at: "badge", ax: 1, ay: 0.5, dx: 96, dy: -30, text: "“AI-powered”. A badge, not a reason." },
+  { at: "nav", ax: 1, ay: 0.5, dx: 64, dy: 52, m: { ax: 0.18, ay: 1, dx: 24, dy: 46 }, text: "Glass pill nav. Blur as decoration." },
+  { at: "eyebrow", ax: 0, ay: 0.5, dx: -96, dy: -46, m: { ax: 0.04, ay: 0, dx: 28, dy: -18 }, text: "Eyebrow label. Centred everything." },
+  { at: "grad", ax: 1, ay: 0.55, dx: 96, dy: 44, m: { ax: 0.5, ay: 0.96, dx: -24, dy: 40 }, text: "Gradient text. Emphasis on autopilot." },
+  { at: "purple", ax: 0, ay: 0.6, dx: -112, dy: 64, m: { ax: 0.08, ay: 0, dx: 24, dy: -18 }, text: "Purple gradient. Every model's first colour." },
+  { at: "cards", ax: 0.92, ay: 0, dx: 40, dy: -46, m: { ax: 0.88, ay: 0, dx: -24, dy: -22 }, text: "Three identical cards. Why three?" },
+  { at: "badge", ax: 1, ay: 0.5, dx: 96, dy: -30, m: { ax: 1, ay: 0.5, dx: 64, dy: -36 }, text: "“AI-powered”. A badge, not a reason." },
 ];
 
 const ICON = {
@@ -252,7 +253,9 @@ function torch(el) {
     const NS = "http://www.w3.org/2000/svg";
     svg.setAttribute("viewBox", `0 0 ${er.width} ${er.height}`);
     svg.replaceChildren();
-    NOTES.forEach((n, i) => {
+    const phone = er.width < 600;
+    NOTES.forEach((n0, i) => {
+      const n = phone ? { ...n0, ...n0.m } : n0;
       const a = ex.querySelector(`[data-note="${n.at}"]`);
       const label = notes[i];
       if (!a) return;
@@ -264,9 +267,13 @@ function torch(el) {
       if (dx > 0 && ax + dx + lw > er.width - 16) dx = -dx;
       else if (dx < 0 && ax + dx - lw < 16) dx = -dx;
       const left = dx < 0;
-      const kx = ax + dx, ky = ay + n.dy; // knee: where the underline starts
-      const ex2 = left ? kx - lw : kx + lw;
-      label.style.transform = `translate(${(left ? kx - lw : kx).toFixed(1)}px, ${(ky - lh - 2).toFixed(1)}px)`;
+      const ky = ay + n.dy;
+      // Keep the label inside the page's gutters (on a phone it may be wider than either side); the knee, where the
+      // underline starts, moves with it to the label's end nearest the tell.
+      const lx = Math.max(16, Math.min(er.width - 16 - lw, left ? ax + dx - lw : ax + dx));
+      const nearL = Math.abs(ax - lx) <= Math.abs(ax - (lx + lw));
+      const kx = nearL ? lx : lx + lw, ex2 = nearL ? lx + lw : lx;
+      label.style.transform = `translate(${lx.toFixed(1)}px, ${(ky - lh - 2).toFixed(1)}px)`;
       const g = document.createElementNS(NS, "g");
       g.setAttribute("class", "average-lead");
       g.innerHTML = `<circle cx="${ax}" cy="${ay}" r="4"/><path d="M${ax} ${ay} L${kx} ${ky} L${ex2} ${ky}"/>`;

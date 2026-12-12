@@ -4,7 +4,8 @@
 /* ---------- T01 the three words */
 .thinks-words { margin: 0; display: flex; flex-direction: column; gap: 0; font: inherit; }
 .thinks-row { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: end; column-gap: var(--s6); border-bottom: 1px solid var(--line); padding: 6px 0 10px; }
-.thinks-w { display: block; white-space: nowrap; font-family: var(--display); font-size: clamp(84px, 10.4vw, 176px); line-height: .82; text-transform: uppercase; letter-spacing: -.01em; color: var(--b); cursor: default; width: max-content; }
+/* the size also fits the widest word (INVENT. at full width, about 6.5 em) inside the gutters on a phone */
+.thinks-w { display: block; white-space: nowrap; font-family: var(--display); font-size: min(clamp(84px, 10.4vw, 176px), calc((100vw - 2 * var(--gutter)) / 6.5)); line-height: .82; text-transform: uppercase; letter-spacing: -.01em; color: var(--b); cursor: default; width: max-content; }
 .thinks-w > span { display: inline-block; will-change: transform; }
 .thinks-row:last-child .thinks-w > span:last-child, .thinks-row .thinks-w > span:last-child { color: var(--dim); }
 .thinks-def { position: relative; display: grid; font: 400 14px/1.5 var(--mono); color: var(--b2); padding-bottom: 8px; }
@@ -116,9 +117,9 @@
 .thinks-p-list span { font-weight: 600; color: var(--ch); }
 .thinks-p-list em { display: none; font-style: normal; }
 .thinks-p-tog { display: none; }
-/* Applied moves: one compact strip along the card's foot (wraps to a second row at most), not a tall stack over the content. */
-.thinks-p-tags { position: absolute; right: 10px; bottom: 10px; z-index: 30; max-width: min(560px, 78%); margin: 0; padding: 0; list-style: none; display: flex; flex-flow: row wrap; justify-content: flex-end; align-content: flex-end; gap: 4px; pointer-events: none; }
-.thinks-p-tags li { padding: 4px 8px; border-radius: 6px; background: var(--k); color: var(--b); font: 500 10.5px var(--mono); white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+/* Applied moves: their own row under the card (room for two lines held, so the moves below do not jump), never over the content. */
+.thinks-p-tags { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-flow: row wrap; align-content: flex-start; gap: 6px; min-height: 52px; pointer-events: none; }
+.thinks-p-tags li { padding: 4px 8px 3px; border: 1px solid var(--line); border-radius: 6px; color: var(--b); font: 500 10.5px/1.2 var(--mono); white-space: nowrap; }
 .thinks-p-tags li b { color: var(--pop); margin-right: 4px; }
 
 /* style / palette / type */
@@ -348,7 +349,7 @@
 .thinks-l-sp-ruler i { position: absolute; right: 0; top: calc(var(--k) * 30px + 8px); width: 10px; height: 1px; background: var(--dim); transition: width .2s var(--e), background-color .2s; }
 .thinks-l-sp-ruler i.is-used { width: 18px; background: var(--b); }
 .thinks-l-sp-ruler i.is-used span { color: var(--b); }
-.thinks-l-sp-ruler i span { position: absolute; right: 14px; top: -7px; font: 500 10px var(--mono); color: var(--dim); }
+.thinks-l-sp-ruler i span { position: absolute; right: 22px; top: -7px; font: 500 10px var(--mono); color: var(--dim); }
 .thinks-l-sp-stack { display: flex; flex-direction: column; }
 .thinks-l-sp-card { padding: 16px; border-radius: 10px; background: var(--k3); font: 500 12px var(--mono); }
 .thinks-l-sp-gap { position: relative; transition: height .18s cubic-bezier(.3, 1.4, .5, 1); }
@@ -392,11 +393,18 @@
 .thinks-l-credit { margin: var(--s5) 0 0; text-transform: none; letter-spacing: .02em; }
 
 @media (max-width: 1100px) {
-  .thinks-row { grid-template-columns: 1fr; }
+  .thinks-row { grid-template-columns: minmax(0, 1fr); }
   .thinks-opts { grid-template-columns: 1fr; }
   .thinks-problems { grid-template-columns: 1fr; row-gap: var(--s7); }
   .thinks-p-right { position: relative; top: 0; }
   .thinks-l-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .thinks-p-stage { aspect-ratio: 4 / 5; }
+  .thinks-p-tags { min-height: 0; }
+  .thinks-l-head { flex-direction: column; align-items: flex-start; gap: var(--s4); }
+  .thinks-l-grid { grid-template-columns: minmax(0, 1fr); }
+  .thinks-l-toy { min-height: 0; padding: var(--s6) var(--s5); }
 }
 
 /* move combinations: the later move wins where two would hide the same rows */

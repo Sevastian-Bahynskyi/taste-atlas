@@ -230,15 +230,15 @@ export default {
     let edgeT = 1, edgeB = 0, secH = el.offsetHeight;
     ScrollTrigger.addEventListener("refresh", () => { secH = el.offsetHeight; });
     if (!reduced) ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom", onUpdate: (st) => { prog = st.progress; } });
+    // On screen or not comes from the section's own box, not from trigger positions: those go stale when the page
+    // above changes height or the scroll jumps, and the sky then drew in the section's first strip with a camera
+    // that had never been placed (a white band under Works, the arm labels piled at the corner).
+    new IntersectionObserver(([e]) => { active = e.isIntersecting; if (!active && hot) hide(hot); }).observe(el);
     // The sky dissolves at its leading edge as the section slides in and out, so it never cuts across the page.
-    ScrollTrigger.create({
-      trigger: el, start: "top bottom", end: "bottom top",
-      onToggle: (st) => { active = st.isActive; if (!active && hot) hide(hot); },
-      onUpdate: (st) => {
-        const top = view.h - st.progress * (secH + view.h);
-        edgeT = Math.min(1, Math.max(0, 3 * top / view.h)); edgeB = Math.min(1, Math.max(0, 4 * (view.h - top - secH) / view.h));
-      },
-    });
+    const edges = () => {
+      const top = el.getBoundingClientRect().top;
+      edgeT = Math.min(1, Math.max(0, 3 * top / view.h)); edgeB = Math.min(1, Math.max(0, 4 * (view.h - top - secH) / view.h));
+    };
     const pAt = (p) => el.getBoundingClientRect().top + window.scrollY + p * (secH - view.h);
     railBtns.forEach((b) => b.addEventListener("click", () => { const c = CH[+b.dataset.i]; lenis.scrollTo(pAt(Math.min(1, (c.a + c.b) / 2)), { duration: 1.4 }); }));
 
@@ -374,6 +374,9 @@ export default {
     /* ---------------------------------------------------------------- the sky tile */
     const t0 = performance.now();
     const U = { CP: [0, 0, 0], CF: [0, 0, -1], CR: [1, 0, 0], CU: [0, 1, 0], Z: 0.9, ROT: 0, BH, BHN, RS, EX: 1, ET: 0, EB: 0, KN };
+    // The opening pose is in place before the sky's first draw, whatever runs first.
+    camera(reduced ? 0.02 : 0, 0, 0);
+    Object.assign(U, { CP: cam.pos, CF: cam.f, CR: cam.r, CU: cam.u, Z: cam.z, ET: 1 });
     const sh = tile(sky, "cosmos", { uniforms: () => U });
     el.__sky = sh; // handle for checks (render scale)
 
@@ -397,6 +400,7 @@ export default {
 
     function frame(now, dt) {
       if (!active) return;
+      edges();
       ema += (Math.min(dt, 100) - ema) * 0.05;
       if (++seen > 90 && ema > 21 && q8 > 0.55) { q8 = Math.max(0.55, q8 - 0.15); sh.scale(q8); seen = 0; ema = 16.7; }
       const t = (now - t0) / 1000;
