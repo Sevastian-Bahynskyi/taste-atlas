@@ -1,5 +1,5 @@
 {
- "note": "Third-party recipes in shaders/: where each came from, under which licence, and what changed. Licence texts in LICENSES/. Everything else in recipes/ is this repository's own (MIT). Each recipe also carries the review verdict it got live (loved / good / no, 12 Dec 2026): prefer loved, never offer \"no\" by default.",
+ "note": "Third-party recipes in shaders/: where each came from, under which licence, and what changed. Licence texts in LICENSES/. Everything else in recipes/ is this repository's own (MIT). Each recipe also carries the review verdict it got live (loved / good, 12 Dec 2026): prefer loved. The 51 voted \"no\" were deleted for good.",
  "recipes": [
   {
    "file": "tr-book-flip.frag",
@@ -40,25 +40,6 @@
    }
   },
   {
-   "file": "tr-paper-fold.frag",
-   "name": "Paper fold",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "PaperFold",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/PaperFold.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "tr-paper-tear.frag",
    "name": "Paper tear",
    "kind": "transition",
@@ -72,139 +53,6 @@
    "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-crumple.frag",
-   "name": "Crumple and toss",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Crumple",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Crumple.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-flutter.frag",
-   "name": "Falling sheet",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Flutter",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Flutter.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-poster-paste.frag",
-   "name": "Poster paste-up",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "PosterPaste",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/PosterPaste.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-paper-layers.frag",
-   "name": "Cut-paper layers",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "PaperLayers",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/PaperLayers.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-herringbone-fold.frag",
-   "name": "Map fold",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "HerringboneFold",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/HerringboneFold.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-accordion.frag",
-   "name": "Accordion pleats",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Accordion",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Accordion.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-screen-print-wipe.frag",
-   "name": "Screen-print pass",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "ScreenPrintWipe",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/ScreenPrintWipe.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -243,196 +91,6 @@
    "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-curtains.frag",
-   "name": "Stage curtains",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Curtains",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Curtains.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-drape.frag",
-   "name": "Dropped drape",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Drape",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Drape.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-pinch-lift.frag",
-   "name": "Handkerchief lift",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "PinchLift",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/PinchLift.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-cube.frag",
-   "name": "Cube turn",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Cube",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Cube.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-gallery.frag",
-   "name": "Gallery wall",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Gallery",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Gallery.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-corner-pin.frag",
-   "name": "Corner pin",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "CornerPin",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/CornerPin.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-tumble.frag",
-   "name": "Tumbling card",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Tumble",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Tumble.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-prisms.frag",
-   "name": "Rotating prisms",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Prisms",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Prisms.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-split-flap.frag",
-   "name": "Split-flap board",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "SplitFlap",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/SplitFlap.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-grid-flip.frag",
-   "name": "Grid of cards",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "GridFlip",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GridFlip.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "TimDonselaar",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -534,44 +192,6 @@
    }
   },
   {
-   "file": "tr-faceted-glass.frag",
-   "name": "Faceted glass",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "FacetedGlass",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/FacetedGlass.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-glass-relief.frag",
-   "name": "Glass relief",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "GlassRelief",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlassRelief.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "tr-slit-scan.frag",
    "name": "Slit-scan",
    "kind": "transition",
@@ -585,139 +205,6 @@
    "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-light-wipe.frag",
-   "name": "Light wipe",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "LightWipe",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LightWipe.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-film-burn.frag",
-   "name": "Film burn",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "FilmBurn",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/FilmBurn.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "Anastasia Dunbar",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-photo-develop.frag",
-   "name": "Photo develop",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "PhotoDevelop",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/PhotoDevelop.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-projector-throw.frag",
-   "name": "Projector throw",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "ProjectorThrow",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/ProjectorThrow.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-shutter-wipe.frag",
-   "name": "Focal-plane shutter",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "ShutterWipe",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/ShutterWipe.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-whip-pan.frag",
-   "name": "Whip pan",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "WhipPan",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/WhipPan.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-snapshot.frag",
-   "name": "Snapshot",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Snapshot",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Snapshot.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -895,25 +382,6 @@
    }
   },
   {
-   "file": "tr-rain-puddle.frag",
-   "name": "Rain on a puddle",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "RainPuddle",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/RainPuddle.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "tr-condensation.frag",
    "name": "Condensation",
    "kind": "transition",
@@ -946,25 +414,6 @@
    "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-smoke-dissolve.frag",
-   "name": "Smoke dissolve",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "SmokeDissolve",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/SmokeDissolve.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -1022,120 +471,6 @@
    "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-shred.frag",
-   "name": "Shredded strips",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Shred",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Shred.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-layout-grid.frag",
-   "name": "Magazine grid",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "LayoutGrid",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LayoutGrid.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-cleave.frag",
-   "name": "Wedge cleave",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Cleave",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Cleave.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-shatter.frag",
-   "name": "Shatter",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Shatter",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Shatter.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "lbl",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-parallax-push.frag",
-   "name": "Parallax push",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "ParallaxPush",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/ParallaxPush.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "tr-stratify.frag",
-   "name": "Stratify",
-   "kind": "transition",
-   "source": "gl-transitions",
-   "original": "Stratify",
-   "url": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Stratify.glsl",
-   "version": "npm gl-transitions@3.7.0 (glsl3 build)",
-   "author": "gre",
-   "licence": "MIT",
-   "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -1313,25 +648,6 @@
    }
   },
   {
-   "file": "sc-strands.frag",
-   "name": "Light strands",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "Strands",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Strands",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "paper-liquid-metal.frag",
    "name": "Liquid metal badge",
    "kind": "effect",
@@ -1449,44 +765,6 @@
    }
   },
   {
-   "file": "sc-brushed-metal.frag",
-   "name": "Brushed metal disc",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "BrushedMetal",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/BrushedMetal",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-carbon-fiber.frag",
-   "name": "Carbon fibre disc",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "CarbonFiber",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/CarbonFiber",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "sc-marble.frag",
    "name": "Marble",
    "kind": "effect",
@@ -1500,82 +778,6 @@
    "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-weave.frag",
-   "name": "Weave",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "Weave",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Weave",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-isometric-cubes.frag",
-   "name": "Isometric cubes",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "IsometricCubes",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/IsometricCubes",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-gabor-noise.frag",
-   "name": "Gabor grain",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "GaborNoise",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/GaborNoise",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-scratches.frag",
-   "name": "Film scratches",
-   "kind": "effect",
-   "source": "shaders.com",
-   "original": "Scratches",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Scratches",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -1639,82 +841,6 @@
    }
   },
   {
-   "file": "paper-image-dithering.frag",
-   "name": "Noise dither",
-   "kind": "image",
-   "source": "Paper Shaders",
-   "original": "image-dithering",
-   "url": "https://github.com/paper-design/shaders/blob/0b37965274993bdc37217cdb70bbbed6360a3b40/packages/shaders/src/shaders/image-dithering.ts",
-   "version": "@paper-design/shaders 0.0.84",
-   "author": "Paper (paper.design) and the Paper Shaders contributors",
-   "licence": "Apache-2.0",
-   "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-engraving.frag",
-   "name": "Copper engraving",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "Engraving",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Engraving",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-watercolor.frag",
-   "name": "Watercolour filter",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "Watercolor",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Watercolor",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-chalkboard.frag",
-   "name": "Chalkboard",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "Chalkboard",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Chalkboard",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "paper-lens-distortion.frag",
    "name": "Prism lens",
    "kind": "image",
@@ -1772,25 +898,6 @@
    }
   },
   {
-   "file": "sc-glass-tiles.frag",
-   "name": "Glass tiles",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "GlassTiles",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/GlassTiles",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
    "file": "sc-spherize.frag",
    "name": "Spherize",
    "kind": "image",
@@ -1804,25 +911,6 @@
    "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
    "verdict": {
     "v": "loved",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-bend.frag",
-   "name": "Curved display",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "Bend",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Bend",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
@@ -1861,63 +949,6 @@
    "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
    "verdict": {
     "v": "good",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-twirl.frag",
-   "name": "Twirl",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "Twirl",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/Twirl",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-bar-shift.frag",
-   "name": "Bar shift",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "BarShift",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/BarShift",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
-    "date": "2026-12-12",
-    "seen": "live",
-    "where": "Shader Review page"
-   }
-  },
-  {
-   "file": "sc-page-peel.frag",
-   "name": "Page peel",
-   "kind": "image",
-   "source": "shaders.com",
-   "original": "PagePeel",
-   "url": "https://github.com/shader-effects-inc/shaders/tree/2ec1d92664475defd215d264ad9a2b66e91e0853/packages/core/src/shaders/PagePeel",
-   "version": "shaders-core 1.7.0",
-   "author": "Shader Effects Inc. and the shaders contributors",
-   "licence": "MIT",
-   "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
-   "verdict": {
-    "v": "no",
     "date": "2026-12-12",
     "seen": "live",
     "where": "Shader Review page"
