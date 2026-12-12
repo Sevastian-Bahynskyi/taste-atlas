@@ -1,0 +1,104 @@
+/* Footer: a bone layer under the black page, the wordmark dripping behind frosted glass. */
+#footer { position: relative; z-index: 2; }
+.footer-curtain { position: relative; overflow: hidden; }
+/* The page's rounded lower edge, lifting away from the bone layer. */
+.footer-curtain::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 56px; z-index: 3; background: var(--k);
+  border-radius: 0 0 48px 48px; pointer-events: none;
+}
+.footer-panel { position: relative; background: var(--b); color: var(--k); padding-top: 152px; overflow: hidden; will-change: transform; }
+
+.footer-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; align-items: end; padding-bottom: 96px; }
+.footer-say { margin: 0; font-size: clamp(64px, 7.4vw, 128px); font-variation-settings: "wdth" 76, "wght" 820; color: var(--k); }
+.footer-act { max-width: 460px; justify-self: end; }
+.footer-act-t { margin: 0 0 24px; font: 400 14px/1.6 var(--mono); color: color-mix(in srgb, var(--k) 72%, var(--b)); }
+.footer-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+#footer .btn { border-color: color-mix(in srgb, var(--k) 22%, transparent); color: var(--k); }
+#footer .btn.go { background: var(--pop); border-color: var(--k); color: var(--on-pop); }
+#footer .btn:hover { border-color: var(--k); }
+
+/* Fo03 sitemap as index */
+.footer-index { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); column-gap: 48px; padding-bottom: 64px; }
+.footer-h { margin: 0 0 12px; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--k) 55%, var(--b)); }
+.footer-index ol { list-style: none; margin: 0; padding: 0; }
+.footer-col-el ol { columns: 2; column-gap: 32px; }
+.footer-col-el li { break-inside: avoid; }
+.footer-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--k) 14%, transparent); color: var(--k); text-decoration: none;
+  font: 500 13px/1.5 var(--mono); transition: padding .3s cubic-bezier(.2, .8, .2, 1);
+}
+.footer-row-t { white-space: nowrap; overflow: hidden; }
+.footer-row-m { flex: none; font-size: 11px; color: color-mix(in srgb, var(--k) 50%, var(--b)); font-variant-numeric: tabular-nums; }
+.footer-row:hover, .footer-row:focus-visible { padding-left: 8px; outline: none; }
+.footer-row:hover .footer-row-t, .footer-row:focus-visible .footer-row-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.footer-credits { margin: 0; padding-bottom: 48px; max-width: 72ch; font: 400 13px/1.6 var(--mono); color: color-mix(in srgb, var(--k) 70%, var(--b)); }
+.footer-credits a { text-underline-offset: 3px; }
+
+/* Fo01 + Fo02: the giant wordmark, cropped by the bottom edge, its lower half behind frosted glass. */
+.footer-markwrap { position: relative; height: 11vw; }
+.footer-mark {
+  display: flex; justify-content: space-between; padding-inline: var(--gutter); white-space: nowrap;
+  font: 400 15vw/.78 var(--display); text-transform: uppercase; font-kerning: none; color: var(--k);
+}
+.footer-ch { display: inline-block; transform-origin: 50% var(--cap, 6%); font-variation-settings: "wdth" 112, "wght" 860; will-change: transform; }
+.footer-sp { width: .12em; }
+.footer-glass {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 9vw; min-height: 96px; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 var(--gutter) 24px;
+  background: color-mix(in srgb, var(--b) 48%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1); backdrop-filter: blur(22px) saturate(1.1);
+  border-top: 1px solid color-mix(in srgb, var(--k) 12%, transparent);
+  font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--k);
+}
+.footer-glass a { color: var(--k); text-underline-offset: 3px; }
+.footer-glass kbd { padding: 2px 6px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--k) 30%, transparent); font: inherit; text-transform: none; }
+.footer-panel::after { content: ""; display: block; height: 0; }
+
+@media (max-width: 1023px) {
+  .footer-top, .footer-index { grid-template-columns: 1fr; row-gap: 32px; }
+  .footer-act { justify-self: start; }
+}
+
+/* ------------------------------------------------------------------ egg: `slop` (deliberately everything we ban) */
+html.ta-slop, html.ta-slop body { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 45%, #2563eb 100%) fixed !important; }
+html.ta-slop body, html.ta-slop body * {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-variation-settings: normal !important; letter-spacing: -0.01em !important; text-transform: none !important;
+}
+html.ta-slop canvas.stage { opacity: .12; }
+html.ta-slop h1, html.ta-slop h2, html.ta-slop h3, html.ta-slop .kick, html.ta-slop .hero-mark, html.ta-slop .hero-make-name {
+  background: linear-gradient(90deg, #f0abfc, #a78bfa 40%, #60a5fa) !important; -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important; -webkit-text-fill-color: transparent; font-weight: 700 !important;
+}
+html.ta-slop .hero-bg { display: none; }
+html.ta-slop .hero-g { font-size: calc(var(--fs) * .6) !important; color: transparent !important; background: linear-gradient(90deg, #f0abfc, #60a5fa); -webkit-background-clip: text; background-clip: text; font-weight: 700 !important; }
+html.ta-slop h2::before, html.ta-slop h3::before, html.ta-slop .kick::before { content: "✨ "; -webkit-text-fill-color: initial; }
+html.ta-slop section > div, html.ta-slop article, html.ta-slop [class*="card"], html.ta-slop .footer-panel, html.ta-slop .chrome-pill {
+  border-radius: 24px !important; box-shadow: 0 20px 50px -12px rgba(30, 27, 75, .55) !important; background-color: rgba(255, 255, 255, .08) !important;
+}
+html.ta-slop .btn, html.ta-slop button, html.ta-slop a.btn {
+  border-radius: 12px !important; border: 0 !important; color: #fff !important; font-weight: 600 !important;
+  background: linear-gradient(90deg, #8b5cf6, #3b82f6) !important; box-shadow: 0 10px 25px -5px rgba(99, 102, 241, .6) !important;
+}
+html.ta-slop .footer-panel { color: #fff !important; }
+html.ta-slop .footer-curtain::before { display: none; }
+html.ta-slop p, html.ta-slop li, html.ta-slop span { color: #e0e7ff; }
+html.ta-unslop body { animation: ta-unslop .42s steps(3) both; }
+@keyframes ta-unslop { 0% { filter: invert(1) hue-rotate(90deg); } 40% { filter: invert(0) contrast(1.6); } 100% { filter: none; } }
+
+.slop-banner {
+  position: fixed; left: 50%; top: 88px; z-index: 1500; translate: -50% 0; display: flex; align-items: center; gap: 16px;
+  padding: 14px 22px 14px 24px; border-radius: 16px; overflow: hidden;
+  background: rgba(255, 255, 255, .92); color: #1e1b4b; box-shadow: 0 24px 60px -12px rgba(30, 27, 75, .6);
+  font: 500 15px/1.3 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; letter-spacing: -0.01em;
+  animation: slop-in .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+.slop-banner strong { font-weight: 700; }
+html .slop-banner span { color: #6366f1; font-size: 13px; white-space: nowrap; }
+.slop-banner i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, #a855f7, #3b82f6); transform-origin: 0 50%; animation: slop-bar 6s linear both; }
+@keyframes slop-in { from { opacity: 0; transform: translateY(-12px) scale(.96); } }
+@keyframes slop-bar { to { transform: scaleX(0); } }
+
+/* ------------------------------------------------------------------ egg: `invent` (shader trail nodes) */
+.invent-node { position: fixed; left: 0; top: 0; z-index: 3; pointer-events: none; border-radius: 0; }

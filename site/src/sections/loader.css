@@ -1,0 +1,16 @@
+/* L01 inhale loader: two halves of one screen; they part to reveal the hero. */
+.loader { position: fixed; inset: 0; z-index: 2000; pointer-events: all; }
+.loader-half {
+  position: absolute; inset: 0; background: var(--k); color: var(--b);
+  display: grid; place-content: center; justify-items: center; row-gap: 28px; will-change: transform;
+}
+.loader-top { clip-path: inset(0 0 50% 0); }
+.loader-bot { clip-path: inset(50% 0 0 0); }
+.loader-word { display: flex; white-space: nowrap; font: 400 9.6vw/.8 var(--display); text-transform: uppercase; font-kerning: none; }
+.loader-c { display: inline-block; }
+.loader-sp { width: .22em; }
+.loader-count { display: flex; align-items: baseline; gap: 12px; height: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.loader-n { font: 400 28px/1 var(--display); font-variation-settings: "wdth" 72, "wght" 700; color: var(--b); letter-spacing: 0; font-variant-numeric: tabular-nums; min-width: 2.1em; }
+.loader-name { min-width: 14ch; font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--b2); }
+.loader-seam { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--pop); transform-origin: 50% 50%; transform: scaleX(0); }
+html.is-loading { overflow: hidden; }

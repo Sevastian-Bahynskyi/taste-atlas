@@ -1,0 +1,62 @@
+/* "Wear it" re-skin (src/lib/skin.js): the flood, the page texture, the pill, and the few rules a skin needs
+   beyond its tokens. Everything below is scoped to html.skin-on so Kinetic Typography (home) is untouched. */
+
+/* ---------- the flood: a View Transition the engine drives with WAAPI */
+html.skin-vt::view-transition-old(root),
+html.skin-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.skin-vt-in::view-transition-old(root) { z-index: 1; }
+html.skin-vt-in::view-transition-new(root) { z-index: 2; }
+html.skin-vt-out::view-transition-old(root) { z-index: 2; }
+html.skin-vt-out::view-transition-new(root) { z-index: 1; }
+html.skin-loading, html.skin-loading * { cursor: progress !important; }
+
+/* ---------- page texture: the style's motif over the page ground, under content and shaders */
+.skin-motif { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--motif, none); opacity: 0; }
+html.skin-on .skin-motif { opacity: 1; }
+
+/* ---------- the type a skin brings: neutral axes, its case and its title treatment */
+html.skin-on body *:not(.styles-card, .styles-card *) { font-variation-settings: normal !important; }
+html.skin-on :is(#app h1, #app h2, #app h3, #app .kick):not(.styles-card *) { text-transform: var(--display-transform, none); text-shadow: var(--title-shadow, none); }
+html.skin-on body { font-family: var(--mono); }
+
+/* ---------- corners and rules: the skin's radius and border weight on the shared chrome */
+html.skin-on :is(.btn, .chrome-btn, .chrome-pill, .chrome-home, .skin-pill, .skin-pill-off) { border-radius: var(--radius) !important; }
+html.skin-on :is(.elements-card) { border-radius: min(var(--radius), 22px) !important; border-width: var(--border-w, 1px); }
+html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !important; }
+
+/* ---------- the pill: always visible while a skin is worn (bone on black, i.e. ink on ground, inverted) */
+.skin-pill {
+  /* top right, level with the nav pill: chrome lives on one line and the pill never sits on content you read */
+  position: fixed; right: var(--gutter); top: 16px; height: 48px; z-index: 60; display: flex; align-items: center; gap: 12px;
+  max-width: max(280px, calc(100vw - 2 * var(--gutter) - 520px)); padding: 6px 6px 6px 14px; border-radius: 999px;
+  background: var(--b); color: var(--k); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .45);
+  font: 500 13px/1.2 var(--mono);
+}
+.skin-pill[hidden] { display: none; }
+.skin-pill-sw { display: flex; gap: 3px; flex: none; }
+.skin-pill-sw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 40%, transparent); }
+.skin-pill-sw i:nth-child(1) { background: var(--k); }
+.skin-pill-sw i:nth-child(2) { background: var(--b); }
+.skin-pill-sw i:nth-child(3) { background: var(--pop); }
+.skin-pill-t { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.skin-pill-t b { font-weight: 700; }
+.skin-pill-off {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 14px; border: 0; border-radius: 999px;
+  background: var(--k); color: var(--b); font: 600 12px var(--mono); cursor: pointer; transition: transform .15s cubic-bezier(.2,.8,.2,1);
+}
+.skin-pill-off:active { transform: scale(.97); }
+.skin-pill-off kbd { font: 500 10px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
+.skin-pill-off:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+
+/* ---------- the toast: one mono line, top centre */
+.skin-toast {
+  position: fixed; top: 22px; left: 50%; z-index: 61; margin: 0; padding: 10px 16px; border-radius: 999px; pointer-events: none;
+  background: var(--k); color: var(--b); border: 1px solid var(--line); font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  opacity: 0; transform: translate(-50%, -8px); transition: opacity .25s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.skin-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .skin-toast { transition: none; } }
+
+/* a wider face needs the whole line: ledes that sit beside a display line drop below it */
+html.skin-on :is(.elements-lede, .styles-lede) { position: static; margin-top: var(--s5); }
+html.skin-on .styles-tape { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 25%, transparent); }

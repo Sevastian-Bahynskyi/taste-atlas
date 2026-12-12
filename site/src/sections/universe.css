@@ -1,0 +1,134 @@
+/* Universe: a pinned, full-screen sky. The shader draws under everything; stars, names, lines and copy sit on top.
+   Family colours: elements bone-white, styles gold, effects cyan. Lime only on what is pressed or in focus. */
+#universe { height: 400vh; --el: #f7f1e4; --st: #ffc56e; --fx: #6fd6ff; }
+.uni-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.uni-pin.dragging { cursor: grabbing; }
+.uni-sky { position: absolute; inset: 0; }
+.uni-marks, .uni-slop, .uni-arms { position: absolute; inset: 0; pointer-events: none; }
+.uni-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.uni-lines line { stroke: var(--b); stroke-width: 1.25; stroke-opacity: .7; stroke-linecap: round; opacity: 0; transition: opacity .3s ease-out; }
+
+/* An entry: a hot core in a soft glow of its family colour; some carry thin diffraction spikes. Size and brightness
+   vary (--s), stars behind a dust lane sit dimmer (--a). */
+.uni-star {
+  --c: var(--el); --s: 1; --a: 1; position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
+  border: 0; background: none; pointer-events: auto; cursor: pointer; will-change: transform; opacity: var(--a);
+}
+.uni-star.k-style { --c: var(--st); } .uni-star.k-effect { --c: var(--fx); }
+.uni-star i, .uni-star::before, .uni-star::after { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.uni-star i {
+  width: calc(18px * var(--s)); height: calc(18px * var(--s)); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 12%, color-mix(in srgb, var(--c) 85%, #fff) 20%, color-mix(in srgb, var(--c) 35%, transparent) 42%, transparent 70%);
+}
+.uni-star.spiky::before, .uni-star.spiky::after { content: ""; opacity: .55; }
+.uni-star.spiky::before { width: calc(30px * var(--s)); height: 1px; translate: -50% -50%; background: linear-gradient(90deg, transparent, var(--c) 40%, #fff 50%, var(--c) 60%, transparent); }
+.uni-star.spiky::after { width: 1px; height: calc(30px * var(--s)); translate: -50% -50%; background: linear-gradient(180deg, transparent, var(--c) 40%, #fff 50%, var(--c) 60%, transparent); }
+.uni-star.lit { opacity: 1; }
+.uni-star.lit i { width: calc(24px * var(--s)); height: calc(24px * var(--s)); }
+.uni-star.hot { --c: var(--pop); opacity: 1; }
+.uni-star.hot::before, .uni-star.hot::after { content: ""; opacity: 1; }
+.uni-star.hot::before { width: 44px; height: 1px; translate: -50% -50%; background: linear-gradient(90deg, transparent, var(--c) 40%, #fff 50%, var(--c) 60%, transparent); }
+.uni-star.hot::after { width: 1px; height: 44px; translate: -50% -50%; background: linear-gradient(180deg, transparent, var(--c) 40%, #fff 50%, var(--c) 60%, transparent); }
+
+/* Names beside stars (placed per frame without overlaps). */
+.uni-name {
+  position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity .25s ease-out; will-change: transform, opacity;
+  padding: 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--k) 58%, transparent);
+  font: 500 12px/18px var(--mono); color: color-mix(in srgb, var(--b) 88%, transparent);
+}
+.uni-name.on { opacity: 1; transition-duration: .18s; }
+.uni-name.lit { color: var(--b); }
+.uni-name.k-style.lit { color: var(--st); } .uni-name.k-effect.lit { color: var(--fx); }
+
+/* Arm names, chapter 01 */
+.uni-arm {
+  position: absolute; left: 0; top: 0; translate: -50% -50%; display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; will-change: transform;
+  padding: 7px 12px 7px 10px; border-radius: 999px; background: color-mix(in srgb, var(--k) 55%, transparent); border: 1px solid color-mix(in srgb, var(--b) 14%, transparent);
+  font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--b);
+}
+.uni-arm i { align-self: center; width: 16px; height: 1px; background: var(--c, var(--el)); box-shadow: 0 0 6px var(--c, var(--el)); }
+.uni-arm b { font-weight: 500; color: var(--c, var(--el)); }
+.uni-arm-style { --c: var(--st); } .uni-arm-effect { --c: var(--fx); }
+.uni-arm-hole { color: color-mix(in srgb, var(--b) 85%, transparent); }
+
+/* Hover card */
+.uni-card {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 320px; padding: 14px 16px 16px; display: grid; gap: 6px;
+  background: color-mix(in srgb, var(--k) 90%, transparent); border: 1px solid var(--line); border-radius: 12px;
+  opacity: 0; pointer-events: none; transition: opacity .18s ease-out; will-change: transform;
+}
+.uni-card.on { opacity: 1; transition-duration: .12s; }
+.uni-card-k { font: 500 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--el); }
+.uni-card[data-kind="style"] .uni-card-k { color: var(--st); }
+.uni-card[data-kind="effect"] .uni-card-k { color: var(--fx); }
+.uni-card-t { font: 400 26px/1 var(--display); font-variation-settings: "wdth" 88, "wght" 760; text-transform: uppercase; color: var(--b); }
+.uni-card-d { font: 400 12.5px/1.5 var(--mono); color: var(--b2); }
+.uni-card-p { font: 400 12px/1.5 var(--mono); color: var(--dim); }
+.uni-card-p:empty { display: none; }
+
+/* Chapter copy */
+.uni-copy { position: absolute; left: 0; bottom: 88px; max-width: 760px; pointer-events: none; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.uni-copy-top { top: 16vh; bottom: auto; }
+.uni-copy-mid { top: 50%; bottom: auto; translate: 0 -50%; }
+.uni-h { margin: 0 0 20px; font-size: clamp(52px, 6vw, 104px); color: var(--b); text-shadow: 0 2px 30px rgb(0 0 0 / .5); }
+.uni-p { margin: 0; max-width: 44ch; font: 400 14px/1.6 var(--mono); color: color-mix(in srgb, var(--b) 84%, transparent); text-shadow: 0 1px 12px rgb(0 0 0 / .85); }
+.uni-go { margin-top: 28px; pointer-events: auto; }
+
+/* Chapter rail */
+.uni-rail { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.uni-rail button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 0; border: 0; background: none; cursor: pointer; justify-content: flex-end;
+  font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--b) 50%, transparent); transition: color .2s;
+  text-shadow: 0 0 10px rgb(0 0 0 / .9), 0 1px 3px rgb(0 0 0 / .9);
+}
+.uni-rail button b { font-weight: 500; order: 2; width: 22px; text-align: right; }
+.uni-rail button span { order: 1; }
+.uni-rail button:hover, .uni-rail button.on { color: var(--b); }
+.uni-rail button.on b { color: var(--pop); }
+
+/* Find a star */
+.uni-find { position: absolute; right: var(--gutter); top: 24px; width: 280px; }
+.uni-q {
+  width: 100%; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--b) 20%, transparent);
+  background: color-mix(in srgb, var(--k) 70%, transparent); color: var(--b); font: 400 13px var(--mono); outline: none;
+}
+.uni-q::placeholder { color: color-mix(in srgb, var(--b) 50%, transparent); }
+.uni-q:focus { border-color: color-mix(in srgb, var(--b) 45%, transparent); }
+.uni-sug { margin: 8px 0 0; padding: 0; list-style: none; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--k) 92%, transparent); }
+.uni-sug:empty { display: none; }
+.uni-sug li { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; font: 400 13px/1.3 var(--mono); color: var(--b); }
+.uni-sug li i { flex: none; width: 10px; height: 1px; background: var(--el); }
+.uni-sug li.k-style i { background: var(--st); } .uni-sug li.k-effect i { background: var(--fx); }
+.uni-sug li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uni-sug li em { flex: none; font-style: normal; font-size: 11px; color: var(--dim); }
+.uni-sug li[aria-selected="true"], .uni-sug li:hover { background: color-mix(in srgb, var(--b) 9%, transparent); }
+
+/* Legend */
+.uni-key { position: absolute; right: var(--gutter); bottom: 40px; margin: 0; padding: 0; list-style: none; display: flex; gap: 28px; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--b2); pointer-events: none; }
+.uni-key li { display: flex; align-items: center; gap: 10px; }
+.uni-key b { color: var(--b); font-weight: 500; }
+.uni-key i { width: 16px; height: 1px; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.uni-key-element { --c: var(--el); } .uni-key-style { --c: var(--st); } .uni-key-effect { --c: var(--fx); }
+
+/* Defaults on their way in */
+.uni-slop-w {
+  position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; will-change: transform, opacity;
+  font: 500 15px/1 var(--mono); color: #d9d4ff; text-shadow: 0 0 10px rgb(140 120 255 / .55);
+}
+
+@media (max-width: 1023px) {
+  .uni-rail { display: none; }
+  .uni-key { left: var(--gutter); right: auto; bottom: 24px; gap: 18px; font-size: 11px; }
+}
+@media (max-width: 767px) {
+  .uni-find, .uni-key { display: none; }
+  .uni-copy { bottom: 64px; }
+  .uni-h { font-size: clamp(40px, 12vw, 64px); margin-bottom: 14px; }
+  .uni-p { font-size: 13px; }
+  .uni-card { width: calc(100vw - 32px); }
+  .uni-arm { font-size: 10px; padding: 5px 9px; gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #universe { height: 100vh; }
+  .uni-rail { display: none; }
+}

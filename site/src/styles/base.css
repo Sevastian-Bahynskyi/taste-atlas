@@ -1,0 +1,34 @@
+/* Kinetic Typography: black and bone do the work; lime only on what you press or the one highlighted thing. */
+:root {
+  --k: #0b0b0c; --k2: #141416; --k3: #1d1d20; --b: #f1eee6; --b2: #c9c5bb; --dim: #8d8a83; --line: #f1eee622;
+  --pop: #c8ff2e; --on-pop: #0b0b0c; --radius: 14px;
+  --display: "Anybody", "Arial Narrow", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter: clamp(20px, 3.2vw, 56px);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 160px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--k); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; color: var(--b); background: transparent; font: 16px/1.5 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--pop); color: var(--on-pop); }
+canvas.stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+#app, main, header, footer, .layer { position: relative; z-index: 2; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
+.kick { font-family: var(--display); font-variation-settings: "wdth" 100, "wght" 800; line-height: .86; letter-spacing: -0.01em; text-transform: uppercase; }
+.mono { font-family: var(--mono); }
+.label { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.pop { color: var(--pop); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+section[data-section] { position: relative; }
+.wrapx { padding-inline: var(--gutter); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b); font: 500 14px var(--mono); cursor: pointer; text-decoration: none; transition: transform .15s var(--ease, cubic-bezier(.2,.8,.2,1)), background-color .2s, color .2s; }
+.btn:active { transform: scale(.97); }
+.btn.go { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+/* Calm mode: no tweened transitions (0s, not .001s: a near-zero duration still makes every property change a
+   transition, so code that sets a style and measures it reads the old value) and no looping keyframes. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; } }

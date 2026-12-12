@@ -1,0 +1,1825 @@
+{
+ "Swiss Style": {
+  "tokens": {
+   "--k": "#ffffff",
+   "--k2": "#f4f4f2",
+   "--k3": "#e9e9e6",
+   "--b": "#111111",
+   "--b2": "#454545",
+   "--dim": "#707070",
+   "--line": "#11111122",
+   "--pop": "#E30613",
+   "--on-pop": "#ffffff",
+   "--display": "'Inter Tight', Helvetica Neue, Arial, sans-serif",
+   "--mono": "'Schibsted Grotesk', Helvetica Neue, Arial, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(90deg, rgba(17,17,17,.06) 0 1px, transparent 1px 96px)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter+Tight:wght@500;700;800",
+   "Schibsted+Grotesk:wght@400;500;700"
+  ],
+  "note": "White, black, one signal red on a strict 96px column grid; no radius, no ornament."
+ },
+ "Bauhaus": {
+  "tokens": {
+   "--k": "#F2EDE0",
+   "--k2": "#E9E3D2",
+   "--k3": "#DFD8C3",
+   "--b": "#141414",
+   "--b2": "#454441",
+   "--dim": "#6d6b66",
+   "--line": "#14141422",
+   "--pop": "#D02B2B",
+   "--on-pop": "#ffffff",
+   "--display": "'Jost', Futura, sans-serif",
+   "--mono": "'Jost', Futura, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "lowercase",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(0deg, rgba(20,20,20,0.05) 0 1px, transparent 1px 64px), repeating-linear-gradient(90deg, rgba(20,20,20,0.05) 0 1px, transparent 1px 64px)",
+   "--title-shadow": "4px 4px 0 #1F4E9C",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Jost:wght@400;500;700;800"
+  ],
+  "note": "Off-white ground, black type, primary red accent; lowercase headings with a blue offset block shadow."
+ },
+ "Constructivism": {
+  "tokens": {
+   "--k": "#EFE6D2",
+   "--k2": "#e4dbc8",
+   "--k3": "#d9d1bf",
+   "--b": "#111111",
+   "--b2": "#42403b",
+   "--dim": "#6a665e",
+   "--line": "#11111122",
+   "--pop": "#C8102E",
+   "--on-pop": "#EFE6D2",
+   "--display": "'Anton', Impact, sans-serif",
+   "--mono": "'Oswald', Arial Narrow, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "75",
+   "--motif": "repeating-linear-gradient(-45deg, rgba(200,16,46,0.07) 0 28px, transparent 28px 56px)",
+   "--title-shadow": "none",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Anton",
+   "Oswald:wght@400;500;700"
+  ],
+  "note": "Cream, black and agitprop red with heavy condensed caps and diagonal red bars."
+ },
+ "Art Deco": {
+  "tokens": {
+   "--k": "#0B0B0B",
+   "--k2": "#111513",
+   "--k3": "#0F2A24",
+   "--b": "#F4ECD8",
+   "--b2": "#c1bbab",
+   "--dim": "#8b877c",
+   "--line": "#F4ECD822",
+   "--pop": "#C9A227",
+   "--on-pop": "#0B0B0B",
+   "--display": "'Limelight', Poiret One, serif",
+   "--mono": "'Federo', Poiret One, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "110",
+   "--motif": "repeating-conic-gradient(from 0deg at 50% 0%, rgba(201,162,39,.08) 0deg 4deg, transparent 4deg 8deg)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Limelight",
+   "Federo"
+  ],
+  "note": "Black and ivory with gold foil accent, emerald depth, sunburst fan and stepped frames."
+ },
+ "Art Nouveau": {
+  "tokens": {
+   "--k": "#F1E8D2",
+   "--k2": "#E9DFC4",
+   "--k3": "#DFD3B2",
+   "--b": "#2C3320",
+   "--b2": "#575b47",
+   "--dim": "#676955",
+   "--line": "#2C332022",
+   "--pop": "#C99A3B",
+   "--on-pop": "#2C3320",
+   "--display": "'Almendra Display', Georgia, serif",
+   "--mono": "'Almendra', Georgia, serif",
+   "--radius": "28px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200.7000000000000001%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Almendra+Display",
+   "Almendra:wght@400;700"
+  ],
+  "note": "Cream and deep olive with an ochre accent, curvy ornate shapes and lithograph grain."
+ },
+ "Memphis": {
+  "tokens": {
+   "--k": "#FFD23F",
+   "--k2": "#FFE17E",
+   "--k3": "#FFEDB0",
+   "--b": "#111111",
+   "--b2": "#2a2a2a",
+   "--dim": "#5a4a10",
+   "--line": "#11111122",
+   "--pop": "#FF6FAE",
+   "--on-pop": "#111111",
+   "--display": "'Bungee', Impact, sans-serif",
+   "--mono": "'Righteous', Trebuchet MS, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cpath%20d%3D%22M10%2020%20l8-8%208%208%208-8%208%208%22%20fill%3D%22none%22%20stroke%3D%22%2300B3A4%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2240%22%20r%3D%226%22%20fill%3D%22%23FF6FAE%22%20fill-opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M60%20110%20l10-18%2010%2018z%22%20fill%3D%22%23111%22%20fill-opacity%3D%22.18%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22115%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%2300B3A4%22%20fill-opacity%3D%22.4%22%20transform%3D%22rotate(20%20126%20121)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "3px 3px 0 #00B3A4",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Bungee",
+   "Righteous"
+  ],
+  "note": "Yellow ground, thick black outlines, pink buttons, teal offset and scattered confetti."
+ },
+ "Psychedelic": {
+  "tokens": {
+   "--k": "#2B0F5C",
+   "--k2": "#3A1780",
+   "--k3": "#4A1F9E",
+   "--b": "#FFE9C9",
+   "--b2": "#d0b9b1",
+   "--dim": "#a08798",
+   "--line": "#FFE9C922",
+   "--pop": "#FF6A00",
+   "--on-pop": "#1a0836",
+   "--display": "'Shrikhand', Georgia, serif",
+   "--mono": "'Quicksand', Trebuchet MS, sans-serif",
+   "--radius": "40px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-radial-gradient(circle at 50% 30%, rgba(255,106,0,.13) 0 18px, transparent 18px 36px)",
+   "--title-shadow": "3px 3px 0 #FF6A00",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Shrikhand",
+   "Quicksand:wght@400;500;700"
+  ],
+  "note": "Vibrating orange on deep violet with op-art rings radiating across the page."
+ },
+ "Mid-century Modern": {
+  "tokens": {
+   "--k": "#F3EAD3",
+   "--k2": "#EBE0C4",
+   "--k3": "#E1D4B3",
+   "--b": "#2B2A26",
+   "--b2": "#57544c",
+   "--dim": "#67645a",
+   "--line": "#2B2A2622",
+   "--pop": "#D35F2E",
+   "--on-pop": "#0f0b07",
+   "--display": "'Josefin Sans', Century Gothic, sans-serif",
+   "--mono": "'Jost', Century Gothic, sans-serif",
+   "--radius": "14px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2222%22%20height%3D%2222%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%222%22%20fill%3D%22%232A7F7A%22%20fill-opacity%3D%220.12%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 #E1A730",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Josefin+Sans:wght@400;600;700",
+   "Jost:wght@400;500;600"
+  ],
+  "note": "Cream, charcoal, burnt orange with mustard print offset and dot-screen paper."
+ },
+ "Swiss Punk": {
+  "tokens": {
+   "--k": "#F4F4F0",
+   "--k2": "#e8e8e5",
+   "--k3": "#ddddd9",
+   "--b": "#0A0A0A",
+   "--b2": "#3d3d3d",
+   "--dim": "#686866",
+   "--line": "#0A0A0A22",
+   "--pop": "#FF3B1D",
+   "--on-pop": "#0A0A0A",
+   "--display": "'Inter Tight', Helvetica Neue, sans-serif",
+   "--mono": "'Space Mono', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%221.5%22%20fill%3D%22%230A0A0A%22%20fill-opacity%3D%220.14%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "3px 3px 0 rgba(255,59,29,.55)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter+Tight:wght@400;800",
+   "Space+Mono:wght@400;700"
+  ],
+  "note": "Black on bone with one overprint orange-red, halftone dots and a misregistered title."
+ },
+ "Grunge Typography": {
+  "tokens": {
+   "--k": "#E9E4D8",
+   "--k2": "#DED8C8",
+   "--k3": "#D1CAB6",
+   "--b": "#1A1714",
+   "--b2": "#48443f",
+   "--dim": "#625f59",
+   "--line": "#1A171422",
+   "--pop": "#8B3A1E",
+   "--on-pop": "#E9E4D8",
+   "--display": "'Rubik Distressed', Impact, sans-serif",
+   "--mono": "'Special Elite', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%202.2%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 rgba(139,58,30,.5)",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Rubik+Distressed",
+   "Special+Elite"
+  ],
+  "note": "Newsprint, ink black and rust with distressed type and heavy grain."
+ },
+ "70s Retro": {
+  "tokens": {
+   "--k": "#F4E4C1",
+   "--k2": "#ECD9AF",
+   "--k3": "#E3CD9D",
+   "--b": "#4A2E1A",
+   "--b2": "#6f563f",
+   "--dim": "#7d654c",
+   "--line": "#4A2E1A22",
+   "--pop": "#E86A1C",
+   "--on-pop": "#2A170A",
+   "--display": "'Caprasimo', Cooper Black, serif",
+   "--mono": "'Fraunces', Georgia, serif",
+   "--radius": "999px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(180deg, rgba(232,106,28,.09) 0 24px, rgba(232,178,43,.10) 24px 48px, transparent 48px 160px)",
+   "--title-shadow": "3px 3px 0 #E8B22B",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Caprasimo",
+   "Fraunces:wght@400;600;700"
+  ],
+  "note": "Cream and brown with orange and mustard stripes; chunky soft serif and pill shapes."
+ },
+ "Y2K": {
+  "tokens": {
+   "--k": "#EAF1FA",
+   "--k2": "#DCE7F5",
+   "--k3": "#CBDAEE",
+   "--b": "#0E1630",
+   "--b2": "#3e465c",
+   "--dim": "#5b6377",
+   "--line": "#0E163022",
+   "--pop": "#FF7AC8",
+   "--on-pop": "#0E1630",
+   "--display": "'Michroma', Eurostile, sans-serif",
+   "--mono": "'Exo 2', Trebuchet MS, sans-serif",
+   "--radius": "999px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "125",
+   "--motif": "radial-gradient(60vmax 40vmax at 15% 0%, rgba(143,211,255,.55), transparent 65%), radial-gradient(40vmax 30vmax at 95% 10%, rgba(255,122,200,.30), transparent 65%)",
+   "--title-shadow": "0 1px 0 #ffffff, 0 3px 10px rgba(143,211,255,.9)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Michroma",
+   "Exo+2:wght@400;500;700"
+  ],
+  "note": "Icy chrome page with bubblegum pink buttons, glossy highlight and wide techno type."
+ },
+ "Frutiger Aero": {
+  "tokens": {
+   "--k": "#E4F5FF",
+   "--k2": "#D4EEFB",
+   "--k3": "#C2E6F8",
+   "--b": "#0B3A55",
+   "--b2": "#3b637a",
+   "--dim": "#4c7288",
+   "--line": "#0B3A5522",
+   "--pop": "#7CCB3A",
+   "--on-pop": "#0B2B14",
+   "--display": "'Source Sans 3', Segoe UI, sans-serif",
+   "--mono": "'Source Sans 3', Segoe UI, sans-serif",
+   "--radius": "22px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(18vmax 18vmax at 12% 18%, rgba(255,255,255,.7), transparent 60%), radial-gradient(26vmax 26vmax at 88% 12%, rgba(79,195,247,.35), transparent 65%), radial-gradient(22vmax 22vmax at 70% 90%, rgba(124,203,58,.22), transparent 65%)",
+   "--title-shadow": "0 1px 0 #ffffff",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Source+Sans+3:wght@400;600;700"
+  ],
+  "note": "Sky aqua with grass green accent, glossy bubbles and humanist sans."
+ },
+ "Vaporwave": {
+  "tokens": {
+   "--k": "#1B0B3A",
+   "--k2": "#2A1260",
+   "--k3": "#3A1A82",
+   "--b": "#FFE3F7",
+   "--b2": "#cdb3cd",
+   "--dim": "#9882a2",
+   "--line": "#FFE3F722",
+   "--pop": "#FF71CE",
+   "--on-pop": "#1B0B3A",
+   "--display": "'Times New Roman', Times, serif",
+   "--mono": "'VT323', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(0deg, rgba(1,205,254,0.14) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, rgba(1,205,254,0.14) 0 1px, transparent 1px 40px)",
+   "--title-shadow": "3px 3px 0 #B967FF, -2px 0 0 #01CDFE",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "VT323"
+  ],
+  "note": "Deep violet with pink and cyan neon, perspective grid and pixel body type."
+ },
+ "Skeuomorphism": {
+  "tokens": {
+   "--k": "#D9DADC",
+   "--k2": "#CFD0D3",
+   "--k3": "#C3C5C9",
+   "--b": "#2A2420",
+   "--b2": "#514c49",
+   "--dim": "#5f5b58",
+   "--line": "#2A242022",
+   "--pop": "#8B5A2B",
+   "--on-pop": "#fff6e8",
+   "--display": "'Inter', Lucida Grande, sans-serif",
+   "--mono": "'Inter', Lucida Grande, sans-serif",
+   "--radius": "10px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, rgba(0,0,0,.025) 1px 3px)",
+   "--title-shadow": "0 1px 0 rgba(255,255,255,.85)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter:wght@400;500;700"
+  ],
+  "note": "Brushed-metal grey with leather-brown accent and letterpress type."
+ },
+ "Flat Design": {
+  "tokens": {
+   "--k": "#FFFFFF",
+   "--k2": "#F4F6F7",
+   "--k3": "#E8EBED",
+   "--b": "#2B2B2B",
+   "--b2": "#5a5a5a",
+   "--dim": "#757575",
+   "--line": "#2B2B2B22",
+   "--pop": "#58CC02",
+   "--on-pop": "#0F2A00",
+   "--display": "'Nunito', Helvetica Neue, sans-serif",
+   "--mono": "'DM Sans', Helvetica Neue, sans-serif",
+   "--radius": "16px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Nunito:wght@600;800",
+   "DM+Sans:wght@400;500;700"
+  ],
+  "note": "White, charcoal and one saturated green with solid fills and no gradients."
+ },
+ "Material Design": {
+  "tokens": {
+   "--k": "#FEF7FF",
+   "--k2": "#F3EDF7",
+   "--k3": "#ECE6F0",
+   "--b": "#1D1B20",
+   "--b2": "#4f4b51",
+   "--dim": "#6c686e",
+   "--line": "#1D1B2022",
+   "--pop": "#6750A4",
+   "--on-pop": "#ffffff",
+   "--display": "'Roboto Flex', Roboto, sans-serif",
+   "--mono": "'Roboto Flex', Roboto, sans-serif",
+   "--radius": "20px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Roboto+Flex:wght@400;500;700"
+  ],
+  "note": "Tonal violet surface scale from one seed colour, large rounded containers."
+ },
+ "Lo-fi Web 1.0": {
+  "tokens": {
+   "--k": "#FFFFFF",
+   "--k2": "#F0F0F0",
+   "--k3": "#E0E0E0",
+   "--b": "#000000",
+   "--b2": "#222222",
+   "--dim": "#555555",
+   "--line": "#00000022",
+   "--pop": "#0000EE",
+   "--on-pop": "#ffffff",
+   "--display": "'Times New Roman', Times, serif",
+   "--mono": "'Times New Roman', Times, serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Crect%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23FF00FF%22%20fill-opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23FF00FF%22%20fill-opacity%3D%22.07%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "2px"
+  },
+  "fonts": [],
+  "note": "Default browser white and black with blue link buttons and a tiled magenta check."
+ },
+ "Pixel Art": {
+  "tokens": {
+   "--k": "#1D2B53",
+   "--k2": "#26376A",
+   "--k3": "#31447F",
+   "--b": "#FFF1E8",
+   "--b2": "#cdc5c7",
+   "--dim": "#9998a5",
+   "--line": "#FFF1E822",
+   "--pop": "#FFEC27",
+   "--on-pop": "#1D2B53",
+   "--display": "'Press Start 2P', Courier New, monospace",
+   "--mono": "'Pixelify Sans', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "125",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%224%22%20height%3D%224%22%3E%3Crect%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFF1E8%22%20fill-opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFF1E8%22%20fill-opacity%3D%22.07%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "3px 3px 0 #7E2553",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Press+Start+2P",
+   "Pixelify+Sans:wght@400;600"
+  ],
+  "note": "PICO-8 navy and cream with a yellow accent, hard pixel edges and a dither grain."
+ },
+ "Dither / 1-bit": {
+  "tokens": {
+   "--k": "#F2F0E8",
+   "--k2": "#E8E6DD",
+   "--k3": "#DDDAD0",
+   "--b": "#111111",
+   "--b2": "#333333",
+   "--dim": "#555555",
+   "--line": "#11111122",
+   "--pop": "#111111",
+   "--on-pop": "#F2F0E8",
+   "--display": "'Silkscreen', Courier New, monospace",
+   "--mono": "'Space Mono', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%224%22%20height%3D%224%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111%22%20fill-opacity%3D%22.30%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111%22%20fill-opacity%3D%22.30%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Silkscreen:wght@400;700",
+   "Space+Mono:wght@400;700"
+  ],
+  "note": "Two colours only, ink on paper; the accent is the inverted ink and a Bayer dither screen."
+ },
+ "ASCII / Terminal": {
+  "tokens": {
+   "--k": "#0C0C0C",
+   "--k2": "#111611",
+   "--k3": "#16201A",
+   "--b": "#33FF66",
+   "--b2": "#2aca52",
+   "--dim": "#21923e",
+   "--line": "#33FF6622",
+   "--pop": "#FFB000",
+   "--on-pop": "#0C0C0C",
+   "--display": "'JetBrains Mono', Menlo, monospace",
+   "--mono": "'IBM Plex Mono', Menlo, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(0deg, rgba(51,255,102,0.05) 0 1px, transparent 1px 3px)",
+   "--title-shadow": "0 0 10px rgba(51,255,102,.55)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "JetBrains+Mono:wght@400;800",
+   "IBM+Plex+Mono:wght@400;500;600"
+  ],
+  "note": "Phosphor green on black with an amber prompt accent, scanlines and glow."
+ },
+ "Glitch Art": {
+  "tokens": {
+   "--k": "#050505",
+   "--k2": "#0F0F10",
+   "--k3": "#19191B",
+   "--b": "#F2F2F2",
+   "--b2": "#bebebe",
+   "--dim": "#878787",
+   "--line": "#F2F2F222",
+   "--pop": "#00FFFF",
+   "--on-pop": "#050505",
+   "--display": "'Space Mono', Courier New, monospace",
+   "--mono": "'Space Mono', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px)",
+   "--title-shadow": "2px 0 0 #FF0040, -2px 0 0 #00FFFF",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Space+Mono:wght@400;700"
+  ],
+  "note": "Black with cyan accent, red and cyan RGB-split titles and scanlines."
+ },
+ "Cyberpunk": {
+  "tokens": {
+   "--k": "#0A0A0F",
+   "--k2": "#12121A",
+   "--k3": "#1B1B26",
+   "--b": "#E6F9FA",
+   "--b2": "#b6c4c6",
+   "--dim": "#838d90",
+   "--line": "#E6F9FA22",
+   "--pop": "#FCEE0A",
+   "--on-pop": "#0A0A0F",
+   "--display": "'Orbitron', Eurostile, sans-serif",
+   "--mono": "'Share Tech Mono', Consolas, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "125",
+   "--motif": "repeating-linear-gradient(135deg, rgba(0,240,255,0.06) 0 7px, transparent 7px 14px), repeating-linear-gradient(0deg, rgba(0,240,255,0.05) 0 1px, transparent 1px 56px), repeating-linear-gradient(90deg, rgba(0,240,255,0.05) 0 1px, transparent 1px 56px)",
+   "--title-shadow": "2px 2px 0 #FF003C, -1px -1px 0 #00F0FF",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Orbitron:wght@500;800",
+   "Share+Tech+Mono"
+  ],
+  "note": "Near-black with warning-yellow accent, cyan hairlines, magenta glitch offset and hazard hatching."
+ },
+ "Retro-futurism": {
+  "tokens": {
+   "--k": "#F1E6CF",
+   "--k2": "#E8DBBF",
+   "--k3": "#DDCEAC",
+   "--b": "#14312F",
+   "--b2": "#455952",
+   "--dim": "#56675f",
+   "--line": "#14312F22",
+   "--pop": "#E65C2E",
+   "--on-pop": "#14120c",
+   "--display": "'Michroma', Eurostile, sans-serif",
+   "--mono": "'Exo 2', Eurostile, sans-serif",
+   "--radius": "28px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "125",
+   "--motif": "repeating-radial-gradient(circle at 85% 8%, rgba(47,143,139,.13) 0 2px, transparent 2px 28px)",
+   "--title-shadow": "2px 2px 0 #2F8F8B",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Michroma",
+   "Exo+2:wght@400;500;700"
+  ],
+  "note": "Atomic-age cream, deep teal ink and orange accent, orbit rings and rounded chrome."
+ },
+ "Neumorphism": {
+  "tokens": {
+   "--k": "#E0E5EC",
+   "--k2": "#E0E5EC",
+   "--k3": "#E6EBF2",
+   "--b": "#3A4558",
+   "--b2": "#5f6879",
+   "--dim": "#6c7584",
+   "--line": "#3A455822",
+   "--pop": "#3F5FE0",
+   "--on-pop": "#ffffff",
+   "--display": "'Manrope', Helvetica Neue, sans-serif",
+   "--mono": "'Poppins', Helvetica Neue, sans-serif",
+   "--radius": "22px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "1px 1px 1px #ffffff, -1px -1px 2px rgba(163,177,198,.7)",
+   "--border-w": "0px"
+  },
+  "fonts": [
+   "Manrope:wght@500;800",
+   "Poppins:wght@400;500;600"
+  ],
+  "note": "One mid-light base colour, extruded surfaces (k2 equals k) and an embossed title."
+ },
+ "Glassmorphism": {
+  "tokens": {
+   "--k": "#12113A",
+   "--k2": "rgba(255,255,255,.08)",
+   "--k3": "rgba(255,255,255,.14)",
+   "--b": "#FFFFFF",
+   "--b2": "#cbcbd4",
+   "--dim": "#9494a6",
+   "--line": "#FFFFFF22",
+   "--pop": "#7DF9FF",
+   "--on-pop": "#12113A",
+   "--display": "'Inter', Helvetica Neue, sans-serif",
+   "--mono": "'Inter', Helvetica Neue, sans-serif",
+   "--radius": "22px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(40vmax 40vmax at 15% 10%, rgba(124,58,237,.55), transparent 70%), radial-gradient(35vmax 35vmax at 90% 30%, rgba(236,72,153,.45), transparent 70%), radial-gradient(40vmax 40vmax at 40% 100%, rgba(14,165,233,.45), transparent 70%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter:wght@400;500;700"
+  ],
+  "note": "Deep indigo with vivid colour blobs; k2 and k3 are translucent white frosted layers."
+ },
+ "Liquid Glass": {
+  "tokens": {
+   "--k": "#DDE7F3",
+   "--k2": "rgba(255,255,255,.55)",
+   "--k3": "rgba(255,255,255,.78)",
+   "--b": "#0C1424",
+   "--b2": "#3a4252",
+   "--dim": "#555e6c",
+   "--line": "#0C142422",
+   "--pop": "#0066E6",
+   "--on-pop": "#ffffff",
+   "--display": "'Inter', SF Pro Display, sans-serif",
+   "--mono": "'Inter', SF Pro Text, sans-serif",
+   "--radius": "30px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(30vmax 24vmax at 20% 10%, rgba(255,255,255,.9), transparent 65%), radial-gradient(40vmax 30vmax at 90% 80%, rgba(10,132,255,.20), transparent 65%)",
+   "--title-shadow": "0 1px 0 rgba(255,255,255,.85)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter:wght@400;500;600;700"
+  ],
+  "note": "Pale tinted ground with white translucent lenses (k2, k3) and an iOS-blue accent."
+ },
+ "Claymorphism": {
+  "tokens": {
+   "--k": "#FFF4EC",
+   "--k2": "#FFE9DC",
+   "--k3": "#FFDCCA",
+   "--b": "#2B2147",
+   "--b2": "#5a4f6b",
+   "--dim": "#756b81",
+   "--line": "#2B214722",
+   "--pop": "#C9B6FF",
+   "--on-pop": "#2B2147",
+   "--display": "'Fredoka', Nunito, sans-serif",
+   "--mono": "'Nunito', Nunito, sans-serif",
+   "--radius": "30px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "0 2px 0 #FFC9A9",
+   "--border-w": "0px"
+  },
+  "fonts": [
+   "Fredoka:wght@500;600;700",
+   "Nunito:wght@400;600;700"
+  ],
+  "note": "Peach cream with lilac puffy buttons and fully rounded corners."
+ },
+ "Chrome / Liquid Metal": {
+  "tokens": {
+   "--k": "#0E0F12",
+   "--k2": "#17191E",
+   "--k3": "#21242B",
+   "--b": "#F5F5F5",
+   "--b2": "#c2c2c3",
+   "--dim": "#8d8e8f",
+   "--line": "#F5F5F522",
+   "--pop": "#A8D8FF",
+   "--on-pop": "#0E0F12",
+   "--display": "'Unbounded', Arial Black, sans-serif",
+   "--mono": "'Syne', Helvetica Neue, sans-serif",
+   "--radius": "18px",
+   "--display-transform": "none",
+   "--display-wdth": "125",
+   "--motif": "linear-gradient(180deg, rgba(255,255,255,.07), transparent 35%)",
+   "--title-shadow": "0 1px 0 #8A8F98, 0 2px 0 #2B2E33",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Unbounded:wght@500;800",
+   "Syne:wght@400;500;700"
+  ],
+  "note": "Gunmetal with silver type, bevelled title and a sky-reflection blue accent."
+ },
+ "3D Clay / Toy": {
+  "tokens": {
+   "--k": "#FFF4E0",
+   "--k2": "#FFEAC7",
+   "--k3": "#FFDFA9",
+   "--b": "#26203A",
+   "--b2": "#564f5f",
+   "--dim": "#726a74",
+   "--line": "#26203A22",
+   "--pop": "#FF5A5F",
+   "--on-pop": "#26203A",
+   "--display": "'Fredoka', Nunito, sans-serif",
+   "--mono": "'Nunito', Nunito, sans-serif",
+   "--radius": "34px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "0 3px 0 rgba(38,32,58,.15)",
+   "--border-w": "0px"
+  },
+  "fonts": [
+   "Fredoka:wght@500;700",
+   "Nunito:wght@400;600;800"
+  ],
+  "note": "Warm toy cream with coral buttons and chunky rounded corners."
+ },
+ "Grainy Gradients": {
+  "tokens": {
+   "--k": "#0F172A",
+   "--k2": "#161F38",
+   "--k3": "#1E2848",
+   "--b": "#FFF3EA",
+   "--b2": "#cac3c0",
+   "--dim": "#939094",
+   "--line": "#FFF3EA22",
+   "--pop": "#FF7A59",
+   "--on-pop": "#0F172A",
+   "--display": "'Instrument Serif', Georgia, serif",
+   "--mono": "'Instrument Sans', Helvetica Neue, sans-serif",
+   "--radius": "16px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E'), radial-gradient(60vmax 60vmax at 0% 0%, rgba(255,122,89,.35), transparent 60%), radial-gradient(60vmax 50vmax at 100% 20%, rgba(106,76,255,.40), transparent 60%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Instrument+Serif",
+   "Instrument+Sans:wght@400;500;600"
+  ],
+  "note": "Midnight navy with coral accent, coral and violet gradient fields and film grain."
+ },
+ "Gradient Mesh / Aura": {
+  "tokens": {
+   "--k": "#F6F9FC",
+   "--k2": "#ECF1F8",
+   "--k3": "#E0E8F3",
+   "--b": "#0A2540",
+   "--b2": "#3e5469",
+   "--dim": "#5d6f82",
+   "--line": "#0A254022",
+   "--pop": "#635BFF",
+   "--on-pop": "#ffffff",
+   "--display": "'Geist', Helvetica Neue, sans-serif",
+   "--mono": "'Geist', Helvetica Neue, sans-serif",
+   "--radius": "14px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(45vmax 35vmax at 10% 0%, rgba(255,89,150,.22), transparent 65%), radial-gradient(40vmax 35vmax at 90% 5%, rgba(99,91,255,.22), transparent 65%), radial-gradient(40vmax 30vmax at 60% 100%, rgba(0,212,255,.20), transparent 65%), radial-gradient(30vmax 25vmax at 0% 70%, rgba(255,203,87,.20), transparent 65%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Geist:wght@400;500;600;700"
+  ],
+  "note": "Pale ground with indigo accent and soft pink, amber and cyan mesh fields."
+ },
+ "Bento Grid": {
+  "tokens": {
+   "--k": "#F5F5F7",
+   "--k2": "#FFFFFF",
+   "--k3": "#EDEDF0",
+   "--b": "#1D1D1F",
+   "--b2": "#4d4d4f",
+   "--dim": "#69696b",
+   "--line": "#1D1D1F22",
+   "--pop": "#0071E3",
+   "--on-pop": "#ffffff",
+   "--display": "'Inter', Helvetica Neue, sans-serif",
+   "--mono": "'Inter', Helvetica Neue, sans-serif",
+   "--radius": "26px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "0px"
+  },
+  "fonts": [
+   "Inter:wght@400;500;600;800"
+  ],
+  "note": "Light grey ground, white tiles (k2), one blue accent and large radii."
+ },
+ "Dark SaaS": {
+  "tokens": {
+   "--k": "#08090A",
+   "--k2": "#101113",
+   "--k3": "#18191C",
+   "--b": "#F7F8F8",
+   "--b2": "#D0D6E0",
+   "--dim": "#8A8F98",
+   "--line": "#F7F8F822",
+   "--pop": "#7C86F0",
+   "--on-pop": "#08090A",
+   "--display": "'Inter', Inter Display, sans-serif",
+   "--mono": "'Inter', Inter, sans-serif",
+   "--radius": "10px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(60vw 40vh at 50% -10%, rgba(94,106,210,.28), transparent 70%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter:wght@400;500;600"
+  ],
+  "note": "Near-black, grey text, single indigo glow accent and hairline borders."
+ },
+ "Neo-grotesk Minimal": {
+  "tokens": {
+   "--k": "#FFFFFF",
+   "--k2": "#F6F6F6",
+   "--k3": "#EEEEEE",
+   "--b": "#0A0A0A",
+   "--b2": "#404040",
+   "--dim": "#6c6c6c",
+   "--line": "#0A0A0A22",
+   "--pop": "#2B50FF",
+   "--on-pop": "#ffffff",
+   "--display": "'Hanken Grotesk', Helvetica Neue, sans-serif",
+   "--mono": "'Hanken Grotesk', Helvetica Neue, sans-serif",
+   "--radius": "6px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Hanken+Grotesk:wght@400;500;600;700"
+  ],
+  "note": "Black, white, one grey and a single blue accent; thin rules and tight radius."
+ },
+ "Blueprint / Technical": {
+  "tokens": {
+   "--k": "#1E3A8A",
+   "--k2": "#234596",
+   "--k3": "#2A52AB",
+   "--b": "#F4F8FF",
+   "--b2": "#c5cee5",
+   "--dim": "#9eacd0",
+   "--line": "#F4F8FF22",
+   "--pop": "#FDE047",
+   "--on-pop": "#1E3A8A",
+   "--display": "'Space Grotesk', Helvetica Neue, sans-serif",
+   "--mono": "'IBM Plex Mono', Menlo, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 96px), repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 96px), repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 16px)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Space+Grotesk:wght@500;700",
+   "IBM+Plex+Mono:wght@400;500;600"
+  ],
+  "note": "Blueprint blue, white linework, redline-yellow accent and a major/minor drafting grid."
+ },
+ "Industrial Minimal": {
+  "tokens": {
+   "--k": "#F2F2F0",
+   "--k2": "#E9E9E6",
+   "--k3": "#DEDEDA",
+   "--b": "#111111",
+   "--b2": "#434342",
+   "--dim": "#6b6b6a",
+   "--line": "#11111122",
+   "--pop": "#FF5000",
+   "--on-pop": "#111111",
+   "--display": "'Doto', Space Mono, monospace",
+   "--mono": "'Space Mono', Courier New, monospace",
+   "--radius": "2px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%221%22%20fill%3D%22%23111111%22%20fill-opacity%3D%220.12%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Doto:wght@500;800",
+   "Space+Mono:wght@400;700"
+  ],
+  "note": "Off-white hardware panel, black labels and a signal orange accent with dot-matrix titles."
+ },
+ "Tech-noir": {
+  "tokens": {
+   "--k": "#0B0B0B",
+   "--k2": "#1A1A1A",
+   "--k3": "#242424",
+   "--b": "#E8E4DA",
+   "--b2": "#b7b4ac",
+   "--dim": "#85827d",
+   "--line": "#E8E4DA22",
+   "--pop": "#E0702F",
+   "--on-pop": "#0B0B0B",
+   "--display": "'Inter Tight', Helvetica Neue, sans-serif",
+   "--mono": "'IBM Plex Mono', Menlo, monospace",
+   "--radius": "2px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(70vw 50vh at 15% 100%, rgba(224,112,47,.14), transparent 70%), radial-gradient(60vw 40vh at 90% 0%, rgba(232,228,218,.05), transparent 70%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Inter+Tight:wght@500;700",
+   "IBM+Plex+Mono:wght@400;500"
+  ],
+  "note": "Black and graphite with bone text, muted signal orange and night fog."
+ },
+ "Soft UI Pastel": {
+  "tokens": {
+   "--k": "#FFF7EA",
+   "--k2": "#FFEFD2",
+   "--k3": "#FFE5BB",
+   "--b": "#3A3350",
+   "--b2": "#655e72",
+   "--dim": "#756e7e",
+   "--line": "#3A335022",
+   "--pop": "#CDB4DB",
+   "--on-pop": "#3A3350",
+   "--display": "'Quicksand', Nunito, sans-serif",
+   "--mono": "'Nunito', Nunito, sans-serif",
+   "--radius": "26px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2230%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%223%22%20fill%3D%22%23BDE0FE%22%20fill-opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "0px"
+  },
+  "fonts": [
+   "Quicksand:wght@500;700",
+   "Nunito:wght@400;600;700"
+  ],
+  "note": "Butter cream with lavender buttons, soft rounded cards and pastel dots."
+ },
+ "Data-art": {
+  "tokens": {
+   "--k": "#F7F5EF",
+   "--k2": "#EFECE3",
+   "--k3": "#E5E1D5",
+   "--b": "#1B1B2F",
+   "--b2": "#4b4b59",
+   "--dim": "#686772",
+   "--line": "#1B1B2F22",
+   "--pop": "#E4572E",
+   "--on-pop": "#1B1B2F",
+   "--display": "'IBM Plex Sans', Helvetica Neue, sans-serif",
+   "--mono": "'IBM Plex Mono', Menlo, monospace",
+   "--radius": "2px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%231B1B2F%22%20fill-opacity%3D%220.16%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "IBM+Plex+Sans:wght@400;600;700",
+   "IBM+Plex+Mono:wght@400;500"
+  ],
+  "note": "Paper and deep ink with a vermilion data accent over a faint dotted graph grid."
+ },
+ "Kinetic Typography": {
+  "tokens": {
+   "--k": "#0b0b0c",
+   "--k2": "#141416",
+   "--k3": "#1d1d20",
+   "--b": "#f1eee6",
+   "--b2": "#c9c5bb",
+   "--dim": "#8d8a83",
+   "--line": "#f1eee622",
+   "--pop": "#c8ff2e",
+   "--on-pop": "#0b0b0c",
+   "--display": "\"Anybody\", \"Arial Narrow\", system-ui, sans-serif",
+   "--mono": "\"Geist Mono\", ui-monospace, monospace",
+   "--radius": "14px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Anybody:wght@400;800",
+   "Geist+Mono:wght@400;500"
+  ],
+  "note": "Home skin: black and bone with one lime accent; Anybody stretched caps over Geist Mono."
+ },
+ "Future Medieval": {
+  "tokens": {
+   "--k": "#0E0A0A",
+   "--k2": "#17100F",
+   "--k3": "#211716",
+   "--b": "#F1E6CB",
+   "--b2": "#bfb6a1",
+   "--dim": "#8b8374",
+   "--line": "#F1E6CB22",
+   "--pop": "#D4A017",
+   "--on-pop": "#0E0A0A",
+   "--display": "'UnifrakturCook', Old English Text MT, serif",
+   "--mono": "'Grenze', Georgia, serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(45deg, rgba(212,160,23,0.07) 0 17px, transparent 17px 34px), repeating-linear-gradient(-45deg, rgba(212,160,23,0.07) 0 17px, transparent 17px 34px)",
+   "--title-shadow": "2px 2px 0 #B3001B",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "UnifrakturCook:wght@700",
+   "Grenze:wght@400;600"
+  ],
+  "note": "Black and bone with heraldic gold, a blood-red offset and diaper lozenge pattern."
+ },
+ "Micrographics": {
+  "tokens": {
+   "--k": "#FAFAF7",
+   "--k2": "#F0F0EB",
+   "--k3": "#E5E5DF",
+   "--b": "#0A0A0A",
+   "--b2": "#3f3f3e",
+   "--dim": "#6a6a69",
+   "--line": "#0A0A0A22",
+   "--pop": "#FF5F1F",
+   "--on-pop": "#0A0A0A",
+   "--display": "'Martian Mono', Menlo, monospace",
+   "--mono": "'Geist Mono', Menlo, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "125",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cpath%20d%3D%22M24%2020v8M20%2024h8%22%20stroke%3D%22%230A0A0A%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Martian+Mono:wght@400;700",
+   "Geist+Mono:wght@400;500"
+  ],
+  "note": "White, black and safety orange with tiny mono labels and registration crosses."
+ },
+ "Blotch": {
+  "tokens": {
+   "--k": "#F4F1EA",
+   "--k2": "#EBE7DD",
+   "--k3": "#E0DBCE",
+   "--b": "#0A0A0A",
+   "--b2": "#3d3d3b",
+   "--dim": "#686664",
+   "--line": "#0A0A0A22",
+   "--pop": "#FF3D00",
+   "--on-pop": "#0A0A0A",
+   "--display": "'Rubik Wet Paint', Impact, sans-serif",
+   "--mono": "'Space Grotesk', Helvetica Neue, sans-serif",
+   "--radius": "36px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "0 0 1px #0A0A0A, 0 0 7px rgba(10,10,10,.35)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Rubik+Wet+Paint",
+   "Space+Grotesk:wght@400;500;700"
+  ],
+  "note": "One flat ink on bone paper with dripping letterforms, soft ink-bleed and blobby corners."
+ },
+ "Type Collage": {
+  "tokens": {
+   "--k": "#E8DFC8",
+   "--k2": "#DFD5BA",
+   "--k3": "#D4C9A9",
+   "--b": "#111111",
+   "--b2": "#403e39",
+   "--dim": "#67635a",
+   "--line": "#11111122",
+   "--pop": "#FF3D2E",
+   "--on-pop": "#111111",
+   "--display": "'Abril Fatface', Didot, serif",
+   "--mono": "'Courier Prime', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201.4000000000000001%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 #E8DFC8, 4px 4px 0 #111111",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Abril+Fatface",
+   "Courier+Prime:wght@400;700"
+  ],
+  "note": "Scanned-paper beige and ink with one hot red and cut-out lettering on a white edge."
+ },
+ "Risograph": {
+  "tokens": {
+   "--k": "#F7F1E3",
+   "--k2": "#EFE8D4",
+   "--k3": "#E6DDC4",
+   "--b": "#0A4F86",
+   "--b2": "#3e739a",
+   "--dim": "#5180a2",
+   "--line": "#0A4F8622",
+   "--pop": "#FF48B0",
+   "--on-pop": "#0A2A47",
+   "--display": "'Archivo Black', Impact, sans-serif",
+   "--mono": "'Space Grotesk', Helvetica Neue, sans-serif",
+   "--radius": "4px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201.2%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "3px 3px 0 #FF48B0",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Archivo+Black",
+   "Space+Grotesk:wght@400;500;700"
+  ],
+  "note": "Riso blue ink on warm paper with fluorescent pink overprint, offset title and grain."
+ },
+ "Halftone Print": {
+  "tokens": {
+   "--k": "#FFFDF2",
+   "--k2": "#F8F4DF",
+   "--k3": "#EFE9CB",
+   "--b": "#1B1B1B",
+   "--b2": "#4d4d4a",
+   "--dim": "#767571",
+   "--line": "#1B1B1B22",
+   "--pop": "#D4007F",
+   "--on-pop": "#ffffff",
+   "--display": "'Bangers', Impact, sans-serif",
+   "--mono": "'Archivo', Helvetica Neue, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222.2%22%20fill%3D%22%23EC008C%22%20fill-opacity%3D%220.16%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "3px 3px 0 #00AEEF",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Bangers",
+   "Archivo:wght@400;500;700"
+  ],
+  "note": "Cream paper with magenta accent, cyan offset title and a magenta dot screen."
+ },
+ "Photocopy / Xerox": {
+  "tokens": {
+   "--k": "#E7E7E4",
+   "--k2": "#DDDDD9",
+   "--k3": "#D1D1CC",
+   "--b": "#141414",
+   "--b2": "#424242",
+   "--dim": "#686867",
+   "--line": "#14141422",
+   "--pop": "#D62828",
+   "--on-pop": "#ffffff",
+   "--display": "'Courier Prime', Courier New, monospace",
+   "--mono": "'Courier Prime', Courier New, monospace",
+   "--radius": "0px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%202%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E'), repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 2px, transparent 2px 110px)",
+   "--title-shadow": "1px 0 0 rgba(20,20,20,.55)",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Courier+Prime:wght@400;700"
+  ],
+  "note": "Toner black on grey copy paper with one red spot colour, streaks and noise."
+ },
+ "Sticker / Badge": {
+  "tokens": {
+   "--k": "#FFE14D",
+   "--k2": "#FFFFFF",
+   "--k3": "#FFF3B5",
+   "--b": "#111111",
+   "--b2": "#2a2a2a",
+   "--dim": "#5c4f10",
+   "--line": "#11111122",
+   "--pop": "#FF3D81",
+   "--on-pop": "#111111",
+   "--display": "'Bowlby One', Impact, sans-serif",
+   "--mono": "'Rubik', Helvetica Neue, sans-serif",
+   "--radius": "20px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "-2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 4px 5px 0 rgba(17,17,17,.35)",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Bowlby+One",
+   "Rubik:wght@400;500;700"
+  ],
+  "note": "Sunny yellow with white die-cut sticker outlines, pink buttons and chunky borders."
+ },
+ "Editorial Serif": {
+  "tokens": {
+   "--k": "#FAF7F0",
+   "--k2": "#F2EEE3",
+   "--k3": "#E8E3D4",
+   "--b": "#111111",
+   "--b2": "#444442",
+   "--dim": "#6e6d6a",
+   "--line": "#11111122",
+   "--pop": "#B3261E",
+   "--on-pop": "#ffffff",
+   "--display": "'Instrument Serif', Georgia, serif",
+   "--mono": "'Newsreader', Georgia, serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Instrument+Serif",
+   "Newsreader:wght@400;500;600"
+  ],
+  "note": "Warm paper and black ink with a single editorial red; high-contrast serif headlines."
+ },
+ "Grid-heavy Swiss Revival": {
+  "tokens": {
+   "--k": "#F2F2F2",
+   "--k2": "#E9E9E9",
+   "--k3": "#DEDEDE",
+   "--b": "#0A0A0A",
+   "--b2": "#3d3d3d",
+   "--dim": "#676767",
+   "--line": "#0A0A0A22",
+   "--pop": "#0038FF",
+   "--on-pop": "#ffffff",
+   "--display": "'Schibsted Grotesk', Helvetica Neue, sans-serif",
+   "--mono": "'Inter Tight', Helvetica Neue, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(90deg, rgba(10,10,10,.10) 0 1px, transparent 1px 8.3333%), repeating-linear-gradient(0deg, rgba(10,10,10,.06) 0 1px, transparent 1px 64px)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Schibsted+Grotesk:wght@500;800",
+   "Inter+Tight:wght@400;500;600"
+  ],
+  "note": "Grey ground, black type and one bold blue with a visible 12-column and row grid."
+ },
+ "Newspaper / Broadsheet": {
+  "tokens": {
+   "--k": "#F4F1EA",
+   "--k2": "#ECE8DC",
+   "--k3": "#E1DCCC",
+   "--b": "#111111",
+   "--b2": "#434241",
+   "--dim": "#6c6b68",
+   "--line": "#11111122",
+   "--pop": "#B3261E",
+   "--on-pop": "#ffffff",
+   "--display": "'UnifrakturMaguntia', Old English Text MT, serif",
+   "--mono": "'Old Standard TT', Times New Roman, serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(17,17,17,.13) calc(25% - 1px) 25%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "UnifrakturMaguntia",
+   "Old+Standard+TT:wght@400;700"
+  ],
+  "note": "Newsprint with blackletter masthead, serif body, red kicker and column rules."
+ },
+ "Dark Luxury": {
+  "tokens": {
+   "--k": "#0A0A0A",
+   "--k2": "#131211",
+   "--k3": "#1C1A18",
+   "--b": "#EDE6DA",
+   "--b2": "#bbb6ac",
+   "--dim": "#87837c",
+   "--line": "#EDE6DA22",
+   "--pop": "#C8A96B",
+   "--on-pop": "#0A0A0A",
+   "--display": "'Bodoni Moda', Didot, serif",
+   "--mono": "'Jost', Helvetica Neue, sans-serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(60vw 50vh at 70% 0%, rgba(200,169,107,.11), transparent 70%)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Bodoni+Moda:wght@400;600",
+   "Jost:wght@300;400;500"
+  ],
+  "note": "Black and warm ivory with champagne accent and a low spotlight glow."
+ },
+ "Corporate Memphis": {
+  "tokens": {
+   "--k": "#FFFFFF",
+   "--k2": "#F5F4FF",
+   "--k3": "#EAE8FF",
+   "--b": "#1F1B3D",
+   "--b2": "#504d68",
+   "--dim": "#6d6b81",
+   "--line": "#1F1B3D22",
+   "--pop": "#5B52F0",
+   "--on-pop": "#ffffff",
+   "--display": "'Poppins', Helvetica Neue, sans-serif",
+   "--mono": "'Poppins', Helvetica Neue, sans-serif",
+   "--radius": "22px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(18vmax 18vmax at 92% 8%, rgba(255,101,132,.20), transparent 70%), radial-gradient(22vmax 22vmax at 5% 90%, rgba(0,179,164,.16), transparent 70%)",
+   "--title-shadow": "none",
+   "--border-w": "0px"
+  },
+  "fonts": [
+   "Poppins:wght@400;500;600;700"
+  ],
+  "note": "White with purple accent, coral and teal blobs and round friendly corners."
+ },
+ "Hand-drawn Doodle": {
+  "tokens": {
+   "--k": "#FFFEF9",
+   "--k2": "#FBF8EC",
+   "--k3": "#F4EFDC",
+   "--b": "#1A1A1A",
+   "--b2": "#4c4c4b",
+   "--dim": "#767573",
+   "--line": "#1A1A1A22",
+   "--pop": "#FF6B6B",
+   "--on-pop": "#1A1A1A",
+   "--display": "'Caveat', Comic Sans MS, cursive, sans-serif",
+   "--mono": "'Kalam', Comic Sans MS, cursive, sans-serif",
+   "--radius": "255px 15px 225px 15px / 15px 225px 15px 255px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(180deg, transparent 0 31px, rgba(80,120,220,.16) 31px 32px)",
+   "--title-shadow": "none",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Caveat:wght@500;700",
+   "Kalam:wght@300;400;700"
+  ],
+  "note": "Ink on notebook paper with a red marker accent and wobbly hand-drawn corners."
+ },
+ "Naive Design": {
+  "tokens": {
+   "--k": "#FBF5E6",
+   "--k2": "#F4ECD6",
+   "--k3": "#ECE1C3",
+   "--b": "#1B1B1B",
+   "--b2": "#4c4b48",
+   "--dim": "#696762",
+   "--line": "#1B1B1B22",
+   "--pop": "#D93025",
+   "--on-pop": "#ffffff",
+   "--display": "'Gaegu', Comic Sans MS, cursive, sans-serif",
+   "--mono": "'Patrick Hand', Comic Sans MS, cursive, sans-serif",
+   "--radius": "18px 6px 20px 8px / 8px 20px 6px 18px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200.8999999999999999%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 #F2C200",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Gaegu:wght@400;700",
+   "Patrick+Hand"
+  ],
+  "note": "Off-white with crayon red, uneven wobbly borders and a yellow offset title."
+ },
+ "Kawaii": {
+  "tokens": {
+   "--k": "#FFF5F7",
+   "--k2": "#FFE9EE",
+   "--k3": "#FFDCE5",
+   "--b": "#5A3A4A",
+   "--b2": "#7e6370",
+   "--dim": "#8c727e",
+   "--line": "#5A3A4A22",
+   "--pop": "#FFB7C5",
+   "--on-pop": "#4A2636",
+   "--display": "'Mochiy Pop One', Hiragino Maru Gothic ProN, sans-serif",
+   "--mono": "'M PLUS Rounded 1c', Hiragino Maru Gothic ProN, sans-serif",
+   "--radius": "30px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2230%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%224%22%20fill%3D%22%23FFB7C5%22%20fill-opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 #B5EAD7",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Mochiy+Pop+One",
+   "M+PLUS+Rounded+1c:wght@400;500;700"
+  ],
+  "note": "Cream blush with pastel pink buttons, mint offset title and polka dots."
+ },
+ "Isometric": {
+  "tokens": {
+   "--k": "#EAF0F7",
+   "--k2": "#DFE8F3",
+   "--k3": "#D2DEEE",
+   "--b": "#17233A",
+   "--b2": "#455064",
+   "--dim": "#616b7c",
+   "--line": "#17233A22",
+   "--pop": "#2F6FED",
+   "--on-pop": "#ffffff",
+   "--display": "'Manrope', Helvetica Neue, sans-serif",
+   "--mono": "'Inter', Helvetica Neue, sans-serif",
+   "--radius": "8px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(30deg, rgba(23,35,58,0.06) 0 14px, transparent 14px 28px), repeating-linear-gradient(150deg, rgba(23,35,58,0.06) 0 14px, transparent 14px 28px)",
+   "--title-shadow": "2px 2px 0 rgba(47,111,237,.25)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Manrope:wght@500;800",
+   "Inter:wght@400;500;600"
+  ],
+  "note": "Soft blue-grey with blue accent and a 30-degree isometric lattice."
+ },
+ "Western / Americana": {
+  "tokens": {
+   "--k": "#EAD9B8",
+   "--k2": "#E0CEA8",
+   "--k3": "#D4C093",
+   "--b": "#3B2412",
+   "--b2": "#624c37",
+   "--dim": "#705a44",
+   "--line": "#3B241222",
+   "--pop": "#A0522D",
+   "--on-pop": "#fff5e0",
+   "--display": "'Rye', Rockwell, serif",
+   "--mono": "'Rokkitt', Rockwell, serif",
+   "--radius": "4px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Cpath%20d%3D%22M32%2022l3%207h8l-6%205%202%208-7-4-7%204%202-8-6-5h8z%22%20fill%3D%22%232E4A6B%22%20fill-opacity%3D%22.08%22%2F%3E%3C%2Fsvg%3E'), url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 #2E4A6B",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Rye",
+   "Rokkitt:wght@400;500;700"
+  ],
+  "note": "Parchment and saddle brown with rust buttons, denim offset and a faint star tile."
+ },
+ "Gothic / Occult": {
+  "tokens": {
+   "--k": "#0A0808",
+   "--k2": "#141010",
+   "--k3": "#1E1717",
+   "--b": "#E8E1D3",
+   "--b2": "#b7b1a6",
+   "--dim": "#847f78",
+   "--line": "#E8E1D322",
+   "--pop": "#C21A1A",
+   "--on-pop": "#ffffff",
+   "--display": "'Pirata One', Old English Text MT, serif",
+   "--mono": "'EB Garamond', Georgia, serif",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "radial-gradient(70vw 50vh at 50% 110%, rgba(139,0,0,.28), transparent 70%), url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "0 0 14px rgba(194,26,26,.55)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Pirata+One",
+   "EB+Garamond:wght@400;500;600"
+  ],
+  "note": "Black, bone and blood red with blackletter and a dim crimson vignette."
+ },
+ "Japandi / Quiet Minimal": {
+  "tokens": {
+   "--k": "#E9E3D9",
+   "--k2": "#E1DACD",
+   "--k3": "#D8CFBF",
+   "--b": "#2B2B2B",
+   "--b2": "#555351",
+   "--dim": "#64625f",
+   "--line": "#2B2B2B22",
+   "--pop": "#B9A58E",
+   "--on-pop": "#2B2B2B",
+   "--display": "'Shippori Mincho', Hiragino Mincho ProN, serif",
+   "--mono": "'Zen Kaku Gothic New', Hiragino Sans, sans-serif",
+   "--radius": "4px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-linear-gradient(0deg, rgba(43,43,43,.03) 0 1px, transparent 1px 4px)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Shippori+Mincho:wght@500;700",
+   "Zen+Kaku+Gothic+New:wght@400;500;700"
+  ],
+  "note": "Oat linen, charcoal ink and clay accent with quiet mincho headings."
+ },
+ "Organic / Biophilic": {
+  "tokens": {
+   "--k": "#F1EAD6",
+   "--k2": "#E8E0C8",
+   "--k3": "#DDD4B6",
+   "--b": "#1C2B21",
+   "--b2": "#4b5549",
+   "--dim": "#5c6457",
+   "--line": "#1C2B2122",
+   "--pop": "#8A9A55",
+   "--on-pop": "#16221A",
+   "--display": "'Fraunces', Georgia, serif",
+   "--mono": "'Figtree', Helvetica Neue, sans-serif",
+   "--radius": "34px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "repeating-radial-gradient(ellipse at 20% 30%, rgba(47,79,58,.08) 0 1px, transparent 1px 22px)",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Fraunces:wght@500;700",
+   "Figtree:wght@400;500;600"
+  ],
+  "note": "Sand, forest ink and moss accent with leafy rounded corners and topographic contours."
+ },
+ "Folk / Elemental Folk": {
+  "tokens": {
+   "--k": "#F6EBD3",
+   "--k2": "#EEE0C0",
+   "--k3": "#E5D3AB",
+   "--b": "#1A1A1A",
+   "--b2": "#4a4843",
+   "--dim": "#67635b",
+   "--line": "#1A1A1A22",
+   "--pop": "#D7263D",
+   "--on-pop": "#ffffff",
+   "--display": "'Fraunces', Georgia, serif",
+   "--mono": "'Alegreya', Georgia, serif",
+   "--radius": "16px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%224%22%20fill%3D%22%232E8B57%22%20fill-opacity%3D%22.14%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%232E8B57%22%20fill-opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2240%22%20r%3D%223%22%20fill%3D%22%232E8B57%22%20fill-opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2228%22%20r%3D%223%22%20fill%3D%22%232E8B57%22%20fill-opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2228%22%20r%3D%223%22%20fill%3D%22%232E8B57%22%20fill-opacity%3D%22.10%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "2px 2px 0 #E3A72F",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Fraunces:wght@600;900",
+   "Alegreya:wght@400;500;700"
+  ],
+  "note": "Cream and black with folk red, ochre offset and a faint green floral repeat."
+ },
+ "Cut-paper": {
+  "tokens": {
+   "--k": "#FBE7C6",
+   "--k2": "#F6DBAE",
+   "--k3": "#F0CE94",
+   "--b": "#2A2A3A",
+   "--b2": "#585459",
+   "--dim": "#696364",
+   "--line": "#2A2A3A22",
+   "--pop": "#FF7043",
+   "--on-pop": "#2A2A3A",
+   "--display": "'Bagel Fat One', Impact, sans-serif",
+   "--mono": "'Nunito', Nunito, sans-serif",
+   "--radius": "3px 16px 4px 14px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200.8999999999999999%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "0 3px 0 rgba(0,0,0,.18)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Bagel+Fat+One",
+   "Nunito:wght@400;600;800"
+  ],
+  "note": "Layered paper tones with orange buttons, cut corners and a hard drop shadow under titles."
+ },
+ "Scrapbook / Collage": {
+  "tokens": {
+   "--k": "#E2CFAE",
+   "--k2": "#D9C49F",
+   "--k3": "#CEB78D",
+   "--b": "#2A1E12",
+   "--b2": "#524534",
+   "--dim": "#615341",
+   "--line": "#2A1E1222",
+   "--pop": "#B3261E",
+   "--on-pop": "#fbf1dc",
+   "--display": "'Caveat', Bradley Hand, cursive, sans-serif",
+   "--mono": "'Special Elite', Courier New, monospace",
+   "--radius": "2px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201.6%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "1px 1px 0 rgba(255,255,255,.45)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Caveat:wght@500;700",
+   "Special+Elite"
+  ],
+  "note": "Kraft paper with typewriter body, handwritten titles and a rubber-stamp red."
+ },
+ "Brutalism": {
+  "tokens": {
+   "--k": "#FFFFFF",
+   "--k2": "#F2F2F2",
+   "--k3": "#E6E6E6",
+   "--b": "#000000",
+   "--b2": "#222222",
+   "--dim": "#555555",
+   "--line": "#00000022",
+   "--pop": "#0000EE",
+   "--on-pop": "#ffffff",
+   "--display": "'Times New Roman', Times, serif",
+   "--mono": "'Courier New', Courier, monospace",
+   "--radius": "0px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "none",
+   "--border-w": "1px"
+  },
+  "fonts": [],
+  "note": "Browser defaults: white, black, link blue, system serif and mono, nothing decorated."
+ },
+ "Neo-brutalism": {
+  "tokens": {
+   "--k": "#FFDC58",
+   "--k2": "#FFFFFF",
+   "--k3": "#FFF0AD",
+   "--b": "#000000",
+   "--b2": "#1a1a1a",
+   "--dim": "#4a3f0e",
+   "--line": "#00000022",
+   "--pop": "#FF90E8",
+   "--on-pop": "#000000",
+   "--display": "'Archivo Black', Impact, sans-serif",
+   "--mono": "'Space Grotesk', Helvetica Neue, sans-serif",
+   "--radius": "8px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "none",
+   "--title-shadow": "4px 4px 0 #FF90E8",
+   "--border-w": "3px"
+  },
+  "fonts": [
+   "Archivo+Black",
+   "Space+Grotesk:wght@400;500;700"
+  ],
+  "note": "Flat yellow, thick black outlines, pink buttons and hard offset shadows."
+ },
+ "Anti-design": {
+  "tokens": {
+   "--k": "#E6FF00",
+   "--k2": "#F2FF73",
+   "--k3": "#FAFFB3",
+   "--b": "#1A00FF",
+   "--b2": "#4738c7",
+   "--dim": "#6c6699",
+   "--line": "#1A00FF22",
+   "--pop": "#CC0088",
+   "--on-pop": "#ffffff",
+   "--display": "'Times New Roman', Times, serif",
+   "--mono": "'Courier New', Courier, monospace",
+   "--radius": "0 40px 0 40px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "150",
+   "--motif": "repeating-linear-gradient(-30deg, rgba(26,0,255,0.08) 0 20px, transparent 20px 40px)",
+   "--title-shadow": "4px 4px 0 #CC0088",
+   "--border-w": "4px"
+  },
+  "fonts": [],
+  "note": "Clashing acid yellow, electric blue and magenta with default fonts and lopsided corners."
+ },
+ "Acid Graphics": {
+  "tokens": {
+   "--k": "#050505",
+   "--k2": "#0F0F10",
+   "--k3": "#19191B",
+   "--b": "#F2F2F2",
+   "--b2": "#bebebe",
+   "--dim": "#878787",
+   "--line": "#F2F2F222",
+   "--pop": "#B6FF00",
+   "--on-pop": "#050505",
+   "--display": "'Unbounded', Arial Black, sans-serif",
+   "--mono": "'Syne', Helvetica Neue, sans-serif",
+   "--radius": "6px",
+   "--display-transform": "uppercase",
+   "--display-wdth": "125",
+   "--motif": "repeating-linear-gradient(0deg, rgba(124,58,237,0.28) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(124,58,237,0.28) 0 1px, transparent 1px 48px), radial-gradient(60vmax 40vmax at 50% 110%, rgba(124,58,237,.35), transparent 70%)",
+   "--title-shadow": "0 0 16px rgba(182,255,0,.45)",
+   "--border-w": "1px"
+  },
+  "fonts": [
+   "Unbounded:wght@500;800",
+   "Syne:wght@400;500;700"
+  ],
+  "note": "Black with acid green accent, UV purple wireframe grid and wide warped caps."
+ },
+ "Maximalism": {
+  "tokens": {
+   "--k": "#3B0A45",
+   "--k2": "#4E1259",
+   "--k3": "#621B6E",
+   "--b": "#FFF3D1",
+   "--b2": "#d4c0b2",
+   "--dim": "#a78a92",
+   "--line": "#FFF3D122",
+   "--pop": "#FF3EA5",
+   "--on-pop": "#1b0420",
+   "--display": "'Abril Fatface', Didot, serif",
+   "--mono": "'Bricolage Grotesque', Helvetica Neue, sans-serif",
+   "--radius": "22px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2218%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23FFD23F%22%20fill-opacity%3D%220.16%22%2F%3E%3C%2Fsvg%3E'), repeating-linear-gradient(-45deg, rgba(0,194,168,0.07) 0 18px, transparent 18px 36px)",
+   "--title-shadow": "3px 3px 0 #00C2A8, 6px 6px 0 #FFD23F",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Abril+Fatface",
+   "Bricolage+Grotesque:wght@400;600;800"
+  ],
+  "note": "Plum with pink accent and layered gold and teal title shadows over stacked dot and stripe patterns."
+ },
+ "Tropical / Y2K Bubble": {
+  "tokens": {
+   "--k": "#FFF4DA",
+   "--k2": "#FFE9BD",
+   "--k3": "#FFDD9C",
+   "--b": "#083D44",
+   "--b2": "#3e6565",
+   "--dim": "#527471",
+   "--line": "#083D4422",
+   "--pop": "#FF6B6B",
+   "--on-pop": "#052A30",
+   "--display": "'Rubik Bubbles', Impact, sans-serif",
+   "--mono": "'Fredoka', Nunito, sans-serif",
+   "--radius": "34px",
+   "--display-transform": "none",
+   "--display-wdth": "100",
+   "--motif": "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23FFB300%22%20fill-opacity%3D%220.22%22%2F%3E%3C%2Fsvg%3E')",
+   "--title-shadow": "3px 3px 0 #00C2C7",
+   "--border-w": "2px"
+  },
+  "fonts": [
+   "Rubik+Bubbles",
+   "Fredoka:wght@400;500;600"
+  ],
+  "note": "Sunlit cream with deep lagoon text, coral buttons, lagoon title offset and mango dots."
+ }
+}

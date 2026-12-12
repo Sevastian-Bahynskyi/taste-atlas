@@ -1,0 +1,944 @@
+{
+  "ask": [
+    {
+      "element": "Pricing toggle",
+      "elementId": "toggles-segmented",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Sliding pill, saving shown first",
+          "what": "Monthly/Yearly pill slides; the yearly saving is printed before you switch.",
+          "from": "Sliding pill + the monthly/yearly pricing toggle, toggles-segmented.md. Live: https://linear.app/pricing",
+          "demo": "Two buttons in a rounded track. One absolutely positioned pill moves under the active label with transform, 250 ms ease-out. A small \"Save 20 %\" tag sits beside Yearly the whole time. Click either label or press arrow keys; aria-pressed and a text label (not colour alone) mark the state. The recommended plan button carries the one lime accent, not the toggle."
+        },
+        {
+          "kind": "adapt",
+          "name": "Rolling price",
+          "what": "Switching rolls each price digit to its new value, never jumps.",
+          "from": "Rolling value (toggles-segmented.md) with Odometer / rolling digits (numbers-data.md, owner-approved in \"Type that moves\"). Pricing page to compare: https://www.raycast.com/pricing",
+          "demo": "Same two-option track. Each price is a column of digit strips (0-9) in tabular-nums; switching sets translateY on each strip with a 40 ms stagger per digit, 450 ms ease-out. Three plan cards, one price each. Respect prefers-reduced-motion by swapping instantly."
+        },
+        {
+          "kind": "invent",
+          "name": "Colourway pricing card",
+          "what": "The whole plan card retints and the thumb overshoots when you switch.",
+          "from": "Morphing card (toggles-segmented.md; live https://www.apple.com/imac/) fused with Switch with a bounce (Arshan buttons reel https://www.instagram.com/reel/Dgp_nxgSOdu/ at 0:16)",
+          "demo": "A switch with a thumb that overshoots 4 px and settles (CSS spring via linear() or a keyframe with overshoot). Toggling sets data-billing on the card; CSS custom properties retint its background and accent over 400 ms, and the price rolls. State is also written as a word (\"Billed yearly\") so colour is never the only signal."
+        }
+      ]
+    },
+    {
+      "element": "Tab bar",
+      "elementId": "tab-bar",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Native tabs",
+          "what": "The system floating glass bar, with its own minimise-on-scroll.",
+          "from": "Native tabs (the default), tab-bar.md. Live: https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+          "demo": "A phone-width frame with a fixed bottom bar of four icon+label items, position: fixed with env(safe-area-inset-bottom). Selected item takes the system tint. A scrolling list above; scrolling down shrinks the bar to icons, scrolling up restores it (one passive scroll listener, 200 ms). Label stays visible for the active tab."
+        },
+        {
+          "kind": "adapt",
+          "name": "Shrinks to a pill",
+          "what": "The bar collapses to a pill while you read, returns on scroll up.",
+          "from": "Shrinks on scroll, tab-bar.md. Live: Arshan tab reel https://www.instagram.com/reel/Dgtu1cRyLXi/ at 0:04",
+          "demo": "Same phone frame. On scroll down the bar animates width from 100 % to 56 px and the three inactive labels fade out, 280 ms; only the active icon stays. Scroll up or tap the pill and it expands back. Content scrolls under it; the third colour stays on the screen's action, not the bar."
+        },
+        {
+          "kind": "invent",
+          "name": "Hold for a shortcut sheet",
+          "what": "Long-press a tab and its icon plays, then a quick-action card opens.",
+          "from": "Hold a tab for shortcuts (0:14) fused with Animated tab icons (0:10), tab-bar.md. Live: Arshan tab reel https://www.instagram.com/reel/Dgtu1cRyLXi/",
+          "demo": "Four tabs. A tap switches tab and plays a 300 ms icon animation (a bell swings, a house door opens). Pointerdown for 350 ms scales the icon to 1.15 and opens a small card above it with three actions; releasing outside closes it. Keyboard: Enter selects, Shift+Enter opens the same card."
+        }
+      ]
+    },
+    {
+      "element": "404 page",
+      "elementId": "states-empty-404-loaders",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Falling numbers",
+          "what": "4s and 0s tumble down the page forever; one button leads home.",
+          "from": "Falling numbers, states-empty-404-loaders.md. Live: Kopp 404 reel https://www.instagram.com/reel/DgvuZ99RW1Z/ at 0:32",
+          "demo": "Large \"404\" digits spawn above the viewport every 400 ms as absolutely positioned spans, fall with an eased gravity animation, bounce once on the page floor and rest there. One sentence (\"This page is gone.\") and one lime button, \"Back to the start\", stay on top. Cap at 60 live spans."
+        },
+        {
+          "kind": "adapt",
+          "name": "Brick breaker of the page",
+          "what": "A ball breaks the page's own nav and cards like bricks.",
+          "from": "Brick breaker made of the page (Kopp 404 reel https://www.instagram.com/reel/DgvuZ99RW1Z/ at 0:10) moved onto this product's own blocks",
+          "demo": "Take 12 rectangles styled as the product's nav items and cards. A ball (a div moved with transform in a requestAnimationFrame loop) bounces off the paddle that follows the pointer and removes any block it hits. When all are gone the sentence \"Found nothing here\" and the home button appear. Arrow keys move the paddle."
+        },
+        {
+          "kind": "invent",
+          "name": "Drive home",
+          "what": "You steer a toy car on a dark grid; only home is lit.",
+          "from": "Find the hidden character (Kopp 404 reel https://www.instagram.com/reel/DgvuZ99RW1Z/ at 0:41) fused with Bruno Simon drive-through, https://bruno-simon.com/",
+          "demo": "A dark dotted grid. A small car (a div) turns with left/right keys or a drag on touch and moves forward with up. One far block labelled \"Home\" is lit lime; the rest is bone outlines. Reaching it navigates. Everything else on the page is one sentence of why the page is missing."
+        }
+      ]
+    },
+    {
+      "element": "Hero",
+      "elementId": "hero",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Minimal hero reveal",
+          "what": "A quick logo beat, a swipe, then the hero fades in.",
+          "from": "Minimal hero reveal ★, hero.md. Live: Kopp openings reel https://www.instagram.com/reel/DggL9gwqxbW/ at 0:15",
+          "demo": "On load a bone wordmark sits centred for 500 ms, a full-width bar swipes up (clip-path inset 100 % to 0, 450 ms), and the hero headline lines rise out of masks with a 60 ms stagger. One lime word, one button. Skipped on revisit via sessionStorage."
+        },
+        {
+          "kind": "adapt",
+          "name": "Wordmark as the stage",
+          "what": "The product name is huge and layered; everything else sits in front of it.",
+          "from": "Wordmark as the stage (other strong patterns, hero.md). Live: The Line, https://thelinestudio.com/",
+          "demo": "A screen-wide wordmark in an SVG or display font sits at z-index 1 over a muted background image. A headline and button sit above it at z-index 2. Scrolling 200 px scales the wordmark to 1.15 and fades the image tint. Static at phone width: wordmark fills the width, headline below."
+        },
+        {
+          "kind": "invent",
+          "name": "Frame that grows into the live demo",
+          "what": "A small frame holds the working product, then expands to fill the hero.",
+          "from": "Expanding frame (hero.md, reel https://www.instagram.com/reel/DggL9gwqxbW/ at 0:33) fused with the live-demo hero, whose live output is seen at https://terminal-industries.com/ (calculator)",
+          "demo": "A 280 px frame in the middle of the first screen holds a real working control (a range slider whose number updates live). Scrolling 0 to 300 px grows the frame to full width with a scroll-driven width/height/border-radius animation (animation-timeline: view() with a JS fallback); the slider stays interactive throughout."
+        }
+      ]
+    },
+    {
+      "element": "Footer",
+      "elementId": "footer",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Frosted glass footer",
+          "what": "The call-to-action shrinks away as the footer slides over it with blur.",
+          "from": "Frosted glass ★, footer.md. Live: Kopp footers reel https://www.instagram.com/reel/DgtEFA2ItQ-/ at 0:06",
+          "demo": "A tall page with a large CTA block near the end and a footer panel that slides up over it (position: sticky; bottom: 0). The panel uses backdrop-filter: blur(24px) with a thin border; the CTA scales to 0.9 as the footer rises. One lime button in the footer. Check contrast in both themes."
+        },
+        {
+          "kind": "adapt",
+          "name": "Half-blurred wordmark",
+          "what": "A giant wordmark sits cropped, its lower half behind the footer's glass.",
+          "from": "Huge logo, half blurred by the footer ★ (0:38), footer.md. Live: Kopp footers reel https://www.instagram.com/reel/DgtEFA2ItQ-/",
+          "demo": "The product's name set at 24 vw, bottom-aligned and cropped by the viewport. A glass panel with backdrop-filter covers its lower half. Scrolling into the footer drifts the wordmark up 12 % so more of it clears the glass. Links and the one action sit in the glass."
+        },
+        {
+          "kind": "invent",
+          "name": "Curtain with stretching letters",
+          "what": "The page lifts away like a curtain; the wordmark's letters stretch to different lengths.",
+          "from": "Curtain reveal (also, footer.md) fused with Stretching letters (0:22). Live: Kopp footers reel https://www.instagram.com/reel/DgtEFA2ItQ-/",
+          "demo": "Footer fixed under the page; the page has a background and sits above it, lifting off as you scroll the last 60 vh. Each letter of the wordmark is a span with transform-origin: top and scaleY driven by scroll progress, each letter with its own end value between 1.1 and 2.2."
+        }
+      ]
+    },
+    {
+      "element": "Loader",
+      "elementId": "states-empty-404-loaders",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Short first-visit preloader",
+          "what": "Under 1.2 seconds, skipped on revisit, then the text reveals.",
+          "from": "Short first-visit preloader, states-empty-404-loaders.md. Live: Kopp hero steps reel https://www.instagram.com/reel/DgqhvlxoEa1/ (a short preloader)",
+          "demo": "A full-screen bone panel with the wordmark; after 800 ms it slides up (translateY -100 %, 400 ms) and the hero lines reveal. Total under 1.2 s. If sessionStorage has the flag, the panel is never rendered."
+        },
+        {
+          "kind": "adapt",
+          "name": "Honest rolling progress",
+          "what": "A counter rolls up in plain words and never goes backwards.",
+          "from": "Rolling numbers, honest progress (states-empty-404-loaders.md; numbers-data.md), with plain-language state labels from Flighty, https://flighty.com/",
+          "demo": "A digit strip counter (tabular-nums) climbs 0 to 100 in steps tied to real asset-loaded events, never decreasing. Beneath it a mono label changes in plain words (\"fonts\", \"scenes\", \"ready\"). On 100 the panel lifts away."
+        },
+        {
+          "kind": "invent",
+          "name": "Wordmark fills, then ticks",
+          "what": "The logo fills like a loader, then a tick draws through it.",
+          "from": "Bold typography reveal (hero.md 0:22, https://www.instagram.com/reel/DggL9gwqxbW/) fused with Spinner, then check ★ (buttons-controls.md 0:03, https://www.instagram.com/reel/Dgp_nxgSOdu/)",
+          "demo": "A big outlined wordmark whose fill rises from the bottom (clip-path inset on an overlay) with progress. At 100 an SVG tick draws with stroke-dashoffset over 300 ms in lime, then the panel slides up. Under 1.2 s total."
+        }
+      ]
+    },
+    {
+      "element": "Onboarding",
+      "elementId": "onboarding",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Live preview",
+          "what": "The result updates on screen as each answer is given.",
+          "from": "Live preview, onboarding.md. Closest live example, a result that updates as you move sliders: https://terminal-industries.com/",
+          "demo": "Two panes on a phone-width stack: three chip questions on top and a preview card below. Choosing a chip updates the preview text and tint immediately (150 ms crossfade). One question per screen, a progress line that never goes back, continue button in the third colour."
+        },
+        {
+          "kind": "adapt",
+          "name": "Time of day as state",
+          "what": "The first screen is lit for the real hour of the visitor's day.",
+          "from": "Time of day as state, onboarding.md. Live: Sunseto https://sunset.mengto.here.now/",
+          "demo": "On load read new Date().getHours() and set a data-phase attribute (dawn, day, dusk, night). CSS custom properties change the background gradient and a CSS sun/moon circle's position. Greeting copy changes with phase. Drag a small time slider to preview the other phases."
+        },
+        {
+          "kind": "invent",
+          "name": "Draw to begin, with a ring that fills",
+          "what": "Draw a circle with a finger; a ring fills and opens step one.",
+          "from": "A gesture that teaches the product (onboarding.md; live https://why.zero.university/) fused with the progress line that never goes back",
+          "demo": "A canvas or SVG captures a pointer stroke; a ring path around it fills with stroke-dashoffset as the stroke gets close to closing. When the stroke is a closed loop (start near end) the ring completes, the screen advances and a progress line moves to step 2 of 4. Falls back to a Begin button for keyboard."
+        }
+      ]
+    },
+    {
+      "element": "A list of services",
+      "elementId": "lists-sections",
+      "options": [
+        {
+          "kind": "adopt",
+          "name": "Row turns dark with an image",
+          "what": "Hover a row and it turns dark while its image appears.",
+          "from": "Hover turns the row dark and shows an image, lists-sections.md. Live: Kopp lists reel https://www.instagram.com/reel/DgdzEbsIdqC/ at 0:41 (United Careers)",
+          "demo": "A semantic list of 6 link rows, each a title and a number. On :hover and :focus-visible the row background goes to ink, text to bone, and a thumbnail slides in from the right over 220 ms. A tap state does the same on phones."
+        },
+        {
+          "kind": "adapt",
+          "name": "Rows widen sideways with big numbers",
+          "what": "Each row widens on hover to show an oversized number and a line.",
+          "from": "Rows expand sideways, oversized numbers ★, lists-sections.md. Live: Kopp lists reel https://www.instagram.com/reel/DgdzEbsIdqC/ at 0:21 (Vuban)",
+          "demo": "A flex row of 5 service panels; the hovered or focused panel gets flex-grow 4 and the others 1, transition 400 ms. Each panel has a huge number (01 to 05) that stays visible and a one-line description that fades in when expanded. One lime arrow on the open row."
+        },
+        {
+          "kind": "invent",
+          "name": "Diagonal entry with a trailing image",
+          "what": "Rows scale in on a diagonal and the image trails the cursor.",
+          "from": "Diagonal entry, rows scale in (0:13, Graal) fused with Image follows the cursor (0:54, Paris by Emily), lists-sections.md. Live: Kopp lists reel https://www.instagram.com/reel/DgdzEbsIdqC/",
+          "demo": "On scroll into view (IntersectionObserver) each row enters from translateX(-6vw) skewY(2deg) scale(0.95) to none with a 70 ms stagger. A single absolutely positioned image follows the pointer with a lerp (0.15) in requestAnimationFrame, only while a row is hovered; its src swaps per row."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem": "People don't get what it does",
+      "moves": [
+        "show the product working in the hero (live demo, real UI)",
+        "one gesture that teaches it",
+        "a scroll story that takes it apart",
+        "fewer words, one concrete example"
+      ],
+      "pages": [
+        "elements/hero.md",
+        "elements/onboarding.md",
+        "elements/scroll-and-pointer-effects.md"
+      ]
+    },
+    {
+      "problem": "It looks generic / AI-made",
+      "moves": [
+        "name a style and apply it everywhere",
+        "a 2 + 1 palette",
+        "a real typeface",
+        "one signature element (navigation, list or footer) done unusually",
+        "real imagery or a textured background instead of flat fills"
+      ],
+      "pages": [
+        "styles.md",
+        "checks.md",
+        "elements/lists-sections.md",
+        "elements/backgrounds.md"
+      ]
+    },
+    {
+      "problem": "It feels flat / grey",
+      "moves": [
+        "the third colour on what's pressed",
+        "a texture (grain, dither, paper, fluted glass)",
+        "light and depth (a photo with real light, blur layers)",
+        "motion on one element"
+      ],
+      "pages": [
+        "elements/backgrounds.md",
+        "checks.md"
+      ]
+    },
+    {
+      "problem": "It's too long / too much",
+      "moves": [
+        "index navigation",
+        "accordions with real content",
+        "a pinned story that replaces five sections",
+        "tabs or a segmented switch"
+      ],
+      "pages": [
+        "elements/lists-sections.md",
+        "elements/navigation-web.md",
+        "elements/toggles-segmented.md"
+      ]
+    },
+    {
+      "problem": "Nobody clicks the button",
+      "moves": [
+        "the third colour only on it",
+        "say what happens on the label",
+        "show state on the button",
+        "move it to the thumb",
+        "a sticky CTA that the footer absorbs"
+      ],
+      "pages": [
+        "elements/buttons-controls.md",
+        "elements/footer.md"
+      ]
+    },
+    {
+      "problem": "The app feels cheap",
+      "moves": [
+        "native components first",
+        "haptics on state changes",
+        "springs instead of fades",
+        "shared-element transitions",
+        "press feedback everywhere"
+      ],
+      "pages": [
+        "mobile.md",
+        "elements/transitions.md",
+        "elements/buttons-controls.md"
+      ]
+    },
+    {
+      "problem": "Things jump / teleport",
+      "moves": [
+        "shared element or morph",
+        "sheets that push",
+        "skeletons in the final layout"
+      ],
+      "pages": [
+        "elements/transitions.md",
+        "elements/states-empty-404-loaders.md"
+      ]
+    },
+    {
+      "problem": "Waiting feels long",
+      "moves": [
+        "optimistic result",
+        "skeletons",
+        "a progress that can't go back",
+        "something to look at (a live preview)"
+      ],
+      "pages": [
+        "elements/states-empty-404-loaders.md",
+        "elements/buttons-controls.md"
+      ]
+    },
+    {
+      "problem": "Our numbers don't impress",
+      "moves": [
+        "delta against a baseline",
+        "rolling digits",
+        "a sparkline",
+        "one big number per screen"
+      ],
+      "pages": [
+        "elements/numbers-data.md"
+      ]
+    },
+    {
+      "problem": "We need a memorable moment",
+      "moves": [
+        "one signature: a morphing navigation",
+        "an unusual list",
+        "a footer reveal",
+        "a 3D carousel",
+        "a liquid-metal logo",
+        "a background with a job"
+      ],
+      "pages": [
+        "elements/README.md",
+        "references/index.md"
+      ]
+    },
+    {
+      "problem": "Dead ends (404, empty, error)",
+      "moves": [
+        "a game made of the page",
+        "one sentence + the action that fixes it",
+        "the error in place with the fix"
+      ],
+      "pages": [
+        "elements/states-empty-404-loaders.md"
+      ]
+    }
+  ],
+  "craft": [
+    {
+      "name": "2 + 1",
+      "rule": "Two colours do 90 %; one surprising colour gets 10 %, only on what you want pressed.",
+      "toy": "Two palette swatches fill a mock screen. Drag the third swatch onto one element (a button, a number or a link) and it takes the colour; dropping it on a second element springs it back with a small shake. A meter reads 90 / 10."
+    },
+    {
+      "name": "Nested corners",
+      "rule": "Inner radius = outer radius minus the gap; near zero, keep 2 to 4.",
+      "toy": "A slider sets the gap between an outer card and an inner card while a live formula (inner = outer - gap) updates and the inner radius follows. A toggle shows the wrong version (same radius on both) so the visitor sees the pinch. Floors at a 2 to 4 radius."
+    },
+    {
+      "name": "Spacing ruler",
+      "rule": "One scale: 4, 8, 12, 16, 24, 32 (48, 64 for sections); at most three gap sizes per screen; snap to 8.",
+      "toy": "A ruler beside a small card stack. Drag a gap handle; it snaps to 4, 8, 12, 16, 24 or 32 and the value prints. A counter turns red when a screen uses more than three distinct gap sizes."
+    },
+    {
+      "name": "Press",
+      "rule": "Shrink on press; start at 95 % with a fade, never from zero.",
+      "toy": "Two buttons that open a card. Left: card scales from 0 (the wrong way). Right: card enters from 95 % with a fade. Pressing either button shows the button shrinking. A replay button runs both again side by side."
+    },
+    {
+      "name": "Shake",
+      "rule": "Shake on error; draw the check on success.",
+      "toy": "A code field. Type a wrong code and it shakes horizontally with a short haptic-style bounce and an in-place message with the fix; type the right code and an SVG tick draws itself with stroke-dashoffset."
+    },
+    {
+      "name": "Tick",
+      "rule": "Roll numbers; digits never jump.",
+      "toy": "A counter with plus and minus. Each digit is a vertical strip that rolls to its new value with tabular figures; holding plus runs a steady count, and a toggle swaps to the jumping (wrong) version for comparison."
+    }
+  ],
+  "flow": [
+    {
+      "n": 1,
+      "name": "Idea and structure",
+      "who": "atlas",
+      "line": "List the sections or screens, one line each. Approve before any UI.",
+      "act": "A page outline draws itself line by line as a wireframe of sections, each with a one-line note; a tick lands on it at approval."
+    },
+    {
+      "n": 2,
+      "name": "Style and palette",
+      "who": "owner picks",
+      "line": "Three named styles, each with a 2 + 1 palette and type pairing.",
+      "act": "Three style cards with swatches and a type pairing snap in; the picked one grows and sets the page tokens."
+    },
+    {
+      "n": 3,
+      "name": "Plain working build",
+      "who": "atlas",
+      "line": "Real content, working controls, the picked tokens. No effects yet.",
+      "act": "A plain grey landing page appears with real copy and working controls, no motion."
+    },
+    {
+      "n": 4,
+      "name": "Element pass",
+      "who": "owner picks",
+      "line": "Two or three running options per element, from at least two sources.",
+      "act": "Three variants of one element (the nav) run side by side; the owner picks one and the other two fall away."
+    },
+    {
+      "n": 5,
+      "name": "Check",
+      "who": "Impeccable/Emil/Expo",
+      "line": "One bounded round: audit and polish, Emil's review, craft checks.",
+      "act": "A checklist (audit, polish, Emil review, checks.md) draws its ticks one by one, then stops. No score appears."
+    }
+  ],
+  "skills": [
+    {
+      "id": "taste-atlas",
+      "name": "Taste Atlas",
+      "does": "What exists, where it lives and what the owner liked",
+      "edge": "routes craft and checks outward",
+      "wins": false
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "does": "Product context, the craft floor, and critique, audit, polish commands",
+      "edge": "gets style and palette; its scores inform",
+      "wins": false
+    },
+    {
+      "id": "emil",
+      "name": "Emil Kowalski (emil-design-eng)",
+      "does": "Web motion and press feel: easing, origin, timing, transitions vs keyframes",
+      "edge": "motion review after the pick",
+      "wins": false
+    },
+    {
+      "id": "apple-design",
+      "name": "apple-design",
+      "does": "Gestures, springs, interruptible motion, materials, on the web",
+      "edge": "gestures and materials on the web",
+      "wins": false
+    },
+    {
+      "id": "frontend-design",
+      "name": "frontend-design",
+      "does": "Committing to a bold direction and type at step 2",
+      "edge": "bold direction and type, step 2",
+      "wins": false
+    },
+    {
+      "id": "expo",
+      "name": "Expo skills",
+      "does": "Everything \"how\" on mobile",
+      "edge": "the how on mobile, native first",
+      "wins": false
+    },
+    {
+      "id": "project",
+      "name": "The project's own design skill",
+      "does": "Brand, the owner's taste, project rules. It always wins.",
+      "edge": "it overrides the atlas",
+      "wins": true
+    }
+  ],
+  "precedence": [
+    "project skill and owner marks",
+    "platform conventions (Apple HIG, Material, iOS 26 Liquid Glass)",
+    "the atlas"
+  ],
+  "refs": [
+    {
+      "title": "Igloo Inc: dust hologram landing",
+      "url": "https://www.igloo.inc/",
+      "by": "Abeto (dev) with Bureaux (design)",
+      "why": "One cold material carries the page; the cursor blows the 3D scene into dust.",
+      "elements": [
+        "hero",
+        "states-empty-404-loaders"
+      ],
+      "technique": "three.js scene, GPU fluid pushes particles, scroll cuts camera",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Mecha Corporation: isometric robot street",
+      "url": "https://mechacorp.ai/",
+      "by": "unknown (not credited on the page)",
+      "why": "A fixed isometric night street where the 3D objects are the interface.",
+      "elements": [
+        "navigation-web",
+        "hero"
+      ],
+      "technique": "Orthographic camera, raycast hover draws labels, type matches iso angle",
+      "builtWithClaude": false
+    },
+    {
+      "title": "6G Studio: free-fall avatar and helix of work",
+      "url": "https://6g-studio.com/",
+      "by": "Evan Fasquelle (direction) for 6G Studio; code by Claude Code",
+      "why": "A 3D avatar falls while client work orbits him in a helix.",
+      "elements": [
+        "hero",
+        "cards-galleries"
+      ],
+      "technique": "glTF avatar, card planes on a helix, scroll-driven rotation",
+      "builtWithClaude": true
+    },
+    {
+      "title": "Why Zero: draw a zero to begin",
+      "url": "https://why.zero.university/",
+      "by": "BUNQ LABS for Zero University",
+      "why": "The entry is a gesture: draw a zero while a ring shows your progress.",
+      "elements": [
+        "onboarding",
+        "cursor-pointer",
+        "steps-how-it-works"
+      ],
+      "technique": "Closed-loop stroke test, ring progress, frost shader on success",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Outpace Studios: work on a curved wall",
+      "url": "https://outpacestudios.com/",
+      "by": "Outpace Studios",
+      "why": "The whole case-study index is one ribbon of cards bent around you.",
+      "elements": [
+        "cards-galleries"
+      ],
+      "technique": "Cards on an arc in perspective, scroll lerps offset",
+      "builtWithClaude": false
+    },
+    {
+      "title": "ERA Residence: editorial real-estate story",
+      "url": "https://www.era-residence.com/",
+      "by": "The First The Last",
+      "why": "Opens through an arch that widens to the full render; type set like a magazine.",
+      "elements": [
+        "scroll-and-pointer-effects",
+        "hero"
+      ],
+      "technique": "Clip-path arch scaled by scroll, text on a circular path",
+      "builtWithClaude": false
+    },
+    {
+      "title": "The Line: wordmark as the stage",
+      "url": "https://thelinestudio.com/",
+      "by": "The Line (animation studio, London)",
+      "why": "A screen-wide stencil wordmark sits in front of film footage as a hero layer.",
+      "elements": [
+        "hero",
+        "logos-brand-marks",
+        "type-motion"
+      ],
+      "technique": "Full-bleed video, giant SVG wordmark, scroll-scrubbed card settle",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Oryzo AI: a cork coaster sold like a launch",
+      "url": "https://oryzo.ai/",
+      "by": "Lusion",
+      "why": "A parody product shot like a flagship launch; scroll turns the coaster.",
+      "elements": [
+        "hero",
+        "scroll-and-pointer-effects"
+      ],
+      "technique": "Pinned sections, scroll drives rotation and camera, GSAP timelines",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Immersive Garden: plaster relief home",
+      "url": "https://immersive-g.com/",
+      "by": "Immersive Garden",
+      "why": "A plaster bas-relief background whose depth comes from light following the mouse.",
+      "elements": [
+        "backgrounds",
+        "cursor-pointer"
+      ],
+      "technique": "Height or normal-mapped plane lit by a pointer-following light",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Apple AirPods Pro 3 page",
+      "url": "https://www.apple.com/airpods-pro/",
+      "by": "Apple",
+      "why": "A recurring iridescent ring shows the feature; every number gets its own calm moment.",
+      "elements": [
+        "scroll-and-pointer-effects",
+        "numbers-data",
+        "steps-how-it-works"
+      ],
+      "technique": "Pinned scroll-scrubbed video, large type revealed per chapter",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Apple iMac: seven colours, one product",
+      "url": "https://www.apple.com/imac/",
+      "by": "Apple",
+      "why": "A colour picker retints the product and its whole world.",
+      "elements": [
+        "toggles-segmented",
+        "backgrounds"
+      ],
+      "technique": "Variant picker sets CSS custom properties, swaps colour-matched images",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Apple Liquid Glass (iOS 26 onward)",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+      "by": "Apple Human Interface Design",
+      "why": "The owner's benchmark: glass lives only on the controls layer, floating over content.",
+      "elements": [
+        "tab-bar",
+        "buttons-controls",
+        "sheets-modals"
+      ],
+      "technique": "System components adopt it; custom views use glassEffect()",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Family (iOS wallet): fly, don't teleport",
+      "url": "https://benji.org/family-values",
+      "by": "Benji Taylor and the Family team (Avara)",
+      "why": "Controls that explain themselves: Continue morphs into Confirm, a pending spinner travels to the tab bar.",
+      "elements": [
+        "transitions",
+        "buttons-controls",
+        "forms-inputs"
+      ],
+      "technique": "Shared-element transitions, text morph, spring-driven trays",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Flighty: flight state you read at a glance",
+      "url": "https://flighty.com/",
+      "by": "Flighty (Ryan Jones and team)",
+      "why": "Every card says what is happening now, with the new time beside the old.",
+      "elements": [
+        "numbers-data",
+        "states-empty-404-loaders",
+        "forms-inputs"
+      ],
+      "technique": "State machine per item, plain labels, ActivityKit Live Activity",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Vaul: a drawer that behaves like iOS",
+      "url": "https://vaul.emilkowal.ski/",
+      "by": "Emil Kowalski",
+      "why": "The web's closest match to an iOS sheet: follows your finger, dismisses on velocity.",
+      "elements": [
+        "sheets-modals"
+      ],
+      "technique": "Drag maps to translateY, release velocity decides snap or dismiss",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Apple Music: time-synced lyrics",
+      "url": "https://www.apple.com/apple-music/",
+      "by": "Apple",
+      "why": "Lyrics scroll on their own beat; the current line is large, others blur.",
+      "elements": [
+        "type-motion"
+      ],
+      "technique": "Timed words, distance-based blur and opacity, auto-scroll",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Daylight: a page lit by sunlight",
+      "url": "https://daylightcomputer.com/",
+      "by": "Daylight Computer Co.",
+      "why": "Dappled leaf shadows move slowly, so the promise is felt before it is read.",
+      "elements": [
+        "backgrounds"
+      ],
+      "technique": "Blurred SVG leaf shapes as a slow multiply overlay",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Pear: a classical-painting world for an SEO agency",
+      "url": "https://pear.no/",
+      "by": "Kryntix Studio (per the studio's reel) for Pear, Oslo",
+      "why": "A dry SEO offer told as a Renaissance painting; curtain and clouds are the transitions.",
+      "elements": [
+        "backgrounds",
+        "hero"
+      ],
+      "technique": "Generated painterly footage scrubbed by scroll position",
+      "builtWithClaude": true
+    },
+    {
+      "title": "Meridian Calibre 01: a watch taken apart by the scroll",
+      "url": "https://meridian-mu-brown.vercel.app/",
+      "by": "TayqQ (fictional brand, portfolio piece)",
+      "why": "Scroll explodes a gold watch into labelled parts, then reassembles it.",
+      "elements": [
+        "scroll-and-pointer-effects",
+        "steps-how-it-works"
+      ],
+      "technique": "One three.js canvas, ScrollTrigger moves named meshes",
+      "builtWithClaude": true
+    },
+    {
+      "title": "Getty: Tracing Art, a painting's life on a timeline",
+      "url": "https://www.getty.edu/tracingart/",
+      "by": "Resn for the Getty Research Institute",
+      "why": "A painting is pulled forward while a year scrubber moves along its timeline.",
+      "elements": [
+        "scroll-and-pointer-effects",
+        "steps-how-it-works"
+      ],
+      "technique": "Floating planes at depths, scroll maps to timeline index",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Ponpon Mania: an interactive comic as a homepage",
+      "url": "https://ponpon-mania.com/",
+      "by": "Patrick Heng",
+      "why": "A fully illustrated world in one flat style that breathes and parallaxes in layers.",
+      "elements": [
+        "hero"
+      ],
+      "technique": "Layered illustration with depth parallax and idle motion",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Anime.js: a mechanical engine as the homepage",
+      "url": "https://animejs.com/",
+      "by": "Julian Garnier",
+      "why": "The library sells itself by animating an engine beside the editor that drives it.",
+      "elements": [
+        "hero",
+        "scroll-and-pointer-effects"
+      ],
+      "technique": "Scroll-synced timelines, SVG leader labels, stroke-dasharray gauges",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Terminal Industries: a movie-trailer homepage for yard software",
+      "url": "https://terminal-industries.com/",
+      "by": "REJOUICE",
+      "why": "Logistics B2B shot like a film; a calculator updates live as you move sliders.",
+      "elements": [
+        "hero"
+      ],
+      "technique": "Graded video hero, SVG annotation boxes, live calculator",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Active Theory: glass spine, projects in orbit",
+      "url": "https://activetheory.net/",
+      "by": "Active Theory",
+      "why": "A glass ribbon with real lensing runs down a forest while the work spirals around it.",
+      "elements": [
+        "hero"
+      ],
+      "technique": "Refraction shader on a ribbon mesh, scroll-driven camera path",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Phantom: an infinite wall of work you drag",
+      "url": "https://phantom.land/",
+      "by": "Phantom",
+      "why": "The homepage is an endless grid of tiles you drag with inertia.",
+      "elements": [
+        "cards-galleries"
+      ],
+      "technique": "Modulo-wrapping grid, drag plus wheel velocity with friction, WebGL planes",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Bruno Simon: drive a toy car through the portfolio",
+      "url": "https://bruno-simon.com/",
+      "by": "Bruno Simon",
+      "why": "You drive a toy car through a diorama; the projects are places in it.",
+      "elements": [
+        "hero",
+        "states-empty-404-loaders"
+      ],
+      "technique": "three.js baked lighting, simple vehicle physics, zone-triggered panels",
+      "builtWithClaude": false
+    },
+    {
+      "title": "visionOS: glass windows in your room",
+      "url": "https://www.apple.com/apple-vision-pro/",
+      "by": "Apple",
+      "why": "The origin of Liquid Glass: app windows are glass panes floating in your room.",
+      "elements": [
+        "sheets-modals"
+      ],
+      "technique": "Glass samples the environment; web: backdrop-filter plus edge highlight",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Shopify Editions Winter '26: The Renaissance Edition",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "by": "Shopify Design",
+      "why": "A 150-plus-feature release turned into a Renaissance gallery of masked portraits.",
+      "elements": [
+        "backgrounds",
+        "type-motion"
+      ],
+      "technique": "Art-directed collage, giant display type, scroll-driven torn-paper masks",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Ridgeline: real terrain, built by Claude through the Webflow MCP",
+      "url": "https://topography.webflow.io/",
+      "by": "Filip Zrnzevic (personal project)",
+      "why": "A strict editorial system: one orange accent, built by Claude through the Webflow MCP.",
+      "elements": [
+        "backgrounds",
+        "numbers-data"
+      ],
+      "technique": "SRTM heightmap, contour-line fragment shader, scroll-driven camera",
+      "builtWithClaude": true
+    },
+    {
+      "title": "Things 3: the Magic Plus button",
+      "url": "https://culturedcode.com/things/",
+      "by": "Cultured Code",
+      "why": "A draggable plus button opens a gap exactly where the new to-do will land.",
+      "elements": [
+        "buttons-controls"
+      ],
+      "technique": "Drag proxy, list items spring apart, shared-element expand, haptics",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Dynamic Island and Live Activities",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+      "by": "Apple",
+      "why": "The OS answer to showing state without opening anything: one shape morphing.",
+      "elements": [
+        "states-empty-404-loaders",
+        "buttons-controls"
+      ],
+      "technique": "ActivityKit Live Activity with compact, minimal, expanded presentations",
+      "builtWithClaude": false
+    },
+    {
+      "title": "Sunseto: keep today's sun for tonight (Meng To, Claude-built)",
+      "url": "https://sunset.mengto.here.now/",
+      "by": "Meng To (fictional brand, demo for a tutorial)",
+      "why": "A solar offer told through light: the time of day is the product promise.",
+      "elements": [
+        "onboarding",
+        "backgrounds"
+      ],
+      "technique": "three.js baked lighting, scroll drives camera and light intensity",
+      "builtWithClaude": true
+    }
+  ],
+  "session": [
+    {
+      "who": "user",
+      "text": "make this landing page feel less AI-made"
+    },
+    {
+      "who": "tool",
+      "text": "read skills/taste-atlas/SKILL.md  (route: \"feels AI-made\")"
+    },
+    {
+      "who": "tool",
+      "text": "run impeccable critique"
+    },
+    {
+      "who": "agent",
+      "text": "Top 3 reasons it reads as AI-made:"
+    },
+    {
+      "who": "agent",
+      "text": "1. Purple gradient behind a centred hero. The default."
+    },
+    {
+      "who": "agent",
+      "text": "2. An eyebrow label above every heading."
+    },
+    {
+      "who": "agent",
+      "text": "3. Three identical feature cards. The count is the only decision."
+    },
+    {
+      "who": "tool",
+      "text": "read problems.md  (\"It looks generic / AI-made\")"
+    },
+    {
+      "who": "tool",
+      "text": "read styles.md, elements/hero.md, elements/lists-sections.md"
+    },
+    {
+      "who": "agent",
+      "text": "Style: Swiss Style. 2 + 1: black, white, one signal red. Three options, three kinds:"
+    },
+    {
+      "who": "agent",
+      "text": "A  adopt   Minimal hero reveal. elements/hero.md. Live: reel DggL9gwqxbW at 0:15"
+    },
+    {
+      "who": "agent",
+      "text": "B  adapt   Wordmark as the stage. Live: thelinestudio.com"
+    },
+    {
+      "who": "agent",
+      "text": "C  invent  Rows widen sideways, features as numbers. Live: reel DgdzEbsIdqC at 0:21"
+    },
+    {
+      "who": "agent",
+      "text": "Differ in kind. Nothing removed without a replacement. Pick one."
+    },
+    {
+      "who": "user",
+      "text": "B"
+    },
+    {
+      "who": "agent",
+      "text": "building B plain first. effects after you say so."
+    }
+  ]
+}

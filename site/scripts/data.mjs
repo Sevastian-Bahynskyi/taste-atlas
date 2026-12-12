@@ -1,0 +1,84 @@
+// Pulls the atlas content into src/data/atlas.json and copies the shader recipes into src/shaders/.
+// The site shows the atlas as it is; edit the atlas, then run `npm run data`.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..");
+const atlasRepo = process.env.ATLAS ?? join(homedir(), "Developer/personal/effects-atlas");
+const skill = join(atlasRepo, "skills/taste-atlas");
+const read = (p) => readFileSync(join(skill, p), "utf8");
+
+const strip = (s) => s.replace(/\*\*/g, "").replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+
+// Elements: order from the index, ways from each page's tables (or bullets).
+const index = read("elements/README.md");
+const files = [...index.matchAll(/\]\(([a-z0-9-]+\.md)\)/g)].map((m) => m[1]).filter((f, i, a) => a.indexOf(f) === i);
+const elements = files.map((f) => {
+  const src = read(`elements/${f}`).split("<!-- refs:start")[0];
+  const lines = src.split("\n");
+  const title = lines[0].replace(/^#\s*/, "").replace(/\s*\((web|mobile)\)/, "").trim();
+  const job = strip((src.match(/\*\*Job:\*\*\s*(.+)/) ?? [, ""])[1]);
+  const twoPlusOne = strip((src.match(/\*\*2 \+ 1 here:\*\*\s*(.+)/) ?? [, ""])[1]);
+  const reels = [...src.matchAll(/https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/?/g)].map((m) => m[0]);
+  const ways = [];
+  for (const l of lines) {
+    const cells = l.match(/^\|(.+)\|\s*$/)?.[1].split("|").map((c) => c.trim());
+    if (!cells || /^[-: ]+$/.test(cells[0]) || /^(Way|Element|Problem)$/i.test(cells[0])) continue;
+    const name = strip(cells[0]);
+    if (!name) continue;
+    const [head, ...rest] = name.replace(/\s*★/, "").split(/:\s/);
+    ways.push({ name: head.replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: rest.join(": "), star: name.includes("★"), seen: strip(cells[1] ?? "") });
+  }
+  if (!ways.length) {
+    for (const l of lines) if (/^- /.test(l)) {
+      const name = strip(l.slice(2)).split(/[:—–]\s/)[0];
+      ways.push({ name: name.replace(/\s*★/, "").replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: "", star: l.includes("★"), seen: "" });
+    }
+  }
+  return { id: f.replace(".md", ""), title, job, twoPlusOne, reels, ways };
+});
+
+// Styles.
+const styles = JSON.parse(readFileSync(join(atlasRepo, "data/styles.json"), "utf8")).map((s) => ({
+  name: s.name, family: s.family, marks: s.marks, words: s.prompt_words, fits: s.fits, avoid: s.avoid,
+  web: s.web_build, slop: s.slop_risk, examples: (s.examples ?? []).filter((e) => /ok/.test(e.check ?? "ok")).map((e) => ({ title: e.title, url: e.url })),
+}));
+
+// References.
+const refs = JSON.parse(readFileSync(join(atlasRepo, "data/refs.json"), "utf8")).map((r) => ({
+  id: r.id, title: r.title, url: r.url, by: r.by, why: r.why_good, technique: r.technique, elements: r.elements ?? [],
+}));
+
+// Effects from the catalog, with the shader each one uses and the owner's ✗.
+const catalog = read("techniques/catalog.md");
+const effects = [];
+let family = "";
+for (const l of catalog.split("\n")) {
+  const h = l.match(/^## (.+)/); if (h) { family = h[1].trim(); continue; }
+  const m = l.match(/^\| (✗ )?\*\*(.+?)\*\*<br>(.+?) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \|/);
+  if (!m) continue;
+  const shader = (m[7].match(/shader `([a-z0-9-]+)\.frag`/) ?? [])[1] ?? null;
+  effects.push({ name: m[2], rejected: !!m[1], what: strip(m[3]), feeling: strip(m[4]), fits: strip(m[5]), family, shader });
+}
+
+// Shaders: copy every recipe so the build has no outside paths.
+const shaderSrc = join(skill, "techniques/recipes/shaders");
+const shaderOut = join(root, "src/shaders");
+mkdirSync(shaderOut, { recursive: true });
+const shaders = readdirSync(shaderSrc).filter((f) => f.endsWith(".frag") || f.endsWith(".glsl"));
+for (const f of shaders) copyFileSync(join(shaderSrc, f), join(shaderOut, f));
+
+const ways = elements.reduce((n, e) => n + e.ways.length, 0);
+const stats = {
+  elements: elements.length, ways, stars: elements.reduce((n, e) => n + e.ways.filter((w) => w.star).length, 0),
+  styles: styles.length, families: new Set(styles.map((s) => s.family)).size, refs: refs.length,
+  shaders: shaders.filter((f) => f.endsWith(".frag")).length, effects: effects.length,
+};
+
+mkdirSync(join(root, "src/data"), { recursive: true });
+writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, elements, styles, refs, effects }, null, 1));
+console.log("atlas.json:", JSON.stringify(stats));
+if (!existsSync(join(root, "src/shaders/_common.glsl"))) throw new Error("missing _common.glsl");

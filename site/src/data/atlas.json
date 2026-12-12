@@ -1,0 +1,4671 @@
+{
+ "stats": {
+  "elements": 20,
+  "ways": 174,
+  "stars": 62,
+  "styles": 71,
+  "families": 10,
+  "refs": 39,
+  "shaders": 42,
+  "effects": 69
+ },
+ "elements": [
+  {
+   "id": "navigation-web",
+   "title": "Navigation",
+   "job": "show where you are and get you anywhere in one or two moves, then get out of the way of the content.",
+   "twoPlusOne": "the third colour on the one call to action inside the open menu (Contact, Book, Start), never on every link.",
+   "reels": [
+    "https://www.instagram.com/reel/DgbTe9aIbU8/"
+   ],
+   "ways": [
+    {
+     "name": "Morphing menu",
+     "desc": "",
+     "star": true,
+     "seen": "The menu button grows into the panel; images change as you hover or click links"
+    },
+    {
+     "name": "Top morph",
+     "desc": "",
+     "star": true,
+     "seen": "A bar pinned at the top stretches into the menu with a small bounce"
+    },
+    {
+     "name": "Minimal top morph",
+     "desc": "",
+     "star": true,
+     "seen": "A small pill stretches into the full menu"
+    },
+    {
+     "name": "Bottom morph",
+     "desc": "",
+     "star": true,
+     "seen": "A bar at the bottom of the page grows up into the menu; thumb-friendly on phones"
+    },
+    {
+     "name": "Layered drawer",
+     "desc": "",
+     "star": false,
+     "seen": "Coloured layers fall one after another, then the links"
+    },
+    {
+     "name": "Push drawer",
+     "desc": "",
+     "star": false,
+     "seen": "The menu slides in from the side and pushes the page over, as if it lived underneath"
+    },
+    {
+     "name": "Push-down drawer",
+     "desc": "",
+     "star": true,
+     "seen": "The whole page slides down and reveals the links under it"
+    },
+    {
+     "name": "Diagonal full screen",
+     "desc": "",
+     "star": true,
+     "seen": "The page moves away diagonally; the menu comes in on the diagonal"
+    },
+    {
+     "name": "Page drop",
+     "desc": "",
+     "star": false,
+     "seen": "The page drops and the other pages appear stacked above it, like cards"
+    },
+    {
+     "name": "Serif side drawer",
+     "desc": "",
+     "star": false,
+     "seen": "A drawer grows from the button; links set in a large serif"
+    },
+    {
+     "name": "Hide on scroll down, show on scroll up",
+     "desc": "",
+     "star": false,
+     "seen": "Classic, quiet; good default for long reading pages"
+    },
+    {
+     "name": "Index as navigation",
+     "desc": "",
+     "star": false,
+     "seen": "The home page *is* the list of pages/projects (rows, hover previews)"
+    }
+   ]
+  },
+  {
+   "id": "tab-bar",
+   "title": "Tab bar and app navigation",
+   "job": "move between the app's 3–5 main places with one thumb, and always show where you are.",
+   "twoPlusOne": "keep the system tint on the selected tab; the third colour belongs to the screen's main action, not the bar.",
+   "reels": [
+    "https://www.instagram.com/reel/Dgtu1cRyLXi/"
+   ],
+   "ways": [
+    {
+     "name": "Native tabs",
+     "desc": "",
+     "star": false,
+     "seen": "iOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab)"
+    },
+    {
+     "name": "Shrinks on scroll",
+     "desc": "",
+     "star": true,
+     "seen": "Bar collapses to icons or a pill while reading, comes back on scroll up"
+    },
+    {
+     "name": "Floating pill",
+     "desc": "",
+     "star": true,
+     "seen": "A detached rounded bar above the content"
+    },
+    {
+     "name": "Grows into a menu",
+     "desc": "",
+     "star": true,
+     "seen": "The bar expands upward into a sheet of more destinations"
+    },
+    {
+     "name": "Swipe between tabs",
+     "desc": "",
+     "star": true,
+     "seen": "Pager: tabs follow the finger, indicator slides"
+    },
+    {
+     "name": "Animated tab icons",
+     "desc": "",
+     "star": false,
+     "seen": "Icon plays a short state change when selected"
+    },
+    {
+     "name": "Search at the bottom",
+     "desc": "",
+     "star": true,
+     "seen": "Search field sits by the thumb, rises with the keyboard"
+    },
+    {
+     "name": "Side drawer pushes screen",
+     "desc": "",
+     "star": false,
+     "seen": "Drawer slides the whole screen over"
+    },
+    {
+     "name": "Hold a tab for shortcuts",
+     "desc": "",
+     "star": true,
+     "seen": "Long-press opens quick actions (like a context menu)"
+    },
+    {
+     "name": "Big title collapses",
+     "desc": "",
+     "star": true,
+     "seen": "Large title shrinks into the nav bar on scroll"
+    },
+    {
+     "name": "Swipe back anywhere",
+     "desc": "",
+     "star": true,
+     "seen": "Full-screen back gesture, not only the edge"
+    }
+   ]
+  },
+  {
+   "id": "buttons-controls",
+   "title": "Buttons and controls",
+   "job": "say what will happen, react the instant you touch it, and show what it is doing, did, or why it can't.",
+   "twoPlusOne": "the third colour on the primary action only; secondary buttons stay in the two main colours.",
+   "reels": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/",
+    "https://www.instagram.com/reel/Dgi0rGOIn31/"
+   ],
+   "ways": [
+    {
+     "name": "Spinner, then check",
+     "desc": "",
+     "star": true,
+     "seen": "The label becomes a spinner, then a drawn tick, then the label returns"
+    },
+    {
+     "name": "Hold to confirm",
+     "desc": "",
+     "star": true,
+     "seen": "Fills while held; release early cancels (destructive or paid actions)"
+    },
+    {
+     "name": "Slide to confirm",
+     "desc": "",
+     "star": true,
+     "seen": "A thumb you drag to the end"
+    },
+    {
+     "name": "Shake on wrong input",
+     "desc": "",
+     "star": true,
+     "seen": "A short horizontal shake + haptic"
+    },
+    {
+     "name": "Heart pops with a buzz",
+     "desc": "",
+     "star": false,
+     "seen": "Scale pop + particles + light haptic"
+    },
+    {
+     "name": "Grows into the next screen",
+     "desc": "",
+     "star": true,
+     "seen": "The button expands into the screen it opens (shared element)"
+    },
+    {
+     "name": "\"Copied\" for a second",
+     "desc": "",
+     "star": true,
+     "seen": "Label swaps, then returns"
+    },
+    {
+     "name": "Disabled says why",
+     "desc": "",
+     "star": true,
+     "seen": "Tapping a grey button explains what's missing"
+    },
+    {
+     "name": "Plus opens three actions",
+     "desc": "",
+     "star": true,
+     "seen": "FAB fans out into actions"
+    },
+    {
+     "name": "Switch with a bounce",
+     "desc": "",
+     "star": false,
+     "seen": "Thumb overshoots slightly"
+    },
+    {
+     "name": "Liquid glass",
+     "desc": "",
+     "star": true,
+     "seen": "System glass button (iOS 26)"
+    },
+    {
+     "name": "Liquid arrow",
+     "desc": "",
+     "star": true,
+     "seen": "0:06"
+    },
+    {
+     "name": "Bouncy · Fast forward · Side swap · Arrow shift",
+     "desc": "",
+     "star": false,
+     "seen": "0:07–0:12"
+    },
+    {
+     "name": "Pixel dissolve · Arrow reveal · Viewfinder (corner brackets) · Duck · Rollover",
+     "desc": "",
+     "star": true,
+     "seen": "0:14–0:21"
+    },
+    {
+     "name": "Liquid glass",
+     "desc": "",
+     "star": true,
+     "seen": "0:22"
+    }
+   ]
+  },
+  {
+   "id": "toggles-segmented",
+   "title": "Toggles, segmented controls and pickers",
+   "job": "switch between a few options and show the current one at a glance (monthly/yearly, list/grid, a colourway).",
+   "twoPlusOne": "the third colour on the recommended plan's button, not on the toggle.",
+   "reels": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   ],
+   "ways": [
+    {
+     "name": "Sliding pill",
+     "desc": "",
+     "star": false,
+     "seen": "One highlight slides under the active option"
+    },
+    {
+     "name": "Rolling value",
+     "desc": "",
+     "star": false,
+     "seen": "The price or number rolls to the new value when you switch"
+    },
+    {
+     "name": "Morphing card",
+     "desc": "",
+     "star": false,
+     "seen": "The whole card retints or resizes with the choice"
+    },
+    {
+     "name": "Colourway picker",
+     "desc": "",
+     "star": false,
+     "seen": "Each swatch restages the product in its own world"
+    },
+    {
+     "name": "Native segmented / switch",
+     "desc": "",
+     "star": false,
+     "seen": "System control, free accessibility and haptics"
+    },
+    {
+     "name": "Switch with a bounce",
+     "desc": "",
+     "star": false,
+     "seen": "The thumb overshoots slightly"
+    }
+   ]
+  },
+  {
+   "id": "forms-inputs",
+   "title": "Forms and inputs",
+   "job": "get correct input with the least effort and no surprises; checkout, sign-up, settings.",
+   "twoPlusOne": "the third colour goes on the submit or pay button only.",
+   "reels": [
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   ],
+   "ways": [
+    {
+     "name": "One-page checkout with wallet first",
+     "desc": "",
+     "star": false,
+     "seen": "Apple Pay / Google Pay on top, the card form below, address autocomplete"
+    },
+    {
+     "name": "Steps as trays",
+     "desc": "",
+     "star": false,
+     "seen": "Each step slides up as its own small sheet; \"Continue\" morphs into \"Confirm\""
+    },
+    {
+     "name": "Pay button that explains its state",
+     "desc": "",
+     "star": true,
+     "seen": "Spinner, then a drawn tick; disabled says what's missing"
+    },
+    {
+     "name": "Hold or slide to confirm",
+     "desc": "",
+     "star": true,
+     "seen": "For payment or delete only"
+    },
+    {
+     "name": "Shake on a wrong code",
+     "desc": "",
+     "star": true,
+     "seen": "Short shake + error haptic, the field keeps its value"
+    },
+    {
+     "name": "One question per screen",
+     "desc": "",
+     "star": false,
+     "seen": "Typeform-style, progress always visible"
+    },
+    {
+     "name": "Inline validation after blur",
+     "desc": "",
+     "star": false,
+     "seen": "Errors in place with the fix, never on every key"
+    }
+   ]
+  },
+  {
+   "id": "hero",
+   "title": "Hero (first screen)",
+   "job": "say what this is and why it matters in one look, and set the page's one signature.",
+   "twoPlusOne": "the third colour on the hero's one button or one highlighted word, nowhere else on the first screen.",
+   "reels": [
+    "https://www.instagram.com/reel/DggL9gwqxbW/",
+    "https://www.instagram.com/reel/DgqhvlxoEa1/"
+   ],
+   "ways": [
+    {
+     "name": "Animated logo reveal",
+     "desc": "letters slide in, the logo lifts to reveal the site",
+     "star": false,
+     "seen": "0:05"
+    },
+    {
+     "name": "Minimal hero reveal",
+     "desc": "quick logo beat, a swipe, the hero fades in",
+     "star": true,
+     "seen": "0:15"
+    },
+    {
+     "name": "Bold typography reveal",
+     "desc": "logo fills, loader slides up, huge type",
+     "star": false,
+     "seen": "0:22"
+    },
+    {
+     "name": "Shrinking hero",
+     "desc": "the whole hero scales down as you scroll",
+     "star": false,
+     "seen": "0:28"
+    },
+    {
+     "name": "Expanding frame",
+     "desc": "a small frame grows into the full hero",
+     "star": false,
+     "seen": "0:33"
+    },
+    {
+     "name": "Video inside an abstract shape",
+     "desc": "",
+     "star": false,
+     "seen": "0:40"
+    },
+    {
+     "name": "Circular reveal + subtle text animation",
+     "desc": "",
+     "star": false,
+     "seen": "0:46"
+    }
+   ]
+  },
+  {
+   "id": "steps-how-it-works",
+   "title": "Steps and \"how it works\"",
+   "job": "explain a process in 3–5 steps so people understand it before they try it.",
+   "twoPlusOne": "the third colour marks the current step, or the step's one action.",
+   "reels": [
+    "https://www.instagram.com/reel/DgdzEbsIdqC/"
+   ],
+   "ways": [
+    {
+     "name": "Taken apart by the scroll",
+     "desc": "",
+     "star": false,
+     "seen": "The product (or the UI) separates into its parts as you scroll; each part gets one line"
+    },
+    {
+     "name": "Numbered rows that expand",
+     "desc": "",
+     "star": true,
+     "seen": "Oversized numbers; each row widens or unfolds as it enters"
+    },
+    {
+     "name": "A pinned demo that plays as you read",
+     "desc": "",
+     "star": false,
+     "seen": "The product UI stays pinned; each step changes what it shows"
+    },
+    {
+     "name": "Stacking cards with depth",
+     "desc": "",
+     "star": false,
+     "seen": "Each step slides over the last"
+    },
+    {
+     "name": "Sticky grid assemble",
+     "desc": "",
+     "star": false,
+     "seen": "The steps assemble into one picture"
+    },
+    {
+     "name": "A gesture that teaches it",
+     "desc": "",
+     "star": false,
+     "seen": "Do the first step yourself (draw, drag, tap)"
+    },
+    {
+     "name": "A timeline",
+     "desc": "",
+     "star": false,
+     "seen": "Steps on a line with real times or dates"
+    }
+   ]
+  },
+  {
+   "id": "lists-sections",
+   "title": "Lists of services, projects, features",
+   "job": "let people scan many items quickly and open the one they want; it's where most templates look identical.",
+   "twoPlusOne": "the third colour on the hovered or open row, or on its arrow.",
+   "reels": [
+    "https://www.instagram.com/reel/DgdzEbsIdqC/"
+   ],
+   "ways": [
+    {
+     "name": "Rows unfold on scroll",
+     "desc": "",
+     "star": true,
+     "seen": "Graphic Hunters"
+    },
+    {
+     "name": "Diagonal entry, rows scale in, images react to cursor",
+     "desc": "",
+     "star": true,
+     "seen": "Graal"
+    },
+    {
+     "name": "Rows expand sideways, oversized numbers",
+     "desc": "",
+     "star": true,
+     "seen": "Vuban"
+    },
+    {
+     "name": "Rows stack over each other",
+     "desc": "",
+     "star": false,
+     "seen": "OH Architecture"
+    },
+    {
+     "name": "Rows expand with parallax images",
+     "desc": "",
+     "star": false,
+     "seen": "DHK Architect"
+    },
+    {
+     "name": "Hover turns the row dark and shows an image",
+     "desc": "",
+     "star": false,
+     "seen": "United Careers"
+    },
+    {
+     "name": "Small shift + a button appears on hover",
+     "desc": "",
+     "star": false,
+     "seen": "Calada"
+    },
+    {
+     "name": "Image follows the cursor",
+     "desc": "",
+     "star": false,
+     "seen": "Paris by Emily"
+    },
+    {
+     "name": "Collapsed rows open on hover",
+     "desc": "",
+     "star": false,
+     "seen": "Estrella Studio"
+    },
+    {
+     "name": "Hover enlarges the images",
+     "desc": "",
+     "star": false,
+     "seen": "Grifflan"
+    }
+   ]
+  },
+  {
+   "id": "cards-galleries",
+   "title": "Cards, galleries and carousels",
+   "job": "browse a set of things (work, products, photos) and pick one, quickly, on a phone too.",
+   "twoPlusOne": "the third colour on the active card's indicator or its action.",
+   "reels": [],
+   "ways": [
+    {
+     "name": "3D carousel on a cylinder",
+     "desc": "",
+     "star": true,
+     "seen": "Dzianis effects 0:16 (getlayers.ai/layer/stride) · demo r4-tilted-drum (★)"
+    },
+    {
+     "name": "Curved wall of cards",
+     "desc": "",
+     "star": true,
+     "seen": "Outpace Studios (reference, ★ loved 11 Dec) · demo r4-curved-shop-wall · recipe curved-wall.js"
+    },
+    {
+     "name": "Infinite drag wall",
+     "desc": "",
+     "star": true,
+     "seen": "Phantom (reference, ★ loved 11 Dec) · candidate: Juan Mora Romero's Lab (juanmoraromero.com)"
+    },
+    {
+     "name": "Globe / sphere of items",
+     "desc": "",
+     "star": true,
+     "seen": "demo r4-sphere-index (★ \"this is what I was looking for\") · candidate: goodgrowth.com"
+    },
+    {
+     "name": "Helix of work",
+     "desc": "",
+     "star": true,
+     "seen": "6G Studio (reference, ★ loved 11 Dec)"
+    },
+    {
+     "name": "Projects on a bent arc",
+     "desc": "",
+     "star": false,
+     "seen": "candidate: mathiasadolfsson.dev"
+    },
+    {
+     "name": "Velocity ribbon",
+     "desc": "",
+     "star": true,
+     "seen": "demo r4-velocity-gallery (\"Love it\") · recipe velocity-ribbon.js"
+    },
+    {
+     "name": "Card deck you throw",
+     "desc": "",
+     "star": false,
+     "seen": "demo r4-throw-stack · recipe card-deck.js"
+    },
+    {
+     "name": "Before / after slider",
+     "desc": "",
+     "star": false,
+     "seen": "recipe before-after.js"
+    },
+    {
+     "name": "Demo carousel with a stage",
+     "desc": "",
+     "star": false,
+     "seen": "recipe demo-carousel.js"
+    },
+    {
+     "name": "Reorder by drag",
+     "desc": "",
+     "star": false,
+     "seen": "recipe reorder-list.js"
+    },
+    {
+     "name": "Cover flow, stacking cards with depth, expand to full bleed",
+     "desc": "",
+     "star": true,
+     "seen": "demos r4-cover-flow, r4-stacking-cards-depth, r4-expand-to-full-bleed"
+    },
+    {
+     "name": "Image mask reveal",
+     "desc": "",
+     "star": true,
+     "seen": "Dzianis effects 0:21 (getlayers.ai/layer/northwall)"
+    },
+    {
+     "name": "Glass-edged layouts",
+     "desc": "the frame's rims bend the cards like liquid glass",
+     "star": true,
+     "seen": "AlignCanvas (reference, ★ loved 11 Dec, \"I want you to be able to build all of it\") · one engine, 15 presets: demos r11-align-flip-trio, -glass-gallery, -amphitheater, -twist-band, -flare-duo, -side-push, -glass-carousel, -orb-marquee, -marquee, -glass-feed, -glass-stream, -melt-row, -crossfire, -masonry, -tilt-grid (engine library/demos/showpieces/_align.js; a new layout is one layout(i, E) function)"
+    }
+   ]
+  },
+  {
+   "id": "sheets-modals",
+   "title": "Sheets, drawers and modals",
+   "job": "show a focused task on top of the context, and let people leave the way they expect (swipe down, tap outside, Esc).",
+   "twoPlusOne": "the third colour on the sheet's confirm action.",
+   "reels": [],
+   "ways": [
+    {
+     "name": "Bottom sheet with detents",
+     "desc": "",
+     "star": false,
+     "seen": "Drag between heights; release speed decides"
+    },
+    {
+     "name": "Sheet push",
+     "desc": "",
+     "star": false,
+     "seen": "The page behind scales back slightly"
+    },
+    {
+     "name": "Side drawer that pushes",
+     "desc": "",
+     "star": false,
+     "seen": "The page slides over (Kopp nav 0:24)"
+    },
+    {
+     "name": "Grows from its trigger",
+     "desc": "",
+     "star": false,
+     "seen": "The modal opens out of the button"
+    },
+    {
+     "name": "Glass window",
+     "desc": "",
+     "star": false,
+     "seen": "A floating translucent panel over content"
+    },
+    {
+     "name": "Context menu",
+     "desc": "",
+     "star": false,
+     "seen": "Long-press shows actions with a preview"
+    }
+   ]
+  },
+  {
+   "id": "footer",
+   "title": "Footer",
+   "job": "a last chance to act (contact, sign up, the next step) and a calm end to the page.",
+   "twoPlusOne": "the third colour on the footer's one action (sign up, contact).",
+   "reels": [
+    "https://www.instagram.com/reel/DgtEFA2ItQ-/"
+   ],
+   "ways": [
+    {
+     "name": "Frosted glass",
+     "desc": "the CTA shrinks on scroll, the footer slides over it with a blur",
+     "star": true,
+     "seen": "0:06"
+    },
+    {
+     "name": "Photo reveal",
+     "desc": "a photo fades in behind, text turns white, the footer rises over it",
+     "star": true,
+     "seen": "0:14"
+    },
+    {
+     "name": "Stretching letters",
+     "desc": "the wordmark's letters stretch down to different lengths",
+     "star": false,
+     "seen": "0:22"
+    },
+    {
+     "name": "Parallax from under an object",
+     "desc": "",
+     "star": false,
+     "seen": "0:30"
+    },
+    {
+     "name": "Huge logo, half blurred by the footer",
+     "desc": "",
+     "star": true,
+     "seen": "0:38"
+    },
+    {
+     "name": "Staircase",
+     "desc": "steps slide in from both sides",
+     "star": false,
+     "seen": "0:49"
+    },
+    {
+     "name": "Letters turn into photos on hover",
+     "desc": "",
+     "star": false,
+     "seen": "0:58"
+    }
+   ]
+  },
+  {
+   "id": "backgrounds",
+   "title": "Backgrounds and surfaces",
+   "job": "give a section depth and mood without fighting the content; colour and texture, not decoration.",
+   "twoPlusOne": "a background is one of the two main colours (or a texture of it); the third colour never fills a background.",
+   "reels": [
+    "https://www.instagram.com/reel/DffEWqKhKWo/",
+    "https://www.instagram.com/reel/DdrK2xeJY15/"
+   ],
+   "ways": [
+    {
+     "name": "Felt texture",
+     "desc": "",
+     "star": false,
+     "seen": "0:00"
+    },
+    {
+     "name": "Fluted glass",
+     "desc": "",
+     "star": true,
+     "seen": "0:01"
+    },
+    {
+     "name": "Thermal gradients",
+     "desc": "",
+     "star": true,
+     "seen": "0:02"
+    },
+    {
+     "name": "Water ripples",
+     "desc": "",
+     "star": false,
+     "seen": "0:03"
+    },
+    {
+     "name": "Speckled graphite",
+     "desc": "",
+     "star": true,
+     "seen": "0:04"
+    },
+    {
+     "name": "Single-hue landscapes",
+     "desc": "",
+     "star": false,
+     "seen": "0:05"
+    },
+    {
+     "name": "Blueprint grids",
+     "desc": "",
+     "star": false,
+     "seen": "0:07"
+    },
+    {
+     "name": "Halftone",
+     "desc": "",
+     "star": false,
+     "seen": "0:08"
+    },
+    {
+     "name": "Grainy gradients",
+     "desc": "",
+     "star": true,
+     "seen": "0:09"
+    },
+    {
+     "name": "Grass texture",
+     "desc": "",
+     "star": false,
+     "seen": "0:10"
+    },
+    {
+     "name": "Dithered images",
+     "desc": "",
+     "star": true,
+     "seen": "0:11"
+    },
+    {
+     "name": "Paper texture",
+     "desc": "",
+     "star": true,
+     "seen": "0:12"
+    },
+    {
+     "name": "Contour lines",
+     "desc": "",
+     "star": true,
+     "seen": "0:13"
+    },
+    {
+     "name": "Cloud sky",
+     "desc": "",
+     "star": true,
+     "seen": "0:14"
+    },
+    {
+     "name": "Pixel mosaics",
+     "desc": "",
+     "star": false,
+     "seen": "0:15"
+    },
+    {
+     "name": "Lens distortion",
+     "desc": "",
+     "star": false,
+     "seen": "0:16"
+    },
+    {
+     "name": "Stippled gradients",
+     "desc": "",
+     "star": true,
+     "seen": "0:18"
+    },
+    {
+     "name": "Square-dot grids",
+     "desc": "",
+     "star": true,
+     "seen": "0:19"
+    },
+    {
+     "name": "Blurred photos",
+     "desc": "",
+     "star": true,
+     "seen": "0:20"
+    },
+    {
+     "name": "Iridescent shapes",
+     "desc": "",
+     "star": true,
+     "seen": "0:20"
+    },
+    {
+     "name": "Impressionist paintings",
+     "desc": "",
+     "star": true,
+     "seen": "0:22"
+    },
+    {
+     "name": "ASCII and pixels",
+     "desc": "",
+     "star": false,
+     "seen": "0:24"
+    }
+   ]
+  },
+  {
+   "id": "type-motion",
+   "title": "Text and type in motion",
+   "job": "make words arrive, change or respond in a way that helps reading or carries the brand; never slow the reader.",
+   "twoPlusOne": "the third colour on one highlighted word at most.",
+   "reels": [
+    "https://www.instagram.com/reel/DguwH7xo61O/",
+    "https://www.instagram.com/reel/DguzRP6OJqi/"
+   ],
+   "ways": [
+    {
+     "name": "KAWAI DESIGN, 100 text animations",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Text scramble",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Line mask reveal after a preloader",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Owner-approved",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    }
+   ]
+  },
+  {
+   "id": "scroll-and-pointer-effects",
+   "title": "Scroll, 3D and pointer effects",
+   "job": "the page's one signature moment: it should explain or reveal something, not just move.",
+   "twoPlusOne": "the effect carries the two main colours; the third marks what the effect points at.",
+   "reels": [
+    "https://www.instagram.com/reel/DguzRP6OJqi/"
+   ],
+   "ways": [
+    {
+     "name": "Fluid simulation under the cursor",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/altitude"
+    },
+    {
+     "name": "Image trail",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/dantora"
+    },
+    {
+     "name": "Scroll-driven 3D particles along a path",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/relay"
+    },
+    {
+     "name": "3D carousel on a cylinder",
+     "desc": "",
+     "star": true,
+     "seen": "getlayers.ai/layer/stride"
+    },
+    {
+     "name": "Image mask reveal",
+     "desc": "",
+     "star": true,
+     "seen": "getlayers.ai/layer/northwall"
+    },
+    {
+     "name": "Halftone video scrubbed by the cursor",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/stackside"
+    },
+    {
+     "name": "Text scramble",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/creative-director"
+    },
+    {
+     "name": "Ripple distortion",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/herbier-blanc"
+    },
+    {
+     "name": "Hover image preview",
+     "desc": "",
+     "star": false,
+     "seen": "getlayers.ai/layer/halden"
+    }
+   ]
+  },
+  {
+   "id": "cursor-pointer",
+   "title": "Cursor and pointer",
+   "job": "make pointing feel alive only where it reveals or explains something; desktop only.",
+   "twoPlusOne": "the cursor label or ring can take the third colour over clickable things only.",
+   "reels": [],
+   "ways": [
+    {
+     "name": "Image follows the cursor over a list",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Image trail",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Fluid under the cursor",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Ripple (Dzianis 0:36) and halftone scrubbed by the cursor",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Magnetic button, spotlight that reveals a hidden layer, custom cursor that changes label",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "The pointer touches something real",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    }
+   ]
+  },
+  {
+   "id": "transitions",
+   "title": "Page, section and state transitions",
+   "job": "show where something came from and where it went, so nothing teleports.",
+   "twoPlusOne": "no third colour in transitions; they carry the surfaces they move.",
+   "reels": [],
+   "ways": [
+    {
+     "name": "Shared element / morph",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Sheet push / pop, curtain wipe (clip-path), page drop (Kopp nav 0:58), diagonal page move (Kopp nav 0:44), zoom-through",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Paper and sheet material (reference quality \"Transitions made of paper and sheets\"",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Section transitions",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    }
+   ]
+  },
+  {
+   "id": "numbers-data",
+   "title": "Numbers, stats and data",
+   "job": "make a number legible and believable, and show how it changed.",
+   "twoPlusOne": "the third colour on the one number or delta that matters.",
+   "reels": [],
+   "ways": [
+    {
+     "name": "Odometer / rolling digits",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Count up once when the number enters view; never loop",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Delta against a baseline",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "State in words and colour",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Sparkline beside the figure, a small chart with one highlighted point",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Scroll-scrubbed big numbers for a story",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Real terrain / map as data (Ridgeline reference",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    }
+   ]
+  },
+  {
+   "id": "states-empty-404-loaders",
+   "title": "Empty states, errors, 404 and loaders",
+   "job": "turn a dead end into a next step; show progress honestly.",
+   "twoPlusOne": "the third colour on the action that gets people out of the state.",
+   "reels": [
+    "https://www.instagram.com/reel/DgvuZ99RW1Z/",
+    "https://www.instagram.com/reel/Dgp_nxgSOdu/"
+   ],
+   "ways": [
+    {
+     "name": "A game made of the 404",
+     "desc": "",
+     "star": false,
+     "seen": "Space Invaders (0:04), brick breaker made of the page (0:10), Tetris of 4s and 0s (0:15), warp speed (0:20), tilt maze that spells 404 (0:27)"
+    },
+    {
+     "name": "Falling numbers",
+     "desc": "",
+     "star": false,
+     "seen": "4s and 0s tumble down the screen forever; no game"
+    },
+    {
+     "name": "Find the hidden character",
+     "desc": "",
+     "star": false,
+     "seen": "A search game in a wall of stickers"
+    },
+    {
+     "name": "Skeletons over spinners",
+     "desc": "",
+     "star": false,
+     "seen": "The loading state already has the final layout"
+    },
+    {
+     "name": "Short first-visit preloader",
+     "desc": "",
+     "star": false,
+     "seen": "≤ 1.2 s, skipped on revisit, then the text reveals"
+    },
+    {
+     "name": "Rolling numbers, honest progress",
+     "desc": "",
+     "star": false,
+     "seen": "Digits roll; progress never goes backwards"
+    },
+    {
+     "name": "Error in place, with the fix",
+     "desc": "",
+     "star": false,
+     "seen": "Says what happened and how to fix it; shake + haptic for a wrong code"
+    },
+    {
+     "name": "Empty with one action",
+     "desc": "",
+     "star": false,
+     "seen": "One sentence of why it's empty and the button that fills it"
+    },
+    {
+     "name": "Live state at a glance",
+     "desc": "",
+     "star": false,
+     "seen": "The state lives on the item itself (Dynamic Island, Flighty)"
+    }
+   ]
+  },
+  {
+   "id": "onboarding",
+   "title": "Onboarding and first run",
+   "job": "get someone to the first moment of value fast, and teach the one gesture or idea that matters.",
+   "twoPlusOne": "the third colour on the continue button; progress in a main colour.",
+   "reels": [],
+   "ways": [
+    {
+     "name": "A gesture that teaches the product",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Time of day as state",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Value first, account later",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "One question per screen with a visible progress line that never goes back",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Live preview",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Permission asks in context, right before the feature needs them, with a sentence of why",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    }
+   ]
+  },
+  {
+   "id": "logos-brand-marks",
+   "title": "Logos and brand marks in motion",
+   "job": "the mark appears once with character, then stays still.",
+   "twoPlusOne": "the mark keeps the brand's own colours.",
+   "reels": [
+    "https://www.instagram.com/reel/DdrK2xeJY15/"
+   ],
+   "ways": [
+    {
+     "name": "Liquid metal logo",
+     "desc": "",
+     "star": true,
+     "seen": ""
+    },
+    {
+     "name": "Animated logo reveal",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Logo fills up as the loader",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Huge logo half hidden under the footer blur (Kopp footers 0:38); stretching letters",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Vector wordmark with construction lines",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    }
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "name": "Swiss Style",
+   "family": "historical-movement",
+   "marks": [
+    "Neo-grotesk type (Helvetica, Akzidenz; free: Inter Tight, Schibsted Grotesk), flush-left ragged-right",
+    "Strict modular grid, lots of white space, asymmetric balance",
+    "Few flat colours: black, white, one signal red (#E30613)",
+    "Objective photography or pure geometric shapes, no ornament",
+    "No texture; motion, if any, is crisp grid-snapped slides"
+   ],
+   "words": "Swiss International Typographic Style, modular grid, Akzidenz-Grotesk, flush left, asymmetric, red black white",
+   "fits": [
+    "Design studio or portfolio",
+    "Museum or cultural program",
+    "Transit or wayfinding",
+    "Developer docs"
+   ],
+   "avoid": "Fails when the grid is fake (centred hero, random gaps); empty without strong content",
+   "web": "CSS Grid with 12 cols and a baseline unit; Inter Tight or Schibsted Grotesk (Google Fonts); no shaders needed",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Swissted (Mike Joyce posters)",
+     "url": "https://www.swissted.com"
+    },
+    {
+     "title": "Museum für Gestaltung Zürich",
+     "url": "https://museum-gestaltung.ch"
+    },
+    {
+     "title": "Experimental Jetset",
+     "url": "https://www.experimentaljetset.nl"
+    }
+   ]
+  },
+  {
+   "name": "Bauhaus",
+   "family": "historical-movement",
+   "marks": [
+    "Geometric sans (Futura; free: Jost, League Spartan), lowercase-only headings",
+    "Primary palette: red #D02B2B, yellow #F2C200, blue #1F4E9C, black, off-white",
+    "Circle, square, triangle as building blocks; strong diagonals",
+    "Flat colour blocks, no gradients; occasional paper texture",
+    "Motion: shapes slide or rotate into place on a grid"
+   ],
+   "words": "Bauhaus poster, primary colours, circle square triangle, geometric sans, lowercase, flat blocks",
+   "fits": [
+    "Education or workshop brand",
+    "Architecture or furniture",
+    "Kids learning app",
+    "Event poster"
+   ],
+   "avoid": "Reads as a pastiche if you only paste circles on cream; keep it structural",
+   "web": "CSS shapes and SVG; Jost or League Spartan (Google Fonts); clip-path for triangles",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Bauhaus-Archiv",
+     "url": "https://www.bauhaus.de"
+    },
+    {
+     "title": "Stiftung Bauhaus Dessau",
+     "url": "https://www.bauhaus-dessau.de"
+    },
+    {
+     "title": "Bauhaus Kooperation",
+     "url": "https://bauhauskooperation.com"
+    }
+   ]
+  },
+  {
+   "name": "Constructivism",
+   "family": "historical-movement",
+   "marks": [
+    "Heavy condensed sans set on diagonals (free: Anton, Oswald, Rubik Mono One)",
+    "Red #C8102E, black, cream #EFE6D2 only",
+    "Photomontage with cut-out figures, megaphone or arrow shapes",
+    "Bold diagonal bars, circles, overlapping planes",
+    "Paper and print grain; motion: hard diagonal wipes"
+   ],
+   "words": "Russian Constructivist poster, Rodchenko, diagonal composition, red and black, photomontage, condensed sans",
+   "fits": [
+    "Music or festival poster",
+    "Political or civic campaign",
+    "Bold editorial feature",
+    "Sports team drop"
+   ],
+   "avoid": "Political baggage; avoid literal Soviet symbols; weak for calm product UI",
+   "web": "CSS transform: rotate on type blocks; SVG masks for photomontage; Paper Shaders GrainGradient for paper",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Tate: Constructivism",
+     "url": "https://www.tate.org.uk/art/art-terms/c/constructivism"
+    },
+    {
+     "title": "Wikipedia: Constructivism (art)",
+     "url": "https://en.wikipedia.org/wiki/Constructivism_(art)"
+    }
+   ]
+  },
+  {
+   "name": "Art Deco",
+   "family": "historical-movement",
+   "marks": [
+    "Tall geometric display caps (free: Poiret One, Limelight, Federo, Italiana)",
+    "Black #0B0B0B, gold #C9A227, emerald #0F5C4D, ivory",
+    "Sunbursts, stepped ziggurats, fan shapes, thin parallel lines",
+    "Symmetric centred layouts with framed borders",
+    "Metallic foil feel; motion: slow line draws and fan reveals"
+   ],
+   "words": "Art Deco, 1920s, gold line work, sunburst, geometric fan, symmetric, Poiret One caps, black and gold",
+   "fits": [
+    "Hotel, bar or restaurant",
+    "Event invitation",
+    "Fragrance or spirits",
+    "Theatre program"
+   ],
+   "avoid": "Becomes Gatsby party kitsch; thin gold lines vanish on small screens",
+   "web": "SVG line patterns, CSS repeating-conic-gradient for sunbursts; Poiret One or Limelight (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Claridge's (Deco hotel)",
+     "url": "https://www.claridges.co.uk"
+    },
+    {
+     "title": "Art Deco Society of New York",
+     "url": "https://www.artdeco.org"
+    }
+   ]
+  },
+  {
+   "name": "Art Nouveau",
+   "family": "historical-movement",
+   "marks": [
+    "Organic hand-drawn display letters (Arnold Böcklin; free: Federant, Almendra Display)",
+    "Muted olive #7A8450, ochre #C99A3B, dusty rose #C98C84, cream",
+    "Whiplash curves, flowers, vines, flowing hair framing a figure",
+    "Ornate frames and arches around a central portrait",
+    "Lithograph texture; motion: vines growing along paths"
+   ],
+   "words": "Art Nouveau, Alphonse Mucha poster, whiplash curves, floral frame, organic lettering, muted lithograph palette",
+   "fits": [
+    "Tea, perfume or botanical brand",
+    "Wedding stationery",
+    "Bookshop or fantasy book",
+    "Wellness or herbal"
+   ],
+   "avoid": "Heavy ornament kills UI density; clip-art florals read cheap",
+   "web": "SVG frames with stroke-dashoffset growth; Federant (Google Fonts); paper grain via SVG feTurbulence",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Wikipedia: Alphonse Mucha",
+     "url": "https://en.wikipedia.org/wiki/Alphonse_Mucha"
+    },
+    {
+     "title": "Liberty London",
+     "url": "https://www.libertylondon.com"
+    }
+   ]
+  },
+  {
+   "name": "Memphis",
+   "family": "historical-movement",
+   "marks": [
+    "Bold blocky or geometric sans (free: Bungee, Righteous)",
+    "Clashing brights: pink #FF6FAE, teal #00B3A4, yellow #FFD23F, black",
+    "Squiggles, confetti, zig-zags, terrazzo chips, thick black outlines",
+    "Off-kilter scattered layout, objects as characters",
+    "Motion: wobble and bounce"
+   ],
+   "words": "Memphis Milano 1980s, Ettore Sottsass, squiggles, terrazzo, clashing pastels and primaries, thick outlines",
+   "fits": [
+    "Kids or youth brand",
+    "Snack or drink packaging",
+    "Party or event",
+    "Playful SaaS onboarding"
+   ],
+   "avoid": "Easily slides into Corporate Memphis or 2016 startup clip-art",
+   "web": "SVG pattern tiles, CSS borders; Bungee (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Memphis Milano (official)",
+     "url": "https://memphis.it/en/"
+    },
+    {
+     "title": "Awwwards: Memphis Milano",
+     "url": "https://www.awwwards.com/sites/memphis-milano"
+    }
+   ]
+  },
+  {
+   "name": "Psychedelic",
+   "family": "historical-movement",
+   "marks": [
+    "Melting, space-filling lettering (Wes Wilson; free: Shrikhand, Climate Crisis)",
+    "Vibrating complementaries: orange #FF6A00 on violet #6B2FBF, green on magenta",
+    "Swirls, paisley, op-art rings, liquid light-show blobs",
+    "Text warped to fill shapes; dense full-bleed composition",
+    "Motion: slow hue cycling and warping (shader warp)"
+   ],
+   "words": "1960s psychedelic concert poster, Wes Wilson lettering, vibrating complementary colours, liquid swirls",
+   "fits": [
+    "Music festival or band",
+    "Craft beer or cannabis",
+    "Record label",
+    "Art event"
+   ],
+   "avoid": "Unreadable at body sizes; flashing hue cycles can trigger photosensitivity",
+   "web": "Paper Shaders Warp or Swirl for liquid light; SVG feDisplacementMap on text; Shrikhand (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "King Gizzard & The Lizard Wizard",
+     "url": "https://www.kinggizzardandthelizardwizard.com"
+    },
+    {
+     "title": "Family Dog (Fillmore posters)",
+     "url": "https://www.familydog.com"
+    }
+   ]
+  },
+  {
+   "name": "Mid-century Modern",
+   "family": "historical-movement",
+   "marks": [
+    "Geometric sans plus loose brush script (free: Jost, Josefin Sans; Pacifico for script)",
+    "Mustard #E1A730, teal #2A7F7A, burnt orange #D35F2E, olive, cream",
+    "Cut-paper shapes, boomerangs, starbursts (Saul Bass style)",
+    "Simple flat illustrations with offset print misregistration",
+    "Motion: Saul Bass-style title cuts and paper slides"
+   ],
+   "words": "mid-century modern, Saul Bass title sequence, Eames, cut-paper shapes, mustard teal orange, atomic starburst",
+   "fits": [
+    "Furniture or interiors",
+    "Film or podcast titles",
+    "Travel poster",
+    "Coffee brand"
+   ],
+   "avoid": "Overused on Etsy-style posters; muted palette can look dated",
+   "web": "SVG cut shapes with small offset duplicates for misregistration; Jost (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Art of the Title: Saul Bass",
+     "url": "https://www.artofthetitle.com/designer/saul-bass/"
+    },
+    {
+     "title": "Herman Miller",
+     "url": "https://www.hermanmiller.com"
+    }
+   ]
+  },
+  {
+   "name": "Swiss Punk",
+   "family": "historical-movement",
+   "marks": [
+    "Grotesk type broken up: mixed weights, letterspacing, stepped lines (free: Inter Tight + Space Mono)",
+    "Black and white plus one or two overprint colours",
+    "Layered film halftones, collage, rules and dots",
+    "Grid kept but deliberately violated; text blocks at angles",
+    "Motion: layers sliding on different axes"
+   ],
+   "words": "Swiss Punk, Wolfgang Weingart, April Greiman New Wave, layered typography, broken grid, halftone film layers",
+   "fits": [
+    "Design school or conference",
+    "Music label",
+    "Experimental portfolio",
+    "Zine"
+   ],
+   "avoid": "Unusable for forms and long reading; looks random without a grid underneath",
+   "web": "CSS Grid with overlapping areas, mix-blend-mode: multiply; Paper Shaders HalftoneDots on photos",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "April Greiman / Made in Space",
+     "url": "https://www.madeinspace.la"
+    },
+    {
+     "title": "Letterform Archive",
+     "url": "https://letterformarchive.org"
+    }
+   ]
+  },
+  {
+   "name": "Grunge Typography",
+   "family": "historical-movement",
+   "marks": [
+    "Distressed, mixed, overlapping type (free: Special Elite, Rubik Distressed)",
+    "Dirty neutrals: black, newsprint #E9E4D8, rust #8B3A1E",
+    "Torn edges, ink smears, photocopied photos",
+    "Text over images, broken columns, cropped letters",
+    "Texture heavy; motion: jittery frame-by-frame"
+   ],
+   "words": "90s grunge typography, David Carson Ray Gun, distressed type, layered overlapping text, torn paper",
+   "fits": [
+    "Music or skate brand",
+    "Streetwear drop",
+    "Zine",
+    "Festival"
+   ],
+   "avoid": "Accessibility disaster for body text; cheap grunge brushes look like 2005 templates",
+   "web": "SVG feTurbulence + feDisplacementMap on text; scanned textures as mask-image",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "David Carson Design",
+     "url": "https://www.davidcarsondesign.com"
+    },
+    {
+     "title": "Wikipedia: Ray Gun magazine",
+     "url": "https://en.wikipedia.org/wiki/Ray_Gun_(magazine)"
+    }
+   ]
+  },
+  {
+   "name": "70s Retro",
+   "family": "historical-movement",
+   "marks": [
+    "Soft heavy serifs (Cooper Black; free: Caprasimo, Fraunces Black)",
+    "Brown #5A3A22, orange #E86A1C, mustard #E8B22B, cream",
+    "Rounded rainbow stripes, arches, wavy lines",
+    "Chunky rounded layouts, pill buttons",
+    "Motion: bouncy, soft overshoot"
+   ],
+   "words": "70s retro, groovy, Cooper Black, rainbow stripes, warm brown orange mustard, rounded",
+   "fits": [
+    "Food and drink",
+    "Coffee or bakery",
+    "Lifestyle podcast",
+    "Retail packaging"
+   ],
+   "avoid": "Saturated by 2021-23 rebrands; can feel like a template",
+   "web": "CSS repeating stripes, SVG arches; Caprasimo (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Burger King",
+     "url": "https://www.bk.com"
+    },
+    {
+     "title": "JKR: Burger King rebrand",
+     "url": "https://jkrglobal.com/work/burger-king"
+    }
+   ]
+  },
+  {
+   "name": "Y2K",
+   "family": "digital-era",
+   "marks": [
+    "Wide techno type (free: Michroma, Syncopate) and bubble logos",
+    "Silver #C0C4CC, icy blue #8FD3FF, bubblegum pink #FF7AC8, lime",
+    "Chrome blobs, translucent jelly plastic, orbits and stars",
+    "Glossy buttons, lens flares, blobby frames",
+    "Motion: spinning 3D logos, shine sweeps"
+   ],
+   "words": "Y2K aesthetic, chrome blobs, translucent iMac plastic, wide techno font, icy blue and pink, glossy",
+   "fits": [
+    "Fashion or beauty",
+    "Music release",
+    "Gen Z social app",
+    "Merch"
+   ],
+   "avoid": "Becomes costume if every element is chrome; dated quickly",
+   "web": "Paper Shaders LiquidMetal for chrome; CSS gradients for gloss; Michroma (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "CARI Institute",
+     "url": "https://cari.institute"
+    },
+    {
+     "title": "Y2K Aesthetic Institute",
+     "url": "https://y2kaestheticinstitute.tumblr.com"
+    },
+    {
+     "title": "Juicy Couture",
+     "url": "https://www.juicycouture.com"
+    }
+   ]
+  },
+  {
+   "name": "Frutiger Aero",
+   "family": "digital-era",
+   "marks": [
+    "Humanist sans (Frutiger, Segoe; free: Source Sans 3)",
+    "Sky blue #4FC3F7, grass green #7CCB3A, white, aqua",
+    "Bubbles, water drops, glossy orbs, aurora swooshes, fish and leaves",
+    "Glass panels with reflections, rounded glossy buttons",
+    "Motion: floating bubbles, gentle light sweeps"
+   ],
+   "words": "Frutiger Aero, Windows Vista, glossy bubbles, blue sky green grass, water droplets, humanist sans",
+   "fits": [
+    "Nostalgia campaign",
+    "Eco or water brand",
+    "Kids or casual game",
+    "Music visualizer"
+   ],
+   "avoid": "Pure nostalgia; looks like 2008 stock art if overdone",
+   "web": "CSS radial-gradient highlights, SVG bubbles, backdrop-filter glass; Source Sans 3",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "CARI: Frutiger Aero",
+     "url": "https://cari.institute/aesthetics/frutiger-aero"
+    },
+    {
+     "title": "Frutiger Aero Community",
+     "url": "https://frutigeraero.org"
+    }
+   ]
+  },
+  {
+   "name": "Vaporwave",
+   "family": "digital-era",
+   "marks": [
+    "Times New Roman italic, katakana, VT323 pixel type",
+    "Pink #FF71CE, cyan #01CDFE, violet #B967FF, mint #05FFA1",
+    "Greek busts, palm trees, Windows 95 windows, sunset grids",
+    "Collaged low-res 3D and stock imagery",
+    "VHS scan lines, chromatic aberration; slow looping motion"
+   ],
+   "words": "vaporwave, Windows 95, Greek bust, pink cyan sunset grid, katakana, VHS scanlines, Macintosh Plus",
+   "fits": [
+    "Music release",
+    "Meme or parody campaign",
+    "Retro game",
+    "Art project"
+   ],
+   "avoid": "Ironic by nature; neon gradients on dark land in AI default slop",
+   "web": "CSS perspective grid, SVG filters for RGB split; VT323 (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Wikipedia: Vaporwave",
+     "url": "https://en.wikipedia.org/wiki/Vaporwave"
+    },
+    {
+     "title": "Windows 93",
+     "url": "https://www.windows93.net"
+    }
+   ]
+  },
+  {
+   "name": "Skeuomorphism",
+   "family": "digital-era",
+   "marks": [
+    "System type (SF Pro, Lucida Grande; free: Inter)",
+    "Natural material colours: leather, brushed metal, felt, wood",
+    "Real-world objects: dials, knobs, stitched leather, paper",
+    "Inner and drop shadows, bevels, specular highlights",
+    "Motion: physical switches, dial rotation with haptics"
+   ],
+   "words": "skeuomorphic UI, realistic knobs and dials, brushed metal, leather texture, physical controls, iOS 6",
+   "fits": [
+    "Camera or audio app",
+    "Music instrument or synth",
+    "Hardware companion",
+    "Calculator or utility"
+   ],
+   "avoid": "Heavy textures date fast; fake stitching looks cheap",
+   "web": "CSS layered box-shadows and gradients; SVG for dials; images for real textures",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Halide camera",
+     "url": "https://www.halide.cam"
+    },
+    {
+     "title": "Lux (camera apps)",
+     "url": "https://lux.camera"
+    },
+    {
+     "title": "Poolsuite",
+     "url": "https://poolsuite.net"
+    }
+   ]
+  },
+  {
+   "name": "Flat Design",
+   "family": "digital-era",
+   "marks": [
+    "Rounded or geometric sans (free: Nunito, DM Sans)",
+    "Saturated solid colours: green #58CC02, blue #1CB0F6, red #FF4B4B",
+    "Simple vector icons and characters, no gradients",
+    "Card and list layouts, large tap targets",
+    "Motion: simple pops and slides"
+   ],
+   "words": "flat design, solid colours, no shadows, simple vector icons, rounded sans, bright saturated",
+   "fits": [
+    "Learning app",
+    "Government service",
+    "Utility app",
+    "Dashboard"
+   ],
+   "avoid": "Generic and anonymous; low affordance on buttons",
+   "web": "Plain CSS; Nunito or DM Sans (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Duolingo",
+     "url": "https://www.duolingo.com"
+    },
+    {
+     "title": "GOV.UK",
+     "url": "https://www.gov.uk"
+    }
+   ]
+  },
+  {
+   "name": "Material Design",
+   "family": "digital-era",
+   "marks": [
+    "Roboto Flex or Google Sans",
+    "Dynamic tonal palettes from a seed colour (tonal 10-99)",
+    "Rounded containers, FABs, chips, shape morphing",
+    "Elevation via tonal surface, not heavy shadows",
+    "Motion: spring-based container transforms"
+   ],
+   "words": "Material 3 Expressive, dynamic colour, tonal surfaces, rounded containers, shape morph, Roboto Flex",
+   "fits": [
+    "Android app",
+    "Productivity tool",
+    "Admin panel",
+    "Utility"
+   ],
+   "avoid": "Every app looks like a Google app; dated M2 shadows",
+   "web": "Material Web components; @material/material-color-utilities for palettes; Roboto Flex",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Material Design 3",
+     "url": "https://m3.material.io"
+    },
+    {
+     "title": "Android",
+     "url": "https://www.android.com"
+    }
+   ]
+  },
+  {
+   "name": "Lo-fi Web 1.0",
+   "family": "digital-era",
+   "marks": [
+    "Times New Roman, Comic Sans, Arial, blue underlined links",
+    "Tiled backgrounds, web-safe colours (#0000FF, #FF00FF, #00FF00)",
+    "Animated GIFs, under-construction signs, hit counters",
+    "Tables, marquees, centred text, hr rules",
+    "Motion: blinking text, marquees"
+   ],
+   "words": "1990s Geocities web page, tiled background, animated gifs, Times New Roman, blue links, marquee, under construction",
+   "fits": [
+    "Personal site",
+    "Fan or hobby page",
+    "Parody or campaign",
+    "Indie game"
+   ],
+   "avoid": "Pure nostalgia; real accessibility issues with blinking",
+   "web": "Plain HTML tables, <marquee> or CSS animation; GifCities for GIFs",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Space Jam (1996)",
+     "url": "https://www.spacejam.com/1996/"
+    },
+    {
+     "title": "Cameron's World",
+     "url": "https://www.cameronsworld.net"
+    },
+    {
+     "title": "Neocities",
+     "url": "https://neocities.org"
+    }
+   ]
+  },
+  {
+   "name": "Pixel Art",
+   "family": "digital-era",
+   "marks": [
+    "Bitmap type (free: Press Start 2P, Silkscreen, Pixelify Sans, Jersey 10)",
+    "Limited palettes (PICO-8 16 colours, NES palette)",
+    "Hard-edged sprites, tiles, no anti-aliasing",
+    "Grid-snapped layout at integer scales",
+    "Motion: frame-by-frame sprite loops, stepped easing"
+   ],
+   "words": "pixel art, 16-bit sprites, PICO-8 palette, Press Start 2P, integer scale, no anti-aliasing",
+   "fits": [
+    "Game or game studio",
+    "Dev tool landing",
+    "Kids app",
+    "Rewards and achievements"
+   ],
+   "avoid": "Blurry upscaling ruins it; mixing pixel sizes looks amateur",
+   "web": "image-rendering: pixelated; CSS steps() easing; Pixelify Sans (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Stardew Valley",
+     "url": "https://www.stardewvalley.net"
+    },
+    {
+     "title": "Celeste",
+     "url": "https://www.celestegame.com"
+    },
+    {
+     "title": "Pixel Joint",
+     "url": "https://pixeljoint.com"
+    }
+   ]
+  },
+  {
+   "name": "Dither / 1-bit",
+   "family": "digital-era",
+   "marks": [
+    "Bitmap or mono type (free: Departure Mono, Silkscreen)",
+    "Two colours only: ink #111 and paper #F2F0E8, or Mac black/white",
+    "Ordered Bayer or error-diffusion dither on photos",
+    "Grid-aligned panels with 1px rules",
+    "Motion: dither threshold animation"
+   ],
+   "words": "1-bit dithered image, Bayer ordered dither, black and white, Mac System 1, Return of the Obra Dinn",
+   "fits": [
+    "Low-tech or sustainability site",
+    "Game",
+    "Indie hardware",
+    "Editorial feature"
+   ],
+   "avoid": "Photos of faces turn muddy; overused as a 'retro' default",
+   "web": "Paper Shaders Dithering / ImageDithering; Departure Mono (open source)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Low-tech Magazine (solar)",
+     "url": "https://solar.lowtechmagazine.com"
+    },
+    {
+     "title": "Return of the Obra Dinn",
+     "url": "https://obradinn.com"
+    },
+    {
+     "title": "Playdate",
+     "url": "https://play.date"
+    }
+   ]
+  },
+  {
+   "name": "ASCII / Terminal",
+   "family": "digital-era",
+   "marks": [
+    "Monospace only (free: JetBrains Mono, IBM Plex Mono, Departure Mono)",
+    "Black #0C0C0C with green #33FF66 or amber #FFB000, or light paper theme",
+    "ASCII art, box-drawing characters, cursors, prompts",
+    "Character-grid layout, keyboard hints",
+    "Motion: typing, text scramble, blinking cursor"
+   ],
+   "words": "terminal UI, ASCII art, monospace, box-drawing characters, blinking cursor, green on black CRT",
+   "fits": [
+    "Developer tool",
+    "CLI product",
+    "Hacker event",
+    "AI agent product"
+   ],
+   "avoid": "Green-on-black hacker cliché; hard for non-technical users",
+   "web": "CSS ch units and monospace grid; JetBrains Mono (Google Fonts); play.core for ASCII animation",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Charm",
+     "url": "https://charm.sh"
+    },
+    {
+     "title": "play.core (ertdfgcvb)",
+     "url": "https://play.ertdfgcvb.xyz"
+    }
+   ]
+  },
+  {
+   "name": "Glitch Art",
+   "family": "digital-era",
+   "marks": [
+    "Mono or grotesk type with RGB-split duplicates",
+    "RGB primaries #FF0040, #00FFFF on black",
+    "Pixel sorting, scan lines, block corruption, datamosh smears",
+    "Sliced and offset image strips",
+    "Motion: short bursts of corruption, not constant"
+   ],
+   "words": "glitch art, RGB split, pixel sorting, datamosh, scanlines, corrupted jpeg blocks",
+   "fits": [
+    "Music release",
+    "Gaming",
+    "Security brand",
+    "Film title"
+   ],
+   "avoid": "Constant glitch is noise; can trigger photosensitivity",
+   "web": "SVG feOffset + blend for RGB split; canvas pixel sorting; CSS clip-path slices",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Beyond Resolution (Rosa Menkman)",
+     "url": "https://beyondresolution.info"
+    },
+    {
+     "title": "Wikipedia: Glitch art",
+     "url": "https://en.wikipedia.org/wiki/Glitch_art"
+    }
+   ]
+  },
+  {
+   "name": "Cyberpunk",
+   "family": "digital-era",
+   "marks": [
+    "Condensed tech sans (free: Rajdhani, Orbitron, Share Tech Mono), Japanese kana",
+    "Yellow #FCEE0A, cyan #00F0FF, magenta #FF003C on black",
+    "Angled corners, HUD frames, warning stripes, glitch",
+    "Dense HUD overlays on night city imagery",
+    "Motion: scan lines, flicker, glitch cuts"
+   ],
+   "words": "Cyberpunk 2077 UI, neon yellow cyan magenta, angled HUD frames, kanji, glitch, night city",
+   "fits": [
+    "Game",
+    "Esports team",
+    "Music event",
+    "Hardware gaming brand"
+   ],
+   "avoid": "Neon on near-black is an AI default; reads as cosplay",
+   "web": "CSS clip-path angled corners; SVG HUD frames; Rajdhani (Google Fonts)",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Cyberpunk 2077",
+     "url": "https://www.cyberpunk.net"
+    },
+    {
+     "title": "Ghostrunner 2",
+     "url": "https://www.ghostrunnergame.com"
+    }
+   ]
+  },
+  {
+   "name": "Retro-futurism",
+   "family": "digital-era",
+   "marks": [
+    "Wide extended sans (Eurostile; free: Michroma, Audiowide)",
+    "Cream #F1E6CF, orange #E65C2E, teal #2F8F8B, CRT green",
+    "Rockets, ring planets, CRT monitors, chunky dials",
+    "Rounded TV-frame panels, mid-century illustration",
+    "Motion: CRT power-on, analog dial sweeps"
+   ],
+   "words": "retro-futurism, 1950s space age, Fallout Pip-Boy, Eurostile, CRT screen, rockets, cream orange teal",
+   "fits": [
+    "Game",
+    "Hardware or audio gadget",
+    "Science museum",
+    "Podcast"
+   ],
+   "avoid": "Leans on licensed nostalgia; can look like a Fallout fan page",
+   "web": "CSS curved CRT frames, SVG; Michroma (Google Fonts); Paper Shaders for scanline grain",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Fallout",
+     "url": "https://fallout.bethesda.net"
+    },
+    {
+     "title": "Lumon Industries (Severance)",
+     "url": "https://lumon-industries.com"
+    },
+    {
+     "title": "Analogue",
+     "url": "https://www.analogue.co"
+    }
+   ]
+  },
+  {
+   "name": "Neumorphism",
+   "family": "material-surface",
+   "marks": [
+    "Rounded geometric sans (free: Manrope, Poppins)",
+    "Single mid-light base colour #E0E5EC with same-hue shadows",
+    "Extruded and pressed-in controls from paired light/dark shadows",
+    "Minimal flat layout, large round knobs",
+    "Motion: press-in state changes"
+   ],
+   "words": "neumorphism, soft UI, extruded buttons, same-colour shadows, light grey base",
+   "fits": [
+    "Smart home controls",
+    "Music player concept",
+    "Calculator",
+    "Hardware remote"
+   ],
+   "avoid": "Contrast fails WCAG; buttons look disabled; Dribbble-only",
+   "web": "box-shadow: 9px 9px 16px #A3B1C6, -9px -9px 16px #FFFFFF; neumorphism.io generator",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Neumorphism.io generator",
+     "url": "https://neumorphism.io"
+    },
+    {
+     "title": "Hype4: Neumorphism",
+     "url": "https://hype4.academy/articles/design/neumorphism-in-user-interfaces"
+    }
+   ]
+  },
+  {
+   "name": "Glassmorphism",
+   "family": "material-surface",
+   "marks": [
+    "Clean sans (free: Inter)",
+    "Translucent white rgba(255,255,255,0.15) over vivid blobs",
+    "Frosted cards with 1px light borders",
+    "Floating card stacks over colourful background",
+    "Motion: parallax blobs behind glass"
+   ],
+   "words": "glassmorphism, frosted glass card, backdrop blur, translucent, colourful blurred background",
+   "fits": [
+    "Weather or music widget",
+    "Overlay controls on media",
+    "OS-like dashboards"
+   ],
+   "avoid": "The AI default: purple-blue blobs + glass cards on everything; poor text contrast",
+   "web": "backdrop-filter: blur(20px) saturate(1.4); keep a fallback solid background",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Hype4: Glassmorphism",
+     "url": "https://hype4.academy/articles/design/glassmorphism-in-user-interfaces"
+    },
+    {
+     "title": "Apple macOS",
+     "url": "https://www.apple.com/macos/"
+    }
+   ]
+  },
+  {
+   "name": "Liquid Glass",
+   "family": "material-surface",
+   "marks": [
+    "SF Pro (system); web stand-in: Inter",
+    "Content colour shows through; tint follows content",
+    "Lens-like refraction and specular rim highlights",
+    "Floating controls and tab bars that morph and shrink on scroll",
+    "Motion: gooey morphing between control states"
+   ],
+   "words": "Apple Liquid Glass, iOS 26, refractive lens, specular highlight, floating morphing tab bar",
+   "fits": [
+    "iOS apps",
+    "Media and maps controls",
+    "Toolbars over content"
+   ],
+   "avoid": "Over-tinted panels on busy content become unreadable; fake versions look like 2021 glass",
+   "web": "SVG feDisplacementMap + backdrop-filter (Chromium only); Paper Shaders FlutedGlass for variants",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Apple Developer: Liquid Glass",
+     "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+     "title": "Apple Newsroom (WWDC 2025)",
+     "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+    }
+   ]
+  },
+  {
+   "name": "Claymorphism",
+   "family": "material-surface",
+   "marks": [
+    "Rounded friendly sans (free: Nunito, Fredoka)",
+    "Pastels: lilac #C9B6FF, peach #FFC9A9, mint #B5EAD7",
+    "Puffy rounded cards with outer + double inner shadows",
+    "Soft 3D clay illustrations",
+    "Motion: squishy press, springy bounce"
+   ],
+   "words": "claymorphism, puffy clay cards, inner shadows, pastel, soft 3D, rounded",
+   "fits": [
+    "Kids or learning app",
+    "Finance for beginners",
+    "Casual game",
+    "Onboarding"
+   ],
+   "avoid": "Childish for serious products; pastel 3D blobs are an AI favourite",
+   "web": "Layered box-shadow (outer + two inset); Spline for 3D assets",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Hype4: Claymorphism",
+     "url": "https://hype4.academy/articles/design/claymorphism-in-user-interfaces"
+    },
+    {
+     "title": "Smashing: Claymorphism",
+     "url": "https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/"
+    }
+   ]
+  },
+  {
+   "name": "Chrome / Liquid Metal",
+   "family": "material-surface",
+   "marks": [
+    "Heavy wide display (free: Unbounded, Syne ExtraBold) rendered as chrome",
+    "Silver gradient #F5F5F5-#8A8F98-#2B2E33 with sky reflections",
+    "Mercury blobs, melted metal letterforms",
+    "Single hero object on black or white",
+    "Motion: flowing reflections, morphing blobs"
+   ],
+   "words": "liquid chrome, mercury, metallic 3D type, reflective silver, liquid metal",
+   "fits": [
+    "Music release",
+    "Fashion drop",
+    "Jewellery",
+    "Tech launch"
+   ],
+   "avoid": "Chrome on black is a fast AI default; cheap gradient chrome looks flat",
+   "web": "Paper Shaders LiquidMetal; or three.js with an environment map",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Paper Shaders: Liquid Metal",
+     "url": "https://shaders.paper.design/liquid-metal"
+    },
+    {
+     "title": "Chrome Hearts",
+     "url": "https://www.chromehearts.com"
+    }
+   ]
+  },
+  {
+   "name": "3D Clay / Toy",
+   "family": "material-surface",
+   "marks": [
+    "Rounded sans (free: Nunito, Fredoka)",
+    "Bright toy palette with soft studio lighting",
+    "Chunky rounded 3D objects with matte plastic or clay finish",
+    "Isolated objects as icons or dioramas",
+    "Motion: wobble and spin on hover"
+   ],
+   "words": "3D clay icons, toy-like rounded 3D objects, soft studio light, matte plastic, diorama",
+   "fits": [
+    "Travel or marketplace icons",
+    "Onboarding",
+    "Kids learning",
+    "Feature grids"
+   ],
+   "avoid": "Generic Blender 3D icon packs are slop; inconsistent lighting looks fake",
+   "web": "Spline or three.js for live 3D; pre-render PNG/WebP sprites for performance",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Airbnb 2025 release (3D icons)",
+     "url": "https://news.airbnb.com/airbnb-2025-summer-release/"
+    },
+    {
+     "title": "Spline",
+     "url": "https://www.spline.design"
+    }
+   ]
+  },
+  {
+   "name": "Grainy Gradients",
+   "family": "material-surface",
+   "marks": [
+    "Clean sans or serif on top (free: Instrument Sans, Instrument Serif)",
+    "A light ramp in OKLCH: tinted near-black ground, chroma peaking mid-ramp, a near-white core (gradients.md)",
+    "Visible luminance film grain over the gradient, strongest in the midtones",
+    "Large soft shapes as backgrounds only",
+    "Motion: slow drift"
+   ],
+   "words": "grainy gradient, film grain noise, soft blurred colour field, analog texture",
+   "fits": [
+    "Music or podcast",
+    "Wellness",
+    "Creative portfolio",
+    "Event"
+   ],
+   "avoid": "Bad gradients, not gradients: purple-blue at equal lightness, sRGB mixing, a saturated core, colour grain",
+   "web": "techniques/recipes/shaders/grain-light.frag (or grain-silk, grain-mesh) with grain-palettes.js; CSS: recipes/css/grain-gradient.css; Paper Shaders GrainGradient",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Grainient (grainient.supply)",
+     "url": "https://grainient.supply/"
+    },
+    {
+     "title": "Paper Shaders: Grain Gradient",
+     "url": "https://shaders.paper.design/grain-gradient"
+    },
+    {
+     "title": "CSS-Tricks: Grainy Gradients",
+     "url": "https://css-tricks.com/grainy-gradients/"
+    }
+   ]
+  },
+  {
+   "name": "Gradient Mesh / Aura",
+   "family": "material-surface",
+   "marks": [
+    "Neo-grotesk (free: Inter, Geist)",
+    "Four-colour mesh over a pale or dark ground, neighbouring hues under 90 degrees apart, mixed in OKLab",
+    "Soft blended colour fields, glowing edges",
+    "Gradient behind clean white or dark UI",
+    "Motion: slow flowing mesh"
+   ],
+   "words": "animated mesh gradient, aura glow, soft blended colour field, Stripe-style",
+   "fits": [
+    "Fintech or SaaS hero",
+    "AI product",
+    "Event",
+    "Music"
+   ],
+   "avoid": "The 'AI startup' default; looks identical across sites",
+   "web": "techniques/recipes/shaders/grain-mesh.frag; CSS poster: recipes/css/grain-gradient.css .gg--mesh; Paper Shaders MeshGradient",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Stripe",
+     "url": "https://stripe.com"
+    },
+    {
+     "title": "Paper Shaders: Mesh Gradient",
+     "url": "https://shaders.paper.design/mesh-gradient"
+    },
+    {
+     "title": "Apple Intelligence",
+     "url": "https://www.apple.com/apple-intelligence/"
+    }
+   ]
+  },
+  {
+   "name": "Bento Grid",
+   "family": "tech-ui",
+   "marks": [
+    "Neo-grotesk (free: Inter, Geist)",
+    "Neutral base with one accent per tile",
+    "Rounded tiles of mixed sizes in a tight grid",
+    "Each tile one feature: stat, image, mini-demo",
+    "Motion: tiles animate on hover"
+   ],
+   "words": "bento grid layout, mixed-size rounded tiles, feature tiles, Apple keynote style",
+   "fits": [
+    "Product feature page",
+    "Portfolio",
+    "Dashboard home",
+    "Year-in-review"
+   ],
+   "avoid": "Default SaaS landing pattern; empty tiles filled with icons",
+   "web": "CSS Grid with grid-template-areas; container queries per tile",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Bento Grids gallery",
+     "url": "https://bentogrids.com"
+    },
+    {
+     "title": "Apple iPhone",
+     "url": "https://www.apple.com/iphone/"
+    }
+   ]
+  },
+  {
+   "name": "Dark SaaS",
+   "family": "tech-ui",
+   "marks": [
+    "Inter Display or Geist, tight tracking",
+    "Near-black #08090A, grey text #8A8F98, one accent glow",
+    "Hairline borders, gradient-stroke cards, soft glows behind product shots",
+    "Centred hero with product screenshot, logo wall, feature grid",
+    "Motion: subtle reveals, border beams"
+   ],
+   "words": "Linear-style dark landing page, near-black, hairline borders, subtle glow, Inter Display, product screenshot",
+   "fits": [
+    "Developer tool",
+    "B2B SaaS",
+    "AI product",
+    "Infrastructure"
+   ],
+   "avoid": "Neon-on-near-black is the AI default; every startup looks the same",
+   "web": "CSS borders + radial-gradient glows; Geist (open source) or Inter",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Linear",
+     "url": "https://linear.app"
+    },
+    {
+     "title": "Vercel",
+     "url": "https://vercel.com"
+    },
+    {
+     "title": "Raycast",
+     "url": "https://www.raycast.com"
+    }
+   ]
+  },
+  {
+   "name": "Neo-grotesk Minimal",
+   "family": "typographic",
+   "marks": [
+    "One neo-grotesk family (free: Inter, Geist, Hanken Grotesk, Instrument Sans)",
+    "Black, white, one grey; occasional single accent",
+    "Large type, thin rules, generous whitespace",
+    "Text-first layouts, small images",
+    "Motion: almost none"
+   ],
+   "words": "minimal neo-grotesk, black and white, big type, thin rules, generous whitespace",
+   "fits": [
+    "Studio or portfolio",
+    "Type foundry",
+    "Furniture brand",
+    "Docs"
+   ],
+   "avoid": "Can feel empty and anonymous",
+   "web": "CSS only; Inter or Hanken Grotesk (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Vitsœ",
+     "url": "https://www.vitsoe.com"
+    },
+    {
+     "title": "Klim Type Foundry",
+     "url": "https://www.klim.co.nz"
+    },
+    {
+     "title": "Are.na",
+     "url": "https://www.are.na"
+    }
+   ]
+  },
+  {
+   "name": "Blueprint / Technical",
+   "family": "tech-ui",
+   "marks": [
+    "Mono and technical sans (free: IBM Plex Mono, Martian Mono, Space Grotesk)",
+    "Blueprint blue #1E3A8A with white lines, or white with blue #2563EB lines",
+    "Dimension lines, callouts, exploded views, crosshairs",
+    "Grid paper background, numbered annotations",
+    "Motion: lines drawing in"
+   ],
+   "words": "blueprint technical drawing, dimension lines, exploded view, grid paper, callout labels, mono font",
+   "fits": [
+    "Hardware product",
+    "Developer docs",
+    "Architecture",
+    "Explainer"
+   ],
+   "avoid": "Fake diagrams with meaningless labels",
+   "web": "SVG with stroke-dasharray animation; CSS background grid; IBM Plex Mono",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Teenage Engineering",
+     "url": "https://teenage.engineering"
+    },
+    {
+     "title": "McMaster-Carr (CAD line drawings)",
+     "url": "https://www.mcmaster.com"
+    }
+   ]
+  },
+  {
+   "name": "Industrial Minimal",
+   "family": "tech-ui",
+   "marks": [
+    "Grotesk plus dot-matrix display (free: Doto, Space Mono)",
+    "Off-white #F2F2F0, black, one signal orange #FF5000 or red",
+    "Product-photo-led, labels and numbers like hardware markings",
+    "Strict grid, modular cards like device panels",
+    "Motion: mechanical, stepped"
+   ],
+   "words": "Dieter Rams Braun industrial design, Teenage Engineering, dot-matrix type, orange accent, hardware labels",
+   "fits": [
+    "Hardware or gadget",
+    "Audio app",
+    "Companion app",
+    "Minimal productivity"
+   ],
+   "avoid": "Copies Nothing/TE so closely it looks derivative",
+   "web": "CSS grid; Doto (Google Fonts) for dot-matrix; real product photos",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Teenage Engineering",
+     "url": "https://teenage.engineering"
+    },
+    {
+     "title": "Nothing",
+     "url": "https://nothing.tech"
+    },
+    {
+     "title": "Braun",
+     "url": "https://www.braun.com"
+    }
+   ]
+  },
+  {
+   "name": "Tech-noir",
+   "family": "tech-ui",
+   "marks": [
+    "Condensed or technical sans plus mono (free: Inter Tight, IBM Plex Mono)",
+    "Black, graphite #1A1A1A, bone white, muted signal orange or green",
+    "Cinematic dark photography of hardware, fog and night light",
+    "Sparse, serious layouts with mission-like copy",
+    "Motion: slow cinematic video, scan lines"
+   ],
+   "words": "tech-noir, dark cinematic hardware photography, defense-tech, graphite and bone, mono labels",
+   "fits": [
+    "Defense or deep-tech",
+    "Robotics",
+    "Security software",
+    "Aerospace"
+   ],
+   "avoid": "Menacing for consumer products; dark plus mono turns into hacker cliché",
+   "web": "Full-bleed video, CSS; IBM Plex Mono (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Anduril",
+     "url": "https://www.anduril.com"
+    },
+    {
+     "title": "Palantir",
+     "url": "https://www.palantir.com"
+    }
+   ]
+  },
+  {
+   "name": "Soft UI Pastel",
+   "family": "tech-ui",
+   "marks": [
+    "Rounded friendly sans (free: Nunito, Quicksand, DM Sans)",
+    "Pastels: butter #FFE9A8, peach #FFD3B6, sky #BDE0FE, lavender #CDB4DB",
+    "Rounded cards, soft shadows, cute characters",
+    "Spacious layouts, big friendly buttons",
+    "Motion: gentle springs and breathing"
+   ],
+   "words": "soft pastel UI, rounded cards, calm, cute character, gentle, friendly sans",
+   "fits": [
+    "Wellness or meditation",
+    "Habit tracker",
+    "Couples or social app",
+    "Kids"
+   ],
+   "avoid": "Generic AI wellness look; low contrast text",
+   "web": "CSS; Nunito (Google Fonts); Rive or Lottie characters",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Headspace",
+     "url": "https://www.headspace.com"
+    },
+    {
+     "title": "Finch",
+     "url": "https://finchcare.com"
+    }
+   ]
+  },
+  {
+   "name": "Data-art",
+   "family": "illustrative",
+   "marks": [
+    "Neutral sans plus mono labels (free: IBM Plex Sans/Mono)",
+    "Palette encodes data; often light paper or deep ink",
+    "Hand-drawn or generative marks, glyph legends",
+    "Dense, explorable compositions with annotations",
+    "Motion: data morphing and scrollytelling"
+   ],
+   "words": "data art, data humanism, Giorgia Lupi, hand-drawn data glyphs, generative visualization, annotated",
+   "fits": [
+    "Annual report or wrap-up",
+    "Journalism",
+    "Museum installation",
+    "Personal stats"
+   ],
+   "avoid": "Pretty but meaningless charts; unlabeled decoration",
+   "web": "D3, Observable Plot, canvas or WebGL; Scrollama for scrollytelling",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Giorgia Lupi",
+     "url": "https://www.giorgialupi.com"
+    },
+    {
+     "title": "The Pudding",
+     "url": "https://pudding.cool"
+    },
+    {
+     "title": "Fathom",
+     "url": "https://fathom.info"
+    }
+   ]
+  },
+  {
+   "name": "Kinetic Typography",
+   "family": "typographic",
+   "marks": [
+    "Variable fonts (free: Anybody, Big Shoulders Display, Roboto Flex, Climate Crisis)",
+    "Usually high contrast: black/white plus one accent",
+    "Type is the image: stretching, splitting, looping",
+    "Full-bleed type, minimal other content",
+    "Motion is the point: scroll-linked width, weight, position"
+   ],
+   "words": "kinetic typography, variable font animation, scroll-driven type, stretching letters, full-bleed type",
+   "fits": [
+    "Studio or agency",
+    "Event or festival",
+    "Music",
+    "Brand launch"
+   ],
+   "avoid": "Gratuitous motion kills reading; motion sickness",
+   "web": "GSAP (free, incl. SplitText) or CSS scroll-driven animations; variable fonts from Google Fonts",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "DIA Studio",
+     "url": "https://dia.studio"
+    },
+    {
+     "title": "Locomotive",
+     "url": "https://www.locomotive.ca"
+    }
+   ]
+  },
+  {
+   "name": "Future Medieval",
+   "family": "typographic",
+   "marks": [
+    "Blackletter (free: UnifrakturCook, Pirata One, Grenze Gotisch, Jacquard 24)",
+    "Bold contrasting colours: blood red #B3001B, gold #D4A017, ultramarine #1F3FBF, black",
+    "Medieval iconography: knights, heraldry, illuminated initials, woodcuts",
+    "Manuscript layouts mixed with digital effects (chrome, pixel, glitch)",
+    "Texture of vellum or woodcut; motion: rare"
+   ],
+   "words": "Future Medieval, blackletter, illuminated initials, heraldry, woodcut, bold contrasting colours, digital effects",
+   "fits": [
+    "Music or metal band",
+    "Streetwear",
+    "Game or fantasy",
+    "Craft beer"
+   ],
+   "avoid": "Blackletter at body size is unreadable; can read as far-right if careless",
+   "web": "UnifrakturCook / Pirata One (Google Fonts); SVG woodcut art; Paper Shaders dithering for digital mix",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "It's Nice That: Future Medieval",
+     "url": "https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824"
+    },
+    {
+     "title": "Kittl: Future Medieval",
+     "url": "https://www.kittl.com/blogs/future-medieval-design-stl/"
+    },
+    {
+     "title": "Europeana gallery",
+     "url": "https://www.europeana.eu/galleries/25808-design-trend-future-medieval"
+    }
+   ]
+  },
+  {
+   "name": "Micrographics",
+   "family": "typographic",
+   "marks": [
+    "Tiny mono and technical type (free: Geist Mono, Martian Mono, Space Mono)",
+    "Mostly black/white, one signal colour like safety orange #FF5F1F",
+    "Barcodes (Libre Barcode 128), registration marks, timestamps, part numbers",
+    "Dense label clusters around a big hero element",
+    "Motion: ticking numbers, scanning"
+   ],
+   "words": "micrographics, tiny technical type, barcodes, spec labels, registration marks, industrial symbols, timestamps",
+   "fits": [
+    "Sports or streetwear",
+    "Hardware",
+    "Event identity",
+    "Tech product"
+   ],
+   "avoid": "Fake noise labels with no meaning; illegible at phone sizes",
+   "web": "CSS grid of small labels; Libre Barcode 128 + Martian Mono (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "It's Nice That: 2026 trends (Micrographics)",
+     "url": "https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126"
+    },
+    {
+     "title": "Astrae Studio",
+     "url": "https://astrae.studio"
+    }
+   ]
+  },
+  {
+   "name": "Blotch",
+   "family": "typographic",
+   "marks": [
+    "Swollen, melting or leaking letterforms with ink-pooled joints",
+    "Often one flat colour on a contrasting ground: black on #F4F1EA, or bright on black",
+    "Blurred or dripping edges, fluid counters",
+    "Single wordmark as the main graphic",
+    "Motion: letters morph and pour"
+   ],
+   "words": "Blotch, shape-shifter logo, swollen melting letterforms, ink-pooled joints, liquid wordmark",
+   "fits": [
+    "Fashion or beauty wordmark",
+    "Drinks brand",
+    "Music",
+    "Art event"
+   ],
+   "avoid": "Wrecks legibility in UI; becomes AI 'melty' noise",
+   "web": "SVG goo filter (feGaussianBlur + feColorMatrix) on bold faces like Bagel Fat One; Paper Shaders Metaballs",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "King & Partners: Skims",
+     "url": "https://www.kingandpartners.com/work/skims/"
+    },
+    {
+     "title": "It's Nice That: Other wordmark",
+     "url": "https://www.itsnicethat.com/articles/cash-and-carry-other-graphic-design-project-120825"
+    },
+    {
+     "title": "It's Nice That: Chantelle Pulp",
+     "url": "https://www.itsnicethat.com/articles/monotype-chantelle-pulp-graphic-design-project-080126"
+    }
+   ]
+  },
+  {
+   "name": "Type Collage",
+   "family": "typographic",
+   "marks": [
+    "Mixed letters from many sources (free: Rubik Dirt, Abril Fatface, Bowlby One)",
+    "Paper colours with black ink and one bright",
+    "Cut-out letters, scanned found type",
+    "Words built from mismatched glyphs",
+    "Motion: letters swap and shuffle"
+   ],
+   "words": "type collage, pick and mix lettering, ransom note, scavenged letters, mismatched glyphs, zine",
+   "fits": [
+    "Bar or restaurant",
+    "Music",
+    "Zine",
+    "Youth campaign"
+   ],
+   "avoid": "Hard to read; ransom-note cliché",
+   "web": "Per-letter spans with different fonts; scanned letter images",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "It's Nice That: Trobar identity",
+     "url": "https://www.itsnicethat.com/articles/design-office-fun-trobar-graphic-design-project-210725"
+    },
+    {
+     "title": "It's Nice That: Slide Tackle Font",
+     "url": "https://www.itsnicethat.com/articles/los-crises-slide-tackle-font-graphic-design-project-040825"
+    }
+   ]
+  },
+  {
+   "name": "Risograph",
+   "family": "graphic-print",
+   "marks": [
+    "Chunky grotesk or hand type (free: Archivo Black, Space Grotesk)",
+    "Riso inks: fluo pink #FF48B0, blue #0078BF, yellow #FFE800, teal #00838A",
+    "Overprinting with multiply, misregistration, grain",
+    "Two-to-three colour illustrations",
+    "Texture is key; motion: slight registration shifts"
+   ],
+   "words": "risograph print, fluorescent pink and blue overprint, misregistration, grain, two-colour",
+   "fits": [
+    "Zine or publication",
+    "Event poster",
+    "Bakery or coffee",
+    "Studio portfolio"
+   ],
+   "avoid": "Fake riso without grain or overprint reads flat",
+   "web": "mix-blend-mode: multiply; offset layers; Paper Shaders GrainGradient/HalftoneDots; Stencil.wiki for ink colours",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Risotto Studio",
+     "url": "https://www.risottostudio.com"
+    },
+    {
+     "title": "Stencil.wiki (riso colours)",
+     "url": "https://stencil.wiki"
+    },
+    {
+     "title": "HATO",
+     "url": "https://hato.co"
+    }
+   ]
+  },
+  {
+   "name": "Halftone Print",
+   "family": "graphic-print",
+   "marks": [
+    "Comic or bold sans (free: Bangers, Archivo Black)",
+    "CMYK or limited spot colours: cyan #00AEEF, magenta #EC008C, yellow #FFF200",
+    "Visible dot screens on photos and fills",
+    "Bold outlines, speech bubbles (pop art) or newsprint photos",
+    "Motion: dot size scaling"
+   ],
+   "words": "halftone dots, Ben-Day dots, pop art, CMYK print, newsprint, Lichtenstein",
+   "fits": [
+    "Comic or entertainment",
+    "Editorial feature",
+    "Music poster",
+    "Retro brand"
+   ],
+   "avoid": "Pop art cliché; dots too fine vanish on screens",
+   "web": "Paper Shaders HalftoneDots; CSS radial-gradient dot patterns",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Roy Lichtenstein Foundation",
+     "url": "https://www.lichtensteinfoundation.org"
+    },
+    {
+     "title": "Paper Shaders: Halftone Dots",
+     "url": "https://shaders.paper.design/halftone-dots"
+    }
+   ]
+  },
+  {
+   "name": "Photocopy / Xerox",
+   "family": "graphic-print",
+   "marks": [
+    "Typewriter or grotesk (free: Courier Prime, Archivo)",
+    "Greyscale with toner black, occasional one spot colour",
+    "Faded ink, toner streaks, scanner debris, crumpled pages",
+    "Collaged pages, skewed scans",
+    "Motion: scan bar passing"
+   ],
+   "words": "photocopy aesthetic, xerox texture, low ink, toner streaks, scanner debris, greyscale zine",
+   "fits": [
+    "Record label or club",
+    "Zine",
+    "Fashion lookbook",
+    "Indie brand"
+   ],
+   "avoid": "Looks broken if used on UI elements",
+   "web": "Scanned textures as mask-image; SVG feTurbulence; Paper Shaders Dithering in greyscale",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "It's Nice That: Pressure Systems (Xerox identity)",
+     "url": "https://www.itsnicethat.com/articles/they-that-do-pressure-systems-graphic-design-project-111124"
+    },
+    {
+     "title": "It's Nice That: 2026 trends",
+     "url": "https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126"
+    }
+   ]
+  },
+  {
+   "name": "Sticker / Badge",
+   "family": "graphic-print",
+   "marks": [
+    "Fat display type (free: Bowlby One, Dela Gothic One)",
+    "Bright solids with white die-cut borders",
+    "Stickers with drop shadows and peeled corners, patches, stamps",
+    "Scattered overlapping sticker layouts",
+    "Motion: drag, peel and slap-down"
+   ],
+   "words": "sticker design, white die-cut border, sticker bomb collage, badges, patches, bright",
+   "fits": [
+    "Community or creator app",
+    "Merch store",
+    "Kids",
+    "Event"
+   ],
+   "avoid": "Random sticker clutter; cheap emoji-sticker look",
+   "web": "SVG with outline stroke + drop-shadow filter; draggable via pointer events",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Sticker Mule",
+     "url": "https://www.stickermule.com"
+    },
+    {
+     "title": "mmm.page",
+     "url": "https://mmm.page"
+    }
+   ]
+  },
+  {
+   "name": "Editorial Serif",
+   "family": "editorial",
+   "marks": [
+    "High-contrast serif headlines (free: Instrument Serif, Fraunces, Newsreader, EB Garamond)",
+    "Paper white or warm off-white with black ink",
+    "Big photography, pull quotes, drop caps",
+    "Column-based layouts, generous margins",
+    "Motion: almost none"
+   ],
+   "words": "editorial magazine layout, high-contrast serif, pull quotes, drop caps, large photography, columns",
+   "fits": [
+    "Publication or blog",
+    "Fashion or lifestyle",
+    "Hospitality",
+    "Long-form content"
+   ],
+   "avoid": "Cream + serif + terracotta is the AI 'tasteful' default",
+   "web": "CSS columns and grid; Instrument Serif or Newsreader (Google Fonts)",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Kinfolk",
+     "url": "https://www.kinfolk.com"
+    },
+    {
+     "title": "Cereal",
+     "url": "https://readcereal.com"
+    },
+    {
+     "title": "The New Yorker",
+     "url": "https://www.newyorker.com"
+    }
+   ]
+  },
+  {
+   "name": "Grid-heavy Swiss Revival",
+   "family": "editorial",
+   "marks": [
+    "Grotesk in many sizes (free: Inter Tight, Schibsted Grotesk; paid: Neue Montreal)",
+    "Black/white plus bold one-colour fields",
+    "Visible grids, index numbers, thin rules",
+    "Dense index-like lists, oversized type blocks",
+    "Motion: hover reveals of images in lists"
+   ],
+   "words": "neo-Swiss grid, visible rules, index list, oversized grotesk, black white and one bold colour",
+   "fits": [
+    "Studio portfolio",
+    "Cultural institution",
+    "Archive or index",
+    "Agency"
+   ],
+   "avoid": "Every agency site looks like this; easy to look cold",
+   "web": "CSS Grid, subgrid; Inter Tight (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Studio Dumbar",
+     "url": "https://studiodumbar.com"
+    },
+    {
+     "title": "Order",
+     "url": "https://www.order.design"
+    },
+    {
+     "title": "Pentagram",
+     "url": "https://www.pentagram.com"
+    }
+   ]
+  },
+  {
+   "name": "Newspaper / Broadsheet",
+   "family": "editorial",
+   "marks": [
+    "Blackletter masthead plus serif body (free: UnifrakturMaguntia, Old Standard TT, Libre Caslon)",
+    "Newsprint #F4F1EA with black, maybe one red",
+    "Columns, rules, datelines, small halftone photos",
+    "Multi-column dense layout, headline hierarchy",
+    "Motion: none or page-flip"
+   ],
+   "words": "newspaper broadsheet layout, masthead, columns, rules, dateline, newsprint, serif",
+   "fits": [
+    "News or newsletter",
+    "Recap or digest",
+    "Event program",
+    "Content-heavy site"
+   ],
+   "avoid": "Columns break on phones; fake newspaper gimmick",
+   "web": "CSS columns + grid; Old Standard TT (Google Fonts); Paper Shaders HalftoneDots for photos",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Semafor",
+     "url": "https://www.semafor.com"
+    },
+    {
+     "title": "Neue Zürcher Zeitung",
+     "url": "https://www.nzz.ch"
+    }
+   ]
+  },
+  {
+   "name": "Dark Luxury",
+   "family": "editorial",
+   "marks": [
+    "Thin high-contrast serif or wide caps (free: Bodoni Moda, Cormorant, Italiana)",
+    "Black #0A0A0A, warm grey, bronze or champagne #C8A96B",
+    "Large product photography in low light",
+    "Huge margins, few words, slow pacing",
+    "Motion: slow fades and video"
+   ],
+   "words": "dark luxury, black, thin serif, champagne accent, low-key product photography, generous whitespace",
+   "fits": [
+    "Car or watch brand",
+    "Fragrance",
+    "Hotel",
+    "Premium audio"
+   ],
+   "avoid": "Black + gold is a cliché; dark plus thin type kills readability",
+   "web": "CSS; Bodoni Moda (Google Fonts); full-bleed video",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Lamborghini",
+     "url": "https://www.lamborghini.com"
+    },
+    {
+     "title": "McLaren",
+     "url": "https://www.mclaren.com"
+    },
+    {
+     "title": "Byredo",
+     "url": "https://www.byredo.com"
+    }
+   ]
+  },
+  {
+   "name": "Corporate Memphis",
+   "family": "illustrative",
+   "marks": [
+    "Rounded geometric sans (Poppins and friends)",
+    "Flat pastels: purple #6C63FF, coral #FF6584, teal",
+    "Faceless flat people with huge limbs and tiny heads",
+    "Scenes of collaboration on laptops, floating plants",
+    "Motion: simple loops"
+   ],
+   "words": "Corporate Memphis, flat people, oversized limbs, Alegria, pastel",
+   "fits": [
+    "Avoid for brand work; at most internal docs"
+   ],
+   "avoid": "Signals generic tech; universally seen as bland",
+   "web": "Humaaans or unDraw assets; CSS",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "Wikipedia: Corporate Memphis",
+     "url": "https://en.wikipedia.org/wiki/Corporate_Memphis"
+    },
+    {
+     "title": "BUCK: Facebook Alegria",
+     "url": "https://buck.co/work/facebook-alegria"
+    },
+    {
+     "title": "Humaaans",
+     "url": "https://www.humaaans.com"
+    }
+   ]
+  },
+  {
+   "name": "Hand-drawn Doodle",
+   "family": "illustrative",
+   "marks": [
+    "Handwriting (free: Caveat, Kalam, Excalifont/Virgil)",
+    "Mostly black ink on white with one or two marker colours",
+    "Wobbly lines, arrows, scribbles, underlines",
+    "Loose layouts with annotations on top of UI",
+    "Motion: line boil, draw-on strokes"
+   ],
+   "words": "hand-drawn doodle, sketchy lines, marker annotations, wobbly arrows, handwriting font",
+   "fits": [
+    "Whiteboard or note tools",
+    "Food and drink",
+    "Education",
+    "Kids"
+   ],
+   "avoid": "Childish for serious tools; fake handwriting fonts look fake",
+   "web": "Rough.js for sketchy shapes; perfect-freehand for strokes; Caveat (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Excalidraw",
+     "url": "https://excalidraw.com"
+    },
+    {
+     "title": "tldraw",
+     "url": "https://www.tldraw.com"
+    },
+    {
+     "title": "Oatly",
+     "url": "https://www.oatly.com"
+    }
+   ]
+  },
+  {
+   "name": "Naive Design",
+   "family": "illustrative",
+   "marks": [
+    "Hand-lettered or wobbly type (free: Gaegu, Patrick Hand), drawn by a real hand",
+    "Crayon-like primaries on off-white",
+    "Wobbly drawings, uneven lines, naive figures",
+    "Loose, imperfect composition",
+    "Motion: stop-motion jitter"
+   ],
+   "words": "naive design, childlike drawings, wobbly hand-made lines, crayon colours, imperfect",
+   "fits": [
+    "Food or drink packaging",
+    "Indie brand",
+    "Kids",
+    "Campaign against AI polish"
+   ],
+   "avoid": "AI-faked naivety reads instantly; inconsistent hand is noise",
+   "web": "Scanned drawings as SVG; CSS steps() jitter",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Oatly",
+     "url": "https://www.oatly.com"
+    },
+    {
+     "title": "Kittl: 2027 trends (human craft)",
+     "url": "https://www.kittl.com/blogs/graphic-design-trends-2027/"
+    }
+   ]
+  },
+  {
+   "name": "Kawaii",
+   "family": "illustrative",
+   "marks": [
+    "Rounded Japanese-style sans (free: M PLUS Rounded 1c, Zen Maru Gothic, Mochiy Pop One)",
+    "Pastel pink #FFB7C5, cream, mint, baby blue",
+    "Chubby characters with dot eyes and blush cheeks",
+    "Rounded badges, speech bubbles, sparkles",
+    "Motion: bounce, squish, blink"
+   ],
+   "words": "kawaii, chibi characters, pastel pink, blush cheeks, rounded Japanese font, sparkles",
+   "fits": [
+    "Kids or teen app",
+    "Stationery or merch",
+    "Pet or companion app",
+    "Casual game"
+   ],
+   "avoid": "Infantilising for serious apps",
+   "web": "SVG characters; Rive for interactive; M PLUS Rounded 1c (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Sumikko Gurashi (San-X)",
+     "url": "https://www.san-x.co.jp/sumikko/"
+    },
+    {
+     "title": "Sanrio",
+     "url": "https://www.sanrio.com"
+    },
+    {
+     "title": "Finch",
+     "url": "https://finchcare.com"
+    }
+   ]
+  },
+  {
+   "name": "Isometric",
+   "family": "illustrative",
+   "marks": [
+    "Clean sans (free: Inter, Manrope)",
+    "Soft flat colours with three shade levels per surface",
+    "30-degree isometric objects, rooms, cities",
+    "Diorama scenes, modular tiles",
+    "Motion: small objects moving in the scene"
+   ],
+   "words": "isometric illustration, 30-degree projection, diorama, flat shaded, modular tiles",
+   "fits": [
+    "Explainer or infographic",
+    "Game",
+    "Infrastructure product",
+    "City or map"
+   ],
+   "avoid": "2017 SaaS-hero cliché",
+   "web": "SVG with isometric transforms; three.js orthographic camera",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Monument Valley",
+     "url": "https://www.monumentvalleygame.com"
+    },
+    {
+     "title": "Townscaper",
+     "url": "https://www.townscapergame.com"
+    }
+   ]
+  },
+  {
+   "name": "Western / Americana",
+   "family": "illustrative",
+   "marks": [
+    "Wood-type slab and Tuscan faces (free: Rye, Sancreek, Ewert, Holtwood One SC)",
+    "Leather brown #6B4226, denim #2E4A6B, rust #A0522D, cream",
+    "Wanted-poster layouts, stars, rope, horseshoes, badges",
+    "Centred poster layouts with ornaments",
+    "Texture: paper, leather, letterpress"
+   ],
+   "words": "Western Americana, wood type, Tuscan slab, wanted poster, leather and denim, letterpress",
+   "fits": [
+    "Outdoor or workwear brand",
+    "BBQ or whiskey",
+    "Country music",
+    "Ranch or travel"
+   ],
+   "avoid": "Theme-park kitsch; can feel exclusionary",
+   "web": "Rye / Sancreek (Google Fonts); SVG ornaments; paper textures",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Stetson",
+     "url": "https://www.stetson.com"
+    },
+    {
+     "title": "Filson",
+     "url": "https://www.filson.com"
+    },
+    {
+     "title": "Red Wing Heritage",
+     "url": "https://www.redwingheritage.com"
+    }
+   ]
+  },
+  {
+   "name": "Gothic / Occult",
+   "family": "illustrative",
+   "marks": [
+    "Blackletter and spiky metal faces (free: Pirata One, New Rocker, Metal Mania)",
+    "Black, bone #E8E1D3, blood red #8B0000, chrome or pewter",
+    "Skulls, moons, sigils, engravings, candles",
+    "Symmetric altar-like compositions",
+    "Texture: engraving and grain; motion: smoke or flicker"
+   ],
+   "words": "gothic occult, blackletter, engraving, skulls and moons, black and blood red, sigils",
+   "fits": [
+    "Metal band or merch",
+    "Drinks brand",
+    "Horror game",
+    "Tattoo studio"
+   ],
+   "avoid": "Edgy for its own sake; symbol misuse",
+   "web": "Pirata One (Google Fonts); SVG engravings; Paper Shaders for smoke/grain",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Liquid Death",
+     "url": "https://liquiddeath.com"
+    },
+    {
+     "title": "Ghost (band)",
+     "url": "https://www.ghost-official.com"
+    },
+    {
+     "title": "Killstar",
+     "url": "https://www.killstar.com"
+    }
+   ]
+  },
+  {
+   "name": "Japandi / Quiet Minimal",
+   "family": "organic-craft",
+   "marks": [
+    "Light sans or mincho serif (free: Zen Kaku Gothic New, Shippori Mincho)",
+    "Warm neutrals: oat #E9E3D9, clay #B9A58E, charcoal #2B2B2B, ink",
+    "Natural materials: linen, wood, stone, ceramics",
+    "Calm asymmetric layouts, much empty space",
+    "Motion: slow fades only"
+   ],
+   "words": "Japandi, wabi-sabi, quiet minimal, warm neutrals, natural materials, mincho serif, empty space",
+   "fits": [
+    "Furniture or home goods",
+    "Skincare",
+    "Hotel or spa",
+    "Tea or ceramics"
+   ],
+   "avoid": "Turns beige and anonymous; cream + serif default",
+   "web": "CSS; Shippori Mincho (Google Fonts); real product photography",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "MUJI",
+     "url": "https://www.muji.eu"
+    },
+    {
+     "title": "Karimoku Case",
+     "url": "https://www.karimoku-case.com"
+    }
+   ]
+  },
+  {
+   "name": "Organic / Biophilic",
+   "family": "organic-craft",
+   "marks": [
+    "Soft serif or humanist sans (free: Fraunces, Young Serif, Figtree)",
+    "Forest #2F4F3A, moss #7C8B4A, sand #E6D8B8, sky",
+    "Blobs, leaf shapes, topographic lines, natural photography",
+    "Flowing curved sections, rounded corners",
+    "Motion: growing, swaying, flowing"
+   ],
+   "words": "organic biophilic design, natural greens, leaf shapes, topographic lines, flowing curves, nature photography",
+   "fits": [
+    "Outdoor brand",
+    "Sustainability",
+    "Food or farm",
+    "Wellness"
+   ],
+   "avoid": "Greenwashing; random blob shapes",
+   "web": "SVG blob paths; topographic lines via SVG or canvas noise; Fraunces (Google Fonts)",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Patagonia",
+     "url": "https://www.patagonia.com"
+    },
+    {
+     "title": "Allbirds",
+     "url": "https://www.allbirds.com"
+    }
+   ]
+  },
+  {
+   "name": "Folk / Elemental Folk",
+   "family": "organic-craft",
+   "marks": [
+    "Chunky serifs or hand-cut letters (free: Fraunces, Alegreya)",
+    "Bright folk palette: red #D7263D, green #2E8B57, ochre #E3A72F, black",
+    "Floral repeats, birds, hearts, symmetry, linocut texture",
+    "Pattern-heavy surfaces, centred motifs",
+    "Texture: linocut, block print"
+   ],
+   "words": "folk art pattern, Scandinavian folk, linocut, symmetrical florals, bold red green ochre",
+   "fits": [
+    "Homeware and textiles",
+    "Food or bakery",
+    "Craft market",
+    "Seasonal campaign"
+   ],
+   "avoid": "Cultural appropriation risk; pattern overload",
+   "web": "SVG pattern tiles; Fraunces (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Wikipedia: Josef Frank",
+     "url": "https://en.wikipedia.org/wiki/Josef_Frank_(architect)"
+    },
+    {
+     "title": "Vistaprint 2026 trends (Elemental Folk)",
+     "url": "https://www.vistaprint.com/hub/graphic-design-trends"
+    }
+   ]
+  },
+  {
+   "name": "Cut-paper",
+   "family": "organic-craft",
+   "marks": [
+    "Bold rounded or hand-cut type (free: Bagel Fat One)",
+    "Paper colours with real shadows between layers",
+    "Torn and cut edges, layered depth, folds",
+    "Scenes built in stacked paper planes",
+    "Motion: stop-motion or parallax layers"
+   ],
+   "words": "cut paper, papercraft, layered paper with soft shadows, torn edges, stop-motion",
+   "fits": [
+    "Kids or education",
+    "Storytelling site",
+    "Craft brand",
+    "Game"
+   ],
+   "avoid": "Fake paper texture without real shadows looks flat",
+   "web": "Stacked layers with drop-shadow filters and parallax; photographed paper; WebGL torn-paper effects",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Awwwards: Miranda Paper Portfolio",
+     "url": "https://www.awwwards.com/sites/miranda-paper-portfolio"
+    },
+    {
+     "title": "ellusion Creative (paper film)",
+     "url": "https://ellusioncreative.com"
+    },
+    {
+     "title": "Media Molecule (Tearaway)",
+     "url": "https://www.mediamolecule.com"
+    }
+   ]
+  },
+  {
+   "name": "Scrapbook / Collage",
+   "family": "organic-craft",
+   "marks": [
+    "Typewriter plus handwriting (free: Special Elite, Caveat)",
+    "Paper, kraft and photo colours with tape and stamps",
+    "Taped photos, torn paper, notes, receipts",
+    "Overlapping, rotated elements on a canvas",
+    "Motion: drag, drop, pin"
+   ],
+   "words": "scrapbook collage, taped photos, torn paper, handwritten notes, stamps, rotated overlapping",
+   "fits": [
+    "Personal or couples memories app",
+    "Travel",
+    "Portfolio",
+    "Food"
+   ],
+   "avoid": "Clutter kills scanability; stock tape textures look cheap",
+   "web": "Absolute-positioned rotated elements; real scanned textures; pointer-drag",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Awwwards: SEATED",
+     "url": "https://www.awwwards.com/sites/seated"
+    },
+    {
+     "title": "Awwwards: Collage",
+     "url": "https://www.awwwards.com/sites/collage-hand-crafted-objects"
+    },
+    {
+     "title": "mmm.page",
+     "url": "https://mmm.page"
+    }
+   ]
+  },
+  {
+   "name": "Brutalism",
+   "family": "maximal-experimental",
+   "marks": [
+    "Default system type (Times, Arial, Courier) or free Terminal Grotesque (Velvetyne)",
+    "Browser defaults: white, black, blue links, raw colours",
+    "Exposed HTML structure, no decoration",
+    "Dense, unpolished, text-first layouts",
+    "Motion: none"
+   ],
+   "words": "web brutalism, raw HTML, system fonts, default blue links, no decoration, dense text",
+   "fits": [
+    "Personal site",
+    "Art project",
+    "News aggregator",
+    "Archive"
+   ],
+   "avoid": "Hostile for consumer products",
+   "web": "Plain HTML and minimal CSS",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Brutalist Websites",
+     "url": "https://brutalistwebsites.com"
+    },
+    {
+     "title": "Craigslist",
+     "url": "https://www.craigslist.org"
+    },
+    {
+     "title": "Drudge Report",
+     "url": "https://www.drudgereport.com"
+    }
+   ]
+  },
+  {
+   "name": "Neo-brutalism",
+   "family": "maximal-experimental",
+   "marks": [
+    "Bold grotesk (free: Space Grotesk, Archivo Black, Lexend Mega)",
+    "Flat brights: yellow #FFDC58, pink #FF90E8, mint #A3E635 with black",
+    "Thick black outlines, hard offset shadows (4px 4px 0 #000)",
+    "Chunky blocky cards and buttons",
+    "Motion: buttons press down into their shadow"
+   ],
+   "words": "neo-brutalism, thick black borders, hard offset shadow, flat bright colours, chunky buttons",
+   "fits": [
+    "Creator tools",
+    "Indie SaaS",
+    "Youth brand",
+    "Portfolio"
+   ],
+   "avoid": "Became a template look by 2023",
+   "web": "CSS border + box-shadow: 4px 4px 0 #000; neobrutalism.dev components",
+   "slop": "med",
+   "examples": [
+    {
+     "title": "Gumroad",
+     "url": "https://www.gumroad.com"
+    },
+    {
+     "title": "Neobrutalism components",
+     "url": "https://neobrutalism.dev"
+    }
+   ]
+  },
+  {
+   "name": "Anti-design",
+   "family": "maximal-experimental",
+   "marks": [
+    "Clashing faces, default fonts, distorted type",
+    "Deliberately jarring colours",
+    "Broken hierarchy, overlapping elements, odd cursors",
+    "Unconventional navigation",
+    "Motion: unexpected, erratic"
+   ],
+   "words": "anti-design, deliberately ugly, clashing fonts, broken grid, chaotic, unconventional navigation",
+   "fits": [
+    "Art collective",
+    "Fashion drop",
+    "Art school",
+    "Experimental portfolio"
+   ],
+   "avoid": "Becomes plain bad without intent; terrible for tasks",
+   "web": "CSS freedom: absolute positioning, custom cursors; any font",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "MSCHF",
+     "url": "https://mschf.com"
+    },
+    {
+     "title": "Yale School of Art",
+     "url": "https://www.art.yale.edu"
+    }
+   ]
+  },
+  {
+   "name": "Acid Graphics",
+   "family": "maximal-experimental",
+   "marks": [
+    "Wide or warped display (free: Unbounded, Syne) and gothic accents",
+    "Black with acid green #B6FF00, chrome, UV purple",
+    "Chrome 3D shapes, wireframes, rave flyers, distorted type",
+    "Dense poster layouts, rotated text",
+    "Motion: warp, glitch, strobe"
+   ],
+   "words": "acid graphics, rave flyer, chrome 3D, acid green on black, warped wide type, wireframes",
+   "fits": [
+    "Club or music event",
+    "Streetwear",
+    "Game",
+    "Fashion"
+   ],
+   "avoid": "Neon on black is an AI default; strobing harms users",
+   "web": "Paper Shaders LiquidMetal/Warp; three.js wireframes; Unbounded (Google Fonts)",
+   "slop": "high",
+   "examples": [
+    {
+     "title": "AIGA Eye on Design: Acid Graphics",
+     "url": "https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/"
+    },
+    {
+     "title": "daisyUI trends: Acid Graphics",
+     "url": "https://trends.daisyui.com/trend/acid-graphics/"
+    },
+    {
+     "title": "It's Nice That: Folch Acid Grotesk",
+     "url": "https://www.itsnicethat.com/articles/folch-josep-puy-acid-house-acid-grotesk-graphic-design-111219"
+    }
+   ]
+  },
+  {
+   "name": "Maximalism",
+   "family": "maximal-experimental",
+   "marks": [
+    "Mixed expressive faces (free: Bricolage Grotesque, Abril Fatface)",
+    "Saturated clashing colours, many at once",
+    "Patterns on patterns, big imagery, layered ornament",
+    "Dense full-bleed composition",
+    "Motion: lots, layered"
+   ],
+   "words": "maximalism, dopamine colours, patterns on patterns, bold layered, saturated clashing",
+   "fits": [
+    "Fashion",
+    "Retail",
+    "Festival",
+    "Art"
+   ],
+   "avoid": "Exhausting; hides the product",
+   "web": "CSS layering, SVG patterns; Bricolage Grotesque (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "Walala Studio (Camille Walala)",
+     "url": "https://www.camillewalala.com"
+    },
+    {
+     "title": "Dolce & Gabbana",
+     "url": "https://www.dolcegabbana.com"
+    }
+   ]
+  },
+  {
+   "name": "Tropical / Y2K Bubble",
+   "family": "maximal-experimental",
+   "marks": [
+    "Inflated bubble letters (free: Rubik Bubbles, Titan One, Chewy)",
+    "Juicy brights: mango #FFB300, coral #FF6B6B, lagoon #00C2C7, hot pink",
+    "Jelly gloss, fruit, palm leaves, sparkles",
+    "Rounded fun layouts, curvy section dividers",
+    "Motion: bouncy, jiggly"
+   ],
+   "words": "Y2K bubble letters, tropical fruit colours, glossy jelly, palm leaves, juicy, bouncy",
+   "fits": [
+    "Drinks or snacks",
+    "Beauty or body care",
+    "Summer campaign",
+    "Youth app"
+   ],
+   "avoid": "Sugary; hard to make serious",
+   "web": "SVG wavy dividers; CSS gloss highlights; Rubik Bubbles (Google Fonts)",
+   "slop": "low",
+   "examples": [
+    {
+     "title": "poppi",
+     "url": "https://drinkpoppi.com"
+    },
+    {
+     "title": "Sol de Janeiro",
+     "url": "https://www.soldejaneiro.com"
+    }
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "igloo-inc",
+   "title": "Igloo Inc: dust hologram landing",
+   "url": "https://www.igloo.inc/",
+   "by": "Abeto (dev) with Bureaux (design), for Igloo Inc / Pudgy Penguins",
+   "why": "A single cold material (ice, frost, snow) carries the whole page: the igloo assembles from a scan-like grid, then the scroll cuts to ice-encased objects, each one a project. The cursor blows the 3D projection apart into dust that settles back, so interaction feels physical but never breaks the composition. HUD-like small type stays out of the way. Awwwards Site of the Year 2024.",
+   "technique": "three.js scene with baked lighting; objects exported as volume/point data so they can dissolve into particles; a GPU fluid/curl-noise field pushed by the pointer displaces the particles; scroll position drives a timeline of camera cuts (GSAP).",
+   "elements": [
+    "hero",
+    "states-empty-404-loaders"
+   ]
+  },
+  {
+   "id": "mecha-corp",
+   "title": "Mecha Corporation: isometric robot street",
+   "url": "https://mechacorp.ai/",
+   "by": "unknown (not credited on the page)",
+   "why": "A night street corner in fixed isometric view, with a robot dog, traffic cones, a planter and a stone wall, modelled with real materials and lit by warm street light. The objects are the interface: orange selection boxes and labels sit on the 3D objects, and clicking them moves the story. Huge italic headline set on the same isometric angle as the floor, so the type belongs to the scene.",
+   "technique": "Orthographic camera over a small baked scene; raycast hover/click on objects draws a screen-space bracket and label; type is a CSS layer transformed to match the iso angle; camera eases between preset framings.",
+   "elements": [
+    "navigation-web",
+    "hero"
+   ]
+  },
+  {
+   "id": "sixg-studio",
+   "title": "6G Studio: free-fall avatar and helix of work",
+   "url": "https://6g-studio.com/",
+   "by": "Evan Fasquelle (direction) for 6G Studio; code written by Claude Code",
+   "why": "One idea carries everything: a 3D avatar falls through the centre while the client work orbits him in a helix, reflected on his jacket. A 'Zero gravity' switch inverts the page and lets the cards float free, with the music slowing. Client logos and nav stay tiny and calm, so the falling figure is the brand.",
+   "technique": "Rigged glTF avatar with a slow cloth swell; project cards as textured planes placed on a helix and rotated by scroll/drag with inertia; env-map reflection of the cards on the avatar; difference blend for the mode switch; GSAP for UI and page transitions.",
+   "elements": [
+    "hero",
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "why-zero",
+   "title": "Why Zero: draw a zero to begin",
+   "url": "https://why.zero.university/",
+   "by": "BUNQ LABS (Sindhur Dutta, creative director) for Zero University; the authors say unnamed AI tools sped up the 48-hour proof of concept, then four months of hand refinement",
+   "why": "The entry is a gesture: a huge green 3D hand follows your pointer and you must draw a zero; a ring fills as you trace, so the control explains its own progress. An accepted stroke seeds a frost shader that spreads from the stroke centre. The marble-and-frost backdrop and sculpted hand look like art direction, not a tech demo. Awwwards Site of the Month, Sep 2026. The owner singled it out: the glass shards, the storytelling and the composition are all exceptional.",
+   "technique": "Pointer stroke is tested for a closed loop (total signed angle near 2π, low radius variation, start near end); the ring shows progress live; on success the centroid seeds a ping-pong frost shader; three.js rigged hand follows the pointer; GSAP drives the six-stage scroll story.",
+   "elements": [
+    "onboarding",
+    "cursor-pointer",
+    "steps-how-it-works"
+   ]
+  },
+  {
+   "id": "outpace-studios",
+   "title": "Outpace Studios: work on a curved wall",
+   "url": "https://outpacestudios.com/",
+   "by": "Outpace Studios",
+   "why": "The whole case-study index is one ribbon of cards bent around you like the inside of a cylinder, moving sideways as you scroll; cards at the edges turn away in true perspective. Everything else (headline, one button, client logos) is small and quiet on white, so the curve is the only signature. Restraint is what makes it feel premium rather than gimmicky.",
+   "technique": "Cards placed on an arc (rotateY per card from its x position) inside a perspective container, or as planes in three.js bent by a vertex shader; scroll mapped to horizontal offset with lerp.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "era-residence",
+   "title": "ERA Residence: editorial real-estate story",
+   "url": "https://www.era-residence.com/",
+   "by": "The First The Last",
+   "why": "The page opens through an arch framing the pool, then the arch widens into the full render. Tall condensed serif headlines ('BOUTIQUE CONCEPT', 'BUILT TO STAY') with a script accent and type set along a circle make it read like a luxury magazine. Sky-blue fields and the plum intro come from the architecture itself. Awwwards Site of the Month, Aug 2026.",
+   "technique": "Clip-path mask (arch) scaled with scroll into a full-bleed image; display serif with a script overlay; text on a circular path; pinned chapters with small inline sliders.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "hero"
+   ]
+  },
+  {
+   "id": "the-line",
+   "title": "The Line: wordmark as the stage",
+   "url": "https://thelinestudio.com/",
+   "by": "The Line (animation studio, London)",
+   "why": "A screen-wide stencil wordmark sits in front of red-tinted film footage, so the logo is a physical layer of the hero. Below, project cards arrive tilted like sheets laid on a desk and straighten as they settle, with crop marks and frame-size labels borrowed from animation production. The studio's own craft (frames, crops, cels) becomes the UI language.",
+   "technique": "Full-bleed video with a colour overlay; giant SVG wordmark layered above; scroll-scrubbed rotation and translate on cards (sheet settle); crop marks as thin CSS borders and labels.",
+   "elements": [
+    "hero",
+    "logos-brand-marks",
+    "type-motion"
+   ]
+  },
+  {
+   "id": "oryzo",
+   "title": "Oryzo AI: a cork coaster sold like a launch",
+   "url": "https://oryzo.ai/",
+   "by": "Lusion",
+   "why": "A parody product (a cork coaster 'powered by AI') shot like a flagship launch: the coaster turns under the scroll with believable cork texture and light, a sculpted hand catches it, and big confident headlines land between turns. Every scene is one object, one line of copy, one move. The joke works because the craft is completely sincere. Awwwards Site of the Month, Apr 2026. The owner: \"extremely well designed, there is a lot we can learn from\".",
+   "technique": "Pinned sections where scroll progress drives the product's rotation and camera (three.js, physically based cork material with normal/roughness maps); hand model enters on cue; GSAP timelines per chapter; screen-edge glow as a post effect.",
+   "elements": [
+    "hero",
+    "scroll-and-pointer-effects"
+   ]
+  },
+  {
+   "id": "immersive-garden",
+   "title": "Immersive Garden: plaster relief home",
+   "url": "https://immersive-g.com/",
+   "by": "Immersive Garden",
+   "why": "The background is a white plaster bas-relief of flowers, branches and animals that shifts with the mouse and is lit softly, so depth comes from light on a real-looking material, not from shadows on cards. Project media slide across it as you scroll, captioned in a quiet serif. All colour comes from the work; the studio itself is white plaster.",
+   "technique": "Relief as a height/normal-mapped plane (or baked geometry) with a moving light following the pointer; HTML/WebGL media planes scroll over it; serif captions in DOM.",
+   "elements": [
+    "backgrounds",
+    "cursor-pointer"
+   ]
+  },
+  {
+   "id": "apple-airpods-pro",
+   "title": "Apple AirPods Pro 3 page",
+   "url": "https://www.apple.com/airpods-pro/",
+   "by": "Apple",
+   "why": "The signature is an iridescent sound-ring that recurs from the hero through each chapter, so noise cancellation is shown, not told. Silhouetted dancers inside the ring carry emotion; macro product renders carry precision. Every number ('2x more') gets its own calm moment. The benchmark for scroll-paced product storytelling with restraint.",
+   "technique": "Pinned sections with scroll-scrubbed video or image sequences drawn to canvas; large type revealed per chapter; autoplaying carousels with visible pause controls.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "numbers-data",
+    "steps-how-it-works"
+   ]
+  },
+  {
+   "id": "apple-imac",
+   "title": "Apple iMac: seven colours, one product",
+   "url": "https://www.apple.com/imac/",
+   "by": "Apple",
+   "why": "The page is a colour story: the rainbow 'All that.' headline, a colour picker that retints the product and its world, and copy that leans on colour ('More power to hue.'). Lifestyle shots and UI screens are tinted to each colourway, so one product reads as many personalities without a new layout per colour.",
+   "technique": "Variant picker drives CSS custom properties (accent, background tint) and swaps pre-rendered product images per colour; colour-matched photography.",
+   "elements": [
+    "toggles-segmented",
+    "backgrounds"
+   ]
+  },
+  {
+   "id": "apple-liquid-glass",
+   "title": "Apple Liquid Glass (iOS 26 onward)",
+   "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+   "by": "Apple Human Interface Design",
+   "why": "The owner's stated benchmark. Glass lives only on the controls layer (tab bars, toolbars, sliders, sheets) floating over content; it lenses and refracts what's under it, picks up a specular highlight as you move, and morphs: a tab pill stretches between tabs, buttons merge and split, a sheet grows out of the control that opened it. Content stays the hero; glass explains what's interactive.",
+   "technique": "On iOS: standard SwiftUI/UIKit components adopt it automatically; custom views use glassEffect() and GlassEffectContainer so nearby glass shapes blend and morph with matched IDs. On the web it can only be approximated: SVG displacement filter for edge lensing plus backdrop-filter, a moving specular gradient, and FLIP/morph for shape changes; in React Native use Expo GlassEffect on iOS.",
+   "elements": [
+    "tab-bar",
+    "buttons-controls",
+    "sheets-modals"
+   ]
+  },
+  {
+   "id": "family-wallet",
+   "title": "Family (iOS wallet): fly, don't teleport",
+   "url": "https://benji.org/family-values",
+   "by": "Benji Taylor and the Family team (Avara)",
+   "why": "The clearest public write-up of controls that explain themselves, with video of every moment: 'Continue' morphs letter by letter into 'Confirm', a pending spinner travels into the tab bar to show where the transaction lives, wallet addresses animate into their groups so sorting makes sense, and dynamic trays of different heights show each step of a flow. Delight is rationed: loud for rare moments (backup, setup), quiet for daily ones (a comma shifting as you type an amount).",
+   "technique": "Shared-element transitions between states; text morph that keeps shared glyphs in place; sheets/trays with height animated per step; directional slide matching tab order; springs everywhere; motion ranked by frequency of use.",
+   "elements": [
+    "transitions",
+    "buttons-controls",
+    "forms-inputs"
+   ]
+  },
+  {
+   "id": "flighty",
+   "title": "Flighty: flight state you read at a glance",
+   "url": "https://flighty.com/",
+   "by": "Flighty (Ryan Jones and team)",
+   "why": "Every card says what is happening now in the trip's language: 'Departed gate', 'Delayed 45m' with the new time next to the old, 'Gate changed' with the new gate, '22m early', the baggage belt. The status lives on the Lock Screen and Dynamic Island as a progress line, so you never open the app to know your state. Apple Design Award winner 2023.",
+   "technique": "A state machine per item mapped to plain-language labels and colour; deltas shown against the original; ActivityKit Live Activity for lock screen and Dynamic Island; push updates drive state changes.",
+   "elements": [
+    "numbers-data",
+    "states-empty-404-loaders",
+    "forms-inputs"
+   ]
+  },
+  {
+   "id": "vaul-drawer",
+   "title": "Vaul: a drawer that behaves like iOS",
+   "url": "https://vaul.emilkowal.ski/",
+   "by": "Emil Kowalski",
+   "why": "The web's closest match to a native iOS sheet: it follows your finger 1:1, the page behind scales back and rounds like iOS, it dampens as you drag past the top, snaps to points, and a flick dismisses based on velocity, not only distance. It is invisible craft: you only notice it when other web drawers feel wrong.",
+   "technique": "Pointer drag maps to translateY; release velocity decides dismiss or snap; rubber-band past bounds; background wrapper scales and rounds while open; focus trap and escape via Radix Dialog.",
+   "elements": [
+    "sheets-modals"
+   ]
+  },
+  {
+   "id": "apple-music-lyrics",
+   "title": "Apple Music: time-synced lyrics",
+   "url": "https://www.apple.com/apple-music/",
+   "by": "Apple",
+   "why": "Lyrics scroll on their own beat: the current line is large and bright, past lines dim, upcoming lines blur slightly, and words light up as they are sung. Type paced by time, with focus doing the hierarchy, is the native version of the karaoke caption the owner liked.",
+   "technique": "Timed lines and words; active line scales and gains opacity; distance-based blur and opacity for others; auto-scroll that pauses when the user scrolls; gradient fill per word on its timestamp.",
+   "elements": [
+    "type-motion"
+   ]
+  },
+  {
+   "id": "daylight-computer",
+   "title": "Daylight: a page lit by sunlight",
+   "url": "https://daylightcomputer.com/",
+   "by": "Daylight Computer Co.",
+   "why": "The whole page sits under dappled leaf shadows that slowly move, so the brand promise (a screen you use in sunlight) is felt before it's read. Warm film photography of the device outdoors, a soft serif-like sans with one italic accent, and an orange that matches the device's amber mode. Quiet, specific, impossible to mistake for a template.",
+   "technique": "Looping shadow video or blurred SVG leaf shapes as a multiply overlay with slow transform; film photography; restrained type scale.",
+   "elements": [
+    "backgrounds"
+   ]
+  },
+  {
+   "id": "pear",
+   "title": "Pear: a classical-painting world for an SEO agency",
+   "url": "https://pear.no/",
+   "by": "Kryntix Studio (per the studio's reel) for Pear, Oslo",
+   "why": "A dry offer (SEO and software for a revenue share) told as a Renaissance painting: a toga-clad figure pulls back a curtain on saturated blue, the curtain and clouds become the transitions, a hand grafts a pear branch ('We build it'), a golden pear is picked ('We rank it') and held by a youth in velvet ('We share in what it earns'). Every image is in one consistent painterly style, the copy is three words per scene, and the UI is a hairline grid with small mono labels.",
+   "technique": "Generated painterly stills and short clips (image + video models) exported as frame sequences or video; scroll position scrubs each scene; transitions are part of the footage (curtain pull, cloud wipe); a thin DOM grid and serif headlines sit above the canvas.",
+   "elements": [
+    "backgrounds",
+    "hero"
+   ]
+  },
+  {
+   "id": "meridian-calibre",
+   "title": "Meridian Calibre 01: a watch taken apart by the scroll",
+   "url": "https://meridian-mu-brown.vercel.app/",
+   "by": "TayqQ (fictional brand, portfolio piece)",
+   "why": "The scroll explodes a gold watch into crystal, bezel, hands, dial, movement and caseback, with a thin leader line and label for each part and a big '03/06' counter, then reassembles it. Serif headline with an italic accent ('Time, taken apart.'), black and brushed gold, one object per screen. It proves a Claude-built site can reach this level when a human holds the art direction and the model is real geometry.",
+   "technique": "One persistent three.js canvas across routes; a GSAP ScrollTrigger timeline moves each named mesh along its axis; DOM labels follow projected 3D points; PBR metals with an environment map; finish picker tweens material colour and the page background.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "steps-how-it-works"
+   ]
+  },
+  {
+   "id": "getty-tracing-art",
+   "title": "Getty: Tracing Art, a painting's life on a timeline",
+   "url": "https://www.getty.edu/tracingart/",
+   "by": "Resn for the Getty Research Institute",
+   "why": "Artworks and sculptures float in a white space around a calm serif headline; scrolling pulls one painting forward and then holds it still while a year scrubber moves along the bottom (1669, 1700, 1864, 1936) and one sentence per stop tells where it went next. The object stays, time moves. Museum-grade restraint: white, serif, real artworks. Awwwards Site of the Month, Jul 2025.",
+   "technique": "Floating artwork planes at varied depths that part as you scroll; then a pinned section where scroll progress maps to a timeline index (year label and caption swap, scrubber moves); serif text set large and centred.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "steps-how-it-works"
+   ]
+  },
+  {
+   "id": "ponpon-mania",
+   "title": "Ponpon Mania: an interactive comic as a homepage",
+   "url": "https://ponpon-mania.com/",
+   "by": "Patrick Heng",
+   "why": "A fully illustrated world: a cloud-shaped frame holds a sunset scene with a sheep, a wolf and a dinosaur, drawn in one confident flat style with a tight palette (orange, pink, violet, green), and the scene breathes and parallaxes in layers. The only UI is a 'read now' pill and a rotating badge. Proof that a playful, illustrated tone can still be crafted rather than cute. Awwwards Site of the Month, Oct 2025.",
+   "technique": "Layered illustration (separate PNG/SVG or textured planes) with depth-based parallax and idle motion; shaped mask frame; chapter navigation.",
+   "elements": [
+    "hero"
+   ]
+  },
+  {
+   "id": "animejs",
+   "title": "Anime.js: a mechanical engine as the homepage",
+   "url": "https://animejs.com/",
+   "by": "Julian Garnier",
+   "why": "The library sells itself by animating a machine: a turbine-like engine rotates and comes apart, line-drawn with leader labels, while a real editor UI beside it shows the timeline, easing curves and parameters that drive it. Rings with clock ticks and coloured segments act as live gauges. Mechanical, precise and honest: you see the control panel and its effect at the same time. Awwwards Site of the Month, May 2025.",
+   "technique": "Scroll-synced timelines rotate and separate parts; line-art render mode with SVG leader labels; ring gauges drawn with stroke-dasharray; an editor panel bound to the same timeline.",
+   "elements": [
+    "hero",
+    "scroll-and-pointer-effects"
+   ]
+  },
+  {
+   "id": "terminal-industries",
+   "title": "Terminal Industries: a movie-trailer homepage for yard software",
+   "url": "https://terminal-industries.com/",
+   "by": "REJOUICE",
+   "why": "Logistics B2B shot like a film: a truck silhouetted against a dusk sky, then aerial yard photography with computer-vision overlays that label trucks and lanes. Further down, a savings calculator updates its result live as you move the sliders, so the pitch becomes your own number. Shows that a cinematic hero and a frank B2B tool can share one page. Awwwards Site of the Month, Sep 2025.",
+   "technique": "Full-bleed graded video hero; aerial stills with SVG/DOM annotation boxes; pinned chapters; an interactive calculator whose output animates on input.",
+   "elements": [
+    "hero"
+   ]
+  },
+  {
+   "id": "active-theory",
+   "title": "Active Theory: glass spine, projects in orbit",
+   "url": "https://activetheory.net/",
+   "by": "Active Theory",
+   "why": "A looping glass ribbon with the studio mark at its head runs down through a dark, flower-strewn forest, and the work spirals around it as you fly down (one of the cards is their 20 Years of Xbox museum). The glass is real lensing: when the ring passes over the pixel headline 'CREATIVE DIGITAL EXPERIENCES' it bends and splits the letters. A small chapter pill at top right ('FLY UP / FLY DOWN') tells you where you are in the descent.",
+   "technique": "Transmission/refraction shader on a ribbon mesh sampling the rendered scene behind it (screen-space refraction with chromatic split); camera path driven by scroll with chapter snapping; project cards as planes on a spiral; foliage as instanced cards with depth of field.",
+   "elements": [
+    "hero"
+   ]
+  },
+  {
+   "id": "phantom-land",
+   "title": "Phantom: an infinite wall of work you drag",
+   "url": "https://phantom.land/",
+   "by": "Phantom",
+   "why": "The homepage is the whole portfolio: an endless grid of project tiles you drag in any direction with inertia, tiles wrapping seamlessly, each a different medium (3D characters, packaging, apps, posters). Small mono captions under each tile and a floating pill nav (Work / About / Careers) are the only chrome. It turns browsing into exploring without hiding anything.",
+   "technique": "Tiles laid out on a grid that wraps modulo its size in both axes; pointer drag plus wheel feed a velocity with friction; WebGL planes for performance; lazy-loaded textures by visibility.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "bruno-simon",
+   "title": "Bruno Simon: drive a toy car through the portfolio",
+   "url": "https://bruno-simon.com/",
+   "by": "Bruno Simon",
+   "why": "A portal ring opens on a dark grid and a small diorama materialises: a red off-road car, autumn trees, a bench, a lamp. You drive the car through the world and the projects are places in it. Everything is modelled in one toy-like, warmly lit style, so the low-poly look is a deliberate choice rather than a shortcut. Awwwards Site of the Month, Jan 2026.",
+   "technique": "three.js scene with baked lighting from Blender; simple vehicle physics; camera follows the car; interactive zones trigger project panels; a portal/reveal shader on load.",
+   "elements": [
+    "hero",
+    "states-empty-404-loaders"
+   ]
+  },
+  {
+   "id": "apple-visionos",
+   "title": "visionOS: glass windows in your room",
+   "url": "https://www.apple.com/apple-vision-pro/",
+   "by": "Apple",
+   "why": "The origin of Liquid Glass: app windows are panes of glass floating in your real room, picking up its light and colour, with depth and scale telling you what's near and what's background. The product page shows it honestly: a workspace of glass windows over a living room, a film screen over an aeroplane cabin.",
+   "technique": "Glass material that samples the environment behind it and adds a soft specular edge; depth separation by scale, blur and shadow; on the web approximated with backdrop-filter plus an edge highlight and parallax layers.",
+   "elements": [
+    "sheets-modals"
+   ]
+  },
+  {
+   "id": "shopify-renaissance",
+   "title": "Shopify Editions Winter '26: The Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "by": "Shopify Design",
+   "why": "A product-release page for 150+ features turned into a Renaissance gallery: portraits from old masters wear purple superhero masks, set against a starfield, each feature name ('Sidekick') set huge in a grotesk across the painting. Chapters tear open like paper to reveal the next feature, and a numbered index (I–XII) sits quietly at the left. Proof that a long, dense changelog can carry a single bold art direction. Awwwards Site of the Month, Feb 2026.",
+   "technique": "Art-directed collage (public-domain paintings + overlays) per chapter; giant display type layered over; torn-paper edge as an SVG/PNG mask driven by scroll; a fixed chapter index.",
+   "elements": [
+    "backgrounds",
+    "type-motion"
+   ]
+  },
+  {
+   "id": "ridgeline",
+   "title": "Ridgeline: real terrain, built by Claude through the Webflow MCP",
+   "url": "https://topography.webflow.io/",
+   "by": "Filip Zrnzevic (personal project)",
+   "why": "A hiking journal with a strict editorial system: a paragraph that reveals line by line as you scroll, one word ('ridgeline') highlighted in the single orange accent; then 'ONE FRAME IS NEVER THE WHOLE RANGE.' stacked huge in orange over storm-blue mountain photography, and a full-screen photo that collapses into a small plate among others. Per its case study the terrain scenes use real elevation data with a contour shader (the WebGL terrain did not render in our headless capture; the editorial layer did). It shows a Claude-built site reaching craft because the data, photography and art direction are real.",
+   "technique": "Heightmap mesh from SRTM data; one fragment shader for contour lines (fwidth keeps lines crisp); GPU snow; scroll-driven camera per chapter; a full-screen image collapsing into a plate with transform-only scaling; contour 'flood' page transition.",
+   "elements": [
+    "backgrounds",
+    "numbers-data"
+   ]
+  },
+  {
+   "id": "things3",
+   "title": "Things 3: the Magic Plus button",
+   "url": "https://culturedcode.com/things/",
+   "by": "Cultured Code",
+   "why": "The floating + button is a control you can drag: pull it into the list and a gap opens exactly where the new to-do will land, inside a project, drop it on the left margin to make a heading, or on the Inbox target to file it there, so the control previews its own result before you let go. To-dos open in place into a card rather than navigating away, and checkboxes fill with a small, exact animation. Apple Design Award winner.",
+   "technique": "Floating button becomes a drag proxy; list items spring apart to open an insertion gap at the predicted index; drop zones change the item type; new item expands in place (shared-element), with haptics on iOS.",
+   "elements": [
+    "buttons-controls"
+   ]
+  },
+  {
+   "id": "dynamic-island",
+   "title": "Dynamic Island and Live Activities",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+   "by": "Apple",
+   "why": "The OS-level answer to 'show me the state without making me open anything': a timer, a ride, a delivery or a call lives in the island in compact form, expands with a long press, and morphs smoothly between shapes as the state changes. Every shape is the same object growing and shrinking, never a new popup.",
+   "technique": "ActivityKit Live Activity with compact, minimal and expanded presentations; updates via push or app; shape morphs handled by the system. On the web: a fixed pill whose width/height animate between states (FLIP) with content cross-fades.",
+   "elements": [
+    "states-empty-404-loaders",
+    "buttons-controls"
+   ]
+  },
+  {
+   "id": "sunseto",
+   "title": "Sunseto: keep today's sun for tonight (Meng To, Claude-built)",
+   "url": "https://sunset.mengto.here.now/",
+   "by": "Meng To (fictional brand, demo for a tutorial)",
+   "why": "A solar-plus-battery offer told entirely through light: a Japanese house at dusk with panels on the kawara roof, warm interior glow, drifting cherry petals, and the headline 'Keep today's sun for tonight' in a soft serif. The time of day is the product promise. Prices sit in a calm editorial grid ('¥9,800 / month', '¥0 up front'). Rough edges remain (some floating decorative objects, a few overlapping labels mid-animation), which is exactly the last 10–20 % a human has to finish.",
+   "technique": "three.js house scene with baked warm lighting and emissive windows; petal particles kept sparse; editorial DOM grid for pricing; scroll drives camera and light intensity.",
+   "elements": [
+    "onboarding",
+    "backgrounds"
+   ]
+  },
+  {
+   "id": "daikifujita",
+   "title": "Daiki Fujita: an ice shard that holds the work",
+   "url": "https://daikifujita.com/",
+   "by": "Daiki Fujita",
+   "why": "The portfolio is one object: a glassy ice shard with the project logos slowly turning inside it and a ring of letters orbiting it, naming the work in view. Touching (on phones, holding) the shard breaks it into three works with a window into the dream between them; the refraction bends the real page behind it, so the glass reads as a material, not a filter. Big editorial type on a warm off-white grid sits behind, and a second 'Dream' mode is a full 3D game. The owner, 11 Dec: \"crazy… if we could build this it would be extremely valuable\".",
+   "technique": "The shard is generated in the browser from a softened sphere shaped by two layers of noise and cut by random planes. A custom 'page painter' draws the layout behind it onto a 2D canvas, which becomes the texture the ice refracts, so the real page bends through it; dispersion traces each colour channel separately, so logo edges fringe like crystal. Three.js, WebGL and GLSL drive the ice and the dream world; Web Audio synthesises every sound.",
+   "elements": [
+    "hero",
+    "logos-brand-marks",
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "goodgrowth",
+   "title": "Goodgrowth: projects on a globe, a CD spinning at the centre",
+   "url": "https://goodgrowth.com/",
+   "by": "Matt Stone (sound: Lane Fujita)",
+   "why": "The portfolio boots like a late-90s console (Insert Disc, a preloader counter with zeros for the O's), then shows the work as a strip wrapped round a globe you scroll or swipe, with a CD spinning at the centre that also answers the scroll. Snapping is tuned so every rest pose lands cleanly; a screen-space Bayer dither gives the whole thing a print-like lo-fi look.",
+   "technique": "Orthographic camera so meridians stay clean near the poles; the project band is one texture atlas shifted by latitude; the rotation ratio makes one project step advance the meridians exactly one step; on mobile a swipe commits exactly one step from where the gesture began; a shared Bayer dither runs in screen space.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "mathias-adolfsson",
+   "title": "Mathias Adolfsson: projects on a bent arc, a barrel gallery inside",
+   "url": "https://mathiasadolfsson.dev/",
+   "by": "Mathias Adolfsson",
+   "why": "Project images sit on a 180° oval arc in one full-screen WebGPU scene; the hovered slide bulges toward the cursor and the camera tilts a little. Opening a project expands its slide into the case-study backdrop, where a vertical barrel gallery bends with scroll speed and flattens at rest, so motion explains speed instead of decorating.",
+   "technique": "Each slide's loop position is wrapped, turned into an angle and mapped to x, z and y-rotation; the arc radius grows with the project count; a vertex shader bends every plane to the same circle (uWrapAmount). One rAF loop lerps carousel, tilt and light; GSAP runs timed transitions.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "juan-mora-romero",
+   "title": "Juan Mora Romero: an endless Lab you drag",
+   "url": "https://juanmoraromero.com/",
+   "by": "Juan Mora Romero",
+   "why": "The Lab is a draggable field with no edges: one arrangement repeats in every direction, so the experiments feel like a place you wander. A chromatic channel split grows with drag or scroll speed and fades after you stop, and the About page hangs posters that ripple like cloth. Awwwards Honorable Mention.",
+   "technique": "One arrangement in a fixed cluster; only a viewer offset changes, and each frame computes which whole-tile copies are on screen; a wrap folds the offset back into one tile to avoid precision drift; planes are pooled and real links follow them. The split samples the texture three times with per-channel offsets driven by a decaying energy value.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "itom-dev",
+   "title": "ITom Dev: a hand-drawn corridor of doors",
+   "url": "https://itomdev.com/",
+   "by": "Tomasz 'ITom' Szmajda",
+   "why": "There is no menu: you walk down a hand-drawn 3D corridor and each door opens a section of the work (about, an illustrated rooftop with project panels, an ocean with signposts). Scroll moves the camera, so it plays like a game while staying a portfolio. The owner also noted a clothesline gallery (11 Dec).",
+   "technique": "Scroll drives a camera down a 3D corridor built in Blender; doors are the navigation; custom shaders paint-reveal the sketched elements; compressed 3D assets keep it light on phones.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "navigation-web"
+   ]
+  },
+  {
+   "id": "aligncanvas",
+   "title": "AlignCanvas: a library of glass-edged galleries and carousels",
+   "url": "https://aligncanvas.com/",
+   "by": "AlignCanvas",
+   "why": "Over 160 motion templates for a set of pictures, and nearly all of them are one card system with different placements: rows, rings, columns, tilted walls, crossing lanes, twisting bands. What makes them feel premium is the frame itself: its left and right (or top and bottom) rims behave like thick liquid glass, pulling the cards out in streaks, swelling them into the corners and splitting them into a rainbow fringe, on a quiet #f4f4f4 ground. Every layout loops seamlessly and can be dragged.",
+   "technique": "One parametric engine: each layout is a function placing card i in 3D for the scroll position (position, rotation, scale, cylinder bend, depth blur, shade); cards render to a texture, then a post pass bends the frame's rims like glass (content pulled from the band's inner edge across it, magnified along the rim, seven-tap dispersion, mip blur, haze). Drag and wheel scrub the same position.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "grainient-supply",
+   "title": "Grainient: what premium gradients look like",
+   "url": "https://grainient.supply/",
+   "by": "Basit A. Khan (Grainient)",
+   "why": "Hundreds of gradients that never look like the AI default: each is light falling on a tinted near-black or pale ground, chroma peaking mid-ramp and fading to a near-white core, one firm edge and a long soft tail, most of the frame left dark, and fine luminance grain that also kills banding. Measured in detail in gradients.md.",
+   "technique": "Rebuild, don't download: grain-light.frag (lit edge, horizon, ring), grain-silk.frag, grain-mesh.frag with the 18 OKLCH palettes in grain-palettes.js, or grain-gradient.css for a still.",
+   "elements": [
+    "backgrounds",
+    "hero"
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "name": "Horizon aura",
+   "rejected": false,
+   "what": "An arc of light low on the screen, drifting, with grain and vignette.",
+   "feeling": "calm, cinematic, alive",
+   "fits": "hero or dashboard backdrop under one big number",
+   "family": "Light and auras",
+   "shader": "aura"
+  },
+  {
+   "name": "Ring aura",
+   "rejected": false,
+   "what": "The light closes into a ring with a dark core around a number.",
+   "feeling": "focused, dramatic",
+   "fits": "a single figure or state (balance, score, status)",
+   "family": "Light and auras",
+   "shader": "aura"
+  },
+  {
+   "name": "Ring aura, soft",
+   "rejected": false,
+   "what": "The same ring in blush and plum.",
+   "feeling": "soft, warm",
+   "fits": "light-hearted products, wellbeing",
+   "family": "Light and auras",
+   "shader": "aura"
+  },
+  {
+   "name": "Pale aura",
+   "rejected": false,
+   "what": "A light, warm palette for light themes.",
+   "feeling": "airy, optimistic",
+   "fits": "light themes, onboarding",
+   "family": "Light and auras",
+   "shader": "aura"
+  },
+  {
+   "name": "Premium lit edge, horizon, ring",
+   "rejected": false,
+   "what": "One light form on a tinted near-black or pale ground: a light ramp in OKLCH (chroma peaks mid-ramp, near-white core), film grain, dither.",
+   "feeling": "expensive, calm, cinematic",
+   "fits": "hero, launch, onboarding, paywall backdrops",
+   "family": "Light and auras",
+   "shader": "grain-light"
+  },
+  {
+   "name": "Silk folds",
+   "rejected": false,
+   "what": "Long folds of light, crisp where they catch it, decaying softly, with a lens split on the bright edge.",
+   "feeling": "fashion, music, premium dark",
+   "fits": "dark heroes, covers, event pages",
+   "family": "Light and auras",
+   "shader": "grain-silk"
+  },
+  {
+   "name": "Smooth blend",
+   "rejected": false,
+   "what": "A pale (or dark) mesh of four fields mixed in OKLab, one firm S-fold, one quiet corner.",
+   "feeling": "airy, soft, friendly",
+   "fits": "light themes, wellness, onboarding",
+   "family": "Light and auras",
+   "shader": "grain-mesh"
+  },
+  {
+   "name": "Aura that changes mood",
+   "rejected": false,
+   "what": "Colours and shape morph between states.",
+   "feeling": "responsive, meaningful",
+   "fits": "state changes (good → warning), paged screens",
+   "family": "Light and auras",
+   "shader": "aura"
+  },
+  {
+   "name": "Heat number on aura",
+   "rejected": false,
+   "what": "A dark core behind the digits, digits filled with flowing heat colours.",
+   "feeling": "energetic, rewarding",
+   "fits": "one hero number at a rare moment",
+   "family": "Light and auras",
+   "shader": "heat-number"
+  },
+  {
+   "name": "Thermal number",
+   "rejected": false,
+   "what": "Heat-camera digits that burn in. Tap to replay.",
+   "feeling": "scientific, surprising",
+   "fits": "reveal of a key stat, data stories",
+   "family": "Light and auras",
+   "shader": "thermal-number"
+  },
+  {
+   "name": "Living halo",
+   "rejected": false,
+   "what": "A ring of light that wobbles and shifts colour.",
+   "feeling": "mysterious, premium",
+   "fits": "loading/AI-thinking state, an avatar or logo frame",
+   "family": "Light and auras",
+   "shader": "living-halo"
+  },
+  {
+   "name": "Two lights meeting",
+   "rejected": false,
+   "what": "Two coloured lights drift together and flash white.",
+   "feeling": "connection, togetherness",
+   "fits": "two-party products (pairing, matching, sync)",
+   "family": "Light and auras",
+   "shader": "two-lights"
+  },
+  {
+   "name": "Water caustics",
+   "rejected": false,
+   "what": "Light on the bottom of a pool.",
+   "feeling": "water, calm, summer",
+   "fits": "wellness, travel, anything about water",
+   "family": "Light and auras",
+   "shader": "caustics"
+  },
+  {
+   "name": "Light shafts",
+   "rejected": true,
+   "what": "God rays from above.",
+   "feeling": "spiritual, dramatic",
+   "fits": "rarely: a reveal",
+   "family": "Light and auras",
+   "shader": "light-shafts"
+  },
+  {
+   "name": "Aurora curtains",
+   "rejected": true,
+   "what": "Northern-light curtains with streaks.",
+   "feeling": "night, nature",
+   "fits": "—",
+   "family": "Light and auras",
+   "shader": "aurora-curtains"
+  },
+  {
+   "name": "Ordered dither",
+   "rejected": false,
+   "what": "Two inks with a Bayer pattern.",
+   "feeling": "retro-computer, crafted",
+   "fits": "editorial, dev tools, playful brands",
+   "family": "Print textures",
+   "shader": "ordered-dither"
+  },
+  {
+   "name": "Halftone",
+   "rejected": false,
+   "what": "Two dot screens at different angles on paper.",
+   "feeling": "print, comic, editorial",
+   "fits": "magazines, posters, playful heroes",
+   "family": "Print textures",
+   "shader": "halftone"
+  },
+  {
+   "name": "Risograph",
+   "rejected": false,
+   "what": "Two inks out of register, with speckle.",
+   "feeling": "indie, handmade, warm",
+   "fits": "creative studios, zines, culture",
+   "family": "Print textures",
+   "shader": "risograph"
+  },
+  {
+   "name": "ASCII field",
+   "rejected": false,
+   "what": "A moving colour field drawn in letters.",
+   "feeling": "hacker, clever",
+   "fits": "dev tools, AI products, 404 pages",
+   "family": "Print textures",
+   "shader": null
+  },
+  {
+   "name": "Pixel mosaic",
+   "rejected": false,
+   "what": "A drifting gradient in big soft pixels.",
+   "feeling": "game-like, friendly",
+   "fits": "loading, transitions, playful brands",
+   "family": "Print textures",
+   "shader": "pixel-mosaic"
+  },
+  {
+   "name": "Liquid glass lens",
+   "rejected": false,
+   "what": "Refraction and colour fringes. Follows the pointer.",
+   "feeling": "optical, premium, tactile",
+   "fits": "hero toy, magnifier, iOS-26-like accents",
+   "family": "Glass and optics",
+   "shader": "liquid-glass-lens"
+  },
+  {
+   "name": "Fluted glass",
+   "rejected": false,
+   "what": "A field behind ribbed glass.",
+   "feeling": "architectural, calm",
+   "fits": "hero backgrounds, cards over imagery",
+   "family": "Glass and optics",
+   "shader": "fluted-glass"
+  },
+  {
+   "name": "Chromatic edge",
+   "rejected": false,
+   "what": "Edges split into red, green and blue.",
+   "feeling": "optical, edgy",
+   "fits": "a logo or icon moment, lens flavour",
+   "family": "Glass and optics",
+   "shader": "chromatic-edge"
+  },
+  {
+   "name": "Iridescent film",
+   "rejected": false,
+   "what": "Pearl with soap-bubble colours.",
+   "feeling": "pearl, delicate, luxury",
+   "fits": "beauty, cosmetics, premium cards",
+   "family": "Glass and optics",
+   "shader": "iridescent-film"
+  },
+  {
+   "name": "Torch",
+   "rejected": false,
+   "what": "Colour shows only under the pointer.",
+   "feeling": "discovery, intimacy",
+   "fits": "reveal sections, dark heroes",
+   "family": "Glass and optics",
+   "shader": "torch"
+  },
+  {
+   "name": "Glitch",
+   "rejected": false,
+   "what": "RGB split and slices that jump for a moment.",
+   "feeling": "digital, tense",
+   "fits": "error states, music, gaming",
+   "family": "Film, screens and lenses",
+   "shader": "glitch"
+  },
+  {
+   "name": "CRT screen",
+   "rejected": false,
+   "what": "Curved glass, scanlines, phosphor glow.",
+   "feeling": "nostalgic, warm tech",
+   "fits": "retro products, terminals, games",
+   "family": "Film, screens and lenses",
+   "shader": "crt-screen"
+  },
+  {
+   "name": "VHS tape",
+   "rejected": false,
+   "what": "Tracking noise, colour bleed, jitter.",
+   "feeling": "nostalgic, lo-fi",
+   "fits": "music, video, retro campaigns",
+   "family": "Film, screens and lenses",
+   "shader": "vhs-tape"
+  },
+  {
+   "name": "Light leak",
+   "rejected": false,
+   "what": "Warm film leaks with halation and heavy grain.",
+   "feeling": "filmic, warm, human",
+   "fits": "photography, lifestyle, editorial heroes",
+   "family": "Film, screens and lenses",
+   "shader": "light-leak"
+  },
+  {
+   "name": "Anamorphic flare",
+   "rejected": false,
+   "what": "A blue horizontal streak, like cinema lenses.",
+   "feeling": "cinematic, sci-fi",
+   "fits": "launches, film, tech heroes",
+   "family": "Film, screens and lenses",
+   "shader": "anamorphic-flare"
+  },
+  {
+   "name": "Bokeh",
+   "rejected": false,
+   "what": "Out-of-focus lights drifting.",
+   "feeling": "festive, dreamy",
+   "fits": "celebration, photography",
+   "family": "Film, screens and lenses",
+   "shader": "bokeh"
+  },
+  {
+   "name": "Star warp",
+   "rejected": false,
+   "what": "Stars streaking out from the centre.",
+   "feeling": "speed, launch",
+   "fits": "loading, launch moments",
+   "family": "Particles",
+   "shader": "star-warp"
+  },
+  {
+   "name": "Dust in light",
+   "rejected": false,
+   "what": "Floating dust motes catching light, with depth.",
+   "feeling": "quiet, atmospheric",
+   "fits": "editorial heroes, storytelling",
+   "family": "Particles",
+   "shader": "dust-motes"
+  },
+  {
+   "name": "Constellation",
+   "rejected": false,
+   "what": "Drifting points joined by fine lines when close.",
+   "feeling": "network, connection",
+   "fits": "data, AI, social graphs",
+   "family": "Particles",
+   "shader": null
+  },
+  {
+   "name": "Meteors",
+   "rejected": false,
+   "what": "Thin streaks falling across a dark card.",
+   "feeling": "launch, energy",
+   "fits": "dark hero cards",
+   "family": "Particles",
+   "shader": null
+  },
+  {
+   "name": "Sparkles",
+   "rejected": false,
+   "what": "Tiny stars that twinkle around a word.",
+   "feeling": "magic, delight",
+   "fits": "one highlighted word, success",
+   "family": "Particles",
+   "shader": null
+  },
+  {
+   "name": "Confetti burst",
+   "rejected": false,
+   "what": "A celebration burst. Tap to fire again.",
+   "feeling": "celebration",
+   "fits": "success moments only",
+   "family": "Particles",
+   "shader": null
+  },
+  {
+   "name": "Voronoi cells",
+   "rejected": false,
+   "what": "Moving cells like stained glass or foam.",
+   "feeling": "organic, structural",
+   "fits": "science, architecture, games",
+   "family": "Patterns from maths",
+   "shader": "voronoi-cells"
+  },
+  {
+   "name": "Flow field",
+   "rejected": false,
+   "what": "Thousands of threads following an invisible current.",
+   "feeling": "generative, fluid",
+   "fits": "creative-coding heroes, data art",
+   "family": "Patterns from maths",
+   "shader": null
+  },
+  {
+   "name": "Topographic lines",
+   "rejected": false,
+   "what": "Contour lines of a slowly moving landscape.",
+   "feeling": "outdoors, maps, calm",
+   "fits": "travel, outdoors, maps, editorial",
+   "family": "Patterns from maths",
+   "shader": "topographic"
+  },
+  {
+   "name": "Moiré",
+   "rejected": false,
+   "what": "Two ring patterns interfering.",
+   "feeling": "op-art, hypnotic",
+   "fits": "art, experimental",
+   "family": "Patterns from maths",
+   "shader": "moire"
+  },
+  {
+   "name": "Smoke",
+   "rejected": false,
+   "what": "Soft white smoke curling on black.",
+   "feeling": "moody, mysterious",
+   "fits": "dark heroes, fashion, music",
+   "family": "Fluids and elements",
+   "shader": "smoke"
+  },
+  {
+   "name": "Ink in water",
+   "rejected": false,
+   "what": "Blue and magenta ink spreading on paper-white.",
+   "feeling": "artistic, organic",
+   "fits": "creative, editorial, beauty",
+   "family": "Fluids and elements",
+   "shader": "ink-in-water"
+  },
+  {
+   "name": "Water ripple",
+   "rejected": false,
+   "what": "Rings spreading from the pointer.",
+   "feeling": "water, touch feedback",
+   "fits": "tap feedback, water brands",
+   "family": "Fluids and elements",
+   "shader": "ripple"
+  },
+  {
+   "name": "Watercolour",
+   "rejected": false,
+   "what": "Pigment pools with darker dried edges on paper.",
+   "feeling": "handmade, gentle",
+   "fits": "children, wellness, invitations",
+   "family": "Fluids and elements",
+   "shader": "watercolor"
+  },
+  {
+   "name": "Dot globe",
+   "rejected": false,
+   "what": "A rotating sphere of dots.",
+   "feeling": "global, connected",
+   "fits": "presence, maps, SaaS reach",
+   "family": "Depth and 3D",
+   "shader": null
+  },
+  {
+   "name": "Dot grid that reacts",
+   "rejected": false,
+   "what": "Dots push away and light up near the pointer.",
+   "feeling": "interactive, technical",
+   "fits": "dev tools heroes, portfolio",
+   "family": "Depth and 3D",
+   "shader": null
+  },
+  {
+   "name": "Border beam",
+   "rejected": false,
+   "what": "A short beam of light travelling round a card.",
+   "feeling": "precise, premium SaaS",
+   "fits": "a highlighted card, new features",
+   "family": "Lines and borders",
+   "shader": null
+  },
+  {
+   "name": "Spotlight cards",
+   "rejected": false,
+   "what": "Borders and surfaces light up near the pointer.",
+   "feeling": "responsive, polished",
+   "fits": "feature grids on dark",
+   "family": "Lines and borders",
+   "shader": null
+  },
+  {
+   "name": "Animated beam",
+   "rejected": false,
+   "what": "Light travelling along lines that connect things.",
+   "feeling": "systems, integrations",
+   "fits": "\"connects with\" diagrams",
+   "family": "Lines and borders",
+   "shader": null
+  },
+  {
+   "name": "Glowing grid",
+   "rejected": false,
+   "what": "A faint grid with lights running along its lines.",
+   "feeling": "engineering, blueprint",
+   "fits": "dev-tool heroes",
+   "family": "Lines and borders",
+   "shader": null
+  },
+  {
+   "name": "Radar sweep",
+   "rejected": true,
+   "what": "A sweeping beam with fading blips.",
+   "feeling": "searching, scanning",
+   "fits": "search/loading states",
+   "family": "Lines and borders",
+   "shader": null
+  },
+  {
+   "name": "Text scramble",
+   "rejected": false,
+   "what": "Letters decode into words.",
+   "feeling": "hacker, reveal",
+   "fits": "headlines, loading text",
+   "family": "Type in motion",
+   "shader": null
+  },
+  {
+   "name": "Split-flap board",
+   "rejected": false,
+   "what": "An airport board flipping to new words.",
+   "feeling": "travel, mechanical",
+   "fits": "departures, counters, timers",
+   "family": "Type in motion",
+   "shader": null
+  },
+  {
+   "name": "Breathing type",
+   "rejected": false,
+   "what": "A variable font growing wider and bolder.",
+   "feeling": "expressive, editorial",
+   "fits": "one hero word",
+   "family": "Type in motion",
+   "shader": null
+  },
+  {
+   "name": "Outline reveal",
+   "rejected": false,
+   "what": "Letters drawn as an outline, then filled.",
+   "feeling": "drawn, elegant",
+   "fits": "logo or headline reveal",
+   "family": "Type in motion",
+   "shader": null
+  },
+  {
+   "name": "Wave text",
+   "rejected": false,
+   "what": "Letters rising one after another.",
+   "feeling": "playful",
+   "fits": "short labels",
+   "family": "Type in motion",
+   "shader": null
+  },
+  {
+   "name": "Hand-drawn boil",
+   "rejected": false,
+   "what": "A wobbly line, redrawn a few times a second.",
+   "feeling": "hand-drawn, alive",
+   "fits": "illustrated brands",
+   "family": "Type in motion",
+   "shader": null
+  },
+  {
+   "name": "Burning dissolve",
+   "rejected": false,
+   "what": "Noise eats one image to reveal the next, with a glowing edge.",
+   "feeling": "dramatic transition",
+   "fits": "page or image transitions",
+   "family": "Transitions",
+   "shader": "burning-dissolve"
+  },
+  {
+   "name": "Pixel dissolve",
+   "rejected": true,
+   "what": "Blocks switch at random.",
+   "feeling": "digital transition",
+   "fits": "game-like, retro",
+   "family": "Transitions",
+   "shader": "pixel-dissolve"
+  },
+  {
+   "name": "Liquid wipe",
+   "rejected": true,
+   "what": "A wavy, refracting edge sweeps across.",
+   "feeling": "fluid transition",
+   "fits": "hero image changes, carousels",
+   "family": "Transitions",
+   "shader": "liquid-wipe"
+  },
+  {
+   "name": "Frosted glass, done right",
+   "rejected": false,
+   "what": "Blur, fine noise, a bright top edge, over moving colour.",
+   "feeling": "soft depth",
+   "fits": "overlays on rich colour or imagery",
+   "family": "Surfaces",
+   "shader": null
+  },
+  {
+   "name": "Soft clay",
+   "rejected": false,
+   "what": "Puffy 3D shapes from inner and outer shadows.",
+   "feeling": "toy-like, friendly",
+   "fits": "kids, playful apps",
+   "family": "Surfaces",
+   "shader": null
+  },
+  {
+   "name": "Embossed paper",
+   "rejected": false,
+   "what": "Letters pressed into paper.",
+   "feeling": "tactile, paper",
+   "fits": "stationery, invitations",
+   "family": "Surfaces",
+   "shader": null
+  },
+  {
+   "name": "Shimmer loading",
+   "rejected": false,
+   "what": "A soft light sweeping over placeholders.",
+   "feeling": "loading, polite",
+   "fits": "skeleton states",
+   "family": "Surfaces",
+   "shader": null
+  },
+  {
+   "name": "Displacement on hover",
+   "rejected": true,
+   "what": "The picture melts near the pointer.",
+   "feeling": "liquid, interactive",
+   "fits": "portfolio images, galleries",
+   "family": "Image treatments",
+   "shader": "displacement-hover"
+  },
+  {
+   "name": "Gradient map",
+   "rejected": true,
+   "what": "A grey image recoloured with two colours (duotone).",
+   "feeling": "editorial, branded photos",
+   "fits": "unifying mixed photography",
+   "family": "Image treatments",
+   "shader": "gradient-map"
+  },
+  {
+   "name": "Pixel sorting",
+   "rejected": true,
+   "what": "Bright pixels dragged into streaks.",
+   "feeling": "glitch-art, edgy",
+   "fits": "music, art",
+   "family": "Image treatments",
+   "shader": "pixel-sort"
+  },
+  {
+   "name": "Posterize",
+   "rejected": true,
+   "what": "Colour flattened into a few bands.",
+   "feeling": "graphic, flat",
+   "fits": "posters, illustration-like heroes",
+   "family": "Image treatments",
+   "shader": "posterize"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+/* The lenses: a sticky full-bleed stage runs the lit recipe; the index of names scrolls over it. */
+#shaders { position: relative; }
+.shaders-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; pointer-events: none; }
+.shaders-tile { position: absolute; inset: 2px 0 0; } /* 2px in: the GL scissor rounds outward, the black edge must cover the first row */
+/* Keep the names readable over bright worlds: dark on the list side and under the readout, open in between. */
+.shaders-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--k) 70%, transparent) 0, color-mix(in srgb, var(--k) 38%, transparent) 46%, color-mix(in srgb, var(--k) 8%, transparent) 72%, color-mix(in srgb, var(--k) 40%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--k) 70%, transparent) 0, transparent 22%, transparent 70%, color-mix(in srgb, var(--k) 75%, transparent) 100%);
+}
+.shaders-edge { position: absolute; inset: 0 0 auto; height: 100%; background: linear-gradient(180deg, var(--k) 0, var(--k) 18%, color-mix(in srgb, var(--k) 60%, transparent) 55%, transparent 100%); }
+.shaders-count {
+  position: absolute; right: var(--gutter); top: 96px; display: flex; align-items: baseline; gap: 10px; overflow: hidden; padding-top: 8px;
+}
+.shaders-count-n { display: block; font: 900 clamp(88px, 10vw, 180px)/.82 var(--display); font-variation-settings: "wdth" 62, "wght" 900; font-variant-numeric: tabular-nums; color: var(--b); }
+.shaders-count span { font: 500 14px/1 var(--mono); letter-spacing: .08em; color: var(--b2); }
+.shaders-hud { position: absolute; right: var(--gutter); bottom: 48px; width: min(380px, 30vw); text-shadow: 0 1px 16px color-mix(in srgb, var(--k) 80%, transparent); }
+.shaders-hud p { margin: 0; }
+.shaders-hud-name { font: 800 28px/1 var(--display); font-variation-settings: "wdth" 100, "wght" 800; text-transform: uppercase; color: var(--b); }
+.shaders-hud-line { margin-top: 14px !important; display: grid; gap: 6px; font: 400 14px/1.5 var(--mono); color: var(--b); }
+.shaders-hud-line span:first-child { color: var(--b); }
+.shaders-hud-line span:last-child { color: var(--b2); }
+.shaders-hud-file { margin-top: 16px !important; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--b) 24%, transparent); font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--b2); }
+
+.shaders-body { position: relative; margin-top: -100vh; padding: var(--s10) 0 var(--s8); }
+.shaders-head { max-width: 62%; padding-bottom: var(--s8); }
+.shaders-title { margin: 0; font-size: clamp(64px, 8.4vw, 150px); font-variation-settings: "wdth" 72, "wght" 860; }
+.shaders-lede { max-width: 44ch; margin: var(--s5) 0 0; font: 400 15px/1.6 var(--mono); color: var(--b); }
+
+.shaders-list { max-width: 68%; }
+.shaders-fam + .shaders-fam { margin-top: var(--s7); }
+.shaders-fam-h {
+  display: flex; gap: 10px; align-items: baseline; margin: 0 0 var(--s3); padding-left: 56px;
+  font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--b2);
+}
+.shaders-fam-h span { color: var(--dim); }
+.shaders-fam ol { margin: 0; padding: 0; list-style: none; }
+.shaders-row {
+  position: relative; display: flex; align-items: flex-start; gap: 0; width: 100%; margin: 0; padding: 0 0 0 56px; border: 0; background: none;
+  text-align: left; cursor: pointer; color: var(--b);
+}
+.shaders-row:focus-visible { outline-offset: -2px; }
+.shaders-row-n {
+  position: absolute; left: 0; top: .9em; font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--dim);
+  transition: color .2s;
+}
+.shaders-row-t {
+  position: relative; display: inline-block; white-space: nowrap;
+  font: 800 clamp(44px, 6vw, 108px)/.94 var(--display); font-variation-settings: "wdth" 62, "wght" 800; text-transform: uppercase; letter-spacing: -.01em;
+  opacity: .34; transform-origin: 0 50%;
+  transition: opacity .25s, color .2s, font-variation-settings .4s cubic-bezier(.2, .8, .2, 1), transform .4s cubic-bezier(.2, .8, .2, 1);
+  text-shadow: 0 2px 30px color-mix(in srgb, var(--k) 50%, transparent);
+}
+.shaders-row:hover .shaders-row-t { opacity: .7; }
+.shaders-row.is-on .shaders-row-t { opacity: 1; color: var(--pop); font-variation-settings: "wdth" 96, "wght" 860; transform: translateX(12px); }
+.shaders-row.is-on .shaders-row-n { color: var(--pop); }
+.shaders-foot { margin: var(--s8) 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+
+@media (max-width: 1100px) {
+  .shaders-head, .shaders-list { max-width: none; }
+  .shaders-hud { display: none; }
+}

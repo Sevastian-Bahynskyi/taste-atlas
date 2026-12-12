@@ -1,0 +1,77 @@
+/* Hero: type is the image. Black and bone; lime on Install and the one letter under the pointer. */
+#hero { position: relative; min-height: max(100svh, 760px); display: flex; flex-direction: column; isolation: auto; }
+
+/* H07: the single living background. The dither recipe runs greyed in the shader (grey: 1) under a veil, so only its rhythm shows. */
+.hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-dither { position: absolute; inset: 0; }
+.hero-veil {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 70% 110%, color-mix(in srgb, var(--k) 70%, transparent), var(--k) 78%),
+    color-mix(in srgb, var(--k) 80%, transparent);
+}
+.hero-bg::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to bottom, transparent, var(--k)); }
+
+/* H01 wordmark: a fixed layer (docks into the nav on scroll). Letters sit in measured boxes. */
+.hero-mark {
+  position: fixed; top: 0; left: 0; z-index: 43; pointer-events: none; transform-origin: 0 0; will-change: transform;
+  color: var(--b);
+}
+.hero-mark-row { display: flex; justify-content: center; height: calc(var(--fs, 200px) * .8); contain: layout style; }
+.hero-l { position: relative; display: flex; justify-content: center; flex: none; height: 100%; }
+.hero-mark-row.is-masked .hero-l { clip-path: inset(-30% -60% 0 -60%); }
+.hero-g {
+  position: relative; flex: none; display: block;
+  font: 400 var(--fs, 200px)/.8 var(--display); font-variation-settings: "wdth" 60, "wght" 800;
+  white-space: pre; font-kerning: none; font-variant-ligatures: none; letter-spacing: 0; text-transform: uppercase;
+  margin-top: calc(var(--fs, 200px) * .055);
+  transition: color .18s cubic-bezier(.2, .8, .2, 1);
+}
+.hero-l.is-hot .hero-g { color: var(--pop); transition-duration: .08s; }
+.hero-measure { position: absolute; left: -9999px; top: 0; visibility: hidden; font: 400 100px/1 var(--display); white-space: pre; font-kerning: none; letter-spacing: 0; text-transform: uppercase; }
+
+.hero-markspace { height: var(--mark-h, 22vw); margin-top: var(--mark-top, 96px); flex: none; }
+
+/* Body: "Make it ___" on the left, the claim and the two actions on the right. */
+.hero-body {
+  position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px;
+  align-items: start; padding-top: 44px; padding-bottom: 40px;
+}
+.hero-make { margin: 0; font: 400 clamp(56px, 6.2vw, 96px)/.92 var(--display); min-width: 0; }
+.hero-make-lead {
+  display: block; font-variation-settings: "wdth" 62, "wght" 260; text-transform: uppercase; color: var(--b2); letter-spacing: 0;
+  font-size: .62em; margin-bottom: 14px;
+}
+.hero-make-name {
+  display: flex; align-items: baseline; height: 1.12em; white-space: nowrap; text-decoration: none; color: var(--b);
+  font-family: var(--face, var(--display)), var(--display); font-weight: var(--face-w, 400); font-size: calc(1em * var(--face-s, 1));
+  letter-spacing: -0.01em;
+}
+.hero-make-noise { font: 300 .5em/1 var(--mono); color: var(--dim); letter-spacing: .04em; margin-left: .06em; }
+.hero-make-caret { align-self: center; width: 3px; height: .78em; margin-left: .08em; background: var(--b); animation: hero-caret 1.05s steps(1) infinite; }
+@keyframes hero-caret { 50% { opacity: 0; } }
+.hero-make-name:hover .hero-make-set { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; text-decoration-color: var(--dim); }
+
+.hero-side { min-width: 0; max-width: 520px; justify-self: end; align-self: end; padding-bottom: 6px; }
+.hero-claim { margin: 0 0 16px; font: 400 clamp(26px, 2.3vw, 36px)/1.05 var(--display); font-variation-settings: "wdth" 88, "wght" 640; letter-spacing: -0.01em; text-wrap: balance; }
+.hero-sub { margin: 0 0 28px; max-width: 46ch; font: 400 14px/1.6 var(--mono); color: var(--b2); text-wrap: pretty; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-install { min-width: 132px; justify-content: center; font-weight: 600; }
+.hero-browse:hover { border-color: var(--b2); }
+
+/* H05 census strip: one ruled line of rolling numbers, not stat cards. */
+.hero-census {
+  position: relative; list-style: none; margin: 0; padding-top: 18px; padding-bottom: 28px; display: flex; justify-content: space-between; gap: 24px;
+}
+.hero-census::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: -1px; height: 1px; background: var(--line); }
+.hero-stat { display: flex; align-items: baseline; gap: 10px; }
+.hero-odo { display: inline-flex; font: 400 34px/1 var(--display); font-variation-settings: "wdth" 72, "wght" 700; }
+.hero-dig { display: inline-block; width: .6em; height: 1em; overflow: hidden; text-align: center; }
+.hero-dig-col { display: block; line-height: 1; will-change: transform; }
+.hero-stat-l { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+
+@media (max-width: 1023px) {
+  .hero-body { grid-template-columns: 1fr; row-gap: 32px; }
+  .hero-side { justify-self: start; }
+  .hero-census { flex-wrap: wrap; }
+}

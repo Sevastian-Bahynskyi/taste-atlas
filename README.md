@@ -2,6 +2,8 @@
 
 An agent skill for **Claude Code** and **Codex** that widens what an agent considers when it builds or corrects web and mobile UI. It knows the elements (navigation, tab bar, buttons, hero, lists, footers, backgrounds, text motion, transitions…), many ways to build each one and where each is live; named styles; 37 live references (32 owner-approved, 5 candidates); a library of 109 running demos with every owner verdict and alias; free and paid sources and how to rebuild from looking at them. Craft and checks come from the skills it routes to: [Impeccable](https://github.com/pbakaus/impeccable), Emil Kowalski's design-engineering skill, apple-design, Anthropic's frontend-design and the Expo skills.
 
+**See it:** [sevastian-bahynskyi.github.io/taste-atlas](https://sevastian-bahynskyi.github.io/taste-atlas/), the atlas as a website (source in [`site/`](site/), deployed by `.github/workflows/pages.yml`).
+
 ## Where to go
 
 | Job | Go to |
