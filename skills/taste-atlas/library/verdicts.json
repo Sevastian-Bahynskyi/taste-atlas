@@ -65,6 +65,15 @@
   {"target": "r11-align-crossfire", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
   {"target": "r11-align-melt-row", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
   {"target": "r11-align-flip-trio", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
-  {"target": "r11-align-glass-gallery", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""}
+  {"target": "r11-align-glass-gallery", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-amphitheater", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-twist-band", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-flare-duo", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": "loved; bug: not smooth, artifact line each time a new layer lays on the old one"},
+  {"target": "r11-align-side-push", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-glass-carousel", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-orb-marquee", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-marquee", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": "loved; bug when cards cross each other"},
+  {"target": "r11-align-glass-feed", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
+  {"target": "r11-align-glass-stream", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": "loved; bug: it flickers"}
  ]
 }

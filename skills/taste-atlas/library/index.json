@@ -143,6 +143,47 @@
   },
   {
    "aliases": [
+    "amphitheater",
+    "amphitheatre",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-amphitheater",
+   "kind": "demo",
+   "hand": true,
+   "name": "Amphitheater: tiers of photos curving round you",
+   "feel": "Rows of photos rise in tiers around you like the seats of an amphitheatre, curving on their arcs and gliding round while a soft band of light sweeps along them.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · concentric arcs of concave-bent cards, tiers scaled to the same angular size · camera inside the bowl with a slow sway · light sweep",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Amphitheatre template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-amphitheater.js"
+  },
+  {
+   "aliases": [
     "crossfire",
     "aligncanvas layouts"
    ],
@@ -180,6 +221,46 @@
    ],
    "status": "loved",
    "demo": "demos/showpieces/r11-align-crossfire.js"
+  },
+  {
+   "aliases": [
+    "flare duo",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-flare-duo",
+   "kind": "demo",
+   "hand": true,
+   "name": "Flare duo: a wide card wiped by a flaring edge",
+   "feel": "A wide card on a quiet framed page; the next picture wipes across it from the left, its leading edge flaring up and toward you like a bent sheet of glass, then relaxing as it lands.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · wipe with a vertex-shader flare at the leading edge (swell, lift, rim shade, stretch, soften) · step motion · contact shadow",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Flare Duo template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": "loved; bug: not smooth, artifact line each time a new layer lays on the old one"
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-flare-duo.js"
   },
   {
    "aliases": [
@@ -223,6 +304,86 @@
   },
   {
    "aliases": [
+    "glass carousel",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-glass-carousel",
+   "kind": "demo",
+   "hand": true,
+   "name": "Glass carousel: a ring of curved cards around you",
+   "feel": "A ring of curved cards wrapped around the camera turns slowly; the side cards swing in close and melt into liquid-glass edges.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · ring of concave-bent cards, camera inside the ring, 58° lens · edge glass · flow motion",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Glass Carousel template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-glass-carousel.js"
+  },
+  {
+   "aliases": [
+    "glass feed",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-glass-feed",
+   "kind": "demo",
+   "hand": true,
+   "name": "Glass feed: a vertical feed melting into the top and bottom",
+   "feel": "A vertical feed of photos rises steadily and melts into liquid glass at the top and bottom of the frame.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · shared r11 align engine · edge glass on the top and bottom rims · vertical flow, drag or wheel to scrub",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Glass Feed template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-glass-feed.js"
+  },
+  {
+   "aliases": [
     "glass gallery",
     "glass row",
     "aligncanvas layouts"
@@ -261,6 +422,87 @@
    ],
    "status": "loved",
    "demo": "demos/showpieces/r11-align-glass-gallery.js"
+  },
+  {
+   "aliases": [
+    "glass stream",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-glass-stream",
+   "kind": "demo",
+   "hand": true,
+   "name": "Glass stream: three columns streaming opposite ways through glass",
+   "feel": "Three columns of photos stream in opposite directions and pour into liquid glass at the top and bottom of the frame.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · shared r11 align engine · columns with alternating direction and half-card offset · top and bottom edge glass",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Glass Stream template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": "loved; bug: it flickers"
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-glass-stream.js"
+  },
+  {
+   "aliases": [
+    "marquee",
+    "bent marquee",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-marquee",
+   "kind": "demo",
+   "hand": true,
+   "name": "Marquee: two curved ribbons of photos crossing",
+   "feel": "Two ribbons of photos wrap around unseen cylinders, tilted so they cross in an X, and scroll past each other in opposite directions.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · cards on tilted cylinders (Rz·Ry chain), bent to the cylinder · side fade and shade · surge in the flow",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Bent Marquee template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": "loved; bug when cards cross each other"
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-marquee.js"
   },
   {
    "aliases": [
@@ -344,6 +586,87 @@
   },
   {
    "aliases": [
+    "orb marquee",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-orb-marquee",
+   "kind": "demo",
+   "hand": true,
+   "name": "Orb marquee: round photos stretched by thin glass",
+   "feel": "A row of round photos glides through the frame; at each side a thin strip of glass pulls every orb into a long, rainbow-edged smear.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · circular card mask · narrow high-stretch edge glass · flow motion",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Orb Marquee template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-orb-marquee.js"
+  },
+  {
+   "aliases": [
+    "side push",
+    "slide push",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-side-push",
+   "kind": "demo",
+   "hand": true,
+   "name": "Side push: each photo shoves the last off with a motion blur",
+   "feel": "A row of photos where each new one pushes the last off the frame with a quick, motion-blurred shove; the side rims are narrow glass.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "drag",
+   "tech": "three.js · shared r11 align engine · step motion (fast quint ease) · per-card motion blur and stretch from speed · edge glass",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Slide Push template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-side-push.js"
+  },
+  {
+   "aliases": [
     "tilt grid",
     "aligncanvas layouts"
    ],
@@ -381,6 +704,46 @@
    ],
    "status": "loved",
    "demo": "demos/showpieces/r11-align-tilt-grid.js"
+  },
+  {
+   "aliases": [
+    "twist band",
+    "aligncanvas layouts"
+   ],
+   "refs": [],
+   "live": [],
+   "id": "r11-align-twist-band",
+   "kind": "demo",
+   "hand": true,
+   "name": "Twist band: rows of screens up a twisting ribbon",
+   "feel": "Rows of screens ride up a curved band that twists like a ribbon in the air, each row turning and shading as it climbs.",
+   "element": "cards-galleries",
+   "family": "showpieces",
+   "lab_kind": "scroll",
+   "tech": "three.js · shared r11 align engine · cards bent onto a band, the band twisted by a sine of height · leaning group pose · turn shading",
+   "libs": [
+    "three"
+   ],
+   "gl": true,
+   "source": {
+    "label": "AlignCanvas, Twist Band template (look only)",
+    "url": "https://aligncanvas.com/"
+   },
+   "licence": "original code; three.js MIT",
+   "rebuilds": [
+    "aligncanvas"
+   ],
+   "verdicts": [
+    {
+     "v": "loved",
+     "date": "2026-12-12",
+     "seen": "live",
+     "where": "Carousel Review page, Align Canvas layouts (played inside the page)",
+     "note": ""
+    }
+   ],
+   "status": "loved",
+   "demo": "demos/showpieces/r11-align-twist-band.js"
   },
   {
    "aliases": [],
@@ -6736,297 +7099,6 @@
    ],
    "status": "ask",
    "demo": "demos/micro-interactions/r4-accordion-gallery.js"
-  },
-  {
-   "aliases": [
-    "amphitheater",
-    "amphitheatre",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-amphitheater",
-   "kind": "demo",
-   "hand": true,
-   "name": "Amphitheater: tiers of photos curving round you",
-   "feel": "Rows of photos rise in tiers around you like the seats of an amphitheatre, curving on their arcs and gliding round while a soft band of light sweeps along them.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · concentric arcs of concave-bent cards, tiers scaled to the same angular size · camera inside the bowl with a slow sway · light sweep",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Amphitheatre template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-amphitheater.js"
-  },
-  {
-   "aliases": [
-    "flare duo",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-flare-duo",
-   "kind": "demo",
-   "hand": true,
-   "name": "Flare duo: a wide card wiped by a flaring edge",
-   "feel": "A wide card on a quiet framed page; the next picture wipes across it from the left, its leading edge flaring up and toward you like a bent sheet of glass, then relaxing as it lands.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · wipe with a vertex-shader flare at the leading edge (swell, lift, rim shade, stretch, soften) · step motion · contact shadow",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Flare Duo template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-flare-duo.js"
-  },
-  {
-   "aliases": [
-    "glass carousel",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-glass-carousel",
-   "kind": "demo",
-   "hand": true,
-   "name": "Glass carousel: a ring of curved cards around you",
-   "feel": "A ring of curved cards wrapped around the camera turns slowly; the side cards swing in close and melt into liquid-glass edges.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · ring of concave-bent cards, camera inside the ring, 58° lens · edge glass · flow motion",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Glass Carousel template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-glass-carousel.js"
-  },
-  {
-   "aliases": [
-    "glass feed",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-glass-feed",
-   "kind": "demo",
-   "hand": true,
-   "name": "Glass feed: a vertical feed melting into the top and bottom",
-   "feel": "A vertical feed of photos rises steadily and melts into liquid glass at the top and bottom of the frame.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "scroll",
-   "tech": "three.js · shared r11 align engine · edge glass on the top and bottom rims · vertical flow, drag or wheel to scrub",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Glass Feed template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-glass-feed.js"
-  },
-  {
-   "aliases": [
-    "glass stream",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-glass-stream",
-   "kind": "demo",
-   "hand": true,
-   "name": "Glass stream: three columns streaming opposite ways through glass",
-   "feel": "Three columns of photos stream in opposite directions and pour into liquid glass at the top and bottom of the frame.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "scroll",
-   "tech": "three.js · shared r11 align engine · columns with alternating direction and half-card offset · top and bottom edge glass",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Glass Stream template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-glass-stream.js"
-  },
-  {
-   "aliases": [
-    "marquee",
-    "bent marquee",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-marquee",
-   "kind": "demo",
-   "hand": true,
-   "name": "Marquee: two curved ribbons of photos crossing",
-   "feel": "Two ribbons of photos wrap around unseen cylinders, tilted so they cross in an X, and scroll past each other in opposite directions.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · cards on tilted cylinders (Rz·Ry chain), bent to the cylinder · side fade and shade · surge in the flow",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Bent Marquee template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-marquee.js"
-  },
-  {
-   "aliases": [
-    "orb marquee",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-orb-marquee",
-   "kind": "demo",
-   "hand": true,
-   "name": "Orb marquee: round photos stretched by thin glass",
-   "feel": "A row of round photos glides through the frame; at each side a thin strip of glass pulls every orb into a long, rainbow-edged smear.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · circular card mask · narrow high-stretch edge glass · flow motion",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Orb Marquee template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-orb-marquee.js"
-  },
-  {
-   "aliases": [
-    "side push",
-    "slide push",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-side-push",
-   "kind": "demo",
-   "hand": true,
-   "name": "Side push: each photo shoves the last off with a motion blur",
-   "feel": "A row of photos where each new one pushes the last off the frame with a quick, motion-blurred shove; the side rims are narrow glass.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "drag",
-   "tech": "three.js · shared r11 align engine · step motion (fast quint ease) · per-card motion blur and stretch from speed · edge glass",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Slide Push template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-side-push.js"
-  },
-  {
-   "aliases": [
-    "twist band",
-    "aligncanvas layouts"
-   ],
-   "refs": [],
-   "live": [],
-   "id": "r11-align-twist-band",
-   "kind": "demo",
-   "hand": true,
-   "name": "Twist band: rows of screens up a twisting ribbon",
-   "feel": "Rows of screens ride up a curved band that twists like a ribbon in the air, each row turning and shading as it climbs.",
-   "element": "cards-galleries",
-   "family": "showpieces",
-   "lab_kind": "scroll",
-   "tech": "three.js · shared r11 align engine · cards bent onto a band, the band twisted by a sine of height · leaning group pose · turn shading",
-   "libs": [
-    "three"
-   ],
-   "gl": true,
-   "source": {
-    "label": "AlignCanvas, Twist Band template (look only)",
-    "url": "https://aligncanvas.com/"
-   },
-   "licence": "original code; three.js MIT",
-   "rebuilds": [
-    "aligncanvas"
-   ],
-   "verdicts": [],
-   "status": "open",
-   "demo": "demos/showpieces/r11-align-twist-band.js"
   },
   {
    "aliases": [],
