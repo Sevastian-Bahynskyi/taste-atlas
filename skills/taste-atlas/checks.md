@@ -25,3 +25,6 @@ Test these before shipping a flow: back mid-payment pays twice · back closes th
 
 ## Hero, 10 steps (Kevin Kopp)
 The list lives on the hero page: [`elements/hero.md`](elements/hero.md). Its removals overlap Impeccable; its additions (full-screen imagery, spread layout, text reveal, media switch) are hero options.
+
+## Show a shader on what suits it (owner rule, 12 Dec 2026)
+A shader judged on the wrong picture looks broken. Check `techniques/recipes/inputs.json` first. Generators (liquid metal, mesh gradient, god rays, auras) show raw and full-bleed, never pasted on a poster. Filters get the picture they were made for: water, waves and lenses on real photos and landscapes; halftones on mid-tone portraits and products; glitch, VHS and CRT on a face or a night scene. Transitions get two pictures that belong together (same light, same subject family). Flat poster art and dark space scenes shred most filters. Look at every pairing before you show it.

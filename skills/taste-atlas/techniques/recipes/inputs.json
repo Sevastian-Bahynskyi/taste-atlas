@@ -1,0 +1,473 @@
+{
+ "note": "What each shader takes as input, so it is shown on the right picture. generator: makes its own image, show it raw and full-bleed. filter: needs a picture under it (suits = the kinds that show it best). transition: needs two matching pictures. type: needs a type or number mask. Some own recipes (halftone, posterize, pixel-sort, ripple…) paint their own demo and are generators as written; port them to read TX before using them as filters.",
+ "shaders": {
+  "anamorphic-flare": {
+   "kind": "generator",
+   "suits": []
+  },
+  "aura": {
+   "kind": "generator",
+   "suits": []
+  },
+  "aurora-curtains": {
+   "kind": "generator",
+   "suits": []
+  },
+  "bokeh": {
+   "kind": "generator",
+   "suits": []
+  },
+  "burning-dissolve": {
+   "kind": "generator",
+   "suits": []
+  },
+  "caustics": {
+   "kind": "generator",
+   "suits": []
+  },
+  "chromatic-edge": {
+   "kind": "generator",
+   "suits": []
+  },
+  "crt-screen": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "type"
+   ]
+  },
+  "displacement-hover": {
+   "kind": "generator",
+   "suits": []
+  },
+  "dust-motes": {
+   "kind": "generator",
+   "suits": []
+  },
+  "fluted-glass": {
+   "kind": "generator",
+   "suits": []
+  },
+  "glitch": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "night"
+   ]
+  },
+  "gradient-map": {
+   "kind": "generator",
+   "suits": []
+  },
+  "grain-light": {
+   "kind": "generator",
+   "suits": []
+  },
+  "grain-mesh": {
+   "kind": "generator",
+   "suits": []
+  },
+  "grain-silk": {
+   "kind": "generator",
+   "suits": []
+  },
+  "halftone": {
+   "kind": "generator",
+   "suits": []
+  },
+  "heat-number": {
+   "kind": "type",
+   "suits": [
+    "number"
+   ]
+  },
+  "ink-in-water": {
+   "kind": "generator",
+   "suits": []
+  },
+  "iridescent-film": {
+   "kind": "generator",
+   "suits": []
+  },
+  "light-leak": {
+   "kind": "generator",
+   "suits": []
+  },
+  "light-shafts": {
+   "kind": "generator",
+   "suits": []
+  },
+  "liquid-glass-lens": {
+   "kind": "generator",
+   "suits": []
+  },
+  "liquid-wipe": {
+   "kind": "generator",
+   "suits": []
+  },
+  "living-halo": {
+   "kind": "generator",
+   "suits": []
+  },
+  "moire": {
+   "kind": "generator",
+   "suits": []
+  },
+  "ordered-dither": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-color-panels": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-fluted-glass": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "flowers",
+    "night"
+   ]
+  },
+  "paper-gem-smoke": {
+   "kind": "generator",
+   "suits": [
+    "shape"
+   ],
+   "note": "reads TX as a logo or shape cut-out only; show raw or with a shape"
+  },
+  "paper-god-rays": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-halftone-cmyk": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "product"
+   ]
+  },
+  "paper-halftone-dots": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "product"
+   ]
+  },
+  "paper-lens-distortion": {
+   "kind": "filter",
+   "suits": [
+    "architecture",
+    "photo"
+   ]
+  },
+  "paper-liquid-metal": {
+   "kind": "generator",
+   "suits": [
+    "shape"
+   ],
+   "note": "reads TX as a logo or shape cut-out only; show raw or with a shape"
+  },
+  "paper-liquid-metal-backdrop": {
+   "kind": "generator",
+   "suits": [
+    "shape"
+   ],
+   "note": "reads TX as a logo or shape cut-out only; show raw or with a shape"
+  },
+  "paper-mesh-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-neuro-noise": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-paper-texture": {
+   "kind": "filter",
+   "suits": [
+    "poster",
+    "photo"
+   ]
+  },
+  "paper-smoke-ring": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-static-mesh-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-static-radial-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-warp": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-warp-nectar": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-water": {
+   "kind": "filter",
+   "suits": [
+    "landscape",
+    "photo"
+   ]
+  },
+  "pixel-dissolve": {
+   "kind": "generator",
+   "suits": []
+  },
+  "pixel-mosaic": {
+   "kind": "generator",
+   "suits": []
+  },
+  "pixel-sort": {
+   "kind": "generator",
+   "suits": []
+  },
+  "posterize": {
+   "kind": "generator",
+   "suits": []
+  },
+  "ripple": {
+   "kind": "generator",
+   "suits": []
+  },
+  "risograph": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-flow-field": {
+   "kind": "filter",
+   "suits": [
+    "landscape",
+    "flowers"
+   ]
+  },
+  "sc-flowing-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-marble": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-satin": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-spherize": {
+   "kind": "filter",
+   "suits": [
+    "product",
+    "portrait"
+   ]
+  },
+  "sc-studio-background": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-wave-distortion": {
+   "kind": "filter",
+   "suits": [
+    "landscape",
+    "photo"
+   ]
+  },
+  "smoke": {
+   "kind": "generator",
+   "suits": []
+  },
+  "star-warp": {
+   "kind": "generator",
+   "suits": []
+  },
+  "thermal-number": {
+   "kind": "type",
+   "suits": [
+    "number"
+   ]
+  },
+  "topographic": {
+   "kind": "generator",
+   "suits": []
+  },
+  "torch": {
+   "kind": "generator",
+   "suits": []
+  },
+  "tr-billow-wipe": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-bokeh-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-book-flip": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-brush-wipe": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-condensation": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-cross-zoom": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-disintegrate": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-flow-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-ink-bleed": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-inverted-page-curl": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-lens-push": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-marbling-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-paint-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-paper-tear": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-reeded-glass": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-sketch-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-slit-scan": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-soak": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-split-diopter": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-stipple-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-tonal-hills": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-unstir": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-vaporize": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-viscous-fingers": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-watercolor-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "two-lights": {
+   "kind": "generator",
+   "suits": []
+  },
+  "vhs-tape": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "night"
+   ]
+  },
+  "voronoi-cells": {
+   "kind": "generator",
+   "suits": []
+  },
+  "watercolor": {
+   "kind": "generator",
+   "suits": []
+  }
+ }
+}
