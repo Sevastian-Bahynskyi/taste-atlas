@@ -10,7 +10,8 @@ Come here last: quality first, then context, then a reference, then a technique 
 - [`assets.md`](assets.md): where real images, 3D models and video come from, budgets, licences, and pipelines that worked.
 - [`libraries.md`](libraries.md): where to find more, with licence classes (copyable, install only, learn only).
 - [`recipes/galleries/`](recipes/galleries/README.md): approved galleries and carousels (velocity ribbon, curved wall, card deck, before/after, demo carousel, reorder list), phone-first, no dependencies.
-- `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2); `shaders/*.frag` (42, sharing `_common.glsl`; the three `grain-*.frag` are the premium gradients, see [`../gradients.md`](../gradients.md)); `css/effects.css`, `css/grain-gradient.css`; `js/effects.js` (canvas and DOM), `js/grain-palettes.js`; `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).
+- `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2), and `mountTransition()` plays a two-image transition you can scrub; `shaders/*.frag` (143, sharing `_common.glsl`; the three `grain-*.frag` are the premium gradients, see [`../gradients.md`](../gradients.md)); `css/effects.css`, `css/grain-gradient.css`; `js/effects.js` (canvas and DOM), `js/grain-palettes.js`; `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).
+- Imported shaders (101, round 1): `tr-*.frag` transitions from gl-transitions (MIT, one BSD-3), `paper-*.frag` from Paper Shaders (Apache-2.0), `sc-*.frag` ported from shaders.com (MIT). [`recipes/provenance.json`](recipes/provenance.json) records the source, version, author, licence and changes of each; licence texts sit in [`recipes/LICENSES/`](recipes/LICENSES/). Keep the header and notice when you copy one; they are listed in [`catalog.md`](catalog.md#imported-recipes-round-1-december-2026).
 
 ## Proposing an effect
 
@@ -36,6 +37,15 @@ const common = await (await fetch("recipes/shaders/_common.glsl")).text();
 const body = await (await fetch("recipes/shaders/caustics.frag")).text();
 const fx = mountShader(document.querySelector(".hero"), common + body);
 // fx.dispose() when done
+```
+
+A transition recipe (`tr-*.frag`: `TX` is the outgoing image, `TX2` the incoming one, `K` the progress):
+
+```js
+import { mountTransition, demoImages } from "./recipes/fx-runner.js";
+const body = await (await fetch("recipes/shaders/tr-book-flip.frag")).text();
+const [from, to] = demoImages();   // or two loaded images
+const fx = mountTransition(el, common + body, { from, to });   // fx.seek(0.4), fx.play(), fx.dispose()
 ```
 
 Every recipe pauses off-screen, caps the pixel ratio, shows a still frame under `prefers-reduced-motion` and frees its WebGL context on dispose. At the end of a smooth shader, `col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;` hides banding.

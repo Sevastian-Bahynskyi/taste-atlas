@@ -162,6 +162,174 @@ Effects applied to a picture.
 | ✗ **Pixel sorting**<br>Bright pixels dragged into streaks. | glitch-art, edgy | music, art | calm | shader `pixel-sort.frag` | — |
 | ✗ **Posterize**<br>Colour flattened into a few bands. | graphic, flat | posters, illustration-like heroes | photography | shader `posterize.frag` | — |
 
+## Imported recipes (round 1, December 2026)
+
+Third-party shaders copied under permissive licences, with the notice kept in each file header and the licence texts in [`recipes/LICENSES/`](recipes/LICENSES/). [`recipes/provenance.json`](recipes/provenance.json) lists the source, version, author, licence and changes of each. Transitions (`tr-*.frag`) take two images and a progress: play them with `mountTransition()` in [`recipes/fx-runner.js`](recipes/fx-runner.js), which also paints two demo images. Image treatments read `TX`. None of these has an owner rating yet.
+
+## Transitions: paper, print and folds
+
+One image becomes the next as if it were printed, folded or torn. From gl-transitions (MIT; the page curl is BSD-3).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Book page turn**<br>The right half turns over on the spine like a page. | editorial, tactile | stories, onboarding steps, catalogues | fast repeated navigation | shader `tr-book-flip.frag` · transition (TX → TX2) | [gl-transitions: BookFlip](https://gl-transitions.com/editor/BookFlip) (MIT) |
+| **Page curl**<br>The image curls away from a corner like a sheet of paper. | classic, tactile | reading apps, menus, lookbooks | dense dashboards | shader `tr-inverted-page-curl.frag` · transition (TX → TX2) | [gl-transitions: InvertedPageCurl](https://gl-transitions.com/editor/InvertedPageCurl) (BSD-3-Clause) |
+| **Paper fold**<br>The sheet folds in half in 3D along a vertical crease. | crafted, quiet | cards, invitations, greetings | data screens | shader `tr-paper-fold.frag` · transition (TX → TX2) | [gl-transitions: PaperFold](https://gl-transitions.com/editor/PaperFold) (MIT) |
+| **Paper tear**<br>The image tears along a ragged line and the halves pull apart. | bold, physical | reveals, campaign launches | frequent navigation | shader `tr-paper-tear.frag` · transition (TX → TX2) | [gl-transitions: PaperTear](https://gl-transitions.com/editor/PaperTear) (MIT) |
+| **Crumple and toss**<br>The image crumples into a shaded paper ball that is thrown away. | playful, decisive | discard, delete, start again | serious or financial flows | shader `tr-crumple.frag` · transition (TX → TX2) | [gl-transitions: Crumple](https://gl-transitions.com/editor/Crumple) (MIT) |
+| **Falling sheet**<br>The image drops away and glides from side to side like paper. | light, airy | dismissing a card, stories | fast UI | shader `tr-flutter.frag` · transition (TX → TX2) | [gl-transitions: Flutter](https://gl-transitions.com/editor/Flutter) (MIT) |
+| **Poster paste-up**<br>The next image is pasted on in sheets, each smoothed flat. | street, editorial | culture, music, events | corporate | shader `tr-poster-paste.frag` · transition (TX → TX2) | [gl-transitions: PosterPaste](https://gl-transitions.com/editor/PosterPaste) (MIT) |
+| **Cut-paper layers**<br>The next image is rebuilt as stacked cut-paper sheets with shadows. | crafted, layered | children, illustration, storytelling | photographs that must stay exact | shader `tr-paper-layers.frag` · transition (TX → TX2) | [gl-transitions: PaperLayers](https://gl-transitions.com/editor/PaperLayers) (MIT) |
+| **Map fold**<br>The image collapses along zigzag creases like a folded map. | clever, mechanical | travel, maps, guides | small thumbnails | shader `tr-herringbone-fold.frag` · transition (TX → TX2) | [gl-transitions: HerringboneFold](https://gl-transitions.com/editor/HerringboneFold) (MIT) |
+| **Accordion pleats**<br>Pleated panels fold one image away and unfold the next. | mechanical, rhythmic | galleries, step changes | text-heavy images | shader `tr-accordion.frag` · transition (TX → TX2) | [gl-transitions: Accordion](https://gl-transitions.com/editor/Accordion) (MIT) |
+| **Screen-print pass**<br>A squeegee pushes the next image through in ink passes. | print, handmade | posters, merch, studios | calm product UI | shader `tr-screen-print-wipe.frag` · transition (TX → TX2) | [gl-transitions: ScreenPrintWipe](https://gl-transitions.com/editor/ScreenPrintWipe) (MIT) |
+| **Stipple dissolve**<br>The image breaks into pen stipple on paper and re-forms. | illustrated, literary | editorial, books, museums | busy colourful photos | shader `tr-stipple-dissolve.frag` · transition (TX → TX2) | [gl-transitions: StippleDissolve](https://gl-transitions.com/editor/StippleDissolve) (MIT) |
+| **Pencil sketch**<br>The old image fades to paper while the new one is drawn in pencil. | handmade, gentle | portfolios, education | high-contrast tech | shader `tr-sketch-dissolve.frag` · transition (TX → TX2) | [gl-transitions: SketchDissolve](https://gl-transitions.com/editor/SketchDissolve) (MIT) |
+
+## Transitions: cards, fabric and 3D
+
+Images as physical things: curtains, cards, cubes and prisms. From gl-transitions (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Stage curtains**<br>The image parts in the middle and gathers into shaded folds. | theatrical, grand | launches, reveals, entertainment | everyday navigation | shader `tr-curtains.frag` · transition (TX → TX2) | [gl-transitions: Curtains](https://gl-transitions.com/editor/Curtains) (MIT) |
+| **Dropped drape**<br>The image falls like released fabric into soft folds. | soft, luxurious | fashion, interiors | quick UI | shader `tr-drape.frag` · transition (TX → TX2) | [gl-transitions: Drape](https://gl-transitions.com/editor/Drape) (MIT) |
+| **Handkerchief lift**<br>The image is pinched at one point and lifted away. | delicate, physical | fashion, reveals | data views | shader `tr-pinch-lift.frag` · transition (TX → TX2) | [gl-transitions: PinchLift](https://gl-transitions.com/editor/PinchLift) (MIT) |
+| **Cube turn**<br>Both images are faces of a box turning a quarter turn. | classic, spatial | tabs, onboarding | subtle brands (it is a cliché) | shader `tr-cube.frag` · transition (TX → TX2) | [gl-transitions: Cube](https://gl-transitions.com/editor/Cube) (MIT) |
+| **Gallery wall**<br>The camera pulls back to slides hung on a wall and slides along. | curated, spatial | portfolios, galleries | small cards | shader `tr-gallery.frag` · transition (TX → TX2) | [gl-transitions: Gallery](https://gl-transitions.com/editor/Gallery) (MIT) |
+| **Corner pin**<br>The next image appears as a small card and its corners pin out to fill. | motion-graphics, crisp | product reveals, case studies | slow pages | shader `tr-corner-pin.frag` · transition (TX → TX2) | [gl-transitions: CornerPin](https://gl-transitions.com/editor/CornerPin) (MIT) |
+| **Tumbling card**<br>The image is thrown away, tumbling end over end. | energetic, playful | dismiss, swipe away | calm brands | shader `tr-tumble.frag` · transition (TX → TX2) | [gl-transitions: Tumble](https://gl-transitions.com/editor/Tumble) (MIT) |
+| **Rotating prisms**<br>Slats turn like a rotating billboard, one after another. | mechanical, retail | promos, before/after | long text | shader `tr-prisms.frag` · transition (TX → TX2) | [gl-transitions: Prisms](https://gl-transitions.com/editor/Prisms) (MIT) |
+| **Split-flap board**<br>Each cell flips like a station departure board. | nostalgic, precise | travel, schedules, numbers | soft brands | shader `tr-split-flap.frag` · transition (TX → TX2) | [gl-transitions: SplitFlap](https://gl-transitions.com/editor/SplitFlap) (MIT) |
+| **Grid of cards**<br>The image splits into cards that lift and turn over in a wave. | orderly, lively | grids, collections | single portraits | shader `tr-grid-flip.frag` · transition (TX → TX2) | [gl-transitions: GridFlip](https://gl-transitions.com/editor/GridFlip) (MIT) |
+
+## Transitions: lens, light and film
+
+Changes borrowed from cameras, projectors and glass. From gl-transitions (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Bokeh dissolve**<br>Focus falls away into bokeh discs and returns on the next image. | cinematic, soft | photography, hero image changes | flat illustrations | shader `tr-bokeh-dissolve.frag` · transition (TX → TX2) | [gl-transitions: BokehDissolve](https://gl-transitions.com/editor/BokehDissolve) (MIT) |
+| **Cross zoom**<br>A crossfade through a strong zoom blur. | fast, energetic | sport, music, launches | calm reading | shader `tr-cross-zoom.frag` · transition (TX → TX2) | [gl-transitions: CrossZoom](https://gl-transitions.com/editor/CrossZoom) (MIT) |
+| **Wide-lens push**<br>The next image pushes in as if through a wide-angle lens. | dynamic, cinematic | carousels, story steps | precise UI | shader `tr-lens-push.frag` · transition (TX → TX2) | [gl-transitions: LensPush](https://gl-transitions.com/editor/LensPush) (MIT) |
+| **Split diopter**<br>A lens seam slides across, one side sharp and one soft. | cinematic, considered | film, photography | busy images | shader `tr-split-diopter.frag` · transition (TX → TX2) | [gl-transitions: SplitDiopter](https://gl-transitions.com/editor/SplitDiopter) (MIT) |
+| **Reeded glass pass**<br>A pane of reeded glass slides across and changes the image behind. | architectural, premium | interiors, hospitality, product | tiny thumbnails | shader `tr-reeded-glass.frag` · transition (TX → TX2) | [gl-transitions: ReededGlass](https://gl-transitions.com/editor/ReededGlass) (MIT) |
+| **Faceted glass**<br>The frame is seen through cut-glass facets that settle. | crystalline, rich | jewellery, fragrance | plain UI | shader `tr-faceted-glass.frag` · transition (TX → TX2) | [gl-transitions: FacetedGlass](https://gl-transitions.com/editor/FacetedGlass) (MIT) |
+| **Glass relief**<br>The next image rises through the old one as moulded clear glass. | refined, optical | product launches, luxury | low-contrast images | shader `tr-glass-relief.frag` · transition (TX → TX2) | [gl-transitions: GlassRelief](https://gl-transitions.com/editor/GlassRelief) (MIT) |
+| **Slit-scan**<br>A bright slit sweeps across and freezes the change. | experimental, photographic | music, art, portfolios | corporate | shader `tr-slit-scan.frag` · transition (TX → TX2) | [gl-transitions: SlitScan](https://gl-transitions.com/editor/SlitScan) (MIT) |
+| **Light wipe**<br>A band of light sweeps across like a glint on glass. | clean, premium | product reveals, cards | dark moody palettes (washes them) | shader `tr-light-wipe.frag` · transition (TX → TX2) | [gl-transitions: LightWipe](https://gl-transitions.com/editor/LightWipe) (MIT) |
+| **Film burn**<br>Light leaks wash over the frame and burn into the next shot. | analogue, warm | film, travel, memories | clean tech UI | shader `tr-film-burn.frag` · transition (TX → TX2) | [gl-transitions: FilmBurn](https://gl-transitions.com/editor/FilmBurn) (MIT) |
+| **Photo develop**<br>The image fades to a blank print and the next one develops. | nostalgic, slow | photo apps, albums | fast navigation | shader `tr-photo-develop.frag` · transition (TX → TX2) | [gl-transitions: PhotoDevelop](https://gl-transitions.com/editor/PhotoDevelop) (MIT) |
+| **Projector throw**<br>The lights dim and a projector throws the next image onto the wall. | cinematic, staged | presentations, film, events | small screens | shader `tr-projector-throw.frag` · transition (TX → TX2) | [gl-transitions: ProjectorThrow](https://gl-transitions.com/editor/ProjectorThrow) (MIT) |
+| **Focal-plane shutter**<br>A camera shutter fires across the frame. | mechanical, photographic | camera, photo apps | soft brands | shader `tr-shutter-wipe.frag` · transition (TX → TX2) | [gl-transitions: ShutterWipe](https://gl-transitions.com/editor/ShutterWipe) (MIT) |
+| **Whip pan**<br>A fast camera pan streaks both images with motion blur. | fast, filmic | video, sport, energetic heroes | calm reading | shader `tr-whip-pan.frag` · transition (TX → TX2) | [gl-transitions: WhipPan](https://gl-transitions.com/editor/WhipPan) (MIT) |
+| **Snapshot**<br>A flash freezes the image into a printed photo that is tossed aside. | playful, nostalgic | photo sharing, memories | serious tools | shader `tr-snapshot.frag` · transition (TX → TX2) | [gl-transitions: Snapshot](https://gl-transitions.com/editor/Snapshot) (MIT) |
+
+## Transitions: liquid, ink and smoke
+
+Fluid changes: ink, paint, water, smoke, dust. From gl-transitions (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Billow wipe**<br>The next image flows over like one fluid rolling over another. | fluid, graceful | creative heroes, wellness | data UIs | shader `tr-billow-wipe.frag` · transition (TX → TX2) | [gl-transitions: BillowWipe](https://gl-transitions.com/editor/BillowWipe) (MIT) |
+| **Flow dissolve**<br>Both images ride a current; the front winds into curls. | organic, flowing | art, nature, water brands | precise product shots | shader `tr-flow-dissolve.frag` · transition (TX → TX2) | [gl-transitions: FlowDissolve](https://gl-transitions.com/editor/FlowDissolve) (MIT) |
+| **Ink bleed**<br>The next image spreads like ink drops blooming in water. | artistic, soft | editorial, beauty, culture | tech dashboards | shader `tr-ink-bleed.frag` · transition (TX → TX2) | [gl-transitions: InkBleed](https://gl-transitions.com/editor/InkBleed) (MIT) |
+| **Paper marbling**<br>Ink bands are raked into zigzags and combed into the next image. | crafted, striking | books, stationery, art | subtle brands (very busy) | shader `tr-marbling-dissolve.frag` · transition (TX → TX2) | [gl-transitions: MarblingDissolve](https://gl-transitions.com/editor/MarblingDissolve) (MIT) |
+| **Unstir**<br>The image whirls into marbled curls and settles as the next one. | hypnotic, liquid | art, music, intros | everyday navigation | shader `tr-unstir.frag` · transition (TX → TX2) | [gl-transitions: Unstir](https://gl-transitions.com/editor/Unstir) (MIT) |
+| **Viscous fingers**<br>The next image pushes in like air into oil, in branching fingers. | scientific, organic | science, nature, labs | small cards | shader `tr-viscous-fingers.frag` · transition (TX → TX2) | [gl-transitions: ViscousFingers](https://gl-transitions.com/editor/ViscousFingers) (MIT) |
+| **Watercolour wash**<br>The image washes off wet paper and the next is painted in. | gentle, handmade | wellness, children, invitations | tech | shader `tr-watercolor-dissolve.frag` · transition (TX → TX2) | [gl-transitions: WatercolorDissolve](https://gl-transitions.com/editor/WatercolorDissolve) (MIT) |
+| **Paint strokes**<br>The next image is painted over in layers of brush strokes. | painterly, rich | art, galleries, food | UI screenshots | shader `tr-paint-dissolve.frag` · transition (TX → TX2) | [gl-transitions: PaintDissolve](https://gl-transitions.com/editor/PaintDissolve) (MIT) |
+| **Brush wipe**<br>Broad brush strokes sweep back and forth and paint in the next image. | bold, handmade | campaigns, culture | corporate | shader `tr-brush-wipe.frag` · transition (TX → TX2) | [gl-transitions: BrushWipe](https://gl-transitions.com/editor/BrushWipe) (MIT) |
+| **Rain on a puddle**<br>The image becomes a puddle reflection as rain starts. | moody, quiet | weather, travel, film | bright playful brands | shader `tr-rain-puddle.frag` · transition (TX → TX2) | [gl-transitions: RainPuddle](https://gl-transitions.com/editor/RainPuddle) (MIT) |
+| **Condensation**<br>Breath fogs glass in front of the image and wipes clear on the next. | intimate, tactile | weather, beverages, winter | fast UI | shader `tr-condensation.frag` · transition (TX → TX2) | [gl-transitions: Condensation](https://gl-transitions.com/editor/Condensation) (MIT) |
+| **Paper soak**<br>A drop soaks into the image like water into paper. | soft, tactile | stationery, tea, slow brands | urgent states | shader `tr-soak.frag` · transition (TX → TX2) | [gl-transitions: Soak](https://gl-transitions.com/editor/Soak) (MIT) |
+| **Smoke dissolve**<br>Billowing smoke drifts across and clears on the next image. | moody, mysterious | music, fashion, dark heroes | bright themes | shader `tr-smoke-dissolve.frag` · transition (TX → TX2) | [gl-transitions: SmokeDissolve](https://gl-transitions.com/editor/SmokeDissolve) (MIT) |
+| **Vaporize**<br>The image goes up in smoke from one side. | dramatic, ephemeral | deletions, endings, reveals | routine navigation | shader `tr-vaporize.frag` · transition (TX → TX2) | [gl-transitions: Vaporize](https://gl-transitions.com/editor/Vaporize) (MIT) |
+| **Disintegrate**<br>The image crumbles into dust blown away by the wind. | poetic, final | endings, archive, delete | playful brands | shader `tr-disintegrate.frag` · transition (TX → TX2) | [gl-transitions: Disintegrate](https://gl-transitions.com/editor/Disintegrate) (MIT) |
+| **Tonal hills**<br>The image slumps into layered flat hills of its own colours. | graphic, calm | travel, outdoors, posters | photos that must stay exact | shader `tr-tonal-hills.frag` · transition (TX → TX2) | [gl-transitions: TonalHills](https://gl-transitions.com/editor/TonalHills) (MIT) |
+
+## Transitions: cuts and grids
+
+Changes built from cuts, layouts and layers. From gl-transitions (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Shredded strips**<br>The image is cut into strips that drop away at uneven speeds. | editorial, decisive | news, delete, archive | soft brands | shader `tr-shred.frag` · transition (TX → TX2) | [gl-transitions: Shred](https://gl-transitions.com/editor/Shred) (MIT) |
+| **Magazine grid**<br>Gutters open into an asymmetric grid; panels change in turn. | editorial, structured | magazines, portfolios, case studies | single photos | shader `tr-layout-grid.frag` · transition (TX → TX2) | [gl-transitions: LayoutGrid](https://gl-transitions.com/editor/LayoutGrid) (MIT) |
+| **Wedge cleave**<br>The next image is driven in like a wedge into a log. | bold, physical | launches, versus, comparisons | gentle flows | shader `tr-cleave.frag` · transition (TX → TX2) | [gl-transitions: Cleave](https://gl-transitions.com/editor/Cleave) (MIT) |
+| **Shatter**<br>The image cracks like glass and the shards break away. | dramatic, loud | games, launches, error-to-success | calm or premium brands | shader `tr-shatter.frag` · transition (TX → TX2) | [gl-transitions: Shatter](https://gl-transitions.com/editor/Shatter) (MIT) |
+| **Parallax push**<br>The camera tracks past a soft pillar close to the lens. | cinematic, subtle | hero carousels, story steps | tiny tiles | shader `tr-parallax-push.frag` · transition (TX → TX2) | [gl-transitions: ParallaxPush](https://gl-transitions.com/editor/ParallaxPush) (MIT) |
+| **Stratify**<br>Light and dark shapes separate like oil and water. | abstract, graphic | art, music | portraits | shader `tr-stratify.frag` · transition (TX → TX2) | [gl-transitions: Stratify](https://gl-transitions.com/editor/Stratify) (MIT) |
+
+## Gradients and backdrops (imported)
+
+Moving fields of colour and light. From Paper Shaders (Apache-2.0) and shaders.com (MIT); palettes re-lit with the atlas ramps where the defaults broke gradients.md.
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Mesh gradient, peach**<br>Colour spots drift along their own paths, bent by a soft swirl. | airy, warm | light themes, onboarding, wellness | behind long text | shader `paper-mesh-gradient.frag` | [Paper Shaders: mesh-gradient](https://shaders.paper.design/mesh-gradient) (Apache-2.0) |
+| **Still mesh, sea**<br>A still four-colour mesh with waves, deep blue to pale. | calm, cool | posters, covers, emails | dark warm brands | shader `paper-static-mesh-gradient.frag` | [Paper Shaders: static-mesh-gradient](https://shaders.paper.design/static-mesh-gradient) (Apache-2.0) |
+| **Corner light, ember**<br>A radial light from the lower right on a tinted near-black. | warm, cinematic | hero backdrops, cards with white type | pale themes | shader `paper-static-radial-gradient.frag` | [Paper Shaders: static-radial-gradient](https://shaders.paper.design/static-radial-gradient) (Apache-2.0) |
+| **God rays, gold**<br>Warm rays rise from below with a soft bloom. | uplifting, dramatic | reveals, achievements, launches | busy pages | shader `paper-god-rays.frag` | [Paper Shaders: god-rays](https://shaders.paper.design/god-rays) (Apache-2.0) |
+| **Colour panels**<br>Translucent panels turn in 3D in an ember palette. | graphic, modern | tech heroes, product launches | behind text | shader `paper-color-panels.frag` | [Paper Shaders: color-panels](https://shaders.paper.design/color-panels) (Apache-2.0) |
+| **Warp, live ink**<br>Checks folded by a slow swirl into marbled ink. | artistic, monochrome | editorial, galleries | colourful brands | shader `paper-warp.frag` | [Paper Shaders: warp](https://shaders.paper.design/warp) (Apache-2.0) |
+| **Warp, nectar**<br>Honey-coloured stripes folded by a slow swirl. | warm, liquid | food, beauty, hospitality | cold tech | shader `paper-warp-nectar.frag` | [Paper Shaders: warp](https://shaders.paper.design/warp) (Apache-2.0) |
+| **Flowing gradient, dusk**<br>Liquid silk bands: cool blue in the shadows, warm orange in the light. | rich, flowing | music, events, hero backdrops | behind small text | shader `sc-flowing-gradient.frag` | [shaders.com: FlowingGradient](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/FlowingGradient) (MIT) |
+| **Studio backdrop**<br>A grey cove lit by soft studio lights. | neutral, product-ready | product shots, 3D renders, cards | warm handmade brands | shader `sc-studio-background.frag` | [shaders.com: StudioBackground](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/StudioBackground) (MIT) |
+| **Light strands**<br>Ribbons of light weave across a dark ground. | elegant, kinetic | music, audio, loading states | busy screens | shader `sc-strands.frag` | [shaders.com: Strands](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Strands) (MIT) |
+
+## Materials and surfaces (imported)
+
+What a surface is made of: metal, cloth, stone, smoke. From Paper Shaders (Apache-2.0) and shaders.com (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Liquid metal badge**<br>A chrome diamond with flowing reflections and a red/blue split at its edges. | premium, futuristic | badges, icons, a single hero mark | large areas | shader `paper-liquid-metal.frag` | [Paper Shaders: liquid-metal](https://shaders.paper.design/liquid-metal) (Apache-2.0) |
+| **Liquid metal field**<br>The same chrome filling the frame. | bold, slick | fashion, music, launches | calm UIs | shader `paper-liquid-metal-backdrop.frag` | [Paper Shaders: liquid-metal](https://shaders.paper.design/liquid-metal) (Apache-2.0) |
+| **Gem smoke**<br>Smoke curls inside and around a cut-gem outline on pale stone. | refined, mysterious | jewellery, beauty, premium badges | dark themes | shader `paper-gem-smoke.frag` | [Paper Shaders: gem-smoke](https://shaders.paper.design/gem-smoke) (Apache-2.0) |
+| **Smoke ring**<br>A ring of white smoke turning slowly on black. | moody, minimal | loading of something big, audio | as a status marker | shader `paper-smoke-ring.frag` | [Paper Shaders: smoke-ring](https://shaders.paper.design/smoke-ring) (Apache-2.0) |
+| **Neuro threads**<br>Fine glowing threads like nerves, warm on near-black. | organic, intelligent | science, health, research | light themes | shader `paper-neuro-noise.frag` | [Paper Shaders: neuro-noise](https://shaders.paper.design/neuro-noise) (Apache-2.0) |
+| **Satin**<br>Draped satin with soft folds, a sheen and fine thread grain. | luxurious, sensual | fashion, beauty, invitations | tech, data | shader `sc-satin.frag` | [shaders.com: Satin](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Satin) (MIT) |
+| **Brushed metal disc**<br>A satin anodised disc with fine directional grain. | precise, industrial | hardware, controls, badges | soft brands | shader `sc-brushed-metal.frag` | [shaders.com: BrushedMetal](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/BrushedMetal) (MIT) |
+| **Carbon fibre disc**<br>Woven carbon twill whose sheen flips across the weave. | technical, sporty | automotive, sport, hardware | gentle brands | shader `sc-carbon-fiber.frag` | [shaders.com: CarbonFiber](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/CarbonFiber) (MIT) |
+| **Marble**<br>Warm marble veins slowly moving. | classic, material | interiors, beauty, luxury | playful | shader `sc-marble.frag` | [shaders.com: Marble](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Marble) (MIT) |
+| **Weave**<br>Interlaced threads in two greys, over and under. | textile, quiet | fashion, crafts, textures under type | busy pages | shader `sc-weave.frag` | [shaders.com: Weave](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Weave) (MIT) |
+| **Isometric cubes**<br>A tumbling-blocks tiling in coral, forest and cream. | graphic, geometric | posters, architecture, games | behind text | shader `sc-isometric-cubes.frag` | [shaders.com: IsometricCubes](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/IsometricCubes) (MIT) |
+| **Gabor grain**<br>Oriented sine grain with a fingerprint-like flow. | organic, technical | textures, overlays, scientific | as a lone hero | shader `sc-gabor-noise.frag` | [shaders.com: GaborNoise](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/GaborNoise) (MIT) |
+| **Film scratches**<br>Fine hairline scratches like worn film. | analogue, raw | overlays on photos, music | clean product UI | shader `sc-scratches.frag` | [shaders.com: Scratches](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Scratches) (MIT) |
+
+## Image treatments (imported)
+
+Effects applied to a picture (TX). From Paper Shaders (Apache-2.0) and shaders.com (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Printed on paper**<br>The image printed on paper with fibres, folds, wrinkles and drops. | tactile, handmade | editorial, invitations, portfolios | UI screenshots | shader `paper-paper-texture.frag` · on an image (TX) | [Paper Shaders: paper-texture](https://shaders.paper.design/paper-texture) (Apache-2.0) |
+| **CMYK halftone**<br>Four ink screens with grain, like a printed page. | print, pop | posters, magazines, merch | subtle photos | shader `paper-halftone-cmyk.frag` · on an image (TX) | [Paper Shaders: halftone-cmyk](https://shaders.paper.design/halftone-cmyk) (Apache-2.0) |
+| **Gooey halftone**<br>One ink in soft hex dots that melt together. | graphic, bold | posters, music, culture | skin tones | shader `paper-halftone-dots.frag` · on an image (TX) | [Paper Shaders: halftone-dots](https://shaders.paper.design/halftone-dots) (Apache-2.0) |
+| **Noise dither**<br>The image in two tones of random dither. | lo-fi, raw | music, zines, dev tools | premium photography | shader `paper-image-dithering.frag` · on an image (TX) | [Paper Shaders: image-dithering](https://shaders.paper.design/image-dithering) (Apache-2.0) |
+| **Copper engraving**<br>The image redrawn as flowing line work whose weight follows the tones. | classic, crafted | banknote feel, editorial, heritage brands | small thumbnails | shader `sc-engraving.frag` · on an image (TX) | [shaders.com: Engraving](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Engraving) (MIT) |
+| **Watercolour filter**<br>Kuwahara flattening, pigment edges and paper grain. | painterly, gentle | illustrated stories, travel | UI screenshots | shader `sc-watercolor.frag` · on an image (TX) | [shaders.com: Watercolor](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Watercolor) (MIT) |
+| **Chalkboard**<br>The image as chalk outlines and hatching on a blackboard. | educational, handmade | education, menus, workshops | luxury | shader `sc-chalkboard.frag` · on an image (TX) | [shaders.com: Chalkboard](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Chalkboard) (MIT) |
+
+## Optics and distortion (imported)
+
+The image seen through glass, bent or folded. From Paper Shaders (Apache-2.0) and shaders.com (MIT).
+
+| Effect | Feeling | Fits | Avoid | Build | References |
+|---|---|---|---|---|---|
+| **Prism lens**<br>The image through a fisheye ring of prisms with colour dispersion. | optical, striking | product heroes, music | text inside the image | shader `paper-lens-distortion.frag` · on an image (TX) | [Paper Shaders: lens-distortion](https://shaders.paper.design/lens-distortion) (Apache-2.0) |
+| **Under water**<br>The image under a moving water surface with caustics. | calm, summer | travel, wellness, pools | data | shader `paper-water.frag` · on an image (TX) | [Paper Shaders: water](https://shaders.paper.design/water) (Apache-2.0) |
+| **Fluted glass over an image**<br>The image behind ribbed glass with shadows and highlights. | architectural, premium | interiors, hospitality, hero photos | faces | shader `paper-fluted-glass.frag` · on an image (TX) | [Paper Shaders: fluted-glass](https://shaders.paper.design/fluted-glass) (Apache-2.0) |
+| **Glass tiles**<br>Refraction in a grid of glass tiles. | architectural, graphic | interiors, covers | faces | shader `sc-glass-tiles.frag` · on an image (TX) | [shaders.com: GlassTiles](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/GlassTiles) (MIT) |
+| **Spherize**<br>The image mapped onto a lit sphere. | playful, bold | planets, toys, badges | photos that must stay exact | shader `sc-spherize.frag` · on an image (TX) | [shaders.com: Spherize](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Spherize) (MIT) |
+| **Curved display**<br>The ends bend toward you like a curved screen. | techy, immersive | product screens, video | long reading | shader `sc-bend.frag` · on an image (TX) | [shaders.com: Bend](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Bend) (MIT) |
+| **Wave distortion**<br>The image sways on a slow wave. | dreamy, liquid | music, summer, intros | UI | shader `sc-wave-distortion.frag` · on an image (TX) | [shaders.com: WaveDistortion](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/WaveDistortion) (MIT) |
+| **Flow field**<br>Fluid-like distortion with constant smooth motion. | organic, alive | art, nature, backgrounds from photos | faces | shader `sc-flow-field.frag` · on an image (TX) | [shaders.com: FlowField](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/FlowField) (MIT) |
+| **Twirl**<br>The image twists around a point. | playful, surreal | transitions, music | serious content | shader `sc-twirl.frag` · on an image (TX) | [shaders.com: Twirl](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/Twirl) (MIT) |
+| **Bar shift**<br>The image sliced into bars, each shifted a little. | editorial glitch, sharp | music, fashion, campaigns | calm brands | shader `sc-bar-shift.frag` · on an image (TX) | [shaders.com: BarShift](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/BarShift) (MIT) |
+| **Page peel**<br>A corner curls up like a peeling page. | tactile, inviting | stickers, reveals, 'turn the page' | full-screen use | shader `sc-page-peel.frag` · on an image (TX) | [shaders.com: PagePeel](https://github.com/shader-effects-inc/shaders/tree/main/packages/core/src/shaders/PagePeel) (MIT) |
+
 ---
 
 # More techniques: no recipe yet

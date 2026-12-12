@@ -802,5 +802,844 @@
     }
    }
   ]
+ },
+ {
+  "title": "Transitions: paper, print and folds",
+  "text": "One image becomes the next as if it were printed, folded or torn. From gl-transitions (MIT; the page curl is BSD-3).",
+  "items": [
+   {
+    "id": "tr-book-flip",
+    "name": "Book page turn",
+    "blurb": "The right half turns over on the spine like a page.",
+    "shader": "tr-book-flip",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-inverted-page-curl",
+    "name": "Page curl",
+    "blurb": "The image curls away from a corner like a sheet of paper.",
+    "shader": "tr-inverted-page-curl",
+    "transition": true,
+    "source": "gl-transitions · BSD-3-Clause"
+   },
+   {
+    "id": "tr-paper-fold",
+    "name": "Paper fold",
+    "blurb": "The sheet folds in half in 3D along a vertical crease.",
+    "shader": "tr-paper-fold",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-paper-tear",
+    "name": "Paper tear",
+    "blurb": "The image tears along a ragged line and the halves pull apart.",
+    "shader": "tr-paper-tear",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-crumple",
+    "name": "Crumple and toss",
+    "blurb": "The image crumples into a shaded paper ball that is thrown away.",
+    "shader": "tr-crumple",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-flutter",
+    "name": "Falling sheet",
+    "blurb": "The image drops away and glides from side to side like paper.",
+    "shader": "tr-flutter",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-poster-paste",
+    "name": "Poster paste-up",
+    "blurb": "The next image is pasted on in sheets, each smoothed flat.",
+    "shader": "tr-poster-paste",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-paper-layers",
+    "name": "Cut-paper layers",
+    "blurb": "The next image is rebuilt as stacked cut-paper sheets with shadows.",
+    "shader": "tr-paper-layers",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-herringbone-fold",
+    "name": "Map fold",
+    "blurb": "The image collapses along zigzag creases like a folded map.",
+    "shader": "tr-herringbone-fold",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-accordion",
+    "name": "Accordion pleats",
+    "blurb": "Pleated panels fold one image away and unfold the next.",
+    "shader": "tr-accordion",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-screen-print-wipe",
+    "name": "Screen-print pass",
+    "blurb": "A squeegee pushes the next image through in ink passes.",
+    "shader": "tr-screen-print-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-stipple-dissolve",
+    "name": "Stipple dissolve",
+    "blurb": "The image breaks into pen stipple on paper and re-forms.",
+    "shader": "tr-stipple-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-sketch-dissolve",
+    "name": "Pencil sketch",
+    "blurb": "The old image fades to paper while the new one is drawn in pencil.",
+    "shader": "tr-sketch-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Transitions: cards, fabric and 3D",
+  "text": "Images as physical things: curtains, cards, cubes and prisms. From gl-transitions (MIT).",
+  "items": [
+   {
+    "id": "tr-curtains",
+    "name": "Stage curtains",
+    "blurb": "The image parts in the middle and gathers into shaded folds.",
+    "shader": "tr-curtains",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-drape",
+    "name": "Dropped drape",
+    "blurb": "The image falls like released fabric into soft folds.",
+    "shader": "tr-drape",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-pinch-lift",
+    "name": "Handkerchief lift",
+    "blurb": "The image is pinched at one point and lifted away.",
+    "shader": "tr-pinch-lift",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-cube",
+    "name": "Cube turn",
+    "blurb": "Both images are faces of a box turning a quarter turn.",
+    "shader": "tr-cube",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-gallery",
+    "name": "Gallery wall",
+    "blurb": "The camera pulls back to slides hung on a wall and slides along.",
+    "shader": "tr-gallery",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-corner-pin",
+    "name": "Corner pin",
+    "blurb": "The next image appears as a small card and its corners pin out to fill.",
+    "shader": "tr-corner-pin",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-tumble",
+    "name": "Tumbling card",
+    "blurb": "The image is thrown away, tumbling end over end.",
+    "shader": "tr-tumble",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-prisms",
+    "name": "Rotating prisms",
+    "blurb": "Slats turn like a rotating billboard, one after another.",
+    "shader": "tr-prisms",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-split-flap",
+    "name": "Split-flap board",
+    "blurb": "Each cell flips like a station departure board.",
+    "shader": "tr-split-flap",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-grid-flip",
+    "name": "Grid of cards",
+    "blurb": "The image splits into cards that lift and turn over in a wave.",
+    "shader": "tr-grid-flip",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Transitions: lens, light and film",
+  "text": "Changes borrowed from cameras, projectors and glass. From gl-transitions (MIT).",
+  "items": [
+   {
+    "id": "tr-bokeh-dissolve",
+    "name": "Bokeh dissolve",
+    "blurb": "Focus falls away into bokeh discs and returns on the next image.",
+    "shader": "tr-bokeh-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-cross-zoom",
+    "name": "Cross zoom",
+    "blurb": "A crossfade through a strong zoom blur.",
+    "shader": "tr-cross-zoom",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-lens-push",
+    "name": "Wide-lens push",
+    "blurb": "The next image pushes in as if through a wide-angle lens.",
+    "shader": "tr-lens-push",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-split-diopter",
+    "name": "Split diopter",
+    "blurb": "A lens seam slides across, one side sharp and one soft.",
+    "shader": "tr-split-diopter",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-reeded-glass",
+    "name": "Reeded glass pass",
+    "blurb": "A pane of reeded glass slides across and changes the image behind.",
+    "shader": "tr-reeded-glass",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-faceted-glass",
+    "name": "Faceted glass",
+    "blurb": "The frame is seen through cut-glass facets that settle.",
+    "shader": "tr-faceted-glass",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-glass-relief",
+    "name": "Glass relief",
+    "blurb": "The next image rises through the old one as moulded clear glass.",
+    "shader": "tr-glass-relief",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-slit-scan",
+    "name": "Slit-scan",
+    "blurb": "A bright slit sweeps across and freezes the change.",
+    "shader": "tr-slit-scan",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-light-wipe",
+    "name": "Light wipe",
+    "blurb": "A band of light sweeps across like a glint on glass.",
+    "shader": "tr-light-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-film-burn",
+    "name": "Film burn",
+    "blurb": "Light leaks wash over the frame and burn into the next shot.",
+    "shader": "tr-film-burn",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-photo-develop",
+    "name": "Photo develop",
+    "blurb": "The image fades to a blank print and the next one develops.",
+    "shader": "tr-photo-develop",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-projector-throw",
+    "name": "Projector throw",
+    "blurb": "The lights dim and a projector throws the next image onto the wall.",
+    "shader": "tr-projector-throw",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-shutter-wipe",
+    "name": "Focal-plane shutter",
+    "blurb": "A camera shutter fires across the frame.",
+    "shader": "tr-shutter-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-whip-pan",
+    "name": "Whip pan",
+    "blurb": "A fast camera pan streaks both images with motion blur.",
+    "shader": "tr-whip-pan",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-snapshot",
+    "name": "Snapshot",
+    "blurb": "A flash freezes the image into a printed photo that is tossed aside.",
+    "shader": "tr-snapshot",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Transitions: liquid, ink and smoke",
+  "text": "Fluid changes: ink, paint, water, smoke, dust. From gl-transitions (MIT).",
+  "items": [
+   {
+    "id": "tr-billow-wipe",
+    "name": "Billow wipe",
+    "blurb": "The next image flows over like one fluid rolling over another.",
+    "shader": "tr-billow-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-flow-dissolve",
+    "name": "Flow dissolve",
+    "blurb": "Both images ride a current; the front winds into curls.",
+    "shader": "tr-flow-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-ink-bleed",
+    "name": "Ink bleed",
+    "blurb": "The next image spreads like ink drops blooming in water.",
+    "shader": "tr-ink-bleed",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-marbling-dissolve",
+    "name": "Paper marbling",
+    "blurb": "Ink bands are raked into zigzags and combed into the next image.",
+    "shader": "tr-marbling-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-unstir",
+    "name": "Unstir",
+    "blurb": "The image whirls into marbled curls and settles as the next one.",
+    "shader": "tr-unstir",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-viscous-fingers",
+    "name": "Viscous fingers",
+    "blurb": "The next image pushes in like air into oil, in branching fingers.",
+    "shader": "tr-viscous-fingers",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-watercolor-dissolve",
+    "name": "Watercolour wash",
+    "blurb": "The image washes off wet paper and the next is painted in.",
+    "shader": "tr-watercolor-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-paint-dissolve",
+    "name": "Paint strokes",
+    "blurb": "The next image is painted over in layers of brush strokes.",
+    "shader": "tr-paint-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-brush-wipe",
+    "name": "Brush wipe",
+    "blurb": "Broad brush strokes sweep back and forth and paint in the next image.",
+    "shader": "tr-brush-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-rain-puddle",
+    "name": "Rain on a puddle",
+    "blurb": "The image becomes a puddle reflection as rain starts.",
+    "shader": "tr-rain-puddle",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-condensation",
+    "name": "Condensation",
+    "blurb": "Breath fogs glass in front of the image and wipes clear on the next.",
+    "shader": "tr-condensation",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-soak",
+    "name": "Paper soak",
+    "blurb": "A drop soaks into the image like water into paper.",
+    "shader": "tr-soak",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-smoke-dissolve",
+    "name": "Smoke dissolve",
+    "blurb": "Billowing smoke drifts across and clears on the next image.",
+    "shader": "tr-smoke-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-vaporize",
+    "name": "Vaporize",
+    "blurb": "The image goes up in smoke from one side.",
+    "shader": "tr-vaporize",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-disintegrate",
+    "name": "Disintegrate",
+    "blurb": "The image crumbles into dust blown away by the wind.",
+    "shader": "tr-disintegrate",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-tonal-hills",
+    "name": "Tonal hills",
+    "blurb": "The image slumps into layered flat hills of its own colours.",
+    "shader": "tr-tonal-hills",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Transitions: cuts and grids",
+  "text": "Changes built from cuts, layouts and layers. From gl-transitions (MIT).",
+  "items": [
+   {
+    "id": "tr-shred",
+    "name": "Shredded strips",
+    "blurb": "The image is cut into strips that drop away at uneven speeds.",
+    "shader": "tr-shred",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-layout-grid",
+    "name": "Magazine grid",
+    "blurb": "Gutters open into an asymmetric grid; panels change in turn.",
+    "shader": "tr-layout-grid",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-cleave",
+    "name": "Wedge cleave",
+    "blurb": "The next image is driven in like a wedge into a log.",
+    "shader": "tr-cleave",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-shatter",
+    "name": "Shatter",
+    "blurb": "The image cracks like glass and the shards break away.",
+    "shader": "tr-shatter",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-parallax-push",
+    "name": "Parallax push",
+    "blurb": "The camera tracks past a soft pillar close to the lens.",
+    "shader": "tr-parallax-push",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-stratify",
+    "name": "Stratify",
+    "blurb": "Light and dark shapes separate like oil and water.",
+    "shader": "tr-stratify",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Gradients and backdrops (imported)",
+  "text": "Moving fields of colour and light. From Paper Shaders (Apache-2.0) and shaders.com (MIT); palettes re-lit with the atlas ramps where the defaults broke gradients.md.",
+  "items": [
+   {
+    "id": "paper-mesh-gradient",
+    "name": "Mesh gradient, peach",
+    "blurb": "Colour spots drift along their own paths, bent by a soft swirl.",
+    "shader": "paper-mesh-gradient",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-static-mesh-gradient",
+    "name": "Still mesh, sea",
+    "blurb": "A still four-colour mesh with waves, deep blue to pale.",
+    "shader": "paper-static-mesh-gradient",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-static-radial-gradient",
+    "name": "Corner light, ember",
+    "blurb": "A radial light from the lower right on a tinted near-black.",
+    "shader": "paper-static-radial-gradient",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-god-rays",
+    "name": "God rays, gold",
+    "blurb": "Warm rays rise from below with a soft bloom.",
+    "shader": "paper-god-rays",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-color-panels",
+    "name": "Colour panels",
+    "blurb": "Translucent panels turn in 3D in an ember palette.",
+    "shader": "paper-color-panels",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-warp",
+    "name": "Warp, live ink",
+    "blurb": "Checks folded by a slow swirl into marbled ink.",
+    "shader": "paper-warp",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-warp-nectar",
+    "name": "Warp, nectar",
+    "blurb": "Honey-coloured stripes folded by a slow swirl.",
+    "shader": "paper-warp-nectar",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-flowing-gradient",
+    "name": "Flowing gradient, dusk",
+    "blurb": "Liquid silk bands: cool blue in the shadows, warm orange in the light.",
+    "shader": "sc-flowing-gradient",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-studio-background",
+    "name": "Studio backdrop",
+    "blurb": "A grey cove lit by soft studio lights.",
+    "shader": "sc-studio-background",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-strands",
+    "name": "Light strands",
+    "blurb": "Ribbons of light weave across a dark ground.",
+    "shader": "sc-strands",
+    "source": "shaders.com · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Materials and surfaces (imported)",
+  "text": "What a surface is made of: metal, cloth, stone, smoke. From Paper Shaders (Apache-2.0) and shaders.com (MIT).",
+  "items": [
+   {
+    "id": "paper-liquid-metal",
+    "name": "Liquid metal badge",
+    "blurb": "A chrome diamond with flowing reflections and a red/blue split at its edges.",
+    "shader": "paper-liquid-metal",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-liquid-metal-backdrop",
+    "name": "Liquid metal field",
+    "blurb": "The same chrome filling the frame.",
+    "shader": "paper-liquid-metal-backdrop",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-gem-smoke",
+    "name": "Gem smoke",
+    "blurb": "Smoke curls inside and around a cut-gem outline on pale stone.",
+    "shader": "paper-gem-smoke",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-smoke-ring",
+    "name": "Smoke ring",
+    "blurb": "A ring of white smoke turning slowly on black.",
+    "shader": "paper-smoke-ring",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-neuro-noise",
+    "name": "Neuro threads",
+    "blurb": "Fine glowing threads like nerves, warm on near-black.",
+    "shader": "paper-neuro-noise",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-satin",
+    "name": "Satin",
+    "blurb": "Draped satin with soft folds, a sheen and fine thread grain.",
+    "shader": "sc-satin",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-brushed-metal",
+    "name": "Brushed metal disc",
+    "blurb": "A satin anodised disc with fine directional grain.",
+    "shader": "sc-brushed-metal",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-carbon-fiber",
+    "name": "Carbon fibre disc",
+    "blurb": "Woven carbon twill whose sheen flips across the weave.",
+    "shader": "sc-carbon-fiber",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-marble",
+    "name": "Marble",
+    "blurb": "Warm marble veins slowly moving.",
+    "shader": "sc-marble",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-weave",
+    "name": "Weave",
+    "blurb": "Interlaced threads in two greys, over and under.",
+    "shader": "sc-weave",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-isometric-cubes",
+    "name": "Isometric cubes",
+    "blurb": "A tumbling-blocks tiling in coral, forest and cream.",
+    "shader": "sc-isometric-cubes",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-gabor-noise",
+    "name": "Gabor grain",
+    "blurb": "Oriented sine grain with a fingerprint-like flow.",
+    "shader": "sc-gabor-noise",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-scratches",
+    "name": "Film scratches",
+    "blurb": "Fine hairline scratches like worn film.",
+    "shader": "sc-scratches",
+    "source": "shaders.com · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Image treatments (imported)",
+  "text": "Effects applied to a picture (TX). From Paper Shaders (Apache-2.0) and shaders.com (MIT).",
+  "items": [
+   {
+    "id": "paper-paper-texture",
+    "name": "Printed on paper",
+    "blurb": "The image printed on paper with fibres, folds, wrinkles and drops.",
+    "shader": "paper-paper-texture",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-halftone-cmyk",
+    "name": "CMYK halftone",
+    "blurb": "Four ink screens with grain, like a printed page.",
+    "shader": "paper-halftone-cmyk",
+    "image": "B",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-halftone-dots",
+    "name": "Gooey halftone",
+    "blurb": "One ink in soft hex dots that melt together.",
+    "shader": "paper-halftone-dots",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-image-dithering",
+    "name": "Noise dither",
+    "blurb": "The image in two tones of random dither.",
+    "shader": "paper-image-dithering",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-engraving",
+    "name": "Copper engraving",
+    "blurb": "The image redrawn as flowing line work whose weight follows the tones.",
+    "shader": "sc-engraving",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-watercolor",
+    "name": "Watercolour filter",
+    "blurb": "Kuwahara flattening, pigment edges and paper grain.",
+    "shader": "sc-watercolor",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-chalkboard",
+    "name": "Chalkboard",
+    "blurb": "The image as chalk outlines and hatching on a blackboard.",
+    "shader": "sc-chalkboard",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Optics and distortion (imported)",
+  "text": "The image seen through glass, bent or folded. From Paper Shaders (Apache-2.0) and shaders.com (MIT).",
+  "items": [
+   {
+    "id": "paper-lens-distortion",
+    "name": "Prism lens",
+    "blurb": "The image through a fisheye ring of prisms with colour dispersion.",
+    "shader": "paper-lens-distortion",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-water",
+    "name": "Under water",
+    "blurb": "The image under a moving water surface with caustics.",
+    "shader": "paper-water",
+    "image": "B",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-fluted-glass",
+    "name": "Fluted glass over an image",
+    "blurb": "The image behind ribbed glass with shadows and highlights.",
+    "shader": "paper-fluted-glass",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-glass-tiles",
+    "name": "Glass tiles",
+    "blurb": "Refraction in a grid of glass tiles.",
+    "shader": "sc-glass-tiles",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-spherize",
+    "name": "Spherize",
+    "blurb": "The image mapped onto a lit sphere.",
+    "shader": "sc-spherize",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-bend",
+    "name": "Curved display",
+    "blurb": "The ends bend toward you like a curved screen.",
+    "shader": "sc-bend",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-wave-distortion",
+    "name": "Wave distortion",
+    "blurb": "The image sways on a slow wave.",
+    "shader": "sc-wave-distortion",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-flow-field",
+    "name": "Flow field",
+    "blurb": "Fluid-like distortion with constant smooth motion.",
+    "shader": "sc-flow-field",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-twirl",
+    "name": "Twirl",
+    "blurb": "The image twists around a point.",
+    "shader": "sc-twirl",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-bar-shift",
+    "name": "Bar shift",
+    "blurb": "The image sliced into bars, each shifted a little.",
+    "shader": "sc-bar-shift",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-page-peel",
+    "name": "Page peel",
+    "blurb": "A corner curls up like a peeling page.",
+    "shader": "sc-page-peel",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   }
+  ]
  }
 ]
