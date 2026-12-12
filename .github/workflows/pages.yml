@@ -32,6 +32,11 @@ jobs:
         working-directory: site
         env:
           ATLAS: ${{ github.workspace }}
+      # The atlas's own shader gallery and live demo viewer, kept under /gallery/ (they load files relative to the repo root)
+      - run: |
+          mkdir -p site/dist/gallery
+          cp index.html site/dist/gallery/
+          cp -R skills data site/dist/gallery/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
