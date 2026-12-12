@@ -3,21 +3,29 @@
 // The card at rest is 1:1 with a DOM card the caller lays over the centre (the front face flattens as it lands), so
 // live content can run on it.
 //
-//   const b = createBarrel(el, { count, card: () => ({ w, h, gap }), draw(ctx, i, w, h), onFocus, onSettle, onSelect })
-//   b.focus(i, animate)  b.index  b.redraw()  b.pause(v)  b.destroy()
+//   const b = createBarrel(el, { count, card: () => ({ w, h, gap }), draw(ctx, i, w, h), fill(i), onFocus,
+//                                onSettle, onDepart, onSelect })
+//   b.focus(i, animate)  b.index  b.redraw()  b.redrawCard(i)  b.pause(v)  b.destroy()
+//
+// Hand-off contract: onSettle(i) fires once the front card is flat and still (show the DOM card, start its content);
+// onDepart(i) fires before the first frame that moves it (and on a press, before a drag can start). The caller freezes
+// the DOM card there and calls redrawCard(i), so the canvas copy shows exactly what the DOM showed; the DOM card then
+// hides in the same frame. Nothing pops either way.
 import { gsap, onFrame, reduced } from "./motion.js";
-import { tile, refresh, pixelRatio } from "./stage.js";
+import { tile, refresh, pixelRatio, upload } from "./stage.js";
 
 const COLS = 5;          // cards per texture row
+const PAD = 6;           // CSS px of the card's own colour around each card in the texture, so mipmaps never mix cards
 const CURVE = 1.22;      // half the arc the viewport sees, radians
 const COAST = 3.4;       // a flick travels about v / COAST px before it lands
 const DRIFT = 900;       // edge drift speed, px/s
 const DWELL = 180;       // ms the pointer rests near an edge before the drift starts
+const FLAT_IN = 0.3, FLAT_OUT = 0.16; // s for the front face to flatten as it lands / bow again as it leaves
 // controls inside the cards keep their own pointer: no drag, no select ([data-rb-nodrag] is what the demos use).
 // [data-barrel-noselect] areas drag the barrel but a tap there does not select the card.
 const NODRAG = "[data-barrel-nodrag], [data-rb-nodrag], button, a[href], input, textarea, select, [contenteditable]";
 
-export function createBarrel(el, { count: N, card, draw, ground = () => "#000000", label = "", varTarget = el, onFocus, onSettle, onSelect, onHover }) {
+export function createBarrel(el, { count: N, card, draw, fill = () => "#000000", lazy = false, ground = () => "#000000", label = "", varTarget = el, onFocus, onSettle, onDepart, onSelect, onHover }) {
   el.classList.add("barrel");
   el.tabIndex = 0;
   el.setAttribute("role", "listbox");
@@ -32,46 +40,59 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
   const pitch = () => C.w + C.gap;
   const tex = document.createElement("canvas");
   const ctx = tex.getContext("2d");
+  const cell = document.createElement("canvas"), cctx = cell.getContext("2d");
+  const cellW = () => Math.ceil((C.w + 2 * PAD) * TS), cellH = () => Math.ceil((C.h + 2 * PAD) * TS);
+  // One card into the scratch cell: its colour edge to edge (padding and corners too), then the card itself.
+  function paintCell(i, card = true) {
+    cell.width = cellW(); cell.height = cellH();
+    cctx.setTransform(1, 0, 0, 1, 0, 0);
+    cctx.fillStyle = fill(i); cctx.fillRect(0, 0, cell.width, cell.height);
+    if (!card) return;
+    cctx.setTransform(TS, 0, 0, TS, PAD * TS, PAD * TS);
+    cctx.save();
+    try { draw(cctx, i, C.w, C.h); } catch (err) { console.error("barrel card", i, err); }
+    cctx.restore();
+  }
+  const cellAt = (i) => [(i % COLS) * cellW(), Math.floor(i / COLS) * cellH()];
   // The texture is drawn at the canvas's own pixel ratio, so the front card samples it 1:1 (crisp, and a quarter
   // of the memory a fixed 2x atlas took); the sides are minified through mipmaps.
-  function paint() {
+  function paint(cards = true) {
     C = card();
     const g = /^#([0-9a-f]{6})$/i.exec(String(ground()).trim());
     BG = g ? [0, 2, 4].map((i) => parseInt(g[1].slice(i, i + 2), 16) / 255) : [0, 0, 0];
     TS = Math.max(1, pixelRatio() || 1);
-    tex.width = Math.ceil(COLS * C.w * TS);
-    tex.height = Math.ceil(Math.ceil(N / COLS) * C.h * TS);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, tex.width, tex.height);
-    for (let i = 0; i < N; i++) {
-      ctx.save();
-      ctx.translate((i % COLS) * C.w * TS, Math.floor(i / COLS) * C.h * TS);
-      ctx.scale(TS, TS);
-      ctx.beginPath(); ctx.rect(0, 0, C.w, C.h); ctx.clip();
-      draw(ctx, i, C.w, C.h);
-      ctx.restore();
-    }
+    tex.width = COLS * cellW();
+    tex.height = Math.ceil(N / COLS) * cellH();
+    for (let i = 0; i < N; i++) { paintCell(i, cards); ctx.drawImage(cell, ...cellAt(i)); }
   }
-  paint();
+  paint(!lazy); // lazy: plain colour cells until the caller's redraw() (its fonts and content may not be in yet)
 
   // ---------- state ----------
   // pos: strip px under the centre. target: where it is landing (null while dragged or drifting); glide: the curve there.
-  let pos = 0, vel = 0, target = 0, glide = null, flat = 1, dragging = false, held = false, paused = false;
-  let hov = -1, idx = 0, settled = false, inView = false, intro = null;
+  let pos = 0, vel = 0, target = 0, glide = null, flat = 1, fp = 1, dragging = false, held = false, paused = false;
+  let hov = -1, idx = 0, settled = false, departed = true, inView = false, intro = null;
   let edgeWant = 0, edgeAt = 0, edge = 0, edgeBlock = false, ptr = null;
-  let size = [1, 1];
+  let size = [1, 1], cen = [0.5, 0.5];
+  // The front card sits on whole CSS pixels, and the shader centres it on the same point the DOM card uses.
+  function layout() {
+    size = [glEl.clientWidth || 1, glEl.clientHeight || 1];
+    const x = Math.round((size[0] - C.w) / 2), y = Math.round((size[1] - C.h) / 2);
+    cen = [x + C.w / 2, y + C.h / 2];
+    el.style.setProperty("--barrel-x", x + "px");
+    el.style.setProperty("--barrel-y", y + "px");
+  }
   const t = tile(glEl, "barrel", {
     texture: tex, mipmap: true,
     uniforms: () => ({
       POS: pos, VEL: vel, PITCH: pitch(), CARD: [C.w, C.h], NC: N, COLS,
-      TEXSZ: [tex.width, tex.height], TCARD: [C.w * TS, C.h * TS],
-      CSSZ: size, HOV: hov, CURVE, FLAT: flat, BG,
+      TEXSZ: [tex.width, tex.height], TCELL: [cellW(), cellH()], TPAD: PAD * TS, TSC: TS,
+      CSSZ: size, CEN: cen, HOV: hov, CURVE, FLAT: flat, BG,
     }),
   });
   // the shader works in CSS px; the stage renders at its own pixel ratio
-  const ro = new ResizeObserver(() => { size = [glEl.clientWidth || 1, glEl.clientHeight || 1]; });
+  const ro = new ResizeObserver(layout);
   ro.observe(glEl);
-  size = [glEl.clientWidth || 1, glEl.clientHeight || 1];
+  layout();
   const stopIntro = () => { if (intro) { intro.kill(); land(vel); } intro = false; };
 
   const wrap = (i) => ((i % N) + N) % N;
@@ -82,13 +103,16 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
     idx = i;
     onFocus?.(i);
   }
+  function depart() { if (departed) return; departed = true; onDepart?.(idx); }
+  function arrive() { if (!departed || paused) return; departed = false; onSettle?.(idx); }
   function settle(on) {
     if (settled === on) return;
+    if (!on) depart(); // before the class flips: the canvas copy must be current in the frame the DOM card hides
     settled = on;
     el.classList.toggle("is-settled", on);
     el.classList.toggle("is-moving", !on);
     if (ptr) cursorAt(ptr.x, ptr.y);
-    if (on) onSettle?.(idx);
+    if (on) arrive();
   }
   /**
    * Glide to strip position `to`, leaving at speed v and arriving at rest: a cubic Hermite curve. When v points at
@@ -117,7 +141,7 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
     return Math.sign(dx) * (Math.min(Math.abs(dx), F) + th * rad);
   }
   let rect = el.getBoundingClientRect();
-  const xs = (clientX) => pos + stripOff(clientX - rect.left - rect.width / 2);
+  const xs = (clientX) => pos + stripOff(clientX - rect.left - cen[0]);
   const cardUnder = (clientX) => Math.round(xs(clientX) / pitch());
 
   // ---------- physics, one step per frame ----------
@@ -147,11 +171,13 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
           if (u >= 1) { glide = null; pos = target; vel = 0; }
         } else { pos = target; vel = 0; glide = null; }
       }
-      // the front flattens while it lands and bows again once it moves
+      // The front flattens while it lands and bows again once it moves: a timed smoothstep, so it arrives at exactly
+      // flat with no last-frame snap (an exponential approach had to jump the final 0.4 %).
       const want = !dragging && !held && !edge && target !== null && Math.abs(target - pos) < 0.3 * P && Math.abs(vel) < 700 ? 1 : 0;
-      flat = reduced ? want : flat + (want - flat) * (1 - Math.exp(-dt * (want ? 11 : 14)));
-      if (Math.abs(flat - want) < 0.004) flat = want;
-      if (dragging && down) pos = down.grab - stripOff(down.cx - rect.left - rect.width / 2); // keep the grabbed point under the pointer as the face bows
+      if (reduced) fp = want;
+      else fp = want ? Math.min(1, fp + dt / FLAT_IN) : Math.max(0, fp - dt / FLAT_OUT);
+      flat = fp * fp * (3 - 2 * fp);
+      if (dragging && down) pos = down.grab - stripOff(down.cx - rect.left - cen[0]); // keep the grabbed point under the pointer as the face bows
       prevPos = pos;
     }
     setIndex(nearest());
@@ -175,6 +201,8 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
     if (e.button !== 0 || paused || e.target.closest(NODRAG)) return;
     rect = el.getBoundingClientRect();
     stopIntro();
+    // a press on the resting card may become a drag: hand the card to the canvas now, while nothing moves yet
+    if (settled) depart();
     // a touch catches it mid-spin (at rest it stays put, so a press on the front card still opens it)
     held = !settled; edgeBlock = true;
     if (held) { vel = 0; target = null; glide = null; }
@@ -191,14 +219,14 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
         down.grab = xs(down.x); // the strip point that was under the pointer when it went down
       }
       down.cx = e.clientX;
-      if (dragging) { pos = down.grab - stripOff(e.clientX - rect.left - rect.width / 2); samples.push([performance.now(), pos]); if (samples.length > 8) samples.shift(); }
+      if (dragging) { pos = down.grab - stripOff(e.clientX - rect.left - cen[0]); samples.push([performance.now(), pos]); if (samples.length > 8) samples.shift(); }
       return;
     }
     // edge drift and hover
     rect = el.getBoundingClientRect();
     const over = e.clientY > rect.top && e.clientY < rect.bottom && e.clientX > rect.left && e.clientX < rect.right;
     const zone = Math.max(90, rect.width * 0.14), nx = e.clientX - rect.left;
-    const want = !over || reduced ? 0 : nx < zone ? -(1 - nx / zone) : nx > rect.width - zone ? (1 - (rect.width - nx) / zone) : 0;
+    const want = !over || reduced || e.pointerType === "touch" ? 0 : nx < zone ? -(1 - nx / zone) : nx > rect.width - zone ? (1 - (rect.width - nx) / zone) : 0;
     if (want && !edgeWant) edgeAt = performance.now();
     if (!want) edgeBlock = false;
     edgeWant = want;
@@ -225,6 +253,7 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
     }
     samples = [];
     down = null;
+    if (settled) arrive(); // a press that neither dragged nor opened anything: the card carries on
   };
   addEventListener("pointerup", up);
   addEventListener("pointercancel", up);
@@ -245,6 +274,7 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
       if (Math.abs(k - pos / P) <= 3) focusK(k, true); // a free-spinning wheel never runs more than three cards ahead
       return;
     }
+    if (settled) depart();
     held = true; target = null; glide = null;
     pos += d;
     wheelV += (d / Math.max(8, Math.min(gap, 60)) * 1000 - wheelV) * 0.5;
@@ -264,7 +294,13 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
   function focusK(k, animate = true) {
     stopIntro();
     held = false;
-    if (!animate || reduced) { pos = target = k * pitch(); glide = null; vel = 0; flat = 1; setIndex(k); return; }
+    if (!animate || reduced) {
+      const moved = k * pitch() !== pos;
+      if (moved) depart();
+      pos = target = k * pitch(); glide = null; vel = 0; fp = flat = 1; setIndex(k);
+      if (moved && settled) arrive(); // a jump between cards at rest: the new card takes over at once
+      return;
+    }
     glideTo(k * pitch(), vel);
   }
   // nearest copy of card i, so a spin takes the short way round
@@ -278,7 +314,7 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
     if (reduced || intro === false) return;
     const P = pitch(), o = { p: -N * 0.75 * P };
     let prev = o.p, pt = performance.now();
-    flat = 0;
+    fp = flat = 0;
     intro = gsap.to(o, {
       p: 0, duration: 1.7, ease: "expo.out",
       onUpdate() { const now = performance.now(); pos = o.p; vel = (o.p - prev) / Math.max(0.001, (now - pt) / 1000); prev = o.p; pt = now; },
@@ -298,16 +334,38 @@ export function createBarrel(el, { count: N, card, draw, ground = () => "#000000
   let rt = 0;
   const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { const k = target !== null ? Math.round(target / pitch()) : nearest(); redraw(); pos = target = k * pitch(); glide = null; rect = el.getBoundingClientRect(); }, 150); };
   addEventListener("resize", onResize);
-  function redraw() { paint(); refresh(tex); }
+  function redraw() { paint(); layout(); refresh(tex); }
+  // One card, straight into its spot in the GPU texture (a full re-upload of the atlas is ~30 MB). The stage owns the
+  // WebGL context; getContext hands back the same one, and stage.js rebinds its own textures for every draw.
+  let gl;
+  function redrawCard(i) {
+    if (cellW() * COLS !== tex.width) return redraw();
+    paintCell(i);
+    const [x, y] = cellAt(i);
+    ctx.clearRect(x, y, cell.width, cell.height); ctx.drawImage(cell, x, y);
+    gl ??= document.querySelector("canvas.stage")?.getContext("webgl2") || null;
+    const tx = gl && upload(tex, { mipmap: true });
+    if (!tx) return refresh(tex);
+    gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGBA, gl.UNSIGNED_BYTE, cell);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
 
   return {
     el,
     focus,
     redraw,
+    redrawCard,
     get index() { return idx; },
     get settled() { return settled; },
-    /** Freeze it (a sheet covers it): no physics, no drift, no hover, nothing drawn. */
-    pause(v = true) { paused = v; edgeWant = 0; if (v) { held = false; dragging = false; down = null; } t.pause(v || !inView); },
+    /** Freeze it (a sheet covers it): no physics, no drift, no hover, nothing drawn. The caller stops its content;
+     *  unpausing while at rest hands the card back through onSettle. */
+    pause(v = true) {
+      paused = v; edgeWant = 0;
+      if (v) { held = false; dragging = false; down = null; departed = true; }
+      t.pause(v || !inView);
+      if (!v && settled) arrive();
+    },
     destroy() { off(); io.disconnect(); ro.disconnect(); t.dispose(); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); removeEventListener("resize", onResize); removeEventListener("scroll", onScroll); glEl.remove(); },
   };
 }

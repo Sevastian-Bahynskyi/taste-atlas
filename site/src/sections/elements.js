@@ -3,44 +3,65 @@
 // or the browser back reverses it.
 import { gsap, ScrollTrigger, lenis, reduced } from "../lib/motion.js";
 import { createBarrel } from "../lib/barrel.js";
-import { DEMOS } from "./elements-demos.js";
+import { createDemo } from "./elements-demos.js";
+import { paintDom } from "../lib/barrel-raster.js";
 import "./elements.css";
 
-// Per element: the short poster name, the demo that runs, which way it shows, and extra demos for the sheet.
+// Per element: the short poster name, the line on the card (two lines at most, never cut), the demo that runs, the
+// way it shows, extra demos for the sheet, and its palette [paper, ink, accent]: each card wears its own 2 + 1, picked
+// for what the element is (navigation editorial and warm, buttons candy, forms a clean blue, backgrounds a deep
+// gradient). The page around them stays black, bone and lime.
 const CFG = {
-  "navigation-web": { short: "Navigation", demo: "nav", way: "Minimal top morph", star: true, extras: [["tabs", "Hide on scroll down, show on scroll up"]] },
-  "tab-bar": { short: "Tab bar", demo: "tabs", way: "Floating pill that shrinks on scroll", star: true, extras: [["nav", "Grows into a menu"]] },
-  "buttons-controls": { short: "Buttons", demo: "hold", way: "Hold to confirm, then a drawn tick", star: true, extras: [["slide", "Slide to confirm"], ["otp", "Shake on wrong input"]] },
-  "toggles-segmented": { short: "Toggles", demo: "toggle", way: "Sliding pill with a rolling value", extras: [["numbers", "Rolling value, as a figure"]] },
-  "forms-inputs": { short: "Forms", demo: "otp", way: "Shake on a wrong code", star: true, extras: [["slide", "Hold or slide to confirm"], ["hold", "Pay button that explains its state"]] },
-  "hero": { short: "Hero", demo: "hero", way: "Minimal hero reveal", star: true, extras: [["reveal", "Circular reveal + subtle text animation"]] },
-  "steps-how-it-works": { short: "Steps", demo: "steps", way: "Numbered rows that expand", star: true, extras: [["draw", "A gesture that teaches it"]] },
-  "lists-sections": { short: "Lists", demo: "list", way: "Hover turns the row, the image follows", star: true, extras: [["steps", "Rows expand sideways, oversized numbers"]] },
-  "cards-galleries": { short: "Cards", demo: "deck", way: "Card deck you throw", extras: [["morph", "Expand to full bleed"]] },
-  "sheets-modals": { short: "Sheets", demo: "sheet", way: "Bottom sheet with detents, page pushed back", extras: [["morph", "Grows from its trigger"]] },
-  "footer": { short: "Footer", demo: "footer", way: "Huge logo, half blurred by frosted glass", star: true, extras: [["logo", "A mark that stays put"]] },
-  "backgrounds": { short: "Backgrounds", demo: "bg", way: "Eight of the starred surfaces, live", star: true, extras: [] },
-  "type-motion": { short: "Type", demo: "type", way: "Variable-axis specimen, breathing", extras: [["hero", "Line mask reveal after a preloader"]] },
-  "scroll-and-pointer-effects": { short: "Scroll FX", demo: "reveal", way: "Image mask reveal, a ring on click", star: true, extras: [["cursor", "Hover preview with a label"]] },
-  "cursor-pointer": { short: "Cursor", demo: "cursor", way: "Label cursor and a magnetic button", extras: [["reveal", "Spotlight that reveals a hidden layer"], ["list", "Image follows the cursor over a list"]] },
-  "transitions": { short: "Transitions", demo: "morph", way: "Shared element: the card becomes the page", extras: [["sheet", "Sheet push and pop"]] },
-  "numbers-data": { short: "Numbers", demo: "numbers", way: "Rolling digits, delta, sparkline", extras: [["toggle", "Odometer on a switch"]] },
-  "states-empty-404-loaders": { short: "404", demo: "fall", way: "Falling numbers", extras: [["otp", "Error in place, with the fix"]] },
-  "onboarding": { short: "Onboarding", demo: "draw", way: "A gesture that teaches the product", extras: [["steps", "One idea per step"]] },
-  "logos-brand-marks": { short: "Logos", demo: "logo", way: "Liquid metal logo, bone and black", star: true, extras: [["footer", "Huge logo half hidden under the footer blur"]] },
+  "navigation-web": { short: "Navigation", line: "Say where you are, get anywhere in two moves, then step aside.", demo: "nav", way: "Minimal top morph", star: true, pal: ["#f1e6d2", "#2b1d14", "#e4572e"], extras: [["tabs", "Hide on scroll down, show on scroll up"]] },
+  "tab-bar": { short: "Tab bar", line: "Three to five places, one thumb, and always where you are.", demo: "tabs", way: "Pill that shrinks on scroll", star: true, pal: ["#5b3df5", "#f6f3ff", "#ffd23f"], extras: [["nav", "Grows into a menu"]] },
+  "buttons-controls": { short: "Buttons", line: "Say what happens, react on touch, then show it worked.", demo: "hold", way: "Hold to confirm, drawn tick", star: true, pal: ["#ffa6d5", "#3b0a2e", "#5bf0c0"], extras: [["slide", "Slide to confirm"], ["otp", "Shake on wrong input"]] },
+  "toggles-segmented": { short: "Toggles", line: "A few options, one picked, readable at a glance.", demo: "toggle", way: "Sliding pill, rolling value", pal: ["#2349ff", "#f1f4ff", "#ffb800"], extras: [["numbers", "Rolling value, as a figure"]] },
+  "forms-inputs": { short: "Forms", line: "Correct input, no surprises. Errors stay put, with the fix.", demo: "otp", way: "Shake on a wrong code", star: true, pal: ["#e6efff", "#0b1e4a", "#2f6bff"], err: "#d93a3f", extras: [["slide", "Hold or slide to confirm"], ["hold", "Pay button that explains its state"]] },
+  "hero": { short: "Hero", line: "One screen: what this is, and why it is worth a scroll.", demo: "hero", way: "Minimal hero reveal", star: true, pal: ["#ff5a36", "#fff3e6", "#1c0b33"], extras: [["reveal", "Circular reveal + subtle text animation"]] },
+  "steps-how-it-works": { short: "Steps", line: "How it works in a few numbered moves, one idea each.", demo: "steps", way: "Numbered rows that expand", star: true, pal: ["#cff3df", "#0e3b2c", "#ff6b4a"], extras: [["draw", "A gesture that teaches it"]] },
+  "lists-sections": { short: "Lists", line: "Rows you scan fast, with a preview that follows you.", demo: "list", way: "Row turns, preview follows", star: true, pal: ["#2a1747", "#f5eeff", "#ff7ad9"], extras: [["steps", "Rows expand sideways, oversized numbers"]] },
+  "cards-galleries": { short: "Cards", line: "Self-contained things to browse, compare and throw away.", demo: "deck", way: "A card deck you throw", pal: ["#ffd2b5", "#3a1a0c", "#2e4bff"], extras: [["morph", "Expand to full bleed"]] },
+  "sheets-modals": { short: "Sheets", line: "Layers over the page that keep where you came from in view.", demo: "sheet", way: "A sheet with three detents", pal: ["#dcd2ff", "#22104f", "#7448ff"], extras: [["morph", "Grows from its trigger"]] },
+  "footer": { short: "Footer", line: "The last screen: where to go next, and a mark that stays.", demo: "footer", way: "Logo under frosted glass", star: true, pal: ["#0f3550", "#e8f5ff", "#ffb547"], extras: [["logo", "A mark that stays put"]] },
+  "backgrounds": { short: "Backgrounds", line: "The surface under everything: depth and mood, never noise.", demo: "bg", way: "Eight starred surfaces, live", star: true, pal: ["#140b2e", "#f1ebff", "#ff6fb1"], extras: [] },
+  "type-motion": { short: "Type", line: "Letters that move with intent. Body text stays still.", demo: "type", way: "Variable axes, breathing", pal: ["#ffe53b", "#121212", "#ff2e4d"], extras: [["hero", "Line mask reveal after a preloader"]] },
+  "scroll-and-pointer-effects": { short: "Scroll FX", line: "Scroll and pointer motion that explains, not decorates.", demo: "reveal", way: "Mask reveal, ring on click", star: true, pal: ["#0e1a3c", "#eaf2ff", "#33e1ff"], extras: [["cursor", "Hover preview with a label"]] },
+  "cursor-pointer": { short: "Cursor", line: "A pointer that says what a click will do, before it.", demo: "cursor", way: "Label cursor, magnetic button", pal: ["#ff4f79", "#fff4f6", "#1d0b2e"], extras: [["reveal", "Spotlight that reveals a hidden layer"], ["list", "Image follows the cursor over a list"]] },
+  "transitions": { short: "Transitions", line: "Move between views without losing your place.", demo: "morph", way: "The card becomes the page", pal: ["#00a896", "#022824", "#ffe066"], extras: [["sheet", "Sheet push and pop"]] },
+  "numbers-data": { short: "Numbers", line: "Figures that roll to their value and show the change.", demo: "numbers", way: "Odometer, delta, sparkline", pal: ["#0f2a1d", "#e2ffee", "#39ff95"], extras: [["toggle", "Odometer on a switch"]] },
+  "states-empty-404-loaders": { short: "404", line: "Empty, lost or loading: say what happened and what to do.", demo: "fall", way: "Falling numbers", pal: ["#ff7a00", "#1a0a00", "#fff0dd"], extras: [["otp", "Error in place, with the fix"]] },
+  "onboarding": { short: "Onboarding", line: "Teach the product by doing it once, not by reading.", demo: "draw", way: "Draw it to learn it", pal: ["#fff2b8", "#2b2200", "#ff5e3a"], extras: [["steps", "One idea per step"]] },
+  "logos-brand-marks": { short: "Logos", line: "A mark that shows up with character, then holds still.", demo: "logo", way: "Liquid chrome mark", star: true, pal: ["#d8dce4", "#111318", "#3846ff"], extras: [["footer", "Huge logo half hidden under the footer blur"]] },
 };
 // exact atlas way names (prefix match) that the live demo shows; they get the LIVE tag in the sheet
 const LIVE = {"navigation-web": ["Minimal top morph"], "tab-bar": ["Shrinks on scroll", "Floating pill"], "buttons-controls": ["Hold to confirm", "Spinner, then check"], "toggles-segmented": ["Sliding pill", "Rolling value"], "forms-inputs": ["Shake on a wrong code"], "hero": ["Minimal hero reveal"], "steps-how-it-works": ["Numbered rows that expand"], "lists-sections": ["Hover turns the row dark", "Image follows the cursor"], "cards-galleries": ["Card deck you throw"], "sheets-modals": ["Bottom sheet with detents", "Sheet push"], "footer": ["Huge logo, half blurred", "Frosted glass"], "backgrounds": ["Fluted glass", "Dithered images", "Contour lines", "Square-dot grids", "Iridescent shapes", "Cloud sky"], "type-motion": ["Approved earlier"], "scroll-and-pointer-effects": ["Image mask reveal", "Ripple distortion"], "cursor-pointer": ["Magnetic button"], "transitions": ["Shared element"], "numbers-data": ["Odometer", "Delta against a baseline", "Sparkline"], "states-empty-404-loaders": ["Falling numbers"], "onboarding": ["A gesture that teaches the product"], "logos-brand-marks": ["Liquid metal logo"]};
 const pad2 = (n) => String(n).padStart(2, "0");
+// A card's tokens from its 2 + 1: the demos are written against the page tokens (--k paper ... --b ink, --pop the one
+// accent), so setting them on the card re-colours the card and its live demo together.
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mixHex = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
+const lum = (h) => { const [r, g, b] = hex(h).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+function tones([bg, ink, acc], err) {
+  return {
+    "--k2": bg, "--k": mixHex(bg, ink, 0.07), "--k3": mixHex(bg, ink, 0.15),
+    "--b": ink, "--b2": mixHex(ink, bg, 0.2), "--dim": mixHex(ink, bg, 0.34), "--line": mixHex(bg, ink, 0.24),
+    "--pop": acc, "--on-pop": contrast(acc, ink) >= contrast(acc, bg) ? ink : bg, ...(err ? { "--err": err } : {}),
+  };
+}
+const toneStyle = (t) => Object.entries(t).map(([k, v]) => `${k}:${v}`).join(";");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const cardWidth = (W) => Math.round(Math.min(420, Math.max(320, W * 0.25)));
-const cardHeight = (H) => Math.round(Math.min(600, Math.max(500, H * 0.64)));
+// phones get one card across with a sliver of each neighbour; desktops a quarter of the width
+const cardWidth = (W) => Math.round(W < 640 ? Math.min(360, W * 0.78) : Math.min(420, Math.max(320, W * 0.25)));
+const cardHeight = (W, H) => Math.round(W < 640 ? Math.min(560, Math.max(460, H * 0.66)) : Math.min(600, Math.max(500, H * 0.64)));
+const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 export default {
   id: "elements",
   mount(sec, atlas) {
     const { stats } = atlas;
-    const els = atlas.elements.map((e) => ({ ...e, cfg: CFG[e.id] || { short: e.title.split(" ")[0], demo: "steps", way: e.ways[0]?.name, extras: [] } }));
+    const els = atlas.elements.map((e) => ({ ...e, cfg: CFG[e.id] || { short: e.title.split(" ")[0], demo: "steps", way: e.ways[0]?.name, pal: ["#f1eee6", "#0b0b0c", "#c8ff2e"], extras: [] } }));
+    els.forEach((e) => { e.tones = tones(e.cfg.pal, e.cfg.err); });
     const N = els.length;
 
     sec.innerHTML = `
@@ -55,7 +76,7 @@ export default {
         <p class="elements-count" aria-live="polite"><b class="elements-count-n">01</b><span>/ ${pad2(N)}</span><span class="elements-count-t"></span></p>
         <p class="elements-keys" aria-hidden="true">Drag · Rest near an edge · ← → · Enter opens</p>
       </div>
-      <div class="elements-barrel" style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerHeight)}px"><div class="elements-face"></div></div>
+      <div class="elements-barrel" style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
       <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" title="${esc(e.cfg.short)}"><i></i></button>`).join("")}</div>`;
 
     const $ = (s) => sec.querySelector(s);
@@ -67,7 +88,8 @@ export default {
     const render = (e, i) => {
       const stars = e.ways.filter((w) => w.star).length;
       const card = document.createElement("article");
-      card.className = "elements-card" + (e.cfg.demo === "bg" ? " is-hole" : "");
+      card.className = "elements-card";
+      card.style.cssText = toneStyle(e.tones);
       card.id = "elements-card-" + i;
       card.setAttribute("role", "option");
       card.setAttribute("aria-label", `${pad2(i + 1)} ${e.title}`);
@@ -76,7 +98,7 @@ export default {
         <div class="elements-card-frame"><div class="elements-stage" data-barrel-noselect></div></div>
         <footer class="elements-card-foot">
           <h3 class="elements-card-title rb-split"><span>${esc(e.cfg.short)}</span></h3>
-          <p class="elements-card-job">${esc(e.job)}</p>
+          <p class="elements-card-job">${esc(e.cfg.line || e.job)}</p>
           <p class="elements-card-live"><span>${esc(e.cfg.way)}${e.cfg.star ? " ★" : ""}</span><span class="elements-card-open" aria-hidden="true">Open ↗</span></p>
         </footer>`;
       stages[i] = card.querySelector(".elements-stage");
@@ -88,108 +110,50 @@ export default {
     els.forEach(render);
 
     // ---------- demos: one runs at a time, only on the settled centre card ----------
+    // A demo is never reset while its card is hidden: on departure it is paused where it is and the barrel's canvas
+    // copy is redrawn from it, so the card that comes back (or is seen on the side) is the card that left.
     const demos = [];
-    let running = -1, sheetOpen = false, inView = false, settled = -1;
-    const stopDemo = () => { if (running >= 0) { demos[running]?.stop(); running = -1; } };
+    let running = -1, sheetOpen = false, inView = false, settled = -1, playT = 0;
+    const stopDemo = () => { clearTimeout(playT); if (running >= 0) { demos[running]?.pause(); running = -1; } };
     const runDemo = (i) => {
       if (sheetOpen || !inView || i < 0) return;
       if (running === i) return;
-      stopDemo(); running = i; demos[i]?.start();
+      stopDemo(); running = i; demos[i]?.play();
     };
+    els.forEach((e, i) => { try { demos[i] = createDemo(e.cfg.demo, stages[i], { atlas, big: false }); } catch (err) { console.error("elements demo", e.id, err); } });
 
-    // ---------- the barrel's texture: each card drawn as the DOM card looks, measured from it ----------
-    const tok = () => { const cs = getComputedStyle(document.documentElement); return (n) => cs.getPropertyValue(n).trim(); };
-    function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
-    // Text is placed the way CSS places it: the font's ascent/descent centred in the line box, so the canvas card and
-    // the DOM card that replaces it at rest line up to the pixel. Fonts and tokens are read from the DOM, so a worn
-    // skin repaints in its own type.
-    function setFont(ctx, el) {
-      const cs = getComputedStyle(el);
-      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      ctx.fontStretch = /"wdth" 75/.test(cs.fontVariationSettings) ? "condensed" : "normal";
-      ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
-      ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-      return cs;
-    }
-    const caseOf = (cs, t) => (cs.textTransform === "uppercase" ? t.toUpperCase() : cs.textTransform === "lowercase" ? t.toLowerCase() : t);
-    function baseline(ctx, top, h) { const m = ctx.measureText("Hg"); const a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent; return top + (h - (a + d)) / 2 + a; }
-    function ellipsis(ctx, text, maxW) {
-      if (ctx.measureText(text).width <= maxW) return text;
-      let lo = 0, hi = text.length;
-      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ctx.measureText(text.slice(0, mid) + "…").width <= maxW) lo = mid; else hi = mid - 1; }
-      return text.slice(0, lo).trimEnd() + "…";
-    }
-    // word wrap like the browser (break at spaces and after hyphens); the last line ends in an ellipsis when clamped
-    function wrapLines(ctx, text, maxW, max) {
-      const parts = String(text).match(/[^\s-]+-?|\s+/g) || [], out = [];
-      let line = "";
-      for (let n = 0; n < parts.length; n++) {
-        const w = parts[n], t = line + w;
-        if (/^\s+$/.test(w)) { line = t; continue; }
-        if (ctx.measureText(t.trimEnd()).width > maxW && line.trim()) {
-          out.push(line.trimEnd()); line = w;
-          if (out.length === max) { out[max - 1] = ellipsis(ctx, out[max - 1] + "…", maxW).replace(/……$/, "…"); return out; }
-        } else line = t;
-      }
-      if (line.trim()) out.push(line.trimEnd());
-      return out;
-    }
-    function drawCard(ctx, i, w, h) {
-      const v = tok(), card = cards[i], R0 = card.getBoundingClientRect();
-      const rel = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - R0.left, y: r.top - R0.top, w: r.width, h: r.height }; };
-      ctx.fillStyle = v("--k2"); rr(ctx, 0.5, 0.5, w - 1, h - 1, 22); ctx.fill();
-      ctx.strokeStyle = v("--line"); ctx.lineWidth = 1; ctx.stroke();
-      // head
-      for (const sp of card.querySelectorAll(".elements-card-head span")) {
-        const cs = setFont(ctx, sp), r = rel(sp); ctx.fillStyle = cs.color;
-        ctx.fillText(sp.textContent, r.x, baseline(ctx, r.y, r.h));
-      }
-      // frame: the live demo runs here once the card is in front; on the barrel it shows its number
-      const fr = rel(stages[i]);
-      ctx.fillStyle = v("--k"); rr(ctx, fr.x + 0.5, fr.y + 0.5, fr.w - 1, fr.h - 1, 10); ctx.fill(); ctx.strokeStyle = v("--line"); ctx.stroke();
-      ctx.save(); rr(ctx, fr.x, fr.y, fr.w, fr.h, 10); ctx.clip();
-      setFont(ctx, titles[i]);
-      ctx.font = `900 ${Math.round(fr.h * 0.62)}px ${getComputedStyle(titles[i]).fontFamily}`; ctx.fontStretch = "condensed"; ctx.letterSpacing = "0px";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 1.2; ctx.strokeStyle = v("--line");
-      ctx.strokeText(pad2(i + 1), fr.x + fr.w / 2, fr.y + fr.h / 2 + fr.h * 0.04);
-      ctx.restore();
-      // title
-      const tsp = titles[i].querySelector("span"), tr = rel(tsp), tcs = setFont(ctx, titles[i]);
-      ctx.fillStyle = tcs.color;
-      ctx.fillText(caseOf(tcs, tsp.textContent), tr.x, baseline(ctx, tr.y, tr.h));
-      // job, two lines
-      const job = card.querySelector(".elements-card-job"), jr = rel(job), jcs = setFont(ctx, job), lh = parseFloat(jcs.lineHeight) || 17.4;
-      ctx.fillStyle = jcs.color;
-      wrapLines(ctx, job.textContent, jr.w, 2).forEach((l, n) => ctx.fillText(l, jr.x, baseline(ctx, jr.y + n * lh, lh)));
-      // live row
-      const live = card.querySelector(".elements-card-live"), lr = rel(live);
-      ctx.fillStyle = v("--line"); ctx.fillRect(lr.x, lr.y, lr.w, 1);
-      const sp = live.querySelector("span"), sr = rel(sp), scs = setFont(ctx, sp);
-      ctx.fillStyle = scs.color;
-      ctx.fillText(ellipsis(ctx, sp.textContent, sr.w + 0.5), sr.x, baseline(ctx, sr.y, sr.h));
+    // ---------- the barrel's texture: each card is the DOM card, painted (src/lib/barrel-raster.js) ----------
+    function drawCard(ctx, i) {
+      const c = cards[i], v = c.style.visibility;
+      c.style.visibility = "visible"; // the face shows one card at a time; the others still lay out
+      try { paintDom(ctx, c, ctx.getTransform()); } finally { c.style.visibility = v; }
     }
 
+    // The DOM card shows once the canvas card under it is flat and still; its demo starts once it is fully in, so
+    // nothing changes while the two are blended.
+    const IN = reduced ? 0 : 200;
     const barrel = createBarrel(barrelEl, {
       count: N, label: `${N} elements`,
       // only the two things that use --v get it: set on the section it restyles every demo in all 20 cards each frame
       varTarget: [sec.querySelector(".elements-h"), countN],
-      card: () => ({ w: cardWidth(innerWidth), h: cardHeight(innerHeight), gap: 26 }),
+      card: () => ({ w: cardWidth(innerWidth), h: cardHeight(innerWidth, innerHeight), gap: 26 }),
       draw: drawCard,
-      ground: () => tok()("--k"),
+      fill: (i) => els[i].cfg.pal[0],
+      lazy: true,
+      ground: () => tok("--k"),
       onFocus(i) {
         countN.textContent = pad2(i + 1); countT.textContent = els[i].title;
         ticks.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.setAttribute("aria-selected", k === i); });
         cards.forEach((c, k) => c.classList.toggle("is-on", k === i));
         barrelEl.setAttribute("aria-activedescendant", "elements-card-" + i);
-        if (running !== i) stopDemo();
         settled = -1;
       },
-      onSettle(i) { settled = i; runDemo(i); },
+      onSettle(i) { settled = i; clearTimeout(playT); playT = setTimeout(() => { if (settled === i) runDemo(i); }, IN + 30); },
+      onDepart(i) { settled = -1; stopDemo(); if (ready) barrel.redrawCard(i); },
       onSelect(i) { openSheet(i); },
     });
     const ribbon = barrel; // the sheet code below speaks to it by this name
     cards[0].classList.add("is-on"); countT.textContent = els[0].title; ticks[0].classList.add("is-on");
-    els.forEach((e, i) => { try { demos[i] = DEMOS[e.cfg.demo](stages[i], { atlas, big: false }); } catch (err) { console.error("elements demo", e.id, err); } });
     ticks.forEach((t, i) => t.addEventListener("click", () => ribbon.focus(i)));
 
     new IntersectionObserver(([en]) => {
@@ -202,7 +166,7 @@ export default {
       const probe = document.createElement("span");
       probe.className = "elements-probe";
       sec.append(probe);
-      const avail = cardWidth(innerWidth) - 48;
+      const avail = cardWidth(innerWidth) - 40;
       titles.forEach((t) => {
         probe.textContent = t.textContent;
         const w = probe.getBoundingClientRect().width || 1;
@@ -210,9 +174,14 @@ export default {
       });
       probe.remove();
     };
-    const refit = () => { barrelEl.style.setProperty("--cw", cardWidth(innerWidth) + "px"); barrelEl.style.setProperty("--ch", cardHeight(innerHeight) + "px"); fit(); barrel.redraw(); };
-    fit(); barrel.redraw();
-    document.fonts?.ready.then(refit);
+    // The canvas copies are painted after the fonts are in and every demo has laid itself out (two frames).
+    let ready = false;
+    const refit = () => {
+      barrelEl.style.setProperty("--cw", cardWidth(innerWidth) + "px"); barrelEl.style.setProperty("--ch", cardHeight(innerWidth, innerHeight) + "px");
+      fit();
+      requestAnimationFrame(() => requestAnimationFrame(() => { barrel.redraw(); ready = true; }));
+    };
+    (document.fonts?.ready ?? Promise.resolve()).then(refit);
     addEventListener("atlas:skin", () => setTimeout(() => (document.fonts?.ready ?? Promise.resolve()).then(refit), 900));
     let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(refit, 150); });
 
@@ -270,24 +239,25 @@ export default {
       sTitle.innerHTML = `<span>${esc(c.short)}</span>`;
       sJob.textContent = e.job.charAt(0).toUpperCase() + e.job.slice(1);
       sCap.innerHTML = `Running here: ${esc(c.way)}${c.star ? " ★" : ""}`;
-      sRule.innerHTML = `<span class="elements-sw"><i></i><i></i><i></i></span><p><b>2 + 1.</b> ${esc(e.twoPlusOne || "black and bone do the work; the third colour on one thing.")}</p>`;
+      sRule.innerHTML = `<span class="elements-sw">${c.pal.map((h) => `<i style="background:${h}"></i>`).join("")}</span><p><b>2 + 1.</b> ${esc(e.twoPlusOne || "two colours do the work; the third on one thing.")} <span class="elements-sw-hex">This card: ${c.pal.join(" · ").toUpperCase()}.</span></p>`;
       const liveNames = (LIVE[e.id] || []).map((x) => x.toLowerCase());
       sWays.innerHTML = e.ways.map((w, k) => {
         const live = liveNames.some((x) => w.name.toLowerCase().startsWith(x));
         const seen = /^\d+:\d+/.test(w.seen || "") ? `in the reel at ${w.seen}` : w.seen;
-        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>live</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
+        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running above</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
       }).join("");
-      sFrame.innerHTML = ""; sFrame.className = "elements-sheet-frame elements-stage" + (c.demo === "bg" ? " is-hole" : "");
+      sFrame.innerHTML = ""; sFrame.className = "elements-sheet-frame elements-stage"; sFrame.style.cssText = toneStyle(e.tones);
       sExtras.innerHTML = c.extras.length ? `<p class="elements-sheet-h">Also running</p>` : "";
       sheetDemos.forEach((d) => { d?.stop(); d?.dispose?.(); });
       sheetDemos = [];
-      sheetDemos.push(DEMOS[c.demo](sFrame, { atlas, big: true }));
+      sheetDemos.push(createDemo(c.demo, sFrame, { atlas, big: true }));
       for (const [k, label] of c.extras) {
         const fig = document.createElement("figure");
         fig.className = "elements-extra";
         fig.innerHTML = `<div class="elements-extra-stage elements-stage"></div><figcaption>${esc(label)}</figcaption>`;
         sExtras.append(fig);
-        sheetDemos.push(DEMOS[k](fig.firstElementChild, { atlas, big: true }));
+        fig.firstElementChild.style.cssText = toneStyle(e.tones);
+        sheetDemos.push(createDemo(k, fig.firstElementChild, { atlas, big: true }));
       }
       S(".elements-sheet-right").scrollTop = 0;
     }
@@ -310,6 +280,7 @@ export default {
       busy = true; sheetOpen = true; cur = i; lastFocus = document.activeElement;
       stopDemo();
       ribbon.focus(i, false); // pressed mid-glide: pin the ribbon so the card it morphs from (and back into) stays put
+      if (ready) barrel.redrawCard(i); // the canvas card it returns to shows the demo as it was left
       fill(i);
       const card = cards[i], cs = stages[i].getBoundingClientRect(), cr = card.getBoundingClientRect(), ct = titles[i].querySelector("span").getBoundingClientRect();
       sheet.hidden = false;
@@ -323,8 +294,8 @@ export default {
       if (reduced) {
         tl.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.2 });
       } else {
-        tl.fromTo(sBg, { clipPath: insetFor(cr) }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: dur, ease: "out" }, 0)
-          .fromTo(sTitle, titleFrom(ct, st), { x: 0, y: 0, scale: 1, duration: dur, ease: "out" }, 0)
+        tl.fromTo(sBg, { clipPath: insetFor(cr), backgroundColor: els[i].cfg.pal[0] }, { clipPath: "inset(0px 0px 0px 0px round 0px)", backgroundColor: tok("--k2"), duration: dur, ease: "out" }, 0)
+          .fromTo(sTitle, { ...titleFrom(ct, st), color: els[i].cfg.pal[1] }, { x: 0, y: 0, scale: 1, color: tok("--b"), duration: dur, ease: "out" }, 0)
           .fromTo(sFrame, frameFrom(cs, fr), { x: 0, y: 0, scale: 1, clipPath: "inset(0px 0px 0px 0px round 10px)", duration: dur, ease: "out" }, 0)
           .fromTo(chrome(), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "out", stagger: 0.06 }, 0.3);
         for (const [c, dir] of neighbours(i)) tl.to(c, { x: dir * 180, opacity: 0, duration: 0.5, ease: "out" }, 0);
@@ -338,15 +309,7 @@ export default {
       if (els[cur].cfg.demo === "bg") hole(true);
       sheetDemos.forEach((d) => d?.start());
     }
-    // backgrounds: the page canvas sits under everything, so the sheet opens a window onto it while it's settled
-    function hole(on) {
-      document.documentElement.classList.toggle("elements-holed", on);
-      if (!on) { sBg.style.mask = sBg.style.webkitMask = ""; return; }
-      const r = sFrame.getBoundingClientRect();
-      const m = `linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat, linear-gradient(#000 0 0) ${r.left}px ${r.top}px / ${r.width}px ${r.height}px no-repeat`;
-      sBg.style.webkitMask = m; sBg.style.webkitMaskComposite = "xor";
-      sBg.style.mask = m; sBg.style.maskComposite = "exclude";
-    }
+    function hole() {} // (the backgrounds demo copies its shader into its own canvas; no window onto the page needed)
 
     function closeSheet() {
       if (!sheetOpen || busy) return;
@@ -360,14 +323,13 @@ export default {
       const fr = sFrame.getBoundingClientRect(), st = sTitle.querySelector("span").getBoundingClientRect();
       const dur = reduced ? 0 : 0.5;
       const done = () => {
-        sheet.hidden = true; gsap.set(sheet, { clearProps: "opacity" });
+        sheet.hidden = true; gsap.set(sheet, { clearProps: "opacity" }); gsap.set([sBg, sTitle], { clearProps: "backgroundColor,color" });
         sheetDemos.forEach((d) => d?.dispose?.()); sheetDemos = []; sFrame.innerHTML = ""; sExtras.innerHTML = "";
         document.documentElement.classList.remove("elements-locked");
         lenis?.start();
         barrel.pause(false);
         sheetOpen = false; busy = false;
         (lastFocus && lastFocus !== document.body ? lastFocus : ribbon.el).focus({ preventScroll: true, focusVisible: false });
-        runDemo(ribbon.index);
       };
       const tl = gsap.timeline({ onComplete: done });
       if (reduced) {
@@ -375,8 +337,8 @@ export default {
         return;
       }
       tl.to(chrome(), { opacity: 0, y: 8, duration: 0.16, ease: "out" }, 0)
-        .to(sBg, { clipPath: insetFor(cr), duration: dur, ease: "inOut" }, 0.04)
-        .to(sTitle, { ...titleFrom(ct, st), duration: dur, ease: "inOut" }, 0.04)
+        .to(sBg, { clipPath: insetFor(cr), backgroundColor: els[i].cfg.pal[0], duration: dur, ease: "inOut" }, 0.04)
+        .to(sTitle, { ...titleFrom(ct, st), color: els[i].cfg.pal[1], duration: dur, ease: "inOut" }, 0.04)
         .to(sFrame, { ...frameFrom(cs, fr), duration: dur, ease: "inOut" }, 0.04)
         .set(card, { clearProps: "opacity" }, 0.04 + dur)
         .to(sec.querySelectorAll(".elements-head, .elements-bar, .elements-rail"), { opacity: 1, duration: 0.4, ease: "out" }, 0.25);

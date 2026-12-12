@@ -1,7 +1,7 @@
 // Live micro demos for the 20 elements. Each factory builds into a stage (position:relative, container-type:size)
 // and returns { start(), stop() }: start when its card settles in the centre (or its sheet opens), stop when it
 // leaves. Nothing runs per frame while stopped. Interactive parts carry data-rb-nodrag so the ribbon leaves them be.
-import { gsap, onFrame, reduced } from "../lib/motion.js";
+import { gsap as G, onFrame, reduced } from "../lib/motion.js";
 import { tile } from "../lib/stage.js";
 import "./elements-demos.css";
 
@@ -35,7 +35,7 @@ function insetOf(r, W, H, rad) { return `inset(${r.y}px ${W - r.x - r.w}px ${H -
 /** Marks a demo as touched by a person: attract loops stop for this run. */
 function touch(root, fn) { const h = () => fn(); root.addEventListener("pointerdown", h); root.addEventListener("keydown", h); root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") h(); }); }
 
-function odometer(el, cols = 3) {
+function odometer(el, cols = 3, g = G) {
   el.classList.add("elements-odo");
   el.innerHTML = Array.from({ length: cols }, () => `<span class="elements-odo-col"><span class="elements-odo-strip">${[..."0123456789"].map((d) => `<span>${d}</span>`).join("")}</span></span>`).join("");
   el.setAttribute("role", "img");
@@ -46,9 +46,61 @@ function odometer(el, cols = 3) {
       el.setAttribute("aria-label", String(v));
       strips.forEach((st, i) => {
         const go = animate && !reduced;
-        gsap.to(st, { yPercent: -(+s[i]) * 10, duration: go ? 1.1 : 0, ease: "out", delay: go ? (cols - 1 - i) * 0.08 : 0, overwrite: true });
+        g.to(st, { yPercent: -(+s[i]) * 10, duration: go ? 1.1 : 0, ease: "out", delay: go ? (cols - 1 - i) * 0.08 : 0, overwrite: true });
         colEls[i].classList.toggle("is-off", i < cols - len);
       });
+    },
+  };
+}
+
+
+/**
+ * A per-demo gsap: the same calls, but every tween it makes is remembered, so the demo can be frozen exactly where
+ * it is (the barrel hides the DOM card and shows a canvas copy of it; neither may change until it comes back).
+ */
+let lastKit = null;
+function kit() {
+  const live = new Set();
+  let held = [];
+  const reg = (t) => {
+    if (!t) return t;
+    live.add(t);
+    if (live.size > 48) for (const x of live) if (!x.parent && x !== t) live.delete(x);
+    return t;
+  };
+  const k = {
+    to: (...a) => reg(G.to(...a)), from: (...a) => reg(G.from(...a)), fromTo: (...a) => reg(G.fromTo(...a)),
+    timeline: (v) => reg(G.timeline(v)), set: (...a) => G.set(...a),
+    killTweensOf: (...a) => G.killTweensOf(...a), isTweening: (x) => G.isTweening(x),
+    quickTo(...a) { const f = G.quickTo(...a); const q = (...v) => { const r = f(...v); reg(f.tween); return r; }; q.tween = f.tween; return q; },
+    freeze() { held = []; for (const t of live) if (t.parent && !t.paused()) { t.pause(); held.push(t); } },
+    thaw() { for (const t of held) t.resume(); held = []; },
+  };
+  lastKit = k;
+  return k;
+}
+
+/**
+ * Build a demo. start() runs it; stop() ends its loops and never changes what it shows; pause() is stop() plus a
+ * freeze of every tween and CSS transition in flight, and play() picks up from exactly there.
+ */
+export function createDemo(name, root, opts) {
+  lastKit = null;
+  const d = DEMOS[name](root, opts);
+  const k = lastKit; lastKit = null;
+  let anims = [], frozen = false;
+  return {
+    ...d,
+    pause() {
+      d.stop();
+      if (frozen) return; frozen = true;
+      k?.freeze();
+      anims = (root.getAnimations?.({ subtree: true }) || []).filter((a) => a.playState === "running");
+      anims.forEach((a) => a.pause());
+    },
+    play() {
+      if (frozen) { frozen = false; k?.thaw(); anims.forEach((a) => { try { a.play(); } catch {} }); anims = []; }
+      d.start();
     },
   };
 }
@@ -57,6 +109,7 @@ export const DEMOS = {};
 
 /* ---------------- Navigation: Minimal top morph ★ ---------------- */
 DEMOS.nav = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`
     <div class="@nav-page" aria-hidden="true"><span>studio / index</span><b>Work<br>that<br>moves.</b></div>
     <div class="@nav-panel" aria-hidden="true">
@@ -101,11 +154,12 @@ DEMOS.nav = (root) => {
   pill.addEventListener("click", () => set(!open));
   touch(root, () => { touched = true; att.clear(); });
   const loop = () => { if (touched) return; set(true); att.after(2300, () => { set(false); att.after(2400, loop); }); };
-  return { start() { if (!touched) att.after(800, loop); }, stop() { att.clear(); set(false); } };
+  return { start() { if (!touched) att.after(800, loop); }, stop() { att.clear(); } };
 };
 
 /* ---------------- Tab bar: Floating pill ★ that shrinks on scroll ★ ---------------- */
 DEMOS.tabs = (root, { atlas }) => {
+  const gsap = kit();
   const icons = [
     '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
     '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
@@ -113,7 +167,7 @@ DEMOS.tabs = (root, { atlas }) => {
     '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   ];
   const names = ["Home", "Search", "New", "You"];
-  const rows = atlas.elements.map((e, i) => X(`<div class="@tabs-row"><i></i><span><b>${e.title.split(" and ")[0]}</b><em>${e.ways.length} ways${e.ways.some((w) => w.star) ? " · ★ " + e.ways.filter((w) => w.star).length : ""}</em></span><small>${String(i + 1).padStart(2, "0")}</small></div>`)).join("");
+  const rows = atlas.elements.map((e, i) => X(`<div class="@tabs-row"><i></i><span><b>${e.title.split(/,| and | \(/)[0]}</b><em>${e.ways.length} ways${e.ways.some((w) => w.star) ? " · ★ " + e.ways.filter((w) => w.star).length : ""}</em></span><small>${String(i + 1).padStart(2, "0")}</small></div>`)).join("");
   root.innerHTML = X(`<div class="@tabs-screen" data-rb-nodrag><div class="@tabs-feed"><p class="@tabs-h">Library</p>${rows}</div>
     <div class="@tabs-bar"><span class="@tabs-ind"></span>${icons.map((p, i) => `<button type="button" class="@tabs-btn" aria-label="${names[i]}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></button>`).join("")}</div></div>`);
   const q = (s) => root.querySelector(C(s));
@@ -154,6 +208,7 @@ DEMOS.tabs = (root, { atlas }) => {
 
 /* ---------------- Buttons: Hold to confirm ★ → Spinner, then check ★ (lime) ---------------- */
 DEMOS.hold = (root, { big }) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@hold">
     <button type="button" class="@hold-btn" data-rb-nodrag aria-label="Hold to ship">
       <span class="@hold-label">Hold to ship</span>
@@ -211,11 +266,12 @@ DEMOS.hold = (root, { big }) => {
   btn.addEventListener("click", (e) => e.preventDefault());
   // attract: a ghost hold that lets go too early, once, to teach the rule
   const ghost = () => { if (touched || state !== "idle") return; press(); att.after(520, () => { letGo("Let go early: it cancels. Now hold it."); }); };
-  return { start() { if (!touched) att.after(big ? 900 : 1300, ghost); }, stop() { att.clear(); letGo(""); } };
+  return { start() { if (state === "hold" && !btn.matches(":active")) letGo("Let go early: it cancels. Now hold it."); if (!touched) att.after(big ? 900 : 1300, ghost); }, stop() { att.clear(); } };
 };
 
 /* ---------------- Buttons (extra): Slide to confirm ★ ---------------- */
 DEMOS.slide = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@slide"><div class="@slide-track" data-rb-nodrag><span class="@slide-fill"></span><span class="@slide-text">Slide to delete 3 drafts</span><button type="button" class="@slide-thumb" aria-label="Slide to confirm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div><p class="@slide-hint" aria-live="polite">Drag the thumb to the end.</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const track = q("@slide-track"), thumb = q("@slide-thumb"), fill = q("@slide-fill"), text = q("@slide-text"), hint = q("@slide-hint");
@@ -237,6 +293,7 @@ DEMOS.slide = (root) => {
 
 /* ---------------- Toggles: Sliding pill + Rolling value ---------------- */
 DEMOS.toggle = (root, { atlas }) => {
+  const gsap = kit();
   const opts = [
     { k: "Ways", v: atlas.stats.ways, cap: `ways to build ${atlas.stats.elements} elements` },
     { k: "Styles", v: atlas.stats.styles, cap: "named styles, each with a palette and a font" },
@@ -246,7 +303,7 @@ DEMOS.toggle = (root, { atlas }) => {
     <div class="@tog-num"></div><p class="@tog-cap" aria-live="polite"></p></div>`);
   const q = (s) => root.querySelector(C(s));
   const pill = q("@tog-pill"), btns = [...root.querySelectorAll(C("@tog-opt"))], cap = q("@tog-cap");
-  const odo = odometer(q("@tog-num"), 3);
+  const odo = odometer(q("@tog-num"), 3, gsap);
   let cur = 0, touched = false;
   const att = ctl();
   function pick(i, animate = true) {
@@ -267,6 +324,7 @@ DEMOS.toggle = (root, { atlas }) => {
 
 /* ---------------- Forms: Shake on a wrong code ★ ---------------- */
 DEMOS.otp = (root, { atlas }) => {
+  const gsap = kit();
   const code = `${atlas.stats.elements}${atlas.stats.styles}`.slice(0, 4).padEnd(4, "0");
   root.innerHTML = X(`<div class="@otp"><p class="@otp-q">Enter the code</p>
     <div class="@otp-row" data-rb-nodrag>${[0, 1, 2, 3].map((i) => `<input class="@otp-box" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit ${i + 1}">`).join("")}</div>
@@ -320,7 +378,8 @@ DEMOS.otp = (root, { atlas }) => {
 
 /* ---------------- Hero: Minimal hero reveal ★ ---------------- */
 DEMOS.hero = (root) => {
-  root.innerHTML = X(`<div class="@hero"><div class="@hero-bar" aria-hidden="true"><i></i><i></i><i></i><span>tasteatlas</span></div>
+  const gsap = kit();
+  root.innerHTML = X(`<div class="@hero"><div class="@hero-bar" aria-hidden="true"><span>tasteatlas.dev</span></div>
     <div class="@hero-view" aria-hidden="true">
       <div class="@hero-main"><p class="@hero-k">a site that moves like its name</p><h4><span class="@hero-line"><span>Make it</span></span><span class="@hero-line"><span>kinetic.</span></span></h4></div>
       <div class="@hero-logo">TA</div><div class="@hero-swipe"></div>
@@ -339,11 +398,12 @@ DEMOS.hero = (root) => {
     .set([...lines, k], { opacity: 1 });
   q("@hero-replay").addEventListener("click", () => tl.restart());
   tl.progress(0.62).pause();
-  return { start() { reduced ? tl.progress(0.62) : tl.restart(); }, stop() { tl.pause(); tl.progress(0.62).pause(); } };
+  return { start() { if (!reduced) tl.play(); }, stop() { tl.pause(); } };
 };
 
 /* ---------------- Steps: Numbered rows that expand ★ ---------------- */
 DEMOS.steps = (root) => {
+  const gsap = kit();
   const steps = [
     ["Name it", "Say the style. The agent stops guessing."],
     ["Open the element", "Every way it can be built, the starred ones on top."],
@@ -363,13 +423,14 @@ DEMOS.steps = (root) => {
 
 /* ---------------- Lists: hover row turns, preview follows the cursor ---------------- */
 DEMOS.list = (root, { atlas }) => {
+  const gsap = kit();
   const pick = [];
   for (const s of atlas.styles) {
     const hex = [...new Set((s.marks || []).join(" ").match(/#[0-9a-fA-F]{6}/g) || [])];
     if (hex.length >= 3 && !pick.some((p) => p.family === s.family)) pick.push({ ...s, hex: hex.slice(0, 4) });
     if (pick.length === 5) break;
   }
-  root.innerHTML = X(`<div class="@list" data-rb-nodrag>${pick.map((s, i) => `<div class="@list-row" tabindex="-1"><span class="@list-n">0${i + 1}</span><span class="@list-name">${s.name}</span><span class="@list-fam">${s.family.replace(/-/g, " ")}</span><span class="@list-arrow">→</span></div>`).join("")}
+  root.innerHTML = X(`<div class="@list" data-rb-nodrag>${pick.map((s, i) => `<div class="@list-row" tabindex="-1"><i class="@list-hl" aria-hidden="true"></i><span class="@list-n">0${i + 1}</span><span class="@list-name">${s.name}</span><span class="@list-fam">${s.family.replace(/-/g, " ")}</span><span class="@list-arrow">→</span></div>`).join("")}
     <div class="@list-prev" aria-hidden="true"><div class="@list-sw"></div><b></b></div></div>`);
   const q = (s) => root.querySelector(C(s));
   const list = q("@list"), rows = [...root.querySelectorAll(C("@list-row"))], prev = q("@list-prev"), sw = q("@list-sw"), pname = prev.querySelector("b");
@@ -400,11 +461,12 @@ DEMOS.list = (root, { atlas }) => {
     show(i); qx(list.offsetWidth * (0.45 + 0.15 * Math.sin(i * 1.7))); qy(clamp(r.offsetTop + r.offsetHeight / 2 - prev.offsetHeight / 2, 0, list.offsetHeight - prev.offsetHeight));
   };
   gsap.set(prev, { opacity: 0, scale: 0.9 });
-  return { start() { if (!touched) { att.after(500, ghost); att.every(1500, ghost); } }, stop() { att.clear(); if (!touched) show(-1); } };
+  return { start() { if (!touched) { att.after(500, ghost); att.every(1500, ghost); } }, stop() { att.clear(); } };
 };
 
 /* ---------------- Cards: a deck you throw ---------------- */
 DEMOS.deck = (root, { atlas }) => {
+  const gsap = kit();
   const cards = atlas.elements.slice(0, 6);
   root.innerHTML = X(`<div class="@deck" data-rb-nodrag>${cards.map((e, i) => `<div class="@deck-card ${i % 2 ? "is-dark" : ""}"><span>${String(i + 1).padStart(2, "0")} / ${atlas.stats.elements}</span><b>${e.title.split(" ")[0].replace(",", "")}</b><em>${e.ways.length} ways</em></div>`).join("")}<p class="@deck-hint">Throw the top card.</p></div>`);
   const deck = root.querySelector(C("@deck")), els = [...root.querySelectorAll(C("@deck-card"))];
@@ -453,6 +515,7 @@ DEMOS.deck = (root, { atlas }) => {
 
 /* ---------------- Sheets: Bottom sheet with detents + Sheet push ---------------- */
 DEMOS.sheet = (root) => {
+  const gsap = kit();
   const D = [0.24, 0.56, 0.93];
   root.innerHTML = X(`<div class="@sh"><div class="@sh-page" aria-hidden="true"><p>Tonight</p><b>Three ways<br>to land.</b><div><i></i><i></i><i></i></div></div><div class="@sh-dim"></div>
     <div class="@sh-sheet" data-rb-nodrag><span class="@sh-grab" role="slider" tabindex="0" aria-label="Sheet height" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"></span><b class="@sh-t">Detents</b><p>Drag between three heights. How fast you let go decides where it lands.</p><div class="@sh-dots">${D.map(() => "<i></i>").join("")}</div></div></div>`);
@@ -501,11 +564,12 @@ DEMOS.sheet = (root) => {
   let si = 0;
   const init = () => { H = sh.offsetHeight; y = yOf(D[cur]); paint(); dots.forEach((d, k) => d.classList.toggle("is-on", k === cur)); };
   requestAnimationFrame(init);
-  return { start() { init(); if (!touched) att.every(1600, () => !touched && go(seq[si++ % seq.length])); }, stop() { att.clear(); } };
+  return { start() { if (sh.offsetHeight !== H) init(); if (!touched) att.every(1600, () => !touched && go(seq[si++ % seq.length])); }, stop() { att.clear(); } };
 };
 
 /* ---------------- Footer: Huge logo, half blurred by the footer ★ + Frosted glass ★ ---------------- */
 DEMOS.footer = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@ft"><div class="@ft-cta"><span>Next step</span><b>Let's build it.</b></div>
     <div class="@ft-word" aria-hidden="true">TASTE</div>
     <div class="@ft-glass"><div class="@ft-cols"><span><i>Index</i>Elements<br>Styles<br>Shaders</span><span><i>Atlas</i>GitHub<br>Install<br>MIT</span><span><i>Made</i>by people<br>who pick</span></div></div>
@@ -535,48 +599,69 @@ DEMOS.footer = (root) => {
   };
 };
 
-/* ---------------- Backgrounds: 22 in one, the ★ list live on the page canvas ---------------- */
+/* ---------------- Backgrounds: the ★ list, live on the page canvas, copied into the card ---------------- */
+// The shader draws on the page canvas under the card; each frame its pixels are copied onto a canvas inside the card,
+// so the card is opaque, the barrel's canvas copy of it is exact, and a frozen card keeps its last frame.
 DEMOS.bg = (root) => {
+  const gsap = kit();
   const list = [
     ["fluted-glass", "Fluted glass"], ["ordered-dither", "Dithered images"], ["topographic", "Contour lines"], ["halftone", "Square-dot grids"],
     ["iridescent-film", "Iridescent shapes"], ["smoke", "Cloud sky"], ["caustics", "Water caustics"], ["risograph", "Stippled print"],
   ];
-  root.innerHTML = X(`<div class="@bg"><div class="@bg-hole"></div><div class="@bg-cover" aria-hidden="true"><b>22</b><span>backgrounds<br>in one card</span></div>
+  root.innerHTML = X(`<div class="@bg"><div class="@bg-hole"></div><canvas class="@bg-cv" aria-hidden="true"></canvas>
     <div class="@bg-label"><span class="@bg-name">${list[0][1]}</span><span class="@bg-n">01 / 0${list.length}</span></div>
     <div class="@bg-ticks" aria-hidden="true">${list.map(() => "<i></i>").join("")}</div><p class="@bg-hint">Slide across</p></div>`);
   const q = (s) => root.querySelector(C(s));
-  const bg = q("@bg"), hole = q("@bg-hole"), cover = q("@bg-cover"), name = q("@bg-name"), num = q("@bg-n"), ticks = [...root.querySelectorAll(C("@bg-ticks i"))];
-  let t = null, cur = 0, live = false, hover = false;
+  const bg = q("@bg"), hole = q("@bg-hole"), cv = q("@bg-cv"), g = cv.getContext("2d"), name = q("@bg-name"), num = q("@bg-n"), ticks = [...root.querySelectorAll(C("@bg-ticks i"))];
+  let t = null, cur = 0, live = false, hover = false, rect = null, t0 = 0;
   const att = ctl();
+  // Before anything runs: a soft mesh in the card's own colours, painted once.
+  function cover() {
+    const W = hole.offsetWidth, H = hole.offsetHeight, k = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H || (cv.width === Math.round(W * k) && cv.height === Math.round(H * k))) return;
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+    const cs = getComputedStyle(root), v = (n) => cs.getPropertyValue(n).trim();
+    g.fillStyle = v("--k"); g.fillRect(0, 0, cv.width, cv.height);
+    for (const [x, y, r, c] of [[0.18, 0.2, 0.9, v("--pop")], [0.95, 0.35, 0.8, "#8b5cff"], [0.45, 1.05, 0.9, "#3a2bd0"], [0.7, 0.75, 0.45, v("--pop")]]) {
+      const gr = g.createRadialGradient(x * cv.width, y * cv.height, 0, x * cv.width, y * cv.height, r * Math.max(cv.width, cv.height));
+      gr.addColorStop(0, c); gr.addColorStop(1, c + "00");
+      g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
+    }
+  }
   function set(i) {
     if (i === cur && t?.name === list[i][0]) return;
-    cur = i; t?.set(list[i][0]);
+    cur = i; t?.set(list[i][0]); t0 = performance.now();
     name.textContent = list[i][1]; num.textContent = `0${i + 1} / 0${list.length}`;
     ticks.forEach((k, j) => k.classList.toggle("is-on", j === i));
   }
+  // copy what the tile drew this frame; right after a start or a switch it blends in over a few frames
+  function copy(d) {
+    if (!d || !live || !rect || !rect.width) return;
+    const k = cv.width / rect.width, sy = d.canvas.height - d.y - d.h;
+    g.globalAlpha = Math.min(1, 0.06 + (performance.now() - t0) / 700);
+    g.drawImage(d.canvas, d.x, sy, d.w, d.h, (d.x / d.dpr - rect.left) * k, (sy / d.dpr - rect.top) * k, (d.w / d.dpr) * k, (d.h / d.dpr) * k);
+    g.globalAlpha = 1;
+  }
   bg.addEventListener("pointermove", (e) => { hover = true; const l = local(e, bg); set(clamp(Math.floor((l.x / l.w) * list.length), 0, list.length - 1)); });
   bg.addEventListener("pointerleave", () => (hover = false));
-  set(0);
+  ticks[0].classList.add("is-on");
+  requestAnimationFrame(cover);
   return {
-    hole,
     start() {
-      if (live) return; live = true;
-      if (!t) t = tile(hole, list[cur][0], { speed: 0.8 });
+      if (live) return; live = true; cover();
+      t0 = performance.now();
+      if (!t) t = tile(hole, list[cur][0], { speed: 0.8, box: (r) => { rect = r; return null; }, after: copy });
       t.pause(false);
-      gsap.to(cover, { opacity: 0, duration: 0.6, ease: "out", delay: 0.05 });
       att.every(2600, () => !hover && set((cur + 1) % list.length));
     },
-    stop() {
-      if (!live) return; live = false; att.clear();
-      gsap.killTweensOf(cover); gsap.set(cover, { opacity: 1 });
-      t?.pause(true);
-    },
+    stop() { if (!live) return; live = false; att.clear(); t?.pause(true); },
     dispose() { t?.dispose(); t = null; },
   };
 };
 
 /* ---------------- Type in motion: the variable-axis pad ---------------- */
 DEMOS.type = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@type" data-rb-nodrag><i class="@type-hx"></i><i class="@type-vx"></i><span class="@type-word">Taste</span><span class="@type-dot"></span>
     <span class="@type-read"><span>wdth <b class="@type-w">100</b></span><span>wght <b class="@type-g">500</b></span></span><span class="@type-ax">wdth →</span><span class="@type-ay">wght ↑</span></div>`);
   const q = (s) => root.querySelector(C(s));
@@ -606,6 +691,7 @@ DEMOS.type = (root) => {
 
 /* ---------------- Scroll and pointer: mask reveal + a lime ring only on click ---------------- */
 DEMOS.reveal = (root) => {
+  const gsap = kit();
   const txt = "<b>The one<br>signature<br>moment.</b>";
   root.innerHTML = X(`<div class="@rv" data-rb-nodrag><div class="@rv-base" aria-hidden="true">${txt}</div><div class="@rv-top" aria-hidden="true">${txt}<span>it should explain something, not just move</span></div><p class="@rv-hint">Point. Click.</p></div>`);
   const rv = root.querySelector(C("@rv")), top = root.querySelector(C("@rv-top"));
@@ -641,9 +727,10 @@ DEMOS.reveal = (root) => {
 
 /* ---------------- Cursor: a label cursor and a magnetic button ---------------- */
 DEMOS.cursor = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@cur" data-rb-nodrag data-cursor="none">
     <div class="@cur-thumb" data-label="View"><i></i><i></i><i></i></div>
-    <code class="@cur-code" data-label="Copy">git clone …/taste-atlas</code>
+    <code class="@cur-code" data-label="Copy">git clone taste-atlas</code>
     <div class="@cur-strip" data-label="Drag">${"<i></i>".repeat(14)}</div>
     <button type="button" class="@cur-mag" data-label="Start"><span>Start</span></button>
     <div class="@cur-dot" aria-hidden="true"><span></span></div></div>`);
@@ -673,11 +760,12 @@ DEMOS.cursor = (root) => {
     qx(r.x + r.w * 0.6); qy(r.y + r.h * 0.5); att.after(340, () => !inside && label(t.dataset.label));
   };
   gsap.set(dot, { x: cur.offsetWidth * 0.5, y: cur.offsetHeight * 0.5 });
-  return { start() { if (!touched) { att.after(300, tour); att.every(1300, tour); } }, stop() { att.clear(); label(null); } };
+  return { start() { if (!touched) { att.after(300, tour); att.every(1300, tour); } }, stop() { att.clear(); } };
 };
 
 /* ---------------- Transitions: shared element, the card grows into its page ---------------- */
 DEMOS.morph = (root, { atlas }) => {
+  const gsap = kit();
   const picks = [2, 11, 17].map((i) => atlas.elements[i]);
   root.innerHTML = X(`<div class="@mo"><div class="@mo-grid" data-rb-nodrag>${picks.map((e, i) => `<button type="button" class="@mo-tile"><span>0${i + 1}</span><b>${e.title.split(" ")[0].replace(",", "")}</b></button>`).join("")}</div>
     <div class="@mo-page" aria-hidden="true" data-rb-nodrag><span class="@mo-back">← Back</span><b class="@mo-title"></b><p class="@mo-job"></p><div class="@mo-lines"><i></i><i></i><i></i></div></div></div>`);
@@ -710,11 +798,12 @@ DEMOS.morph = (root, { atlas }) => {
   touch(root, () => { touched = true; att.clear(); });
   let gi = 0;
   const loop = () => { if (touched) return; show(gi++ % 3); att.after(2100, () => { hide(); att.after(1400, loop); }); };
-  return { start() { if (!touched) att.after(700, loop); }, stop() { att.clear(); hide(); } };
+  return { start() { if (!touched) att.after(700, loop); }, stop() { att.clear(); } };
 };
 
 /* ---------------- Numbers: rolling digits, a delta against a baseline, a sparkline ---------------- */
 DEMOS.numbers = (root, { atlas }) => {
+  const gsap = kit();
   const figs = [
     { v: atlas.stats.styles, l: "named styles", d: "+0 purple gradients" },
     { v: atlas.stats.ways, l: "ways to build", d: `+${atlas.stats.stars} starred` },
@@ -723,41 +812,34 @@ DEMOS.numbers = (root, { atlas }) => {
   const ys = atlas.elements.map((e) => e.ways.length), max = Math.max(...ys), mi = ys.indexOf(max);
   const W = 200, H = 44, pts = ys.map((v, i) => [(i / (ys.length - 1)) * W, H - 4 - (v / max) * (H - 8)]);
   root.innerHTML = X(`<div class="@num"><div class="@num-top"><span class="@num-lab"></span><span class="@num-delta"></span></div><div class="@num-big"></div><button type="button" class="@num-next" data-rb-nodrag>Next figure →</button>
-    <div class="@num-spark"><svg viewBox="-4 -4 ${W + 8} ${H + 8}" aria-hidden="true"><polyline points="${pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ")}"/><circle cx="${pts[mi][0]}" cy="${pts[mi][1]}" r="3.5"/></svg>
+    <div class="@num-spark"><svg viewBox="-4 -4 ${W + 8} ${H + 8}" aria-hidden="true"><polyline class="@num-fill" points="0,${H} ${pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ")} ${W},${H}"/><polyline points="${pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ")}"/><line x1="${pts[mi][0]}" y1="${H}" x2="${pts[mi][0]}" y2="${pts[mi][1]}"/></svg>
     <p>ways per element · peak ${max}, ${atlas.elements[mi].title.split(" ")[0]}</p></div></div>`);
   const q = (s) => root.querySelector(C(s));
-  const odo = odometer(q("@num-big"), 3), lab = q("@num-lab"), delta = q("@num-delta"), line = root.querySelector("polyline"), dotc = root.querySelector("circle");
-  const len = pts.reduce((a, p, i) => a + (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
-  let cur = 0;
+  const odo = odometer(q("@num-big"), 3, gsap), lab = q("@num-lab"), delta = q("@num-delta");
+  let cur = 0, touched = false;
+  const att = ctl();
   function show(i, animate = true) {
     cur = i; const f = figs[i];
-    if (animate) odo.set(0, false);
-    requestAnimationFrame(() => odo.set(f.v, animate));
+    odo.set(f.v, animate);
     lab.textContent = f.l; delta.textContent = f.d;
     if (animate) gsap.fromTo(delta, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.4, ease: "out", delay: 0.5 });
   }
-  q("@num-next").addEventListener("click", () => show((cur + 1) % figs.length));
-  gsap.set(line, { strokeDasharray: len, strokeDashoffset: 0 });
+  q("@num-next").addEventListener("click", () => { touched = true; att.clear(); show((cur + 1) % figs.length); });
   show(0, false);
-  return {
-    start() {
-      show(cur);
-      gsap.fromTo(line, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: reduced ? 0 : 1.2, ease: "inOut" });
-      gsap.fromTo(dotc, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "snap", delay: 1.1 });
-    },
-    stop() {},
-  };
+  return { start() { if (!touched) att.every(2600, () => show((cur + 1) % figs.length)); }, stop() { att.clear(); } };
 };
 
 /* ---------------- States and 404: the digits fall and stack ---------------- */
 DEMOS.fall = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@fall" data-rb-nodrag><span class="@fall-404" aria-hidden="true">404</span><canvas class="@fall-c" aria-hidden="true"></canvas><p class="@fall-t">Page not found. <span>The digits fell.</span></p><p class="@fall-hint">Stir them</p></div>`);
   const box = root.querySelector(C("@fall")), cv = root.querySelector("canvas"), g = cv.getContext("2d");
-  let W = 0, H = 0, R = 16, dpr = 1, bodies = [], ptr = null, t0 = 0, drain = false, lastSpawn = 0;
+  let W = 0, H = 0, R = 16, dpr = 1, bodies = [], ptr = null, t0 = 0, drain = false, lastSpawn = 0, ink = "#f1eee6", acc = "#c8ff2e";
   const run = ctl();
   const MAX = 46;
   function size() {
     W = box.offsetWidth; H = box.offsetHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    const cs = getComputedStyle(box); ink = cs.getPropertyValue("--b").trim() || ink; acc = cs.getPropertyValue("--pop").trim() || acc;
     cv.width = W * dpr; cv.height = H * dpr; R = Math.max(12, Math.min(W, H) * 0.058);
   }
   const spawn = () => bodies.push({ x: R + Math.random() * (W - 2 * R), y: -R * 2, vx: (Math.random() - 0.5) * 60, vy: 0, a: Math.random() * 6, va: (Math.random() - 0.5) * 4, ch: Math.random() < 0.6 ? "4" : "0", o: Math.random() < 0.25 });
@@ -792,13 +874,14 @@ DEMOS.fall = (root) => {
     g.font = `900 ${R * 1.9}px Anybody, system-ui`; g.textAlign = "center"; g.textBaseline = "middle";
     for (const b of bodies) {
       g.save(); g.translate(b.x, b.y); g.rotate(b.a);
-      if (b.o) { g.strokeStyle = "rgba(241,238,230,.85)"; g.lineWidth = 1.5; g.strokeText(b.ch, 0, R * 0.08); } else { g.fillStyle = "#f1eee6"; g.fillText(b.ch, 0, R * 0.08); }
+      g.fillStyle = b.o ? acc : ink; g.fillText(b.ch, 0, R * 0.08);
       g.restore();
     }
   }
   return {
     start() {
-      size(); t0 = performance.now(); drain = false;
+      if (box.offsetWidth !== W || box.offsetHeight !== H || !cv.width) { size(); draw(); }
+      t0 = performance.now(); drain = false;
       if (reduced) { while (bodies.length < MAX) { spawn(); const b = bodies[bodies.length - 1]; b.y = H - R - Math.random() * H * 0.5; } for (let i = 0; i < 120; i++) step(1 / 60); draw(); return; }
       run.frame((now, dtMs) => {
         const dt = Math.min(1 / 30, dtMs / 1000);
@@ -814,6 +897,7 @@ DEMOS.fall = (root) => {
 
 /* ---------------- Onboarding: draw a zero to begin ---------------- */
 DEMOS.draw = (root) => {
+  const gsap = kit();
   root.innerHTML = X(`<div class="@draw" data-rb-nodrag><svg class="@draw-svg" aria-hidden="true"><circle class="@draw-guide"/><path class="@draw-path"/></svg>
     <p class="@draw-q">Draw an O to begin.</p><p class="@draw-a"><b>That's the whole gesture.</b><span>You'll draw it again to start every project.</span></p></div>`);
   const q = (s) => root.querySelector(C(s));
@@ -862,33 +946,62 @@ DEMOS.draw = (root) => {
     }, onComplete() { if (!touched) judge(); } });
   };
   requestAnimationFrame(() => { layout(); reset(); });
-  return { start() { layout(); if (!touched && !busy) att.after(900, ghost); }, stop() { att.clear(); gsap.killTweensOf(path); if (!touched) reset(); } };
+  return { start() { layout(); if (!touched && !busy) att.after(900, ghost); }, stop() { att.clear(); } };
 };
 
-/* ---------------- Logos: liquid metal mark in bone and black only ---------------- */
-// The fill is a banded bone/black gradient pushed through a fixed turbulence field and clipped by the glyphs:
-// moving the gradient through the field reads as poured metal while the letter edges stay crisp.
+/* ---------------- Logos: liquid chrome, poured through the mark ---------------- */
+// A tall banded strip of chrome is drawn column by column, each column shifted by a slow wave, then cut to the
+// letters: it reads as poured metal while the letter edges stay crisp. All on one 2D canvas (so the barrel's copy
+// of a resting card is exact).
 DEMOS.logo = (root) => {
-  const id = "lm" + Math.random().toString(36).slice(2, 7);
-  const stops = [[0, "#0b0b0c"], [0.16, "#f1eee6"], [0.24, "#8d8a83"], [0.38, "#0b0b0c"], [0.5, "#1d1d20"], [0.62, "#f1eee6"], [0.68, "#c9c5bb"], [0.82, "#141416"], [1, "#f1eee6"]];
-  root.innerHTML = X(`<div class="@logo" data-rb-nodrag><svg viewBox="0 0 400 260" aria-label="Taste Atlas mark in liquid metal" role="img">
-    <defs>
-      <linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="150" spreadMethod="reflect">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>
-      <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>
-      <mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="260"><text x="200" y="200" text-anchor="middle" fill="#fff" class="@logo-t">TA</text></mask>
-    </defs>
-    <g mask="url(#${id}m)"><rect class="@logo-fill" x="-80" y="-80" width="560" height="420" fill="url(#${id}g)" filter="url(#${id}f)"/></g>
-    <text x="200" y="200" text-anchor="middle" fill="none" stroke="#f1eee6" stroke-opacity=".28" stroke-width="1" class="@logo-t">TA</text></svg><p class="@logo-hint">Move to pour</p></div>`);
-  const box = root.querySelector(C("@logo")), grad = root.querySelector("linearGradient");
-  const s = { a: -14, ta: -14, k: 0, tk: 0 }; let t0 = 0;
+  const gsap = kit();
+  root.innerHTML = X(`<div class="@logo" data-rb-nodrag><canvas class="@logo-cv" role="img" aria-label="Taste Atlas mark in liquid chrome"></canvas><p class="@logo-hint">Move to pour</p></div>`);
+  const box = root.querySelector(C("@logo")), cv = root.querySelector("canvas"), g = cv.getContext("2d");
+  const band = document.createElement("canvas"), mask = document.createElement("canvas");
+  const s = { a: 0.35, ta: 0.35, k: 0, tk: 0 }; let tt = 0.8, W = 0, H = 0, k = 1; // tt: running time, kept across pauses
   const run = ctl();
-  box.addEventListener("pointermove", (e) => { const l = local(e, box); s.ta = (l.x / l.w - 0.5) * 50 - 14; s.tk = (l.y / l.h) * 220; });
-  function paint(t) { grad.setAttribute("gradientTransform", `rotate(${s.a.toFixed(2)} 200 130) translate(0 ${(t * 34 + s.k).toFixed(1)})`); }
-  paint(0.8);
+  box.addEventListener("pointermove", (e) => { const l = local(e, box); s.ta = (l.x / l.w - 0.5) * 1.2 + 0.35; s.tk = (l.y / l.h) * 260; });
+  function size() {
+    const w = box.offsetWidth, h = box.offsetHeight;
+    if (!w || !h || (w === W && h === H)) return !!W;
+    W = w; H = h; k = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+    const cs = getComputedStyle(box), v = (n) => cs.getPropertyValue(n).trim();
+    const ink = v("--b") || "#111318", acc = v("--pop") || "#3846ff";
+    // the chrome: two cycles of a reflective ramp, with one thin band of the card's accent
+    band.width = 1; band.height = 1024;
+    const bg = band.getContext("2d"), gr = bg.createLinearGradient(0, 0, 0, 1024);
+    const stops = [[0, ink], [0.06, "#5d6578"], [0.1, "#ffffff"], [0.13, "#aab3c6"], [0.2, ink], [0.27, "#2c3242"], [0.34, "#dfe4ee"], [0.37, "#ffffff"], [0.4, acc], [0.43, "#b8c0d2"], [0.5, ink]];
+    for (const [o, c] of stops) { gr.addColorStop(o, c); gr.addColorStop(Math.min(1, o + 0.5), c); }
+    bg.fillStyle = gr; bg.fillRect(0, 0, 1, 1024);
+    mask.width = cv.width; mask.height = cv.height;
+    const mg = mask.getContext("2d");
+    mg.font = `900 ${Math.round(H * 0.74 * k)}px Anybody, system-ui`; mg.fontStretch = "extra-expanded"; mg.textAlign = "center"; mg.textBaseline = "alphabetic";
+    const m = mg.measureText("TA"), fit = Math.min(1, (cv.width * 0.86) / m.width);
+    mg.setTransform(fit, 0, 0, fit, cv.width / 2, cv.height / 2 + ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2) * fit);
+    mg.fillStyle = "#fff"; mg.fillText("TA", 0, 0);
+    return true;
+  }
+  function paint(t) {
+    if (!size()) return;
+    g.globalCompositeOperation = "source-over";
+    g.clearRect(0, 0, cv.width, cv.height);
+    const step = Math.max(2, Math.round(3 * k)), L = band.height;
+    for (let x = 0; x < cv.width; x += step) {
+      const u = x / cv.width;
+      let o = (u * cv.width * s.a + 38 * k * Math.sin(u * 7 + t * 0.9) + 14 * k * Math.sin(u * 17 - t * 1.4) + t * 46 + s.k) % (L / 2);
+      if (o < 0) o += L / 2;
+      g.drawImage(band, 0, o, 1, Math.min(L - o, cv.height * 0.9), x, 0, step, cv.height);
+    }
+    g.globalCompositeOperation = "destination-in";
+    g.drawImage(mask, 0, 0);
+    g.globalCompositeOperation = "source-over";
+  }
+  requestAnimationFrame(() => paint(0.8));
   return {
     start() {
-      t0 = performance.now(); if (reduced) return;
-      run.frame((now) => { s.a += (s.ta - s.a) * 0.06; s.k += (s.tk - s.k) * 0.05; paint((now - t0) / 1000); });
+      if (reduced) return paint(tt);
+      run.frame((now, dt) => { tt += Math.min(50, dt) / 1000; s.a += (s.ta - s.a) * 0.06; s.k += (s.tk - s.k) * 0.05; paint(tt); });
     },
     stop() { run.clear(); },
   };
