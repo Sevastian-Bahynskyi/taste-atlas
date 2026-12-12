@@ -5,6 +5,8 @@
 // translated to GLSL ES 3.00 with naga, then tidied: props became constants holding their defaults (colours are linear RGB, as
 // the original converts them); the per-node clock is T x speed; uv, size and pointer come from the atlas header;
 // identifiers the header owns gained a trailing _; the premultiplied result is composited over a ground and dithered.
+// Not ported: the original orbits its four ambient lights on the CPU each frame (ambPosA/B); here they rest at their start, so
+// the backdrop is still. Animate u_ambPosA/B from T to bring the drift back.
 // ---- props (shaders.com defaults) ----
 precision highp int;
 const vec2 u_center = vec2(0.5, 0.2);
