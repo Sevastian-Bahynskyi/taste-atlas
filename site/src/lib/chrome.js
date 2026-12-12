@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js"
 /* ------------------------------------------------------------------ shared data */
 
 export const SECTIONS = [
-  ["average", "The average"], ["elements", "Elements"], ["shaders", "The lenses"], ["styles", "Styles"],
+  ["average", "The average"], ["elements", "Elements"], ["ways", "Show work"], ["shaders", "The lenses"], ["styles", "Styles"], ["gradients", "Gradients"],
   ["thinks", "How it thinks"], ["flow", "Flow"], ["works", "Works with"], ["universe", "The universe"], ["install", "Install"],
 ];
 

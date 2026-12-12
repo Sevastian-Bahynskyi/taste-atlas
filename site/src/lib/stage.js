@@ -15,7 +15,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let gl, canvas, dpr = 1, started = 0;
 const programs = new Map();
 const tiles = new Set();
-const pointer = { x: -1, y: -1 };
+const pointer = { x: -1, y: -1, at: -1e9 };
 
 function source(name) {
   const body = recipes[`../shaders/${name}.frag`] ?? siteShaders[`../shaders-site/${name}.frag`];
@@ -87,7 +87,7 @@ function init() {
   gl.enable(gl.SCISSOR_TEST);
   resize();
   addEventListener("resize", resize);
-  addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); }, { passive: true });
   started = performance.now();
   return true;
 }
@@ -113,9 +113,22 @@ let drewLast = true, shown = true;
 export function render(now = performance.now()) {
   if (!gl) return;
   // Nothing to draw and the canvas is already clear: skip the full-viewport clear (most of the page).
-  let any = false;
-  for (const t of tiles) if (t.visible && !t.paused && t.alpha !== 0) { any = true; break; }
+  // Slow tiles (opts.fps) redraw only when due: if every tile on screen is slow, none is due, none moved (scroll),
+  // none changed and the pointer is not leaning on one, the whole frame is skipped and the canvas keeps its pixels.
+  let any = false, need = false;
+  for (const t of tiles) {
+    const on = !!(t.visible && !t.paused && t.alpha !== 0);
+    if (on !== !!t.wasOn) { t.wasOn = on; need = true; }
+    if (!on) continue;
+    any = true;
+    if (need || !t.fps || t.dirty) { need = true; continue; }
+    const r = t.el.getBoundingClientRect(), d = t.drawnRect;
+    if (!d || r.top !== d.top || r.left !== d.left || r.width !== d.width || r.height !== d.height) { need = true; continue; }
+    if (now - t.drawnAt >= 1000 / t.fps || now - (t.start ?? started) < 2200) { need = true; continue; }
+    if (pointer.at > t.drawnAt - 900 && pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top && pointer.y <= r.bottom) need = true;
+  }
   if (!any && !drewLast) return;
+  if (any && !need) return;
   drewLast = any;
   // An empty canvas still costs a full-viewport layer to composite; hide it while nothing draws.
   if (any !== shown) { shown = any; canvas.style.visibility = any ? "" : "hidden"; }
@@ -126,6 +139,7 @@ export function render(now = performance.now()) {
   for (const t of tiles) {
     if (!t.visible || t.paused || t.alpha === 0) { t.after?.(null); continue; }
     const r = t.el.getBoundingClientRect();
+    t.drawnRect = r; t.drawnAt = now; t.dirty = false;
     if (r.bottom < 0 || r.top > innerHeight || r.width < 2 || r.height < 2) { t.after?.(null); continue; }
     const clip = t.clip ? t.clip.getBoundingClientRect() : null;
     let x = r.left * dpr, y = H - r.bottom * dpr, w = r.width * dpr, h = r.height * dpr;
@@ -160,7 +174,8 @@ export function render(now = performance.now()) {
     gl.uniform1f(u.GREY, t.grey ?? 0);
     gl.uniform1f(u.GCON, t.contrast ?? 1);
     let mx = (pointer.x - r.left) / r.width, my = 1 - (pointer.y - r.top) / r.height;
-    if (pointer.x < 0 || mx < -0.2 || mx > 1.2 || my < -0.2 || my > 1.2) { mx = 0.5 + 0.3 * Math.sin(time * 0.4); my = 0.5 + 0.25 * Math.cos(time * 0.33); }
+    // a slow tile eases back to the middle when the pointer leaves (an idle path would keep it redrawing)
+    if (pointer.x < 0 || mx < -0.2 || mx > 1.2 || my < -0.2 || my > 1.2) { if (t.fps) { mx = 0.5; my = 0.5; } else { mx = 0.5 + 0.3 * Math.sin(time * 0.4); my = 0.5 + 0.25 * Math.cos(time * 0.33); } }
     t.m = t.m ? [t.m[0] + (mx - t.m[0]) * 0.12, t.m[1] + (my - t.m[1]) * 0.12] : [mx, my];
     gl.uniform2f(u.M, t.m[0], t.m[1]);
     const extra = typeof t.uniforms === "function" ? t.uniforms(time) : t.uniforms;
@@ -217,11 +232,12 @@ function offscreen(t, w, h) {
  *         grey: 0..1 desaturate in the shader, contrast: multiplier applied after grey,
  *         scale: 0..1 render resolution for heavy full-screen tiles (no alpha crossfade when scaled),
  *         box(rect): a viewport box in CSS px to narrow the scissor to this frame (null for all of it),
+ *         fps: redraw at most this often while nothing moves (slow tiles: gradients); scroll, pointer and changes still draw,
  *         after(drawn): called right after the tile draws with { canvas, x, y, w, h, dpr } (GL space, device px), or
  *           with null when it drew nothing; lets a tile copy its pixels onto a canvas that sits above the DOM }
  */
 export function tile(el, name, opts = {}) {
-  if (!init()) { el.classList.add("no-gl"); return { set() {}, dispose() {}, restart() {}, setTexture() {}, pause() {}, alpha() {}, front() {}, scale() {} }; }
+  if (!init()) { el.classList.add("no-gl"); return { set() {}, dispose() {}, restart() {}, setTexture() {}, pause() {}, alpha() {}, front() {}, scale() {}, touch() {} }; }
   const t = { el, name, visible: !io, start: performance.now(), ...opts };
   el.__tile = t;
   if (opts.texture) setTexture(opts.texture);
@@ -230,16 +246,18 @@ export function tile(el, name, opts = {}) {
   tiles.add(t);
   io?.observe(el);
   return {
-    set(n) { t.name = n; t.start = performance.now(); },
-    restart() { t.start = performance.now(); },
-    pause(v = true) { t.paused = v; },
+    set(n) { t.name = n; t.start = performance.now(); t.dirty = true; },
+    restart() { t.start = performance.now(); t.dirty = true; },
+    pause(v = true) { t.paused = v; t.dirty = true; },
     /** Render scale 0..1 (1 = full canvas resolution); below 1 the tile draws offscreen and is stretched. */
-    scale(v) { t.scale = v; },
+    scale(v) { t.scale = v; t.dirty = true; },
     /** 0..1; below 1 the tile blends over tiles drawn before it (see front()). */
-    alpha(v) { t.alpha = v; },
+    alpha(v) { t.alpha = v; t.dirty = true; },
     /** Draw this tile after all others (on top). */
-    front() { tiles.delete(t); tiles.add(t); },
-    setTexture,
+    front() { tiles.delete(t); tiles.add(t); t.dirty = true; },
+    /** A slow tile's uniforms changed: draw it on the next frame. */
+    touch() { t.dirty = true; },
+    setTexture(src) { setTexture(src); t.dirty = true; },
     dispose() { tiles.delete(t); io?.unobserve(el); if (t.off) { gl.deleteFramebuffer(t.off.fbo); gl.deleteTexture(t.off.tex); t.off = null; } },
     get name() { return t.name; },
   };

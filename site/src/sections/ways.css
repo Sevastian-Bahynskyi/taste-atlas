@@ -1,0 +1,87 @@
+/* Ways to show work: a kinetic heading, one big light stage running a gallery layout, and the list of all fifteen. */
+#ways { padding-block: var(--s10) var(--s9); overflow-x: clip; --v: 0; }
+
+.ways-head { position: relative; }
+.ways-h {
+  margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(72px, 10.4vw, 196px); line-height: .84; letter-spacing: -0.02em;
+  text-transform: uppercase; color: var(--b); font-variation-settings: "wdth" calc(92 + var(--v) * 46), "wght" 900;
+}
+.ways-h-line { display: block; overflow: hidden; padding-block: .03em; white-space: nowrap; }
+.ways-h-line--r { text-align: right; }
+.ways-h-in { display: inline-block; }
+.ways-h em { font-style: normal; color: transparent; -webkit-text-stroke: max(1.5px, .012em) var(--b); }
+.ways-lede { margin: var(--s6) 0 0; max-width: 52ch; font: 400 15px/1.55 var(--mono); color: var(--b2); text-wrap: pretty; }
+
+.ways-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 22vw, 340px); gap: var(--s6); margin-top: var(--s8); align-items: stretch; }
+
+/* the stage: a lit wall the work hangs on; the canvas is the gallery */
+.ways-stage {
+  position: relative; height: clamp(440px, 74vh, 780px); border-radius: var(--radius); overflow: hidden; background: #efece4;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; isolation: isolate;
+}
+.ways-stage.is-grab { cursor: grabbing; }
+.ways-stage:focus-visible { box-shadow: 0 0 0 2px var(--k), 0 0 0 4px var(--pop); }
+.ways-stage .align-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s var(--ease, cubic-bezier(.2,.8,.2,1)); }
+.ways-stage.is-live .align-canvas { opacity: 1; }
+.ways-stage-num {
+  position: absolute; z-index: 2; right: 18px; top: 14px; margin: 0; pointer-events: none;
+  font: 500 12px/1 var(--mono); letter-spacing: .08em; color: #0b0b0c99; font-variant-numeric: tabular-nums;
+}
+.ways-stage-num b { display: inline-block; font-weight: 600; color: #0b0b0c; }
+.ways-stage.no-gl::after { content: "This stage needs WebGL 2."; position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--mono); color: #0b0b0c99; }
+/* the corner captions some layouts hang on their page (Flare duo) */
+.align-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.align-labels .lab { position: absolute; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6d6d70; }
+.align-labels .lab.tl { left: 4.5%; top: 5%; color: #1b1b1d; } .align-labels .lab.tr { right: 4.5%; top: 5%; }
+.align-labels .lab.bl { left: 4.5%; bottom: 5%; } .align-labels .lab.br { right: 4.5%; bottom: 5%; }
+
+/* the side: what is on, then every way */
+.ways-side { display: flex; flex-direction: column; min-width: 0; }
+.ways-now { min-height: 170px; }
+.ways-name { margin: 0; overflow: hidden; padding-block: .04em; }
+.ways-name-in { display: inline-block; font: 900 clamp(34px, 3vw, 50px)/.9 var(--display); font-variation-settings: "wdth" 78, "wght" 880; text-transform: uppercase; color: var(--b); }
+.ways-line { margin: var(--s3) 0 0; font: 400 14px/1.55 var(--mono); color: var(--b); text-wrap: pretty; }
+.ways-how { margin: var(--s3) 0 0; }
+
+.ways-pick { margin-top: auto; padding-top: var(--s5); border-top: 1px solid var(--line); }
+.ways-list { margin: 0; padding: 0; list-style: none; display: grid; }
+.ways-opt {
+  display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 5px 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font: 500 14px/1.25 var(--mono); color: var(--dim); transition: color .2s, transform .25s var(--ease, cubic-bezier(.2,.8,.2,1));
+}
+.ways-opt-n { font-size: 11px; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--dim); transition: color .2s; }
+.ways-opt:hover, .ways-opt:focus-visible { color: var(--b); }
+.ways-opt.is-on { color: var(--b); transform: translateX(6px); }
+.ways-opt.is-on .ways-opt-n { color: var(--pop); }
+.ways-nav { display: flex; gap: var(--s2); margin-top: var(--s5); }
+.ways-arrow {
+  width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--b); cursor: pointer;
+  font: 500 18px/1 var(--mono); transition: background-color .2s, color .2s, transform .15s;
+}
+.ways-arrow:hover { background: var(--b); color: var(--k); }
+.ways-arrow:active { transform: scale(.94); }
+
+@media (max-width: 1100px) {
+  .ways-body { grid-template-columns: 1fr; gap: var(--s5); }
+  .ways-stage { height: clamp(420px, 62vh, 640px); }
+  .ways-side { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "now nav" "pick pick"; gap: var(--s4) var(--s5); align-items: start; }
+  .ways-now { grid-area: now; min-height: 0; }
+  .ways-nav { grid-area: nav; margin: 0; }
+  .ways-pick { grid-area: pick; margin: 0; padding: 0; border: 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .ways-pick::-webkit-scrollbar { display: none; }
+  .ways-list { display: flex; gap: var(--s2); width: max-content; }
+  .ways-opt { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; scroll-snap-align: center; white-space: nowrap; }
+  .ways-opt.is-on { transform: none; background: var(--b); color: var(--k); border-color: var(--b); }
+  .ways-opt.is-on .ways-opt-n { color: var(--k); }
+}
+@media (max-width: 700px) {
+  #ways { padding-block: var(--s9) var(--s8); }
+  .ways-h { font-size: clamp(52px, 16vw, 96px); }
+  .ways-h-line { white-space: normal; }
+  .ways-h-line--r { text-align: left; }
+  .ways-stage { height: auto; aspect-ratio: 4 / 5; max-height: 74vh; }
+  .ways-side { grid-template-columns: 1fr; grid-template-areas: "nav" "now" "pick"; }
+  .ways-nav { justify-content: space-between; }
+  .ways-name-in { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .ways-opt, .ways-stage .align-canvas { transition: none; } }

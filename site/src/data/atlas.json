@@ -1,13 +1,13 @@
 {
  "stats": {
   "elements": 20,
-  "ways": 174,
-  "stars": 62,
+  "ways": 173,
+  "stars": 61,
   "styles": 71,
   "families": 10,
-  "refs": 39,
-  "shaders": 42,
-  "effects": 69
+  "refs": 37,
+  "shaders": 39,
+  "effects": 66
  },
  "elements": [
   {
@@ -634,12 +634,6 @@
      "desc": "",
      "star": true,
      "seen": "Dzianis effects 0:21 (getlayers.ai/layer/northwall)"
-    },
-    {
-     "name": "Glass-edged layouts",
-     "desc": "the frame's rims bend the cards like liquid glass",
-     "star": true,
-     "seen": "AlignCanvas (reference, ★ loved 11 Dec, \"I want you to be able to build all of it\") · one engine, 15 presets: demos r11-align-flip-trio, -glass-gallery, -amphitheater, -twist-band, -flare-duo, -side-push, -glass-carousel, -orb-marquee, -marquee, -glass-feed, -glass-stream, -melt-row, -crossfire, -masonry, -tilt-grid (engine library/demos/showpieces/_align.js; a new layout is one layout(i, E) function)"
     }
    ]
   },
@@ -2234,8 +2228,8 @@
    "family": "material-surface",
    "marks": [
     "Clean sans or serif on top (free: Instrument Sans, Instrument Serif)",
-    "A light ramp in OKLCH: tinted near-black ground, chroma peaking mid-ramp, a near-white core (gradients.md)",
-    "Visible luminance film grain over the gradient, strongest in the midtones",
+    "Warm or moody two-to-three-stop gradients #FF7A59-#6A4CFF-#0F172A",
+    "Visible film grain over the gradient",
     "Large soft shapes as backgrounds only",
     "Motion: slow drift"
    ],
@@ -2246,14 +2240,10 @@
     "Creative portfolio",
     "Event"
    ],
-   "avoid": "Bad gradients, not gradients: purple-blue at equal lightness, sRGB mixing, a saturated core, colour grain",
-   "web": "techniques/recipes/shaders/grain-light.frag (or grain-silk, grain-mesh) with grain-palettes.js; CSS: recipes/css/grain-gradient.css; Paper Shaders GrainGradient",
-   "slop": "med",
+   "avoid": "Purple-blue grain on everything is default slop",
+   "web": "Paper Shaders GrainGradient; or SVG feTurbulence noise over CSS gradient",
+   "slop": "high",
    "examples": [
-    {
-     "title": "Grainient (grainient.supply)",
-     "url": "https://grainient.supply/"
-    },
     {
      "title": "Paper Shaders: Grain Gradient",
      "url": "https://shaders.paper.design/grain-gradient"
@@ -2269,7 +2259,7 @@
    "family": "material-surface",
    "marks": [
     "Neo-grotesk (free: Inter, Geist)",
-    "Four-colour mesh over a pale or dark ground, neighbouring hues under 90 degrees apart, mixed in OKLab",
+    "Four-to-six colour mesh, e.g. Stripe #635BFF, #FF5996, #FFCB57, #00D4FF",
     "Soft blended colour fields, glowing edges",
     "Gradient behind clean white or dark UI",
     "Motion: slow flowing mesh"
@@ -2282,7 +2272,7 @@
     "Music"
    ],
    "avoid": "The 'AI startup' default; looks identical across sites",
-   "web": "techniques/recipes/shaders/grain-mesh.frag; CSS poster: recipes/css/grain-gradient.css .gg--mesh; Paper Shaders MeshGradient",
+   "web": "Paper Shaders MeshGradient; or CSS layered radial-gradients",
    "slop": "high",
    "examples": [
     {
@@ -4020,29 +4010,6 @@
     "scroll-and-pointer-effects",
     "navigation-web"
    ]
-  },
-  {
-   "id": "aligncanvas",
-   "title": "AlignCanvas: a library of glass-edged galleries and carousels",
-   "url": "https://aligncanvas.com/",
-   "by": "AlignCanvas",
-   "why": "Over 160 motion templates for a set of pictures, and nearly all of them are one card system with different placements: rows, rings, columns, tilted walls, crossing lanes, twisting bands. What makes them feel premium is the frame itself: its left and right (or top and bottom) rims behave like thick liquid glass, pulling the cards out in streaks, swelling them into the corners and splitting them into a rainbow fringe, on a quiet #f4f4f4 ground. Every layout loops seamlessly and can be dragged.",
-   "technique": "One parametric engine: each layout is a function placing card i in 3D for the scroll position (position, rotation, scale, cylinder bend, depth blur, shade); cards render to a texture, then a post pass bends the frame's rims like glass (content pulled from the band's inner edge across it, magnified along the rim, seven-tap dispersion, mip blur, haze). Drag and wheel scrub the same position.",
-   "elements": [
-    "cards-galleries"
-   ]
-  },
-  {
-   "id": "grainient-supply",
-   "title": "Grainient: what premium gradients look like",
-   "url": "https://grainient.supply/",
-   "by": "Basit A. Khan (Grainient)",
-   "why": "Hundreds of gradients that never look like the AI default: each is light falling on a tinted near-black or pale ground, chroma peaking mid-ramp and fading to a near-white core, one firm edge and a long soft tail, most of the frame left dark, and fine luminance grain that also kills banding. Measured in detail in gradients.md.",
-   "technique": "Rebuild, don't download: grain-light.frag (lit edge, horizon, ring), grain-silk.frag, grain-mesh.frag with the 18 OKLCH palettes in grain-palettes.js, or grain-gradient.css for a still.",
-   "elements": [
-    "backgrounds",
-    "hero"
-   ]
   }
  ],
  "effects": [
@@ -4081,33 +4048,6 @@
    "fits": "light themes, onboarding",
    "family": "Light and auras",
    "shader": "aura"
-  },
-  {
-   "name": "Premium lit edge, horizon, ring",
-   "rejected": false,
-   "what": "One light form on a tinted near-black or pale ground: a light ramp in OKLCH (chroma peaks mid-ramp, near-white core), film grain, dither.",
-   "feeling": "expensive, calm, cinematic",
-   "fits": "hero, launch, onboarding, paywall backdrops",
-   "family": "Light and auras",
-   "shader": "grain-light"
-  },
-  {
-   "name": "Silk folds",
-   "rejected": false,
-   "what": "Long folds of light, crisp where they catch it, decaying softly, with a lens split on the bright edge.",
-   "feeling": "fashion, music, premium dark",
-   "fits": "dark heroes, covers, event pages",
-   "family": "Light and auras",
-   "shader": "grain-silk"
-  },
-  {
-   "name": "Smooth blend",
-   "rejected": false,
-   "what": "A pale (or dark) mesh of four fields mixed in OKLab, one firm S-fold, one quiet corner.",
-   "feeling": "airy, soft, friendly",
-   "fits": "light themes, wellness, onboarding",
-   "family": "Light and auras",
-   "shader": "grain-mesh"
   },
   {
    "name": "Aura that changes mood",
