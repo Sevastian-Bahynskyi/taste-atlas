@@ -3,7 +3,7 @@
 // the frame tall, 8 % gaps); the outer columns rise while the middle one falls, offset by half a card, about a
 // quarter card a second. Top and bottom rims are glass (20 %), so the streams pour into it from both ends.
 import { run } from "../../runtime.js";
-import { alignTile, rel, edgeFade } from "./_align.js";
+import { alignTile, rel, edgeFade, slotId } from "./_align.js";
 
 const GAP = 1.08, COLS = 3;
 export const tile = alignTile({
@@ -21,7 +21,7 @@ export const tile = alignTile({
     layout(i, E, L) {
       const col = i % COLS, row = Math.floor(i / COLS), odd = col % 2, dir = odd ? -1 : 1;
       const r = rel(row + odd * 0.5, E.u * dir, E.rows);
-      L.x = (col - 1) * E.w * 1.1; L.y = -r * E.h * GAP; L.o = edgeFade(r, E.rows); L.img = Math.round(E.u * dir + r) * 3 + col * 7;
+      L.x = (col - 1) * E.w * 1.1; L.y = -r * E.h * GAP; L.o = edgeFade(r, E.rows); L.img = slotId(r, -E.u * dir, odd * 0.5) * 3 + col * 7; // never round the half-card offset
       return L;
     },
   },

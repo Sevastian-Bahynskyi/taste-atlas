@@ -4,7 +4,7 @@
 // 1.15·sin(1.1·y + 0.4), so each row turns as it climbs, shading as it turns from you. The whole band leans 9° and
 // tips 6° toward you. Rows rise about one every five seconds; drag up or down to run it.
 import { run } from "../../runtime.js";
-import { alignTile, wrap, clamp, D2R } from "./_align.js";
+import { alignTile, wrap, clamp, slotId } from "./_align.js";
 
 const COLS = 3, GAPF = 1.06, K = 0.625;
 export const tile = alignTile({
@@ -23,7 +23,7 @@ export const tile = alignTile({
       const th = 1.15 * Math.sin(y * 1.1 + 0.4), xl = (c - (COLS - 1) / 2) * E.w * GAPF, g = xl * K;
       const x = Math.sin(g) / K, z = (Math.cos(g) - 1) / K, ct = Math.cos(th), st = Math.sin(th);
       L.x = x * ct + z * st; L.y = y; L.z = -x * st + z * ct; L.ry = g + th; L.bend = K; L.b = 0.78 + 0.22 * Math.cos(g + th);
-      L.o = clamp((E.rows / 2 - Math.abs(v)) * 1.2); L.img = Math.floor(r - E.u + 1000) * COLS + c;
+      L.o = clamp((E.rows / 2 - Math.abs(v)) * 1.2); L.img = slotId(wrap(r + E.u, E.rows), E.u) * COLS + c;
       return L;
     },
   },

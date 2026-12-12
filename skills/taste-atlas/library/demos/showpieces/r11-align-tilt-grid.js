@@ -4,7 +4,7 @@
 // second; far rows dim and soften. All four rims are glass (18 %, the top a little weaker), so the wall bends into
 // the frame edges on every side.
 import { run } from "../../runtime.js";
-import { alignTile, wrap, clamp } from "./_align.js";
+import { alignTile, wrap, clamp, slotId } from "./_align.js";
 
 const G = 1.12, TILT = 36;
 export const tile = alignTile({
@@ -22,7 +22,7 @@ export const tile = alignTile({
     layout(i, E, L) {
       const c = i % E.cols, r = Math.floor(i / E.cols), ur = wrap(r + E.u, E.rows), y = (ur - (E.rows - 1) / 2) * E.h * G, f = clamp(0.5 + y / (E.vy * 3));
       L.x = (c - (E.cols - 1) / 2) * E.w * G; L.y = y; L.b = 1 - 0.22 * f; L.blur = 0.35 * f * f;
-      L.o = clamp(ur * 1.2) * clamp((E.rows - ur) * 1.2 - 0.2); L.img = Math.floor(ur - E.u + 1000) * 7 + c * 3;
+      L.o = clamp(ur * 1.2) * clamp((E.rows - ur) * 1.2 - 0.2); L.img = slotId(ur, E.u) * 7 + c * 3;
       return L;
     },
   },

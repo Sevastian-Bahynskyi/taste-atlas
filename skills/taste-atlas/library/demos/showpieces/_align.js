@@ -26,6 +26,9 @@ export const wrap = (v, m) => ((v % m) + m) % m;
 export const rel = (i, u, m) => wrap(i - u + m / 2, m) - m / 2;        // signed slot offset of card i, in [-m/2, m/2)
 export const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const sgn = (v) => (v < 0 ? -1 : 1);
+// A card's picture must follow the card, not the frame: the index of the slot it shows, from its wrapped position and
+// the scroll. pos − u is a whole number up to float noise, so round it (never floor it, and never round a .5 offset).
+export const slotId = (pos, u, offset = 0) => Math.round(pos - u - offset);
 export const edgeFade = (r, m, k = 1.4) => clamp((m / 2 - Math.abs(r)) * k); // fade over the last slot before a wrap
 const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -45,9 +48,10 @@ void main(){
 }`;
 const FRAG = `
 uniform sampler2D uTex; uniform vec2 uSize; uniform vec4 uCrop;
-uniform float uRad, uO, uB, uBlur, uMb, uEdge, uFlare, uPre, uBack, uShadow;
+uniform float uRad, uO, uB, uBlur, uMb, uEdge, uFrom, uFlare, uPre, uBack, uShadow;
 varying vec2 vUv; varying float vG;
 void main(){
+  float g = clamp(vG, 0., 1.); // interpolation can push it a hair below 0, and pow() of that is NaN: a dark seam
   vec2 q = (vUv - .5) * uSize, hs = uSize * .5; float rr = uRad * min(uSize.x, uSize.y);
   if (uShadow > 0.) {                // a soft contact shadow under the card (the quad is drawn larger)
     float sd = length(max(abs(q) - hs * .8 + rr, 0.)) - rr;
@@ -56,15 +60,17 @@ void main(){
   float d = length(max(abs(q) - hs + rr, 0.)) - rr, aa = max(fwidth(d), 1e-4);
   float mask = 1. - smoothstep(-aa, aa, d);
   float x = vUv.x;
-  if (uEdge < .999) { float de = (x - uEdge) * uSize.x, ae = max(fwidth(de), 1e-4); mask *= 1. - smoothstep(-ae, ae, de); x = mix(x, uEdge - (uEdge - x) * .45, vG); }
+  if (uEdge < .999) { float de = (x - uEdge) * uSize.x, ae = max(fwidth(de), 1e-4); mask *= 1. - smoothstep(-ae, ae, de); }
+  if (uFrom > .001) { float df = (uFrom - x) * uSize.x, af = max(fwidth(df), 1e-4); mask *= 1. - smoothstep(-af, af, df); } // a card covered from the left shows only its uncovered part, so two antialiased edges never stack
+  x = mix(x, uEdge - (uEdge - x) * .45, g); // the flare's stretch, on the moving and the landed card alike (no jump at the hand-off)
   if (mask < .002) discard;
   vec2 uv = uCrop.xy + vec2(x, vUv.y) * uCrop.zw;
-  float bias = uBlur * 5. + uPre * 4.5 * (1. - smoothstep(0., .45, vUv.x)) + uFlare * vG * 2.5;
+  float bias = uBlur * 5. + uPre * 4.5 * (1. - smoothstep(0., .45, vUv.x)) + uFlare * g * 2.5;
   vec3 c;
   if (uMb > .0005) {                 // motion blur along the row
     c = vec3(0.); for (int k = -3; k <= 3; k++) c += texture2D(uTex, uv + vec2(float(k) * uMb, 0.), bias).rgb; c /= 7.;
   } else c = texture2D(uTex, uv, bias).rgb;
-  if (uFlare > .001) { c *= 1. - .5 * pow(vG, 2.5) * uFlare; c += vec3(.9, .95, 1.) * smoothstep(.985, 1., vUv.x / max(uEdge, .001)) * .25 * uFlare; }
+  if (uFlare > .001) { c *= 1. - .5 * pow(g, 2.5) * uFlare; c += vec3(.9, .95, 1.) * smoothstep(.985, 1., vUv.x / max(uEdge, .001)) * .25 * uFlare; }
   c *= uB;
   if (!gl_FrontFacing) c *= uBack;
   gl_FragColor = vec4(c, mask * uO);
@@ -135,11 +141,17 @@ async function mountAlign(host, api, P) {
   const pool = [], shadows = [];
   const mkMat = (shadow) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     uniforms: { uTex: { value: null }, uSize: { value: new THREE.Vector2(1, 1) }, uCrop: { value: new THREE.Vector4(0, 0, 1, 1) }, uRad: { value: P.radius ?? 0.05 },
-      uO: { value: 1 }, uB: { value: 1 }, uBlur: { value: 0 }, uMb: { value: 0 }, uBend: { value: 0 }, uEdge: { value: 1 }, uFlare: { value: 0 }, uFw: { value: 0.3 }, uPre: { value: 0 },
+      uO: { value: 1 }, uB: { value: 1 }, uBlur: { value: 0 }, uMb: { value: 0 }, uBend: { value: 0 }, uEdge: { value: 1 }, uFrom: { value: 0 }, uFlare: { value: 0 }, uFw: { value: 0.3 }, uPre: { value: 0 },
       uBack: { value: P.back ?? 0.92 }, uShadow: { value: shadow ? P.shadow : 0 } } });
   const ensure = (n) => {
     while (pool.length < n) {
-      const m = new THREE.Mesh(geo, mkMat(false)); m.frustumCulled = false; world.add(m); pool.push(m);
+      const fade = mkMat(false), m = new THREE.Mesh(geo, fade); m.frustumCulled = false; world.add(m); pool.push(m);
+      // depth mode: a fully opaque card is drawn in the opaque pass, writing depth, its rounded edge antialiased by
+      // alpha-to-coverage on the 4x MSAA target, so overlapping or crossing cards are hidden per pixel and never
+      // flip with the centre-depth sort. Only fading cards (o < 1) go through the sorted, blended pass.
+      m.userData.fade = fade;
+      api.onDispose(() => { m.userData.fade.dispose(); m.userData.solid.dispose(); });
+      m.userData.solid = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: fade.uniforms, side: THREE.DoubleSide, transparent: false, depthWrite: true, alphaToCoverage: true });
       if (P.shadow) { const s = new THREE.Mesh(geo, mkMat(true)); s.frustumCulled = false; world.add(s); shadows.push(s); }
     }
   };
@@ -216,14 +228,16 @@ async function mountAlign(host, api, P) {
     for (let i = 0; i < pool.length; i++) {
       const mesh = pool[i], U = mesh.material.uniforms;
       if (i >= E.m) { mesh.visible = false; if (shadows[i]) shadows[i].visible = false; continue; }
-      Object.assign(tmp, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, b: 1, blur: 0, bend: 0, w: E.w, h: E.h, img: i, mb: 0, order: 0, eu: 1, flare: 0, pre: 0, rot: null, shadow: 1 });
+      Object.assign(tmp, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, b: 1, blur: 0, bend: 0, w: E.w, h: E.h, img: i, mb: 0, order: 0, eu: 1, from: 0, flare: 0, pre: 0, rot: null, shadow: 1 });
       const L = P.layout(i, E, tmp) || tmp;
       mesh.visible = L.o > 0.002;
+      const solid = P.depth !== false && L.o > 0.995;
+      mesh.material = solid ? mesh.userData.solid : mesh.userData.fade;
       if (!mesh.visible) { if (shadows[i]) shadows[i].visible = false; continue; }
       mesh.position.set(L.x, L.y, L.z); mesh.rotation.set(L.rx, L.ry, L.rz, L.rot || "YXZ"); mesh.scale.set(L.s, L.s, L.s); mesh.renderOrder = L.order;
       const k = picOrder[((L.img % picOrder.length) + picOrder.length) % picOrder.length];
       U.uTex.value = tex(k); U.uSize.value.set(L.w, L.h); U.uO.value = L.o; U.uB.value = L.b; U.uBlur.value = L.blur; U.uBend.value = L.bend; U.uMb.value = L.mb;
-      U.uEdge.value = L.eu; U.uFlare.value = L.flare; U.uPre.value = L.pre;
+      U.uEdge.value = L.eu; U.uFrom.value = L.from; U.uFlare.value = L.flare; U.uPre.value = L.pre;
       const ca = L.w / L.h; if (Math.abs(ca - asp) < 1e-3) U.uCrop.value.set(0, 0, 1, 1); else if (ca > asp) { const sy = asp / ca; U.uCrop.value.set(0, (1 - sy) / 2, 1, sy); } else { const sx = ca / asp; U.uCrop.value.set((1 - sx) / 2, 0, sx, 1); }
       const sh = shadows[i];
       if (sh) { sh.visible = true; sh.position.set(L.x, L.y - L.h * 0.06, L.z - 0.02); sh.rotation.copy(mesh.rotation); sh.scale.set(L.s * 1.25, L.s * 1.35, 1); sh.renderOrder = L.order - 1;
