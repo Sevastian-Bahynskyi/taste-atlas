@@ -12,7 +12,7 @@ One scale: 4, 8, 12, 16, 24, 32 (then 48, 64 for sections). Related things sit c
 Inner radius = outer radius − the gap between them. When that nears zero, keep a small radius (2–4) so it doesn't look square. Check on the largest and smallest instance.
 
 ## Motion, 10 tips (Dzianis Kravchu; Emil's skill says the same in depth)
-Shrink on press · start at 95 % with a fade, never from zero · grow from the trigger · stagger lists · skeletons over spinners · roll numbers · shake on error · draw the check · exit faster than enter · be optimistic (show the result, sync in the background).
+Shrink on press · a plain button or popover starts at 95 % with a fade; a morph from zero is right when one thing grows into another (pill → panel, card → page), because it grows out of the trigger · grow from the trigger · stagger lists · skeletons over spinners · roll numbers · shake on error · draw the check · exit faster than enter · be optimistic (show the result, sync in the background).
 
 ## No status dots (owner rule, 11–12 Dec 2026)
 Never put a little coloured dot before a label to mark a state, still or animated: "● Live", "● Online", "● New", "● High risk", pulsing or breathing dots, ping rings, glowing beacons, radar rings, breathing halos. It is pure AI slop. A live or active state is shown by the thing itself (its content moving, the label's own words or weight, a colour change on the element). Dots that ARE content stay (a map point, a chart marker, a node in a diagram, a colour swatch). Remove any status dot you find while touching a screen.
