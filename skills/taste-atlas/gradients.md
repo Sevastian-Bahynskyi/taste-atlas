@@ -48,4 +48,13 @@
 
 To make a new palette, take the brand hue as the body (L about 0.58, C 0.15–0.24). Set the deep stop at L 0.3 with about 0.6× the chroma, the glow at L 0.8 shifted 10–25° warmer with about 0.6× the chroma, the core at L 0.97 with C ≤ 0.04, and the ground at L 0.13 with C 0.02. Render it, then check rules 1 and 12 on the real copy.
 
+**Range: the 18 are a starting kit, not the catalogue.** Feedback, 12 Dec: "I love them all, but they're very similar." Most are one light on a dark ground. grainient.supply has many more collections than the 8 sets sampled here. When a project needs a gradient, open its collections first, pick what fits the brand, then rebuild it with these shaders and rules. Vary on purpose:
+- shape family (ring, horizon, light edge, rays, silk, mesh);
+- ground (dark, pale or a mid colour);
+- hue pairing (one hue, analogous, or complementary split by light and shadow);
+- light direction;
+- grain amount.
+
+Two looks on one page should never share all five. The CSS file is the still, no-WebGL version of a look (`techniques/recipes/css/grain-gradient.css`): use it for static backgrounds, emails, or when WebGL is off. The shaders are for anything that moves.
+
 Where gradients sit among other backgrounds, and the owner's marks on them: [`elements/backgrounds.md`](elements/backgrounds.md).

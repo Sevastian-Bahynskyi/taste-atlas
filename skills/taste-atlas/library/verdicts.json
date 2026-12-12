@@ -74,6 +74,7 @@
   {"target": "r11-align-orb-marquee", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
   {"target": "r11-align-marquee", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": "loved; bug when cards cross each other"},
   {"target": "r11-align-glass-feed", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": ""},
-  {"target": "r11-align-glass-stream", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": "loved; bug: it flickers"}
+  {"target": "r11-align-glass-stream", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Carousel Review page, Align Canvas layouts (played inside the page)", "note": "loved; bug: it flickers"},
+  {"target": "grainient-supply", "v": "loved", "date": "2026-12-12", "seen": "live", "where": "Premium Gradients page", "note": "loves all 18 rebuilt gradients, but they are too similar; grainient has many more collections; fine as long as the atlas knows where to find them"}
  ]
 }

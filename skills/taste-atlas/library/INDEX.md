@@ -255,7 +255,7 @@ Page: [../elements/footer.md](../elements/footer.md)
 Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 
 **Already liked**
-- ★ grainient-supply · Grainient: what premium gradients look like · loved 2026-12-11 live "these are what premium gradients look like" · rebuilt as r11-grain-palettes · live grainient.supply
+- ★ grainient-supply · Grainient: what premium gradients look like · loved 2026-12-12 live "loves all 18 rebuilt gradients, but they are too similar;…"; loved 2026-12-11 live "these are what premium gradients look like" · rebuilt as r11-grain-palettes · live grainient.supply
 - ✓ r4-glass-card-refract · Glass card over an article · aka refraction · good 2026-12-09 live · demo demos/shader-elements/r4-glass-card-refract.js · ref active-theory
 - ✓ r4-ink-bleed-article · Ink bleeding into an article photo · good 2026-12-09 live · demo demos/shader-elements/r4-ink-bleed-article.js
 - ✓ r4-papercut-ridges · Papercut ridges with real shadows · good 2026-12-09 live · demo demos/depth-3d/r4-papercut-ridges.js · ref immersive-garden
