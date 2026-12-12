@@ -27,7 +27,7 @@ section { display: flex; flex-direction: column; gap: 16px; } section > p { colo
 .art { position: relative; height: 260px; overflow: hidden; display: grid; place-items: center; isolation: isolate; background: #0c0c10; }
 .info { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 6px; }
 .info h3 { font-size: 1rem; font-weight: 800; } .info p { color: var(--muted); font-size: .9rem; }
-.info code { font-size: .78rem; color: var(--muted); }
+.info code { font-size: .78rem; color: var(--muted); } .info small { font-size: .72rem; color: var(--muted); }
 .ov { position: relative; z-index: 2; text-align: center; color: #fff; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
 .ov.dark { color: #2a1028; } .ov i { font: italic 600 .95rem "Barlow Condensed", sans-serif; } .ov b { font: italic 800 3.2rem/1 "Barlow Condensed", sans-serif; } .ov em { font: italic 800 1.1rem "Barlow Condensed", sans-serif; }
 .fxlbl { position: relative; z-index: 3; font: 900 1.6rem var(--display); color: #fff; } .fxlbl.dark { color: #121218; }
@@ -43,7 +43,7 @@ section { display: flex; flex-direction: column; gap: 16px; } section > p { colo
   <div id="fx" style="display:flex;flex-direction:column;gap:48px"></div>
 </div>
 <script type="module">
-import { mountShader, textMask, AURA_MOODS, auraUniforms } from "./skills/taste-atlas/techniques/recipes/fx-runner.js";
+import { mountShader, mountTransition, demoImages, textMask, AURA_MOODS, auraUniforms } from "./skills/taste-atlas/techniques/recipes/fx-runner.js";
 import { EFFECTS, makeAscii } from "./skills/taste-atlas/techniques/recipes/js/effects.js";
 
 const base = "./skills/taste-atlas/techniques/recipes/";
@@ -60,12 +60,16 @@ function screenTexture({ lines, bg = ["#0b0b12", "#141026"] }) {
   return c;
 }
 
+let demo; // two painted images for transitions and image treatments, made once
 async function mount(el, it) {
   if (it.jsAscii) return makeAscii(el);
   if (it.js) return EFFECTS[it.js](el);
   if (!it.shader) return null;
   let src = common + (await frag(it.shader));
   const opts = { pointer: it.pointer };
+  if (it.transition || it.image) demo ??= demoImages();
+  if (it.transition) return mountTransition(el, src, { from: demo[0], to: demo[1] });
+  if (it.image) opts.texture = demo[it.image === "B" ? 1 : 0];
   if (it.shader === "heat-number") {
     src = common + (await frag("aura")).replace("void main() {", "vec3 auraColor() {").replace("O = vec4(col, 1.0);\n}", "return col;\n}") + (await frag("heat-number"));
     opts.texture = await textMask(it.heatText); opts.uniforms = auraUniforms(AURA_MOODS[it.mood]);
@@ -91,7 +95,7 @@ for (const g of groups) {
     const ov = it.label ? `<div class="ov${it.dark ? " dark" : ""}"><i>${it.label[0]}</i><b>${it.label[1]}</b><em>${it.label[2]}</em></div>` : "";
     const where = it.shader ? `shaders/${it.shader}.frag` : it.js || it.jsAscii ? "js/effects.js" : "css/effects.css";
     const tile = document.createElement("article"); tile.className = "tile";
-    tile.innerHTML = `<div class="art ${it.css ?? ""}" data-fx="${it.id}">${it.html ?? ""}${ov}</div><div class="info"><h3>${it.name}</h3><p>${it.blurb}</p><code>${where}</code></div>`;
+    tile.innerHTML = `<div class="art ${it.css ?? ""}" data-fx="${it.id}">${it.html ?? ""}${ov}</div><div class="info"><h3>${it.name}</h3><p>${it.blurb}</p><code>${where}</code>${it.source ? `<small>${it.source}${it.transition ? " · move the pointer across to scrub" : ""}</small>` : ""}</div>`;
     sec.querySelector(".grid").append(tile);
   }
   host.append(sec);
