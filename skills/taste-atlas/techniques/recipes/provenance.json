@@ -1,5 +1,5 @@
 {
- "note": "Third-party recipes in shaders/: where each came from, under which licence, and what changed. Licence texts in LICENSES/. Everything else in recipes/ is this repository's own (MIT).",
+ "note": "Third-party recipes in shaders/: where each came from, under which licence, and what changed. Licence texts in LICENSES/. Everything else in recipes/ is this repository's own (MIT). Each recipe also carries the review verdict it got live (loved / good / no, 12 Dec 2026): prefer loved, never offer \"no\" by default.",
  "recipes": [
   {
    "file": "tr-book-flip.frag",
@@ -12,7 +12,13 @@
    "author": "hong",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-inverted-page-curl.frag",
@@ -25,7 +31,13 @@
    "author": "Hewlett-Packard",
    "licence": "BSD-3-Clause",
    "notice": "in the file header (BSD-3-Clause)",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-paper-fold.frag",
@@ -38,7 +50,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-paper-tear.frag",
@@ -51,7 +69,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-crumple.frag",
@@ -64,7 +88,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-flutter.frag",
@@ -77,7 +107,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-poster-paste.frag",
@@ -90,7 +126,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-paper-layers.frag",
@@ -103,7 +145,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-herringbone-fold.frag",
@@ -116,7 +164,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-accordion.frag",
@@ -129,7 +183,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-screen-print-wipe.frag",
@@ -142,7 +202,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-stipple-dissolve.frag",
@@ -155,7 +221,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-sketch-dissolve.frag",
@@ -168,7 +240,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-curtains.frag",
@@ -181,7 +259,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-drape.frag",
@@ -194,7 +278,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-pinch-lift.frag",
@@ -207,7 +297,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-cube.frag",
@@ -220,7 +316,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-gallery.frag",
@@ -233,7 +335,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-corner-pin.frag",
@@ -246,7 +354,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-tumble.frag",
@@ -259,7 +373,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-prisms.frag",
@@ -272,7 +392,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-split-flap.frag",
@@ -285,7 +411,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-grid-flip.frag",
@@ -298,7 +430,13 @@
    "author": "TimDonselaar",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-bokeh-dissolve.frag",
@@ -311,7 +449,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-cross-zoom.frag",
@@ -324,7 +468,13 @@
    "author": "rectalogic",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-lens-push.frag",
@@ -337,7 +487,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-split-diopter.frag",
@@ -350,7 +506,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-reeded-glass.frag",
@@ -363,7 +525,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-faceted-glass.frag",
@@ -376,7 +544,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-glass-relief.frag",
@@ -389,7 +563,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-slit-scan.frag",
@@ -402,7 +582,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-light-wipe.frag",
@@ -415,7 +601,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-film-burn.frag",
@@ -428,7 +620,13 @@
    "author": "Anastasia Dunbar",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-photo-develop.frag",
@@ -441,7 +639,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-projector-throw.frag",
@@ -454,7 +658,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-shutter-wipe.frag",
@@ -467,7 +677,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-whip-pan.frag",
@@ -480,7 +696,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-snapshot.frag",
@@ -493,7 +715,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-billow-wipe.frag",
@@ -506,7 +734,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-flow-dissolve.frag",
@@ -519,7 +753,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-ink-bleed.frag",
@@ -532,7 +772,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-marbling-dissolve.frag",
@@ -545,7 +791,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-unstir.frag",
@@ -558,7 +810,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-viscous-fingers.frag",
@@ -571,7 +829,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-watercolor-dissolve.frag",
@@ -584,7 +848,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-paint-dissolve.frag",
@@ -597,7 +867,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-brush-wipe.frag",
@@ -610,7 +886,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-rain-puddle.frag",
@@ -623,7 +905,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-condensation.frag",
@@ -636,7 +924,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-soak.frag",
@@ -649,7 +943,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-smoke-dissolve.frag",
@@ -662,7 +962,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-vaporize.frag",
@@ -675,7 +981,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-disintegrate.frag",
@@ -688,7 +1000,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-tonal-hills.frag",
@@ -701,7 +1019,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-shred.frag",
@@ -714,7 +1038,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-layout-grid.frag",
@@ -727,7 +1057,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-cleave.frag",
@@ -740,7 +1076,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-shatter.frag",
@@ -753,7 +1095,13 @@
    "author": "lbl",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R; renamed identifiers the atlas header owns",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-parallax-push.frag",
@@ -766,7 +1114,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "tr-stratify.frag",
@@ -779,7 +1133,13 @@
    "author": "gre",
    "licence": "MIT",
    "notice": "LICENSES/gl-transitions-MIT.txt",
-   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R"
+   "changes": "parameters as constants with the published defaults; adapter for TX, TX2, K, R",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-mesh-gradient.frag",
@@ -792,7 +1152,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-static-mesh-gradient.frag",
@@ -805,7 +1171,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-static-radial-gradient.frag",
@@ -818,7 +1190,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-god-rays.frag",
@@ -831,7 +1209,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-color-panels.frag",
@@ -844,7 +1228,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-warp.frag",
@@ -857,7 +1247,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-warp-nectar.frag",
@@ -870,7 +1266,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-flowing-gradient.frag",
@@ -883,7 +1285,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-studio-background.frag",
@@ -896,7 +1304,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-strands.frag",
@@ -909,7 +1323,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-liquid-metal.frag",
@@ -922,7 +1342,14 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page",
+    "note": "extremely good"
+   }
   },
   {
    "file": "paper-liquid-metal-backdrop.frag",
@@ -935,7 +1362,14 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page",
+    "note": "extremely good"
+   }
   },
   {
    "file": "paper-gem-smoke.frag",
@@ -948,7 +1382,14 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page",
+    "note": "extremely good"
+   }
   },
   {
    "file": "paper-smoke-ring.frag",
@@ -961,7 +1402,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-neuro-noise.frag",
@@ -974,7 +1421,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-satin.frag",
@@ -987,7 +1440,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-brushed-metal.frag",
@@ -1000,7 +1459,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-carbon-fiber.frag",
@@ -1013,7 +1478,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-marble.frag",
@@ -1026,7 +1497,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-weave.frag",
@@ -1039,7 +1516,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-isometric-cubes.frag",
@@ -1052,7 +1535,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-gabor-noise.frag",
@@ -1065,7 +1554,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-scratches.frag",
@@ -1078,7 +1573,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-paper-texture.frag",
@@ -1091,7 +1592,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-halftone-cmyk.frag",
@@ -1104,7 +1611,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-halftone-dots.frag",
@@ -1117,7 +1630,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-image-dithering.frag",
@@ -1130,7 +1649,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-engraving.frag",
@@ -1143,7 +1668,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-watercolor.frag",
@@ -1156,7 +1687,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-chalkboard.frag",
@@ -1169,7 +1706,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-lens-distortion.frag",
@@ -1182,7 +1725,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-water.frag",
@@ -1195,7 +1744,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "paper-fluted-glass.frag",
@@ -1208,7 +1763,13 @@
    "author": "Paper (paper.design) and the Paper Shaders contributors",
    "licence": "Apache-2.0",
    "notice": "LICENSES/paper-shaders-LICENSE.txt + LICENSES/paper-shaders-NOTICE.txt",
-   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header"
+   "changes": "uniforms as constants from a preset; vertex sizing moved into the fragment; procedural noise for the noise texture; composited over a ground; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-glass-tiles.frag",
@@ -1221,7 +1782,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-spherize.frag",
@@ -1234,7 +1801,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-bend.frag",
@@ -1247,7 +1820,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-wave-distortion.frag",
@@ -1260,7 +1839,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "loved",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-flow-field.frag",
@@ -1273,7 +1858,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "good",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-twirl.frag",
@@ -1286,7 +1877,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-bar-shift.frag",
@@ -1299,7 +1896,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   },
   {
    "file": "sc-page-peel.frag",
@@ -1312,7 +1915,13 @@
    "author": "Shader Effects Inc. and the shaders contributors",
    "licence": "MIT",
    "notice": "LICENSES/shaders-com-MIT.txt",
-   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header"
+   "changes": "ported from the WGSL snapshot in the repo's tests with naga, tidied; props as constants; see the file header",
+   "verdict": {
+    "v": "no",
+    "date": "2026-12-12",
+    "seen": "live",
+    "where": "Shader Review page"
+   }
   }
  ]
 }
