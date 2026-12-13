@@ -1,91 +1,122 @@
-/* Ways to show work: a kinetic heading, one big light stage running a gallery layout, and the list of all fifteen. */
-#ways { padding-block: var(--s10) var(--s9); overflow-x: clip; --v: 0; }
+/* Every way to show work: a kinetic heading, then a tall track whose sticky stage shows one gallery at a time,
+   full size on its own ground, with a quiet strip of where you are and the families to jump to. */
+#ways { padding-top: var(--s10); overflow-x: clip; }
 
-.ways-head { position: relative; }
+.ways-head { position: relative; padding-bottom: var(--s8); }
 .ways-h {
   margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(72px, 10.4vw, 196px); line-height: .84; letter-spacing: -0.02em;
-  text-transform: uppercase; color: var(--b); font-variation-settings: "wdth" calc(92 + var(--v) * 46), "wght" 900;
+  text-transform: uppercase; color: var(--b); font-variation-settings: "wdth" 92, "wght" 900;
 }
 .ways-h-line { display: block; overflow: hidden; padding-block: .03em; white-space: nowrap; }
 .ways-h-line--r { text-align: right; }
 .ways-h-in { display: inline-block; }
 .ways-h em { font-style: normal; color: transparent; -webkit-text-stroke: max(1.5px, .012em) var(--b); }
-.ways-lede { margin: var(--s6) 0 0; max-width: 52ch; font: 400 15px/1.55 var(--mono); color: var(--b2); text-wrap: pretty; }
+.ways-lede { margin: var(--s6) 0 0; max-width: 56ch; font: 400 15px/1.55 var(--mono); color: var(--b2); text-wrap: pretty; }
 
-.ways-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 22vw, 340px); gap: var(--s6); margin-top: var(--s8); align-items: stretch; }
-
-/* the stage: a lit wall the work hangs on; the canvas is the gallery */
+/* the track and its pinned stage */
+.ways-track { position: relative; }
 .ways-stage {
-  position: relative; height: clamp(440px, 74vh, 780px); border-radius: var(--radius); overflow: hidden; background: #efece4;
-  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; isolation: isolate;
+  --in: 0; --fg: #141416; --fg2: #141416a6; --glass: #ffffffb8; --glass-line: #14141614;
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; background: #f4f4f4;
+  clip-path: inset(calc(var(--in) * 5%) calc(var(--in) * 4%) 0 round calc(var(--in) * 28px));
 }
-.ways-stage.is-grab { cursor: grabbing; }
-.ways-stage:focus-visible { box-shadow: 0 0 0 2px var(--k), 0 0 0 4px var(--pop); }
-.ways-stage .align-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s var(--ease, cubic-bezier(.2,.8,.2,1)); }
-.ways-stage.is-live .align-canvas { opacity: 1; }
-.ways-stage-num {
-  position: absolute; z-index: 2; right: 18px; top: 14px; margin: 0; pointer-events: none;
-  font: 500 12px/1 var(--mono); letter-spacing: .08em; color: #0b0b0c99; font-variant-numeric: tabular-nums;
-}
-.ways-stage-num b { display: inline-block; font-weight: 600; color: #0b0b0c; }
-.ways-stage.no-gl::after { content: "This stage needs WebGL 2."; position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--mono); color: #0b0b0c99; }
+.ways-stage.is-dark { --fg: #f1eee6; --fg2: #f1eee6a6; --glass: #0b0b0c9e; --glass-line: #f1eee61a; }
+.ways-gl, .ways-slots, .ways-slot { position: absolute; inset: 0; }
+.ways-gl[hidden], .ways-slot[hidden] { display: block; visibility: hidden; opacity: 0; } /* kept laid out: a gallery made ready off screen needs its size */
+.ways-gl .align-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ways-slot { overflow: hidden; --ty: 0vh; }
+.ways-slot > * { translate: 0 var(--ty); }
+.ways-slot > .lib-stage, .ways-slot.lib-stage > .host { position: absolute; inset: 0; }
+.ways-slot .lib-stage { width: 100%; height: 100%; }
+/* the galleries never take the wheel or a drag from the page; the scroll drives them */
+.ways-slot, .ways-gl { pointer-events: none; }
+
+/* library demos: their own top bars and hold cues sit where the page's nav and strip are */
+#ways .t-r10-bend-arc .top { display: none; }
+#ways .t-r10-bend-arc .cap { bottom: 118px; }
+#ways .t-r10-bend-arc .ruler { bottom: 96px; }
+
 /* the corner captions some layouts hang on their page (Flare duo) */
 .align-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .align-labels .lab { position: absolute; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6d6d70; }
-.align-labels .lab.tl { left: 4.5%; top: 5%; color: #1b1b1d; } .align-labels .lab.tr { right: 4.5%; top: 5%; }
-.align-labels .lab.bl { left: 4.5%; bottom: 5%; } .align-labels .lab.br { right: 4.5%; bottom: 5%; }
+.align-labels .lab.tl { left: 4.5%; top: 5%; color: #1b1b1d; display: none; } .align-labels .lab.tr { right: 4.5%; top: 5%; }
+.align-labels .lab.bl { left: 4.5%; bottom: 5%; display: none; } .align-labels .lab.br { right: 4.5%; bottom: 5%; display: none; }
+.align-labels .lab.cap { right: 4.5%; top: 5%; color: #1b1b1d; white-space: pre; } /* the live caption: the card a layout names */
 
-/* the side: what is on, then every way */
-.ways-side { display: flex; flex-direction: column; min-width: 0; }
-.ways-now { min-height: 170px; }
-.ways-name { margin: 0; overflow: hidden; padding-block: .04em; }
-.ways-name-in { display: inline-block; font: 900 clamp(34px, 3vw, 50px)/.9 var(--display); font-variation-settings: "wdth" 78, "wght" 880; text-transform: uppercase; color: var(--b); }
-.ways-line { margin: var(--s3) 0 0; font: 400 14px/1.55 var(--mono); color: var(--b); text-wrap: pretty; }
-.ways-how { margin: var(--s3) 0 0; }
-
-.ways-pick { margin-top: auto; padding-top: var(--s5); border-top: 1px solid var(--line); }
-.ways-list { margin: 0; padding: 0; list-style: none; display: grid; }
-.ways-opt {
-  display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 5px 0; border: 0; background: none; text-align: left; cursor: pointer;
-  font: 500 14px/1.25 var(--mono); color: var(--dim); transition: color .2s, transform .25s var(--ease, cubic-bezier(.2,.8,.2,1));
+/* the accordion */
+.ways-acc { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 96px clamp(16px, 3.2vw, 56px) 112px; gap: 14px; color: #141416; }
+.ways-acc-cap { margin: 0; display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #14141699; }
+.ways-acc-row { flex: 1; min-height: 0; display: flex; gap: clamp(6px, .7vw, 12px); }
+.ways-acc-p {
+  --o: 0; position: relative; margin: 0; flex: 1 1 0; min-width: 0; border-radius: clamp(12px, 1.4vw, 22px); overflow: hidden;
+  background: #d9d6cf var(--img) center / cover no-repeat;
 }
-.ways-opt-n { font-size: 11px; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--dim); transition: color .2s; }
-.ways-opt:hover, .ways-opt:focus-visible { color: var(--b); }
-.ways-opt.is-on { color: var(--b); transform: translateX(6px); }
-.ways-opt.is-on .ways-opt-n { color: var(--pop); }
-.ways-nav { display: flex; gap: var(--s2); margin-top: var(--s5); }
-.ways-arrow {
-  width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--b); cursor: pointer;
-  font: 500 18px/1 var(--mono); transition: background-color .2s, color .2s, transform .15s;
+.ways-acc-p::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #0b0b0c99); }
+.ways-acc-n { position: absolute; left: 16px; top: 14px; z-index: 1; font: 500 11px/1 var(--mono); color: #fff; opacity: .85; }
+.ways-acc-p figcaption {
+  position: absolute; left: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2.4vw, 36px); z-index: 1; display: grid; gap: 8px; color: #fff;
+  opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 24px)); white-space: nowrap;
 }
-.ways-arrow:hover { background: var(--b); color: var(--k); }
-.ways-arrow:active { transform: scale(.94); }
+.ways-acc-p figcaption b { font: 900 clamp(32px, 4.6vw, 84px)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; font-variation-settings: "wdth" 88, "wght" 900; }
+.ways-acc-p figcaption i { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.ways-acc-v {
+  position: absolute; left: 50%; bottom: 18px; z-index: 1; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap;
+  font: 800 clamp(15px, 1.4vw, 22px)/1 var(--display); text-transform: uppercase; color: #fff; opacity: calc(1 - var(--o) * 1.6);
+}
 
-@media (max-width: 1100px) {
-  .ways-body { grid-template-columns: 1fr; gap: var(--s5); }
-  .ways-stage { height: clamp(420px, 62vh, 640px); }
-  .ways-side { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "now nav" "pick pick"; gap: var(--s4) var(--s5); align-items: start; }
-  .ways-now { grid-area: now; min-height: 0; }
-  .ways-nav { grid-area: nav; margin: 0; }
-  .ways-pick { grid-area: pick; margin: 0; padding: 0; border: 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  .ways-pick::-webkit-scrollbar { display: none; }
-  /* the strip says it scrolls: its edges fade where more chips wait (ways.js flips the ends as it moves) */
-  .ways-pick { --fl: 0px; --fr: 56px; scroll-padding-inline: var(--gutter); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
-  .ways-pick.is-off-start { --fl: 40px; }
-  .ways-pick.is-at-end { --fr: 0px; }
-  .ways-list { display: flex; gap: var(--s2); width: max-content; }
-  .ways-opt { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; scroll-snap-align: center; white-space: nowrap; }
-  .ways-opt.is-on { transform: none; background: var(--b); color: var(--k); border-color: var(--b); }
-  .ways-opt.is-on .ways-opt-n { color: var(--k); }
+/* the strip: where you are, and the families */
+.ways-ui {
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(16px, 2.6vh, 28px); z-index: 10; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s5); color: var(--fg);
+}
+.ways-now {
+  margin: 0 0 0 calc(var(--s3) * -1); padding: 10px var(--s3) 11px; border-radius: 16px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); row-gap: 6px; max-width: 46ch; align-items: baseline; }
+.ways-num { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.ways-num b { font-weight: 500; color: var(--fg); }
+.ways-name { font: 900 clamp(22px, 2.1vw, 34px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.005em; font-variation-settings: "wdth" 92, "wght" 900; }
+.ways-line { grid-column: 2; font: 400 12.5px/1.45 var(--mono); color: var(--fg2); text-wrap: pretty; }
+.ways-fams {
+  pointer-events: auto; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+}
+.ways-fam {
+  min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--fg2); cursor: pointer; white-space: nowrap;
+  font: 500 12px var(--mono); letter-spacing: .02em; transition: background-color .25s, color .25s, transform .15s;
+}
+.ways-fam:hover { color: var(--fg); }
+.ways-fam:active { transform: scale(.96); }
+.ways-fam.is-on { background: var(--fg); color: #f4f4f4; }
+.ways-stage.is-dark .ways-fam.is-on { color: #0b0b0c; }
+.ways-fam:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .ways-ui { flex-direction: column; align-items: stretch; gap: var(--s3); }
+  .ways-fams { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .ways-fams::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 700px) {
-  #ways { padding-block: var(--s9) var(--s8); }
-  .ways-h { font-size: clamp(52px, 16vw, 96px); }
+  #ways { padding-top: var(--s9); }
+  .ways-head { padding-bottom: var(--s7); }
+  .ways-h { font-size: clamp(52px, 15vw, 96px); }
   .ways-h-line { white-space: normal; }
   .ways-h-line--r { text-align: left; }
-  .ways-stage { height: auto; aspect-ratio: 4 / 5; max-height: 74vh; }
-  .ways-side { grid-template-columns: 1fr; grid-template-areas: "nav" "now" "pick"; }
-  .ways-nav { justify-content: space-between; }
-  .ways-name-in { font-size: 34px; }
+  .ways-lede { font-size: 14px; }
+  .ways-ui { left: 12px; right: 12px; bottom: 12px; }
+  .ways-now { margin-left: 0; justify-self: start; }
+  #ways .t-r10-bend-arc .cap, #ways .t-r10-bend-arc .ruler { display: none; }
+  .ways-now { grid-template-columns: auto 1fr; }
+  .ways-line { display: none; }
+  .ways-name { font-size: 22px; }
+  .ways-fam { min-height: 34px; padding: 0 12px; font-size: 11.5px; }
+  .align-labels .lab.cap { top: 100px; right: 16px; } /* below the nav pill */
+  .ways-acc { padding: 84px 12px 118px; }
+  .ways-acc-row { flex-direction: column; }
+  .ways-acc-v { writing-mode: horizontal-tb; transform: translate(-50%, 50%); bottom: 50%; font-size: 15px; }
+  .ways-acc-p figcaption b { font-size: 34px; }
+  #ways .t-r10-bend-arc .cap { bottom: 132px; }
+  #ways .t-r10-bend-arc .ruler { bottom: 112px; }
 }
-@media (prefers-reduced-motion: reduce) { .ways-opt, .ways-stage .align-canvas { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ways-fam { transition: none; }
+}

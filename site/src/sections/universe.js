@@ -3,11 +3,12 @@
 //   02 Names: the camera dives low over the styles arm; families gather in clusters and the stars carry names.
 //   03 Pairs: from above, an element lights up with the effects and styles that suit it, joined like a constellation.
 //   04 The average: at the galaxy's edge a ray-marched black hole swallows generic defaults.
-//   05 Escape: the camera pulls out until the whole universe fits the frame, then hands over to Install.
+//   05 Escape: the camera pulls out until the whole universe fits the frame, then the ice shard comes into view.
 // Every entry is a star: hover to read it and see its pairs, click to fly to it and open its card, or search for
 // one and fly there. Drag turns the sky; the pointer leans the camera. The sky is src/shaders-site/cosmos.frag.
 import "./universe.css";
-import { gsap, ScrollTrigger, onFrame, reduced, view, lenis } from "../lib/motion.js";
+import { mountIce } from "../lib/ice/ice.js";
+import { gsap, onFrame, reduced, view, lenis } from "../lib/motion.js";
 import { tile } from "../lib/stage.js";
 import { goTo, shortTitle, familyName } from "../lib/chrome.js";
 
@@ -135,7 +136,8 @@ export default {
     const touch = matchMedia("(hover: none)").matches;
     const counts = [["element", "Elements", elems.length], ["style", "Styles", styles.length], ["effect", "Effects", effects.length]];
     el.innerHTML = `
-      <div class="uni-pin" data-cursor="Drag">
+      <div class="uni-pin">
+        <div class="uni-flight" data-cursor="Drag">
         <div class="uni-sky" aria-hidden="true"></div>
         <svg class="uni-lines" aria-hidden="true">${"<line/>".repeat(10)}</svg>
         <div class="uni-marks"></div>
@@ -170,8 +172,14 @@ export default {
         </div>
         <ul class="uni-key" aria-hidden="true">${counts.map(([k, l, n]) => `<li class="uni-key-${k}"><i></i>${l} <b>${n}</b></li>`).join("")}</ul>
         <div class="uni-card" role="status" aria-live="polite"><span class="uni-card-k"></span><strong class="uni-card-t"></strong><span class="uni-card-d"></span><span class="uni-card-p"></span></div>
+        </div>
+        <button class="uni-ice" type="button" data-cursor="Hold" aria-label="Hold to thaw the ice and reveal the gallery" disabled>
+          <span class="uni-hold">Hold to thaw</span>
+        </button>
       </div>`;
 
+    const flight = el.querySelector(".uni-flight"), button = el.querySelector(".uni-ice");
+    const ice = mountIce(button);
     const pin = el.querySelector(".uni-pin"), sky = el.querySelector(".uni-sky"), layer = el.querySelector(".uni-marks");
     const copies = [...el.querySelectorAll(".uni-copy")], rail = el.querySelector(".uni-rail"), railBtns = [...rail.querySelectorAll("button")];
     const key = el.querySelector(".uni-key"), armsEl = el.querySelector(".uni-arms"), find = el.querySelector(".uni-find");
@@ -226,20 +234,29 @@ export default {
     }
 
     /* ---------------------------------------------------------------- scroll, drag, lean, focus */
-    let prog = reduced ? 0 : 0, active = false;
-    let edgeT = 1, edgeB = 0, secH = el.offsetHeight;
-    ScrollTrigger.addEventListener("refresh", () => { secH = el.offsetHeight; });
-    if (!reduced) ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom", onUpdate: (st) => { prog = st.progress; } });
+    let prog = 0, active = false, behindIce = false, lastApproach = -1;
+    let edgeT = 1, edgeB = 0;
+    const flightLength = () => 3 * view.h;
     // On screen or not comes from the section's own box, not from trigger positions: those go stale when the page
     // above changes height or the scroll jumps, and the sky then drew in the section's first strip with a camera
     // that had never been placed (a white band under Works, the arm labels piled at the corner).
-    new IntersectionObserver(([e]) => { active = e.isIntersecting; if (!active && hot) hide(hot); }).observe(el);
+    new IntersectionObserver(([e]) => { active = e.isIntersecting; if (!active) { ice.reset(); if (hot) hide(hot); } }).observe(el);
     // The sky dissolves at its leading edge as the section slides in and out, so it never cuts across the page.
     const edges = () => {
       const top = el.getBoundingClientRect().top;
-      edgeT = Math.min(1, Math.max(0, 3 * top / view.h)); edgeB = Math.min(1, Math.max(0, 4 * (view.h - top - secH) / view.h));
+      edgeT = Math.min(1, Math.max(0, 3 * top / view.h));
+      prog = Math.min(1, Math.max(0, -top / flightLength()));
+      const approach = reduced ? 1 : smooth(0, 1, (-top - flightLength()) / view.h);
+      edgeB = reduced ? 0 : approach;
+      ice.enter(approach);
+      if (reduced || approach === lastApproach) return;
+      lastApproach = approach;
+      const hidden = approach === 1;
+      if (hidden !== behindIce) { behindIce = hidden; sh.pause(hidden); }
+      flight.inert = approach > 0.35;
+      flight.style.opacity = 1 - smooth(0, 0.45, approach);
     };
-    const pAt = (p) => el.getBoundingClientRect().top + window.scrollY + p * (secH - view.h);
+    const pAt = (p) => el.getBoundingClientRect().top + window.scrollY + p * flightLength();
     railBtns.forEach((b) => b.addEventListener("click", () => { const c = CH[+b.dataset.i]; lenis.scrollTo(pAt(Math.min(1, (c.a + c.b) / 2)), { duration: 1.4 }); }));
 
     const orbit = { yaw: 0, pitch: 0, vy: 0, vp: 0, drag: false, moved: 0 };
@@ -332,8 +349,13 @@ export default {
       return { pos: mix3(a.pos, b.pos, t), tgt: mix3(a.tgt, b.tgt, t), z: a.z + (b.z - a.z) * t };
     }
     const cam = { pos: [0, 0, 0], f: [0, 0, -1], r: [1, 0, 0], u: [0, 1, 0], z: 0.9 };
+    // Entry hook for the dive from 01 (average.js drives arrive.v from 1 to 0): the camera starts far back on its line
+    // of sight and comes in to the opening pose. at() is where the core sits on screen when the arrival starts.
+    const arrive = { v: 0, pin, at: () => { const v = arrive.v; arrive.v = 1; camera(0, 0, 0); arrive.v = v; return project([0, 0, 0]); } };
+    el.__arrive = arrive;
     function camera(p, rot, t) {
       const k = along(p, rot);
+      if (arrive.v > 0) k.pos = add(k.tgt, scl(sub(k.pos, k.tgt), 1 + 6 * arrive.v));
       if (focus.f > 0 && focus.s) {
         // A close pose on the star: a little outside it and above, looking back toward the core.
         const P = starWorld(focus.s, rot), out = norm([P[0] || 0.01, 0, P[2] || 0.01]);
@@ -401,6 +423,7 @@ export default {
     function frame(now, dt) {
       if (!active) return;
       edges();
+      if (behindIce) return;
       ema += (Math.min(dt, 100) - ema) * 0.05;
       if (++seen > 90 && ema > 21 && q8 > 0.55) { q8 = Math.max(0.55, q8 - 0.15); sh.scale(q8); seen = 0; ema = 16.7; }
       const t = (now - t0) / 1000;

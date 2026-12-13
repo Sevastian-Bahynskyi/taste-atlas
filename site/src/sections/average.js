@@ -1,13 +1,16 @@
 // The average (Builder D): A01 the blob over the average, T04 velocity statement.
 // A01: a generic AI landing page in dead grey; the pointer is a living blob, and inside it a galaxy, with the same page
-// rebuilt as Kinetic Typography floating on it. Hold and the blob swallows the whole exhibit.
+// rebuilt as Kinetic Typography floating on it. Hold and the blob swallows the whole exhibit; keep holding and you fall
+// through the galaxy into the universe (chapter 01 further down), one continuous dive.
 // The blob and the galaxy are one stage tile (galaxy-blob.frag). The stage canvas sits under the page, so each frame
 // the drawn pixels are copied onto a canvas above the grey page, and the type (drawn once from the hidden named page's
 // layout) is laid over them with source-atop, so it is cut to the blob's exact shape. No DOM mask, clip or filter changes.
 import "./average.css";
 import { gsap, ScrollTrigger, onFrame, lenis, reduced, view } from "../lib/motion.js";
-import { tile } from "../lib/stage.js";
+import { tile, warm, drewAt } from "../lib/stage.js";
 
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const NOFR = [-1e5, -1e5, 1e5, 1e5]; // a frame that cuts nothing
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /* Slop tells, pinned to the grey page. ax/ay: point on the anchor (0..1); dx/dy: label offset from it (px). */
@@ -96,7 +99,7 @@ export default {
         <h2 class="average-title kick">The average<br>has a name.</h2>
         <div class="average-lede">
           <p>Move the blob. Same content, rebuilt in a named style.</p>
-          <p class="average-hint">Hold anywhere on the page to open all of it.</p>
+          <p class="average-hint">Hold anywhere on the page to open all of it. Keep holding to fall in.</p>
         </div>
       </header>
 
@@ -112,7 +115,10 @@ export default {
       </div>
       <div class="average-under wrapx">
         <p>Grey is not taste.</p>
-        <button class="btn average-all" type="button" aria-pressed="false" data-cursor="Name it">Show all of it</button>
+        <div class="average-btns">
+          <button class="btn average-all" type="button" aria-pressed="false" data-cursor="Name it">Show all of it</button>
+          <button class="btn average-fall" type="button" data-cursor="Fall in">Fall into it</button>
+        </div>
       </div>
 
       <div class="average-say" data-kick="own">
@@ -215,6 +221,7 @@ function torch(el) {
   const svg = el.querySelector(".average-leaders");
   const notes = [...el.querySelectorAll(".average-note")];
   const allBtn = el.querySelector(".average-all");
+  const fallBtn = el.querySelector(".average-fall");
 
   const geo = { top: 0, left: 0, w: 0, h: 0 };
   let px = -1, py = -1, on = false, seeded = false, baseR = 150;
@@ -314,25 +321,34 @@ function torch(el) {
 
   addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
   document.addEventListener("pointerleave", () => { px = py = -1; });
+  let warmed = false;
   new IntersectionObserver(([e]) => {
     on = e.isIntersecting;
     ov.style.visibility = on ? "" : "hidden";
+    // the universe's sky links in idle time while this is on screen, so the fall never waits on a compile
+    if (on && !warmed) { warmed = true; warm(["cosmos"]); }
   }, { rootMargin: "120px" }).observe(ex);
 
   /* Hold anywhere on the page: the blob swallows the whole exhibit. The button pins it open. */
   const setOpen = () => ex.classList.toggle("is-open", held || pinned);
   ex.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || fall.mode >= 2) return;
     held = true; setOpen();
     if (!reduced && open.v < 0.2) open.dv = -1.1; // a small squeeze before it swells
   });
   const release = () => {
+    // the finger that fell lifts over the universe: its click must not land on a star there
+    if (fall.gesture) { fall.gesture = false; swallowUntil = performance.now() + 450; }
     if (!held) return;
     held = false; setOpen();
     if (!reduced && !pinned) open.dv = Math.min(open.dv, -1.4); // answer the release at once, not after the spring wakes
   };
   addEventListener("pointerup", release);
   addEventListener("pointercancel", release);
+  let swallowUntil = 0;
+  addEventListener("click", (e) => { if (performance.now() < swallowUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // a long press on a phone is the hold, never a context menu
+  ex.addEventListener("contextmenu", (e) => { if (held || fall.mode) e.preventDefault(); });
   allBtn.addEventListener("click", () => {
     pinned = !pinned;
     allBtn.setAttribute("aria-pressed", String(pinned));
@@ -343,32 +359,64 @@ function torch(el) {
   });
 
   // ---- the stage tile, and the copy of its pixels above the grey page
-  let octx = null, dirty = false, rect = null;
-  function copy(d) {
-    if (!d) { if (dirty) { octx.clearRect(0, 0, ov.width, ov.height); dirty = false; } return; }
-    const k = outDpr(), W = Math.round(view.w * k), H = Math.round(view.h * k);
-    if (ov.width !== W || ov.height !== H) { ov.width = W; ov.height = H; dirty = false; }
-    octx ??= ov.getContext("2d");
-    if (dirty) octx.clearRect(0, 0, W, H); // all of it: nothing from the last frame can stay behind
-    const s = k / d.dpr, top = d.canvas.height - d.y - d.h;
-    octx.drawImage(d.canvas, d.x, top, d.w, d.h, d.x * s, top * s, d.w * s, d.h * s);
-    dirty = true;
-    if (!typeCv || !rect) return;
-    // The type over the sky, only where the sky was drawn (source-atop keeps the blob's own edge and alpha).
-    // Whole-pixel offset and a 1:1 scale when the ratios match, so the letters stay as sharp as the DOM's.
-    const f = k / typeDpr, ox = Math.round(rect.left * k), oy = Math.round(rect.top * k);
-    let x0 = Math.floor(d.x * s), y0 = Math.floor(top * s), x1 = Math.ceil((d.x + d.w) * s), y1 = Math.ceil((top + d.h) * s);
-    x0 = Math.max(x0, ox); y0 = Math.max(y0, oy); x1 = Math.min(x1, ox + typeCv.width * f); y1 = Math.min(y1, oy + typeCv.height * f);
-    if (x1 <= x0 || y1 <= y0) return;
-    octx.globalCompositeOperation = "source-atop";
-    octx.drawImage(typeCv, (x0 - ox) / f, (y0 - oy) / f, (x1 - x0) / f, (y1 - y0) / f, x0, y0, x1 - x0, y1 - y0);
-    octx.globalCompositeOperation = "source-over";
-  }
-  tile(ex, "galaxy-blob", {
+  // copier(cv, size): copies the pixels a tile just drew onto cv (a canvas over the viewport, above the page) and lays
+  // the type over them with source-atop. size() is cv's CSS box; ta the type's alpha (it dissolves on the fall).
+  const copier = (cv, size) => {
+    let ctx = null, dirty = false;
+    return (d, rect, ta = 1) => {
+      if (!d) { if (dirty) { ctx.clearRect(0, 0, cv.width, cv.height); dirty = false; } return; }
+      const k = outDpr(), [cw, ch] = size(), W = Math.round(cw * k), H = Math.round(ch * k);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; dirty = false; }
+      ctx ??= cv.getContext("2d");
+      if (dirty) ctx.clearRect(0, 0, W, H); // all of it: nothing from the last frame can stay behind
+      const s = k / d.dpr, top = d.canvas.height - d.y - d.h;
+      ctx.drawImage(d.canvas, d.x, top, d.w, d.h, d.x * s, top * s, d.w * s, d.h * s);
+      dirty = true;
+      if (!typeCv || !rect || ta <= 0.003) return;
+      // The type over the sky, only where the sky was drawn (source-atop keeps the blob's own edge and alpha).
+      // Whole-pixel offset and a 1:1 scale when the ratios match, so the letters stay as sharp as the DOM's.
+      const f = k / typeDpr, ox = Math.round(rect.left * k), oy = Math.round(rect.top * k);
+      let x0 = Math.floor(d.x * s), y0 = Math.floor(top * s), x1 = Math.ceil((d.x + d.w) * s), y1 = Math.ceil((top + d.h) * s);
+      x0 = Math.max(x0, ox); y0 = Math.max(y0, oy); x1 = Math.min(x1, ox + typeCv.width * f); y1 = Math.min(y1, oy + typeCv.height * f);
+      if (x1 <= x0 || y1 <= y0) return;
+      ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = ta;
+      ctx.drawImage(typeCv, (x0 - ox) / f, (y0 - oy) / f, (x1 - x0) / f, (y1 - y0) / f, x0, y0, x1 - x0, y1 - y0);
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+    };
+  };
+  let rect = null;
+  const copy = copier(ov, () => [view.w, view.h]);
+  // Both tiles below run one clock, so handing the frame from one to the other shows the same picture.
+  const t0 = performance.now();
+  const exTile = tile(ex, "galaxy-blob", {
+    start: t0,
     uniforms: () => U,
     box: (r) => { rect = r; return box && { left: r.left + box[0], top: r.top + box[1], right: r.left + box[2], bottom: r.top + box[3] }; },
-    after: copy,
+    after: (d) => copy(d, rect, reduced ? (fall.mode >= 2 ? 0 : 1 - fall.c) : 1), // calm mode: the type fades as the charge
   });
+
+  /* ---- the fall. A long hold: once the blob has swallowed the exhibit, a charge builds (the galaxy pushes in and
+     spills out of the exhibit over the whole screen; let go and it springs back). When it is full you fall: the
+     camera rushes into the galaxy, its light passes, stars streak, and under that full-screen sky the page jumps to
+     the universe, whose camera arrives from far back while the dive crossfades into it on the same canvas.
+     The fall draws on its own viewport-sized tile (the same shader) so it can leave the exhibit's box; until the jump
+     its pixels are copied onto .average-dive above the page, after it the stage shows them itself. */
+  const CHARGE = 1.3, DIVE = 1.05, ARRIVE = 1.7; // s
+  const fall = { gesture: false, mode: 0, c: 0, cs: 0, d: 0, a: 0, wt: 0, auto: false, kb: false, heldAt: 0, jumpAt: 0, V: null, uni: null };
+  // mode: 0 idle, 1 charging, 2 diving (still over the average), 3 jumped (waiting for the universe's first frame), 4 arriving
+  const dive = document.createElement("canvas");
+  dive.className = "average-dive"; dive.setAttribute("aria-hidden", "true");
+  document.body.append(dive);
+  let DU = null, dbox = null, vr = { width: view.w, height: view.h };
+  const dcopy = copier(dive, () => [vr.width, vr.height]);
+  const diveTile = tile(dive, "galaxy-blob", {
+    start: t0,
+    uniforms: () => DU,
+    box: (r) => { vr = r; if (DU) { DU.CSSZ[0] = r.width; DU.CSSZ[1] = r.height; } return dbox; },
+    after: (d) => (fall.mode < 3 ? dcopy(d, { left: geo.left, top: geo.top - view.y }, reduced ? 0 : 1 - sstep(0, 0.3, fall.cs)) : dcopy(null)),
+  });
+  diveTile.pause(true);
+  ex.__fall = fall; // for checks
   const gl = !ex.classList.contains("no-gl");
 
   onFrame((now, dtMs) => {
@@ -385,7 +433,7 @@ function torch(el) {
       tx = geo.w * (0.5 + 0.34 * Math.sin(t * 0.41) + 0.08 * Math.sin(t * 1.13));
       ty = (v0 + v1) / 2 + (v1 - v0) * 0.28 * Math.sin(t * 0.67 + 1.3);
     }
-    const want = held || pinned ? 1 : 0;
+    const want = held || pinned || fall.auto || fall.mode >= 2 ? 1 : 0;
     if (reduced) {
       // Still: the blob sits where the pointer is, a plain reveal, no wobble, no tail, no swell.
       if (inside) { head.x = tx; head.y = ty; }
@@ -430,6 +478,7 @@ function torch(el) {
       STR: [dir[0], dir[1], st], WOB: wob, OPEN: e01, FULL: full,
       GC: [gx, gy], GS: Math.max(geo.w, view.h) * 0.36, ZC: [head.x, head.y], ZOOM: 1 + 0.16 * Math.min(1.15, Math.max(0, e)),
       PAR: [-(head.x - gcx) * 0.06, -(head.y - gcy) * 0.06],
+      FR: NOFR, SPILL: 0, GF: 1, WC: [0, 0], WARP: [0, 0],
     };
     // the scissor: the shape's bounds plus the rim's spill, or everything once it covers the screen
     if (full) box = null;
@@ -443,6 +492,135 @@ function torch(el) {
     const ta = Math.max(0, 1 - e01 * 3);
     tag.style.transform = `translate3d(${(head.x + baseR * 0.7).toFixed(1)}px, ${(head.y + baseR * 0.72).toFixed(1)}px, 0)`;
     if (Math.abs(ta - tagA) > 0.004) { tagA = ta; tag.style.opacity = ta.toFixed(3); }
+  });
+
+  /* ---- the fall, per frame (after the blob's frame, so U is this frame's) */
+  let usingDive = false, diveVis = false, pinA = -1;
+  const showDive = (v) => { if (v !== diveVis) { diveVis = v; dive.style.visibility = v ? "visible" : "hidden"; } };
+  const setPin = (v) => { if (!fall.uni || (v < 1 && Math.abs(v - pinA) < 0.004)) return; pinA = v; fall.uni.pin.style.opacity = v >= 1 ? "" : v.toFixed(3); };
+
+  function commit() {
+    fall.mode = 2; fall.d = 0; fall.gesture = held;
+    lenis.stop(); // no wheel or touch scroll fights the fall; the jump below is forced
+    fall.uni = document.getElementById("universe")?.__arrive ?? null;
+    const at = fall.uni?.at();
+    // where the universe's core will sit when its camera starts in: the dive turns towards it
+    fall.V = at && at[0] > 0 && at[0] < view.w && at[1] > 0 && at[1] < view.h ? [at[0], at[1]] : [view.w / 2, view.h / 2];
+    if (reduced) dive.style.opacity = "0";
+  }
+  function jump(now) {
+    const uni = document.getElementById("universe");
+    if (uni) { lenis.scrollTo(uni.getBoundingClientRect().top + view.y, { immediate: true, force: true }); view.y = lenis.scroll; }
+    fall.mode = 3; fall.jumpAt = now;
+    pinA = -1; setPin(0);
+    if (fall.uni) fall.uni.v = 1;
+    // From here nothing sits above the stage but the universe's own layer (faded out), so the stage shows the dive
+    // itself and the crossfade into the sky happens on one canvas.
+    diveTile.front(); dive.style.opacity = ""; showDive(false);
+  }
+  function finish() {
+    diveTile.pause(true); diveTile.alpha(1); usingDive = false; exTile.pause(false);
+    if (fall.uni) { fall.uni.v = 0; setPin(1); }
+    const kb = fall.kb, uni = fall.uni;
+    Object.assign(fall, { mode: 0, c: 0, cs: 0, d: 0, a: 0, auto: false, kb: false, heldAt: 0, uni: null });
+    // the average is calm again when you scroll back up to it
+    held = false; open.v = 0; open.dv = 0;
+    if (pinned) { pinned = false; allBtn.setAttribute("aria-pressed", "false"); allBtn.classList.remove("go"); allBtn.textContent = "Show all of it"; }
+    setOpen();
+    lenis.start();
+    if (kb) uni?.pin.querySelector(".uni-rail button")?.focus({ preventScroll: true });
+  }
+
+  fallBtn.addEventListener("click", (e) => {
+    if (fall.mode >= 2) return;
+    if (!gl) { const uni = document.getElementById("universe"); if (uni) lenis.scrollTo(uni, { duration: 1.2 }); return; }
+    fall.auto = true; fall.kb = e.detail === 0; // a keyboard press: focus follows to the universe
+    setOpen();
+  });
+
+  onFrame((now, dtMs) => {
+    if (!gl) return;
+    const F = fall;
+    if (!F.mode && !F.cs && !held && !F.auto) return;
+    const dt = Math.min(0.05, Math.max(0.001, dtMs / 1000));
+    if (F.mode <= 1) {
+      // The charge: only once the blob holds the whole exhibit, and only while held (or asked for by the button).
+      const holding = (held || F.auto) && on;
+      if (!holding) F.heldAt = 0; else if (!F.heldAt) F.heldAt = now;
+      const go = holding && now - F.heldAt > (F.auto ? 450 : 650) && (reduced || open.v > 0.85);
+      F.c = go ? Math.min(1, F.c + dt / (F.auto ? 1.0 : CHARGE)) : Math.max(0, F.c - dt / 0.4);
+      if (!holding) F.auto = false;
+      if (F.c >= 1) commit();
+    }
+    // the shown charge eases after the real one, and keeps rising through the dive
+    F.cs = reduced ? F.c : F.cs + ((F.mode >= 2 ? 1 : F.c) - F.cs) * (1 - Math.exp(-dt / 0.11));
+    if (F.mode <= 1) { if (F.c <= 0 && F.cs < 0.002) F.cs = 0; F.mode = F.cs > 0 ? 1 : 0; }
+
+    if (F.mode === 2) { F.d = Math.min(1, F.d + dt / (reduced ? 0.2 : DIVE)); if (reduced) dive.style.opacity = F.d.toFixed(3); }
+    else if (F.mode === 3) {
+      // the universe's sky has drawn a real frame (its program linked, its tile on screen): start the arrival
+      const sky = document.querySelector("#universe .uni-sky");
+      if (drewAt(sky) > F.jumpAt || now - F.jumpAt > 1500) { F.mode = 4; F.a = 0; }
+    } else if (F.mode === 4) F.a = Math.min(1, F.a + dt / (reduced ? 0.35 : ARRIVE));
+
+    // which tile shows the sky: the exhibit's own, or the fall's
+    const want = F.mode >= 2 || (!reduced && F.cs > 0);
+    if (want !== usingDive) {
+      usingDive = want;
+      diveTile.pause(!want);
+      if (want) diveTile.front();
+      exTile.pause(want && !reduced);
+    }
+    if (reduced && F.mode === 2) exTile.pause(false);
+    showDive(usingDive && F.mode < 3);
+
+    if (usingDive) {
+      // The exhibit's uniforms moved into viewport space, then the charge and the dive on top.
+      const ox = geo.left, oy = geo.top - view.y, vw = vr.width, vh = vr.height;
+      const g = reduced ? 0 : sstep(0, 0.45, F.cs);
+      const hx = U.B0[0] + ox, hy = U.B0[1] + oy, wob = U.WOB;
+      const farV = Math.hypot(Math.max(hx, vw - hx), Math.max(hy, vh - hy));
+      const r0 = U.B0[2], r0d = r0 + Math.max(0, farV + 30 + 1.6 * wob - r0) * g;
+      const d = F.d, dz = reduced ? 0 : d;
+      // The charge turns the camera towards the galaxy (on a phone it may sit low or off screen) and aims the push
+      // just off its core; the dive then turns towards where the universe's core will appear.
+      const face = reduced ? 0 : sstep(0, 1, F.cs) * 0.85;
+      const gc = [U.GC[0] + ox, U.GC[1] + oy];
+      const gcv = [gc[0] + (vw * 0.5 - gc[0]) * face, gc[1] + (vh * 0.52 - gc[1]) * face];
+      const aim = [gcv[0] + U.GS * 0.22, gcv[1] - U.GS * 0.08];
+      const zc0 = [hx + (aim[0] - hx) * face, hy + (aim[1] - hy) * face];
+      const turn = sstep(0, 0.7, dz), V = F.V ?? zc0;
+      const zc = [zc0[0] + (V[0] - zc0[0]) * turn, zc0[1] + (V[1] - zc0[1]) * turn];
+      const warpC = reduced ? 0 : 0.3 * F.cs * F.cs;
+      const spd = reduced ? 0 : (0.12 * F.cs + 1.5 * dz * dz) * (F.mode >= 3 ? (F.mode === 4 ? (1 - F.a) * (1 - F.a) : 1) : 1);
+      F.wt += spd * dt;
+      const t = (B) => [B[0] + ox, B[1] + oy, B[2], 0];
+      const full = F.mode >= 2 || r0d - 1.6 * wob > farV + 14 ? 1 : 0;
+      DU = {
+        CSSZ: [vw, vh], B0: [hx, hy, Math.max(1, r0d), 0], B1: t(U.B1), B2: t(U.B2), B3: t(U.B3),
+        STR: U.STR, WOB: wob, OPEN: U.OPEN, FULL: full,
+        GC: gcv, GS: U.GS, ZC: zc,
+        ZOOM: reduced ? U.ZOOM : U.ZOOM * (1 + 0.45 * Math.pow(F.cs, 1.6)) * Math.pow(28, Math.pow(dz, 2.2)),
+        PAR: U.PAR,
+        FR: F.mode >= 2 ? NOFR : [ox, oy, ox + geo.w, oy + geo.h], SPILL: g * (Math.hypot(vw, vh) + 60),
+        GF: 1 - sstep(0.28, 0.72, dz), WC: zc, WARP: [warpC + (1 - warpC) * sstep(0, 0.5, dz), F.wt],
+      };
+      // the scissor: the blob's square cut to the spilling frame, or all of it once it covers the screen
+      if (full) dbox = null;
+      else {
+        const R = (r0d + 1.6 * wob) * (1 + U.STR[2]) + 48, sp = DU.SPILL + 40;
+        dbox = { left: Math.max(hx - R, ox - sp), top: Math.max(hy - R, oy - sp), right: Math.min(hx + R, ox + geo.w + sp), bottom: Math.min(hy + R, oy + geo.h + sp) };
+      }
+      if (F.mode === 4) {
+        // the arrival: the dive crossfades into the universe's sky while its camera comes in, then its own layer
+        const e = 1 - F.a;
+        if (F.uni) F.uni.v = reduced ? 0 : e * e * e;
+        diveTile.alpha(1 - sstep(0, 0.4, F.a));
+        setPin(sstep(reduced ? 0.2 : 0.3, reduced ? 1 : 0.75, F.a));
+      }
+    }
+    if (F.mode === 2 && F.d >= 1) jump(now);
+    else if (F.mode === 4 && F.a >= 1) finish();
   });
 }
 

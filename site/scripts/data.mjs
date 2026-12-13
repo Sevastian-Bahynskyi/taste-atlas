@@ -71,6 +71,9 @@ mkdirSync(shaderOut, { recursive: true });
 const shaders = readdirSync(shaderSrc).filter((f) => f.endsWith(".frag") || f.endsWith(".glsl"));
 for (const f of shaders) copyFileSync(join(shaderSrc, f), join(shaderOut, f));
 
+// What each shader takes as input (generator, filter, transition, type) and the pictures that suit it.
+const inputs = Object.fromEntries(Object.entries(JSON.parse(read("techniques/recipes/inputs.json")).shaders).map(([k, v]) => [k, { kind: v.kind, suits: v.suits ?? [] }]));
+
 const ways = elements.reduce((n, e) => n + e.ways.length, 0);
 const stats = {
   elements: elements.length, ways, stars: elements.reduce((n, e) => n + e.ways.filter((w) => w.star).length, 0),
@@ -79,6 +82,6 @@ const stats = {
 };
 
 mkdirSync(join(root, "src/data"), { recursive: true });
-writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, elements, styles, refs, effects }, null, 1));
+writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, elements, styles, refs, effects, inputs }, null, 1));
 console.log("atlas.json:", JSON.stringify(stats));
 if (!existsSync(join(root, "src/shaders/_common.glsl"))) throw new Error("missing _common.glsl");

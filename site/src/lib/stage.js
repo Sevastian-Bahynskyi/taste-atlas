@@ -17,12 +17,19 @@ const programs = new Map();
 const tiles = new Set();
 const pointer = { x: -1, y: -1, at: -1e9 };
 
+// Variants: a recipe under another key with its source patched (a section's own tuning; the atlas file is untouched).
+const variants = new Map();
+/** Register key as recipe base with patch(body) applied to its source. Returns key. */
+export function variant(key, base, patch) { variants.set(key, { base, patch }); return key; }
+
 function source(name) {
-  const body = recipes[`../shaders/${name}.frag`] ?? siteShaders[`../shaders-site/${name}.frag`];
+  const v = variants.get(name);
+  const raw = (n) => recipes[`../shaders/${n}.frag`] ?? siteShaders[`../shaders-site/${n}.frag`];
+  const body = v ? (raw(v.base) && v.patch(raw(v.base))) : raw(name);
   if (!body) throw new Error(`no recipe ${name}`);
   const head = common.replace("out vec4 O;", "out vec4 O;\nuniform vec2 OFF;\nuniform float GREY;\nuniform float GCON;");
   // heat-number reuses aura.frag's colour function; bring it in without its main().
-  const dep = name !== "aura" && /auraColor/.test(body) ? recipes["../shaders/aura.frag"].replace("void main() {", "vec3 auraColor() {").replace("O = vec4(col, 1.0);\n}", "return col;\n}") : "";
+  const dep = (v?.base ?? name) !== "aura" && /auraColor/.test(body) ? recipes["../shaders/aura.frag"].replace("void main() {", "vec3 auraColor() {").replace("O = vec4(col, 1.0);\n}", "return col;\n}") : "";
   // A shared epilogue greys and contrasts the result when a tile asks for it (GREY 0 = untouched). This does in the
   // shader what a full-screen backdrop-filter used to do over the canvas, so the compositor never has to.
   const own = body.replace(/void\s+main\s*\(\s*\)/, "void ta_main()");
@@ -54,7 +61,7 @@ function ready(entry) {
     throw new Error(`${entry.name}: ${log}`);
   }
   const u = {};
-  for (const k of ["R", "T", "M", "K", "TX", "C0", "C1", "C2", "C3", "C4", "SHAPE", "OFF", "GREY", "GCON"]) u[k] = gl.getUniformLocation(entry.p, k);
+  for (const k of ["R", "T", "M", "K", "TX", "TX2", "C0", "C1", "C2", "C3", "C4", "SHAPE", "OFF", "GREY", "GCON"]) u[k] = gl.getUniformLocation(entry.p, k);
   entry.u = u;
   return true;
 }
@@ -105,6 +112,9 @@ const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserve
   for (const e of es) { const t = e.target.__tile; if (t) t.visible = e.isIntersecting; }
 }, { rootMargin: "100px" }) : null;
 
+/** When the tile on el last drew real pixels (its program linked), in ticker ms; 0 if never. */
+export function drewAt(el) { return el?.__tile?.drewAt ?? 0; }
+
 /** The canvas's pixel ratio (capped; see resize). Textures drawn at this scale sample 1:1. */
 export function pixelRatio() { init(); return dpr; }
 
@@ -116,6 +126,7 @@ export function render(now = performance.now()) {
   // Slow tiles (opts.fps) redraw only when due: if every tile on screen is slow, none is due, none moved (scroll),
   // none changed and the pointer is not leaning on one, the whole frame is skipped and the canvas keeps its pixels.
   let any = false, need = false;
+  for (const l of layers) if (l.on) { any = true; need = true; }
   for (const t of tiles) {
     const on = !!(t.visible && !t.paused && t.alpha !== 0);
     if (on !== !!t.wasOn) { t.wasOn = on; need = true; }
@@ -132,6 +143,7 @@ export function render(now = performance.now()) {
   drewLast = any;
   // An empty canvas still costs a full-viewport layer to composite; hide it while nothing draws.
   if (any !== shown) { shown = any; canvas.style.visibility = any ? "" : "hidden"; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.scissor(0, 0, canvas.width, canvas.height);
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
@@ -154,6 +166,7 @@ export function render(now = performance.now()) {
     const box = t.box ? t.box(r) : null;
     if (box) narrow(box);
     if (sw <= 0 || sh <= 0) { t.after?.(null); continue; }
+    if (t.draw) { drawOwn(t, now, x, y, w, h, sx, sy, sw, sh); continue; }
     let prog;
     try { prog = program(t.name); if (!ready(prog)) { t.after?.(null); continue; } } catch (err) { console.warn(err.message); tiles.delete(t); continue; }
     gl.useProgram(prog.p);
@@ -193,6 +206,7 @@ export function render(now = performance.now()) {
     const fade = t.alpha != null && t.alpha < 1;
     if (fade) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, t.alpha); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    t.drewAt = now;
     if (fade) gl.disable(gl.BLEND);
     if (scaled) {
       gl.enable(gl.SCISSOR_TEST);
@@ -204,7 +218,103 @@ export function render(now = performance.now()) {
     // The pixels just drawn, as a GL-space rect (bottom-left origin, device px), while the buffer is still current.
     t.after?.({ canvas, x: ix, y: iy, w: iw, h: ih, dpr });
   }
+  for (const l of layers) {
+    if (!l.on) continue;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.scissor(0, 0, canvas.width, canvas.height);
+    try { l.draw(gl, { canvas, dpr, now }); } catch (err) { console.warn(err.message); l.on = false; }
+    // Hand the state back the way the tiles expect it.
+    gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND); gl.enable(gl.SCISSOR_TEST); gl.activeTexture(gl.TEXTURE0);
+  }
 }
+
+/* ---------- layers: a section that draws its own geometry on the shared canvas (the lenses ribbon) */
+const layers = new Set();
+/**
+ * Draw on the shared canvas every frame after the tiles, while handle.on is true: draw(gl, { canvas, dpr, now }).
+ * The callback may use offscreen targets (target()) and drawRecipe(); it must leave its own VAO/program choices to
+ * itself (the stage resets the shared state afterwards). Returns { on, dispose() }.
+ */
+export function layer(draw) {
+  if (!init()) return { on: false, dispose() {}, gl: null };
+  const l = { draw, on: false, gl, dispose() { layers.delete(l); } };
+  layers.add(l);
+  return l;
+}
+/** An offscreen RGBA8 render target w x h (reused and resized when t is given). { fbo, tex, w, h } */
+export function target(w, h, t = null) {
+  if (!init()) return null;
+  if (!t) {
+    t = { fbo: gl.createFramebuffer(), tex: gl.createTexture(), w: 0, h: 0 };
+    gl.bindTexture(gl.TEXTURE_2D, t.tex);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  }
+  if (t.w !== w || t.h !== h) {
+    gl.bindTexture(gl.TEXTURE_2D, t.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t.tex, 0);
+    gl.clearColor(0.06, 0.06, 0.065, 1); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    t.w = w; t.h = h;
+  }
+  return t;
+}
+/**
+ * Render a recipe into a rect of an offscreen target (device px, bottom-left origin). False until its program links.
+ * o: { time, k, m: [x, y], tex, tex2, uniforms }
+ */
+export function drawRecipe(name, tgt, x, y, w, h, o = {}) {
+  if (!init()) return false;
+  let prog;
+  try { prog = program(name); if (!ready(prog)) return false; } catch (err) { console.warn(err.message); return false; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, tgt.fbo);
+  gl.bindVertexArray(null);
+  gl.disable(gl.BLEND); gl.enable(gl.SCISSOR_TEST);
+  gl.viewport(x, y, w, h); gl.scissor(x, y, w, h);
+  gl.useProgram(prog.p);
+  const u = prog.u, time = o.time ?? 0;
+  gl.uniform2f(u.R, w, h); gl.uniform2f(u.OFF, x, y);
+  gl.uniform1f(u.T, time); gl.uniform1f(u.K, o.k ?? Math.min(1, time / 2));
+  gl.uniform2f(u.M, o.m ? o.m[0] : 0.5, o.m ? o.m[1] : 0.5);
+  gl.uniform1f(u.GREY, 0); gl.uniform1f(u.GCON, 1);
+  const extra = o.uniforms;
+  if (extra) for (const k in extra) {
+    const v = extra[k], loc = k in u ? u[k] : (u[k] = gl.getUniformLocation(prog.p, k));
+    if (loc == null) continue;
+    if (typeof v === "number") gl.uniform1f(loc, v);
+    else if (v.length === 2) gl.uniform2fv(loc, v);
+    else if (v.length === 3) gl.uniform3fv(loc, v);
+    else if (v.length === 4) gl.uniform4fv(loc, v);
+  }
+  if (o.tex2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.tex2); gl.uniform1i(u.TX2, 1); }
+  gl.activeTexture(gl.TEXTURE0);
+  if (o.tex) { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.uniform1i(u.TX, 0); }
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return true;
+}
+
+/* A tile that draws itself (opts.draw) instead of running one recipe over its box: the gradient band bakes palettes
+   into textures and draws posed quads. It gets the context with the viewport on its box and the scissor on the visible
+   part, and must leave framebuffer null; the stage puts back everything else it relies on afterwards. */
+function drawOwn(t, now, x, y, w, h, sx, sy, sw, sh) {
+  const ix = Math.max(0, Math.floor(sx)), iy = Math.max(0, Math.floor(sy));
+  const iw = Math.min(canvas.width, Math.ceil(sx + sw)) - ix, ih = Math.min(canvas.height, Math.ceil(sy + sh)) - iy;
+  if (iw <= 0 || ih <= 0) return;
+  gl.viewport(x, y, w, h); gl.scissor(ix, iy, iw, ih);
+  try { t.draw(gl, { now, x, y, w, h, dpr, scissor: [ix, iy, iw, ih] }); t.drewAt = now; } catch (err) { console.warn(err.message); tiles.delete(t); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindVertexArray(null); gl.activeTexture(gl.TEXTURE0);
+  gl.disable(gl.BLEND); gl.enable(gl.SCISSOR_TEST);
+}
+
+/** A recipe's program for a self-drawing tile, once linked (null until then): { p, u }, u caching uniform locations. */
+export function recipe(name) {
+  if (!init()) return null;
+  const e = program(name);
+  try { return ready(e) ? e : null; } catch (err) { console.warn(err.message); return null; }
+}
+/** Look up (once per program) and cache a uniform location on a recipe entry. */
+export function uniform(entry, k) { return k in entry.u ? entry.u[k] : (entry.u[k] = gl.getUniformLocation(entry.p, k)); }
 
 /** The offscreen target of a scaled tile, (re)sized to w x h. */
 function offscreen(t, w, h) {
@@ -234,7 +344,9 @@ function offscreen(t, w, h) {
  *         box(rect): a viewport box in CSS px to narrow the scissor to this frame (null for all of it),
  *         fps: redraw at most this often while nothing moves (slow tiles: gradients); scroll, pointer and changes still draw,
  *         after(drawn): called right after the tile draws with { canvas, x, y, w, h, dpr } (GL space, device px), or
- *           with null when it drew nothing; lets a tile copy its pixels onto a canvas that sits above the DOM }
+ *           with null when it drew nothing; lets a tile copy its pixels onto a canvas that sits above the DOM,
+ *         draw(gl, { now, x, y, w, h, dpr, scissor }): the tile draws itself instead of running the recipe (see drawOwn);
+ *           with fps it redraws only when due or touched, so call touch() from inside draw to keep animating }
  */
 export function tile(el, name, opts = {}) {
   if (!init()) { el.classList.add("no-gl"); return { set() {}, dispose() {}, restart() {}, setTexture() {}, pause() {}, alpha() {}, front() {}, scale() {}, touch() {} }; }

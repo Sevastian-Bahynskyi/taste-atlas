@@ -1,75 +1,74 @@
-/* The lenses: a sticky full-bleed stage runs the lit recipe; the index of names scrolls over it. */
+/* The lenses: a tall pin holds a sticky full-screen stage; the ribbon itself is drawn on the page canvas behind it. */
 #shaders { position: relative; }
-.shaders-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; pointer-events: none; }
-.shaders-tile { position: absolute; inset: 2px 0 0; } /* 2px in: the GL scissor rounds outward, the black edge must cover the first row */
-/* Keep the names readable over bright worlds: dark on the list side and under the readout, open in between. */
-.shaders-scrim {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--k) 70%, transparent) 0, color-mix(in srgb, var(--k) 38%, transparent) 46%, color-mix(in srgb, var(--k) 8%, transparent) 72%, color-mix(in srgb, var(--k) 40%, transparent) 100%),
-    linear-gradient(180deg, color-mix(in srgb, var(--k) 70%, transparent) 0, transparent 22%, transparent 70%, color-mix(in srgb, var(--k) 75%, transparent) 100%);
-}
-.shaders-edge { position: absolute; inset: 0 0 auto; height: 100%; background: linear-gradient(180deg, var(--k) 0, var(--k) 18%, color-mix(in srgb, var(--k) 60%, transparent) 55%, transparent 100%); }
-.shaders-count {
-  position: absolute; right: var(--gutter); top: 96px; display: flex; align-items: baseline; gap: 10px; overflow: hidden; padding-top: 8px;
-}
-.shaders-count-n { display: block; font: 900 clamp(88px, 10vw, 180px)/.82 var(--display); font-variation-settings: "wdth" 62, "wght" 900; font-variant-numeric: tabular-nums; color: var(--b); }
-.shaders-count span { font: 500 14px/1 var(--mono); letter-spacing: .08em; color: var(--b2); }
-.shaders-hud { position: absolute; right: var(--gutter); bottom: 48px; width: min(380px, 30vw); text-shadow: 0 1px 16px color-mix(in srgb, var(--k) 80%, transparent); }
-.shaders-hud p { margin: 0; }
-.shaders-hud-name { font: 800 28px/1 var(--display); font-variation-settings: "wdth" 100, "wght" 800; text-transform: uppercase; color: var(--b); }
-.shaders-hud-line { margin-top: 14px !important; display: grid; gap: 6px; font: 400 14px/1.5 var(--mono); color: var(--b); }
-.shaders-hud-line span:first-child { color: var(--b); }
-.shaders-hud-line span:last-child { color: var(--b2); }
-.shaders-hud-file { margin-top: 16px !important; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--b) 24%, transparent); font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--b2); }
+.lenses-pin { position: relative; height: 500vh; }
+.lenses-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.lenses-hit { position: absolute; inset: 0; touch-action: pan-y; }
+.lenses-scrim-t { position: absolute; inset: 0 0 auto; height: 40vh; pointer-events: none; background: linear-gradient(var(--k) 0, color-mix(in srgb, var(--k) 88%, transparent) 45%, transparent); }
+/* wide screens: the title block keeps a dark field of its own at the left */
+@media (min-width: 1001px) { .lenses-scrim-t { background: radial-gradient(60% 120% at 0 0, color-mix(in srgb, var(--k) 92%, transparent) 30%, transparent 70%), linear-gradient(var(--k) 0, color-mix(in srgb, var(--k) 70%, transparent) 40%, transparent); } }
+.lenses-scrim-b { position: absolute; inset: auto 0 0; height: 30vh; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--k) 92%, transparent)); }
 
-.shaders-body { position: relative; margin-top: -100vh; padding: var(--s10) 0 var(--s8); }
-.shaders-head { max-width: 62%; padding-bottom: var(--s8); }
-.shaders-title { margin: 0; font-size: clamp(64px, 8.4vw, 150px); font-variation-settings: "wdth" 72, "wght" 860; }
-.shaders-lede { max-width: 44ch; margin: var(--s5) 0 0; font: 400 15px/1.6 var(--mono); color: var(--b); }
+.lenses-head { position: absolute; left: 0; top: 88px; max-width: min(640px, 60vw); pointer-events: none; }
+.lenses-title { margin: 0; font-size: clamp(48px, 6.4vw, 112px); font-variation-settings: "wdth" 72, "wght" 860; text-shadow: 0 0 40px color-mix(in srgb, var(--k) 70%, transparent); }
+.lenses-lede { max-width: 42ch; margin: var(--s4) 0 0; font: 400 13px/1.55 var(--mono); color: var(--b2); text-shadow: 0 0 18px var(--k); }
+.lenses-count { position: absolute; right: var(--gutter); top: 96px; margin: 0; text-align: right; pointer-events: none; }
+.lenses-count b { display: block; font: 800 clamp(32px, 3.6vw, 56px)/.9 var(--display); font-variation-settings: "wdth" 72, "wght" 800; font-variant-numeric: tabular-nums; color: var(--b); }
+.lenses-count span { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
 
-.shaders-list { max-width: 68%; }
-.shaders-fam + .shaders-fam { margin-top: var(--s7); }
-.shaders-fam-h {
-  display: flex; gap: 10px; align-items: baseline; margin: 0 0 var(--s3); padding-left: 56px;
-  font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--b2);
-}
-.shaders-fam-h span { color: var(--dim); }
-.shaders-fam ol { margin: 0; padding: 0; list-style: none; }
-.shaders-row {
-  position: relative; display: flex; align-items: flex-start; gap: 0; width: 100%; margin: 0; padding: 0 0 0 56px; border: 0; background: none;
-  text-align: left; cursor: pointer; color: var(--b);
-}
-.shaders-row:focus-visible { outline-offset: -2px; }
-.shaders-row-n {
-  position: absolute; left: 0; top: .9em; font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--dim);
-  transition: color .2s;
-}
-.shaders-row-t {
-  position: relative; display: inline-block; white-space: nowrap;
-  font: 800 clamp(44px, 6vw, 108px)/.94 var(--display); font-variation-settings: "wdth" 62, "wght" 800; text-transform: uppercase; letter-spacing: -.01em;
-  opacity: .34; transform-origin: 0 50%;
-  transition: opacity .25s, color .2s, font-variation-settings .4s cubic-bezier(.2, .8, .2, 1), transform .4s cubic-bezier(.2, .8, .2, 1);
-  text-shadow: 0 2px 30px color-mix(in srgb, var(--k) 50%, transparent);
-}
-.shaders-row:hover .shaders-row-t { opacity: .7; }
-.shaders-row.is-on .shaders-row-t { opacity: 1; color: var(--pop); font-variation-settings: "wdth" 96, "wght" 860; transform: translateX(12px); }
-.shaders-row.is-on .shaders-row-n { color: var(--pop); }
-.shaders-foot { margin: var(--s8) 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.lenses-focus { position: absolute; left: var(--gutter); bottom: clamp(20px, 4vh, 44px); max-width: min(520px, calc(100vw - 2 * var(--gutter))); pointer-events: none; text-shadow: 0 1px 16px color-mix(in srgb, var(--k) 80%, transparent); }
+.lenses-focus p { margin: 0; }
+.lenses-f-name { font: 800 clamp(24px, 2.6vw, 38px)/1 var(--display); font-variation-settings: "wdth" 80, "wght" 800; text-transform: uppercase; color: var(--b); }
+.lenses-f-line { margin-top: 8px !important; font: 400 13px/1.45 var(--mono); color: var(--b2); }
+.lenses-f-on { margin-top: 6px !important; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pop); }
+.lenses-credit { position: absolute; right: var(--gutter); bottom: clamp(20px, 4vh, 44px); margin: 0; max-width: 30ch; text-align: right; pointer-events: none; font: 500 10px/1.4 var(--mono); letter-spacing: .06em; color: var(--dim); }
 
-@media (max-width: 1100px) {
-  .shaders-head, .shaders-list { max-width: none; }
-  .shaders-hud { display: none; }
+/* look: one lens fills the stage */
+.lenses-head, .lenses-count, .lenses-focus, .lenses-credit, .lenses-scrim-t, .lenses-scrim-b { transition: opacity .2s; }
+#shaders.is-looking :is(.lenses-head, .lenses-count, .lenses-focus, .lenses-credit, .lenses-scrim-t, .lenses-scrim-b) { opacity: 0; }
+.lenses-look { position: absolute; inset: 0; z-index: 2; opacity: 0; visibility: hidden; transition: opacity .22s, visibility 0s .22s; }
+#shaders.is-looking .lenses-look { opacity: 1; visibility: visible; transition: opacity .22s; }
+.lenses-look::before { content: ""; position: absolute; inset: auto 20px 20px; height: 46%; border-radius: 0 0 16px 16px; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--k) 86%, transparent) 80%); }
+.lenses-look > * { z-index: 1; }
+.lenses-x {
+  position: absolute; right: calc(var(--gutter) + 8px); top: 84px; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--k) 72%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--b); transition: transform .16s, background-color .16s;
 }
-/* phone: names wrap and size to the width (the lit one widens and shifts, so leave it room), the number column
-   narrows, and the big counter drops to the foot of the stage as a hairline outline behind the list, so it never covers a name */
-@media (max-width: 700px) {
-  .shaders-fam-h { padding-left: 36px; }
-  .shaders-row { padding-left: 36px; }
-  .shaders-row-n { top: .75em; }
-  .shaders-row-t { max-width: calc(100% - 14px); white-space: normal; text-wrap: balance; font-size: clamp(30px, 9.6vw, 44px); line-height: .96; }
-  .shaders-row.is-on .shaders-row-t { transform: translateX(8px); }
-  .shaders-count { top: auto; bottom: 24px; }
-  .shaders-count-n { font-size: 96px; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--b) 30%, transparent); }
-  .shaders-count span { opacity: .5; }
+.lenses-x:active, .lenses-nav button:active, .lenses-chip:active { transform: scale(.96); }
+.lenses-l-meta { position: absolute; left: calc(var(--gutter) + 12px); bottom: 92px; max-width: min(620px, calc(100vw - 2 * var(--gutter) - 24px)); text-shadow: 0 2px 24px color-mix(in srgb, var(--k) 70%, transparent); }
+.lenses-l-meta p { margin: 0; }
+.lenses-l-on { margin-bottom: 10px !important; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pop); }
+.lenses-l-name { margin: 0; font-size: clamp(40px, 5.6vw, 88px); font-variation-settings: "wdth" 72, "wght" 820; }
+.lenses-l-line { margin-top: 10px !important; max-width: 48ch; font: 400 13px/1.5 var(--mono); color: var(--b); }
+.lenses-l-bar { position: absolute; left: calc(var(--gutter) + 12px); right: calc(var(--gutter) + 12px); bottom: 36px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lenses-chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.lenses-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 6px; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--b2); white-space: nowrap; transition: transform .16s, background-color .16s, color .16s;
 }
+.lenses-chip:not(:has(img)) { padding-left: 12px; }
+.lenses-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.lenses-chip[aria-pressed="true"] { background: var(--b); color: var(--k); border-color: var(--b); }
+.lenses-nav { display: flex; gap: 6px; flex: none; }
+.lenses-nav button { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 16px; color: var(--b); transition: transform .16s; }
+
+@media (max-width: 640px) {
+  .lenses-head { top: 76px; max-width: none; right: 96px; }
+  .lenses-title { font-size: 44px; }
+  .lenses-lede { display: none; }
+  .lenses-count { top: 80px; }
+  .lenses-count b { font-size: 28px; }
+  .lenses-credit { display: none; }
+  .lenses-focus { bottom: 18px; }
+  .lenses-f-line { font-size: 12px; }
+  .lenses-look::before { inset: auto 0 0; border-radius: 0; height: 52%; }
+  .lenses-l-meta { left: var(--gutter); bottom: 84px; }
+  .lenses-l-name { font-size: 40px; }
+  .lenses-l-line { font-size: 12px; }
+  .lenses-l-bar { left: 0; right: 0; bottom: calc(20px + env(safe-area-inset-bottom)); padding: 0 var(--gutter); }
+  .lenses-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lenses-chips::-webkit-scrollbar { display: none; }
+  .lenses-x { right: var(--gutter); top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .lenses-look, .lenses-look * { transition: none !important; } }

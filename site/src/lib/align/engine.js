@@ -11,6 +11,8 @@
 //
 // Site rules: the page owns the wheel (only a sideways trackpad swipe reaches a layout), touch keeps vertical page
 // scroll (every layout is dragged sideways on touch), and nothing runs until the stage is on screen.
+// drive(x) hands a layout the page scroll (in cards): a gliding layout adds it to its own glide (show({ idle }) sets how
+// much of that glide it keeps), a stepping layout springs one card on each time x passes a whole card.
 import {
   WebGLRenderer, Scene, Group, PerspectiveCamera, OrthographicCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture,
   WebGLRenderTarget, Vector2, Vector4, Color, LinearSRGBColorSpace, LinearMipmapLinearFilter, LinearFilter, DoubleSide,
@@ -26,6 +28,7 @@ export const sgn = (v) => (v < 0 ? -1 : 1);
 // A card's picture follows the card, not the frame: round (never floor) the slot it shows.
 export const slotId = (pos, u, offset = 0) => Math.round(pos - u - offset);
 export const edgeFade = (r, m, k = 1.4) => clamp((m / 2 - Math.abs(r)) * k); // fade over the last slot before a wrap
+const UP = [0, 1, 0];
 const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const VERT = `
@@ -43,7 +46,7 @@ void main(){
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
 }`;
 const FRAG = `
-uniform sampler2D uTex; uniform vec2 uSize; uniform vec4 uCrop;
+uniform sampler2D uTex; uniform vec2 uSize; uniform vec4 uCrop; uniform bool uReflection;
 uniform float uRad, uO, uB, uBlur, uMb, uEdge, uFrom, uFlare, uPre, uBack, uShadow;
 varying vec2 vUv; varying float vG;
 void main(){
@@ -55,6 +58,7 @@ void main(){
   }
   float d = length(max(abs(q) - hs + rr, 0.)) - rr, aa = max(fwidth(d), 1e-4);
   float mask = 1. - smoothstep(-aa, aa, d);
+  if (uReflection) mask *= 1. - smoothstep(0., .45, vUv.y);
   float x = vUv.x;
   if (uEdge < .999) { float de = (x - uEdge) * uSize.x, ae = max(fwidth(de), 1e-4); mask *= 1. - smoothstep(-ae, ae, de); }
   if (uFrom > .001) { float df = (uFrom - x) * uSize.x, af = max(fwidth(df), 1e-4); mask *= 1. - smoothstep(-af, af, df); }
@@ -123,6 +127,7 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
   renderer.outputColorSpace = LinearSRGBColorSpace;
   renderer.autoClear = false;
   renderer.setClearColor(raw(ground), 1);
+  let hazeC = haze; // the glass mist colour new layouts take (tone() changes both for the next show)
   let W = 0, H = 0, dpr = 1;
   const size = () => {
     const r = host.getBoundingClientRect();
@@ -172,14 +177,15 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
     const scene = new Scene(), world = new Group(); scene.add(world);
     if (P.pose) world.rotation.set((P.pose.rx || 0) * D2R, (P.pose.ry || 0) * D2R, (P.pose.rz || 0) * D2R);
     const asp = P.aspect || 0.8;
-    const picOrder = P.pics || [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    // a preset's own picture order was written for the twelve posters; any other deck runs in its own order
+    const picOrder = P.pics && P.pics.length === pics ? P.pics : Array.from({ length: pics }, (_, i) => i);
     const geo = new PlaneGeometry(1, 1, P.segs || 40, 1);
     const pool = [], shadows = [], mats = [];
     const mkMat = (shadow) => {
       const m = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: DoubleSide,
         uniforms: { uTex: { value: null }, uSize: { value: new Vector2(1, 1) }, uCrop: { value: new Vector4(0, 0, 1, 1) }, uRad: { value: P.radius ?? 0.05 },
           uO: { value: 1 }, uB: { value: 1 }, uBlur: { value: 0 }, uMb: { value: 0 }, uBend: { value: 0 }, uEdge: { value: 1 }, uFrom: { value: 0 }, uFlare: { value: 0 }, uFw: { value: 0.3 }, uPre: { value: 0 },
-          uBack: { value: P.back ?? 0.92 }, uShadow: { value: shadow ? P.shadow : 0 } } });
+          uReflection: { value: false }, uBack: { value: P.back ?? 0.92 }, uShadow: { value: shadow ? P.shadow : 0 } } });
       mats.push(m); return m;
     };
     const ensure = (n) => {
@@ -198,7 +204,7 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
     const postMat = new ShaderMaterial({ vertexShader: POST_V, fragmentShader: POST_F, depthTest: false, depthWrite: false, transparent: true,
       uniforms: { uTex: { value: rt.texture }, uEdges: { value: new Vector4(G.l || 0, G.r || 0, G.t || 0, G.b || 0) }, uW: { value: G.w ?? 0.25 }, uRefr: { value: G.refr ?? 0.7 },
         uBulge: { value: G.bulge ?? 0.4 }, uDisp: { value: G.disp ?? 0.7 }, uSoft: { value: G.soft ?? 0.4 }, uHaze: { value: G.haze ?? 0.55 }, uHl: { value: G.hl ?? 0.3 },
-        uAsp: { value: 1 }, uAlpha: { value: 1 }, uHazeC: { value: raw(haze) } } });
+        uAsp: { value: 1 }, uAlpha: { value: 1 }, uHazeC: { value: raw(hazeC) } } });
     const postScene = new Scene(); postScene.add(new Mesh(postGeo, postMat));
     const postCam = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
@@ -206,16 +212,20 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
     const E = { u: 0, t: 0, v: 0, n: picOrder.length, cardH: P.cardH, w: P.cardH * asp, h: P.cardH, asp: 1, vx: 1, vy: 1, D: 3, m: 0, ppu: 100 };
     const resize = () => {
       const a = W / H, visH = 2 * Math.max(1, (P.minAsp || 1.1) / a);
-      camera.aspect = a; camera.updateProjectionMatrix();
+      camera.aspect = a; if (P.fovAt) camera.fov = P.fovAt(a); camera.updateProjectionMatrix();
       E.asp = a; E.vy = visH / 2; E.vx = (visH * a) / 2; E.D = E.vy / Math.tan((camera.fov * D2R) / 2); E.ppu = H / visH;
       rt.setSize(Math.round(W * dpr), Math.round(H * dpr)); postMat.uniforms.uAsp.value = a;
+      E.w = P.cardH * asp; E.h = P.cardH;
       Object.assign(E, P.fill ? P.fill(E) : {});
       E.m = P.count(E); ensure(E.m);
     };
 
     // ---- motion: one u (cards scrolled) for every input
     const M = P.motion || { kind: "flow", speed: 0.5 };
-    const speed = reduced ? 0 : M.speed || 0;
+    const speed0 = reduced ? 0 : M.speed || 0;
+    let speed = speed0;
+    // the page scroll (cards): X as given, xs as followed, x0 where it stood when this layout arrived
+    let X = null, x0 = 0, xs = 0, sBase = 0, xStep = 0;
     let u = P.u0 || 0, vel = M.kind === "flow" ? speed : 0, drag = null, mode = "idle", holdT = (M.hold ?? 1.2) * 0.5, tw = null, spring = 0, wheelAcc = 0;
     const pitchPx = () => (P.pitch ? P.pitch(E) : E.w * 1.1) * E.ppu * (M.dragScale || 1);
     const now = () => performance.now();
@@ -253,7 +263,7 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
       if (mode === "drag") { /* u set by the pointer */ }
       else if (mode === "spring") { const w = 8.5, acc = (spring - u) * w * w - 2 * w * vel; vel += acc * dt; u += vel * dt; if (Math.abs(spring - u) < 2e-4 && Math.abs(vel) < 2e-3) { u = spring; vel = 0; mode = "idle"; holdT = -1.2; } }
       else if (mode === "tween") { const k = clamp((t - tw.t0) / tw.dur); u = tw.from + (tw.to - tw.from) * (M.ease || easeIO)(k); if (k >= 1) { mode = "idle"; holdT = 0; tw = null; } }
-      else if (!reduced) { holdT += dt; if (holdT > (M.hold ?? 1.2)) { tw = { from: u, to: Math.round(u) + 1, t0: t, dur: M.move ?? 0.9 }; mode = "tween"; } }
+      else if (!reduced && X === null) { holdT += dt; if (holdT > (M.hold ?? 1.2)) { tw = { from: u, to: Math.round(u) + 1, t0: t, dur: M.move ?? 0.9 }; mode = "tween"; } }
       if (mode !== "drag" && mode !== "spring") vel = dt > 0 ? (u - prev) / dt : 0;
       if (mode === "drag") vel = drag.v;
     };
@@ -262,22 +272,33 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
     };
 
     const tmp = {};
-    let overlay = null;
-    if (P.labels) { overlay = document.createElement("div"); overlay.className = "align-labels"; overlay.innerHTML = P.labels; host.append(overlay); }
+    let overlay = null, capEl = null, capS = null;
+    if (P.labels || P.caption) { overlay = document.createElement("div"); overlay.className = "align-labels"; overlay.innerHTML = P.labels || ""; host.append(overlay); }
+    // a live caption (caption(E) -> text), set only when it changes: the Sphere index names the plate facing you
+    if (P.caption) { capEl = document.createElement("span"); capEl.className = "lab cap"; overlay.append(capEl); }
     P.setup?.(E);
     let sized = false;
 
+    function drive(x) {
+      if (reduced) return;
+      if (X === null) { x0 = xs = x; sBase = spring = mode === "spring" ? spring : Math.round(u); xStep = 0; }
+      X = x;
+      if (M.kind === "step") { const k = Math.round(X - x0); if (k !== xStep) { xStep = k; spring = sBase + k; mode = "spring"; tw = null; } }
+    }
     function draw(t, dt, alpha) {
       if (!sized) { resize(); sized = true; }
       (M.kind === "step" ? stepMotion : flowMotion)(t, dt);
-      E.u = u; E.t = t; E.v = vel; E.dt = dt;
+      let xv = 0;
+      if (X !== null && M.kind !== "step") { const prev = xs; xs = damp(xs, X, 16, dt); xv = dt > 0 ? (xs - prev) / dt : 0; }
+      E.u = u + (M.kind === "step" ? 0 : xs - x0); E.t = t; E.v = vel + xv; E.dt = dt;
       const cam = P.camera ? P.camera(E) : null;
-      if (cam) { camera.position.set(...cam.eye); camera.lookAt(...cam.target); } else { camera.position.set(0, 0, E.D); camera.lookAt(0, 0, 0); }
+      if (cam) { camera.position.set(...cam.eye); camera.up.set(...(cam.up || UP)); camera.lookAt(...cam.target); } else { camera.position.set(0, 0, E.D); camera.lookAt(0, 0, 0); }
       P.frame?.(E);
+      if (capEl) { const s = P.caption(E); if (s !== capS) capEl.textContent = capS = s; }
       for (let i = 0; i < pool.length; i++) {
         const mesh = pool[i], U = mesh.material.uniforms;
         if (i >= E.m) { mesh.visible = false; if (shadows[i]) shadows[i].visible = false; continue; }
-        Object.assign(tmp, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, b: 1, blur: 0, bend: 0, w: E.w, h: E.h, img: i, mb: 0, order: 0, eu: 1, from: 0, flare: 0, pre: 0, rot: null, shadow: 1 });
+        Object.assign(tmp, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, b: 1, reflection: false, blur: 0, bend: 0, w: E.w, h: E.h, img: i, mb: 0, order: 0, eu: 1, from: 0, flare: 0, pre: 0, rot: null, shadow: 1 });
         const L = P.layout(i, E, tmp) || tmp;
         mesh.visible = L.o > 0.002;
         const solid = P.depth !== false && L.o > 0.995;
@@ -286,7 +307,7 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
         mesh.position.set(L.x, L.y, L.z); mesh.rotation.set(L.rx, L.ry, L.rz, L.rot || "YXZ"); mesh.scale.set(L.s, L.s, L.s); mesh.renderOrder = L.order;
         const k = picOrder[((L.img % picOrder.length) + picOrder.length) % picOrder.length] % pics;
         U.uTex.value = tex(k, asp); U.uSize.value.set(L.w, L.h); U.uO.value = L.o; U.uB.value = L.b; U.uBlur.value = L.blur; U.uBend.value = L.bend; U.uMb.value = L.mb;
-        U.uEdge.value = L.eu; U.uFrom.value = L.from; U.uFlare.value = L.flare; U.uPre.value = L.pre;
+        U.uEdge.value = L.eu; U.uFrom.value = L.from; U.uFlare.value = L.flare; U.uPre.value = L.pre; U.uReflection.value = L.reflection;
         const ca = L.w / L.h; if (Math.abs(ca - asp) < 1e-3) U.uCrop.value.set(0, 0, 1, 1); else if (ca > asp) { const sy = asp / ca; U.uCrop.value.set(0, (1 - sy) / 2, 1, sy); } else { const sx = ca / asp; U.uCrop.value.set((1 - sx) / 2, 0, sx, 1); }
         const sh = shadows[i];
         if (sh) { sh.visible = true; sh.position.set(L.x, L.y - L.h * 0.06, L.z - 0.02); sh.rotation.copy(mesh.rotation); sh.scale.set(L.s * 1.25, L.s * 1.35, 1); sh.renderOrder = L.order - 1;
@@ -302,7 +323,7 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
       for (const m of mats) m.dispose();
       geo.dispose(); postGeo.dispose(); postMat.dispose(); rt.dispose();
     }
-    return { P, input, draw, dispose, resize: () => { sized = false; }, overlay, alpha: 1, vel: () => (mode === "drag" || mode === "coast" || mode === "spring" ? vel - (M.kind === "flow" ? speed : 0) : 0) };
+    return { P, input, draw, drive, idle: (k) => { speed = speed0 * k; }, dispose, resize: () => { sized = false; }, overlay, alpha: 1, vel: () => (mode === "drag" || mode === "coast" || mode === "spring" ? vel - (M.kind === "flow" ? speed : 0) : 0) };
   }
 
   // ---- input: the newest layout takes it
@@ -333,12 +354,13 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
   return {
     canvas,
     /** Show a preset; resolves when its pictures are ready and the cross-fade has started. onFade(a) drives a = 0..1. */
-    async show(P, { fade = 0.5, gsap } = {}) {
+    async show(P, { fade = 0.5, gsap, idle = 1 } = {}) {
       const my = ++seq;
       if (!W) { size(); ro.observe(host); }
       await prepare(P);
       if (dead || my !== seq) return false;
       const L = layout(P);
+      L.idle(idle);
       // A third layout never stacks. Mid-switch, keep whichever of the two shows more and make it the base.
       if (live.length > 1) {
         fadeTo?.kill();
@@ -361,6 +383,10 @@ export function createAlignStage(host, { picture, pics = 10, ground = "#f1eee6",
       return true;
     },
     step(s) { top()?.input.step(s); },
+    /** The page scroll for the newest layout, in cards (see drive() in layout). */
+    drive(x) { top()?.drive(x); },
+    /** The ground and glass-mist colours for the next layout shown (a dark or a light room). */
+    tone(g, h) { renderer.setClearColor(raw(g), 1); hazeC = h; },
     /** How fast the cards are being pushed (cards a second, beyond their own glide); 0 at rest. */
     velocity() { return top()?.vel() ?? 0; },
     frame,

@@ -1,5 +1,5 @@
-// How it thinks, part two: A08 problem picker (a sample card takes the atlas's moves one by one) and
-// T06 craft lab (the atlas's rules as six toys). Both live inside #thinks.
+// How it thinks, part two: A08 problem picker (the same app screen, broken before and taking the atlas's moves
+// after, split by a line you drag) and T06 craft lab (the atlas's rules as six toys). Both live inside #thinks.
 import { gsap, Draggable, reduced } from "../lib/motion.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -57,9 +57,23 @@ const MOVE_KEYS = [
 ];
 const keyOf = (m) => MOVE_KEYS.find(([re]) => re.test(m)) ?? [null, "motion", m];
 
-function card() {
+// Small pictures for the tiles: an icon on a tinted block, so every tile has an image, not a grey slab.
+const IMG = {
+  cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/><path d="M8 14h2M12 14h2M16 14h0M8 17h2"/></svg>',
+  card: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M3 10.5h18M6.5 15h4"/></svg>',
+  bell: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg>',
+};
+const TILES = [
+  ["cal", "Recurring invoices", "Bill the same client every month, untouched.", "12 active"],
+  ["card", "Card and bank", "Paid by card, by bank, or by link.", "3 methods"],
+  ["bell", "Late reminders", "Polite, then firm, then a phone call.", "2 due"],
+];
+const INVOICES = [["Mila Studio", "€ 2,400", "Paid", "MS"], ["Oskar & Co", "€ 860", "Due Fri", "OC"], ["North Print", "€ 1,150", "Draft", "NP"]];
+
+/** The sample screen: an invoicing app, the same content in both the before and the after. */
+function card(cls = "") {
   return `
-    <div class="thinks-p-card" aria-hidden="true">
+    <div class="thinks-p-card ${cls}" aria-hidden="true">
       <div class="thinks-p-bg"></div>
       <div class="thinks-p-marq"><span>Paid · Paid · Paid · Paid · Paid · Paid · Paid · Paid · Paid · Paid · Paid · Paid ·</span></div>
       <div class="thinks-p-prog"><i></i></div>
@@ -75,17 +89,23 @@ function card() {
       </div>
       <div class="thinks-p-seg"><i class="is-on">Invoices</i><i>Clients</i><i>Reports</i></div>
       <ul class="thinks-p-list">
-        <li><b>01</b><span>Recurring invoices</span><em>Bill the same client every month, untouched.</em><i class="thinks-p-tog"></i></li>
-        <li><b>02</b><span>Card and bank</span><em>Paid by card, by bank, or by link.</em><i class="thinks-p-tog is-on"></i></li>
-        <li><b>03</b><span>Late reminders</span><em>Polite, then firm, then a phone call.</em><i class="thinks-p-tog"></i></li>
+        ${TILES.map(([img, t, d, n], i) => `<li><i class="thinks-p-img" data-img="${img}">${IMG[img]}</i><b>0${i + 1}</b><span>${t}</span><em>${d}</em><small>${n}</small><i class="thinks-p-tog${i === 1 ? " is-on" : ""}"></i></li>`).join("")}
       </ul>
+      <div class="thinks-p-detail">
+        <i class="thinks-p-img" data-img="card">${IMG.card}</i><span class="thinks-p-detail-t">Card and bank</span><em>Paid by card, by bank, or by link.</em>
+        <div class="thinks-p-detail-more"><p><span>Visa ···· 4242</span><b>Default</b></p><p><span>SEPA · Nordea</span><b>On</b></p><p><span>Pay by link</span><b>On</b></p><span class="thinks-p-detail-btn">Add a method</span></div>
+      </div>
       <div class="thinks-p-toast">${TICK}<span>Invoice 0142 · paid</span></div>
-      <div class="thinks-p-thumbimg"></div>
-      <div class="thinks-p-carousel"><i></i><i></i><i></i></div>
-      <div class="thinks-p-preview"><i></i><i></i><i></i><b>€ 2,400</b></div>
+      <div class="thinks-p-carousel">${INVOICES.map(([c, v, st, ini]) => `<i><u class="thinks-p-img thinks-p-ava">${ini}</u><b>${c}</b><span>${v}</span><em>${st}</em></i>`).join("")}</div>
+      <div class="thinks-p-preview"><b class="thinks-p-pv-h">Invoice 0142</b><span>Mila Studio</span><p><span>Design sprint</span><span>€ 1,800</span></p><p><span>Copy edits</span><span>€ 600</span></p><p class="thinks-p-pv-t"><span>Total</span><span>€ 2,400</span></p></div>
       <div class="thinks-p-field"><span>Email</span><b>mila@studio</b><em>Missing “.com”. <u>Add it</u></em></div>
-      <div class="thinks-p-sheet"><i></i><b>Send invoice 0142</b><span>To Mila Studio · € 2,400</span></div>
-      <div class="thinks-p-skel"><i></i><i></i><i></i><i></i></div>
+      <div class="thinks-p-sheet"><i></i><b>Send invoice 0142</b><span>To Mila Studio · € 2,400</span><span class="thinks-p-sheet-b">Send now</span></div>
+      <div class="thinks-p-skel">
+        <div class="thinks-p-sk-nav"><i></i><i></i><i></i><i></i></div>
+        <div class="thinks-p-sk-hero"><i></i><i></i><i></i><i></i></div>
+        <div class="thinks-p-sk-list">${"<div><i></i><i></i><i></i></div>".repeat(3)}</div>
+      </div>
+      <div class="thinks-p-wait"><i></i><span>Loading…</span></div>
       <div class="thinks-p-ball"></div>
       <div class="thinks-p-sentence"><p>This invoice was deleted a minute ago.</p><span>Restore it</span></div>
       <div class="thinks-p-footer"><b>TIDEWATER</b></div>
@@ -96,15 +116,19 @@ function card() {
 export function mountProblems(root, problems) {
   root.innerHTML = `
     <div class="thinks-p-left">
-      <h3 class="thinks-p-title kick">Start from<br>the problem.</h3>
-      <p class="thinks-p-body">Name what is wrong. The atlas offers moves from different rows. Pick one and watch the card take them.</p>
+      <h3 class="thinks-p-title kick">Start from the problem.</h3>
+      <p class="thinks-p-body">Name what is wrong. The same screen, before and after the atlas's moves.</p>
       <ol class="thinks-p-probs" role="list">
-        ${problems.map((p, i) => `<li><button type="button" class="thinks-p-prob" data-i="${i}" aria-pressed="false" data-cursor="Fix it"><span class="thinks-p-q">“${esc(p.problem)}”</span><small>${p.moves.length} moves</small></button></li>`).join("")}
+        ${problems.map((p, i) => `<li><button type="button" class="thinks-p-prob" data-i="${i}" aria-pressed="false" data-cursor="Fix it"><span class="thinks-p-q">“${esc(p.problem)}”</span><small>${p.moves.length}</small></button></li>`).join("")}
       </ol>
     </div>
     <div class="thinks-p-right">
-      <div class="thinks-p-stage">${card()}</div>
-      <ol class="thinks-p-tags" aria-hidden="true"></ol>
+      <p class="thinks-p-cmp" aria-hidden="true"><span class="thinks-p-cmp-b">Before</span><span class="thinks-p-cmp-h">Drag to compare</span><span class="thinks-p-cmp-a">After</span></p>
+      <div class="thinks-p-stage" style="--split: 100%">
+        ${card("thinks-p-after")}
+        ${card("thinks-p-before is-before")}
+        <span class="thinks-p-split" role="slider" tabindex="0" aria-label="Before and after. Arrow keys move the line." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-cursor="Drag"><i></i></span>
+      </div>
       <div class="thinks-p-moves">
         <p class="thinks-p-moves-h"><span class="label">Moves, not a fix</span><span class="thinks-p-count label"></span></p>
         <ol class="thinks-p-mlist" aria-live="polite"></ol>
@@ -114,7 +138,9 @@ export function mountProblems(root, problems) {
     </div>`;
 
   const btns = [...root.querySelectorAll(".thinks-p-prob")];
-  const cardEl = root.querySelector(".thinks-p-card"), list = root.querySelector(".thinks-p-mlist"), count = root.querySelector(".thinks-p-count"), pages = root.querySelector(".thinks-p-pages"), tags = root.querySelector(".thinks-p-tags");
+  const stage = root.querySelector(".thinks-p-stage"), splitEl = root.querySelector(".thinks-p-split");
+  const cardEl = root.querySelector(".thinks-p-after"), beforeEl = root.querySelector(".thinks-p-before");
+  const list = root.querySelector(".thinks-p-mlist"), count = root.querySelector(".thinks-p-count"), pages = root.querySelector(".thinks-p-pages");
   const p = cardEl.querySelector(".thinks-p-p"), btnT = cardEl.querySelector(".thinks-p-btn-t"), h = cardEl.querySelector(".thinks-p-h");
   const roll = cardEl.querySelector(".thinks-p-n-roll");
   roll.innerHTML = [..."1,204"].map((ch) => (ch === "," ? "<i>,</i>" : `<span class="thinks-p-col"><span>${[..."0123456789"].map((d) => `<span>${d}</span>`).join("")}</span></span>`)).join("");
@@ -127,6 +153,44 @@ export function mountProblems(root, problems) {
   const clear = () => { timers.forEach(clearTimeout); timers = []; loops.forEach(clearInterval); loops = []; };
   const later = (ms, fn) => timers.push(setTimeout(fn, reduced ? 0 : ms));
   const swapText = (node, text) => { if (reduced) { node.textContent = text; return; } gsap.to(node, { duration: 0.5, scrambleText: { text, chars: "lowercase", speed: 1 }, overwrite: true }); };
+
+  /* ---- before / after: one line splits the stage; the before card is clipped to its left side */
+  const split = { v: 100 };
+  let dragged = false;
+  const paintSplit = () => {
+    stage.style.setProperty("--split", split.v.toFixed(2) + "%");
+    splitEl.setAttribute("aria-valuenow", String(Math.round(split.v)));
+    root.classList.toggle("is-b", split.v > 66);
+    root.classList.toggle("is-a", split.v < 34);
+  };
+  const toSplit = (v, dur = 0.8) => gsap.to(split, { v, duration: reduced ? 0 : dur, ease: "inOut", overwrite: true, onUpdate: paintSplit, onComplete: paintSplit });
+  const dragTo = (x) => { const r = stage.getBoundingClientRect(); dragged = true; gsap.killTweensOf(split); split.v = clamp(((x - r.left) / r.width) * 100, 0, 100); paintSplit(); };
+  splitEl.addEventListener("pointerdown", (e) => { splitEl.setPointerCapture(e.pointerId); root.classList.add("is-drag"); dragTo(e.clientX); });
+  splitEl.addEventListener("pointermove", (e) => { if (splitEl.hasPointerCapture(e.pointerId)) dragTo(e.clientX); });
+  splitEl.addEventListener("pointerup", () => root.classList.remove("is-drag"));
+  // a mouse can grab anywhere on the stage; touch keeps the handle so the page still scrolls
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.target.closest(".thinks-p-split")) return;
+    dragTo(e.clientX);
+    const mv = (ev) => dragTo(ev.clientX), up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); root.classList.remove("is-drag"); };
+    root.classList.add("is-drag");
+    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+  });
+  splitEl.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -10 : e.key === "ArrowRight" || e.key === "ArrowUp" ? 10 : 0;
+    if (!d) return;
+    e.preventDefault(); dragged = true; gsap.killTweensOf(split); split.v = clamp(split.v + d, 0, 100); paintSplit();
+  });
+
+  /* ---- shared element: the "Card and bank" tile itself grows into its detail, from where it sits */
+  const detail = cardEl.querySelector(".thinks-p-detail"), tile = cardEl.querySelectorAll(".thinks-p-list li")[1];
+  const measure = () => {
+    let x = 0, y = 0, n = tile;
+    while (n && n !== cardEl) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    const cs = getComputedStyle(tile);
+    detail.style.cssText = `--x0:${x}px;--y0:${y}px;--w0:${tile.offsetWidth}px;--h0:${tile.offsetHeight}px;--r0:${cs.borderRadius};--bg0:${cs.backgroundColor === "rgba(0, 0, 0, 0)" ? "var(--cl)" : cs.backgroundColor}`;
+  };
+  new ResizeObserver(() => { if (cardEl.classList.contains("thinks-m-shared")) measure(); }).observe(cardEl);
 
   const HOOK = {
     fewer: () => swapText(p, "Send invoice 0142. Paid in two days."),
@@ -147,43 +211,48 @@ export function mountProblems(root, problems) {
     },
     pinned: () => { let k = 0; const step = () => { cardEl.dataset.pin = k++ % 3; }; step(); loop(step, 1300); },
     tabs: () => { const tabs = cardEl.querySelectorAll(".thinks-p-seg i"); let k = 0; const step = () => { k = (k + 1) % 3; tabs.forEach((t, i) => t.classList.toggle("is-on", i === k)); cardEl.dataset.tab = k; }; loop(step, 1400); },
+    // measured after the class lands, so the tile's box is the one the earlier moves made
+    shared: () => requestAnimationFrame(measure),
   };
 
   function reset() {
     clear();
-    cardEl.className = "thinks-p-card";
+    cardEl.className = "thinks-p-card thinks-p-after";
     delete cardEl.dataset.step; delete cardEl.dataset.pin; delete cardEl.dataset.tab;
     cardEl.querySelector(".thinks-p-btn").dataset.s = "";
     cardEl.querySelectorAll(".thinks-p-seg i").forEach((t, i) => t.classList.toggle("is-on", i === 0));
     gsap.killTweensOf([p, btnT, h]);
     p.textContent = ORIG.p; btnT.textContent = ORIG.btn; h.textContent = ORIG.h;
-    tags.innerHTML = "";
   }
 
+  const BEFORE_MS = 1400, WIPE = 0.8, STEP = 1250;
   function pick(i) {
     cur = i;
     btns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
     const pr = problems[i];
     reset();
-    if (!reduced) gsap.fromTo(cardEl, { scale: 0.985, opacity: 0.6 }, { scale: 1, opacity: 1, duration: 0.35, ease: "out" });
+    beforeEl.dataset.p = i;
+    dragged = false;
+    // the broken screen first, then the line wipes across to the same screen taking the moves
+    gsap.killTweensOf(split); split.v = 100; paintSplit();
+    later(BEFORE_MS, () => { if (cur === i && !dragged) toSplit(0, WIPE); });
     list.innerHTML = pr.moves.map((m, k) => `<li class="thinks-p-move"><b>${String(k + 1).padStart(2, "0")}</b><span>${esc(m)}</span><i><i></i></i></li>`).join("");
     pages.textContent = "Opens " + pr.pages.join(" · ");
     const items = [...list.children];
-    const STEP = 1250;
+    const t0 = BEFORE_MS + WIPE * 1000;
     pr.moves.forEach((m, k) => {
-      later(350 + k * STEP, () => {
+      later(t0 + k * STEP, () => {
         if (cur !== i) return;
-        const [, key, tag] = keyOf(m);
+        const [, key] = keyOf(m);
         cardEl.classList.add("thinks-m-" + key);
         HOOK[key]?.();
         items.forEach((it, j) => it.classList.toggle("is-now", j === k));
         items[k].classList.add("is-in");
         count.textContent = `${k + 1} / ${pr.moves.length}`;
-        const t = document.createElement("li");
-        t.innerHTML = `<b>+</b>${esc(tag)}`;
-        tags.append(t);
-        if (!reduced) gsap.fromTo(t, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.35, ease: "out" });
-        if (k === pr.moves.length - 1) later(STEP, () => { items.forEach((it) => it.classList.remove("is-now")); root.classList.add("is-done"); });
+        if (k === pr.moves.length - 1) later(STEP, () => {
+          items.forEach((it) => it.classList.remove("is-now")); root.classList.add("is-done");
+          if (!dragged) toSplit(50, 0.9); // rest on the comparison
+        });
       });
     });
     root.classList.remove("is-done");
@@ -195,8 +264,8 @@ export function mountProblems(root, problems) {
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !started) { started = true; pick(1); }
     onScreen = e.isIntersecting;
-    cardEl.classList.toggle("is-off", !onScreen);
-  }, { threshold: 0.25 }).observe(root.querySelector(".thinks-p-stage"));
+    cardEl.classList.toggle("is-off", !onScreen); beforeEl.classList.toggle("is-off", !onScreen);
+  }, { threshold: 0.25 }).observe(stage);
 }
 
 /* ====================================================================== T06 craft lab */
@@ -213,7 +282,7 @@ export function mountLab(root, craft) {
       <h3 class="thinks-l-title kick">Craft lab.</h3>
       <p class="thinks-l-body">The rules, as toys. Break them and watch.</p>
     </div>
-    <div class="thinks-l-grid">
+    <div class="thinks-l-grid" tabindex="-1">
       ${cell("2 + 1", "thinks-l-21", `
         <div class="thinks-l-21-screen">
           <span class="thinks-l-21-t thinks-l-drop" data-n="title">Quarterly report</span>
@@ -243,8 +312,14 @@ export function mountLab(root, craft) {
         <p class="thinks-l-msg thinks-l-sp-count" aria-live="polite">Gap sizes on screen: <b>2</b> of 3</p>`, by["Spacing ruler"]?.rule ?? "")}
       ${cell("Press", "thinks-l-pr", `
         <div class="thinks-l-pr-row">
-          <div class="thinks-l-pr-col"><button type="button" class="thinks-l-pr-btn" data-w="bad" data-cursor="Press">Open</button><div class="thinks-l-pr-card" data-w="bad">From 0</div><small>Wrong: scale 0</small></div>
-          <div class="thinks-l-pr-col"><button type="button" class="thinks-l-pr-btn" data-w="good" data-cursor="Press">Open</button><div class="thinks-l-pr-card" data-w="good">From .95</div><small>Right: .95 + fade</small></div>
+          <div class="thinks-l-pr-col">
+            <div class="thinks-l-pr-area"><button type="button" class="thinks-l-pr-btn" data-w="plain" data-cursor="Press">Save</button><div class="thinks-l-pr-card" data-w="plain">${TICK}<span>Saved</span></div></div>
+            <small><b>Right</b> for a plain button: from .95, with a fade</small>
+          </div>
+          <div class="thinks-l-pr-col">
+            <div class="thinks-l-pr-area"><div class="thinks-l-pr-panel" data-w="grow"><span class="thinks-l-pr-ph">Filters</span><span class="thinks-l-pr-opt">Paid</span><span class="thinks-l-pr-opt">Due this week</span><span class="thinks-l-pr-opt">Drafts</span></div><button type="button" class="thinks-l-pr-btn thinks-l-pr-pill" data-w="grow" aria-expanded="false" data-cursor="Press">Filters</button></div>
+            <small><b>Right</b> for pill → panel: grow from 0, out of the trigger</small>
+          </div>
         </div>
         <button type="button" class="thinks-l-pill thinks-l-pr-replay" data-cursor="Replay">Replay both</button>`, by["Press"]?.rule ?? "")}
       ${cell("Shake", "thinks-l-sh", `
@@ -324,7 +399,7 @@ function toySpacing(t) {
   const vals = [16, 16, 16];
   const PAD = 16; // card padding counts as a gap size on this screen
   const cnt = t.querySelector(".thinks-l-sp-count");
-  const PX = 2.4; // one spacing unit on screen
+  const PX = 1.4; // one spacing unit on screen
   const marks = [...t.querySelectorAll(".thinks-l-sp-ruler i")];
   const upd = () => {
     gaps.forEach((g, i) => { g.style.height = vals[i] * PX + "px"; g.querySelector("b").textContent = vals[i]; g.querySelector(".thinks-l-sp-h").setAttribute("aria-valuenow", vals[i]); });
@@ -351,17 +426,34 @@ function toySpacing(t) {
 }
 
 function toyPress(t) {
-  const cards = t.querySelectorAll(".thinks-l-pr-card");
-  const run = (w) => {
-    const c = t.querySelector(`.thinks-l-pr-card[data-w="${w}"]`);
-    if (reduced) { gsap.set(c, { opacity: 1, scale: 1 }); return; }
-    if (w === "bad") gsap.fromTo(c, { scale: 0, opacity: 1 }, { scale: 1, duration: 0.5, ease: "power2.out", overwrite: true });
-    else gsap.fromTo(c, { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "out", overwrite: true });
+  // Plain button: the card answers from .95 with a fade. Pill → panel: the panel grows out of the pill from 0,
+  // its corner pinned to the trigger, and the pill becomes its header.
+  const card = t.querySelector('.thinks-l-pr-card'), panel = t.querySelector(".thinks-l-pr-panel"), pill = t.querySelector(".thinks-l-pr-pill");
+  const opts = panel.querySelectorAll(".thinks-l-pr-opt");
+  let open = false;
+  const plain = () => {
+    if (reduced) { gsap.set(card, { opacity: 1, scale: 1 }); return; }
+    gsap.fromTo(card, { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "out", overwrite: true });
   };
-  t.querySelectorAll(".thinks-l-pr-btn").forEach((b) => b.addEventListener("click", () => run(b.dataset.w)));
-  t.querySelector(".thinks-l-pr-replay").addEventListener("click", () => { run("bad"); run("good"); });
-  gsap.set(cards, { opacity: 0 });
-  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => { run("bad"); run("good"); }, 300); } }, { threshold: 0.6 }).observe(t);
+  const grow = (v) => {
+    open = v;
+    pill.setAttribute("aria-expanded", String(v));
+    t.classList.toggle("is-open", v);
+    if (reduced) { gsap.set(panel, { scale: v ? 1 : 0, opacity: v ? 1 : 0 }); gsap.set(opts, { opacity: v ? 1 : 0 }); return; }
+    if (v) {
+      gsap.fromTo(panel, { scale: 0, opacity: 1, borderRadius: 999 }, { scale: 1, borderRadius: 14, duration: 0.5, ease: "snap", overwrite: true });
+      gsap.fromTo(opts, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.25, ease: "out", stagger: 0.04, delay: 0.18, overwrite: true });
+    } else {
+      gsap.to(opts, { opacity: 0, duration: 0.1, overwrite: true });
+      gsap.to(panel, { scale: 0, borderRadius: 999, duration: 0.3, ease: "inOut", overwrite: true });
+    }
+  };
+  t.querySelector('.thinks-l-pr-btn[data-w="plain"]').addEventListener("click", plain);
+  pill.addEventListener("click", () => grow(!open));
+  const both = () => { plain(); if (open) { grow(false); setTimeout(() => grow(true), reduced ? 0 : 340); } else grow(true); };
+  t.querySelector(".thinks-l-pr-replay").addEventListener("click", both);
+  gsap.set(card, { opacity: 0 }); gsap.set(panel, { scale: 0 }); gsap.set(opts, { opacity: 0 });
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); setTimeout(both, 300); } }, { threshold: 0.6 }).observe(t);
 }
 
 function toyShake(t) {

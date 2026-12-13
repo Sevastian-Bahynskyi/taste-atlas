@@ -1,0 +1,19 @@
+/* Hand-written: styles of r10-bend-arc, scoped to .t-r10-bend-arc. */
+.t-r10-bend-arc { background: #0b0b0c; }
+.t-r10-bend-arc .host { outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; color: #f1efea; font-family: "Geist", system-ui, sans-serif; container-type: size; }
+.t-r10-bend-arc .host.grab { cursor: grabbing; }
+.t-r10-bend-arc .top { position: absolute; left: 22px; right: 22px; top: 18px; display: flex; justify-content: space-between; font: 500 11px/1.35 "Geist", sans-serif; color: #cfcbc3; pointer-events: none; }
+.t-r10-bend-arc .top b { font-weight: 600; color: #f1efea; }
+.t-r10-bend-arc .cap { position: absolute; left: 0; right: 0; bottom: max(26px, 7cqh); display: grid; justify-items: center; gap: 6px; pointer-events: none; }
+.t-r10-bend-arc .ttl { position: relative; height: 1.2em; width: 100%; overflow: hidden; font: 500 clamp(15px, 1.5cqw, 21px)/1.2 "Geist", sans-serif; letter-spacing: -.01em; }
+.t-r10-bend-arc .ttl span { position: absolute; left: 0; right: 0; text-align: center; animation: r10ba-in .7s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.t-r10-bend-arc .ttl span.out { animation: r10ba-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+@keyframes r10ba-in { from { transform: translateY(var(--from, 100%)); opacity: 0; filter: blur(4px); } to { transform: none; opacity: 1; filter: none; } }
+@keyframes r10ba-out { to { transform: translateY(var(--to, -100%)); opacity: 0; filter: blur(4px); } }
+.t-r10-bend-arc .meta { display: flex; gap: 14px; font: 500 10px "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #8d8a84; }
+.t-r10-bend-arc .meta em, .t-r10-bend-arc .meta i { font-style: normal; }
+.t-r10-bend-arc .ruler { position: absolute; left: 50%; bottom: max(8px, 2.5cqh); width: 150px; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.t-r10-bend-arc .ruler line { stroke: #f1efea; stroke-opacity: .28; stroke-width: .7; }
+.t-r10-bend-arc .ruler .dot { fill: #f1efea; }
+@container (max-width: 560px) { .t-r10-bend-arc .top { left: 14px; right: 14px; top: 12px; font-size: 10px; } .t-r10-bend-arc .meta { font-size: 9px; } .t-r10-bend-arc .ruler { width: 110px; } }
+@media (prefers-reduced-motion: reduce) { .t-r10-bend-arc .ttl span, .t-r10-bend-arc .ttl span.out { animation-duration: .01s; } }

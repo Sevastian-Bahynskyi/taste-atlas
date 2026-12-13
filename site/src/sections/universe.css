@@ -1,7 +1,26 @@
 /* Universe: a pinned, full-screen sky. The shader draws under everything; stars, names, lines and copy sit on top.
    Family colours: elements bone-white, styles gold, effects cyan. Lime only on what is pressed or in focus. */
-#universe { height: 400vh; --el: #f7f1e4; --st: #ffc56e; --fx: #6fd6ff; }
+#universe { height: 545vh; --el: #f7f1e4; --st: #ffc56e; --fx: #6fd6ff; }
 .uni-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.uni-flight, .uni-ice { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uni-ice {
+  display: grid; place-items: center; padding: 0; border: 0; color: var(--b); background: #08090d; opacity: 0;
+  touch-action: pan-y; cursor: pointer; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.uni-ice:disabled { pointer-events: none; }
+.uni-ice:not(:has(canvas))::before { content: "Taste Atlas"; font: 900 14vw/.9 var(--display); text-transform: uppercase; }
+.uni-ice canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uni-hold {
+  position: absolute; bottom: max(7%, 32px); z-index: 1; padding: 14px 0; font: 500 13px/1 var(--mono);
+  text-transform: uppercase; letter-spacing: .12em; white-space: nowrap;
+}
+.uni-ice:disabled .uni-hold { visibility: hidden; }
+.uni-ice:focus-visible { outline: none; }
+.uni-ice:focus-visible .uni-hold { outline: 2px solid var(--pop); outline-offset: 6px; }
+.uni-hold::after {
+  content: ""; position: absolute; bottom: 3px; left: 0; width: 100%; height: 2px;
+  background: var(--pop); transform: scaleX(var(--thaw, 0)); transform-origin: left;
+}
 .uni-pin.dragging { cursor: grabbing; }
 .uni-sky { position: absolute; inset: 0; }
 .uni-marks, .uni-slop, .uni-arms { position: absolute; inset: 0; pointer-events: none; }
@@ -142,6 +161,7 @@
   .uni-arm { font-size: 10px; padding: 5px 9px; gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #universe { height: 100vh; }
+  #universe, #universe .uni-pin { height: auto; }
+  #universe .uni-flight, #universe .uni-ice { position: relative; height: 100svh; }
   .uni-rail { display: none; }
 }

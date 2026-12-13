@@ -1,7 +1,8 @@
-// How it thinks (Builder E): T01 the three kinds as kinetic type, the ask box (pick an element, three running
-// options build themselves: adopt / adapt / invent, each naming what it grew from), A08 problem picker, T06 craft lab.
+// How it thinks (Builder E), one tight section: the ask box (pick an element; three running options build
+// themselves under their kind: adopt / adapt / invent, each naming what it grew from), the A08 problem picker
+// (before / after of the same screen) and the T06 craft lab.
 import "./thinks.css";
-import { gsap, ScrollTrigger, onFrame, reduced } from "../lib/motion.js";
+import { gsap, reduced } from "../lib/motion.js";
 import thinks from "../data/thinks.json";
 import { make } from "./thinks-demos.js";
 import { mountProblems, mountLab } from "./thinks-lab.js";
@@ -9,9 +10,9 @@ import { mountProblems, mountLab } from "./thinks-lab.js";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const WDTH = { adopt: 50, adapt: 100, invent: 150 };
 const KINDS = [
-  ["adopt", "A known way fits as it is. Reinventing a solved pattern is not creativity.", "Native tabs, kept exactly as the platform made them."],
-  ["adapt", "Take the mechanism from a reference and move it onto your content.", "A 404 brick breaker, rebuilt from your own nav and cards."],
-  ["invent", "Combine two references, or change one thing until it is new.", "Hold-for-shortcuts fused with animated tab icons."],
+  ["adopt", "A known way fits as it is. Reinventing a solved pattern is not creativity."],
+  ["adapt", "Take the mechanism from a reference and move it onto your content."],
+  ["invent", "Combine two references, or change one thing until it is new."],
 ];
 
 /** "…text https://x.y/z more" → text with short live links (open in a new tab). */
@@ -36,124 +37,60 @@ export default {
   mount(el, atlas) {
     el.innerHTML = `
       <div class="thinks-head wrapx">
-        <h2 class="thinks-words" data-kick="own" aria-label="Adopt. Adapt. Invent.">
-          ${KINDS.map(([k, def, ex]) => `
-            <span class="thinks-row" data-kind="${k}">
-              <span class="thinks-w" aria-hidden="true" data-cursor="${k === "adopt" ? "As is" : k === "adapt" ? "Moved" : "Fused"}">${[...k.toUpperCase() + "."].map((ch) => `<span>${ch}</span>`).join("")}</span>
-              <span class="thinks-def"><span class="thinks-def-a">${def}</span><span class="thinks-def-b">${ex}</span></span>
-            </span>`).join("")}
-        </h2>
-        <p class="thinks-lede">It thinks first. Every ask comes back as three options of different kinds, each naming what it grew from. You pick.</p>
+        <h2 class="thinks-title kick">It thinks first.</h2>
+        <p class="thinks-lede">Every ask comes back as three options of different kinds, each naming what it grew from. At least one is adapted or invented. You pick.</p>
       </div>
 
       <div class="thinks-ask wrapx" aria-label="The ask box">
         <div class="thinks-ask-top">
-          <p class="label">Pick an element</p>
-          <div class="thinks-chips" role="group" aria-label="Elements">
+          <div class="thinks-chips" role="group" aria-label="Pick an element">
             ${thinks.ask.map((a, i) => `<button type="button" class="thinks-chip" data-i="${i}" aria-pressed="false" data-cursor="Ask">${esc(a.element)}</button>`).join("")}
           </div>
+          <p class="thinks-prompt" aria-live="polite"><span class="thinks-prompt-q">Pick an element. The atlas shows its options.</span><span class="thinks-prompt-r"></span></p>
         </div>
-        <p class="thinks-prompt" aria-live="polite"><span class="thinks-prompt-q">Pick an element. The atlas shows its options.</span><span class="thinks-prompt-r"></span></p>
         <div class="thinks-opts">
-          ${["adopt", "adapt", "invent"].map((k, i) => `
+          ${KINDS.map(([k, def], i) => `
             <article class="thinks-opt is-empty" data-kind="${k}">
               <header class="thinks-opt-head">
-                <span class="thinks-opt-kind" aria-label="${k}">${[...k.toUpperCase()].map((ch) => `<span>${ch}</span>`).join("")}</span>
+                <h3 class="thinks-opt-kind" aria-label="${k}" data-cursor="${k === "adopt" ? "As is" : k === "adapt" ? "Moved" : "Fused"}">${[...k.toUpperCase()].map((ch) => `<span aria-hidden="true">${ch}</span>`).join("")}</h3>
                 <span class="thinks-opt-n">${"ABC"[i]}</span>
               </header>
+              <p class="thinks-opt-def">${def}</p>
               <div class="thinks-stage-wrap"><div class="thinks-stage"></div><i class="thinks-scan" aria-hidden="true"></i><i class="thinks-grid" aria-hidden="true"></i></div>
-              <h3 class="thinks-opt-name">&nbsp;</h3>
+              <h4 class="thinks-opt-name">&nbsp;</h4>
               <p class="thinks-opt-what"></p>
-              <p class="thinks-opt-from"><span class="label">Grew from</span><span class="thinks-opt-src"></span></p>
+              <p class="thinks-opt-from"><span class="label">Grew from</span> <span class="thinks-opt-src"></span></p>
               <button type="button" class="thinks-rerun" data-cursor="Run">Run it again</button>
             </article>`).join("")}
         </div>
-        <p class="thinks-ask-foot label">At least one is adapted or invented. Links open the live source.</p>
       </div>
 
       <div class="thinks-problems wrapx"></div>
       <div class="thinks-lab wrapx"></div>`;
 
-    mountWords(el);
     mountAsk(el);
     mountProblems(el.querySelector(".thinks-problems"), thinks.problems);
     mountLab(el.querySelector(".thinks-lab"), thinks.craft);
   },
 };
 
-/* ------------------------------------------------------------ T01 three words */
-function mountWords(el) {
-  const rows = [...el.querySelectorAll(".thinks-row")];
-  const words = rows.map((r) => {
-    const kind = r.dataset.kind;
-    const letters = [...r.querySelectorAll(".thinks-w > span")].map((s) => ({ s, w: 50, g: 800, y: 0, boost: 0 }));
-    return { r, kind, letters, w: 50, target: WDTH[kind], busy: false };
-  });
-  const paint = (L) => { L.s.style.fontVariationSettings = `"wdth" ${L.w.toFixed(1)}, "wght" ${(L.g + L.boost).toFixed(0)}`; L.s.style.transform = L.y ? `translateY(${L.y.toFixed(2)}px)` : ""; };
-  const all = words.flatMap((w) => w.letters);
-  all.forEach(paint);
-
-  // Scroll: all three start equally narrow; adapt and invent stretch to their kind as the block scrolls in.
-  const st = { p: reduced ? 1 : 0 };
-  const applyScroll = () => words.forEach((w) => { if (w.busy) return; const v = 50 + (w.target - 50) * st.p; w.letters.forEach((L) => { L.w = v; paint(L); }); });
-  applyScroll();
-  if (!reduced) {
-    ScrollTrigger.create({
-      trigger: el.querySelector(".thinks-words"), start: "top 88%", end: "top 30%", scrub: 0.6,
-      onUpdate: (self) => { st.p = gsap.parseEase("out")(self.progress); applyScroll(); },
-    });
+/* ------------------------------------------------------------ the kind words act out their kind on hover */
+function actOut(spans, kind, done) {
+  const L = spans.map((s) => ({ s, w: WDTH[kind], g: 800, y: 0 }));
+  const paint = () => L.forEach((l) => { l.s.style.fontVariationSettings = `"wdth" ${l.w.toFixed(1)}, "wght" ${l.g.toFixed(0)}`; l.s.style.transform = l.y ? `translateY(${l.y.toFixed(2)}px)` : ""; });
+  const tl = gsap.timeline({ onUpdate: paint, onComplete: () => { paint(); done(); } });
+  if (kind === "adopt") {
+    // kept as it is: the whole word moves as one block, nothing inside changes
+    tl.to(L, { y: -8, duration: 0.14, ease: "out" }).to(L, { y: 0, duration: 0.5, ease: "snap" });
+  } else if (kind === "adapt") {
+    // the mechanism travels across the letters
+    tl.to(L, { w: 150, duration: 0.22, ease: "out", stagger: 0.05 }).to(L, { w: 100, duration: 0.5, ease: "snap", stagger: 0.05 }, 0.18);
+  } else {
+    // two references fused: the letters split into two widths, then lock together
+    tl.to(L, { w: (i) => (i % 2 ? 50 : 150), g: (i) => (i % 2 ? 300 : 900), duration: 0.24, ease: "out" })
+      .to(L, { w: 150, g: 800, duration: 0.6, ease: "snap", stagger: { each: 0.03, from: "center" } }, "+=0.12");
   }
-
-  // Hover: each word acts out its kind.
-  for (const w of words) {
-    const word = w.r.querySelector(".thinks-w");
-    const play = () => {
-      w.r.classList.add("is-on");
-      if (reduced || w.busy || st.p < 0.95) return;
-      w.busy = true;
-      const done = () => { w.busy = false; };
-      if (w.kind === "adopt") {
-        // kept as it is: the whole word moves as one block, nothing inside changes
-        gsap.timeline({ onComplete: done })
-          .to(w.letters, { y: -10, duration: 0.14, ease: "out", onUpdate: () => w.letters.forEach(paint) })
-          .to(w.letters, { y: 0, duration: 0.5, ease: "snap", onUpdate: () => w.letters.forEach(paint) });
-      } else if (w.kind === "adapt") {
-        // the mechanism travels across the letters
-        gsap.timeline({ onComplete: done })
-          .to(w.letters, { w: 150, duration: 0.22, ease: "out", stagger: 0.05, onUpdate: () => w.letters.forEach(paint) })
-          .to(w.letters, { w: 100, duration: 0.5, ease: "snap", stagger: 0.05, onUpdate: () => w.letters.forEach(paint) }, 0.18);
-      } else {
-        // two references fused: the letters split into two widths, then lock together wider than before
-        gsap.timeline({ onComplete: done })
-          .to(w.letters, { w: (i) => (i % 2 ? 50 : 150), g: (i) => (i % 2 ? 300 : 900), duration: 0.24, ease: "out", onUpdate: () => w.letters.forEach(paint) })
-          .to(w.letters, { w: 150, g: 800, duration: 0.6, ease: "snap", stagger: { each: 0.03, from: "center" }, onUpdate: () => w.letters.forEach(paint) }, "+=0.12");
-      }
-    };
-    word.addEventListener("pointerenter", play);
-    w.r.addEventListener("pointerleave", () => w.r.classList.remove("is-on"));
-  }
-
-  // Pointer proximity: letters near the pointer gain weight (bounded: 18 glyphs).
-  const head = el.querySelector(".thinks-words");
-  let px = -1e4, py = -1e4, live = false, rects = null;
-  const measure = () => { rects = all.map((L) => { const b = L.s.getBoundingClientRect(); return [b.left + b.width / 2 + scrollX, b.top + b.height / 2 + scrollY]; }); };
-  head.addEventListener("pointerenter", () => { live = true; measure(); });
-  head.addEventListener("pointerleave", () => { live = false; px = py = -1e4; });
-  head.addEventListener("pointermove", (e) => { px = e.pageX; py = e.pageY; if (!rects) measure(); });
-  addEventListener("resize", () => { rects = null; });
-  let settle = 0;
-  if (!reduced) onFrame(() => {
-    if (!live && settle <= 0) return;
-    settle = live ? 30 : settle - 1;
-    if (live && Math.random() < 0.05) measure(); // widths change while words morph
-    all.forEach((L, i) => {
-      const r = rects?.[i]; if (!r) return;
-      const d = Math.hypot(px - r[0], (py - r[1]) * 1.4);
-      const want = live ? Math.max(0, 1 - d / 260) * 100 : 0;
-      L.boost += (want - L.boost) * 0.18;
-      paint(L);
-    });
-  });
+  return tl;
 }
 
 /* ------------------------------------------------------------ the ask box */
@@ -251,11 +188,15 @@ function mountAsk(el) {
     d.start();
   }));
 
-  // Hovering an option lights its big word above.
-  const rows = [...el.querySelectorAll(".thinks-row")];
-  opts.forEach((o) => {
-    o.addEventListener("pointerenter", () => rows.forEach((r) => r.classList.toggle("is-echo", r.dataset.kind === o.dataset.kind)));
-    o.addEventListener("pointerleave", () => rows.forEach((r) => r.classList.remove("is-echo")));
+  // Hovering a kind word acts out its kind (once the build has settled).
+  opts.forEach((o, k) => {
+    const word = o.querySelector(".thinks-opt-kind");
+    let busy = false;
+    word.addEventListener("pointerenter", () => {
+      if (reduced || busy || o.classList.contains("is-empty")) return;
+      busy = true;
+      actOut(kindSpans[k], o.dataset.kind, () => { busy = false; });
+    });
   });
 
   // Live only on screen; the first visit picks for you as the box arrives (the build plays while it scrolls in), never empty.

@@ -1,13 +1,13 @@
 {
  "stats": {
   "elements": 20,
-  "ways": 173,
-  "stars": 61,
+  "ways": 174,
+  "stars": 62,
   "styles": 71,
   "families": 10,
-  "refs": 37,
-  "shaders": 31,
-  "effects": 58
+  "refs": 39,
+  "shaders": 84,
+  "effects": 111
  },
  "elements": [
   {
@@ -634,6 +634,12 @@
      "desc": "",
      "star": true,
      "seen": "Dzianis effects 0:21 (getlayers.ai/layer/northwall)"
+    },
+    {
+     "name": "Glass-edged layouts",
+     "desc": "the frame's rims bend the cards like liquid glass",
+     "star": true,
+     "seen": "AlignCanvas (reference, ★ loved 11 Dec, \"I want you to be able to build all of it\") · one engine, 15 presets: demos r11-align-flip-trio, -glass-gallery, -amphitheater, -twist-band, -flare-duo, -side-push, -glass-carousel, -orb-marquee, -marquee, -glass-feed, -glass-stream, -melt-row, -crossfire, -masonry, -tilt-grid (engine library/demos/showpieces/_align.js; a new layout is one layout(i, E) function)"
     }
    ]
   },
@@ -2228,8 +2234,8 @@
    "family": "material-surface",
    "marks": [
     "Clean sans or serif on top (free: Instrument Sans, Instrument Serif)",
-    "Warm or moody two-to-three-stop gradients #FF7A59-#6A4CFF-#0F172A",
-    "Visible film grain over the gradient",
+    "A light ramp in OKLCH: tinted near-black ground, chroma peaking mid-ramp, a near-white core (gradients.md)",
+    "Visible luminance film grain over the gradient, strongest in the midtones",
     "Large soft shapes as backgrounds only",
     "Motion: slow drift"
    ],
@@ -2240,10 +2246,14 @@
     "Creative portfolio",
     "Event"
    ],
-   "avoid": "Purple-blue grain on everything is default slop",
-   "web": "Paper Shaders GrainGradient; or SVG feTurbulence noise over CSS gradient",
-   "slop": "high",
+   "avoid": "Bad gradients, not gradients: purple-blue at equal lightness, sRGB mixing, a saturated core, colour grain",
+   "web": "techniques/recipes/shaders/grain-light.frag (or grain-silk, grain-mesh) with grain-palettes.js; CSS: recipes/css/grain-gradient.css; Paper Shaders GrainGradient",
+   "slop": "med",
    "examples": [
+    {
+     "title": "Grainient (grainient.supply)",
+     "url": "https://grainient.supply/"
+    },
     {
      "title": "Paper Shaders: Grain Gradient",
      "url": "https://shaders.paper.design/grain-gradient"
@@ -2259,7 +2269,7 @@
    "family": "material-surface",
    "marks": [
     "Neo-grotesk (free: Inter, Geist)",
-    "Four-to-six colour mesh, e.g. Stripe #635BFF, #FF5996, #FFCB57, #00D4FF",
+    "Four-colour mesh over a pale or dark ground, neighbouring hues under 90 degrees apart, mixed in OKLab",
     "Soft blended colour fields, glowing edges",
     "Gradient behind clean white or dark UI",
     "Motion: slow flowing mesh"
@@ -2272,7 +2282,7 @@
     "Music"
    ],
    "avoid": "The 'AI startup' default; looks identical across sites",
-   "web": "Paper Shaders MeshGradient; or CSS layered radial-gradients",
+   "web": "techniques/recipes/shaders/grain-mesh.frag; CSS poster: recipes/css/grain-gradient.css .gg--mesh; Paper Shaders MeshGradient",
    "slop": "high",
    "examples": [
     {
@@ -4010,6 +4020,29 @@
     "scroll-and-pointer-effects",
     "navigation-web"
    ]
+  },
+  {
+   "id": "aligncanvas",
+   "title": "AlignCanvas: a library of glass-edged galleries and carousels",
+   "url": "https://aligncanvas.com/",
+   "by": "AlignCanvas",
+   "why": "Over 160 motion templates for a set of pictures, and nearly all of them are one card system with different placements: rows, rings, columns, tilted walls, crossing lanes, twisting bands. What makes them feel premium is the frame itself: its left and right (or top and bottom) rims behave like thick liquid glass, pulling the cards out in streaks, swelling them into the corners and splitting them into a rainbow fringe, on a quiet #f4f4f4 ground. Every layout loops seamlessly and can be dragged.",
+   "technique": "One parametric engine: each layout is a function placing card i in 3D for the scroll position (position, rotation, scale, cylinder bend, depth blur, shade); cards render to a texture, then a post pass bends the frame's rims like glass (content pulled from the band's inner edge across it, magnified along the rim, seven-tap dispersion, mip blur, haze). Drag and wheel scrub the same position.",
+   "elements": [
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "grainient-supply",
+   "title": "Grainient: what premium gradients look like",
+   "url": "https://grainient.supply/",
+   "by": "Basit A. Khan (Grainient)",
+   "why": "Hundreds of gradients that never look like the AI default: each is light falling on a tinted near-black or pale ground, chroma peaking mid-ramp and fading to a near-white core, one firm edge and a long soft tail, most of the frame left dark, and fine luminance grain that also kills banding. Measured in detail in gradients.md.",
+   "technique": "Rebuild, don't download: grain-light.frag (lit edge, horizon, ring), grain-silk.frag, grain-mesh.frag with the 18 OKLCH palettes in grain-palettes.js, or grain-gradient.css for a still.",
+   "elements": [
+    "backgrounds",
+    "hero"
+   ]
   }
  ],
  "effects": [
@@ -4048,6 +4081,33 @@
    "fits": "light themes, onboarding",
    "family": "Light and auras",
    "shader": "aura"
+  },
+  {
+   "name": "Premium lit edge, horizon, ring",
+   "rejected": false,
+   "what": "One light form on a tinted near-black or pale ground: a light ramp in OKLCH (chroma peaks mid-ramp, near-white core), film grain, dither.",
+   "feeling": "expensive, calm, cinematic",
+   "fits": "hero, launch, onboarding, paywall backdrops",
+   "family": "Light and auras",
+   "shader": "grain-light"
+  },
+  {
+   "name": "Silk folds",
+   "rejected": false,
+   "what": "Long folds of light, crisp where they catch it, decaying softly, with a lens split on the bright edge.",
+   "feeling": "fashion, music, premium dark",
+   "fits": "dark heroes, covers, event pages",
+   "family": "Light and auras",
+   "shader": "grain-silk"
+  },
+  {
+   "name": "Smooth blend",
+   "rejected": false,
+   "what": "A pale (or dark) mesh of four fields mixed in OKLab, one firm S-fold, one quiet corner.",
+   "feeling": "airy, soft, friendly",
+   "fits": "light themes, wellness, onboarding",
+   "family": "Light and auras",
+   "shader": "grain-mesh"
   },
   {
    "name": "Aura that changes mood",
@@ -4534,6 +4594,891 @@
    "fits": "skeleton states",
    "family": "Surfaces",
    "shader": null
+  },
+  {
+   "name": "Book page turn",
+   "rejected": false,
+   "what": "The right half turns over on the spine like a page.",
+   "feeling": "editorial, tactile",
+   "fits": "stories, onboarding steps, catalogues",
+   "family": "Transitions: paper, print and folds",
+   "shader": "tr-book-flip"
+  },
+  {
+   "name": "Page curl",
+   "rejected": false,
+   "what": "The image curls away from a corner like a sheet of paper.",
+   "feeling": "classic, tactile",
+   "fits": "reading apps, menus, lookbooks",
+   "family": "Transitions: paper, print and folds",
+   "shader": "tr-inverted-page-curl"
+  },
+  {
+   "name": "Paper tear",
+   "rejected": false,
+   "what": "The image tears along a ragged line and the halves pull apart.",
+   "feeling": "bold, physical",
+   "fits": "reveals, campaign launches",
+   "family": "Transitions: paper, print and folds",
+   "shader": "tr-paper-tear"
+  },
+  {
+   "name": "Stipple dissolve",
+   "rejected": false,
+   "what": "The image breaks into pen stipple on paper and re-forms.",
+   "feeling": "illustrated, literary",
+   "fits": "editorial, books, museums",
+   "family": "Transitions: paper, print and folds",
+   "shader": "tr-stipple-dissolve"
+  },
+  {
+   "name": "Pencil sketch",
+   "rejected": false,
+   "what": "The old image fades to paper while the new one is drawn in pencil.",
+   "feeling": "handmade, gentle",
+   "fits": "portfolios, education",
+   "family": "Transitions: paper, print and folds",
+   "shader": "tr-sketch-dissolve"
+  },
+  {
+   "name": "Bokeh dissolve",
+   "rejected": false,
+   "what": "Focus falls away into bokeh discs and returns on the next image.",
+   "feeling": "cinematic, soft",
+   "fits": "photography, hero image changes",
+   "family": "Transitions: lens, light and film",
+   "shader": "tr-bokeh-dissolve"
+  },
+  {
+   "name": "Cross zoom",
+   "rejected": false,
+   "what": "A crossfade through a strong zoom blur.",
+   "feeling": "fast, energetic",
+   "fits": "sport, music, launches",
+   "family": "Transitions: lens, light and film",
+   "shader": "tr-cross-zoom"
+  },
+  {
+   "name": "Wide-lens push",
+   "rejected": false,
+   "what": "The next image pushes in as if through a wide-angle lens.",
+   "feeling": "dynamic, cinematic",
+   "fits": "carousels, story steps",
+   "family": "Transitions: lens, light and film",
+   "shader": "tr-lens-push"
+  },
+  {
+   "name": "Split diopter",
+   "rejected": false,
+   "what": "A lens seam slides across, one side sharp and one soft.",
+   "feeling": "cinematic, considered",
+   "fits": "film, photography",
+   "family": "Transitions: lens, light and film",
+   "shader": "tr-split-diopter"
+  },
+  {
+   "name": "Reeded glass pass",
+   "rejected": false,
+   "what": "A pane of reeded glass slides across and changes the image behind.",
+   "feeling": "architectural, premium",
+   "fits": "interiors, hospitality, product",
+   "family": "Transitions: lens, light and film",
+   "shader": "tr-reeded-glass"
+  },
+  {
+   "name": "Slit-scan",
+   "rejected": false,
+   "what": "A bright slit sweeps across and freezes the change.",
+   "feeling": "experimental, photographic",
+   "fits": "music, art, portfolios",
+   "family": "Transitions: lens, light and film",
+   "shader": "tr-slit-scan"
+  },
+  {
+   "name": "Billow wipe",
+   "rejected": false,
+   "what": "The next image flows over like one fluid rolling over another.",
+   "feeling": "fluid, graceful",
+   "fits": "creative heroes, wellness",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-billow-wipe"
+  },
+  {
+   "name": "Flow dissolve",
+   "rejected": false,
+   "what": "Both images ride a current; the front winds into curls.",
+   "feeling": "organic, flowing",
+   "fits": "art, nature, water brands",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-flow-dissolve"
+  },
+  {
+   "name": "Ink bleed",
+   "rejected": false,
+   "what": "The next image spreads like ink drops blooming in water.",
+   "feeling": "artistic, soft",
+   "fits": "editorial, beauty, culture",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-ink-bleed"
+  },
+  {
+   "name": "Paper marbling",
+   "rejected": false,
+   "what": "Ink bands are raked into zigzags and combed into the next image.",
+   "feeling": "crafted, striking",
+   "fits": "books, stationery, art",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-marbling-dissolve"
+  },
+  {
+   "name": "Unstir",
+   "rejected": false,
+   "what": "The image whirls into marbled curls and settles as the next one.",
+   "feeling": "hypnotic, liquid",
+   "fits": "art, music, intros",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-unstir"
+  },
+  {
+   "name": "Viscous fingers",
+   "rejected": false,
+   "what": "The next image pushes in like air into oil, in branching fingers.",
+   "feeling": "scientific, organic",
+   "fits": "science, nature, labs",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-viscous-fingers"
+  },
+  {
+   "name": "Watercolour wash",
+   "rejected": false,
+   "what": "The image washes off wet paper and the next is painted in.",
+   "feeling": "gentle, handmade",
+   "fits": "wellness, children, invitations",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-watercolor-dissolve"
+  },
+  {
+   "name": "Paint strokes",
+   "rejected": false,
+   "what": "The next image is painted over in layers of brush strokes.",
+   "feeling": "painterly, rich",
+   "fits": "art, galleries, food",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-paint-dissolve"
+  },
+  {
+   "name": "Brush wipe",
+   "rejected": false,
+   "what": "Broad brush strokes sweep back and forth and paint in the next image.",
+   "feeling": "bold, handmade",
+   "fits": "campaigns, culture",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-brush-wipe"
+  },
+  {
+   "name": "Condensation",
+   "rejected": false,
+   "what": "Breath fogs glass in front of the image and wipes clear on the next.",
+   "feeling": "intimate, tactile",
+   "fits": "weather, beverages, winter",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-condensation"
+  },
+  {
+   "name": "Paper soak",
+   "rejected": false,
+   "what": "A drop soaks into the image like water into paper.",
+   "feeling": "soft, tactile",
+   "fits": "stationery, tea, slow brands",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-soak"
+  },
+  {
+   "name": "Vaporize",
+   "rejected": false,
+   "what": "The image goes up in smoke from one side.",
+   "feeling": "dramatic, ephemeral",
+   "fits": "deletions, endings, reveals",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-vaporize"
+  },
+  {
+   "name": "Disintegrate",
+   "rejected": false,
+   "what": "The image crumbles into dust blown away by the wind.",
+   "feeling": "poetic, final",
+   "fits": "endings, archive, delete",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-disintegrate"
+  },
+  {
+   "name": "Tonal hills",
+   "rejected": false,
+   "what": "The image slumps into layered flat hills of its own colours.",
+   "feeling": "graphic, calm",
+   "fits": "travel, outdoors, posters",
+   "family": "Transitions: liquid, ink and smoke",
+   "shader": "tr-tonal-hills"
+  },
+  {
+   "name": "Mesh gradient, peach",
+   "rejected": false,
+   "what": "Colour spots drift along their own paths, bent by a soft swirl.",
+   "feeling": "airy, warm",
+   "fits": "light themes, onboarding, wellness",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-mesh-gradient"
+  },
+  {
+   "name": "Still mesh, sea",
+   "rejected": false,
+   "what": "A still four-colour mesh with waves, deep blue to pale.",
+   "feeling": "calm, cool",
+   "fits": "posters, covers, emails",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-static-mesh-gradient"
+  },
+  {
+   "name": "Corner light, ember",
+   "rejected": false,
+   "what": "A radial light from the lower right on a tinted near-black.",
+   "feeling": "warm, cinematic",
+   "fits": "hero backdrops, cards with white type",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-static-radial-gradient"
+  },
+  {
+   "name": "God rays, gold",
+   "rejected": false,
+   "what": "Warm rays rise from below with a soft bloom.",
+   "feeling": "uplifting, dramatic",
+   "fits": "reveals, achievements, launches",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-god-rays"
+  },
+  {
+   "name": "Colour panels",
+   "rejected": false,
+   "what": "Translucent panels turn in 3D in an ember palette.",
+   "feeling": "graphic, modern",
+   "fits": "tech heroes, product launches",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-color-panels"
+  },
+  {
+   "name": "Warp, live ink",
+   "rejected": false,
+   "what": "Checks folded by a slow swirl into marbled ink.",
+   "feeling": "artistic, monochrome",
+   "fits": "editorial, galleries",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-warp"
+  },
+  {
+   "name": "Warp, nectar",
+   "rejected": false,
+   "what": "Honey-coloured stripes folded by a slow swirl.",
+   "feeling": "warm, liquid",
+   "fits": "food, beauty, hospitality",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "paper-warp-nectar"
+  },
+  {
+   "name": "Flowing gradient, dusk",
+   "rejected": false,
+   "what": "Liquid silk bands: cool blue in the shadows, warm orange in the light.",
+   "feeling": "rich, flowing",
+   "fits": "music, events, hero backdrops",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "sc-flowing-gradient"
+  },
+  {
+   "name": "Studio backdrop",
+   "rejected": false,
+   "what": "A grey cove lit by soft studio lights.",
+   "feeling": "neutral, product-ready",
+   "fits": "product shots, 3D renders, cards",
+   "family": "Gradients and backdrops (imported)",
+   "shader": "sc-studio-background"
+  },
+  {
+   "name": "Liquid metal badge",
+   "rejected": false,
+   "what": "A chrome diamond with flowing reflections and a red/blue split at its edges.",
+   "feeling": "premium, futuristic",
+   "fits": "badges, icons, a single hero mark",
+   "family": "Materials and surfaces (imported)",
+   "shader": "paper-liquid-metal"
+  },
+  {
+   "name": "Liquid metal field",
+   "rejected": false,
+   "what": "The same chrome filling the frame.",
+   "feeling": "bold, slick",
+   "fits": "fashion, music, launches",
+   "family": "Materials and surfaces (imported)",
+   "shader": "paper-liquid-metal-backdrop"
+  },
+  {
+   "name": "Gem smoke",
+   "rejected": false,
+   "what": "Smoke curls inside and around a cut-gem outline on pale stone.",
+   "feeling": "refined, mysterious",
+   "fits": "jewellery, beauty, premium badges",
+   "family": "Materials and surfaces (imported)",
+   "shader": "paper-gem-smoke"
+  },
+  {
+   "name": "Smoke ring",
+   "rejected": false,
+   "what": "A ring of white smoke turning slowly on black.",
+   "feeling": "moody, minimal",
+   "fits": "loading of something big, audio",
+   "family": "Materials and surfaces (imported)",
+   "shader": "paper-smoke-ring"
+  },
+  {
+   "name": "Neuro threads",
+   "rejected": false,
+   "what": "Fine glowing threads like nerves, warm on near-black.",
+   "feeling": "organic, intelligent",
+   "fits": "science, health, research",
+   "family": "Materials and surfaces (imported)",
+   "shader": "paper-neuro-noise"
+  },
+  {
+   "name": "Satin",
+   "rejected": false,
+   "what": "Draped satin with soft folds, a sheen and fine thread grain.",
+   "feeling": "luxurious, sensual",
+   "fits": "fashion, beauty, invitations",
+   "family": "Materials and surfaces (imported)",
+   "shader": "sc-satin"
+  },
+  {
+   "name": "Marble",
+   "rejected": false,
+   "what": "Warm marble veins slowly moving.",
+   "feeling": "classic, material",
+   "fits": "interiors, beauty, luxury",
+   "family": "Materials and surfaces (imported)",
+   "shader": "sc-marble"
+  },
+  {
+   "name": "Printed on paper",
+   "rejected": false,
+   "what": "The image printed on paper with fibres, folds, wrinkles and drops.",
+   "feeling": "tactile, handmade",
+   "fits": "editorial, invitations, portfolios",
+   "family": "Image treatments (imported)",
+   "shader": "paper-paper-texture"
+  },
+  {
+   "name": "CMYK halftone",
+   "rejected": false,
+   "what": "Four ink screens with grain, like a printed page.",
+   "feeling": "print, pop",
+   "fits": "posters, magazines, merch",
+   "family": "Image treatments (imported)",
+   "shader": "paper-halftone-cmyk"
+  },
+  {
+   "name": "Gooey halftone",
+   "rejected": false,
+   "what": "One ink in soft hex dots that melt together.",
+   "feeling": "graphic, bold",
+   "fits": "posters, music, culture",
+   "family": "Image treatments (imported)",
+   "shader": "paper-halftone-dots"
+  },
+  {
+   "name": "Prism lens",
+   "rejected": false,
+   "what": "The image through a fisheye ring of prisms with colour dispersion.",
+   "feeling": "optical, striking",
+   "fits": "product heroes, music",
+   "family": "Optics and distortion (imported)",
+   "shader": "paper-lens-distortion"
+  },
+  {
+   "name": "Under water",
+   "rejected": false,
+   "what": "The image under a moving water surface with caustics.",
+   "feeling": "calm, summer",
+   "fits": "travel, wellness, pools",
+   "family": "Optics and distortion (imported)",
+   "shader": "paper-water"
+  },
+  {
+   "name": "Fluted glass over an image",
+   "rejected": false,
+   "what": "The image behind ribbed glass with shadows and highlights.",
+   "feeling": "architectural, premium",
+   "fits": "interiors, hospitality, hero photos",
+   "family": "Optics and distortion (imported)",
+   "shader": "paper-fluted-glass"
+  },
+  {
+   "name": "Spherize",
+   "rejected": false,
+   "what": "The image mapped onto a lit sphere.",
+   "feeling": "playful, bold",
+   "fits": "planets, toys, badges",
+   "family": "Optics and distortion (imported)",
+   "shader": "sc-spherize"
+  },
+  {
+   "name": "Wave distortion",
+   "rejected": false,
+   "what": "The image sways on a slow wave.",
+   "feeling": "dreamy, liquid",
+   "fits": "music, summer, intros",
+   "family": "Optics and distortion (imported)",
+   "shader": "sc-wave-distortion"
+  },
+  {
+   "name": "Flow field",
+   "rejected": false,
+   "what": "Fluid-like distortion with constant smooth motion.",
+   "feeling": "organic, alive",
+   "fits": "art, nature, backgrounds from photos",
+   "family": "Optics and distortion (imported)",
+   "shader": "sc-flow-field"
   }
- ]
+ ],
+ "inputs": {
+  "anamorphic-flare": {
+   "kind": "generator",
+   "suits": []
+  },
+  "aura": {
+   "kind": "generator",
+   "suits": []
+  },
+  "bokeh": {
+   "kind": "generator",
+   "suits": []
+  },
+  "burning-dissolve": {
+   "kind": "generator",
+   "suits": []
+  },
+  "caustics": {
+   "kind": "generator",
+   "suits": []
+  },
+  "chromatic-edge": {
+   "kind": "generator",
+   "suits": []
+  },
+  "crt-screen": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "type"
+   ]
+  },
+  "dust-motes": {
+   "kind": "generator",
+   "suits": []
+  },
+  "fluted-glass": {
+   "kind": "generator",
+   "suits": []
+  },
+  "glitch": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "night"
+   ]
+  },
+  "grain-light": {
+   "kind": "generator",
+   "suits": []
+  },
+  "grain-mesh": {
+   "kind": "generator",
+   "suits": []
+  },
+  "grain-silk": {
+   "kind": "generator",
+   "suits": []
+  },
+  "halftone": {
+   "kind": "generator",
+   "suits": []
+  },
+  "heat-number": {
+   "kind": "type",
+   "suits": [
+    "number"
+   ]
+  },
+  "ink-in-water": {
+   "kind": "generator",
+   "suits": []
+  },
+  "iridescent-film": {
+   "kind": "generator",
+   "suits": []
+  },
+  "light-leak": {
+   "kind": "generator",
+   "suits": []
+  },
+  "liquid-glass-lens": {
+   "kind": "generator",
+   "suits": []
+  },
+  "living-halo": {
+   "kind": "generator",
+   "suits": []
+  },
+  "moire": {
+   "kind": "generator",
+   "suits": []
+  },
+  "ordered-dither": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-color-panels": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-fluted-glass": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "flowers",
+    "night"
+   ]
+  },
+  "paper-gem-smoke": {
+   "kind": "generator",
+   "suits": [
+    "shape"
+   ]
+  },
+  "paper-god-rays": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-halftone-cmyk": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "product"
+   ]
+  },
+  "paper-halftone-dots": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "product"
+   ]
+  },
+  "paper-lens-distortion": {
+   "kind": "filter",
+   "suits": [
+    "architecture",
+    "photo"
+   ]
+  },
+  "paper-liquid-metal": {
+   "kind": "generator",
+   "suits": [
+    "shape"
+   ]
+  },
+  "paper-liquid-metal-backdrop": {
+   "kind": "generator",
+   "suits": [
+    "shape"
+   ]
+  },
+  "paper-mesh-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-neuro-noise": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-paper-texture": {
+   "kind": "filter",
+   "suits": [
+    "poster",
+    "photo"
+   ]
+  },
+  "paper-smoke-ring": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-static-mesh-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-static-radial-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-warp": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-warp-nectar": {
+   "kind": "generator",
+   "suits": []
+  },
+  "paper-water": {
+   "kind": "filter",
+   "suits": [
+    "landscape",
+    "photo"
+   ]
+  },
+  "pixel-mosaic": {
+   "kind": "generator",
+   "suits": []
+  },
+  "ripple": {
+   "kind": "generator",
+   "suits": []
+  },
+  "risograph": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-flow-field": {
+   "kind": "filter",
+   "suits": [
+    "landscape",
+    "flowers"
+   ]
+  },
+  "sc-flowing-gradient": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-marble": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-satin": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-spherize": {
+   "kind": "filter",
+   "suits": [
+    "product",
+    "portrait"
+   ]
+  },
+  "sc-studio-background": {
+   "kind": "generator",
+   "suits": []
+  },
+  "sc-wave-distortion": {
+   "kind": "filter",
+   "suits": [
+    "landscape",
+    "photo"
+   ]
+  },
+  "smoke": {
+   "kind": "generator",
+   "suits": []
+  },
+  "star-warp": {
+   "kind": "generator",
+   "suits": []
+  },
+  "thermal-number": {
+   "kind": "type",
+   "suits": [
+    "number"
+   ]
+  },
+  "topographic": {
+   "kind": "generator",
+   "suits": []
+  },
+  "torch": {
+   "kind": "generator",
+   "suits": []
+  },
+  "tr-billow-wipe": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-bokeh-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-book-flip": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-brush-wipe": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-condensation": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-cross-zoom": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-disintegrate": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-flow-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-ink-bleed": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-inverted-page-curl": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-lens-push": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-marbling-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-paint-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-paper-tear": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-reeded-glass": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-sketch-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-slit-scan": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-soak": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-split-diopter": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-stipple-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-tonal-hills": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-unstir": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-vaporize": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-viscous-fingers": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "tr-watercolor-dissolve": {
+   "kind": "transition",
+   "suits": [
+    "photo pair"
+   ]
+  },
+  "two-lights": {
+   "kind": "generator",
+   "suits": []
+  },
+  "vhs-tape": {
+   "kind": "filter",
+   "suits": [
+    "portrait",
+    "night"
+   ]
+  },
+  "voronoi-cells": {
+   "kind": "generator",
+   "suits": []
+  },
+  "watercolor": {
+   "kind": "generator",
+   "suits": []
+  }
+ }
 }

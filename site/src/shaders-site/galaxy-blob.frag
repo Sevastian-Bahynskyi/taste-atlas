@@ -15,6 +15,12 @@ uniform float GS;             // galaxy disc radius, CSS px
 uniform vec2 ZC;              // where the camera dives towards
 uniform float ZOOM;           // dive, 1 none
 uniform vec2 PAR;             // parallax of the star layers, CSS px
+// The fall into the universe (a long hold; the same shader on a fixed, viewport-sized tile, see average.js):
+uniform vec4 FR;              // the exhibit's box in this tile's CSS px (x0 y0 x1 y1); the sky is cut to it ...
+uniform float SPILL;          // ... grown by this much, with liquid rounded corners, as the galaxy spills out of it
+uniform float GF;             // the galaxy, nebula and point stars (1 all .. 0 passed through, only the warp left)
+uniform vec2 WC;              // the warp's vanishing point, CSS px
+uniform vec2 WARP;            // x: warp streak strength 0..1, y: phase (integrated speed)
 
 // ---------- hashing and noise (integer hash: no sin(), no banding at large coordinates)
 uvec2 pcg2(uvec2 v) {
@@ -177,6 +183,26 @@ vec3 farGalaxies(vec2 p, float cell) {
   return tint * b * 0.42;
 }
 
+// The fall: streaks rushing out from the vanishing point, one per spoke at most, in log radius so they speed up
+// and lengthen as they near the edge (the way stars pass a camera falling forward).
+vec3 warp(vec2 p, float N, float salt, float keep) {
+  vec2 d = p - WC;
+  float r = length(d) + 1e-3;
+  float s = (atan(d.y, d.x) / 6.2832 + 0.5) * N, id = floor(s);
+  float h = h12(vec2(id, salt)), g = h12(vec2(id, salt + 13.0));
+  if (h > keep) return vec3(0.0);
+  float lr = log(r / (0.5 * length(CSSZ)));                       // 0 about the screen's edge
+  float head = -3.2 + 3.9 * fract(g + WARP.y * (0.55 + 0.9 * h));
+  float len = 0.06 + 0.5 * WARP.x;
+  float t = (head - lr) / len;                                     // 0 at the head .. 1 at the tail
+  if (t < 0.0 || t > 1.0) return vec3(0.0);
+  float px = abs(fract(s) - 0.5) * 6.2832 * r / N;                 // CSS px off the spoke's centre line
+  float w = 0.55 + 0.9 * exp(lr);
+  float b = exp(-px * px / (w * w)) * (1.0 - t) * smoothstep(0.0, 0.08, t) * smoothstep(-3.0, -1.2, head);
+  vec3 tint = mix(vec3(1.0, 0.84, 0.66), vec3(0.72, 0.84, 1.0), g);
+  return tint * b * (0.5 + 1.4 * (1.0 - h / keep)) * smoothstep(20.0, 120.0, r);
+}
+
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 
 void main() {
@@ -185,6 +211,13 @@ void main() {
 
   float d = -1e4, inside = 1.0;
   float aa = 0.8 / k;
+  // the exhibit's box, spilling: square at SPILL 0 (the same edge as the exhibit tile's scissor), then rounder and liquid
+  vec2 fc0 = 0.5 * (FR.xy + FR.zw), fh = 0.5 * (FR.zw - FR.xy) + SPILL;
+  float frr = min(SPILL * 0.8, min(fh.x, fh.y));
+  vec2 fq = abs(p - fc0) - fh + frr;
+  float fd = length(max(fq, 0.0)) + min(max(fq.x, fq.y), 0.0) - frr - min(SPILL, 36.0) * (vno(p / 80.0 + T * 0.25) - 0.5);
+  float frame = 1.0 - smoothstep(-aa, aa, fd);
+  if (frame <= 0.0) { O = vec4(0.0); return; }
   vec2 lens = vec2(0.0);
   if (FULL < 0.5) {
     d = blob(p);
@@ -201,27 +234,34 @@ void main() {
   q.y /= 0.62;
   q = rot(-T * 0.03) * q;
   vec3 col = vec3(0.008, 0.010, 0.024);
-  // deep space is never flat: faint clouds of colour, magenta into teal, like a wide field
-  vec2 hz = (pz - GC) / 520.0;
-  float neb = fbm3(hz + vec2(T * 0.006, 3.0));
-  float hue = fbm3(hz * 1.6 + 7.0);
-  vec3 nebc = mix(mix(vec3(0.22, 0.02, 0.16), vec3(0.24, 0.08, 0.02), smoothstep(0.5, 0.75, fbm3(hz * 0.8 - 4.0))), vec3(0.0, 0.14, 0.18), smoothstep(0.35, 0.65, hue));
-  col += nebc * smoothstep(0.45, 0.9, neb) * 0.35;
-  col += galaxy(q) * 1.1;
-  col += companion(pz, GC + vec2(-0.95, -0.62) * GS, GS * 0.16) * 0.8;
-  // star layers at three depths: the near ones move more with the blob and dive more
-  vec2 c0 = ZC + (p + lens - ZC) / mix(1.0, ZOOM, 0.5) + PAR * 0.35;
-  vec2 c1 = ZC + (p + lens - ZC) / mix(1.0, ZOOM, 1.0) + PAR * 0.7;
-  vec2 c2 = ZC + (p + lens - ZC) / mix(1.0, ZOOM, 1.6) + PAR * 1.2;
-  col += farGalaxies(c0, 74.0);
-  col += stars(c0, 7.0, 0.20, 0.55, 0.9, 0.0);
-  col += stars(c1, 15.0, 0.35, 0.75, 1.6, 0.25);
-  col += stars(c1 + 3.7, 31.0, 0.45, 0.9, 2.4, 0.35);
-  col += spiked(c2, 230.0) * 1.2;
+  if (GF > 0.002) {
+    vec3 sky = vec3(0.0);
+    // deep space is never flat: faint clouds of colour, magenta into teal, like a wide field
+    vec2 hz = (pz - GC) / 520.0;
+    float neb = fbm3(hz + vec2(T * 0.006, 3.0));
+    float hue = fbm3(hz * 1.6 + 7.0);
+    vec3 nebc = mix(mix(vec3(0.22, 0.02, 0.16), vec3(0.24, 0.08, 0.02), smoothstep(0.5, 0.75, fbm3(hz * 0.8 - 4.0))), vec3(0.0, 0.14, 0.18), smoothstep(0.35, 0.65, hue));
+    sky += nebc * smoothstep(0.45, 0.9, neb) * 0.35;
+    sky += galaxy(q) * 1.1;
+    sky += companion(pz, GC + vec2(-0.95, -0.62) * GS, GS * 0.16) * 0.8;
+    // star layers at three depths: the near ones move more with the blob and dive more (points never blow up into
+    // discs on the fall: past a small zoom the warp carries the motion instead)
+    float zs = min(ZOOM, 2.4);
+    vec2 c0 = ZC + (p + lens - ZC) / mix(1.0, zs, 0.5) + PAR * 0.35;
+    vec2 c1 = ZC + (p + lens - ZC) / mix(1.0, zs, 1.0) + PAR * 0.7;
+    vec2 c2 = ZC + (p + lens - ZC) / mix(1.0, zs, 1.6) + PAR * 1.2;
+    sky += farGalaxies(c0, 74.0);
+    sky += stars(c0, 7.0, 0.20, 0.55, 0.9, 0.0);
+    sky += stars(c1, 15.0, 0.35, 0.75, 1.6, 0.25);
+    sky += stars(c1 + 3.7, 31.0, 0.45, 0.9, 2.4, 0.35);
+    sky += spiked(c2, 230.0) * 1.2;
+    col += sky * GF;
+  }
+  if (WARP.x > 0.002) col += (warp(p, 150.0, 3.0, 0.5) + 0.7 * warp(p, 320.0, 29.0, 0.35)) * WARP.x;
   col = aces(col * 1.25);
   col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 1.18);  // a touch more colour
 
-  float alpha = inside;
+  float alpha = inside * frame;
   if (FULL < 0.5) {
     // the rim: a thin bright line with a spectral fringe, and a little colour spilling onto the grey page
     float ang = atan(p.y - B0.y, p.x - B0.x);

@@ -386,8 +386,8 @@
     },
     {
       "name": "Press",
-      "rule": "Shrink on press; start at 95 % with a fade, never from zero.",
-      "toy": "Two buttons that open a card. Left: card scales from 0 (the wrong way). Right: card enters from 95 % with a fade. Pressing either button shows the button shrinking. A replay button runs both again side by side."
+      "rule": "Plain button: start at 95 % with a fade. When one thing grows into another (pill → panel), morph it from the trigger, even from zero.",
+      "toy": "Two right answers side by side. Left: a plain button; pressing it shrinks to .97 and its confirmation enters from 95 % with a fade. Right: a Filters pill grows into its panel from zero, pinned to the trigger, and becomes its header. A replay button runs both again."
     },
     {
       "name": "Shake",
@@ -398,43 +398,6 @@
       "name": "Tick",
       "rule": "Roll numbers; digits never jump.",
       "toy": "A counter with plus and minus. Each digit is a vertical strip that rolls to its new value with tabular figures; holding plus runs a steady count, and a toggle swaps to the jumping (wrong) version for comparison."
-    }
-  ],
-  "flow": [
-    {
-      "n": 1,
-      "name": "Idea and structure",
-      "who": "atlas",
-      "line": "List the sections or screens, one line each. Approve before any UI.",
-      "act": "A page outline draws itself line by line as a wireframe of sections, each with a one-line note; a tick lands on it at approval."
-    },
-    {
-      "n": 2,
-      "name": "Style and palette",
-      "who": "owner picks",
-      "line": "Three named styles, each with a 2 + 1 palette and type pairing.",
-      "act": "Three style cards with swatches and a type pairing snap in; the picked one grows and sets the page tokens."
-    },
-    {
-      "n": 3,
-      "name": "Plain working build",
-      "who": "atlas",
-      "line": "Real content, working controls, the picked tokens. No effects yet.",
-      "act": "A plain grey landing page appears with real copy and working controls, no motion."
-    },
-    {
-      "n": 4,
-      "name": "Element pass",
-      "who": "owner picks",
-      "line": "Two or three running options per element, from at least two sources.",
-      "act": "Three variants of one element (the nav) run side by side; the owner picks one and the other two fall away."
-    },
-    {
-      "n": 5,
-      "name": "Check",
-      "who": "Impeccable/Emil/Expo",
-      "line": "One bounded round: audit and polish, Emil's review, craft checks.",
-      "act": "A checklist (audit, polish, Emil review, checks.md) draws its ticks one by one, then stops. No score appears."
     }
   ],
   "skills": [
@@ -873,72 +836,6 @@
       ],
       "technique": "three.js baked lighting, scroll drives camera and light intensity",
       "builtWithClaude": true
-    }
-  ],
-  "session": [
-    {
-      "who": "user",
-      "text": "make this landing page feel less AI-made"
-    },
-    {
-      "who": "tool",
-      "text": "read skills/taste-atlas/SKILL.md  (route: \"feels AI-made\")"
-    },
-    {
-      "who": "tool",
-      "text": "run impeccable critique"
-    },
-    {
-      "who": "agent",
-      "text": "Top 3 reasons it reads as AI-made:"
-    },
-    {
-      "who": "agent",
-      "text": "1. Purple gradient behind a centred hero. The default."
-    },
-    {
-      "who": "agent",
-      "text": "2. An eyebrow label above every heading."
-    },
-    {
-      "who": "agent",
-      "text": "3. Three identical feature cards. The count is the only decision."
-    },
-    {
-      "who": "tool",
-      "text": "read problems.md  (\"It looks generic / AI-made\")"
-    },
-    {
-      "who": "tool",
-      "text": "read styles.md, elements/hero.md, elements/lists-sections.md"
-    },
-    {
-      "who": "agent",
-      "text": "Style: Swiss Style. 2 + 1: black, white, one signal red. Three options, three kinds:"
-    },
-    {
-      "who": "agent",
-      "text": "A  adopt   Minimal hero reveal. elements/hero.md. Live: reel DggL9gwqxbW at 0:15"
-    },
-    {
-      "who": "agent",
-      "text": "B  adapt   Wordmark as the stage. Live: thelinestudio.com"
-    },
-    {
-      "who": "agent",
-      "text": "C  invent  Rows widen sideways, features as numbers. Live: reel DgdzEbsIdqC at 0:21"
-    },
-    {
-      "who": "agent",
-      "text": "Differ in kind. Nothing removed without a replacement. Pick one."
-    },
-    {
-      "who": "user",
-      "text": "B"
-    },
-    {
-      "who": "agent",
-      "text": "building B plain first. effects after you say so."
     }
   ]
 }

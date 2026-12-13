@@ -7,7 +7,7 @@ import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js"
 
 export const SECTIONS = [
   ["average", "The average"], ["elements", "Elements"], ["ways", "Show work"], ["shaders", "The lenses"], ["styles", "Styles"], ["gradients", "Gradients"],
-  ["thinks", "How it thinks"], ["flow", "Flow"], ["works", "Works with"], ["universe", "The universe"], ["install", "Install"],
+  ["thinks", "How it thinks"], ["works", "Works with"], ["universe", "The universe"],
 ];
 
 const FAMILY_NAMES = {

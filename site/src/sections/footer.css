@@ -10,9 +10,32 @@
 
 .footer-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; align-items: end; padding-bottom: 96px; }
 .footer-say { margin: 0; font-size: clamp(64px, 7.4vw, 128px); font-variation-settings: "wdth" 76, "wght" 820; color: var(--k); }
-.footer-act { max-width: 460px; justify-self: end; }
-.footer-act-t { margin: 0 0 24px; font: 400 14px/1.6 var(--mono); color: color-mix(in srgb, var(--k) 72%, var(--b)); }
+.footer-act { width: 100%; max-width: 540px; min-width: 0; justify-self: end; scroll-margin-top: 96px; }
+.footer-act-t { margin: 0 0 24px; max-width: 46ch; font: 400 14px/1.6 var(--mono); color: color-mix(in srgb, var(--k) 72%, var(--b)); }
 .footer-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* install, on the bone panel: two tabs, the real lines on a black slab, Copy in lime */
+.footer-tabs { position: relative; display: flex; gap: 24px; margin-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--k) 16%, transparent); }
+.footer-tab { padding: 0 0 10px; border: 0; background: none; color: color-mix(in srgb, var(--k) 65%, var(--b)); font: 800 20px/1 var(--display); font-variation-settings: "wdth" 80, "wght" 800; text-transform: uppercase; cursor: pointer; transition: color .2s; }
+.footer-tab:hover, .footer-tab[aria-selected="true"] { color: var(--k); }
+.footer-tab:focus-visible { outline: 2px solid var(--k); outline-offset: 4px; border-radius: 2px; }
+.footer-tab-ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--k); }
+.footer-pane[hidden] { display: none; }
+.footer-cmd {
+  margin: 0 0 16px; padding: 24px; border-radius: 12px; background: var(--k); color: var(--b);
+  font: 400 12.5px/1.65 var(--mono); white-space: normal; user-select: text;
+}
+.footer-cmd code { display: flex; flex-direction: column; gap: 6px; }
+.footer-ln { display: block; padding-left: 2ch; text-indent: -2ch; overflow-wrap: anywhere; }
+.footer-ps { color: var(--dim); user-select: none; }
+.footer-ask { color: var(--pop); }
+.footer-copy { min-width: 9.5em; justify-content: center; }
+.footer-copy-t { display: inline-block; min-width: 6ch; text-align: left; }
+.footer-copy-k { width: 0; overflow: hidden; display: inline-grid; transition: width .2s cubic-bezier(.2, .8, .2, 1); }
+.footer-copy.is-copied .footer-copy-k { width: 20px; }
+.footer-copy-k svg { width: 20px; height: 20px; fill: none; stroke: var(--on-pop); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.footer-copy-k path { stroke-dasharray: 1; }
+.footer-also { margin: 16px 0 0; font: 400 12px/1.55 var(--mono); color: color-mix(in srgb, var(--k) 62%, var(--b)); }
 #footer .btn { border-color: color-mix(in srgb, var(--k) 22%, transparent); color: var(--k); }
 #footer .btn.go { background: var(--pop); border-color: var(--k); color: var(--on-pop); }
 #footer .btn:hover { border-color: var(--k); }
@@ -62,6 +85,7 @@
 /* a phone: the elements list is one column, so every name and its count shows in full */
 @media (max-width: 600px) {
   .footer-col-el ol { columns: 1; }
+  .footer-cmd { padding: 16px; }
 }
 
 /* ------------------------------------------------------------------ egg: `slop` (deliberately everything we ban) */
