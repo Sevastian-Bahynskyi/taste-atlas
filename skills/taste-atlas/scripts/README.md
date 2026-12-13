@@ -1,13 +1,32 @@
-# verify.mjs
+# Skill tools
+
+Use the absolute skill directory in place of `<skill>`. Run from the project directory. Keep temporary screenshots outside the repository.
+
+## Search and source review
+
+```sh
+node "<skill>/scripts/find.mjs" cards-galleries
+node "<skill>/scripts/find.mjs" buttons-controls copied
+node "<skill>/scripts/find.mjs" "tilted drum"
+node "<skill>/scripts/review.mjs" src/Card.tsx src/card.css
+```
+
+Search returns up to three short matches. It accepts an optional element slug, then English keywords, an alias or an ID. An exact lookup can explain an exclusion or locate a shader recipe by name. For a missing category use the suggested element page. To run a demo see [library playback](../library/README.md#see-it-live).
+
+Review only relevant source files. Hints are advisory. Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
+
+## Browser verification
+
+`shoot` returns 1 for overflow, browser errors or suspected rendered markers. It prints counts and element coordinates without page text. Check the screenshots and source, correct confirmed problems and rerun. Document false positives. A clean run still needs human or agent visual inspection. Hidden states, canvas, embedded frames and arbitrary language or markup can evade detection.
 
 Captures for web work: showing options side by side, checking a build at phone and desktop width, and recording a live reference to rebuild from (see [`../sources.md`](../sources.md#look-then-rebuild)). Web only; for the app use the simulator. It needs Playwright from your own project (this repository has none): run it where `node_modules/playwright` exists, or set `PLAYWRIGHT_FROM=/path/to/package.json`. `CHROMIUM=/path/to/chrome` picks the browser binary.
 
 ```sh
-node verify.mjs shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, 320 px, 200 % text; overflow + console errors
-node verify.mjs perf page.html                        # idle and main-thread cost at 390 px, 4× CPU throttle (a health check, not a gate)
-node verify.mjs strip page.html --sel .gallery --do hold   # frame strip: flick | hold | idle | tap | scroll | play
-node verify.mjs shoot page.html --steps 6             # also first-screen shots at 6 scroll positions (pinned sections)
-node verify.mjs ref https://example.com --steps 6     # private captures of a reference for the reviewer; blank frames skipped
+node "<skill>/scripts/verify.mjs" shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, 320 px, 200 % text; overflow + console errors
+node "<skill>/scripts/verify.mjs" perf page.html                        # idle and main-thread cost at 390 px, 4× CPU throttle (nonzero exit on gate failure)
+node "<skill>/scripts/verify.mjs" strip page.html --sel .gallery --do hold   # frame strip: flick | hold | idle | tap | scroll | play
+node "<skill>/scripts/verify.mjs" shoot page.html --steps 6             # also first-screen shots at 6 scroll positions (pinned sections)
+node "<skill>/scripts/verify.mjs" ref https://example.com --steps 6     # private captures of a reference for the reviewer; blank frames skipped
 ```
 
 Reference captures are other people's work: keep them out of the repository.

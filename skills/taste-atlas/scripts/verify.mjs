@@ -20,6 +20,7 @@
 //       (auto-play-once effects).
 //
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
+import { inspectMarkers } from "./markers.mjs";
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
@@ -58,8 +59,8 @@ async function open(ctxOpts, { probe = false, throttle = 0 } = {}) {
   if (probe) await ctx.addInitScript(PROBE);
   const page = await ctx.newPage();
   const errors = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => m.type() === "error" && errors.push("console"));
+  page.on("pageerror", () => errors.push("page"));
   let cdp;
   if (throttle) { cdp = await ctx.newCDPSession(page); await cdp.send("Performance.enable"); await cdp.send("Emulation.setCPUThrottlingRate", { rate: throttle }); }
   await page.goto(url, { waitUntil: "load" });
@@ -67,6 +68,7 @@ async function open(ctxOpts, { probe = false, throttle = 0 } = {}) {
 }
 
 async function shoot() {
+  let failed = false;
   const runs = [
     ["390", PHONE, {}], ["1440", DESK, {}],
     ["390-dark", PHONE, { colorScheme: "dark" }], ["1440-dark", DESK, { colorScheme: "dark" }],
@@ -84,9 +86,15 @@ async function shoot() {
       await scrollShots(page, `${name}-scroll`, +opt("steps", 0));
     }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    console.log(`${name}: ${over > 0 ? `OVERFLOW ${over}px` : "no overflow"}${errors.length ? `; ${errors.length} errors: ${errors.slice(0, 2).join(" | ")}` : ""}`);
+    const markers = await page.evaluate(inspectMarkers);
+    const issues = [...(over > 0 ? ["overflow " + over + "px"] : []),
+      ...(errors.length ? [errors.length + " browser errors"] : []), ...markers.slice(0, 5)];
+    if (markers.length > 5) issues.push((markers.length - 5) + " more markers");
+    if (issues.length) failed = true;
+    console.log(name + ": " + (issues.join(", ") || "no automatic findings"));
     await ctx.close();
   }
+  return failed ? 1 : 0;
 }
 
 // first-screen shots at evenly spaced scroll positions; skips frames that are one flat colour (loaders, blank WebGL)
@@ -212,7 +220,7 @@ async function strip() {
 }
 
 let code = 0;
-try { code = cmd === "shoot" ? (await shoot(), 0) : cmd === "ref" ? (await ref(), 0) : cmd === "perf" ? await perf() : cmd === "strip" ? await strip() : 2; }
+try { code = cmd === "shoot" ? await shoot() : cmd === "ref" ? (await ref(), 0) : cmd === "perf" ? await perf() : cmd === "strip" ? await strip() : 2; }
 finally { await browser.close(); }
 if (code === 2 && !["shoot", "ref", "perf", "strip"].includes(cmd)) console.error(`unknown command ${cmd}`);
 process.exit(code);

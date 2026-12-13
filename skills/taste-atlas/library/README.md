@@ -4,13 +4,14 @@ Everything the owner has already judged, in one place: a running demo of every l
 
 ## Find a thing (cheaply)
 
+- From the skill directory use `node scripts/find.mjs cylinder` for compact matches.
 - `grep -i "cylinder" library/INDEX.md`: one line per effect, and every other name it goes by is on that line (aliases come from [`aliases.json`](aliases.json)).
 - Or read one element's block: `sed -n '/^## cards-galleries/,/^## /p' library/INDEX.md`. "Already liked" (★ then ✓) comes first.
 - Don't read `demos/` to browse. Open one demo file only when you build that thing.
 
 ## See it live
 
-Serve the skill folder over HTTP (`python3 -m http.server -d skills/taste-atlas 8000`), then open:
+Serve the skill folder over HTTP (`python3 -m http.server --bind 127.0.0.1 -d skills/taste-atlas 8000`), then open:
 - `library/view.html?id=r4-tilted-drum`: one demo at the size it was made for (about 440 × 320); `&size=fill` fills the screen, which suits most canvas and WebGL demos;
 - `library/view.html?element=cards-galleries` or `?family=scroll-3d`: a grid that runs each demo while it is on screen.
 
@@ -43,6 +44,8 @@ demo.destroy(); // stops its loops, removes listeners, frees WebGL
 On 10 Dec the owner answered "No" to five carousels (cylinder, dome, globe, helix, drag wall) on a page where none of the links opened; they are recorded as `unseen`. On 11 Dec the owner said they love 6G Studio's helix, Outpace's curved wall, Phantom's drag wall, the whole "Scroll in depth" page and `r4-sphere-index`. The three "Scroll in depth" demos rejected live on 9 Dec stay rejected: the page-wide love was not read as overturning them.
 
 ## Update it
+
+Only when explicitly curating the shared Atlas. Keep local project preferences separate. Run build commands from the Atlas repository root.
 
 - New verdict from chat or a page: add it to [`verdicts.json`](verdicts.json) (target id, v, date, seen, where, note); never delete an old one.
 - New name for an effect: add it to [`aliases.json`](aliases.json). Element placement and same-effect merges: [`curation.json`](curation.json).

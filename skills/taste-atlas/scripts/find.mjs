@@ -1,0 +1,65 @@
+import { readFileSync, readdirSync } from "node:fs";
+
+const { entries } = JSON.parse(readFileSync(new URL("../library/index.json", import.meta.url), "utf8"));
+const elements = readdirSync(new URL("../elements/", import.meta.url))
+  .filter(name => name.endsWith(".md") && name !== "README.md").map(name => name.slice(0, -3));
+const args = process.argv.slice(2).join(" ").trim().toLowerCase().split(/\s+/);
+const element = elements.includes(args[0]) ? args.shift() : null;
+const query = args.join(" ");
+const page = element ? "elements/" + element + ".md" : "elements/README.md";
+if (!query && !element) {
+  console.error("node find.mjs [element] [English keywords, alias or id]\n" + elements.join(" "));
+  process.exit(2);
+}
+
+function match(entry) {
+  const names = [entry.name, ...entry.aliases].map(s => s.toLowerCase());
+  if (!query) return 1;
+  if (entry.id === query) return 6;
+  if (names.includes(query)) return 5;
+  const title = [entry.id, ...names].join(" ");
+  if (title.includes(query)) return 4;
+  if (args.every(word => title.includes(word))) return 3;
+  const text = [title, entry.feel, entry.tech, entry.element].join(" ").toLowerCase();
+  return args.every(word => text.includes(word)) ? 2 : 0;
+}
+
+const matches = entries.filter(e => !element || e.element === element)
+  .map(e => ({ e, score: match(e) })).filter(x => x.score)
+  .sort((a, b) => b.score - a.score);
+const exact = matches.filter(x => x.score >= 5);
+const candidates = exact.length ? exact : matches.filter(x => ["good", "loved"].includes(x.e.status));
+if (!candidates.length) {
+  const groups = JSON.parse(readFileSync(new URL("../techniques/recipes/gallery.json", import.meta.url), "utf8"));
+  const recipe = !element && groups.flatMap(group => group.items)
+    .find(item => item.shader && [item.id, item.name.toLowerCase(), item.shader].includes(query));
+  if (recipe) {
+    console.log(recipe.name + " (local recipe) · techniques/recipes/shaders/" + recipe.shader + ".frag · see techniques/README.md");
+  } else {
+    console.log("No curated matches. Try " + page + " or a shorter English query.");
+  }
+}
+const seen = new Set();
+const source = e => e.live[0] || e.source?.url;
+const selected = [];
+for (const { e } of candidates) {
+  const key = source(e)?.split(" ")[0] || e.id;
+  if (!seen.has(key)) selected.push(e);
+  seen.add(key);
+  if (selected.length === 3) break;
+}
+for (const { e } of candidates) {
+  if (selected.length === 3) break;
+  if (!selected.includes(e)) selected.push(e);
+}
+for (const e of selected) {
+  if (e.status === "rejected") {
+    console.log(e.id + " — rejected. Exclude from suggestions.");
+    continue;
+  }
+  const action = ["good", "loved"].includes(e.status) ? e.status : e.status + " — preview and confirm first";
+  const demo = e.demo ? "library/view.html?id=" + e.id : e.code ? "library/" + e.code : "";
+  const detail = e.feel || e.tech || "";
+  console.log([e.id + " (" + action + ")", e.name, detail.length > 150 ? detail.slice(0,147) + "…" : detail,
+    source(e), demo, "elements/" + e.element + ".md"].filter(Boolean).join(" · "));
+}

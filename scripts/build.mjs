@@ -171,7 +171,7 @@ function stylesFiles() {
   const risk = (s) => (s.slop_risk === "low" ? "low" : `**${s.slop_risk}**`);
   const idx = [HEAD, "# Styles", "",
     `${styles.length} named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Each entry has its marks (type, colour, shape, texture, motion), prompt words, where it fits and fails, how to build it on the web and in an app, and live examples.`, "",
-    "**At step 2 of the flow,** offer three styles that fit the product, from at least two families. For each, write a 2 + 1 palette and a type pairing from its marks. Show one live example of each, and on the real content when you can. **Slop risk** high means AI defaults collapse into it; its page says how to do it well.", ""];
+    "**When exploring a new style,** offer two or three styles that fit the product, from different families. For each, suggest a palette and a type pairing from its marks. Show one live example of each, and on the real content when you can. **Slop risk** high means AI defaults collapse into it; its page says how to do it well.", ""];
   for (const f of fams) {
     const ss = styles.filter((s) => s.family === f);
     idx.push(`## [${FAMILY_NAMES[f] || f}](styles/${f}.md)`, "", "| Style | Look | Slop risk |", "|---|---|---|");
