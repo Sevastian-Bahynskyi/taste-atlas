@@ -7,7 +7,7 @@ import { homedir } from "node:os";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
-const atlasRepo = process.env.ATLAS ?? join(homedir(), "Developer/personal/effects-atlas");
+const atlasRepo = process.env.ATLAS ?? join(homedir(), "Developer/personal/taste-atlas");
 const skill = join(atlasRepo, "skills/taste-atlas");
 const read = (p) => readFileSync(join(skill, p), "utf8");
 
