@@ -6,8 +6,8 @@
   "styles": 71,
   "families": 10,
   "refs": 37,
-  "shaders": 39,
-  "effects": 66
+  "shaders": 31,
+  "effects": 58
  },
  "elements": [
   {
@@ -4104,24 +4104,6 @@
    "shader": "caustics"
   },
   {
-   "name": "Light shafts",
-   "rejected": true,
-   "what": "God rays from above.",
-   "feeling": "spiritual, dramatic",
-   "fits": "rarely: a reveal",
-   "family": "Light and auras",
-   "shader": "light-shafts"
-  },
-  {
-   "name": "Aurora curtains",
-   "rejected": true,
-   "what": "Northern-light curtains with streaks.",
-   "feeling": "night, nature",
-   "fits": "—",
-   "family": "Light and auras",
-   "shader": "aurora-curtains"
-  },
-  {
    "name": "Ordered dither",
    "rejected": false,
    "what": "Two inks with a Bayer pattern.",
@@ -4518,24 +4500,6 @@
    "shader": "burning-dissolve"
   },
   {
-   "name": "Pixel dissolve",
-   "rejected": true,
-   "what": "Blocks switch at random.",
-   "feeling": "digital transition",
-   "fits": "game-like, retro",
-   "family": "Transitions",
-   "shader": "pixel-dissolve"
-  },
-  {
-   "name": "Liquid wipe",
-   "rejected": true,
-   "what": "A wavy, refracting edge sweeps across.",
-   "feeling": "fluid transition",
-   "fits": "hero image changes, carousels",
-   "family": "Transitions",
-   "shader": "liquid-wipe"
-  },
-  {
    "name": "Frosted glass, done right",
    "rejected": false,
    "what": "Blur, fine noise, a bright top edge, over moving colour.",
@@ -4570,42 +4534,6 @@
    "fits": "skeleton states",
    "family": "Surfaces",
    "shader": null
-  },
-  {
-   "name": "Displacement on hover",
-   "rejected": true,
-   "what": "The picture melts near the pointer.",
-   "feeling": "liquid, interactive",
-   "fits": "portfolio images, galleries",
-   "family": "Image treatments",
-   "shader": "displacement-hover"
-  },
-  {
-   "name": "Gradient map",
-   "rejected": true,
-   "what": "A grey image recoloured with two colours (duotone).",
-   "feeling": "editorial, branded photos",
-   "fits": "unifying mixed photography",
-   "family": "Image treatments",
-   "shader": "gradient-map"
-  },
-  {
-   "name": "Pixel sorting",
-   "rejected": true,
-   "what": "Bright pixels dragged into streaks.",
-   "feeling": "glitch-art, edgy",
-   "fits": "music, art",
-   "family": "Image treatments",
-   "shader": "pixel-sort"
-  },
-  {
-   "name": "Posterize",
-   "rejected": true,
-   "what": "Colour flattened into a few bands.",
-   "feeling": "graphic, flat",
-   "fits": "posters, illustration-like heroes",
-   "family": "Image treatments",
-   "shader": "posterize"
   }
  ]
 }

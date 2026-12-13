@@ -1,15 +1,11 @@
 {
- "note": "What each shader takes as input, so it is shown on the right picture. generator: makes its own image, show it raw and full-bleed. filter: needs a picture under it (suits = the kinds that show it best). transition: needs two matching pictures. type: needs a type or number mask. Some own recipes (halftone, posterize, pixel-sort, ripple…) paint their own demo and are generators as written; port them to read TX before using them as filters.",
+ "note": "What each shader takes as input, so it is shown on the right picture. generator: makes its own image, show it raw and full-bleed. filter: needs a picture under it (suits = the kinds that show it best). transition: needs two matching pictures. type: needs a type or number mask. Some own recipes (halftone, ripple…) paint their own demo and are generators as written; port them to read TX before using them as filters.",
  "shaders": {
   "anamorphic-flare": {
    "kind": "generator",
    "suits": []
   },
   "aura": {
-   "kind": "generator",
-   "suits": []
-  },
-  "aurora-curtains": {
    "kind": "generator",
    "suits": []
   },
@@ -36,10 +32,6 @@
     "type"
    ]
   },
-  "displacement-hover": {
-   "kind": "generator",
-   "suits": []
-  },
   "dust-motes": {
    "kind": "generator",
    "suits": []
@@ -54,10 +46,6 @@
     "portrait",
     "night"
    ]
-  },
-  "gradient-map": {
-   "kind": "generator",
-   "suits": []
   },
   "grain-light": {
    "kind": "generator",
@@ -93,15 +81,7 @@
    "kind": "generator",
    "suits": []
   },
-  "light-shafts": {
-   "kind": "generator",
-   "suits": []
-  },
   "liquid-glass-lens": {
-   "kind": "generator",
-   "suits": []
-  },
-  "liquid-wipe": {
    "kind": "generator",
    "suits": []
   },
@@ -217,19 +197,7 @@
     "photo"
    ]
   },
-  "pixel-dissolve": {
-   "kind": "generator",
-   "suits": []
-  },
   "pixel-mosaic": {
-   "kind": "generator",
-   "suits": []
-  },
-  "pixel-sort": {
-   "kind": "generator",
-   "suits": []
-  },
-  "posterize": {
    "kind": "generator",
    "suits": []
   },

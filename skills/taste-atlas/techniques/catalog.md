@@ -21,8 +21,6 @@ Fields of light with a shape, drifting noise and moving grain.
 | **Living halo**<br>A ring of light that wobbles and shifts colour. | mysterious, premium | loading/AI-thinking state, an avatar or logo frame | behind body copy; as the default "AI" look | shader `living-halo.frag` | [Aceternity glowing effects](https://ui.aceternity.com/components) |
 | **Two lights meeting**<br>Two coloured lights drift together and flash white. | connection, togetherness | two-party products (pairing, matching, sync) | generic decoration | shader `two-lights.frag` | — |
 | **Water caustics**<br>Light on the bottom of a pool. | water, calm, summer | wellness, travel, anything about water | dense UIs | shader `caustics.frag` | original Voronoi caustics; idea: [Inigo Quilez voronoi](https://iquilezles.org/articles/voronoilines/) |
-| ✗ **Light shafts**<br>God rays from above. | spiritual, dramatic | rarely: a reveal | ambient decoration (reads as cliché) | shader `light-shafts.frag` | [Codrops: god rays](https://tympanus.net/codrops/?s=god+rays) |
-| ✗ **Aurora curtains**<br>Northern-light curtains with streaks. | night, nature | — | most UIs (reads as stock wallpaper) | shader `aurora-curtains.frag` | [Aceternity aurora background](https://ui.aceternity.com/components/aurora-background) |
 
 ## Print textures
 
@@ -137,8 +135,6 @@ Ways one image turns into another.
 | Effect | Feeling | Fits | Avoid | Build | References |
 |---|---|---|---|---|---|
 | **Burning dissolve**<br>Noise eats one image to reveal the next, with a glowing edge. | dramatic transition | page or image transitions | frequent navigation | shader `burning-dissolve.frag` | — |
-| ✗ **Pixel dissolve**<br>Blocks switch at random. | digital transition | game-like, retro | premium | shader `pixel-dissolve.frag` | — |
-| ✗ **Liquid wipe**<br>A wavy, refracting edge sweeps across. | fluid transition | hero image changes, carousels | dense UIs | shader `liquid-wipe.frag` | — |
 
 ## Surfaces
 
@@ -150,17 +146,6 @@ What a card or background is made of.
 | **Soft clay**<br>Puffy 3D shapes from inner and outer shadows. | toy-like, friendly | kids, playful apps | serious products | CSS `css/effects.css` | — |
 | **Embossed paper**<br>Letters pressed into paper. | tactile, paper | stationery, invitations | dark themes | CSS `css/effects.css` | — |
 | **Shimmer loading**<br>A soft light sweeping over placeholders. | loading, polite | skeleton states | decoration | CSS `css/effects.css` | — |
-
-## Image treatments
-
-Effects applied to a picture.
-
-| Effect | Feeling | Fits | Avoid | Build | References |
-|---|---|---|---|---|---|
-| ✗ **Displacement on hover**<br>The picture melts near the pointer. | liquid, interactive | portfolio images, galleries | product photos that must stay exact | shader `displacement-hover.frag` | [Codrops hover effects](https://tympanus.net/codrops/?s=hover+effect) |
-| ✗ **Gradient map**<br>A grey image recoloured with two colours (duotone). | editorial, branded photos | unifying mixed photography | skin tones that must stay natural | shader `gradient-map.frag` | — |
-| ✗ **Pixel sorting**<br>Bright pixels dragged into streaks. | glitch-art, edgy | music, art | calm | shader `pixel-sort.frag` | — |
-| ✗ **Posterize**<br>Colour flattened into a few bands. | graphic, flat | posters, illustration-like heroes | photography | shader `posterize.frag` | — |
 
 ## Imported recipes (round 1, December 2026)
 

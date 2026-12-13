@@ -95,18 +95,6 @@
     "name": "Water caustics",
     "blurb": "Light on the bottom of a pool.",
     "shader": "caustics"
-   },
-   {
-    "id": "light-shafts",
-    "name": "Light shafts",
-    "blurb": "God rays from above.",
-    "shader": "light-shafts"
-   },
-   {
-    "id": "aurora-curtains",
-    "name": "Aurora curtains",
-    "blurb": "Northern-light curtains with streaks.",
-    "shader": "aurora-curtains"
    }
   ]
  },
@@ -497,18 +485,6 @@
     "name": "Burning dissolve",
     "blurb": "Noise eats one image to reveal the next, with a glowing edge.",
     "shader": "burning-dissolve"
-   },
-   {
-    "id": "pixel-dissolve",
-    "name": "Pixel dissolve",
-    "blurb": "Blocks switch at random.",
-    "shader": "pixel-dissolve"
-   },
-   {
-    "id": "liquid-wipe",
-    "name": "Liquid wipe",
-    "blurb": "A wavy, refracting edge sweeps across.",
-    "shader": "liquid-wipe"
    }
   ]
  },
@@ -543,37 +519,6 @@
     "blurb": "A soft light sweeping over placeholders.",
     "css": "shimbg",
     "html": "<div class=\"shim\"><i style=\"width:60%\"></i><i></i><i style=\"width:80%\"></i><i style=\"width:45%\"></i></div>"
-   }
-  ]
- },
- {
-  "title": "Image treatments",
-  "text": "Effects applied to a picture.",
-  "items": [
-   {
-    "id": "displacement-hover",
-    "name": "Displacement on hover",
-    "blurb": "The picture melts near the pointer.",
-    "shader": "displacement-hover",
-    "pointer": true
-   },
-   {
-    "id": "gradient-map",
-    "name": "Gradient map",
-    "blurb": "A grey image recoloured with two colours (duotone).",
-    "shader": "gradient-map"
-   },
-   {
-    "id": "pixel-sort",
-    "name": "Pixel sorting",
-    "blurb": "Bright pixels dragged into streaks.",
-    "shader": "pixel-sort"
-   },
-   {
-    "id": "posterize",
-    "name": "Posterize",
-    "blurb": "Colour flattened into a few bands.",
-    "shader": "posterize"
    }
   ]
  },

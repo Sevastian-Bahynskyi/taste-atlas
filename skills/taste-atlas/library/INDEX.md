@@ -228,7 +228,7 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ✗ r4-lenticular-postcard · Lenticular postcard · bad 2026-12-09 live · no code kept
 - ✗ r4-prism-wall · Wall of turning prisms, four pictures · bad 2026-12-09 live · no code kept
 - ✗ r4-rubber-reel · Rubber-band reel · bad 2026-12-09 live · no code kept
-- ✗ idea-x-displacement-hover · Displacement on hover: the picture melts near the pointer (catalog ✗; shader recipe kept in techniques/recipes) · aka liquid distortion, displacement on hover, displacement · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-displacement-hover · Displacement on hover: the picture melts near the pointer (shader recipe removed) · aka liquid distortion, displacement on hover, displacement · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## sheets-modals
 
@@ -291,11 +291,11 @@ Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 - ✗ r4-print-registration · Print plates snapping into register · bad 2026-12-09 live · no code kept
 - ✗ r4-voxel-dunes · Dune flyover from a height map · bad 2026-12-09 live · no code kept
 - ✗ r4-b-room-particles-morph · Particles morph inside a room · bad 2026-12-09 preview · clip private (lab only)
-- ✗ idea-x-aurora-curtains · Aurora curtains (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
-- ✗ idea-x-gradient-map · Gradient map (duotone) (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
-- ✗ idea-x-light-shafts · Light shafts (god rays from above) (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
-- ✗ idea-x-pixel-sorting · Pixel sorting (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
-- ✗ idea-x-posterize · Posterize (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-aurora-curtains · Aurora curtains (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-gradient-map · Gradient map (duotone) (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-light-shafts · Light shafts (god rays from above) (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-pixel-sorting · Pixel sorting (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-posterize · Posterize (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## type-motion
 
@@ -420,8 +420,8 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 **Rejected**
 - ✗ r4-accordion-brochure · Folded brochure opening flat · bad 2026-12-09 live · no code kept
 - ✗ r4-glass-slat-transition · Glass slats turning between two stories · bad 2026-12-09 live · no code kept
-- ✗ idea-x-liquid-wipe · Liquid wipe: a wavy refracting edge sweeps across (catalog ✗; shader recipe kept in techniques/recipes) · aka liquid wipe · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
-- ✗ idea-x-pixel-dissolve · Pixel dissolve (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-liquid-wipe · Liquid wipe: a wavy refracting edge sweeps across (shader recipe removed) · aka liquid wipe · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
+- ✗ idea-x-pixel-dissolve · Pixel dissolve (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## numbers-data
 

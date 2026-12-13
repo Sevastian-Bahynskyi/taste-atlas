@@ -8795,7 +8795,7 @@
    "live": [],
    "id": "idea-x-aurora-curtains",
    "kind": "idea",
-   "name": "Aurora curtains (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Aurora curtains (shader recipe removed)",
    "element": "backgrounds",
    "verdicts": [
     {
@@ -8819,7 +8819,7 @@
    "live": [],
    "id": "idea-x-displacement-hover",
    "kind": "idea",
-   "name": "Displacement on hover: the picture melts near the pointer (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Displacement on hover: the picture melts near the pointer (shader recipe removed)",
    "element": "cards-galleries",
    "verdicts": [
     {
@@ -8839,7 +8839,7 @@
    "live": [],
    "id": "idea-x-gradient-map",
    "kind": "idea",
-   "name": "Gradient map (duotone) (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Gradient map (duotone) (shader recipe removed)",
    "element": "backgrounds",
    "verdicts": [
     {
@@ -8859,7 +8859,7 @@
    "live": [],
    "id": "idea-x-light-shafts",
    "kind": "idea",
-   "name": "Light shafts (god rays from above) (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Light shafts (god rays from above) (shader recipe removed)",
    "element": "backgrounds",
    "verdicts": [
     {
@@ -8881,7 +8881,7 @@
    "live": [],
    "id": "idea-x-liquid-wipe",
    "kind": "idea",
-   "name": "Liquid wipe: a wavy refracting edge sweeps across (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Liquid wipe: a wavy refracting edge sweeps across (shader recipe removed)",
    "element": "transitions",
    "verdicts": [
     {
@@ -8901,7 +8901,7 @@
    "live": [],
    "id": "idea-x-pixel-dissolve",
    "kind": "idea",
-   "name": "Pixel dissolve (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Pixel dissolve (shader recipe removed)",
    "element": "transitions",
    "verdicts": [
     {
@@ -8921,7 +8921,7 @@
    "live": [],
    "id": "idea-x-pixel-sorting",
    "kind": "idea",
-   "name": "Pixel sorting (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Pixel sorting (shader recipe removed)",
    "element": "backgrounds",
    "verdicts": [
     {
@@ -8941,7 +8941,7 @@
    "live": [],
    "id": "idea-x-posterize",
    "kind": "idea",
-   "name": "Posterize (catalog ✗; shader recipe kept in techniques/recipes)",
+   "name": "Posterize (shader recipe removed)",
    "element": "backgrounds",
    "verdicts": [
     {
