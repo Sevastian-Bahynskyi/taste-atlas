@@ -30,6 +30,8 @@ The point of these sources is to know **what exists and what can be built**. A p
 Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat.
 
 ## App screens and motion
+Use the [app index](mobile/apps.md), [structure](mobile/structure.md) and [mobile styles](styles/mobile.md) first. The [element pages](elements/README.md) pair specific screens with ordinary examples. Treat motion inferred from stills as a suggestion.
+
 Checked 14 Dec 2026, not yet rated by the owner. How to use them: [mobile/references.md](mobile/references.md).
 
 | Source | What you get | Free part | Paid part | Best for |

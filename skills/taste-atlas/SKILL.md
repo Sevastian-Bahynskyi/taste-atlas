@@ -17,7 +17,7 @@ Start with the user's task, real content, existing brand, components and platfor
 - **Create** — Reuse established patterns for a component. For new screens or direction use [design](design.md). Propose in plain text and wait for a choice before changing direction unless already decided or delegated.
 - **Explore** — Show distinct options with sources, fit and tradeoffs. Recommend one. Stop before building.
 
-**App work** (Expo, React Native): start at [mobile](mobile.md). Native first, then one signature moment per screen; it links the motion contract, real apps by element and runnable demos.
+**App work** (Expo, React Native): start at [mobile](mobile.md). Choose the [primary object](mobile/structure.md), keep navigation native and give one moment to the product. Check [mobile details](mobile/details.md) before shipping.
 
 ## Retrieve only what helps
 

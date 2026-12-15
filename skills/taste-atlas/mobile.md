@@ -2,6 +2,8 @@
 
 Use the app's current stack and component library. For other stacks use their platform equivalents. Checked against Expo SDK 58 (React Native 0.88, iOS 27): https://expo.dev/changelog/sdk-58.
 
+Start with [the primary object and home](mobile/structure.md). Choose a [style and its layer](styles.md) before drawing the controls.
+
 ## Native first, in this order
 1. **The system's own component.** Behaviour, accessibility and the iOS 26+ Liquid Glass look come free.
    - expo-router `NativeTabs` and `Stack.Toolbar` (stable in SDK 58); native stack with `headerLargeTitle` and `headerSearchBarOptions`.
@@ -24,6 +26,8 @@ Native chrome is the floor, not the design. On top of it:
 ## Pages
 | Need | Page |
 |---|---|
+| First screen, places, steps and AI actions | [mobile/structure.md](mobile/structure.md) |
+| Keyboard, type, persistence and recovery | [mobile/details.md](mobile/details.md) |
 | Springs, gestures, continuity, haptic vocabulary | [mobile/motion.md](mobile/motion.md) |
 | Real apps to study, by element | [mobile/apps.md](mobile/apps.md) |
 | Which library for sheets, menus, toasts, lists, numbers | [mobile/libraries.md](mobile/libraries.md) |
@@ -46,7 +50,7 @@ Native chrome is the floor, not the design. On top of it:
 **Variants:** keep them behind a development switch, compare on the same content on the target device, keep only the chosen one.
 
 ## Before shipping a flow
-- Safe areas, accessible names, 44 pt targets, keyboard avoidance, focus return, interrupted gestures.
+- Run the [34 detail checks](mobile/details.md). Check safe areas, accessible names, 44 pt targets, keyboard avoidance, focus return, interrupted gestures.
 - No decorative status dots or side bars, including absolute views and coloured borders ([slop](mobile/slop.md)).
 - The [back-gesture list](checks.md#back-gesture-bugs-mobile-arshan-adili), at the largest text size, in both themes, on one Android device too.
 - Simulator: `node scripts/verify-native.mjs shoot` captures light, dark and the largest text and lists targets under 44 pt ([tools](scripts/README.md#app-verification-ios-simulator)). By hand: `xcrun simctl ui <device> appearance dark`, `content_size accessibility-extra-extra-extra-large` (reset with `large`), `xcrun simctl io <device> screenshot shot.png`.

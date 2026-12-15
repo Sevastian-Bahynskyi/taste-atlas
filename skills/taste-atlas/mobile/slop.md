@@ -1,62 +1,65 @@
 # Mobile slop and craft markers
 
-What makes a generated React Native app look generic, how to find it in code, and what premium apps do instead. A grep hit is a lead, not a verdict: open the screen and judge it. `node scripts/review.mjs <files>` prints the React Native hints below for files that import from `react-native` ([tools](../scripts/README.md)).
+Judge the defaults inside a style. A soft palette can map moods. A gradient can show the time of day. Remove the effect and ask what the person loses.
 
-Sources: draftbit's 42 numbered tells with a grep block (https://github.com/draftbit/mobile-taste-skill, MIT), unslop-anything's React Native tells and detector (https://github.com/erkamyaman/unslop-anything, MIT; `npx unslop-anything detect --platform mobile src/`), Impeccable's iOS and Android references (https://github.com/pbakaus/impeccable), and vmobify's list of rules agents get wrong (https://vmobify.com/blog/mobile-ui-ux-rules-ai-agents-get-wrong).
+Run `node scripts/review.mjs --counts <files>` from the skill. Files importing from `react-native` get native hints. Inspect each hit in context. For a full pass use the [34 checks](details.md) and [simulator](../scripts/README.md#app-verification-ios-simulator).
 
-## The two hard bans apply on mobile too
-No [status dots](../checks.md#no-status-dots-owner-rule-1112-dec-2026) before labels (a green "● Live", a pulsing ring, an emoji circle) and no [side stripes](../checks.md#no-side-accent-bars-owner-rule-11-dec-2026) (`borderLeftWidth: 3` + a colour on a card, quote or row). In React Native they also hide as a tiny absolute `View` with `borderRadius` and a fill, or as an `Animated.View` that loops opacity. Show state in words, weight and the element itself.
+## Two hard bans
 
-## Tells
-| Kind | Tell | Find it |
+- [Status dots](../checks.md#no-status-dots-owner-rule-1112-dec-2026) include a pulse or coloured circle beside a label. Say “Saved” and change the control itself.
+- [Side stripes](../checks.md#no-side-accent-bars-owner-rule-11-dec-2026) include coloured borders or narrow absolute views on rows, quotes and cards. Group with space, a heading or the whole surface. Keep meaningful chart, map and swatch marks.
+
+## Look for the repeated default
+
+| Tell | Inspect | Change |
 |---|---|---|
-| Visual | Indigo-violet accent with a gradient header or button | `grep -rniE "#(6366F1\|7C3AED\|8B5CF6)"`; more than one `LinearGradient` in the app |
-| Visual | Icon chip row: a 36 to 44 px tinted rounded square before every row | `grep -rnE "(width\|height): ?(36\|40\|44)"` near `borderRadius` and `backgroundColor` |
-| Visual | Card stack: grey screen, white rounded shadowed cards for everything | more than 3 card wrappers on a non-feed screen; `shadowColor` without `elevation` |
-| Visual | Emoji as icons in tabs, buttons and empty states | emoji inside `<Text>` next to a label |
-| Visual | Glass or blur on cards and rows "for premium feel" | `BlurView` / `GlassView` inside `renderItem` or a card; glass on glass |
-| Visual | Radius 20 to 24 on everything, inputs included | one radius value repeated on unrelated roles |
-| Visual | Poppins or Nunito as the "safe custom" font; every screen opens with 32/700 + grey subtitle | `fontFamily: 'Poppins`; identical title style on every screen |
-| Structural | Expo starter leftovers | `grep -rnE "ParallaxScrollView\|HelloWave\|ThemedText\|ThemedView"` |
-| Structural | Web navigation in a phone: hamburger, drawer as primary nav, fake tab bar | `openDrawer`, `Hamburger`; a tab bar built from `View`s |
-| Structural | Hijacked back | `gestureEnabled: false`; `headerShown: false` with a custom chevron; `BackHandler` |
-| Structural | Magic insets instead of safe areas | `paddingTop: 4x-6x`, `paddingBottom: 34`, `StatusBar.currentHeight`; `SafeAreaView` imported from `react-native` |
-| Structural | Unbounded `ScrollView` + `.map` | `grep -rl "<ScrollView" \| xargs grep -l "\.map("` |
-| Structural | Hand-rolled modal or sheet | absolute `View` + backdrop + `useState(visible)` |
-| Structural | Text that cannot grow | `allowFontScaling={false}`; fixed `height` on text containers (body text runs 17 to 53 pt across Dynamic Type sizes, per vmobify) |
-| Structural | Targets under 44 pt (iOS) / 48 dp (Android) | bare 24 px icon `Pressable` with no `hitSlop` |
-| Copy | "Welcome back, Alex! 👋", "Let's get started!", "Oops! Something went wrong", em dashes, Jane Doe, 99.99 % | `grep -rnE "Welcome back\|Oops\|Let's get started\|—"` |
-| Copy | Three-slide onboarding of illustration + headline + dots + Skip | three near-identical onboarding screens |
-| Copy | `Alert.alert` for success, errors and info | `grep -rn "Alert.alert"` outside destructive confirmations |
-| Motion | Default `TouchableOpacity` fade everywhere, or no press state at all | `grep -rn "TouchableOpacity"` |
-| Motion | JavaScript-thread animation | `useNativeDriver: false`; `onScroll` + `setState`; `runOnJS` in Reanimated 4 code (removed) |
-| Motion | Entrance on every element, replaying in recycled cells | `entering={FadeInDown...}` inside `renderItem` |
-| Motion | Haptic spam | `Haptics.impactAsync` in navigation `onPress` handlers or on every row |
-| Motion | Spinner-only loading over the whole screen | `ActivityIndicator` as the only loading state of a content screen |
-| Behaviour | Permission asked at launch | `request*PermissionsAsync` in the root `_layout` or a mount `useEffect` |
-| Behaviour | Dead setting: a toggle that saves nowhere | each settings key must be read somewhere else |
-| Behaviour | Destructive residue: "delete account" leaves notifications, keychain items, caches | the delete handler clears every subsystem the app set up |
-| Behaviour | Only loading and success: no empty, error with retry, offline, refresh | per data screen, look for each branch |
-| Behaviour | In-app light/dark toggle instead of following the system | a theme switch in Settings |
+| Indigo by reflex | `#6366F1`, `#7C3AED`, `#8B5CF6` on headings, icons and buttons | Give one signal colour a job. Leave the rest to the product. |
+| Centred stack on every screen | Illustration, title, caption and full-width button, even for search or a list | Align to what people scan. Put the first action or their data in view. |
+| Glow without a cause | Halo in a resting state with no input or change | Tie it to a real state such as active capture. Remove it when idle. |
+| Pastel cards everywhere | One shade per row, each with its own icon tile and shadow | Group related values on one surface. Keep colour where it encodes a category. |
+| Materials as decoration | `BlurView` or `GlassView` in a card or repeated cell | Keep [glass on floating controls](https://developer.apple.com/videos/play/wwdc2025/219/). |
+| One radius for every role | A field, sheet and button all use 24 | Set a scale by role. For example, use 8 for fields, 16 for cards and pills for primary actions. |
+| Mixed greys | Blue captions on warm stone dividers | Pick one neutral family. Check both themes. |
+| One serif word in a sans headline | A word changes family just for emphasis | Use weight or italic within the face. |
+| Artwork from several sets | Shifting light, palette, stroke or backdrop | Keep one illustration style and light source. Match the surface or export transparent. Downsample from a larger original. |
+| Emoji as chrome | An emoji in a tab, button or empty state | Use the platform symbol or one consistent icon set. |
+| Placeholder voice | Generic greetings, sample names, “Oops”, three ways to start | Give one intent one label. Check a content screen for three specifics such as a place, a distance and a departure time. |
 
-## Craft markers
-| Marker | What it looks like in code or on screen |
+[Visual and copy checks](https://github.com/NerdBaba/Design-MCP/blob/main/skills/mobile-app-design/SKILL.md) · [Reference questions](https://github.com/NerdBaba/Design-MCP/blob/main/skills/design-research/references/anti-ai-slop.md)
+
+## Check the behaviour too
+
+| Source hint or tell | Verify on the phone |
 |---|---|
-| Springs, critically damped by default | `withSpring(v, { dampingRatio: 1, duration: 350 })`; bounce only after a fling. [motion.md](motion.md) |
-| Interruptible gestures with velocity | GH 3 `usePanGesture`; `onDeactivate` passes `velocityY` into the spring; target from the projected position |
-| Press feedback on every touchable | `PressableScale` or Reanimated 4 `:active`; scale about 0.97; ripple on Android |
-| A haptic vocabulary | `selectionAsync` for pickers and toggles, light impact for commits, notification for async outcomes, nothing on navigation |
-| Native chrome | `NativeTabs`, `headerLargeTitle`, `headerSearchBarOptions`, `Stack.Toolbar`, `contentInsetAdjustmentBehavior="automatic"` |
-| Native sheets | `presentation: 'formSheet'`, `sheetAllowedDetents`, `sheetGrabberVisible` |
-| Peek and menus | `Link.Preview`, `Link.Menu` with SF Symbol icons and a `destructive` action |
-| Continuity | `Link.AppleZoom` / `Link.AppleZoomTarget`; layout transitions instead of remounts; Galeria for photos |
-| Numbers that hold still | `fontVariant: ['tabular-nums']`; `number-flow-react-native` for changing values |
-| System colour and type | `PlatformColor('label')`, `PlatformColor('secondaryLabel')`; SF Pro for UI; New York via `fontFamily: "ui-serif"`; a brand face for display only |
-| Materials only on controls | `GlassView` on floating buttons and toolbars with an `isLiquidGlassAvailable()` fallback |
-| Skeletons in the final layout | placeholders at the real row height and radius; `expo-image` blurhash + `transition`; spinners only inside buttons |
-| The keyboard handled | `KeyboardAwareScrollView`; `textContentType`, `autoComplete`, `keyboardType`, `returnKeyType` on every field |
-| Permission priming | an in-app explanation at the moment of intent, then the system prompt |
-| One signature moment per screen | everything else quiet and native; delight scaled to how rarely the moment happens |
-| Evidence from a device | simulator for layout, a phone for haptics, gestures and 120 fps; both themes and the largest text size |
+| `ParallaxScrollView`, `HelloWave`, `ThemedText`, `ThemedView` | Remove any visible starter content. |
+| Drawer as primary navigation, hand-drawn tabs or a modal made of absolute views | Try native tabs, a system header and a sheet with detents. [Structure](structure.md) |
+| `gestureEnabled: false`, `BackHandler`, custom chevron | Every expected back path works. A finished purchase stays finished. |
+| Fixed top padding, `StatusBar.currentHeight`, core `SafeAreaView` | Check all four edges. Use safe-area insets. |
+| `allowFontScaling={false}`, fixed row height or a bare icon as a target | Check large type, focus order and hit areas. Enlarge the tappable parent. |
+| A long `ScrollView` with `.map` or `entering` in a recycled cell | Fling a [virtual list](libraries.md). No repeated entrances or flashes of stale content. |
+| `Alert.alert` on success, permission at mount or a page of spinner | Give inline feedback, ask at the feature, load in the final layout. |
+| `TouchableOpacity` everywhere | Highlight rows in place, scale buttons and dim bar actions. Check [motion](motion.md). |
+| `useNativeDriver: false`, scroll-driven React state or `runOnJS` each frame | Keep gesture values on the UI thread. Call JS at a state change. |
+| Haptics on every row | Count a minute. Navigation and routine presses stay quiet. |
+| Dead settings and leftover state | Change a setting and relaunch. Check that deleting a test account clears local credentials, caches and scheduled notifications. |
+| Two branches for data | Force empty, offline, refresh, error and retry. Preserve usable content. |
 
-Library choices for each marker: [libraries.md](libraries.md). Apps that show them: [apps.md](apps.md).
+The scanner also flags possible missing `borderCurve`, `tabular-nums`, OTP autofill, payment idempotency, gesture accessibility actions and reduced-motion handling for repeats. These checks see source text. Inspect shared styles, request helpers and default animation settings before changing anything.
+
+[Draftbit](https://github.com/draftbit/mobile-taste-skill) · [unslop-anything](https://github.com/erkamyaman/unslop-anything) · [Impeccable](https://github.com/pbakaus/impeccable) · [Vmobify](https://vmobify.com/blog/mobile-ui-ux-rules-ai-agents-get-wrong)
+
+## Where persuasion crosses the line
+
+| Pattern | Honest alternative |
+|---|---|
+| [Yazio’s discount wheel](https://www.instagram.com/reel/DgLexLkymn1/) after a decline | Show the real price, eligibility and duration before the decision. Close on decline. |
+| [Confirmshaming](https://www.deceptive.design/types/confirmshaming) with someone’s name as in [MyFitnessPal](https://www.instagram.com/reel/DgLexLkymn1/) | Use a neutral “No thanks” and honour it on the first tap. |
+| [Cal AI’s imitation system alert](https://www.instagram.com/reel/DgLexLkymn1/) pointing to Allow | Show the benefit in the app’s own voice. Trigger the [real permission prompt](https://developer.apple.com/design/human-interface-guidelines/privacy) at intent. Support denial. |
+| A large “Free” or monthly equivalent above a tiny annual charge | Lead with the [amount billed and period](https://developer.apple.com/forums/thread/768364). Show [trial, reminder and charge dates](https://www.revenuecat.com/blog/growth/sosa-2025-launch-sub-club). Check [cancellation](../elements/paywalls.md) too. |
+| A long quiz whose answers change nothing | Keep the questions that visibly build a [personal plan](https://revenuecat.com/state-of-subscription-apps-2025). Let the person inspect it. |
+
+## Count before shipping
+
+Aim for one accent hue, every radius on the stated scale, zero emoji in chrome, zero unexplained gradients and zero competing labels for the same action. The optional counts cover literal tint values, numeric radii, gradient components, likely emoji and variants of “Get started”. Check tokens, translations and intent by eye.
+
+Point to the reference behind the spacing and the one behind the type scale. Where does colour direct attention? Which single move would still identify this app with its logo hidden?

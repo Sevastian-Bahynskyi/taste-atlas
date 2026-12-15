@@ -14,7 +14,7 @@ node "<skill>/scripts/review.mjs" src/Card.tsx src/card.css
 
 Search returns up to three short matches. It accepts an optional element slug, then English keywords, an alias or an ID. An exact lookup can explain an exclusion or locate a shader recipe by name. For a missing category use the suggested element page. To run a demo see [library playback](../library/README.md#see-it-live).
 
-Review only relevant source files. Hints are advisory. Files that import from `react-native` also get app hints (Expo starter leftovers, `TouchableOpacity`, `Alert.alert`, fixed text size, `SafeAreaView` from `react-native`, magic insets, `useNativeDriver: false`, `runOnJS`, permission requests at launch, indigo accents, emoji icons, a disabled back gesture), each once per file; the full list is [mobile/slop.md](../mobile/slop.md). Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
+Review only relevant source files. Hints are advisory. For React Native files add `--counts` for literal tints, radii, gradients, emoji and start labels. Check [native hints](../mobile/slop.md) against the [finish list](../mobile/details.md). Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
 
 ## Browser verification
 

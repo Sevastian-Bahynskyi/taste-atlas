@@ -44,6 +44,13 @@ test("app lookup returns React Native demos with their file", () => {
   assert.doesNotMatch(find("--app", "buttons-controls"), /library\/view\.html/);
 });
 
+test("app queries reach mobile pages even without a demo", () => {
+  for (const [query, slug] of Object.entries({
+    "live activity": "live-activities-widgets", camera: "camera-media", chat: "ai-chat",
+    sound: "haptics-sound", "push notifications": "notifications", "app store page": "onboarding",
+  })) assert.ok(find("--app", query).includes("elements/" + slug + ".md"), query);
+});
+
 test("source hints cover CSS, JSX, Tailwind and native styles without printing code", t => {
   const dir = mkdtempSync(join(tmpdir(), "taste-test-"));
   t.after(() => rmSync(dir, { recursive: true }));
@@ -61,6 +68,37 @@ test("source hints cover CSS, JSX, Tailwind and native styles without printing c
   assert.match(result.stdout, /6 source hints/);
   assert.doesNotMatch(result.stdout, /do not print/);
   assert.equal(run("review", join(dir, "absent")).status, 2);
+});
+
+test("finish hints and counts stay inside native files and omit source values", t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-native-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const file = join(dir, "sample.tsx");
+  const header = 'import { Text, TextInput } from "react-native";\n';
+  const sample = [
+    'const style = { borderRadius: 16, tintColor: "#ee4422" };',
+    '<Text>{seconds}</Text><Text>{price}</Text>',
+    '<TextInput value={code}\n  onChangeText={x => change(x)} />',
+    'fetch("/private/payments", {\n  method: "POST" });',
+    'usePanGesture({}); withRepeat(pulse);',
+    '<Text>Get started</Text><Text>Begin</Text><LinearGradient />',
+  ].join("\n");
+  writeFileSync(file, sample);
+  assert.match(run("review", "--counts", file).stdout, /0 tints, 0 radii, 0 gradients, 0 emoji, 0 start labels\.\n0 source hints/);
+  writeFileSync(file, header + sample);
+  const result = run("review", "--counts", file);
+  assert.equal(result.status, 0, result.stderr);
+  for (const hint of ["borderCurve", "tabular-nums", "textContentType", "Idempotency-Key", "accessibilityActions", "Reduce Motion"])
+    assert.ok(result.stdout.includes(hint), hint);
+  assert.match(result.stdout, /sample.tsx:4 review code field/);
+  assert.match(result.stdout, /1 tints, 1 radii, 1 gradients, 0 emoji, 2 start labels\.\n6 source hints/);
+  assert.doesNotMatch(result.stdout, /private|ee4422|Get started/);
+  const handled = sample.replace(" />", ' textContentType="oneTimeCode" />')
+    .replace("method:", 'headers: { "Idempotency-Key": key }, method:');
+  writeFileSync(file, header + handled + '\nconst a = { borderCurve: "continuous", fontVariant: ["tabular-nums"], accessibilityActions, reduceMotion };');
+  assert.match(run("review", file).stdout, /0 source hints/);
+  writeFileSync(file, header + '<TextInput value={otp} autoComplete="sms-otp" />\n<TextInput value={code} />\nfetch("/orders");');
+  assert.match(run("review", file).stdout, /sample.tsx:3 review code field.*\n1 source hints/);
 });
 
 const browserOptions = { skip: !process.env.PLAYWRIGHT_FROM && "Set PLAYWRIGHT_FROM for browser tests" };
