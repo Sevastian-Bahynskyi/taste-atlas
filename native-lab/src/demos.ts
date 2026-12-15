@@ -12,38 +12,46 @@ import D6, { meta as M6 } from "../../skills/taste-atlas/native/demos/toggles-se
 import D7, { meta as M7 } from "../../skills/taste-atlas/native/demos/forms-inputs/n-code-cells";
 import D8, { meta as M8 } from "../../skills/taste-atlas/native/demos/forms-inputs/n-night-arc";
 import D9, { meta as M9 } from "../../skills/taste-atlas/native/demos/forms-inputs/n-sunline";
-import D10, { meta as M10 } from "../../skills/taste-atlas/native/demos/lists-sections/n-drag-reorder";
-import D11, { meta as M11 } from "../../skills/taste-atlas/native/demos/lists-sections/n-drop-task";
-import D12, { meta as M12 } from "../../skills/taste-atlas/native/demos/lists-sections/n-pull-sunrise";
-import D13, { meta as M13 } from "../../skills/taste-atlas/native/demos/lists-sections/n-swipe-actions";
-import D14, { meta as M14 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-aura-poster";
-import D15, { meta as M15 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-peek-carousel";
-import D16, { meta as M16 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-swipe-deck";
-import D17, { meta as M17 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-wallet-stack";
-import D18, { meta as M18 } from "../../skills/taste-atlas/native/demos/sheets-modals/n-confirm-letters";
-import D19, { meta as M19 } from "../../skills/taste-atlas/native/demos/sheets-modals/n-detent-sheet";
-import D20, { meta as M20 } from "../../skills/taste-atlas/native/demos/sheets-modals/n-morph-tray";
-import D21, { meta as M21 } from "../../skills/taste-atlas/native/demos/feedback-toasts/n-island-toast";
-import D22, { meta as M22 } from "../../skills/taste-atlas/native/demos/haptics-sound/n-windup";
-import D23, { meta as M23 } from "../../skills/taste-atlas/native/demos/live-activities-widgets/n-flight-board";
-import D24, { meta as M24 } from "../../skills/taste-atlas/native/demos/camera-media/n-contact-sheet";
-import D25, { meta as M25 } from "../../skills/taste-atlas/native/demos/ai-chat/n-studio-notes";
-import D26, { meta as M26 } from "../../skills/taste-atlas/native/demos/transitions/n-card-expand";
-import D27, { meta as M27 } from "../../skills/taste-atlas/native/demos/transitions/n-favourite-cut";
-import D28, { meta as M28 } from "../../skills/taste-atlas/native/demos/numbers-data/n-chart-scrub";
-import D29, { meta as M29 } from "../../skills/taste-atlas/native/demos/numbers-data/n-departure-flaps";
-import D30, { meta as M30 } from "../../skills/taste-atlas/native/demos/numbers-data/n-harbour-tide";
-import D31, { meta as M31 } from "../../skills/taste-atlas/native/demos/numbers-data/n-rolling-balance";
-import D32, { meta as M32 } from "../../skills/taste-atlas/native/demos/states-empty-404-loaders/n-skeleton-swap";
-import D33, { meta as M33 } from "../../skills/taste-atlas/native/demos/onboarding/n-first-flight";
-import D34, { meta as M34 } from "../../skills/taste-atlas/native/demos/onboarding/n-habit-preview";
-import D35, { meta as M35 } from "../../skills/taste-atlas/native/demos/onboarding/n-permission-prime";
-import D36, { meta as M36 } from "../../skills/taste-atlas/native/demos/onboarding/n-want-ticket";
-import D37, { meta as M37 } from "../../skills/taste-atlas/native/demos/paywalls/n-close-shelf";
-import D38, { meta as M38 } from "../../skills/taste-atlas/native/demos/paywalls/n-stamped-pass";
-import D39, { meta as M39 } from "../../skills/taste-atlas/native/demos/paywalls/n-trial-timeline";
-import D40, { meta as M40 } from "../../skills/taste-atlas/native/demos/backgrounds/n-dusk-field";
-import D41, { meta as M41 } from "../../skills/taste-atlas/native/demos/type-motion/n-stream-reply";
+import D10, { meta as M10 } from "../../skills/taste-atlas/native/demos/forms-inputs/n-tidal-glass";
+import D11, { meta as M11 } from "../../skills/taste-atlas/native/demos/lists-sections/n-drag-reorder";
+import D12, { meta as M12 } from "../../skills/taste-atlas/native/demos/lists-sections/n-drop-task";
+import D13, { meta as M13 } from "../../skills/taste-atlas/native/demos/lists-sections/n-pull-sunrise";
+import D14, { meta as M14 } from "../../skills/taste-atlas/native/demos/lists-sections/n-swipe-actions";
+import D15, { meta as M15 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-aura-poster";
+import D16, { meta as M16 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-foil-century";
+import D17, { meta as M17 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-peek-carousel";
+import D18, { meta as M18 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-swipe-deck";
+import D19, { meta as M19 } from "../../skills/taste-atlas/native/demos/cards-galleries/n-wallet-stack";
+import D20, { meta as M20 } from "../../skills/taste-atlas/native/demos/sheets-modals/n-confirm-letters";
+import D21, { meta as M21 } from "../../skills/taste-atlas/native/demos/sheets-modals/n-detent-sheet";
+import D22, { meta as M22 } from "../../skills/taste-atlas/native/demos/sheets-modals/n-morph-tray";
+import D23, { meta as M23 } from "../../skills/taste-atlas/native/demos/feedback-toasts/n-island-toast";
+import D24, { meta as M24 } from "../../skills/taste-atlas/native/demos/haptics-sound/n-voice-tide";
+import D25, { meta as M25 } from "../../skills/taste-atlas/native/demos/haptics-sound/n-windup";
+import D26, { meta as M26 } from "../../skills/taste-atlas/native/demos/live-activities-widgets/n-flight-board";
+import D27, { meta as M27 } from "../../skills/taste-atlas/native/demos/camera-media/n-contact-sheet";
+import D28, { meta as M28 } from "../../skills/taste-atlas/native/demos/ai-chat/n-margin-light";
+import D29, { meta as M29 } from "../../skills/taste-atlas/native/demos/ai-chat/n-studio-notes";
+import D30, { meta as M30 } from "../../skills/taste-atlas/native/demos/transitions/n-card-expand";
+import D31, { meta as M31 } from "../../skills/taste-atlas/native/demos/transitions/n-dust-print";
+import D32, { meta as M32 } from "../../skills/taste-atlas/native/demos/transitions/n-favourite-cut";
+import D33, { meta as M33 } from "../../skills/taste-atlas/native/demos/transitions/n-folio-curl";
+import D34, { meta as M34 } from "../../skills/taste-atlas/native/demos/numbers-data/n-chart-scrub";
+import D35, { meta as M35 } from "../../skills/taste-atlas/native/demos/numbers-data/n-departure-flaps";
+import D36, { meta as M36 } from "../../skills/taste-atlas/native/demos/numbers-data/n-harbour-tide";
+import D37, { meta as M37 } from "../../skills/taste-atlas/native/demos/numbers-data/n-rolling-balance";
+import D38, { meta as M38 } from "../../skills/taste-atlas/native/demos/states-empty-404-loaders/n-skeleton-swap";
+import D39, { meta as M39 } from "../../skills/taste-atlas/native/demos/onboarding/n-first-flight";
+import D40, { meta as M40 } from "../../skills/taste-atlas/native/demos/onboarding/n-habit-preview";
+import D41, { meta as M41 } from "../../skills/taste-atlas/native/demos/onboarding/n-permission-prime";
+import D42, { meta as M42 } from "../../skills/taste-atlas/native/demos/onboarding/n-want-ticket";
+import D43, { meta as M43 } from "../../skills/taste-atlas/native/demos/paywalls/n-close-shelf";
+import D44, { meta as M44 } from "../../skills/taste-atlas/native/demos/paywalls/n-stamped-pass";
+import D45, { meta as M45 } from "../../skills/taste-atlas/native/demos/paywalls/n-trial-timeline";
+import D46, { meta as M46 } from "../../skills/taste-atlas/native/demos/backgrounds/n-dusk-field";
+import D47, { meta as M47 } from "../../skills/taste-atlas/native/demos/backgrounds/n-flower-focus";
+import D48, { meta as M48 } from "../../skills/taste-atlas/native/demos/backgrounds/n-grain-coast";
+import D49, { meta as M49 } from "../../skills/taste-atlas/native/demos/type-motion/n-stream-reply";
 
 export type DemoMeta = { id: string; name: string; element: string; feel: string; when: string; deps: readonly string[]; credit?: string; fullBleed?: boolean };
 export const demos: { meta: DemoMeta; Component: ComponentType; status: string }[] = [
@@ -57,36 +65,44 @@ export const demos: { meta: DemoMeta; Component: ComponentType; status: string }
   { meta: M7, Component: D7, status: "good" },
   { meta: M8, Component: D8, status: "none" },
   { meta: M9, Component: D9, status: "none" },
-  { meta: M10, Component: D10, status: "good" },
-  { meta: M11, Component: D11, status: "none" },
-  { meta: M12, Component: D12, status: "good" },
+  { meta: M10, Component: D10, status: "none" },
+  { meta: M11, Component: D11, status: "good" },
+  { meta: M12, Component: D12, status: "none" },
   { meta: M13, Component: D13, status: "good" },
-  { meta: M14, Component: D14, status: "none" },
-  { meta: M15, Component: D15, status: "good" },
-  { meta: M16, Component: D16, status: "good" },
+  { meta: M14, Component: D14, status: "good" },
+  { meta: M15, Component: D15, status: "none" },
+  { meta: M16, Component: D16, status: "none" },
   { meta: M17, Component: D17, status: "good" },
-  { meta: M18, Component: D18, status: "none" },
+  { meta: M18, Component: D18, status: "good" },
   { meta: M19, Component: D19, status: "good" },
-  { meta: M20, Component: D20, status: "good" },
+  { meta: M20, Component: D20, status: "none" },
   { meta: M21, Component: D21, status: "good" },
-  { meta: M22, Component: D22, status: "none" },
-  { meta: M23, Component: D23, status: "none" },
+  { meta: M22, Component: D22, status: "good" },
+  { meta: M23, Component: D23, status: "good" },
   { meta: M24, Component: D24, status: "none" },
   { meta: M25, Component: D25, status: "none" },
-  { meta: M26, Component: D26, status: "good" },
+  { meta: M26, Component: D26, status: "none" },
   { meta: M27, Component: D27, status: "none" },
-  { meta: M28, Component: D28, status: "good" },
+  { meta: M28, Component: D28, status: "none" },
   { meta: M29, Component: D29, status: "none" },
-  { meta: M30, Component: D30, status: "none" },
-  { meta: M31, Component: D31, status: "good" },
-  { meta: M32, Component: D32, status: "good" },
+  { meta: M30, Component: D30, status: "good" },
+  { meta: M31, Component: D31, status: "none" },
+  { meta: M32, Component: D32, status: "none" },
   { meta: M33, Component: D33, status: "none" },
   { meta: M34, Component: D34, status: "good" },
-  { meta: M35, Component: D35, status: "good" },
+  { meta: M35, Component: D35, status: "none" },
   { meta: M36, Component: D36, status: "none" },
-  { meta: M37, Component: D37, status: "none" },
-  { meta: M38, Component: D38, status: "none" },
-  { meta: M39, Component: D39, status: "good" },
+  { meta: M37, Component: D37, status: "good" },
+  { meta: M38, Component: D38, status: "good" },
+  { meta: M39, Component: D39, status: "none" },
   { meta: M40, Component: D40, status: "good" },
   { meta: M41, Component: D41, status: "good" },
+  { meta: M42, Component: D42, status: "none" },
+  { meta: M43, Component: D43, status: "none" },
+  { meta: M44, Component: D44, status: "none" },
+  { meta: M45, Component: D45, status: "good" },
+  { meta: M46, Component: D46, status: "good" },
+  { meta: M47, Component: D47, status: "none" },
+  { meta: M48, Component: D48, status: "none" },
+  { meta: M49, Component: D49, status: "good" },
 ];

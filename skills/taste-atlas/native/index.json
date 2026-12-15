@@ -229,6 +229,25 @@
       "verdicts": []
     },
     {
+      "id": "n-tidal-glass",
+      "name": "Tide glass",
+      "element": "forms-inputs",
+      "feel": "Slide a lens across an engraved sea. Its edge bends and splits the lines, then flows into the high tide marker.",
+      "when": "one movable control over a custom drawing, including on Android",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "https://www.youtube.com/watch?v=qYFMOMVZoPY and https://developer.apple.com/videos/play/wwdc2025/219/",
+      "fullBleed": true,
+      "file": "demos/forms-inputs/n-tidal-glass.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-drag-reorder",
       "name": "Hold, lift and drag to reorder",
       "element": "lists-sections",
@@ -337,6 +356,24 @@
       ],
       "credit": "Ayo Omolewa’s poster reel https://www.instagram.com/reel/Dd-o8qwRHYh/",
       "file": "demos/cards-galleries/n-aura-poster.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-foil-century",
+      "name": "Century ride in stamped foil",
+      "element": "cards-galleries",
+      "feel": "Tilt a finisher’s print under a light. The wheel catches a moving rainbow while the stock stays black.",
+      "when": "a collectible earned on a rare milestone",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "expo-haptics"
+      ],
+      "credit": "https://github.com/software-mansion-labs/react-native-shine and https://strava.com",
+      "fullBleed": true,
+      "file": "demos/cards-galleries/n-foil-century.tsx",
       "status": "none",
       "verdicts": []
     },
@@ -516,6 +553,23 @@
       ]
     },
     {
+      "id": "n-voice-tide",
+      "name": "Six seconds of surf",
+      "element": "haptics-sound",
+      "feel": "A ribbed shell opens on bass and trembles on the high notes. Pause to freeze the simulated field recording.",
+      "when": "preview a sound envelope without recording audio. Real analysis with react-native-audio-api needs a dev build.",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "credit": "https://github.com/software-mansion/react-native-audio-api and https://teenage.engineering",
+      "fullBleed": true,
+      "file": "demos/haptics-sound/n-voice-tide.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-windup",
       "element": "haptics-sound",
       "name": "Catch the morning sun",
@@ -566,6 +620,23 @@
       "verdicts": []
     },
     {
+      "id": "n-margin-light",
+      "name": "Working light in the margins",
+      "element": "ai-chat",
+      "feel": "Ink moves around the edge of a meeting note while the assistant picks out assignments. It goes quiet as soon as the list is ready.",
+      "when": "a short assistant action in place on an existing document",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "expo-haptics"
+      ],
+      "credit": "https://www.youtube.com/watch?v=uVimvy5NaZU and https://www.granola.ai",
+      "fullBleed": true,
+      "file": "demos/ai-chat/n-margin-light.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-studio-notes",
       "name": "Ask the studio notebook",
       "element": "ai-chat",
@@ -608,6 +679,24 @@
       ]
     },
     {
+      "id": "n-dust-print",
+      "name": "Dust off a test print",
+      "element": "transitions",
+      "feel": "An unwanted print breaks up from one edge. The ink lifts in specks of different weights for 700 ms. Undo settles the same grains back into place.",
+      "when": "a recoverable delete with enough space around the object to see it leave",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "https://wcandillon.github.io/react-native-skia/docs/shaders/overview/",
+      "fullBleed": true,
+      "file": "demos/transitions/n-dust-print.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-favourite-cut",
       "name": "Favourite with a match cut",
       "element": "transitions",
@@ -620,6 +709,25 @@
       ],
       "credit": "Shop · https://shopify.engineering/building-add-to-favorite-animation-shop-app",
       "file": "demos/transitions/n-favourite-cut.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-folio-curl",
+      "name": "A fold in the folio",
+      "element": "transitions",
+      "feel": "Drag the lower corner. The sheet curls around a cylinder, showing a trace of the print on its reverse and a shadow on the next page. Stop halfway to compare.",
+      "when": "a short zine or a pair of related prints",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "https://www.youtube.com/watch?v=xNZCQvtnhIU",
+      "fullBleed": true,
+      "file": "demos/transitions/n-folio-curl.tsx",
       "status": "none",
       "verdicts": []
     },
@@ -901,6 +1009,41 @@
           "note": "owner approved the set in chat, 15 Dec 2026"
         }
       ]
+    },
+    {
+      "id": "n-flower-focus",
+      "name": "A print behind frosted glass",
+      "element": "backgrounds",
+      "feel": "The caption pulls a graduated blur up through the flower. The upper petals stay sharp.",
+      "when": "reveal a credit or date against detailed poster art",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated"
+      ],
+      "credit": "https://www.youtube.com/watch?v=oboF_H1MApo",
+      "fullBleed": true,
+      "file": "demos/backgrounds/n-flower-focus.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-grain-coast",
+      "name": "Three hours on the Baltic",
+      "element": "backgrounds",
+      "feel": "Drag the sun down to the sea. The sky mixes in OKLab, the light breaks on waves and a fixed layer of grain holds the print together.",
+      "when": "choose a light setting or a time of day for a wind-down",
+      "deps": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "https://bottosson.github.io/posts/oklab/ and https://grainient.supply/",
+      "fullBleed": true,
+      "file": "demos/backgrounds/n-grain-coast.tsx",
+      "status": "none",
+      "verdicts": []
     },
     {
       "id": "n-stream-reply",

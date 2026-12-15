@@ -2,7 +2,7 @@
 
 # Native library index
 
-42 React Native demos: 0 loved, 24 good, 18 not judged, 0 rejected. How to run and port them: [README.md](README.md).
+50 React Native demos: 0 loved, 24 good, 26 not judged, 0 rejected. How to run and port them: [README.md](README.md).
 
 **Find:** `grep -i "<word>" INDEX.md`, or `node scripts/find.mjs --app <element or words>` from the skill. Open one demo file when you build that thing.
 **Line:** mark id · name · what you see and feel · when it fits · packages · file.
@@ -42,6 +42,7 @@ Page: [../elements/forms-inputs.md](../elements/forms-inputs.md)
 - ✓ n-code-cells · One-time code cells that pop, shake or tick · Digits pop into six boxes as you type or paste, the caret blinks in the next box; a wrong code shakes the row with an error buzz and clears, the right one fills the row with a calm tick · when: sign-in codes, two-factor, PINs you type once; keep a single field underneath so autofill and paste still work · react-native-reanimated, expo-haptics · idea: Arshan Adili's state-on-the-control reel (0:07, shake on wrong input) · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/forms-inputs/n-code-cells.tsx](demos/forms-inputs/n-code-cells.tsx)
 - · n-night-arc · One arc for the whole night · Drag the moon past midnight or move the sun around to morning. The violet arc links them, and each quarter hour clicks into the duration at its centre. · when: bedtime, quiet hours or an interval crossing midnight · react-native-svg, react-native-gesture-handler, react-native-reanimated, react-native-worklets, expo-haptics · idea: Loóna sleep schedule https://refero.design/apps/11 · [demos/forms-inputs/n-night-arc.tsx](demos/forms-inputs/n-night-arc.tsx)
 - · n-sunline · Set a reminder by moving the sun · Slide along a day of sunlight. A white block throws its shadow away from your finger and the light changes as it crosses noon. · when: photo reminders and other times chosen in relation to daylight, with a sample day and local preview here · react-native-svg, react-native-reanimated, react-native-gesture-handler, react-native-worklets, expo-haptics · idea: Sunlitt https://refero.design/apps/113 · [demos/forms-inputs/n-sunline.tsx](demos/forms-inputs/n-sunline.tsx)
+- · n-tidal-glass · Tide glass · Slide a lens across an engraved sea. Its edge bends and splits the lines, then flows into the high tide marker. · when: one movable control over a custom drawing, including on Android · @shopify/react-native-skia, react-native-reanimated, react-native-gesture-handler, react-native-worklets, expo-haptics · idea: https://www.youtube.com/watch?v=qYFMOMVZoPY and https://developer.apple.com/videos/play/wwdc2025/219/ · [demos/forms-inputs/n-tidal-glass.tsx](demos/forms-inputs/n-tidal-glass.tsx)
 
 ## lists-sections
 
@@ -57,6 +58,7 @@ Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 
 - · n-aura-poster · A headphone poster in three planes · Pick a finish. The headphones turn in the light, lifting off the giant letters behind them while the controls stay still. · when: a product detail page with a single object and a few variants · react-native-svg, expo-haptics, react-native-reanimated · idea: Ayo Omolewa’s poster reel https://www.instagram.com/reel/Dd-o8qwRHYh/ · [demos/cards-galleries/n-aura-poster.tsx](demos/cards-galleries/n-aura-poster.tsx)
+- · n-foil-century · Century ride in stamped foil · Tilt a finisher’s print under a light. The wheel catches a moving rainbow while the stock stays black. · when: a collectible earned on a rare milestone · @shopify/react-native-skia, react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: https://github.com/software-mansion-labs/react-native-shine and https://strava.com · [demos/cards-galleries/n-foil-century.tsx](demos/cards-galleries/n-foil-century.tsx)
 - ✓ n-peek-carousel · Peek carousel with parallax photos · Swipe and the next card slides to the centre and grows while its photo drifts the other way inside the frame; the title and dates below change with a small slide and a tick · when: a short, visual set to browse one at a time: places, exhibitions, rooms, collections · react-native-reanimated, expo-haptics · idea: Airbnb Experiences; Apple TV app shelves · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/cards-galleries/n-peek-carousel.tsx](demos/cards-galleries/n-peek-carousel.tsx)
 - ✓ n-swipe-deck · Flashcards you turn over and throw · Tap and the card flips; drag and it tilts as Knew it or Again stamps in on that side; a throw carries your speed off screen and the next card rises from the pile · when: one-at-a-time decisions with two answers: flashcards, triage, matching, review queues · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: Tinder's card stack; Anki-style review · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/cards-galleries/n-swipe-deck.tsx](demos/cards-galleries/n-swipe-deck.tsx)
 - ✓ n-wallet-stack · Wallet stack: a pass rises, the rest tuck away · Each pass shows its top strip; tap one and it lifts to the top as the others sink into a pile, drag it down and it settles back into the stack · when: a handful of cards someone switches between: passes, tickets, accounts, loyalty cards, saved places · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics · idea: Apple Wallet · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/cards-galleries/n-wallet-stack.tsx](demos/cards-galleries/n-wallet-stack.tsx)
@@ -79,6 +81,7 @@ Page: [../elements/feedback-toasts.md](../elements/feedback-toasts.md)
 
 Page: [../elements/haptics-sound.md](../elements/haptics-sound.md)
 
+- · n-voice-tide · Six seconds of surf · A ribbed shell opens on bass and trembles on the high notes. Pause to freeze the simulated field recording. · when: preview a sound envelope without recording audio. Real analysis with react-native-audio-api needs a dev build. · @shopify/react-native-skia, react-native-reanimated, react-native-worklets · idea: https://github.com/software-mansion/react-native-audio-api and https://teenage.engineering · [demos/haptics-sound/n-voice-tide.tsx](demos/haptics-sound/n-voice-tide.tsx)
 - · n-windup · Catch the morning sun · Light gathers into a heavy sun as you hold. Release early and the rays rewind. Finish and a check lands with a burst. · when: an occasional daily completion with a deliberate hold and an accessible tap path · react-native-svg, expo-haptics, react-native-reanimated, react-native-worklets · idea: (Not Boring) Habits · https://notbor.ing/words/the-most-satisfying-checkbox · [demos/haptics-sound/n-windup.tsx](demos/haptics-sound/n-windup.tsx)
 
 ## live-activities-widgets
@@ -97,6 +100,7 @@ Page: [../elements/camera-media.md](../elements/camera-media.md)
 
 Page: [../elements/ai-chat.md](../elements/ai-chat.md)
 
+- · n-margin-light · Working light in the margins · Ink moves around the edge of a meeting note while the assistant picks out assignments. It goes quiet as soon as the list is ready. · when: a short assistant action in place on an existing document · @shopify/react-native-skia, react-native-reanimated, expo-haptics · idea: https://www.youtube.com/watch?v=uVimvy5NaZU and https://www.granola.ai · [demos/ai-chat/n-margin-light.tsx](demos/ai-chat/n-margin-light.tsx)
 - · n-studio-notes · Ask the studio notebook · Your words lift from the composer into the conversation. A reading label opens into a reply whose lines stay put as the words arrive. · when: Ask about a document or meeting. The sample answers run locally without a service. · react-native-reanimated, react-native-svg · idea: Granola https://refero.design/apps/313 and composer motion https://www.youtube.com/watch?v=oethb4xWhY8 · [demos/ai-chat/n-studio-notes.tsx](demos/ai-chat/n-studio-notes.tsx)
 
 ## transitions
@@ -104,7 +108,9 @@ Page: [../elements/ai-chat.md](../elements/ai-chat.md)
 Page: [../elements/transitions.md](../elements/transitions.md)
 
 - ✓ n-card-expand · Card that grows into its story · The card you tap swells to fill the screen with its photo pinned on top and the story sliding up beneath; pull the photo down and it shrinks back into its slot in the feed · when: editorial feeds, collections and product stories where the card and the page are the same thing · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: App Store Today tab · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/transitions/n-card-expand.tsx](demos/transitions/n-card-expand.tsx)
+- · n-dust-print · Dust off a test print · An unwanted print breaks up from one edge. The ink lifts in specks of different weights for 700 ms. Undo settles the same grains back into place. · when: a recoverable delete with enough space around the object to see it leave · @shopify/react-native-skia, react-native-reanimated, react-native-worklets, expo-haptics · idea: https://wcandillon.github.io/react-native-skia/docs/shaders/overview/ · [demos/transitions/n-dust-print.tsx](demos/transitions/n-dust-print.tsx)
 - · n-favourite-cut · Favourite with a match cut · The lamp pops above the saved tab, hangs for 50 ms and falls behind its edge. A purple heart picks up the impact. · when: saving a product to a collection in a different tab · react-native-svg, react-native-reanimated, expo-haptics · idea: Shop · https://shopify.engineering/building-add-to-favorite-animation-shop-app · [demos/transitions/n-favourite-cut.tsx](demos/transitions/n-favourite-cut.tsx)
+- · n-folio-curl · A fold in the folio · Drag the lower corner. The sheet curls around a cylinder, showing a trace of the print on its reverse and a shadow on the next page. Stop halfway to compare. · when: a short zine or a pair of related prints · @shopify/react-native-skia, react-native-reanimated, react-native-gesture-handler, react-native-worklets, expo-haptics · idea: https://www.youtube.com/watch?v=xNZCQvtnhIU · [demos/transitions/n-folio-curl.tsx](demos/transitions/n-folio-curl.tsx)
 
 ## numbers-data
 
@@ -143,6 +149,8 @@ Page: [../elements/paywalls.md](../elements/paywalls.md)
 Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 
 - ✓ n-dusk-field · Drifting dusk colour field with grain (Skia) · Teal, apricot and rose light drift past each other so slowly you notice it only after a while; a fine grain keeps it from looking like a stock gradient · when: one calm hero surface: a meditation session, a sleep timer, a music player, a welcome screen; never behind dense text · @shopify/react-native-skia, react-native-reanimated, react-native-svg, expo-haptics · idea: the atlas's grain gradients (gradients.md, grainient.supply); Endel · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/backgrounds/n-dusk-field.tsx](demos/backgrounds/n-dusk-field.tsx)
+- · n-flower-focus · A print behind frosted glass · The caption pulls a graduated blur up through the flower. The upper petals stay sharp. · when: reveal a credit or date against detailed poster art · @shopify/react-native-skia, react-native-reanimated · idea: https://www.youtube.com/watch?v=oboF_H1MApo · [demos/backgrounds/n-flower-focus.tsx](demos/backgrounds/n-flower-focus.tsx)
+- · n-grain-coast · Three hours on the Baltic · Drag the sun down to the sea. The sky mixes in OKLab, the light breaks on waves and a fixed layer of grain holds the print together. · when: choose a light setting or a time of day for a wind-down · @shopify/react-native-skia, react-native-reanimated, react-native-gesture-handler, react-native-worklets, expo-haptics · idea: https://bottosson.github.io/posts/oklab/ and https://grainient.supply/ · [demos/backgrounds/n-grain-coast.tsx](demos/backgrounds/n-grain-coast.tsx)
 
 ## type-motion
 
