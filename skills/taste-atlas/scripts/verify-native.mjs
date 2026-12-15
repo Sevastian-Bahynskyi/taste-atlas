@@ -39,12 +39,12 @@ try {
   files.push(shot("light"));
   set("appearance", "dark"); await sleep(1200);
   files.push(shot("dark"));
-  set("appearance", "light"); set("content_size", "accessibility-extra-extra-extra-large"); await sleep(1500);
+  set("appearance", "light"); set("content_size", "accessibility-extra-extra-extra-large"); await sleep(2300);
   files.push(shot("text-xxxl"));
   set("appearance", "dark"); await sleep(1200);
   files.push(shot("text-xxxl-dark"));
 } finally {
-  set("appearance", appearance); set("content_size", size);
+  set("appearance", appearance); set("content_size", size); await sleep(1200);
 }
 console.log("Screenshots (inspect each: clipped or overlapping text, contrast in dark, layout at the largest text):\n  " + files.join("\n  "));
 console.log("React Native applies a new text size on the next render: if the text-xxxl shot looks unchanged, reopen the screen and run again.");
