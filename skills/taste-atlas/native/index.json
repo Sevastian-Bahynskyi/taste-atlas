@@ -19,6 +19,24 @@
       "verdicts": []
     },
     {
+      "id": "n-sleeve-player",
+      "name": "Record sleeve to Now Playing",
+      "element": "tab-bar",
+      "feel": "The sleeve stays in your hand as the small player leaves the tab bar. Drag down to file it away while the track keeps time.",
+      "when": "A persistent media accessory. Silent playback simulation. Use NativeTabs.BottomAccessory on supported iOS tabs.",
+      "deps": [
+        "react-native-svg",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "Mini player https://www.youtube.com/watch?v=LT__1hbRf74 and https://docs.expo.dev/router/advanced/native-tabs/",
+      "file": "demos/tab-bar/n-sleeve-player.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-tab-shrink",
       "name": "Floating tab bar that shrinks while you read",
       "element": "tab-bar",
@@ -463,6 +481,54 @@
       "verdicts": []
     },
     {
+      "id": "n-flight-board",
+      "element": "live-activities-widgets",
+      "name": "One flight, three lock screens",
+      "feel": "The plane clears the runway and carries the progress line across the route. Gate and boarding group give way to time left, then the baggage belt.",
+      "when": "an ongoing trip with a different decision in each phase. Expo Go preview. Ship a Live Activity with expo-widgets or a SwiftUI widget target in a development build.",
+      "deps": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "expo-haptics"
+      ],
+      "credit": "Flighty · https://developer.apple.com/news/?id=970ncww4",
+      "file": "demos/live-activities-widgets/n-flight-board.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-contact-sheet",
+      "name": "Pinch a print back into its cell",
+      "element": "camera-media",
+      "feel": "An illustrated landscape leaves its exact slot. Swipe it up or pinch it smaller and it drops back into the same place.",
+      "when": "A photo viewer or print catalogue. Expo Go uses a measured overlay. Galeria or Reanimated 4.8 shared transitions need a development build on SDK 58.",
+      "deps": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-gesture-handler"
+      ],
+      "credit": "Photo gestures https://www.youtube.com/watch?v=ShjXRDgg5tY and https://www.youtube.com/watch?v=vdQ1uYBqDbc",
+      "file": "demos/camera-media/n-contact-sheet.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-studio-notes",
+      "name": "Ask the studio notebook",
+      "element": "ai-chat",
+      "feel": "Your words lift from the composer into the conversation. A reading label opens into a reply whose lines stay put as the words arrive.",
+      "when": "Ask about a document or meeting. The sample answers run locally without a service.",
+      "deps": [
+        "react-native-reanimated",
+        "react-native-svg"
+      ],
+      "credit": "Granola https://refero.design/apps/313 and composer motion https://www.youtube.com/watch?v=oethb4xWhY8",
+      "file": "demos/ai-chat/n-studio-notes.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-card-expand",
       "name": "Card that grows into its story",
       "element": "transitions",
@@ -531,6 +597,42 @@
           "note": "owner approved the set in chat, 15 Dec 2026"
         }
       ]
+    },
+    {
+      "id": "n-departure-flaps",
+      "name": "Departure board in orbit",
+      "element": "numbers-data",
+      "feel": "White split flaps turn on a centre hinge. Choose another flight and the entire board rolls over a globe.",
+      "when": "Countdown to a departure or an event, with a second route to preview",
+      "deps": [
+        "react-native-svg",
+        "expo-linear-gradient",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "credit": "Polarsteps https://apps.apple.com/us/app/polarsteps/id947925763",
+      "file": "demos/numbers-data/n-departure-flaps.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-harbour-tide",
+      "name": "Harbour tide table",
+      "element": "numbers-data",
+      "feel": "A sailboat rides the wave as you change the horizon. Scrub to the next crest and feel a tick at each hour.",
+      "when": "A time series where the shape and the exact reading both matter. Sample tide data.",
+      "deps": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-gesture-handler",
+        "expo-linear-gradient",
+        "expo-haptics"
+      ],
+      "credit": "Tide Guide https://developer.apple.com/videos/play/meet-with-apple/257/ and Rainbow chart morph https://www.youtube.com/watch?v=xeLdmn3se1I",
+      "file": "demos/numbers-data/n-harbour-tide.tsx",
+      "status": "none",
+      "verdicts": []
     },
     {
       "id": "n-rolling-balance",

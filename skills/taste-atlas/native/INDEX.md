@@ -2,7 +2,7 @@
 
 # Native library index
 
-29 React Native demos: 0 loved, 24 good, 5 not judged, 0 rejected. How to run and port them: [README.md](README.md).
+35 React Native demos: 0 loved, 24 good, 11 not judged, 0 rejected. How to run and port them: [README.md](README.md).
 
 **Find:** `grep -i "<word>" INDEX.md`, or `node scripts/find.mjs --app <element or words>` from the skill. Open one demo file when you build that thing.
 **Line:** mark id · name · what you see and feel · when it fits · packages · file.
@@ -13,6 +13,7 @@
 Page: [../elements/tab-bar.md](../elements/tab-bar.md)
 
 - · n-pending-flight · Follow a pending payment · The pending mark lifts off the payment, arcs into Activity and stays on the tab until you open the matching entry. · when: an operation that finishes after you leave the screen · react-native-reanimated, react-native-svg, expo-haptics, react-native-worklets · idea: Family · https://benji.org/family-values · [demos/tab-bar/n-pending-flight.tsx](demos/tab-bar/n-pending-flight.tsx)
+- · n-sleeve-player · Record sleeve to Now Playing · The sleeve stays in your hand as the small player leaves the tab bar. Drag down to file it away while the track keeps time. · when: A persistent media accessory. Silent playback simulation. Use NativeTabs.BottomAccessory on supported iOS tabs. · react-native-svg, react-native-gesture-handler, react-native-reanimated, react-native-worklets, expo-haptics · idea: Mini player https://www.youtube.com/watch?v=LT__1hbRf74 and https://docs.expo.dev/router/advanced/native-tabs/ · [demos/tab-bar/n-sleeve-player.tsx](demos/tab-bar/n-sleeve-player.tsx)
 - ✓ n-tab-shrink · Floating tab bar that shrinks while you read · Scroll down and the bar folds into a small pill with just the current tab; scroll up or tap it and it opens again, the selected capsule sliding between tabs with a tick · when: reading-heavy apps with a custom, branded bar; otherwise use NativeTabs, which minimises on iOS 26+ · react-native-reanimated, expo-symbols, expo-haptics · idea: Arshan Adili's tab reel (0:04 shrinks on scroll, 0:05 floating pill); iOS 26 tab bar minimise · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/tab-bar/n-tab-shrink.tsx](demos/tab-bar/n-tab-shrink.tsx)
 
 ## headers-search
@@ -77,6 +78,24 @@ Page: [../elements/haptics-sound.md](../elements/haptics-sound.md)
 
 - · n-windup · Catch the morning sun · Light gathers into a heavy sun as you hold. Release early and the rays rewind. Finish and a check lands with a burst. · when: an occasional daily completion with a deliberate hold and an accessible tap path · react-native-svg, expo-haptics, react-native-reanimated, react-native-worklets · idea: (Not Boring) Habits · https://notbor.ing/words/the-most-satisfying-checkbox · [demos/haptics-sound/n-windup.tsx](demos/haptics-sound/n-windup.tsx)
 
+## live-activities-widgets
+
+Page: [../elements/live-activities-widgets.md](../elements/live-activities-widgets.md)
+
+- · n-flight-board · One flight, three lock screens · The plane clears the runway and carries the progress line across the route. Gate and boarding group give way to time left, then the baggage belt. · when: an ongoing trip with a different decision in each phase. Expo Go preview. Ship a Live Activity with expo-widgets or a SwiftUI widget target in a development build. · react-native-svg, react-native-reanimated, expo-haptics · idea: Flighty · https://developer.apple.com/news/?id=970ncww4 · [demos/live-activities-widgets/n-flight-board.tsx](demos/live-activities-widgets/n-flight-board.tsx)
+
+## camera-media
+
+Page: [../elements/camera-media.md](../elements/camera-media.md)
+
+- · n-contact-sheet · Pinch a print back into its cell · An illustrated landscape leaves its exact slot. Swipe it up or pinch it smaller and it drops back into the same place. · when: A photo viewer or print catalogue. Expo Go uses a measured overlay. Galeria or Reanimated 4.8 shared transitions need a development build on SDK 58. · react-native-svg, react-native-reanimated, react-native-worklets, react-native-gesture-handler · idea: Photo gestures https://www.youtube.com/watch?v=ShjXRDgg5tY and https://www.youtube.com/watch?v=vdQ1uYBqDbc · [demos/camera-media/n-contact-sheet.tsx](demos/camera-media/n-contact-sheet.tsx)
+
+## ai-chat
+
+Page: [../elements/ai-chat.md](../elements/ai-chat.md)
+
+- · n-studio-notes · Ask the studio notebook · Your words lift from the composer into the conversation. A reading label opens into a reply whose lines stay put as the words arrive. · when: Ask about a document or meeting. The sample answers run locally without a service. · react-native-reanimated, react-native-svg · idea: Granola https://refero.design/apps/313 and composer motion https://www.youtube.com/watch?v=oethb4xWhY8 · [demos/ai-chat/n-studio-notes.tsx](demos/ai-chat/n-studio-notes.tsx)
+
 ## transitions
 
 Page: [../elements/transitions.md](../elements/transitions.md)
@@ -89,6 +108,8 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 Page: [../elements/numbers-data.md](../elements/numbers-data.md)
 
 - ✓ n-chart-scrub · Line chart you scrub with a thumb · A hairline and a ringed point follow the finger and click into each data point with a selection tick; the big number above becomes that day's value, and a new range morphs the line · when: any history someone wants to read at a point: prices, weight, sleep, spending, energy · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics · idea: Robinhood and Apple Stocks · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/numbers-data/n-chart-scrub.tsx](demos/numbers-data/n-chart-scrub.tsx)
+- · n-departure-flaps · Departure board in orbit · White split flaps turn on a centre hinge. Choose another flight and the entire board rolls over a globe. · when: Countdown to a departure or an event, with a second route to preview · react-native-svg, expo-linear-gradient, expo-haptics, react-native-reanimated · idea: Polarsteps https://apps.apple.com/us/app/polarsteps/id947925763 · [demos/numbers-data/n-departure-flaps.tsx](demos/numbers-data/n-departure-flaps.tsx)
+- · n-harbour-tide · Harbour tide table · A sailboat rides the wave as you change the horizon. Scrub to the next crest and feel a tick at each hour. · when: A time series where the shape and the exact reading both matter. Sample tide data. · react-native-svg, react-native-reanimated, react-native-worklets, react-native-gesture-handler, expo-linear-gradient, expo-haptics · idea: Tide Guide https://developer.apple.com/videos/play/meet-with-apple/257/ and Rainbow chart morph https://www.youtube.com/watch?v=xeLdmn3se1I · [demos/numbers-data/n-harbour-tide.tsx](demos/numbers-data/n-harbour-tide.tsx)
 - ✓ n-rolling-balance · Balance whose digits roll, separators slide · Each digit spins on its own reel to the new value, rightmost first; a new thousands digit slides in and pushes the comma, while the change drifts up and fades · when: a number people watch change: a balance, a score, a counter, a total in a cart · react-native-reanimated, expo-haptics · idea: Benji Taylor, Family Values (numbers that slide as you type); number-flow-react-native does this as a library · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/numbers-data/n-rolling-balance.tsx](demos/numbers-data/n-rolling-balance.tsx)
 
 ## states-empty-404-loaders
