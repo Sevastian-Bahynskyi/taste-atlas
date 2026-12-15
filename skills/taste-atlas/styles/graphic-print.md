@@ -18,7 +18,7 @@ Also called Riso print, Riso. Slop risk: low.
 - **Fits:** Zine or publication; Event poster; Bakery or coffee; Studio portfolio
 - **Avoid:** Fake riso without grain or overprint reads flat
 - **Web:** mix-blend-mode: multiply; offset layers; Paper Shaders GrainGradient/HalftoneDots; Stencil.wiki for ink colours
-- **App:** Pre-render assets; multiply blending in Skia
+- **Mobile (works · brand-layer).** Skia blend mode multiply with two ink layers and a grain texture. Pre-render for lists.
 - **See it:** [Risotto Studio](https://www.risottostudio.com) · [Stencil.wiki (riso colours)](https://stencil.wiki) · [HATO](https://hato.co)
 
 ## Halftone Print
@@ -35,7 +35,7 @@ Also called Halftone, Pop art halftone, Ben-Day dots. Slop risk: low.
 - **Fits:** Comic or entertainment; Editorial feature; Music poster; Retro brand
 - **Avoid:** Pop art cliché; dots too fine vanish on screens
 - **Web:** Paper Shaders HalftoneDots; CSS radial-gradient dot patterns
-- **App:** Pre-rendered images; Skia shader for live
+- **Mobile (works · brand-layer).** Skia RuntimeEffect halftone on images. Pre-render for lists.
 - **See it:** [Roy Lichtenstein Foundation](https://www.lichtensteinfoundation.org) · [Paper Shaders: Halftone Dots](https://shaders.paper.design/halftone-dots)
 
 ## Photocopy / Xerox
@@ -52,7 +52,7 @@ Also called Xerox aesthetic, Low-ink, Copy-machine. Slop risk: low.
 - **Fits:** Record label or club; Zine; Fashion lookbook; Indie brand
 - **Avoid:** Looks broken if used on UI elements
 - **Web:** Scanned textures as mask-image; SVG feTurbulence; Paper Shaders Dithering in greyscale
-- **App:** Pre-rendered imagery only
+- **Mobile (careful · brand-layer).** Pre-processed images only.
 - **See it:** [It's Nice That: Pressure Systems (Xerox identity)](https://www.itsnicethat.com/articles/they-that-do-pressure-systems-graphic-design-project-111124) · [It's Nice That: 2026 trends](https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126)
 
 ## Sticker / Badge
@@ -69,5 +69,5 @@ Also called Sticker bomb, Badge design. Slop risk: low.
 - **Fits:** Community or creator app; Merch store; Kids; Event
 - **Avoid:** Random sticker clutter; cheap emoji-sticker look
 - **Web:** SVG with outline stroke + drop-shadow filter; draggable via pointer events
-- **App:** Works great natively: stickers as images with drag gestures
+- **Mobile (strong · content).** Gesture Handler 3 pan + pinch + rotate, Skia drop shadow and peel curl, haptic on drop. [Partiful: Party Invite Maker](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304) · [Journal](https://apps.apple.com/us/app/journal/id6447391597)
 - **See it:** [Sticker Mule](https://www.stickermule.com) · [mmm.page](https://mmm.page)

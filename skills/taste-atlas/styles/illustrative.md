@@ -18,7 +18,7 @@ Also called Data humanism, Generative data art. Slop risk: low.
 - **Fits:** Annual report or wrap-up; Journalism; Museum installation; Personal stats
 - **Avoid:** Pretty but meaningless charts; unlabeled decoration
 - **Web:** D3, Observable Plot, canvas or WebGL; Scrollama for scrollytelling
-- **App:** Skia or Victory Native for charts; keep interaction simple
+- **Mobile (strong · content).** Skia paths with victory-native or hand-rolled, Gesture Handler 3 scrub with selection haptics per point, tabular numbers. [Gentler Streak Workout Tracker](https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102) · [Flighty – Live Flight Tracker](https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008) · [Sky Guide](https://apps.apple.com/us/app/sky-guide/id576588894)
 - **See it:** [Giorgia Lupi](https://www.giorgialupi.com) · [The Pudding](https://pudding.cool) · [Fathom](https://fathom.info)
 
 ## Corporate Memphis
@@ -35,7 +35,7 @@ Also called Alegria, Big Tech art, Flat people. Slop risk: high. Do it well: Don
 - **Fits:** Avoid for brand work; at most internal docs
 - **Avoid:** Signals generic tech; universally seen as bland
 - **Web:** Humaaans or unDraw assets; CSS
-- **App:** Easy but discouraged
+- **Mobile (avoid · brand-layer).** Do not use. Commission or use photography.
 - **See it:** [Wikipedia: Corporate Memphis](https://en.wikipedia.org/wiki/Corporate_Memphis) · [BUCK: Facebook Alegria](https://buck.co/work/facebook-alegria) · [Humaaans](https://www.humaaans.com)
 
 ## Hand-drawn Doodle
@@ -52,7 +52,7 @@ Also called Doodle, Sketchy UI. Slop risk: low.
 - **Fits:** Whiteboard or note tools; Food and drink; Education; Kids
 - **Avoid:** Childish for serious tools; fake handwriting fonts look fake
 - **Web:** Rough.js for sketchy shapes; perfect-freehand for strokes; Caveat (Google Fonts)
-- **App:** Good with Skia paths; Rive for boiling lines
+- **Mobile (works · brand-layer).** Skia paths with slight jitter per frame (boil at 8 to 12 fps), Rive for characters.
 - **See it:** [Excalidraw](https://excalidraw.com) · [tldraw](https://www.tldraw.com) · [Oatly](https://www.oatly.com)
 
 ## Naive Design
@@ -69,7 +69,7 @@ Also called Naive style, Childlike drawing, Human craft. Slop risk: med. Do it w
 - **Fits:** Food or drink packaging; Indie brand; Kids; Campaign against AI polish
 - **Avoid:** AI-faked naivety reads instantly; inconsistent hand is noise
 - **Web:** Scanned drawings as SVG; CSS steps() jitter
-- **App:** Pre-drawn assets, Lottie for jitter
+- **Mobile (careful · brand-layer).** Pre-drawn assets, Lottie jitter.
 - **See it:** [Oatly](https://www.oatly.com) · [Kittl: 2027 trends (human craft)](https://www.kittl.com/blogs/graphic-design-trends-2027/)
 
 ## Kawaii
@@ -86,7 +86,7 @@ Also called Cute style, Japanese cute. Slop risk: low.
 - **Fits:** Kids or teen app; Stationery or merch; Pet or companion app; Casual game
 - **Avoid:** Infantilising for serious apps
 - **Web:** SVG characters; Rive for interactive; M PLUS Rounded 1c (Google Fonts)
-- **App:** Great natively with Rive/Lottie and haptics
+- **Mobile (works · game).** Rive state machine character reacting to input. Haptics on wins. [Duolingo: Learn Languages](https://apps.apple.com/us/app/duolingo-learn-languages/id570060128) · [Finch: Self-Care Pet](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748)
 - **See it:** [Sumikko Gurashi (San-X)](https://www.san-x.co.jp/sumikko/) · [Sanrio](https://www.sanrio.com) · [Finch](https://finchcare.com)
 
 ## Isometric
@@ -103,7 +103,7 @@ Also called Isometric illustration, Iso 3D. Slop risk: med. Do it well: Use for 
 - **Fits:** Explainer or infographic; Game; Infrastructure product; City or map
 - **Avoid:** 2017 SaaS-hero cliché
 - **Web:** SVG with isometric transforms; three.js orthographic camera
-- **App:** Pre-rendered or Rive
+- **Mobile (careful · brand-layer).** Pre-rendered or Rive.
 - **See it:** [Monument Valley](https://www.monumentvalleygame.com) · [Townscaper](https://www.townscapergame.com)
 
 ## Western / Americana
@@ -120,7 +120,7 @@ Also called Western, Ranchcore, Workwear Americana. Slop risk: low.
 - **Fits:** Outdoor or workwear brand; BBQ or whiskey; Country music; Ranch or travel
 - **Avoid:** Theme-park kitsch; can feel exclusionary
 - **Web:** Rye / Sancreek (Google Fonts); SVG ornaments; paper textures
-- **App:** Headings and badges only
+- **Mobile (careful · brand-layer).** Slab and Western display faces for headings, badges as SVG.
 - **See it:** [Stetson](https://www.stetson.com) · [Filson](https://www.filson.com) · [Red Wing Heritage](https://www.redwingheritage.com)
 
 ## Gothic / Occult
@@ -137,5 +137,5 @@ Also called Dark gothic, Occult, Metal aesthetic. Slop risk: low.
 - **Fits:** Metal band or merch; Drinks brand; Horror game; Tattoo studio
 - **Avoid:** Edgy for its own sake; symbol misuse
 - **Web:** Pirata One (Google Fonts); SVG engravings; Paper Shaders for smoke/grain
-- **App:** Splash and headers; dark theme
+- **Mobile (careful · brand-layer).** Dark theme, blackletter or display serif titles, line ornaments. [Co–Star Personalized Astrology](https://apps.apple.com/us/app/co-star-personalized-astrology/id1264782561)
 - **See it:** [Liquid Death](https://liquiddeath.com) · [Ghost (band)](https://www.ghost-official.com) · [Killstar](https://www.killstar.com)

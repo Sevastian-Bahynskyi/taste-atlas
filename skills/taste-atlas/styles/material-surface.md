@@ -18,7 +18,7 @@ Also called Soft UI, New skeuomorphism. Slop risk: high. Do it well: Add an acce
 - **Fits:** Smart home controls; Music player concept; Calculator; Hardware remote
 - **Avoid:** Contrast fails WCAG; buttons look disabled; Dribbble-only
 - **Web:** box-shadow: 9px 9px 16px #A3B1C6, -9px -9px 16px #FFFFFF; neumorphism.io generator
-- **App:** Avoid for real apps; use only for one hero control
+- **Mobile (avoid · content).** Two shadows (iOS shadow props, Android needs Skia shadows). Avoid on text controls.
 - **See it:** [Neumorphism.io generator](https://neumorphism.io) · [Hype4: Neumorphism](https://hype4.academy/articles/design/neumorphism-in-user-interfaces)
 
 ## Glassmorphism
@@ -35,7 +35,7 @@ Also called Frosted glass UI. Slop risk: high. Do it well: Glass only over real 
 - **Fits:** Weather or music widget; Overlay controls on media; OS-like dashboards
 - **Avoid:** The AI default: purple-blue blobs + glass cards on everything; poor text contrast
 - **Web:** backdrop-filter: blur(20px) saturate(1.4); keep a fallback solid background
-- **App:** iOS: .ultraThinMaterial; Android: blur via RenderEffect; Expo: expo-blur
+- **Mobile (careful · whole-app).** expo-blur BlurView on bars and sheets only. Never inside list rows. Check Android blur support.
 - **See it:** [Hype4: Glassmorphism](https://hype4.academy/articles/design/glassmorphism-in-user-interfaces) · [Apple macOS](https://www.apple.com/macos/)
 
 ## Liquid Glass
@@ -52,7 +52,7 @@ Also called Apple Liquid Glass. Slop risk: med. Do it well: Use the system mater
 - **Fits:** iOS apps; Media and maps controls; Toolbars over content
 - **Avoid:** Over-tinted panels on busy content become unreadable; fake versions look like 2021 glass
 - **Web:** SVG feDisplacementMap + backdrop-filter (Chromium only); Paper Shaders FlutedGlass for variants
-- **App:** Native: SwiftUI .glassEffect() on iOS 26; Expo expo-glass-effect; Android has no equivalent
+- **Mobile (strong · whole-app).** NativeTabs (expo-router), expo-glass-effect GlassView with isLiquidGlassAvailable() fallback, native toolbars and sheets. Glass only on controls, never on content. [Weather](https://apps.apple.com/us/app/weather/id1069513131)
 - **See it:** [Apple Developer: Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/liquid-glass) · [Apple Newsroom (WWDC 2025)](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)
 
 ## Claymorphism
@@ -69,7 +69,7 @@ Also called Clay UI, Soft 3D UI. Slop risk: high. Do it well: Pick an owned non-
 - **Fits:** Kids or learning app; Finance for beginners; Casual game; Onboarding
 - **Avoid:** Childish for serious products; pastel 3D blobs are an AI favourite
 - **Web:** Layered box-shadow (outer + two inset); Spline for 3D assets
-- **App:** Use 3D assets as images; Reanimated springs for squish
+- **Mobile (careful · brand-layer).** Rendered clay images or Rive. Squish with Reanimated scale springs on press.
 - **See it:** [Hype4: Claymorphism](https://hype4.academy/articles/design/claymorphism-in-user-interfaces) · [Smashing: Claymorphism](https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/)
 
 ## Chrome / Liquid Metal
@@ -86,7 +86,7 @@ Also called Chrome type, Liquid chrome, Metal 3D. Slop risk: med. Do it well: Us
 - **Fits:** Music release; Fashion drop; Jewellery; Tech launch
 - **Avoid:** Chrome on black is a fast AI default; cheap gradient chrome looks flat
 - **Web:** Paper Shaders LiquidMetal; or three.js with an environment map
-- **App:** Skia shader or pre-rendered video
+- **Mobile (careful · brand-layer).** Skia RuntimeEffect with a fake environment map, tilt from expo-sensors DeviceMotion.
 - **See it:** [Paper Shaders: Liquid Metal](https://shaders.paper.design/liquid-metal) · [Chrome Hearts](https://www.chromehearts.com)
 
 ## 3D Clay / Toy
@@ -103,7 +103,7 @@ Also called Toy 3D, Diorama icons, Soft 3D. Slop risk: high. Do it well: Model o
 - **Fits:** Travel or marketplace icons; Onboarding; Kids learning; Feature grids
 - **Avoid:** Generic Blender 3D icon packs are slop; inconsistent lighting looks fake
 - **Web:** Spline or three.js for live 3D; pre-render PNG/WebP sprites for performance
-- **App:** Pre-rendered images or Lottie; Rive for interactive
+- **Mobile (works · brand-layer).** Pre-rendered frames, Rive, or react-three-fiber / Filament for real 3D. Haptics on every physical event. [(Not Boring) Habits](https://apps.apple.com/us/app/not-boring-habits/id1593891243)
 - **See it:** [Airbnb 2025 release (3D icons)](https://news.airbnb.com/airbnb-2025-summer-release/) · [Spline](https://www.spline.design)
 
 ## Grainy Gradients
@@ -120,7 +120,7 @@ Also called Noisy gradients, Grain gradient. Slop risk: med. Do it well: Follow 
 - **Fits:** Music or podcast; Wellness; Creative portfolio; Event
 - **Avoid:** Bad gradients, not gradients: purple-blue at equal lightness, sRGB mixing, a saturated core, colour grain
 - **Web:** techniques/recipes/shaders/grain-light.frag (or grain-silk, grain-mesh) with grain-palettes.js; CSS: recipes/css/grain-gradient.css; Paper Shaders GrainGradient
-- **App:** Pre-render or Skia shader; static image is fine
+- **Mobile (works · brand-layer).** Skia gradient with hash noise. Or static PNG. Keep grain opacity 4 to 8%.
 - **See it:** [Grainient (grainient.supply)](https://grainient.supply/) · [Paper Shaders: Grain Gradient](https://shaders.paper.design/grain-gradient) · [CSS-Tricks: Grainy Gradients](https://css-tricks.com/grainy-gradients/)
 
 ## Gradient Mesh / Aura
@@ -137,5 +137,5 @@ Also called Mesh gradient, Aura gradient, Stripe gradient. Slop risk: high. Do i
 - **Fits:** Fintech or SaaS hero; AI product; Event; Music
 - **Avoid:** The 'AI startup' default; looks identical across sites
 - **Web:** techniques/recipes/shaders/grain-mesh.frag; CSS poster: recipes/css/grain-gradient.css .gg--mesh; Paper Shaders MeshGradient
-- **App:** Skia shader or static image
+- **Mobile (careful · brand-layer).** Skia mesh gradient shader (sum of radial blobs), animate slowly with the listening state.
 - **See it:** [Stripe](https://stripe.com) · [Paper Shaders: Mesh Gradient](https://shaders.paper.design/mesh-gradient) · [Apple Intelligence](https://www.apple.com/apple-intelligence/)

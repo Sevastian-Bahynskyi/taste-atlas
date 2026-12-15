@@ -18,7 +18,7 @@ Also called Web brutalism, Raw web. Slop risk: low.
 - **Fits:** Personal site; Art project; News aggregator; Archive
 - **Avoid:** Hostile for consumer products
 - **Web:** Plain HTML and minimal CSS
-- **App:** Web only
+- **Mobile (careful · brand-layer).** System mono, black borders, no radius, default colours used deliberately.
 - **See it:** [Brutalist Websites](https://brutalistwebsites.com) · [Craigslist](https://www.craigslist.org) · [Drudge Report](https://www.drudgereport.com)
 
 ## Neo-brutalism
@@ -35,7 +35,7 @@ Also called Neubrutalism, Neo-brutal. Slop risk: med. Do it well: Choose a disti
 - **Fits:** Creator tools; Indie SaaS; Youth brand; Portfolio
 - **Avoid:** Became a template look by 2023
 - **Web:** CSS border + box-shadow: 4px 4px 0 #000; neobrutalism.dev components
-- **App:** Translates well natively; nice press animation
+- **Mobile (works · whole-app).** borderWidth 2 to 3, hard shadow as an offset View, press translates into the shadow with a spring. Bright flat colours.
 - **See it:** [Gumroad](https://www.gumroad.com) · [Neobrutalism components](https://neobrutalism.dev)
 
 ## Anti-design
@@ -52,7 +52,7 @@ Also called Ugly design, Anti-UX. Slop risk: low.
 - **Fits:** Art collective; Fashion drop; Art school; Experimental portfolio
 - **Avoid:** Becomes plain bad without intent; terrible for tasks
 - **Web:** CSS freedom: absolute positioning, custom cursors; any font
-- **App:** Web only
+- **Mobile (avoid · brand-layer).** Do not use on phone.
 - **See it:** [MSCHF](https://mschf.com) · [Yale School of Art](https://www.art.yale.edu) · [Balenciaga](https://www.balenciaga.com) (unconfirmed)
 
 ## Acid Graphics
@@ -69,7 +69,7 @@ Also called Acid design, Neo-rave. Slop risk: high. Do it well: Use a real rave-
 - **Fits:** Club or music event; Streetwear; Game; Fashion
 - **Avoid:** Neon on black is an AI default; strobing harms users
 - **Web:** Paper Shaders LiquidMetal/Warp; three.js wireframes; Unbounded (Google Fonts)
-- **App:** Splash and media only
+- **Mobile (careful · brand-layer).** Pre-rendered.
 - **See it:** [AIGA Eye on Design: Acid Graphics](https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/) · [daisyUI trends: Acid Graphics](https://trends.daisyui.com/trend/acid-graphics/) · [It's Nice That: Folch Acid Grotesk](https://www.itsnicethat.com/articles/folch-josep-puy-acid-house-acid-grotesk-graphic-design-111219)
 
 ## Maximalism
@@ -86,7 +86,7 @@ Also called Dopamine design, More is more. Slop risk: low.
 - **Fits:** Fashion; Retail; Festival; Art
 - **Avoid:** Exhausting; hides the product
 - **Web:** CSS layering, SVG patterns; Bricolage Grotesque (Google Fonts)
-- **App:** Marketing screens only
+- **Mobile (careful · brand-layer).** Layered images and kinetic type in a story player (tap to advance, hold to pause). [Spotify: Music and Podcasts](https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580)
 - **See it:** [Walala Studio (Camille Walala)](https://www.camillewalala.com) · [Gentle Monster](https://www.gentlemonster.com) (unconfirmed) · [Dolce & Gabbana](https://www.dolcegabbana.com)
 
 ## Tropical / Y2K Bubble
@@ -103,5 +103,5 @@ Also called Bubble type, Tropical pop, Juicy. Slop risk: low.
 - **Fits:** Drinks or snacks; Beauty or body care; Summer campaign; Youth app
 - **Avoid:** Sugary; hard to make serious
 - **Web:** SVG wavy dividers; CSS gloss highlights; Rubik Bubbles (Google Fonts)
-- **App:** Good for promo screens and stickers
+- **Mobile (careful · brand-layer).** Pre-rendered assets, bouncy springs on stickers.
 - **See it:** [poppi](https://drinkpoppi.com) · [Sol de Janeiro](https://www.soldejaneiro.com)

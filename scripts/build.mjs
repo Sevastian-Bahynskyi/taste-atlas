@@ -2,7 +2,7 @@
 // Builds the generated parts of skills/taste-atlas from data/. No dependencies (Node 18+).
 //
 //   node scripts/build.mjs                      the reference pages, and the reference list inside each element page
-//   node scripts/build.mjs --import-refs <dir>  copy <dir>/refs.json and <dir>/qualities.json into data/ (private fields
+//   node scripts/build.mjs --import-refs <dir>  merge <dir>/refs.json and <dir>/qualities.json into data/ (private fields
 //                                               dropped, schema checked), then build
 //   node scripts/build.mjs --check              build in memory and exit 1 if any generated file is missing or stale
 //
@@ -39,8 +39,15 @@ function checkRefs(refs, quals) {
 }
 
 function importRefs(dir) {
-  const refs = JSON.parse(readFileSync(join(dir, "refs.json"), "utf8"));
-  const quals = JSON.parse(readFileSync(join(dir, "qualities.json"), "utf8"));
+  function merge(file) {
+    const path = join(DATA, file);
+    const current = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : [];
+    const ids = new Set(current.map(r => r.id));
+    const incoming = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    return [...current, ...incoming.filter(r => !ids.has(r.id))];
+  }
+  const refs = merge("refs.json");
+  const quals = merge("qualities.json");
   for (const r of refs) for (const k of PRIVATE) delete r[k];
   const errs = checkRefs(refs, quals);
   if (errs.length) { console.error("refs import failed:\n  " + errs.join("\n  ")); process.exit(1); }
@@ -158,7 +165,7 @@ function elementFiles() {
 
 // ---------- styles: index + one page per family, from data/styles.json ----------
 const FAMILY_NAMES = {
-  "typographic": "Typographic", "graphic-print": "Graphic and print", "digital-era": "Digital eras", "material-surface": "Materials and surfaces",
+  "mobile": "Mobile styles", "typographic": "Typographic", "graphic-print": "Graphic and print", "digital-era": "Digital eras", "material-surface": "Materials and surfaces",
   "editorial": "Editorial", "illustrative": "Illustrative", "historical-movement": "Historical movements", "tech-ui": "Tech and product UI",
   "organic-craft": "Organic and craft", "maximal-experimental": "Maximal and experimental",
 };
@@ -166,27 +173,31 @@ function stylesFiles() {
   const sp = join(DATA, "styles.json");
   if (!existsSync(sp)) return {};
   const styles = JSON.parse(readFileSync(sp, "utf8"));
-  const fams = [...new Set(styles.map((s) => s.family))];
+  const family = s => s.mobile_only ? "mobile" : s.family;
+  const fams = [...new Set(styles.map(family))];
+  const mobile = s => s.status === "candidate" ? "candidate, unjudged" : [s.on_mobile, s.layer].filter(Boolean).join(" · ");
   const files = {};
   const risk = (s) => (s.slop_risk === "low" ? "low" : `**${s.slop_risk}**`);
   const idx = [HEAD, "# Styles", "",
-    `${styles.length} named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Each entry has its marks (type, colour, shape, texture, motion), prompt words, where it fits and fails, how to build it on the web and in an app, and live examples.`, "",
+    `${styles.length} named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Check the mobile column before choosing. A brand layer can stay on a cover, first run or share card. Keep the controls native. Preview unjudged styles first.`, "",
     "**When exploring a new style,** offer two or three styles that fit the product, from different families. For each, suggest a palette and a type pairing from its marks. Show one live example of each, and on the real content when you can. **Slop risk** high means AI defaults collapse into it; its page says how to do it well.", ""];
   for (const f of fams) {
-    const ss = styles.filter((s) => s.family === f);
-    idx.push(`## [${FAMILY_NAMES[f] || f}](styles/${f}.md)`, "", "| Style | Look | Slop risk |", "|---|---|---|");
-    for (const s of ss) idx.push(`| ${link(esc(s.name), `styles/${f}.md#${slug(s.name)}`)} | ${esc(s.marks[2] || s.marks[0])} | ${risk(s)} |`);
+    const ss = styles.filter((s) => family(s) === f);
+    idx.push(`## [${FAMILY_NAMES[f] || f}](styles/${f}.md)`, "| Style | Look | Slop risk | Mobile |", "|---|---|---|---|");
+    for (const s of ss) idx.push(`| ${link(esc(s.name), `styles/${f}.md#${slug(s.name)}`)} | ${esc(s.marks[2] || s.marks[0])} | ${risk(s)} | ${mobile(s)} |`);
     idx.push("");
     const out = [HEAD, `# ${FAMILY_NAMES[f] || f}`, "", `Back to the [style index](../styles.md).`, ""];
     for (const s of ss) {
       out.push(`## ${s.name}`, "");
       out.push(`${s.aliases?.length ? "Also called " + s.aliases.join(", ") + ". " : ""}Slop risk: ${s.slop_risk}.${s.slop_fix ? " Do it well: " + s.slop_fix + "." : ""}`, "");
       out.push(...s.marks.map((m) => `- ${m}`), "");
-      out.push(`- **Prompt words:** ${s.prompt_words}`);
+      if (s.prompt_words) out.push(`- **Prompt words:** ${s.prompt_words}`);
       out.push(`- **Fits:** ${s.fits.join("; ")}`);
       out.push(`- **Avoid:** ${s.avoid}`);
-      out.push(`- **Web:** ${s.web_build}`);
-      out.push(`- **App:** ${s.mobile_note}`);
+      if (s.web_build) out.push(`- **Web:** ${s.web_build}`);
+      const apps = (s.apps || []).map(e => link(e.title, e.url)).join(" · ");
+      out.push(`- **Mobile (${mobile(s)}).** ${s.rn_build}${apps ? " " + apps : ""}`);
+      if (!s.examples) { out.push(""); continue; }
       out.push(`- **See it:** ${s.examples.map((e) => link(e.title, e.url) + (/^ok/.test(e.check || "") ? "" : " (unconfirmed)")).join(" · ")}`, "");
     }
     files[join(ATLAS, "styles", f + ".md")] = out.join("\n");

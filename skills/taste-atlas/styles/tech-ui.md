@@ -18,7 +18,7 @@ Also called Bento box layout. Slop risk: high. Do it well: Fill every tile with 
 - **Fits:** Product feature page; Portfolio; Dashboard home; Year-in-review
 - **Avoid:** Default SaaS landing pattern; empty tiles filled with icons
 - **Web:** CSS Grid with grid-template-areas; container queries per tile
-- **App:** Collapses to a single column; works as a widget-like home screen
+- **Mobile (careful · content).** Flex wrap grid with 2 columns, tiles of 1x1 / 2x1. Widgets for the real thing (expo-widgets / WidgetKit).
 - **See it:** [Bento Grids gallery](https://bentogrids.com) · [Apple iPhone](https://www.apple.com/iphone/)
 
 ## Dark SaaS
@@ -35,7 +35,7 @@ Also called Linear style, Dev-tool dark, Vercel aesthetic. Slop risk: high. Do i
 - **Fits:** Developer tool; B2B SaaS; AI product; Infrastructure
 - **Avoid:** Neon-on-near-black is the AI default; every startup looks the same
 - **Web:** CSS borders + radial-gradient glows; Geist (open source) or Inter
-- **App:** Native dark mode with system type works
+- **Mobile (careful · whole-app).** PlatformColor('systemBackground'), elevated surfaces by lightness not shadow. No indigo glow.
 - **See it:** [Linear](https://linear.app) · [Vercel](https://vercel.com) · [Raycast](https://www.raycast.com)
 
 ## Blueprint / Technical
@@ -52,7 +52,7 @@ Also called Technical drawing, Blueprint design, Engineering diagram. Slop risk:
 - **Fits:** Hardware product; Developer docs; Architecture; Explainer
 - **Avoid:** Fake diagrams with meaningless labels
 - **Web:** SVG with stroke-dasharray animation; CSS background grid; IBM Plex Mono
-- **App:** SVG diagrams work well; keep lines >=1pt
+- **Mobile (works · content).** react-native-svg lines at 1 pt, mono labels, blue paper background, Skia grid shader.
 - **See it:** [Teenage Engineering](https://teenage.engineering) · [McMaster-Carr (CAD line drawings)](https://www.mcmaster.com) · [Making Software (Dan Hollick)](https://www.makingsoftware.com) (unconfirmed)
 
 ## Industrial Minimal
@@ -69,7 +69,7 @@ Also called Braun / Dieter Rams, Teenage Engineering style, Dot-matrix industria
 - **Fits:** Hardware or gadget; Audio app; Companion app; Minimal productivity
 - **Avoid:** Copies Nothing/TE so closely it looks derivative
 - **Web:** CSS grid; Doto (Google Fonts) for dot-matrix; real product photos
-- **App:** Very good on native: mono numbers, haptics, dials
+- **Mobile (strong · whole-app).** Mono or dot-matrix numerals, Gesture Handler 3 rotary controls with selectionAsync detents, grey and one signal orange. [Nothing X](https://apps.apple.com/us/app/nothing-x/id1568033706)
 - **See it:** [Teenage Engineering](https://teenage.engineering) · [Nothing](https://nothing.tech) · [Braun](https://www.braun.com)
 
 ## Tech-noir
@@ -86,7 +86,7 @@ Also called Defense-tech aesthetic, Dark industrial. Slop risk: med. Do it well:
 - **Fits:** Defense or deep-tech; Robotics; Security software; Aerospace
 - **Avoid:** Menacing for consumer products; dark plus mono turns into hacker cliché
 - **Web:** Full-bleed video, CSS; IBM Plex Mono (Google Fonts)
-- **App:** Dark theme with system type
+- **Mobile (careful · whole-app).** True black OLED backgrounds, one cold accent, mono for data.
 - **See it:** [Anduril](https://www.anduril.com) · [Palantir](https://www.palantir.com)
 
 ## Soft UI Pastel
@@ -103,5 +103,5 @@ Also called Pastel UI, Calm UI. Slop risk: high. Do it well: Use one strong ink 
 - **Fits:** Wellness or meditation; Habit tracker; Couples or social app; Kids
 - **Avoid:** Generic AI wellness look; low contrast text
 - **Web:** CSS; Nunito (Google Fonts); Rive or Lottie characters
-- **App:** Native-friendly; check contrast on pastel backgrounds
+- **Mobile (careful · whole-app).** Use tinted system backgrounds, check 4.5:1 contrast, a distinct type voice.
 - **See it:** [Headspace](https://www.headspace.com) · [Finch](https://finchcare.com)

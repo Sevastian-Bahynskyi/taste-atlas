@@ -18,7 +18,7 @@ Also called International Typographic Style, Swiss Modernism. Slop risk: low.
 - **Fits:** Design studio or portfolio; Museum or cultural program; Transit or wayfinding; Developer docs
 - **Avoid:** Fails when the grid is fake (centred hero, random gaps); empty without strong content
 - **Web:** CSS Grid with 12 cols and a baseline unit; Inter Tight or Schibsted Grotesk (Google Fonts); no shaders needed
-- **App:** Translates well: strict spacing scale, system grotesk, flat colour; no blur or shadow
+- **Mobile (strong · whole-app).** 8 pt spacing scale, SF Pro or Inter Tight via expo-font, left-aligned large titles, hairline separators (StyleSheet.hairlineWidth), one signal colour. No shadows, no blur. [SBB Mobile](https://apps.apple.com/us/app/sbb-mobile/id294855237) · [Are.na](https://apps.apple.com/us/app/are-na/id1299153149)
 - **See it:** [Swissted (Mike Joyce posters)](https://www.swissted.com) · [Museum für Gestaltung Zürich](https://museum-gestaltung.ch) · [Experimental Jetset](https://www.experimentaljetset.nl)
 
 ## Bauhaus
@@ -35,7 +35,7 @@ Also called Bauhaus style. Slop risk: low.
 - **Fits:** Education or workshop brand; Architecture or furniture; Kids learning app; Event poster
 - **Avoid:** Reads as a pastiche if you only paste circles on cream; keep it structural
 - **Web:** CSS shapes and SVG; Jost or League Spartan (Google Fonts); clip-path for triangles
-- **App:** Easy: flat shapes as SVG or Skia paths; good for onboarding illustrations
+- **Mobile (works · brand-layer).** Shapes as react-native-svg or Skia paths. Animate shape morphs with Skia path interpolation. Futura-like geometric display face for titles only.
 - **See it:** [Bauhaus-Archiv](https://www.bauhaus.de) · [Stiftung Bauhaus Dessau](https://www.bauhaus-dessau.de) · [Bauhaus Kooperation](https://bauhauskooperation.com)
 
 ## Constructivism
@@ -52,7 +52,7 @@ Also called Russian Constructivism, Soviet avant-garde. Slop risk: low.
 - **Fits:** Music or festival poster; Political or civic campaign; Bold editorial feature; Sports team drop
 - **Avoid:** Political baggage; avoid literal Soviet symbols; weak for calm product UI
 - **Web:** CSS transform: rotate on type blocks; SVG masks for photomontage; Paper Shaders GrainGradient for paper
-- **App:** Works for posters and splash screens; too loud for everyday app screens
+- **Mobile (careful · brand-layer).** Rotate a header block with transform. Cut-out photos (PNG with alpha) and red/black type. Keep content screens orthogonal.
 - **See it:** [Tate: Constructivism](https://www.tate.org.uk/art/art-terms/c/constructivism) · [Wikipedia: Constructivism (art)](https://en.wikipedia.org/wiki/Constructivism_(art)) · [MoMA: Rodchenko](https://www.moma.org/artists/4975) (unconfirmed)
 
 ## Art Deco
@@ -69,7 +69,7 @@ Also called Deco, Streamline Moderne. Slop risk: low.
 - **Fits:** Hotel, bar or restaurant; Event invitation; Fragrance or spirits; Theatre program
 - **Avoid:** Becomes Gatsby party kitsch; thin gold lines vanish on small screens
 - **Web:** SVG line patterns, CSS repeating-conic-gradient for sunbursts; Poiret One or Limelight (Google Fonts)
-- **App:** Fine for headers and cards; keep line weights >=1pt for legibility
+- **Mobile (works · content).** Hairline gold rules (min 1 pt), Skia linear gradient for metal, a Deco display face for titles, symmetric layouts on cards.
 - **See it:** [Claridge's (Deco hotel)](https://www.claridges.co.uk) · [Art Deco Society of New York](https://www.artdeco.org)
 
 ## Art Nouveau
@@ -86,7 +86,7 @@ Also called Jugendstil, Modern Style. Slop risk: low.
 - **Fits:** Tea, perfume or botanical brand; Wedding stationery; Bookshop or fantasy book; Wellness or herbal
 - **Avoid:** Heavy ornament kills UI density; clip-art florals read cheap
 - **Web:** SVG frames with stroke-dashoffset growth; Federant (Google Fonts); paper grain via SVG feTurbulence
-- **App:** Use as frames for hero art only; the ornament does not scale into controls
+- **Mobile (careful · brand-layer).** SVG frames as images. Skia path drawing animation (trim) for a reveal.
 - **See it:** [Wikipedia: Alphonse Mucha](https://en.wikipedia.org/wiki/Alphonse_Mucha) · [Liberty London](https://www.libertylondon.com)
 
 ## Memphis
@@ -103,7 +103,7 @@ Also called Memphis Milano, Memphis Group. Slop risk: med. Do it well: Use real 
 - **Fits:** Kids or youth brand; Snack or drink packaging; Party or event; Playful SaaS onboarding
 - **Avoid:** Easily slides into Corporate Memphis or 2016 startup clip-art
 - **Web:** SVG pattern tiles, CSS borders; Bungee (Google Fonts)
-- **App:** Good for illustration layers; keep controls plain underneath
+- **Mobile (careful · brand-layer).** Shapes as SVG/Skia, Reanimated entering on celebration only. Controls stay plain.
 - **See it:** [Memphis Milano (official)](https://memphis.it/en/) · [Awwwards: Memphis Milano](https://www.awwwards.com/sites/memphis-milano)
 
 ## Psychedelic
@@ -120,7 +120,7 @@ Also called 60s psychedelic poster, Fillmore poster. Slop risk: low.
 - **Fits:** Music festival or band; Craft beer or cannabis; Record label; Art event
 - **Avoid:** Unreadable at body sizes; flashing hue cycles can trigger photosensitivity
 - **Web:** Paper Shaders Warp or Swirl for liquid light; SVG feDisplacementMap on text; Shrikhand (Google Fonts)
-- **App:** Splash and posters only; respect Reduce Motion
+- **Mobile (careful · brand-layer).** Skia RuntimeEffect domain-warp shader, slowed to 0.1 to 0.2 speed. Static frame fallback.
 - **See it:** [King Gizzard & The Lizard Wizard](https://www.kinggizzardandthelizardwizard.com) · [Family Dog (Fillmore posters)](https://www.familydog.com)
 
 ## Mid-century Modern
@@ -137,7 +137,7 @@ Also called MCM, 1950s modern. Slop risk: low.
 - **Fits:** Furniture or interiors; Film or podcast titles; Travel poster; Coffee brand
 - **Avoid:** Overused on Etsy-style posters; muted palette can look dated
 - **Web:** SVG cut shapes with small offset duplicates for misregistration; Jost (Google Fonts)
-- **App:** Good for illustrations and empty states
+- **Mobile (works · brand-layer).** Illustrations as SVG. Paper grain overlay as a static PNG at low opacity. Warm off-white background.
 - **See it:** [Eames Office](https://www.eamesoffice.com) (unconfirmed) · [Art of the Title: Saul Bass](https://www.artofthetitle.com/designer/saul-bass/) · [Herman Miller](https://www.hermanmiller.com)
 
 ## Swiss Punk
@@ -154,7 +154,7 @@ Also called New Wave typography, Weingart style. Slop risk: low.
 - **Fits:** Design school or conference; Music label; Experimental portfolio; Zine
 - **Avoid:** Unusable for forms and long reading; looks random without a grid underneath
 - **Web:** CSS Grid with overlapping areas, mix-blend-mode: multiply; Paper Shaders HalftoneDots on photos
-- **App:** Web only for full effect; app can borrow headers
+- **Mobile (careful · brand-layer).** Pre-rendered layered artwork. Skia blend modes for live layering.
 - **See it:** [April Greiman / Made in Space](https://www.madeinspace.la) · [Letterform Archive](https://letterformarchive.org)
 
 ## Grunge Typography
@@ -171,7 +171,7 @@ Also called Punk grunge, Ray Gun style, 90s grunge. Slop risk: low.
 - **Fits:** Music or skate brand; Streetwear drop; Zine; Festival
 - **Avoid:** Accessibility disaster for body text; cheap grunge brushes look like 2005 templates
 - **Web:** SVG feTurbulence + feDisplacementMap on text; scanned textures as mask-image
-- **App:** Headers and posters only
+- **Mobile (careful · brand-layer).** Textured type as images or a distressed font for display. Mask with Skia image shader.
 - **See it:** [David Carson Design](https://www.davidcarsondesign.com) · [Wikipedia: Ray Gun magazine](https://en.wikipedia.org/wiki/Ray_Gun_(magazine))
 
 ## 70s Retro
@@ -188,5 +188,5 @@ Also called Groovy, Seventies revival. Slop risk: med. Do it well: Pair the warm
 - **Fits:** Food and drink; Coffee or bakery; Lifestyle podcast; Retail packaging
 - **Avoid:** Saturated by 2021-23 rebrands; can feel like a template
 - **Web:** CSS repeating stripes, SVG arches; Caprasimo (Google Fonts)
-- **App:** Translates well; rounded type and pill controls are native-friendly
+- **Mobile (works · whole-app).** Rounded display face (Cooper-like) for titles, SF Rounded (fontFamily ui-rounded) for UI, stripe bands as Views, warm palette.
 - **See it:** [Burger King](https://www.bk.com) · [JKR: Burger King rebrand](https://jkrglobal.com/work/burger-king)

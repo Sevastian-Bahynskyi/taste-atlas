@@ -18,7 +18,7 @@ Also called Magazine style, Literary serif. Slop risk: high. Do it well: Use rea
 - **Fits:** Publication or blog; Fashion or lifestyle; Hospitality; Long-form content
 - **Avoid:** Cream + serif + terracotta is the AI 'tasteful' default
 - **Web:** CSS columns and grid; Instrument Serif or Newsreader (Google Fonts)
-- **App:** Native reading views translate well
+- **Mobile (strong · content).** New York via fontFamily ui-serif or a licensed serif, cream paper background, rules and small caps, one ink accent. [Apple News](https://apps.apple.com/us/app/apple-news/id1066498020)
 - **See it:** [Kinfolk](https://www.kinfolk.com) · [Cereal](https://readcereal.com) · [The New Yorker](https://www.newyorker.com)
 
 ## Grid-heavy Swiss Revival
@@ -35,7 +35,7 @@ Also called Neo-Swiss, Grid revival. Slop risk: med. Do it well: Use a distincti
 - **Fits:** Studio portfolio; Cultural institution; Archive or index; Agency
 - **Avoid:** Every agency site looks like this; easy to look cold
 - **Web:** CSS Grid, subgrid; Inter Tight (Google Fonts)
-- **App:** List-heavy layouts work natively
+- **Mobile (works · content).** Tabular numbers, hairline rules, columns via flex. Dotted leaders as react-native-svg.
 - **See it:** [Studio Dumbar](https://studiodumbar.com) · [Order](https://www.order.design) · [Pentagram](https://www.pentagram.com)
 
 ## Newspaper / Broadsheet
@@ -52,7 +52,7 @@ Also called Broadsheet, Newsprint. Slop risk: low.
 - **Fits:** News or newsletter; Recap or digest; Event program; Content-heavy site
 - **Avoid:** Columns break on phones; fake newspaper gimmick
 - **Web:** CSS columns + grid; Old Standard TT (Google Fonts); Paper Shaders HalftoneDots for photos
-- **App:** Single column with masthead and rules
+- **Mobile (works · content).** Masthead serif, rules, drop caps via nested Text. Single column. [NYTimes: US and World News](https://apps.apple.com/us/app/nytimes-us-and-world-news/id284862083)
 - **See it:** [The New York Times](https://www.nytimes.com) (unconfirmed) · [The Guardian](https://www.theguardian.com) (unconfirmed) · [Semafor](https://www.semafor.com) · [Neue Zürcher Zeitung](https://www.nzz.ch)
 
 ## Dark Luxury
@@ -69,5 +69,5 @@ Also called Luxury noir, Quiet dark luxury. Slop risk: med. Do it well: Let phot
 - **Fits:** Car or watch brand; Fragrance; Hotel; Premium audio
 - **Avoid:** Black + gold is a cliché; dark plus thin type kills readability
 - **Web:** CSS; Bodoni Moda (Google Fonts); full-bleed video
-- **App:** Dark theme with large imagery
+- **Mobile (works · whole-app).** Full-bleed expo-image, thin serif, gold or cream accent, slow cross-fades.
 - **See it:** [Lamborghini](https://www.lamborghini.com) · [McLaren](https://www.mclaren.com) · [Byredo](https://www.byredo.com)

@@ -40,7 +40,20 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "strong",
+    "layer": "whole-app",
+    "rn_build": "8 pt spacing scale, SF Pro or Inter Tight via expo-font, left-aligned large titles, hairline separators (StyleSheet.hairlineWidth), one signal colour. No shadows, no blur.",
+    "apps": [
+      {
+        "title": "SBB Mobile",
+        "url": "https://apps.apple.com/us/app/sbb-mobile/id294855237"
+      },
+      {
+        "title": "Are.na",
+        "url": "https://apps.apple.com/us/app/are-na/id1299153149"
+      }
+    ]
   },
   {
     "name": "Bauhaus",
@@ -82,7 +95,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Shapes as react-native-svg or Skia paths. Animate shape morphs with Skia path interpolation. Futura-like geometric display face for titles only.",
+    "apps": []
   },
   {
     "name": "Constructivism",
@@ -125,7 +142,11 @@
         "check": "resolves, bot wall (403); content not verified"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Rotate a header block with transform. Cut-out photos (PNG with alpha) and red/black type. Keep content screens orthogonal.",
+    "apps": []
   },
   {
     "name": "Art Deco",
@@ -163,7 +184,11 @@
         "check": "ok (verified by fetch; blocks curl)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "content",
+    "rn_build": "Hairline gold rules (min 1 pt), Skia linear gradient for metal, a Deco display face for titles, symmetric layouts on cards.",
+    "apps": []
   },
   {
     "name": "Art Nouveau",
@@ -201,7 +226,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "SVG frames as images. Skia path drawing animation (trim) for a reveal.",
+    "apps": []
   },
   {
     "name": "Memphis",
@@ -240,7 +269,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use real Sottsass patterns and objects, not people; keep one or two motifs, not all of them"
+    "slop_fix": "Use real Sottsass patterns and objects, not people; keep one or two motifs, not all of them",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Shapes as SVG/Skia, Reanimated entering on celebration only. Controls stay plain.",
+    "apps": []
   },
   {
     "name": "Psychedelic",
@@ -278,7 +311,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Skia RuntimeEffect domain-warp shader, slowed to 0.1 to 0.2 speed. Static frame fallback.",
+    "apps": []
   },
   {
     "name": "Mid-century Modern",
@@ -321,7 +358,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Illustrations as SVG. Paper grain overlay as a static PNG at low opacity. Warm off-white background.",
+    "apps": []
   },
   {
     "name": "Swiss Punk",
@@ -359,7 +400,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-rendered layered artwork. Skia blend modes for live layering.",
+    "apps": []
   },
   {
     "name": "Grunge Typography",
@@ -398,7 +443,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Textured type as images or a distressed font for display. Mask with Skia image shader.",
+    "apps": []
   },
   {
     "name": "70s Retro",
@@ -437,7 +486,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Pair the warmth with a modern grid and real photography; drop the rainbow if it isn't earned"
+    "slop_fix": "Pair the warmth with a modern grid and real photography; drop the rainbow if it isn't earned",
+    "on_mobile": "works",
+    "layer": "whole-app",
+    "rn_build": "Rounded display face (Cooper-like) for titles, SF Rounded (fontFamily ui-rounded) for UI, stripe bands as Views, warm palette.",
+    "apps": []
   },
   {
     "name": "Y2K",
@@ -481,7 +534,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Pick one Y2K material (chrome or jelly) and pair it with clean modern type"
+    "slop_fix": "Pick one Y2K material (chrome or jelly) and pair it with clean modern type",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-rendered 3D assets or a Skia chrome shader (env map approximation). Stickers draggable with Gesture Handler 3.",
+    "apps": []
   },
   {
     "name": "Frutiger Aero",
@@ -520,7 +577,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use the optimism (sky, water, gloss) but keep contrast and modern spacing"
+    "slop_fix": "Use the optimism (sky, water, gloss) but keep contrast and modern spacing",
+    "on_mobile": "careful",
+    "layer": "game",
+    "rn_build": "Gradient + specular highlight layers, expo-linear-gradient, bubbles as Skia circles with radial gradients.",
+    "apps": []
   },
   {
     "name": "Vaporwave",
@@ -564,7 +625,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Commit to the irony and source imagery; never use it as a generic 'retro' gradient"
+    "slop_fix": "Commit to the irony and source imagery; never use it as a generic 'retro' gradient",
+    "on_mobile": "avoid",
+    "layer": "game",
+    "rn_build": "Pre-rendered grids and statues, Skia scanline shader.",
+    "apps": []
   },
   {
     "name": "Skeuomorphism",
@@ -608,7 +673,24 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "strong",
+    "layer": "content",
+    "rn_build": "Skia for metal and shadows, Gesture Handler 3 rotation gestures with detent haptics (selectionAsync per notch), expo-audio clicks, high-res textures.",
+    "apps": [
+      {
+        "title": "Halide Mark III - Pro Camera",
+        "url": "https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368"
+      },
+      {
+        "title": "(Not Boring) Camera",
+        "url": "https://apps.apple.com/us/app/not-boring-camera/id6737783441"
+      },
+      {
+        "title": "Kino - Pro Video Camera",
+        "url": "https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172"
+      }
+    ]
   },
   {
     "name": "Flat Design",
@@ -647,7 +729,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Give it one owned colour and a character, add slight depth on buttons (Flat 2.0)"
+    "slop_fix": "Give it one owned colour and a character, add slight depth on buttons (Flat 2.0)",
+    "on_mobile": "works",
+    "layer": "whole-app",
+    "rn_build": "System colours, no shadows. Give it one distinctive element (type or colour) or it reads as default.",
+    "apps": []
   },
   {
     "name": "Material Design",
@@ -686,7 +772,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "whole-app",
+    "rn_build": "react-native-paper (M3) or platform-split components. Expo UI Jetpack Compose components on Android.",
+    "apps": [
+      {
+        "title": "Google Keep - Notes and lists",
+        "url": "https://apps.apple.com/us/app/google-keep-notes-and-lists/id1029207872"
+      }
+    ]
   },
   {
     "name": "Lo-fi Web 1.0",
@@ -730,7 +825,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "avoid",
+    "layer": "brand-layer",
+    "rn_build": "System serif, blue underlined links, tiled GIF background as an image.",
+    "apps": []
   },
   {
     "name": "Pixel Art",
@@ -774,7 +873,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "game",
+    "rn_build": "Skia FilterMode.Nearest for pixel art, pixel font for display only.",
+    "apps": []
   },
   {
     "name": "Dither / 1-bit",
@@ -818,7 +921,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Skia RuntimeEffect ordered (Bayer) dither on images. Pre-dithered assets for lists.",
+    "apps": []
   },
   {
     "name": "ASCII / Terminal",
@@ -858,7 +965,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use amber or paper palettes, real character grid, and real terminal content"
+    "slop_fix": "Use amber or paper palettes, real character grid, and real terminal content",
+    "on_mobile": "careful",
+    "layer": "content",
+    "rn_build": "Mono font (JetBrains Mono, SF Mono via ui-monospace), tabular figures, block cursor blink respecting Reduce Motion.",
+    "apps": []
   },
   {
     "name": "Glitch Art",
@@ -897,7 +1008,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Trigger glitch on interaction, keep resting state clean"
+    "slop_fix": "Trigger glitch on interaction, keep resting state clean",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Skia RGB-split shader for 200 ms on a transition. Off under Reduce Motion.",
+    "apps": []
   },
   {
     "name": "Cyberpunk",
@@ -936,7 +1051,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Use the yellow-led CD Projekt palette and hard-angled geometry, not generic neon glow"
+    "slop_fix": "Use the yellow-led CD Projekt palette and hard-angled geometry, not generic neon glow",
+    "on_mobile": "avoid",
+    "layer": "game",
+    "rn_build": "Skia glow (blur + additive), mono numerals.",
+    "apps": []
   },
   {
     "name": "Retro-futurism",
@@ -980,7 +1099,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "content",
+    "rn_build": "Skia gauges, a 70s technical face, amber or green phosphor palette, subtle scanlines.",
+    "apps": [
+      {
+        "title": "CARROT Weather: Alerts & Radar",
+        "url": "https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574"
+      }
+    ]
   },
   {
     "name": "Neumorphism",
@@ -1019,7 +1147,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Add an accent colour and visible borders or labels; use on a single control, not whole screens"
+    "slop_fix": "Add an accent colour and visible borders or labels; use on a single control, not whole screens",
+    "on_mobile": "avoid",
+    "layer": "content",
+    "rn_build": "Two shadows (iOS shadow props, Android needs Skia shadows). Avoid on text controls.",
+    "apps": []
   },
   {
     "name": "Glassmorphism",
@@ -1056,7 +1188,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Glass only over real content (photos, maps, video), never over decorative blobs; check contrast"
+    "slop_fix": "Glass only over real content (photos, maps, video), never over decorative blobs; check contrast",
+    "on_mobile": "careful",
+    "layer": "whole-app",
+    "rn_build": "expo-blur BlurView on bars and sheets only. Never inside list rows. Check Android blur support.",
+    "apps": []
   },
   {
     "name": "Liquid Glass",
@@ -1093,7 +1229,16 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use the system material for controls only; keep content layer solid"
+    "slop_fix": "Use the system material for controls only; keep content layer solid",
+    "on_mobile": "strong",
+    "layer": "whole-app",
+    "rn_build": "NativeTabs (expo-router), expo-glass-effect GlassView with isLiquidGlassAvailable() fallback, native toolbars and sheets. Glass only on controls, never on content.",
+    "apps": [
+      {
+        "title": "Weather",
+        "url": "https://apps.apple.com/us/app/weather/id1069513131"
+      }
+    ]
   },
   {
     "name": "Claymorphism",
@@ -1132,7 +1277,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Pick an owned non-pastel palette and keep controls flat; let clay live in illustrations"
+    "slop_fix": "Pick an owned non-pastel palette and keep controls flat; let clay live in illustrations",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Rendered clay images or Rive. Squish with Reanimated scale springs on press.",
+    "apps": []
   },
   {
     "name": "Chrome / Liquid Metal",
@@ -1172,7 +1321,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use real environment reflections and one hero object; keep the rest of the page quiet"
+    "slop_fix": "Use real environment reflections and one hero object; keep the rest of the page quiet",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Skia RuntimeEffect with a fake environment map, tilt from expo-sensors DeviceMotion.",
+    "apps": []
   },
   {
     "name": "3D Clay / Toy",
@@ -1212,7 +1365,16 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Model one coherent icon family with the same light, camera and material"
+    "slop_fix": "Model one coherent icon family with the same light, camera and material",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Pre-rendered frames, Rive, or react-three-fiber / Filament for real 3D. Haptics on every physical event.",
+    "apps": [
+      {
+        "title": "(Not Boring) Habits",
+        "url": "https://apps.apple.com/us/app/not-boring-habits/id1593891243"
+      }
+    ]
   },
   {
     "name": "Grainy Gradients",
@@ -1256,7 +1418,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Follow the premium gradient rules (gradients.md): light on a dark or pale ground, OKLab, mono grain, dither"
+    "slop_fix": "Follow the premium gradient rules (gradients.md): light on a dark or pale ground, OKLab, mono grain, dither",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Skia gradient with hash noise. Or static PNG. Keep grain opacity 4 to 8%.",
+    "apps": []
   },
   {
     "name": "Gradient Mesh / Aura",
@@ -1301,7 +1467,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Derive colours from the product, leave one corner quiet, give it one firm fold, keep it slow and moving (a still CSS blob mesh reads as a template)"
+    "slop_fix": "Derive colours from the product, leave one corner quiet, give it one firm fold, keep it slow and moving (a still CSS blob mesh reads as a template)",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Skia mesh gradient shader (sum of radial blobs), animate slowly with the listening state.",
+    "apps": []
   },
   {
     "name": "Bento Grid",
@@ -1339,7 +1509,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Fill every tile with a real product moment, vary content type, not just icons"
+    "slop_fix": "Fill every tile with a real product moment, vary content type, not just icons",
+    "on_mobile": "careful",
+    "layer": "content",
+    "rn_build": "Flex wrap grid with 2 columns, tiles of 1x1 / 2x1. Widgets for the real thing (expo-widgets / WidgetKit).",
+    "apps": []
   },
   {
     "name": "Dark SaaS",
@@ -1384,7 +1558,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Lead with real product UI, cut the glow, pick an owned accent and a non-Inter typeface"
+    "slop_fix": "Lead with real product UI, cut the glow, pick an owned accent and a non-Inter typeface",
+    "on_mobile": "careful",
+    "layer": "whole-app",
+    "rn_build": "PlatformColor('systemBackground'), elevated surfaces by lightness not shadow. No indigo glow.",
+    "apps": []
   },
   {
     "name": "Neo-grotesk Minimal",
@@ -1428,7 +1606,16 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Earn it with great typography and content; choose a grotesk with character"
+    "slop_fix": "Earn it with great typography and content; choose a grotesk with character",
+    "on_mobile": "strong",
+    "layer": "whole-app",
+    "rn_build": "Inter / Geist / SF Pro Display at extreme scale contrast, tabular numbers, two weights only.",
+    "apps": [
+      {
+        "title": "Mercury | Bank Differently",
+        "url": "https://apps.apple.com/us/app/mercury-bank-differently/id1491984028"
+      }
+    ]
   },
   {
     "name": "Blueprint / Technical",
@@ -1472,7 +1659,11 @@
         "check": "resolves, bot wall (429); content not verified"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "content",
+    "rn_build": "react-native-svg lines at 1 pt, mono labels, blue paper background, Skia grid shader.",
+    "apps": []
   },
   {
     "name": "Industrial Minimal",
@@ -1516,7 +1707,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "strong",
+    "layer": "whole-app",
+    "rn_build": "Mono or dot-matrix numerals, Gesture Handler 3 rotary controls with selectionAsync detents, grey and one signal orange.",
+    "apps": [
+      {
+        "title": "Nothing X",
+        "url": "https://apps.apple.com/us/app/nothing-x/id1568033706"
+      }
+    ]
   },
   {
     "name": "Tech-noir",
@@ -1555,7 +1755,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Needs real cinematic photography; without it, it's just a dark template"
+    "slop_fix": "Needs real cinematic photography; without it, it's just a dark template",
+    "on_mobile": "careful",
+    "layer": "whole-app",
+    "rn_build": "True black OLED backgrounds, one cold accent, mono for data.",
+    "apps": []
   },
   {
     "name": "Soft UI Pastel",
@@ -1594,7 +1798,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Use one strong ink colour for text and a distinctive character; avoid lavender-by-default"
+    "slop_fix": "Use one strong ink colour for text and a distinctive character; avoid lavender-by-default",
+    "on_mobile": "careful",
+    "layer": "whole-app",
+    "rn_build": "Use tinted system backgrounds, check 4.5:1 contrast, a distinct type voice.",
+    "apps": []
   },
   {
     "name": "Data-art",
@@ -1637,7 +1845,24 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "strong",
+    "layer": "content",
+    "rn_build": "Skia paths with victory-native or hand-rolled, Gesture Handler 3 scrub with selection haptics per point, tabular numbers.",
+    "apps": [
+      {
+        "title": "Gentler Streak Workout Tracker",
+        "url": "https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102"
+      },
+      {
+        "title": "Flighty – Live Flight Tracker",
+        "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008"
+      },
+      {
+        "title": "Sky Guide",
+        "url": "https://apps.apple.com/us/app/sky-guide/id576588894"
+      }
+    ]
   },
   {
     "name": "Kinetic Typography",
@@ -1675,7 +1900,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Reanimated per-letter transforms, Skia text paths. Short sequences. Static under Reduce Motion.",
+    "apps": [
+      {
+        "title": "Spotify: Music and Podcasts",
+        "url": "https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580"
+      }
+    ]
   },
   {
     "name": "Future Medieval",
@@ -1719,7 +1953,11 @@
         "check": "ok (verified by fetch; blocks curl)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Blackletter display face for titles only, iconography as SVG.",
+    "apps": []
   },
   {
     "name": "Micrographics",
@@ -1757,7 +1995,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "content",
+    "rn_build": "Tracked caps at 11 pt minimum, mono codes, rules. Never for real information under 11 pt.",
+    "apps": [
+      {
+        "title": "Flighty – Live Flight Tracker",
+        "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008"
+      }
+    ]
   },
   {
     "name": "Blotch",
@@ -1801,7 +2048,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "avoid",
+    "layer": "brand-layer",
+    "rn_build": "Lottie or SVG.",
+    "apps": []
   },
   {
     "name": "Type Collage",
@@ -1840,7 +2091,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Composed in Skia offscreen and exported as an image to share.",
+    "apps": []
   },
   {
     "name": "Risograph",
@@ -1883,7 +2138,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Skia blend mode multiply with two ink layers and a grain texture. Pre-render for lists.",
+    "apps": []
   },
   {
     "name": "Halftone Print",
@@ -1922,7 +2181,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Skia RuntimeEffect halftone on images. Pre-render for lists.",
+    "apps": []
   },
   {
     "name": "Photocopy / Xerox",
@@ -1961,7 +2224,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-processed images only.",
+    "apps": []
   },
   {
     "name": "Sticker / Badge",
@@ -1999,7 +2266,20 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "strong",
+    "layer": "content",
+    "rn_build": "Gesture Handler 3 pan + pinch + rotate, Skia drop shadow and peel curl, haptic on drop.",
+    "apps": [
+      {
+        "title": "Partiful: Party Invite Maker",
+        "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
+      },
+      {
+        "title": "Journal",
+        "url": "https://apps.apple.com/us/app/journal/id6447391597"
+      }
+    ]
   },
   {
     "name": "Editorial Serif",
@@ -2043,7 +2323,16 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Use real art direction and photos, avoid terracotta accents, pick a serif with character"
+    "slop_fix": "Use real art direction and photos, avoid terracotta accents, pick a serif with character",
+    "on_mobile": "strong",
+    "layer": "content",
+    "rn_build": "New York via fontFamily ui-serif or a licensed serif, cream paper background, rules and small caps, one ink accent.",
+    "apps": [
+      {
+        "title": "Apple News",
+        "url": "https://apps.apple.com/us/app/apple-news/id1066498020"
+      }
+    ]
   },
   {
     "name": "Grid-heavy Swiss Revival",
@@ -2087,7 +2376,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use a distinctive grotesk and real content density"
+    "slop_fix": "Use a distinctive grotesk and real content density",
+    "on_mobile": "works",
+    "layer": "content",
+    "rn_build": "Tabular numbers, hairline rules, columns via flex. Dotted leaders as react-native-svg.",
+    "apps": []
   },
   {
     "name": "Newspaper / Broadsheet",
@@ -2135,7 +2428,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "content",
+    "rn_build": "Masthead serif, rules, drop caps via nested Text. Single column.",
+    "apps": [
+      {
+        "title": "NYTimes: US and World News",
+        "url": "https://apps.apple.com/us/app/nytimes-us-and-world-news/id284862083"
+      }
+    ]
   },
   {
     "name": "Dark Luxury",
@@ -2179,7 +2481,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Let photography do the work; skip gold gradients"
+    "slop_fix": "Let photography do the work; skip gold gradients",
+    "on_mobile": "works",
+    "layer": "whole-app",
+    "rn_build": "Full-bleed expo-image, thin serif, gold or cream accent, slow cross-fades.",
+    "apps": []
   },
   {
     "name": "Corporate Memphis",
@@ -2221,7 +2527,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Don't. If you need people, commission an illustrator with a personal hand or use photography"
+    "slop_fix": "Don't. If you need people, commission an illustrator with a personal hand or use photography",
+    "on_mobile": "avoid",
+    "layer": "brand-layer",
+    "rn_build": "Do not use. Commission or use photography.",
+    "apps": []
   },
   {
     "name": "Hand-drawn Doodle",
@@ -2264,7 +2574,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Skia paths with slight jitter per frame (boil at 8 to 12 fps), Rive for characters.",
+    "apps": []
   },
   {
     "name": "Naive Design",
@@ -2304,7 +2618,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Real drawings by a person; one consistent hand"
+    "slop_fix": "Real drawings by a person; one consistent hand",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-drawn assets, Lottie jitter.",
+    "apps": []
   },
   {
     "name": "Kawaii",
@@ -2347,7 +2665,20 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "game",
+    "rn_build": "Rive state machine character reacting to input. Haptics on wins.",
+    "apps": [
+      {
+        "title": "Duolingo: Learn Languages",
+        "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128"
+      },
+      {
+        "title": "Finch: Self-Care Pet",
+        "url": "https://apps.apple.com/us/app/finch-self-care-pet/id1528595748"
+      }
+    ]
   },
   {
     "name": "Isometric",
@@ -2386,7 +2717,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use for real spatial content (maps, systems), not decorative heroes"
+    "slop_fix": "Use for real spatial content (maps, systems), not decorative heroes",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-rendered or Rive.",
+    "apps": []
   },
   {
     "name": "Western / Americana",
@@ -2430,7 +2765,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Slab and Western display faces for headings, badges as SVG.",
+    "apps": []
   },
   {
     "name": "Gothic / Occult",
@@ -2474,7 +2813,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Dark theme, blackletter or display serif titles, line ornaments.",
+    "apps": [
+      {
+        "title": "Co–Star Personalized Astrology",
+        "url": "https://apps.apple.com/us/app/co-star-personalized-astrology/id1264782561"
+      }
+    ]
   },
   {
     "name": "Japandi / Quiet Minimal",
@@ -2519,7 +2867,20 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Real material photography and one warm ink colour; avoid generic beige stock"
+    "slop_fix": "Real material photography and one warm ink colour; avoid generic beige stock",
+    "on_mobile": "strong",
+    "layer": "whole-app",
+    "rn_build": "Warm neutrals, one serif or rounded face, fades of 300 to 500 ms, no bounce.",
+    "apps": [
+      {
+        "title": "Day One: Daily Journal & Diary",
+        "url": "https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788"
+      },
+      {
+        "title": "Structured: Daily Planner Todo",
+        "url": "https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946"
+      }
+    ]
   },
   {
     "name": "Organic / Biophilic",
@@ -2558,7 +2919,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Use real nature photography and real material textures instead of decorative blobs"
+    "slop_fix": "Use real nature photography and real material textures instead of decorative blobs",
+    "on_mobile": "works",
+    "layer": "whole-app",
+    "rn_build": "Photo textures, organic blob shapes in Skia, earthy palette.",
+    "apps": []
   },
   {
     "name": "Folk / Elemental Folk",
@@ -2602,7 +2967,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pattern images, SVG motifs.",
+    "apps": []
   },
   {
     "name": "Cut-paper",
@@ -2645,7 +3014,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "works",
+    "layer": "brand-layer",
+    "rn_build": "Layered images with gyro parallax (expo-sensors), Lottie stop-motion at 12 fps.",
+    "apps": [
+      {
+        "title": "Pok Pok | Montessori Preschool",
+        "url": "https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730"
+      }
+    ]
   },
   {
     "name": "Scrapbook / Collage",
@@ -2688,7 +3066,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "strong",
+    "layer": "content",
+    "rn_build": "Gesture Handler 3 multi-gesture items, Skia shadows, haptic on drop, rotation snap.",
+    "apps": [
+      {
+        "title": "Partiful: Party Invite Maker",
+        "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
+      }
+    ]
   },
   {
     "name": "Brutalism",
@@ -2731,7 +3118,11 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "System mono, black borders, no radius, default colours used deliberately.",
+    "apps": []
   },
   {
     "name": "Neo-brutalism",
@@ -2770,7 +3161,11 @@
       }
     ],
     "slop_risk": "med",
-    "slop_fix": "Choose a distinctive palette and type, use the press affordance with purpose"
+    "slop_fix": "Choose a distinctive palette and type, use the press affordance with purpose",
+    "on_mobile": "works",
+    "layer": "whole-app",
+    "rn_build": "borderWidth 2 to 3, hard shadow as an offset View, press translates into the shadow with a spring. Bright flat colours.",
+    "apps": []
   },
   {
     "name": "Anti-design",
@@ -2813,7 +3208,11 @@
         "check": "resolves, bot wall (403); content not verified"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "avoid",
+    "layer": "brand-layer",
+    "rn_build": "Do not use on phone.",
+    "apps": []
   },
   {
     "name": "Acid Graphics",
@@ -2857,7 +3256,11 @@
       }
     ],
     "slop_risk": "high",
-    "slop_fix": "Use a real rave-flyer reference, chrome and wire geometry, not just neon glow"
+    "slop_fix": "Use a real rave-flyer reference, chrome and wire geometry, not just neon glow",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-rendered.",
+    "apps": []
   },
   {
     "name": "Maximalism",
@@ -2900,7 +3303,16 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Layered images and kinetic type in a story player (tap to advance, hold to pause).",
+    "apps": [
+      {
+        "title": "Spotify: Music and Podcasts",
+        "url": "https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580"
+      }
+    ]
   },
   {
     "name": "Tropical / Y2K Bubble",
@@ -2939,6 +3351,285 @@
         "check": "ok (200)"
       }
     ],
-    "slop_risk": "low"
+    "slop_risk": "low",
+    "on_mobile": "careful",
+    "layer": "brand-layer",
+    "rn_build": "Pre-rendered assets, bouncy springs on stickers.",
+    "apps": []
+  },
+  {
+    "name": "Poster Screen",
+    "family": "typographic",
+    "marks": [
+      "Huge condensed display type set behind a cut-out subject",
+      "Subject overlaps the type (three planes: type, subject, controls)",
+      "Only two sizes: huge and tiny tracked caps",
+      "One signal colour for the action, ink and paper elsewhere"
+    ],
+    "fits": [
+      "Product detail",
+      "Profile of a person or coach",
+      "Event and venue pages"
+    ],
+    "avoid": "Lists and dense data; needs a real cut-out photo",
+    "rn_build": "Layer Text with maxFontSizeMultiplier 1 and adjustsFontSizeToFit at the back, expo-image transparent PNG in the middle, a bar CTA on top. Background removal at upload (iOS Vision lift-subject via a native module, or a server).",
+    "slop_risk": "low",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Source 1",
+        "url": "https://www.instagram.com/reel/Dd-o8qwRHYh/"
+      }
+    ]
+  },
+  {
+    "name": "Instrument / Gadget UI",
+    "family": "tech-ui",
+    "marks": [
+      "Hardware metaphors: dials, LCD numerals, switches",
+      "Mono or dot-matrix numerals, grey body, one orange signal",
+      "Every control has a detent haptic and a click sound"
+    ],
+    "fits": [
+      "Audio and music tools",
+      "Camera",
+      "Timers and utilities"
+    ],
+    "avoid": "Content apps",
+    "rn_build": "Gesture Handler 3 rotation and pan with selectionAsync per notch, expo-audio click samples preloaded, Skia LCD segments, tabular mono numerals.",
+    "slop_risk": "low",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Nothing X",
+        "url": "https://apps.apple.com/us/app/nothing-x/id1568033706"
+      },
+      {
+        "title": "(Not Boring) Calculator",
+        "url": "https://apps.apple.com/us/app/not-boring-calculator/id1533591596"
+      },
+      {
+        "title": "Source 1",
+        "url": "https://teenage.engineering"
+      }
+    ]
+  },
+  {
+    "name": "Dot Matrix",
+    "family": "digital-era",
+    "marks": [
+      "Dot-grid display type (Ndot-like)",
+      "Black and white with red accent",
+      "Glyph-light animations"
+    ],
+    "fits": [
+      "Clocks, widgets, music, hardware companions"
+    ],
+    "avoid": "Body text and non-Latin scripts",
+    "rn_build": "Dot-matrix font for display, Skia dot grid shader for animated glyphs.",
+    "slop_risk": "med",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Nothing X",
+        "url": "https://apps.apple.com/us/app/nothing-x/id1568033706"
+      },
+      {
+        "title": "Source 1",
+        "url": "https://www.digitaltrends.com/phones/nothing-os-5-0-wants-you-to-stop-switching-apps-and-start-living-in-your-phone/"
+      }
+    ]
+  },
+  {
+    "name": "Tactile Toy",
+    "family": "material-surface",
+    "marks": [
+      "One physical 3D object per screen that reacts to touch",
+      "Custom haptics and sound on every interaction",
+      "Game feel ('juice') in utility software"
+    ],
+    "fits": [
+      "Habits, weather, calculators, timers"
+    ],
+    "avoid": "Pro and enterprise tools",
+    "rn_build": "Rive or pre-rendered frames scrubbed by gesture, expo-haptics patterns, expo-audio.",
+    "slop_risk": "med",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "(Not Boring) Habits",
+        "url": "https://apps.apple.com/us/app/not-boring-habits/id1593891243"
+      },
+      {
+        "title": "(Not Boring) Weather",
+        "url": "https://apps.apple.com/us/app/not-boring-weather/id1531063436"
+      },
+      {
+        "title": "Source 1",
+        "url": "https://notbor.ing/words/the-most-satisfying-checkbox"
+      }
+    ]
+  },
+  {
+    "name": "Boarding Pass / Ticket",
+    "family": "editorial",
+    "marks": [
+      "Ticket stub shapes with perforation",
+      "Micro labels, codes and big times",
+      "Live status changes on the object"
+    ],
+    "fits": [
+      "Travel, events, bookings, orders"
+    ],
+    "avoid": "Anything not a booking",
+    "rn_build": "SVG mask for notches, tabular numerals, Live Activity for the live state.",
+    "slop_risk": "low",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Flighty – Live Flight Tracker",
+        "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008"
+      },
+      {
+        "title": "Apple Wallet",
+        "url": "https://apps.apple.com/us/app/apple-wallet/id1160481993"
+      }
+    ]
+  },
+  {
+    "name": "Paper and Ink",
+    "family": "editorial",
+    "marks": [
+      "Cream paper background, black ink, one red accent",
+      "Serif headlines, tracked small caps labels",
+      "Rules and boxed captions"
+    ],
+    "fits": [
+      "Reading, journaling, faith, recipes, finance letters"
+    ],
+    "avoid": "Games and photo-led apps",
+    "rn_build": "Background #F2EDE4-like, ui-serif, hairline rules, red reserved for actions.",
+    "slop_risk": "med",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Day One: Daily Journal & Diary",
+        "url": "https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788"
+      },
+      {
+        "title": "Source 1",
+        "url": "https://www.instagram.com/reel/DfQczY4FE9Z/"
+      },
+      {
+        "title": "Source 2",
+        "url": "https://www.instagram.com/reel/Dd-o8qwRHYh/"
+      }
+    ]
+  },
+  {
+    "name": "Material 3 Expressive",
+    "family": "digital-era",
+    "marks": [
+      "Shape-morphing containers and buttons",
+      "Spring motion scheme",
+      "Bold colour roles and large type for the key action"
+    ],
+    "fits": [
+      "Android-first apps"
+    ],
+    "avoid": "iOS-only apps",
+    "rn_build": "Expo UI Jetpack Compose components on Android, platform-split styling.",
+    "slop_risk": "low",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Source 1",
+        "url": "https://m3.material.io/blog/building-with-m3-expressive"
+      }
+    ]
+  },
+  {
+    "name": "Ambient Calm Gradient",
+    "family": "material-surface",
+    "marks": [
+      "Slow full-screen colour field",
+      "Single centred action or timer",
+      "Soft sound and breath-paced motion"
+    ],
+    "fits": [
+      "Meditation, sleep, focus"
+    ],
+    "avoid": "Everything else; it is the wellness default",
+    "rn_build": "Skia shader field at low speed, Reanimated breath loop (4 s in, 6 s out), expo-audio.",
+    "slop_risk": "high",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Headspace: Sleep & Meditation",
+        "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008"
+      },
+      {
+        "title": "Calm",
+        "url": "https://apps.apple.com/us/app/calm/id571800810"
+      }
+    ]
+  },
+  {
+    "name": "Chaotic Social",
+    "family": "maximal-experimental",
+    "marks": [
+      "Stickers, emojis, user-made covers",
+      "Mixed fonts per item chosen by users",
+      "Playful motion on RSVP and reactions"
+    ],
+    "fits": [
+      "Invites, social, events for young users"
+    ],
+    "avoid": "Finance, health",
+    "rn_build": "User-chosen themes as data, Skia effects on covers, confetti on commit.",
+    "slop_risk": "med",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Partiful: Party Invite Maker",
+        "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
+      }
+    ]
+  },
+  {
+    "name": "Premium Fintech Dark",
+    "family": "tech-ui",
+    "marks": [
+      "Black or deep neutral, large numerals",
+      "Cards as physical objects (metal, glass)",
+      "Haptic-rich money movement"
+    ],
+    "fits": [
+      "Wallets, banking, trading"
+    ],
+    "avoid": "Copying the purple glow",
+    "rn_build": "Tabular numerals with number-flow, Skia card material with gyro sheen, hold-to-confirm.",
+    "slop_risk": "high",
+    "mobile_only": true,
+    "status": "candidate",
+    "apps": [
+      {
+        "title": "Revolut: send, spend, and save",
+        "url": "https://apps.apple.com/us/app/revolut-send-spend-and-save/id932493382"
+      },
+      {
+        "title": "Robinhood: Trading & Investing",
+        "url": "https://apps.apple.com/us/app/robinhood-trading-investing/id938003185"
+      }
+    ]
   }
 ]

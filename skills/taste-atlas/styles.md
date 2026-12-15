@@ -2,127 +2,131 @@
 
 # Styles
 
-71 named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Each entry has its marks (type, colour, shape, texture, motion), prompt words, where it fits and fails, how to build it on the web and in an app, and live examples.
+81 named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Check the mobile column before choosing. A brand layer can stay on a cover, first run or share card. Keep the controls native. Preview unjudged styles first.
 
 **When exploring a new style,** offer two or three styles that fit the product, from different families. For each, suggest a palette and a type pairing from its marks. Show one live example of each, and on the real content when you can. **Slop risk** high means AI defaults collapse into it; its page says how to do it well.
 
 ## [Historical movements](styles/historical-movement.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Swiss Style](styles/historical-movement.md#swiss-style) | Few flat colours: black, white, one signal red (#E30613) | low |
-| [Bauhaus](styles/historical-movement.md#bauhaus) | Circle, square, triangle as building blocks; strong diagonals | low |
-| [Constructivism](styles/historical-movement.md#constructivism) | Photomontage with cut-out figures, megaphone or arrow shapes | low |
-| [Art Deco](styles/historical-movement.md#art-deco) | Sunbursts, stepped ziggurats, fan shapes, thin parallel lines | low |
-| [Art Nouveau](styles/historical-movement.md#art-nouveau) | Whiplash curves, flowers, vines, flowing hair framing a figure | low |
-| [Memphis](styles/historical-movement.md#memphis) | Squiggles, confetti, zig-zags, terrazzo chips, thick black outlines | **med** |
-| [Psychedelic](styles/historical-movement.md#psychedelic) | Swirls, paisley, op-art rings, liquid light-show blobs | low |
-| [Mid-century Modern](styles/historical-movement.md#mid-century-modern) | Cut-paper shapes, boomerangs, starbursts (Saul Bass style) | low |
-| [Swiss Punk](styles/historical-movement.md#swiss-punk) | Layered film halftones, collage, rules and dots | low |
-| [Grunge Typography](styles/historical-movement.md#grunge-typography) | Torn edges, ink smears, photocopied photos | low |
-| [70s Retro](styles/historical-movement.md#70s-retro) | Rounded rainbow stripes, arches, wavy lines | **med** |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Swiss Style](styles/historical-movement.md#swiss-style) | Few flat colours: black, white, one signal red (#E30613) | low | strong · whole-app |
+| [Bauhaus](styles/historical-movement.md#bauhaus) | Circle, square, triangle as building blocks; strong diagonals | low | works · brand-layer |
+| [Constructivism](styles/historical-movement.md#constructivism) | Photomontage with cut-out figures, megaphone or arrow shapes | low | careful · brand-layer |
+| [Art Deco](styles/historical-movement.md#art-deco) | Sunbursts, stepped ziggurats, fan shapes, thin parallel lines | low | works · content |
+| [Art Nouveau](styles/historical-movement.md#art-nouveau) | Whiplash curves, flowers, vines, flowing hair framing a figure | low | careful · brand-layer |
+| [Memphis](styles/historical-movement.md#memphis) | Squiggles, confetti, zig-zags, terrazzo chips, thick black outlines | **med** | careful · brand-layer |
+| [Psychedelic](styles/historical-movement.md#psychedelic) | Swirls, paisley, op-art rings, liquid light-show blobs | low | careful · brand-layer |
+| [Mid-century Modern](styles/historical-movement.md#mid-century-modern) | Cut-paper shapes, boomerangs, starbursts (Saul Bass style) | low | works · brand-layer |
+| [Swiss Punk](styles/historical-movement.md#swiss-punk) | Layered film halftones, collage, rules and dots | low | careful · brand-layer |
+| [Grunge Typography](styles/historical-movement.md#grunge-typography) | Torn edges, ink smears, photocopied photos | low | careful · brand-layer |
+| [70s Retro](styles/historical-movement.md#70s-retro) | Rounded rainbow stripes, arches, wavy lines | **med** | works · whole-app |
 
 ## [Digital eras](styles/digital-era.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Y2K](styles/digital-era.md#y2k) | Chrome blobs, translucent jelly plastic, orbits and stars | **med** |
-| [Frutiger Aero](styles/digital-era.md#frutiger-aero) | Bubbles, water drops, glossy orbs, aurora swooshes, fish and leaves | **med** |
-| [Vaporwave](styles/digital-era.md#vaporwave) | Greek busts, palm trees, Windows 95 windows, sunset grids | **med** |
-| [Skeuomorphism](styles/digital-era.md#skeuomorphism) | Real-world objects: dials, knobs, stitched leather, paper | low |
-| [Flat Design](styles/digital-era.md#flat-design) | Simple vector icons and characters, no gradients | **med** |
-| [Material Design](styles/digital-era.md#material-design) | Rounded containers, FABs, chips, shape morphing | low |
-| [Lo-fi Web 1.0](styles/digital-era.md#lo-fi-web-10) | Animated GIFs, under-construction signs, hit counters | low |
-| [Pixel Art](styles/digital-era.md#pixel-art) | Hard-edged sprites, tiles, no anti-aliasing | low |
-| [Dither / 1-bit](styles/digital-era.md#dither--1-bit) | Ordered Bayer or error-diffusion dither on photos | low |
-| [ASCII / Terminal](styles/digital-era.md#ascii--terminal) | ASCII art, box-drawing characters, cursors, prompts | **med** |
-| [Glitch Art](styles/digital-era.md#glitch-art) | Pixel sorting, scan lines, block corruption, datamosh smears | **med** |
-| [Cyberpunk](styles/digital-era.md#cyberpunk) | Angled corners, HUD frames, warning stripes, glitch | **high** |
-| [Retro-futurism](styles/digital-era.md#retro-futurism) | Rockets, ring planets, CRT monitors, chunky dials | low |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Y2K](styles/digital-era.md#y2k) | Chrome blobs, translucent jelly plastic, orbits and stars | **med** | careful · brand-layer |
+| [Frutiger Aero](styles/digital-era.md#frutiger-aero) | Bubbles, water drops, glossy orbs, aurora swooshes, fish and leaves | **med** | careful · game |
+| [Vaporwave](styles/digital-era.md#vaporwave) | Greek busts, palm trees, Windows 95 windows, sunset grids | **med** | avoid · game |
+| [Skeuomorphism](styles/digital-era.md#skeuomorphism) | Real-world objects: dials, knobs, stitched leather, paper | low | strong · content |
+| [Flat Design](styles/digital-era.md#flat-design) | Simple vector icons and characters, no gradients | **med** | works · whole-app |
+| [Material Design](styles/digital-era.md#material-design) | Rounded containers, FABs, chips, shape morphing | low | works · whole-app |
+| [Lo-fi Web 1.0](styles/digital-era.md#lo-fi-web-10) | Animated GIFs, under-construction signs, hit counters | low | avoid · brand-layer |
+| [Pixel Art](styles/digital-era.md#pixel-art) | Hard-edged sprites, tiles, no anti-aliasing | low | works · game |
+| [Dither / 1-bit](styles/digital-era.md#dither--1-bit) | Ordered Bayer or error-diffusion dither on photos | low | works · brand-layer |
+| [ASCII / Terminal](styles/digital-era.md#ascii--terminal) | ASCII art, box-drawing characters, cursors, prompts | **med** | careful · content |
+| [Glitch Art](styles/digital-era.md#glitch-art) | Pixel sorting, scan lines, block corruption, datamosh smears | **med** | careful · brand-layer |
+| [Cyberpunk](styles/digital-era.md#cyberpunk) | Angled corners, HUD frames, warning stripes, glitch | **high** | avoid · game |
+| [Retro-futurism](styles/digital-era.md#retro-futurism) | Rockets, ring planets, CRT monitors, chunky dials | low | works · content |
 
 ## [Materials and surfaces](styles/material-surface.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Neumorphism](styles/material-surface.md#neumorphism) | Extruded and pressed-in controls from paired light/dark shadows | **high** |
-| [Glassmorphism](styles/material-surface.md#glassmorphism) | Frosted cards with 1px light borders | **high** |
-| [Liquid Glass](styles/material-surface.md#liquid-glass) | Lens-like refraction and specular rim highlights | **med** |
-| [Claymorphism](styles/material-surface.md#claymorphism) | Puffy rounded cards with outer + double inner shadows | **high** |
-| [Chrome / Liquid Metal](styles/material-surface.md#chrome--liquid-metal) | Mercury blobs, melted metal letterforms | **med** |
-| [3D Clay / Toy](styles/material-surface.md#3d-clay--toy) | Chunky rounded 3D objects with matte plastic or clay finish | **high** |
-| [Grainy Gradients](styles/material-surface.md#grainy-gradients) | Visible luminance film grain over the gradient, strongest in the midtones | **med** |
-| [Gradient Mesh / Aura](styles/material-surface.md#gradient-mesh--aura) | Soft blended colour fields, glowing edges | **high** |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Neumorphism](styles/material-surface.md#neumorphism) | Extruded and pressed-in controls from paired light/dark shadows | **high** | avoid · content |
+| [Glassmorphism](styles/material-surface.md#glassmorphism) | Frosted cards with 1px light borders | **high** | careful · whole-app |
+| [Liquid Glass](styles/material-surface.md#liquid-glass) | Lens-like refraction and specular rim highlights | **med** | strong · whole-app |
+| [Claymorphism](styles/material-surface.md#claymorphism) | Puffy rounded cards with outer + double inner shadows | **high** | careful · brand-layer |
+| [Chrome / Liquid Metal](styles/material-surface.md#chrome--liquid-metal) | Mercury blobs, melted metal letterforms | **med** | careful · brand-layer |
+| [3D Clay / Toy](styles/material-surface.md#3d-clay--toy) | Chunky rounded 3D objects with matte plastic or clay finish | **high** | works · brand-layer |
+| [Grainy Gradients](styles/material-surface.md#grainy-gradients) | Visible luminance film grain over the gradient, strongest in the midtones | **med** | works · brand-layer |
+| [Gradient Mesh / Aura](styles/material-surface.md#gradient-mesh--aura) | Soft blended colour fields, glowing edges | **high** | careful · brand-layer |
 
 ## [Tech and product UI](styles/tech-ui.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Bento Grid](styles/tech-ui.md#bento-grid) | Rounded tiles of mixed sizes in a tight grid | **high** |
-| [Dark SaaS](styles/tech-ui.md#dark-saas) | Hairline borders, gradient-stroke cards, soft glows behind product shots | **high** |
-| [Blueprint / Technical](styles/tech-ui.md#blueprint--technical) | Dimension lines, callouts, exploded views, crosshairs | low |
-| [Industrial Minimal](styles/tech-ui.md#industrial-minimal) | Product-photo-led, labels and numbers like hardware markings | low |
-| [Tech-noir](styles/tech-ui.md#tech-noir) | Cinematic dark photography of hardware, fog and night light | **med** |
-| [Soft UI Pastel](styles/tech-ui.md#soft-ui-pastel) | Rounded cards, soft shadows, cute characters | **high** |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Bento Grid](styles/tech-ui.md#bento-grid) | Rounded tiles of mixed sizes in a tight grid | **high** | careful · content |
+| [Dark SaaS](styles/tech-ui.md#dark-saas) | Hairline borders, gradient-stroke cards, soft glows behind product shots | **high** | careful · whole-app |
+| [Blueprint / Technical](styles/tech-ui.md#blueprint--technical) | Dimension lines, callouts, exploded views, crosshairs | low | works · content |
+| [Industrial Minimal](styles/tech-ui.md#industrial-minimal) | Product-photo-led, labels and numbers like hardware markings | low | strong · whole-app |
+| [Tech-noir](styles/tech-ui.md#tech-noir) | Cinematic dark photography of hardware, fog and night light | **med** | careful · whole-app |
+| [Soft UI Pastel](styles/tech-ui.md#soft-ui-pastel) | Rounded cards, soft shadows, cute characters | **high** | careful · whole-app |
 
 ## [Typographic](styles/typographic.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Neo-grotesk Minimal](styles/typographic.md#neo-grotesk-minimal) | Large type, thin rules, generous whitespace | **med** |
-| [Kinetic Typography](styles/typographic.md#kinetic-typography) | Type is the image: stretching, splitting, looping | low |
-| [Future Medieval](styles/typographic.md#future-medieval) | Medieval iconography: knights, heraldry, illuminated initials, woodcuts | low |
-| [Micrographics](styles/typographic.md#micrographics) | Barcodes (Libre Barcode 128), registration marks, timestamps, part numbers | low |
-| [Blotch](styles/typographic.md#blotch) | Blurred or dripping edges, fluid counters | low |
-| [Type Collage](styles/typographic.md#type-collage) | Cut-out letters, scanned found type | low |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Neo-grotesk Minimal](styles/typographic.md#neo-grotesk-minimal) | Large type, thin rules, generous whitespace | **med** | strong · whole-app |
+| [Kinetic Typography](styles/typographic.md#kinetic-typography) | Type is the image: stretching, splitting, looping | low | works · brand-layer |
+| [Future Medieval](styles/typographic.md#future-medieval) | Medieval iconography: knights, heraldry, illuminated initials, woodcuts | low | careful · brand-layer |
+| [Micrographics](styles/typographic.md#micrographics) | Barcodes (Libre Barcode 128), registration marks, timestamps, part numbers | low | works · content |
+| [Blotch](styles/typographic.md#blotch) | Blurred or dripping edges, fluid counters | low | avoid · brand-layer |
+| [Type Collage](styles/typographic.md#type-collage) | Cut-out letters, scanned found type | low | careful · brand-layer |
 
 ## [Illustrative](styles/illustrative.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Data-art](styles/illustrative.md#data-art) | Hand-drawn or generative marks, glyph legends | low |
-| [Corporate Memphis](styles/illustrative.md#corporate-memphis) | Faceless flat people with huge limbs and tiny heads | **high** |
-| [Hand-drawn Doodle](styles/illustrative.md#hand-drawn-doodle) | Wobbly lines, arrows, scribbles, underlines | low |
-| [Naive Design](styles/illustrative.md#naive-design) | Wobbly drawings, uneven lines, naive figures | **med** |
-| [Kawaii](styles/illustrative.md#kawaii) | Chubby characters with dot eyes and blush cheeks | low |
-| [Isometric](styles/illustrative.md#isometric) | 30-degree isometric objects, rooms, cities | **med** |
-| [Western / Americana](styles/illustrative.md#western--americana) | Wanted-poster layouts, stars, rope, horseshoes, badges | low |
-| [Gothic / Occult](styles/illustrative.md#gothic--occult) | Skulls, moons, sigils, engravings, candles | low |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Data-art](styles/illustrative.md#data-art) | Hand-drawn or generative marks, glyph legends | low | strong · content |
+| [Corporate Memphis](styles/illustrative.md#corporate-memphis) | Faceless flat people with huge limbs and tiny heads | **high** | avoid · brand-layer |
+| [Hand-drawn Doodle](styles/illustrative.md#hand-drawn-doodle) | Wobbly lines, arrows, scribbles, underlines | low | works · brand-layer |
+| [Naive Design](styles/illustrative.md#naive-design) | Wobbly drawings, uneven lines, naive figures | **med** | careful · brand-layer |
+| [Kawaii](styles/illustrative.md#kawaii) | Chubby characters with dot eyes and blush cheeks | low | works · game |
+| [Isometric](styles/illustrative.md#isometric) | 30-degree isometric objects, rooms, cities | **med** | careful · brand-layer |
+| [Western / Americana](styles/illustrative.md#western--americana) | Wanted-poster layouts, stars, rope, horseshoes, badges | low | careful · brand-layer |
+| [Gothic / Occult](styles/illustrative.md#gothic--occult) | Skulls, moons, sigils, engravings, candles | low | careful · brand-layer |
 
 ## [Graphic and print](styles/graphic-print.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Risograph](styles/graphic-print.md#risograph) | Overprinting with multiply, misregistration, grain | low |
-| [Halftone Print](styles/graphic-print.md#halftone-print) | Visible dot screens on photos and fills | low |
-| [Photocopy / Xerox](styles/graphic-print.md#photocopy--xerox) | Faded ink, toner streaks, scanner debris, crumpled pages | low |
-| [Sticker / Badge](styles/graphic-print.md#sticker--badge) | Stickers with drop shadows and peeled corners, patches, stamps | low |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Risograph](styles/graphic-print.md#risograph) | Overprinting with multiply, misregistration, grain | low | works · brand-layer |
+| [Halftone Print](styles/graphic-print.md#halftone-print) | Visible dot screens on photos and fills | low | works · brand-layer |
+| [Photocopy / Xerox](styles/graphic-print.md#photocopy--xerox) | Faded ink, toner streaks, scanner debris, crumpled pages | low | careful · brand-layer |
+| [Sticker / Badge](styles/graphic-print.md#sticker--badge) | Stickers with drop shadows and peeled corners, patches, stamps | low | strong · content |
 
 ## [Editorial](styles/editorial.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Editorial Serif](styles/editorial.md#editorial-serif) | Big photography, pull quotes, drop caps | **high** |
-| [Grid-heavy Swiss Revival](styles/editorial.md#grid-heavy-swiss-revival) | Visible grids, index numbers, thin rules | **med** |
-| [Newspaper / Broadsheet](styles/editorial.md#newspaper--broadsheet) | Columns, rules, datelines, small halftone photos | low |
-| [Dark Luxury](styles/editorial.md#dark-luxury) | Large product photography in low light | **med** |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Editorial Serif](styles/editorial.md#editorial-serif) | Big photography, pull quotes, drop caps | **high** | strong · content |
+| [Grid-heavy Swiss Revival](styles/editorial.md#grid-heavy-swiss-revival) | Visible grids, index numbers, thin rules | **med** | works · content |
+| [Newspaper / Broadsheet](styles/editorial.md#newspaper--broadsheet) | Columns, rules, datelines, small halftone photos | low | works · content |
+| [Dark Luxury](styles/editorial.md#dark-luxury) | Large product photography in low light | **med** | works · whole-app |
 
 ## [Organic and craft](styles/organic-craft.md)
-
-| Style | Look | Slop risk |
-|---|---|---|
-| [Japandi / Quiet Minimal](styles/organic-craft.md#japandi--quiet-minimal) | Natural materials: linen, wood, stone, ceramics | **med** |
-| [Organic / Biophilic](styles/organic-craft.md#organic--biophilic) | Blobs, leaf shapes, topographic lines, natural photography | **med** |
-| [Folk / Elemental Folk](styles/organic-craft.md#folk--elemental-folk) | Floral repeats, birds, hearts, symmetry, linocut texture | low |
-| [Cut-paper](styles/organic-craft.md#cut-paper) | Torn and cut edges, layered depth, folds | low |
-| [Scrapbook / Collage](styles/organic-craft.md#scrapbook--collage) | Taped photos, torn paper, notes, receipts | low |
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Japandi / Quiet Minimal](styles/organic-craft.md#japandi--quiet-minimal) | Natural materials: linen, wood, stone, ceramics | **med** | strong · whole-app |
+| [Organic / Biophilic](styles/organic-craft.md#organic--biophilic) | Blobs, leaf shapes, topographic lines, natural photography | **med** | works · whole-app |
+| [Folk / Elemental Folk](styles/organic-craft.md#folk--elemental-folk) | Floral repeats, birds, hearts, symmetry, linocut texture | low | careful · brand-layer |
+| [Cut-paper](styles/organic-craft.md#cut-paper) | Torn and cut edges, layered depth, folds | low | works · brand-layer |
+| [Scrapbook / Collage](styles/organic-craft.md#scrapbook--collage) | Taped photos, torn paper, notes, receipts | low | strong · content |
 
 ## [Maximal and experimental](styles/maximal-experimental.md)
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Brutalism](styles/maximal-experimental.md#brutalism) | Exposed HTML structure, no decoration | low | careful · brand-layer |
+| [Neo-brutalism](styles/maximal-experimental.md#neo-brutalism) | Thick black outlines, hard offset shadows (4px 4px 0 #000) | **med** | works · whole-app |
+| [Anti-design](styles/maximal-experimental.md#anti-design) | Broken hierarchy, overlapping elements, odd cursors | low | avoid · brand-layer |
+| [Acid Graphics](styles/maximal-experimental.md#acid-graphics) | Chrome 3D shapes, wireframes, rave flyers, distorted type | **high** | careful · brand-layer |
+| [Maximalism](styles/maximal-experimental.md#maximalism) | Patterns on patterns, big imagery, layered ornament | low | careful · brand-layer |
+| [Tropical / Y2K Bubble](styles/maximal-experimental.md#tropical--y2k-bubble) | Jelly gloss, fruit, palm leaves, sparkles | low | careful · brand-layer |
 
-| Style | Look | Slop risk |
-|---|---|---|
-| [Brutalism](styles/maximal-experimental.md#brutalism) | Exposed HTML structure, no decoration | low |
-| [Neo-brutalism](styles/maximal-experimental.md#neo-brutalism) | Thick black outlines, hard offset shadows (4px 4px 0 #000) | **med** |
-| [Anti-design](styles/maximal-experimental.md#anti-design) | Broken hierarchy, overlapping elements, odd cursors | low |
-| [Acid Graphics](styles/maximal-experimental.md#acid-graphics) | Chrome 3D shapes, wireframes, rave flyers, distorted type | **high** |
-| [Maximalism](styles/maximal-experimental.md#maximalism) | Patterns on patterns, big imagery, layered ornament | low |
-| [Tropical / Y2K Bubble](styles/maximal-experimental.md#tropical--y2k-bubble) | Jelly gloss, fruit, palm leaves, sparkles | low |
+## [Mobile styles](styles/mobile.md)
+| Style | Look | Slop risk | Mobile |
+|---|---|---|---|
+| [Poster Screen](styles/mobile.md#poster-screen) | Only two sizes: huge and tiny tracked caps | low | candidate, unjudged |
+| [Instrument / Gadget UI](styles/mobile.md#instrument--gadget-ui) | Every control has a detent haptic and a click sound | low | candidate, unjudged |
+| [Dot Matrix](styles/mobile.md#dot-matrix) | Glyph-light animations | **med** | candidate, unjudged |
+| [Tactile Toy](styles/mobile.md#tactile-toy) | Game feel ('juice') in utility software | **med** | candidate, unjudged |
+| [Boarding Pass / Ticket](styles/mobile.md#boarding-pass--ticket) | Live status changes on the object | low | candidate, unjudged |
+| [Paper and Ink](styles/mobile.md#paper-and-ink) | Rules and boxed captions | **med** | candidate, unjudged |
+| [Material 3 Expressive](styles/mobile.md#material-3-expressive) | Bold colour roles and large type for the key action | low | candidate, unjudged |
+| [Ambient Calm Gradient](styles/mobile.md#ambient-calm-gradient) | Soft sound and breath-paced motion | **high** | candidate, unjudged |
+| [Chaotic Social](styles/mobile.md#chaotic-social) | Playful motion on RSVP and reactions | **med** | candidate, unjudged |
+| [Premium Fintech Dark](styles/mobile.md#premium-fintech-dark) | Haptic-rich money movement | **high** | candidate, unjudged |

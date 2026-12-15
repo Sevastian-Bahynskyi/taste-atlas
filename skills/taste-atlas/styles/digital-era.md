@@ -18,7 +18,7 @@ Also called Y2K futurism, Millennium aesthetic. Slop risk: med. Do it well: Pick
 - **Fits:** Fashion or beauty; Music release; Gen Z social app; Merch
 - **Avoid:** Becomes costume if every element is chrome; dated quickly
 - **Web:** Paper Shaders LiquidMetal for chrome; CSS gradients for gloss; Michroma (Google Fonts)
-- **App:** Splash, stickers and icons; keep core UI modern
+- **Mobile (careful · brand-layer).** Pre-rendered 3D assets or a Skia chrome shader (env map approximation). Stickers draggable with Gesture Handler 3.
 - **See it:** [CARI Institute](https://cari.institute) · [Y2K Aesthetic Institute](https://y2kaestheticinstitute.tumblr.com) · [Juicy Couture](https://www.juicycouture.com)
 
 ## Frutiger Aero
@@ -35,7 +35,7 @@ Also called Web 2.0 gloss, Aero. Slop risk: med. Do it well: Use the optimism (s
 - **Fits:** Nostalgia campaign; Eco or water brand; Kids or casual game; Music visualizer
 - **Avoid:** Pure nostalgia; looks like 2008 stock art if overdone
 - **Web:** CSS radial-gradient highlights, SVG bubbles, backdrop-filter glass; Source Sans 3
-- **App:** Works in game-like apps; hurts contrast in productivity apps
+- **Mobile (careful · game).** Gradient + specular highlight layers, expo-linear-gradient, bubbles as Skia circles with radial gradients.
 - **See it:** [CARI: Frutiger Aero](https://cari.institute/aesthetics/frutiger-aero) · [Frutiger Aero Community](https://frutigeraero.org)
 
 ## Vaporwave
@@ -52,7 +52,7 @@ Also called Vaporwave aesthetic, Seapunk-adjacent. Slop risk: med. Do it well: C
 - **Fits:** Music release; Meme or parody campaign; Retro game; Art project
 - **Avoid:** Ironic by nature; neon gradients on dark land in AI default slop
 - **Web:** CSS perspective grid, SVG filters for RGB split; VT323 (Google Fonts)
-- **App:** Web only or game skin
+- **Mobile (avoid · game).** Pre-rendered grids and statues, Skia scanline shader.
 - **See it:** [Wikipedia: Vaporwave](https://en.wikipedia.org/wiki/Vaporwave) · [Bandcamp: vaporwave tag](https://bandcamp.com/tag/vaporwave) (unconfirmed) · [Windows 93](https://www.windows93.net)
 
 ## Skeuomorphism
@@ -69,7 +69,7 @@ Also called Skeuomorphic UI, Realistic UI, Tactile realism. Slop risk: low.
 - **Fits:** Camera or audio app; Music instrument or synth; Hardware companion; Calculator or utility
 - **Avoid:** Heavy textures date fast; fake stitching looks cheap
 - **Web:** CSS layered box-shadows and gradients; SVG for dials; images for real textures
-- **App:** Strong on native: SwiftUI shapes + haptics; Skia for metal; feels premium on camera apps
+- **Mobile (strong · content).** Skia for metal and shadows, Gesture Handler 3 rotation gestures with detent haptics (selectionAsync per notch), expo-audio clicks, high-res textures. [Halide Mark III - Pro Camera](https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368) · [(Not Boring) Camera](https://apps.apple.com/us/app/not-boring-camera/id6737783441) · [Kino - Pro Video Camera](https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172)
 - **See it:** [Halide camera](https://www.halide.cam) · [Lux (camera apps)](https://lux.camera) · [Poolsuite](https://poolsuite.net)
 
 ## Flat Design
@@ -86,7 +86,7 @@ Also called Flat UI, Flat 2.0. Slop risk: med. Do it well: Give it one owned col
 - **Fits:** Learning app; Government service; Utility app; Dashboard
 - **Avoid:** Generic and anonymous; low affordance on buttons
 - **Web:** Plain CSS; Nunito or DM Sans (Google Fonts)
-- **App:** Native-friendly by default
+- **Mobile (works · whole-app).** System colours, no shadows. Give it one distinctive element (type or colour) or it reads as default.
 - **See it:** [Duolingo](https://www.duolingo.com) · [GOV.UK](https://www.gov.uk)
 
 ## Material Design
@@ -103,7 +103,7 @@ Also called Material You, Material 3, Material 3 Expressive. Slop risk: low.
 - **Fits:** Android app; Productivity tool; Admin panel; Utility
 - **Avoid:** Every app looks like a Google app; dated M2 shadows
 - **Web:** Material Web components; @material/material-color-utilities for palettes; Roboto Flex
-- **App:** Native on Android (Jetpack Compose Material 3); feels foreign on iOS
+- **Mobile (works · whole-app).** react-native-paper (M3) or platform-split components. Expo UI Jetpack Compose components on Android. [Google Keep - Notes and lists](https://apps.apple.com/us/app/google-keep-notes-and-lists/id1029207872)
 - **See it:** [Material Design 3](https://m3.material.io) · [Android](https://www.android.com)
 
 ## Lo-fi Web 1.0
@@ -120,7 +120,7 @@ Also called Geocities, Old web, Indie web. Slop risk: low.
 - **Fits:** Personal site; Fan or hobby page; Parody or campaign; Indie game
 - **Avoid:** Pure nostalgia; real accessibility issues with blinking
 - **Web:** Plain HTML tables, <marquee> or CSS animation; GifCities for GIFs
-- **App:** Web only
+- **Mobile (avoid · brand-layer).** System serif, blue underlined links, tiled GIF background as an image.
 - **See it:** [Space Jam (1996)](https://www.spacejam.com/1996/) · [Cameron's World](https://www.cameronsworld.net) · [Neocities](https://neocities.org)
 
 ## Pixel Art
@@ -137,7 +137,7 @@ Also called 8-bit, 16-bit, Retro game. Slop risk: low.
 - **Fits:** Game or game studio; Dev tool landing; Kids app; Rewards and achievements
 - **Avoid:** Blurry upscaling ruins it; mixing pixel sizes looks amateur
 - **Web:** image-rendering: pixelated; CSS steps() easing; Pixelify Sans (Google Fonts)
-- **App:** Works natively; render sprites at integer scale
+- **Mobile (works · game).** Skia FilterMode.Nearest for pixel art, pixel font for display only.
 - **See it:** [Stardew Valley](https://www.stardewvalley.net) · [Celeste](https://www.celestegame.com) · [Pixel Joint](https://pixeljoint.com)
 
 ## Dither / 1-bit
@@ -154,7 +154,7 @@ Also called 1-bit, Bitmap dither, Low-fi dither. Slop risk: low.
 - **Fits:** Low-tech or sustainability site; Game; Indie hardware; Editorial feature
 - **Avoid:** Photos of faces turn muddy; overused as a 'retro' default
 - **Web:** Paper Shaders Dithering / ImageDithering; Departure Mono (open source)
-- **App:** Pre-render dithered assets; Skia RuntimeEffect for live dither
+- **Mobile (works · brand-layer).** Skia RuntimeEffect ordered (Bayer) dither on images. Pre-dithered assets for lists.
 - **See it:** [Low-tech Magazine (solar)](https://solar.lowtechmagazine.com) · [Return of the Obra Dinn](https://obradinn.com) · [Playdate](https://play.date)
 
 ## ASCII / Terminal
@@ -171,7 +171,7 @@ Also called Terminal UI, TUI aesthetic, Monospace. Slop risk: med. Do it well: U
 - **Fits:** Developer tool; CLI product; Hacker event; AI agent product
 - **Avoid:** Green-on-black hacker cliché; hard for non-technical users
 - **Web:** CSS ch units and monospace grid; JetBrains Mono (Google Fonts); play.core for ASCII animation
-- **App:** Feasible in app with a mono font; best on web
+- **Mobile (careful · content).** Mono font (JetBrains Mono, SF Mono via ui-monospace), tabular figures, block cursor blink respecting Reduce Motion.
 - **See it:** [Charm](https://charm.sh) · [play.core (ertdfgcvb)](https://play.ertdfgcvb.xyz)
 
 ## Glitch Art
@@ -188,7 +188,7 @@ Also called Glitch, Datamosh. Slop risk: med. Do it well: Trigger glitch on inte
 - **Fits:** Music release; Gaming; Security brand; Film title
 - **Avoid:** Constant glitch is noise; can trigger photosensitivity
 - **Web:** SVG feOffset + blend for RGB split; canvas pixel sorting; CSS clip-path slices
-- **App:** Short transitions only; honour Reduce Motion
+- **Mobile (careful · brand-layer).** Skia RGB-split shader for 200 ms on a transition. Off under Reduce Motion.
 - **See it:** [Beyond Resolution (Rosa Menkman)](https://beyondresolution.info) · [Wikipedia: Glitch art](https://en.wikipedia.org/wiki/Glitch_art)
 
 ## Cyberpunk
@@ -205,7 +205,7 @@ Also called Cyberpunk UI, Neo-Tokyo. Slop risk: high. Do it well: Use the yellow
 - **Fits:** Game; Esports team; Music event; Hardware gaming brand
 - **Avoid:** Neon on near-black is an AI default; reads as cosplay
 - **Web:** CSS clip-path angled corners; SVG HUD frames; Rajdhani (Google Fonts)
-- **App:** Game UIs only; too loud for daily apps
+- **Mobile (avoid · game).** Skia glow (blur + additive), mono numerals.
 - **See it:** [Cyberpunk 2077](https://www.cyberpunk.net) · [Ghostrunner 2](https://www.ghostrunnergame.com)
 
 ## Retro-futurism
@@ -222,5 +222,5 @@ Also called Atompunk, Space age, Raygun gothic. Slop risk: low.
 - **Fits:** Game; Hardware or audio gadget; Science museum; Podcast
 - **Avoid:** Leans on licensed nostalgia; can look like a Fallout fan page
 - **Web:** CSS curved CRT frames, SVG; Michroma (Google Fonts); Paper Shaders for scanline grain
-- **App:** Good for gadget companion apps
+- **Mobile (works · content).** Skia gauges, a 70s technical face, amber or green phosphor palette, subtle scanlines. [CARROT Weather: Alerts & Radar](https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574)
 - **See it:** [Fallout](https://fallout.bethesda.net) · [Lumon Industries (Severance)](https://lumon-industries.com) · [Analogue](https://www.analogue.co)

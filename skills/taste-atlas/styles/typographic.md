@@ -18,7 +18,7 @@ Also called Swiss minimal, Helvetica minimal. Slop risk: med. Do it well: Earn i
 - **Fits:** Studio or portfolio; Type foundry; Furniture brand; Docs
 - **Avoid:** Can feel empty and anonymous
 - **Web:** CSS only; Inter or Hanken Grotesk (Google Fonts)
-- **App:** Native-friendly
+- **Mobile (strong · whole-app).** Inter / Geist / SF Pro Display at extreme scale contrast, tabular numbers, two weights only. [Mercury | Bank Differently](https://apps.apple.com/us/app/mercury-bank-differently/id1491984028)
 - **See it:** [Vitsœ](https://www.vitsoe.com) · [Klim Type Foundry](https://www.klim.co.nz) · [Are.na](https://www.are.na)
 
 ## Kinetic Typography
@@ -35,7 +35,7 @@ Also called Motion type, Kinetic type. Slop risk: low.
 - **Fits:** Studio or agency; Event or festival; Music; Brand launch
 - **Avoid:** Gratuitous motion kills reading; motion sickness
 - **Web:** GSAP (free, incl. SplitText) or CSS scroll-driven animations; variable fonts from Google Fonts
-- **App:** Short sequences with Reanimated; respect Reduce Motion
+- **Mobile (works · brand-layer).** Reanimated per-letter transforms, Skia text paths. Short sequences. Static under Reduce Motion. [Spotify: Music and Podcasts](https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580)
 - **See it:** [DIA Studio](https://dia.studio) · [Locomotive](https://www.locomotive.ca)
 
 ## Future Medieval
@@ -52,7 +52,7 @@ Also called Neo-medieval, Medieval Modern, New Medieval. Slop risk: low.
 - **Fits:** Music or metal band; Streetwear; Game or fantasy; Craft beer
 - **Avoid:** Blackletter at body size is unreadable; can read as far-right if careless
 - **Web:** UnifrakturCook / Pirata One (Google Fonts); SVG woodcut art; Paper Shaders dithering for digital mix
-- **App:** Headings and covers only; system type for body
+- **Mobile (careful · brand-layer).** Blackletter display face for titles only, iconography as SVG.
 - **See it:** [It's Nice That: Future Medieval](https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824) · [Kittl: Future Medieval](https://www.kittl.com/blogs/future-medieval-design-stl/) · [Europeana gallery](https://www.europeana.eu/galleries/25808-design-trend-future-medieval)
 
 ## Micrographics
@@ -69,7 +69,7 @@ Also called Technical micro type, Spec-label graphics. Slop risk: low.
 - **Fits:** Sports or streetwear; Hardware; Event identity; Tech product
 - **Avoid:** Fake noise labels with no meaning; illegible at phone sizes
 - **Web:** CSS grid of small labels; Libre Barcode 128 + Martian Mono (Google Fonts)
-- **App:** Use sparingly as texture; keep 11pt minimum for real info
+- **Mobile (works · content).** Tracked caps at 11 pt minimum, mono codes, rules. Never for real information under 11 pt. [Flighty – Live Flight Tracker](https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008)
 - **See it:** [It's Nice That: 2026 trends (Micrographics)](https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126) · [Astrae Studio](https://astrae.studio)
 
 ## Blotch
@@ -86,7 +86,7 @@ Also called Shape-shifter logos, Melting type, Liquid letterforms. Slop risk: lo
 - **Fits:** Fashion or beauty wordmark; Drinks brand; Music; Art event
 - **Avoid:** Wrecks legibility in UI; becomes AI 'melty' noise
 - **Web:** SVG goo filter (feGaussianBlur + feColorMatrix) on bold faces like Bagel Fat One; Paper Shaders Metaballs
-- **App:** Logo and splash only; ship as Lottie or SVG
+- **Mobile (avoid · brand-layer).** Lottie or SVG.
 - **See it:** [King & Partners: Skims](https://www.kingandpartners.com/work/skims/) · [It's Nice That: Other wordmark](https://www.itsnicethat.com/articles/cash-and-carry-other-graphic-design-project-120825) · [It's Nice That: Chantelle Pulp](https://www.itsnicethat.com/articles/monotype-chantelle-pulp-graphic-design-project-080126)
 
 ## Type Collage
@@ -103,5 +103,5 @@ Also called Pick and mix type, Ransom-note type, Scavenged letters. Slop risk: l
 - **Fits:** Bar or restaurant; Music; Zine; Youth campaign
 - **Avoid:** Hard to read; ransom-note cliché
 - **Web:** Per-letter spans with different fonts; scanned letter images
-- **App:** Logos and posters only
+- **Mobile (careful · brand-layer).** Composed in Skia offscreen and exported as an image to share.
 - **See it:** [It's Nice That: Trobar identity](https://www.itsnicethat.com/articles/design-office-fun-trobar-graphic-design-project-210725) · [It's Nice That: Slide Tackle Font](https://www.itsnicethat.com/articles/los-crises-slide-tackle-font-graphic-design-project-040825)

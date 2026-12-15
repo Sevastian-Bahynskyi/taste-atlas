@@ -42,7 +42,7 @@ const elements = files.map((f) => {
 });
 
 // Styles.
-const styles = JSON.parse(readFileSync(join(atlasRepo, "data/styles.json"), "utf8")).map((s) => ({
+const styles = JSON.parse(readFileSync(join(atlasRepo, "data/styles.json"), "utf8")).filter(s => !s.mobile_only).map((s) => ({
   name: s.name, family: s.family, marks: s.marks, words: s.prompt_words, fits: s.fits, avoid: s.avoid,
   web: s.web_build, slop: s.slop_risk, examples: (s.examples ?? []).filter((e) => /ok/.test(e.check ?? "ok")).map((e) => ({ title: e.title, url: e.url })),
 }));

@@ -18,7 +18,7 @@ Also called Japandi, Quiet luxury, Wabi-sabi minimal. Slop risk: med. Do it well
 - **Fits:** Furniture or home goods; Skincare; Hotel or spa; Tea or ceramics
 - **Avoid:** Turns beige and anonymous; cream + serif default
 - **Web:** CSS; Shippori Mincho (Google Fonts); real product photography
-- **App:** Native-friendly; quiet transitions
+- **Mobile (strong · whole-app).** Warm neutrals, one serif or rounded face, fades of 300 to 500 ms, no bounce. [Day One: Daily Journal & Diary](https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788) · [Structured: Daily Planner Todo](https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946)
 - **See it:** [MUJI](https://www.muji.eu) · [Aesop](https://www.aesop.com) (unconfirmed) · [Karimoku Case](https://www.karimoku-case.com)
 
 ## Organic / Biophilic
@@ -35,7 +35,7 @@ Also called Biophilic design, Natural organic. Slop risk: med. Do it well: Use r
 - **Fits:** Outdoor brand; Sustainability; Food or farm; Wellness
 - **Avoid:** Greenwashing; random blob shapes
 - **Web:** SVG blob paths; topographic lines via SVG or canvas noise; Fraunces (Google Fonts)
-- **App:** Native-friendly
+- **Mobile (works · whole-app).** Photo textures, organic blob shapes in Skia, earthy palette.
 - **See it:** [Patagonia](https://www.patagonia.com) · [Allbirds](https://www.allbirds.com)
 
 ## Folk / Elemental Folk
@@ -52,7 +52,7 @@ Also called Folk art, Scandinavian folk, Elemental folk. Slop risk: low.
 - **Fits:** Homeware and textiles; Food or bakery; Craft market; Seasonal campaign
 - **Avoid:** Cultural appropriation risk; pattern overload
 - **Web:** SVG pattern tiles; Fraunces (Google Fonts)
-- **App:** Patterns as backgrounds and illustrations
+- **Mobile (careful · brand-layer).** Pattern images, SVG motifs.
 - **See it:** [Marimekko](https://www.marimekko.com) (unconfirmed) · [Wikipedia: Josef Frank](https://en.wikipedia.org/wiki/Josef_Frank_(architect)) · [Vistaprint 2026 trends (Elemental Folk)](https://www.vistaprint.com/hub/graphic-design-trends)
 
 ## Cut-paper
@@ -69,7 +69,7 @@ Also called Paper cut-out, Papercraft. Slop risk: low.
 - **Fits:** Kids or education; Storytelling site; Craft brand; Game
 - **Avoid:** Fake paper texture without real shadows looks flat
 - **Web:** Stacked layers with drop-shadow filters and parallax; photographed paper; WebGL torn-paper effects
-- **App:** Layered images with parallax; Lottie for stop-motion
+- **Mobile (works · brand-layer).** Layered images with gyro parallax (expo-sensors), Lottie stop-motion at 12 fps. [Pok Pok | Montessori Preschool](https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730)
 - **See it:** [Awwwards: Miranda Paper Portfolio](https://www.awwwards.com/sites/miranda-paper-portfolio) · [ellusion Creative (paper film)](https://ellusioncreative.com) · [Media Molecule (Tearaway)](https://www.mediamolecule.com)
 
 ## Scrapbook / Collage
@@ -86,5 +86,5 @@ Also called Scrapbook, Mixed-media collage. Slop risk: low.
 - **Fits:** Personal or couples memories app; Travel; Portfolio; Food
 - **Avoid:** Clutter kills scanability; stock tape textures look cheap
 - **Web:** Absolute-positioned rotated elements; real scanned textures; pointer-drag
-- **App:** Strong natively with drag gestures and photos
+- **Mobile (strong · content).** Gesture Handler 3 multi-gesture items, Skia shadows, haptic on drop, rotation snap. [Partiful: Party Invite Maker](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304)
 - **See it:** [Awwwards: SEATED](https://www.awwwards.com/sites/seated) · [Awwwards: Collage](https://www.awwwards.com/sites/collage-hand-crafted-objects) · [mmm.page](https://mmm.page)
