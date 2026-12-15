@@ -7186,12 +7186,72 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932"
+   ],
+   "id": "any-distance",
+   "kind": "ref",
+   "name": "Any Distance · turn a run into a share card",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080"
    ],
    "id": "arc-search",
    "kind": "ref",
    "name": "Arc Search: opens straight into typing",
    "element": "headers-search",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447"
+   ],
+   "id": "bear",
+   "kind": "ref",
+   "name": "Bear · file a note while writing",
+   "element": "forms-inputs",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/bears-gratitude/id6443609622"
+   ],
+   "id": "bears-gratitude",
+   "kind": "ref",
+   "name": "Bears Gratitude · the first screen is a writing prompt",
+   "element": "onboarding",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446"
+   ],
+   "id": "bereal",
+   "kind": "ref",
+   "name": "BeReal · a notification that opens the camera",
+   "element": "notifications",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -7216,6 +7276,36 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953"
+   ],
+   "id": "callie",
+   "kind": "ref",
+   "name": "Callie · a letter that curls under your finger",
+   "element": "transitions",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/calm/id571800810"
+   ],
+   "id": "calm",
+   "kind": "ref",
+   "name": "Calm · a scene you can listen to",
+   "element": "backgrounds",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465"
    ],
    "id": "capwords",
@@ -7231,11 +7321,86 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574"
+   ],
+   "id": "carrot-weather",
+   "kind": "ref",
+   "name": "CARROT Weather · a setting for the forecast’s voice",
+   "element": "toggles-segmented",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651"
+   ],
+   "id": "copilot-money",
+   "kind": "ref",
+   "name": "Copilot Money · spending as an inbox",
+   "element": "lists-sections",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127"
+   ],
+   "id": "craft",
+   "kind": "ref",
+   "name": "Craft · open a page from inside its parent",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987"
    ],
    "id": "crouton",
    "kind": "ref",
    "name": "Crouton: one step at a time while you cook",
+   "element": "type-motion",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746"
+   ],
+   "id": "darkroom",
+   "kind": "ref",
+   "name": "Darkroom · the image stays put while tools change",
+   "element": "camera-media",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128"
+   ],
+   "id": "duolingo",
+   "kind": "ref",
+   "name": "Duolingo · a mouth that follows the words",
    "element": "type-motion",
    "candidate": true,
    "verdicts": [],
@@ -7267,6 +7432,21 @@
    "kind": "ref",
    "name": "Gentler Streak: rest keeps the streak",
    "element": "states-empty-404-loaders",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409"
+   ],
+   "id": "granola",
+   "kind": "ref",
+   "name": "Granola · one tap into a meeting note",
+   "element": "live-activities-widgets",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -7312,6 +7492,36 @@
    "kind": "ref",
    "name": "Halide: manual focus with peaking and a loupe",
    "element": "buttons-controls",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008"
+   ],
+   "id": "headspace",
+   "kind": "ref",
+   "name": "Headspace · a short list for this hour",
+   "element": "lists-sections",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/how-we-feel/id1562706384"
+   ],
+   "id": "how-we-feel",
+   "kind": "ref",
+   "name": "How We Feel · find the word for a feeling",
+   "element": "forms-inputs",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -7375,6 +7585,51 @@
    "kind": "ref",
    "name": "Locket: friends' photos on your home screen",
    "element": "feedback-toasts",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901"
+   ],
+   "id": "loona",
+   "kind": "ref",
+   "name": "Loóna · one dial for both ends of sleep",
+   "element": "forms-inputs",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/lumy/id908905093"
+   ],
+   "id": "lumy",
+   "kind": "ref",
+   "name": "Lumy · the short window around sunset",
+   "element": "live-activities-widgets",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/mela-recipe-manager/id1548466041"
+   ],
+   "id": "mela",
+   "kind": "ref",
+   "name": "Mela · the recipe stays with the timer",
+   "element": "live-activities-widgets",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -7474,6 +7729,21 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800"
+   ],
+   "id": "outsiders",
+   "kind": "ref",
+   "name": "The Outsiders · trace a readiness score to its inputs",
+   "element": "numbers-data",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
    ],
    "id": "partiful",
@@ -7489,12 +7759,132 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334"
+   ],
+   "id": "perplexity",
+   "kind": "ref",
+   "name": "Perplexity · sources before the answer",
+   "element": "ai-chat",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730"
+   ],
+   "id": "pok-pok",
+   "kind": "ref",
+   "name": "Pok Pok · each toy has its own sound",
+   "element": "haptics-sound",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021"
+   ],
+   "id": "rainbow",
+   "kind": "ref",
+   "name": "Rainbow · a line that bends to the new range",
+   "element": "numbers-data",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/raum/id6770083227"
+   ],
+   "id": "raum",
+   "kind": "ref",
+   "name": "raum. · the price on a receipt",
+   "element": "paywalls",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020"
    ],
    "id": "retro-app",
    "kind": "ref",
    "name": "Retro: start from your camera roll",
    "element": "onboarding",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/rooms/id6443548715"
+   ],
+   "id": "rooms",
+   "kind": "ref",
+   "name": "Rooms · a tiny world inside native tabs",
+   "element": "tab-bar",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316"
+   ],
+   "id": "shop",
+   "kind": "ref",
+   "name": "Shop · a save that lands in the tab",
+   "element": "transitions",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/sky-guide/id576588894"
+   ],
+   "id": "sky-guide",
+   "kind": "ref",
+   "name": "Sky Guide · point at a star and move through time",
+   "element": "camera-media",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983"
+   ],
+   "id": "slopes",
+   "kind": "ref",
+   "name": "Slopes · one press to start in gloves",
+   "element": "buttons-controls",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -7534,6 +7924,21 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457"
+   ],
+   "id": "sunlitt",
+   "kind": "ref",
+   "name": "Sunlitt · a time picker set in the sky",
+   "element": "forms-inputs",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071"
    ],
    "id": "tide-guide",
@@ -7549,12 +7954,57 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328"
+   ],
+   "id": "tiimo",
+   "kind": "ref",
+   "name": "Tiimo · a plan you can watch shrink",
+   "element": "numbers-data",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/transit-subway-bus-times/id498151501"
+   ],
+   "id": "transit",
+   "kind": "ref",
+   "name": "Transit · read the next departure by row",
+   "element": "lists-sections",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924"
    ],
    "id": "watch-duty",
    "kind": "ref",
    "name": "Watch Duty: alerts checked by people",
    "element": "feedback-toasts",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585"
+   ],
+   "id": "waterllama",
+   "kind": "ref",
+   "name": "Waterllama · a drink fills the character",
+   "element": "numbers-data",
    "candidate": true,
    "verdicts": [],
    "status": "open",

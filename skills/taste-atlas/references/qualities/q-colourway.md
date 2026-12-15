@@ -79,8 +79,24 @@ Also: [Art direction carries the page](q-art-direction.md)
 - **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [lottie-react-native](https://github.com/lottie-react-native/lottie-react-native)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304))
 
+### Waterllama · a drink fills the character
+
+[apps.apple.com/us/app/water-tracker-waterllama/id1454778585](https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585) · app · Llama Luna Apps (Vitalii Mogylevets) · checked 2026-12-15
+
+Also: [Feedback you can feel](q-felt.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Log a drink and the waterline rises inside the chosen character. The surface wobbles, then the new level shows progress for the day.
+- **Contexts:** hydration logs; daily goals
+- **Not for:** Precision readings that would be hard to estimate from a silhouette.
+- **Dial:** Fill a still silhouette first. Add a short ripple on a new entry.
+- **Technique:** Clip a Skia fill to the character. Drive the level from logged amount divided by the goal and settle the wave after each add. Show the amount in text too.
+- **Needs:** A silhouette and logged amounts in a common unit.
+- **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated)
+
 ## Also shows this quality
 
 - [Oryzo AI: a cork coaster sold like a launch](q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch): single-product launch; hardware or accessory page; feature-by-feature product tour
 - [Meridian Calibre 01: a watch taken apart by the scroll](q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll): hardware or product anatomy; feature breakdown of an app (layers of a system); luxury product launch
 - [Grainient: what premium gradients look like](q-light-focus.md#grainient-what-premium-gradients-look-like): hero or section background; product launch; music, film or event
+- [Transit · read the next departure by row](q-control-state.md#transit--read-the-next-departure-by-row): departures; nearby services

@@ -139,6 +139,37 @@ Also: [A control explains its state](q-control-state.md)
 - **Build path:** [App Review Guidelines 3.1 (in-app purchase, subscriptions)](https://developer.apple.com/app-store/review/guidelines/) · [Expo Router modals and form sheets](https://docs.expo.dev/router/advanced/modals/)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943), [source 2](https://pablooo.club))
 
+### Calm · a scene you can listen to
+
+[apps.apple.com/us/app/calm/id571800810](https://apps.apple.com/us/app/calm/id571800810) · app · Calm.com · checked 2026-12-15
+
+Also: [Art direction carries the page](q-art-direction.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Choose a lake, rain or mountains. A looping scene fills the space behind the controls and its soundscape continues the same setting.
+- **Contexts:** ambient listening; rest screens
+- **Not for:** A dense reader or a background unrelated to the content.
+- **Dial:** Start with a still. Offer motion and sound separately.
+- **Technique:** Loop a muted video behind the controls. Fade in a separate ambient track on request. Pause the video offscreen and use the still for Reduce Motion.
+- **Needs:** A seamless clip, poster frame and matching audio.
+- **Build path:** [expo-video](https://docs.expo.dev/versions/v58.0.0/sdk/video/) · [expo-audio](https://docs.expo.dev/versions/v58.0.0/sdk/audio/)
+
+### Rooms · a tiny world inside native tabs
+
+[apps.apple.com/us/app/rooms/id6443548715](https://apps.apple.com/us/app/rooms/id6443548715) · app · Things, Inc. · checked 2026-12-15
+
+Also: [Feedback you can feel](q-felt.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Explore a full-screen voxel room. The tabs and editor sliders stay familiar while the room itself changes. You can spend your attention on the build.
+- **Contexts:** scene editors; model viewers
+- **Not for:** A flat list where 3D adds no information.
+- **Dial:** Start with a single scene. Add the editing controls around it.
+- **Technique:** Embed a 3D view inside native navigation. Keep tabs and sliders outside the render surface. Suspend the scene when its tab loses focus.
+- **Needs:** A model, materials and camera limits.
+- **Build path:** [expo-gl](https://docs.expo.dev/versions/v58.0.0/sdk/gl-view/) · [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=sqd5xv4n)
+- **Built with:** Unity, Lua scripting ([source 1](https://developer.apple.com/news/?id=sqd5xv4n))
+
 ## Also shows this quality
 
 - [6G Studio: free-fall avatar and helix of work](q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): creative portfolio index; agency or studio home; music / artist page
@@ -148,3 +179,6 @@ Also: [A control explains its state](q-control-state.md)
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): energy, home or utility service; subscription pricing told as a story; real-estate or hospitality at a specific hour
 - [Daiki Fujita: an ice shard that holds the work](q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation
 - [(Not Boring) Camera: a camera you can feel](q-felt.md#not-boring-camera-a-camera-you-can-feel): camera and creative tools; a signature control in a utility app; apps where the tactile feel is the brand
+- [Sunlitt · a time picker set in the sky](q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): sun alarms; outdoor planning
+- [Any Distance · turn a run into a share card](q-art-direction.md#any-distance--turn-a-run-into-a-share-card): workout summaries; trip cards
+- [Sky Guide · point at a star and move through time](q-space.md#sky-guide--point-at-a-star-and-move-through-time): sky maps; field guides

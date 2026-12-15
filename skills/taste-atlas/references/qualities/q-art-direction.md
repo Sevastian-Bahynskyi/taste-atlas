@@ -95,7 +95,7 @@ Also: [Transitions made of paper and sheets](q-sheet-material.md), [Type set lik
 
 [apps.apple.com/us/app/tide-guide-charts-tables/id1406371071](https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071) · app · Condor Digital · checked 2026-12-14
 
-Also: [A control explains its state](q-control-state.md)
+Also: [A control explains its state](q-control-state.md), [One answer without opening the app](q-ambient-glance.md)
 
 - **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Tides and weather as full-screen animated charts; one tap switches the condition or view, and widgets carry the same chart to the Home and Lock Screen. Apple Design Award 2026, Visuals and Graphics, cited for animated full-screen charts and clear hourly forecasts.
@@ -107,6 +107,52 @@ Also: [A control explains its state](q-control-state.md)
 - **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [number-flow-react-native](https://github.com/Rednegniw/number-flow-react-native)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
 
+### Any Distance · turn a run into a share card
+
+[apps.apple.com/us/app/any-distance-running-tracker/id1545233932](https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932) · app · Luke Beard (design) and Daniel Kuntz (engineering) · checked 2026-12-15
+
+Also: [A real object or scene you can visit](q-real-scene.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The route rises from the activity detail as a line you can spin. Pick an angle and the line becomes the image on the card you share.
+- **Contexts:** workout summaries; trip cards
+- **Not for:** Sharing exact locations without a privacy check.
+- **Dial:** Draw the route flat first. Let a drag turn it before export.
+- **Technique:** Project route points onto a Skia path. Rotate from a pan value and capture the chosen frame with its stats. Let people hide the start and end before sharing.
+- **Needs:** A route cleared for sharing and its distance.
+- **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=uiiopcl8)
+- **Built with:** Metal, SceneKit, ARKit, MapKit ([source 1](https://developer.apple.com/news/?id=uiiopcl8))
+
+### Headspace · a short list for this hour
+
+[apps.apple.com/us/app/headspace-sleep-meditation/id493145008](https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008) · app · Headspace · checked 2026-12-15
+
+Also: [The product speaks like someone](q-voice.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Open Today to find a few sessions for this part of the day. A single tap starts one. The choice is small enough to make while you are still waking up.
+- **Contexts:** daily routines; session libraries
+- **Not for:** A library people open to find a particular title.
+- **Dial:** Start with a named morning section. Change the selection with the hour.
+- **Technique:** Group sessions by local time and present one short list. Recheck the time on foregrounding. Keep the full library reachable and preserve a session in progress.
+- **Needs:** Sessions tagged by time of day.
+- **Build path:** [FlashList v2](https://github.com/Shopify/flash-list) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=fkfnhq8u)
+
+### Bears Gratitude · the first screen is a writing prompt
+
+[apps.apple.com/us/app/bears-gratitude/id6443609622](https://apps.apple.com/us/app/bears-gratitude/id6443609622) · app · Isuru Wanasinghe (code) and Nayomi Hettiarachchi (illustration) · checked 2026-12-15
+
+Also: [The product speaks like someone](q-voice.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Open the app and start writing without creating an account. Tap either side of the illustrated prompt deck until a question feels right.
+- **Contexts:** journals; reflection prompts
+- **Not for:** A large searchable collection of questions.
+- **Dial:** Show one illustrated prompt first. Let people turn the deck at their own pace.
+- **Technique:** Keep prompts in a stack. Animate just the outgoing card and expose Previous and Next actions. Save the first entry locally before offering sync.
+- **Needs:** Original illustrations paired with edited prompts.
+- **Build path:** [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated) · [Pressable](https://reactnative.dev/docs/pressable) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=i74v3f4r)
+
 ## Also shows this quality
 
 - [The Line: wordmark as the stage](q-type-object.md#the-line-wordmark-as-the-stage): studio / agency home; film, music or animation portfolio; festival or event
@@ -116,3 +162,5 @@ Also: [A control explains its state](q-control-state.md)
 - [Ridgeline: real terrain, built by Claude through the Webflow MCP](q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): outdoor, travel or sports brand; route or delivery tracking; data journalism with geography
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): energy, home or utility service; subscription pricing told as a story; real-estate or hospitality at a specific hour
 - [Partiful: the invite is a poster](q-colourway.md#partiful-the-invite-is-a-poster): invites and events; shareable cards; creator pages
+- [Calm · a scene you can listen to](q-real-scene.md#calm--a-scene-you-can-listen-to): ambient listening; rest screens
+- [raum. · the price on a receipt](q-type-object.md#raum--the-price-on-a-receipt): one-time unlocks; travel products

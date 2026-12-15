@@ -51,6 +51,8 @@ Also: [Nothing teleports](q-continuity.md)
 
 [apps.apple.com/us/app/locket-widget/id1600525061](https://apps.apple.com/us/app/locket-widget/id1600525061) · app · Locket Labs · checked 2026-12-14
 
+Also: [One answer without opening the app](q-ambient-glance.md)
+
 - **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** The app is mostly a widget: a friend's new photo appears on your home screen, and tapping the widget opens the camera to reply. Feedback arrives outside the app, where you look many times a day.
 - **Contexts:** social apps for close friends; anything glanceable; widget-first products
@@ -60,6 +62,19 @@ Also: [Nothing teleports](q-continuity.md)
 - **Needs:** None.
 - **Build path:** [HIG: Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/locket-widget/id1600525061))
+
+### BeReal · a notification that opens the camera
+
+[apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446](https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446) · app · BeReal · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The daily alert starts a two-minute window. Open it and the countdown runs while you take front and rear photos. The alert and the capture are one task.
+- **Contexts:** shared photo prompts; timed group activities
+- **Not for:** Anything that penalises a missed notification.
+- **Dial:** Open on capture. Add a deadline only for a genuinely shared window.
+- **Technique:** Validate the event and end time on open. Derive the countdown from that deadline. Offer sequential captures when simultaneous cameras are unavailable. Use a development build for VisionCamera.
+- **Needs:** An event deadline and camera permission.
+- **Build path:** [VisionCamera](https://github.com/margelo/react-native-vision-camera) · [expo-camera](https://docs.expo.dev/versions/v58.0.0/sdk/camera/)
 
 ## Also shows this quality
 
@@ -73,3 +88,6 @@ Also: [Nothing teleports](q-continuity.md)
 - [Goodgrowth: projects on a globe, a CD spinning at the centre](q-space.md#goodgrowth-projects-on-a-globe-a-cd-spinning-at-the-centre): portfolio index; a catalogue of 10–30 items with a theme; launch page with a nostalgic concept
 - [CapWords: a photo becomes a word sticker](q-real-scene.md#capwords-a-photo-becomes-a-word-sticker): learning apps; collections built from the camera; turning a photo into a card
 - [grug: a caveman voice carries the app](q-voice.md#grug-a-caveman-voice-carries-the-app): journaling and reflection; daily prompts; apps that want a character
+- [Duolingo · a mouth that follows the words](q-voice.md#duolingo--a-mouth-that-follows-the-words): spoken lessons; character dialogue
+- [Copilot Money · spending as an inbox](q-control-state.md#copilot-money--spending-as-an-inbox): transaction review; approval queues
+- [raum. · the price on a receipt](q-type-object.md#raum--the-price-on-a-receipt): one-time unlocks; travel products

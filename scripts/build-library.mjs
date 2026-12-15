@@ -25,7 +25,8 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const ELEMENT_ORDER = ["navigation-web", "tab-bar", "headers-search", "buttons-controls", "toggles-segmented", "forms-inputs", "hero", "steps-how-it-works",
   "lists-sections", "cards-galleries", "sheets-modals", "feedback-toasts", "footer", "backgrounds", "type-motion", "scroll-and-pointer-effects", "cursor-pointer",
-  "transitions", "numbers-data", "states-empty-404-loaders", "onboarding", "paywalls", "logos-brand-marks"];
+  "transitions", "numbers-data", "states-empty-404-loaders", "onboarding", "paywalls", "logos-brand-marks",
+  "live-activities-widgets", "camera-media", "ai-chat", "haptics-sound", "notifications"];
 
 // ---------- a small JS scanner: finds TILES.push( … ) blocks at the top level ----------
 // Tracks strings, template literals (with ${ } nesting), comments and regex literals, so braces inside them don't count.
@@ -274,7 +275,7 @@ export function libraryFiles() {
   if (ask.length) out.push("## Ask the owner again", "", ...ask.map(line), "");
   for (const el of ELEMENT_ORDER) {
     const es = sorted.filter((e) => e.element === el);
-    out.push(`## ${el}`, "", `Page: [../elements/${el}.md](../elements/${el}.md)`, "");
+    out.push(`## ${el}`, `[Element page](../elements/${el}.md)`);
     if (!es.length) out.push("Nothing judged here yet: start from the element page.", "");
     const groups = [["Already liked", ["loved", "good"]], ["Ask again", ["ask"]], ["Not judged yet", ["open", "unseen"]], ["Rejected", ["rejected"]]];
     for (const [title, st] of groups) {

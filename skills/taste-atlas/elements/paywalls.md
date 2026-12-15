@@ -35,9 +35,24 @@
 ## Pitfalls (paywall slop)
 Gradient hero with a crown or sparkles; "Unlock Premium 🚀"; five-star review carousel with invented names; a fake countdown; the yearly plan "save 83 %" against an inflated monthly price; a close button that fades in after three seconds; the price in small grey text under the fold; no restore; a paywall before the app has shown anything.
 
+## Cancel and delete
+
+Make both reachable from Account. Show the current plan and renewal date there. Keep cancelling billing and removing personal data separate.
+
+| Way | What happens and where it is live | Build on web and app |
+|---|---|---|
+| End of term | [Netflix](https://refero.design/apps/264) offers pause and change plan once. After cancellation it gives the access end date and Undo. | Show the effective date beside Finish cancellation. Use the billing result for the receipt. Offer undo while it remains possible. Put any survey after completion. |
+| Single consequence | [Willow](https://refero.design/apps/299) explains permanent loss in one sentence before Delete account. | Use a web dialog or native confirmation with the exact destructive verb and Cancel. Sign out after success. |
+| Explicit scope | [Sora](https://refero.design/apps/226) distinguishes the Sora profile from the combined account. It offers export and confirms that deletion is queued. | State what stays under each radio option. Repeat the scope on confirmation. Distinguish queued from complete in the response. |
+
+**Counter-examples** [Podimo](https://refero.design/apps/288) asks twice and gives Keep priority around a discount offer. [Foodllama](https://refero.design/apps/278) threatens to withdraw a permanent discount on exit. Give the requested action one clear path. A declined offer ends the offer.
+
+**Check** Close and reopen after cancellation. Check the end date, undo and an expired plan. Simulate a failed deletion. Keep a safe retry and never report success early.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
 - (candidate) [Strava: the trial as a timeline](../references/qualities/q-control-state.md#strava-the-trial-as-a-timeline): https://apps.apple.com/us/app/strava-run-bike-walk/id426826309
 - (candidate) [AllTrails: the paywall shows the feature working](../references/qualities/q-real-scene.md#alltrails-the-paywall-shows-the-feature-working): https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943
+- (candidate) [raum. · the price on a receipt](../references/qualities/q-type-object.md#raum--the-price-on-a-receipt): https://apps.apple.com/us/app/raum/id6770083227
 <!-- refs:end -->

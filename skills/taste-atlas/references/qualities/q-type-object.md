@@ -46,6 +46,36 @@ Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give dept
 - **Build path:** [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) · [Motion scroll-linked animations](https://motion.dev/docs/scroll) · [MDN: WebVTT (timed text)](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)
 - **Built with:** native (iOS, macOS) ([source 1](https://www.apple.com/apple-music/))
 
+### Bear · file a note while writing
+
+[apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447](https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447) · app · Shiny Frog (Italy) · checked 2026-12-15
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Type #tag/subtag in the editor and the sidebar gains a nested tag. The words in the note also tell you where to find it later.
+- **Contexts:** notes; inline tagging
+- **Not for:** Documents where the same syntax has another meaning.
+- **Dial:** Recognise a single tag first. Add nesting when the sidebar supports it.
+- **Technique:** Parse tag tokens after edits. Derive a sidebar tree from the index. Style tokens without changing the editable string or moving the caret.
+- **Needs:** A tag grammar and a searchable note index.
+- **Build path:** [TextInput](https://reactnative.dev/docs/textinput) · [Text](https://reactnative.dev/docs/text)
+
+### raum. · the price on a receipt
+
+[apps.apple.com/us/app/raum/id6770083227](https://apps.apple.com/us/app/raum/id6770083227) · app
+
+Also: [Art direction carries the page](q-art-direction.md), [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A tilted paper receipt itemises the features of raum+. The orange purchase button repeats the full price. The line below says it is a one-time purchase with no subscription.
+- **Contexts:** one-time unlocks; travel products
+- **Not for:** A renewal or trial whose terms would be crowded into the margin.
+- **Dial:** Start with an itemised total. Add the paper tilt only when every line still fits.
+- **Technique:** Set the rows in a monospaced face. Read the localised amount once from the store product and reuse it for the receipt and button. Straighten the paper at large text sizes.
+- **Needs:** Localised store price and a short list of included features.
+- **Build path:** [Text](https://reactnative.dev/docs/text) · [Tabular figures](https://reactnative.dev/docs/text-style-props#fontvariant) · [Screen reference](https://refero.design/apps/301)
+
 ## Also shows this quality
 
 - [ERA Residence: editorial real-estate story](q-art-direction.md#era-residence-editorial-real-estate-story): real estate or hospitality; hotel / restaurant; fashion or beauty brand

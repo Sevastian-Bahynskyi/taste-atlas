@@ -63,6 +63,40 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 - **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [React Native Gesture Handler 3](https://docs.swmansion.com/react-native-gesture-handler/)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/grug/id6751649802), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
 
+### Duolingo · a mouth that follows the words
+
+[apps.apple.com/us/app/duolingo-learn-languages/id570060128](https://apps.apple.com/us/app/duolingo-learn-languages/id570060128) · app · Duolingo · checked 2026-12-15
+
+Also: [Feedback you can feel](q-felt.md), [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** During a lesson, watch the mouth line up with the sounds in each word. After an answer the face, sound and Continue button react together.
+- **Contexts:** spoken lessons; character dialogue
+- **Not for:** Critical instructions where a face could distract from the words.
+- **Dial:** Start with a change of expression. Add timed mouth shapes for spoken lines.
+- **Technique:** Map the playback position in expo-audio to a table of mouth poses. Set a Rive input for the current pose, including after a seek. Keep the written answer visible.
+- **Needs:** Character rig, recorded speech and a timed pose track.
+- **Build path:** [Rive React Native 2 (@rive-app/react-native)](https://github.com/rive-app/rive-nitro-react-native) · [expo-audio](https://docs.expo.dev/versions/v58.0.0/sdk/audio/) · [Interaction in blog.duolingo.com](https://blog.duolingo.com/world-character-visemes) · [Interaction in rive.app](https://rive.app/blog/duolingo-s-ai-powered-video-call-brings-lily-to-life) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=jhkvppla)
+- **Built with:** Rive ([source 1](https://blog.duolingo.com/world-character-visemes), [source 2](https://rive.app/blog/creative-technologists-duolingo-s-solution-to-the-designer-to-developer-handoff))
+
+### CARROT Weather · a setting for the forecast’s voice
+
+[apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574](https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574) · app · Brian Mueller (Grailr LLC) · checked 2026-12-15
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Choose one of five personalities in Settings. The same weather report can read like a bulletin or a joke. The forecast remains useful at the quietest setting.
+- **Contexts:** weather; personalised tools
+- **Not for:** Warnings or account trouble where a joke could hide the stakes.
+- **Dial:** Offer a neutral voice first. Let people choose stronger language explicitly.
+- **Technique:** Keep the weather facts separate from the lines. Use a picker for the voice level, then select copy by condition and level. Keep a neutral fallback for every condition.
+- **Needs:** Edited variants for each condition.
+- **Build path:** [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=kf623ldf)
+
 ## Also shows this quality
 
 - [Watch Duty: alerts checked by people](q-control-state.md#watch-duty-alerts-checked-by-people): safety and emergency apps; alerts with a map; feeds where the source matters
+- [Callie · a letter that curls under your finger](q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): journals; personal letters
+- [Headspace · a short list for this hour](q-art-direction.md#headspace--a-short-list-for-this-hour): daily routines; session libraries
+- [Bears Gratitude · the first screen is a writing prompt](q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): journals; reflection prompts

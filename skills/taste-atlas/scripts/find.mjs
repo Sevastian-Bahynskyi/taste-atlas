@@ -11,6 +11,15 @@ const entries = app ? native : load("../library/index.json");
 const elements = readdirSync(new URL("../elements/", import.meta.url))
   .filter(name => name.endsWith(".md") && name !== "README.md").map(name => name.slice(0, -3));
 const args = argv.filter(a => a !== "--app").join(" ").trim().toLowerCase().split(/\s+/).filter(Boolean);
+const appPages = new Map([
+  ["live activity", "live-activities-widgets"], ["live activities", "live-activities-widgets"],
+  ["widgets", "live-activities-widgets"], ["widget", "live-activities-widgets"],
+  ["camera", "camera-media"], ["media", "camera-media"], ["ai chat", "ai-chat"], ["chat", "ai-chat"],
+  ["haptics", "haptics-sound"], ["sound", "haptics-sound"], ["push notifications", "notifications"],
+  ["app store page", "onboarding"], ["app-store-page", "onboarding"],
+]);
+const alias = app && appPages.get(args.join(" "));
+if (alias) args.splice(0, args.length, alias);
 const element = elements.includes(args[0]) ? args.shift() : null;
 const query = args.join(" ");
 const page = element ? "elements/" + element + ".md" : "elements/README.md";

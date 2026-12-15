@@ -29,6 +29,18 @@
 ## Pitfalls
 A custom header that loses the native large-title collapse, the back gesture or the search bar's cancel; `headerShown: false` with a fake chevron; a toolbar of six icons; glass on the content below the bar; search that clears itself on back.
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Scope under title | [Gentler Streak](https://refero.design/apps/128) pairs an Activities header with four ranges and a year picker. | Use a fieldset and select. | Keep the scope below the native header. |
+| Launcher | [Raycast](https://refero.design/apps/257) puts four shortcuts and favourites right under search. | Keep links before query results. | Switch list sections on first input. |
+| Prompt shelf | [Perplexity](https://refero.design/apps/73) sets example questions above one bottom input. | Let buttons fill the field. | Dock the composer above the keyboard. |
+| Linked chart | [The Outsiders](https://refero.design/apps/259) puts range and filter controls above workouts with one metric highlighted in yellow. | Derive the chart from query parameters. | Share filter state between tiles and chart. |
+| Compose from empty | [Bear](https://refero.design/apps/43) keeps a compose button under an empty notes search. | Link to a new note. | Clear search or open an editor without losing the query. |
+
+**What ordinary looks like** [Airbnb](https://refero.design/apps/2) puts a plain search field and a no-results message in reviews. Enough when the only next action is another query.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

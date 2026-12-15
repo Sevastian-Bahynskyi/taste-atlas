@@ -15,7 +15,12 @@ One page per element. Each page says what the element is for, lists the ways to 
 | Lists of services, projects, features | [lists-sections.md](lists-sections.md) |
 | Cards, galleries, carousels | [cards-galleries.md](cards-galleries.md) |
 | Sheets, drawers, modals | [sheets-modals.md](sheets-modals.md) |
-| Feedback: toasts, haptics, banners, live activities | [feedback-toasts.md](feedback-toasts.md) |
+| Feedback, toasts, banners and achievements | [feedback-toasts.md](feedback-toasts.md) |
+| Haptics and sound | [haptics-sound.md](haptics-sound.md) |
+| Notifications and permission asks | [notifications.md](notifications.md) |
+| Live Activities and widgets | [live-activities-widgets.md](live-activities-widgets.md) |
+| Camera and media | [camera-media.md](camera-media.md) |
+| AI and chat | [ai-chat.md](ai-chat.md) |
 | Footer | [footer.md](footer.md) |
 | Backgrounds and surfaces | [backgrounds.md](backgrounds.md) |
 | Text and type in motion | [type-motion.md](type-motion.md) |
@@ -24,8 +29,8 @@ One page per element. Each page says what the element is for, lists the ways to 
 | Page, section and state transitions | [transitions.md](transitions.md) |
 | Numbers, stats, data | [numbers-data.md](numbers-data.md) |
 | Empty states, errors, 404, loaders | [states-empty-404-loaders.md](states-empty-404-loaders.md) |
-| Onboarding and first run | [onboarding.md](onboarding.md) |
-| Paywalls and plans (mobile) | [paywalls.md](paywalls.md) |
+| Store page, onboarding and first run | [onboarding.md](onboarding.md) |
+| Plans, paywalls, cancellation and deletion | [paywalls.md](paywalls.md) |
 | Logos and brand marks in motion | [logos-brand-marks.md](logos-brand-marks.md) |
 
 For app work, real apps by element are in [mobile/apps.md](../mobile/apps.md).

@@ -15,7 +15,21 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 ## References
 
-None yet.
+### Callie · a letter that curls under your finger
+
+[apps.apple.com/us/app/callie-food-self-care-pet/id6480029953](https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953) · app · Nabi Health · checked 2026-12-15
+
+Also: [The product speaks like someone](q-voice.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The pet writes a journal entry about you. Drag the corner and the paper folds back, casting a shadow. In the task list, rows simply make room as you reorder them.
+- **Contexts:** journals; personal letters
+- **Not for:** Fast paging through search results.
+- **Dial:** Start with a page edge and shadow. Curl the whole page only during a drag.
+- **Technique:** Render the outgoing page to a texture. Feed a pan position to a Skia RuntimeEffect for the crease and its shadow. Keep a plain next-page action. Use sortable rows for tasks.
+- **Needs:** A page texture and the page underneath.
+- **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [react-native-sortables](https://github.com/MatiPl01/react-native-sortables) · [Interaction in expo.dev](https://expo.dev/blog/making-ai-feel-human-in-a-mobile-app-with-expo-reanimated-and-skia)
+- **Built with:** React Native, Skia, Reanimated ([source 1](https://expo.dev/blog/making-ai-feel-human-in-a-mobile-app-with-expo-reanimated-and-skia))
 
 ## Also shows this quality
 

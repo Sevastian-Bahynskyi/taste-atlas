@@ -35,7 +35,7 @@ Also: [Nothing teleports](q-continuity.md)
 
 [flighty.com](https://flighty.com/) · app · Flighty (Ryan Jones and team) · checked 2026-12-09
 
-Also: [One signature move, everything else quiet](q-one-signature.md)
+Also: [One signature move, everything else quiet](q-one-signature.md), [One answer without opening the app](q-ambient-glance.md)
 
 - **Why it is good:** Every card says what is happening now in the trip's language: 'Departed gate', 'Delayed 45m' with the new time next to the old, 'Gate changed' with the new gate, '22m early', the baggage belt. The status lives on the Lock Screen and Dynamic Island as a progress line, so you never open the app to know your state. Apple Design Award winner 2023.
 - **Contexts:** delivery / ride / order tracking; long-running jobs (exports, uploads, builds); booking and travel; health or habit progress; live sports or events
@@ -196,6 +196,120 @@ Also: [Type set like an object](q-type-object.md)
 - **Build path:** [HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [expo-keep-awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987), [source 2](https://developer.apple.com/design/awards/2024/))
 
+### Rainbow · a line that bends to the new range
+
+[apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021](https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021) · app · Rainbow Studio · checked 2026-12-15
+
+Also: [Feedback you can feel](q-felt.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Change the range on a token chart and the old line bends into the new one. Hold to scrub a point along the curve and feel the selection move.
+- **Contexts:** time series; price history
+- **Not for:** Series with different meanings or units.
+- **Dial:** Keep the readout tied to the finger. Add the morph for a change of range.
+- **Technique:** Resample both lines to the same point count. Interpolate the Skia paths with Reanimated. Map x to the nearest real sample for the readout and tick only on a change of sample.
+- **Needs:** Two ranges of dated observations.
+- **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [Original chart demo (archived)](https://github.com/rainbow-me/react-native-animated-charts)
+- **Built with:** React Native, Reanimated, Skia ([source 1](https://github.com/rainbow-me/rainbow))
+
+### Slopes · one press to start in gloves
+
+[apps.apple.com/us/app/slopes-ski-snowboard/id643351983](https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983) · app · Breakpoint Studio and Curtis Herbert · checked 2026-12-15
+
+Also: [One answer without opening the app](q-ambient-glance.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Start recording on the phone or watch with one press. The watch then locks against gloved taps and snow. It takes less care to keep a run going than to stop it.
+- **Contexts:** ski tracking; outdoor recording
+- **Not for:** Controls people must stop instantly.
+- **Dial:** Give Record one large target. Add a visible lock for use in gloves.
+- **Technique:** Use explicit idle, recording and locked states. While locked, leave an accessible unlock action. Give the watch its own native target and share the recording state.
+- **Needs:** A recording state and elapsed time.
+- **Build path:** [Pressable](https://reactnative.dev/docs/pressable) · [@bacons/apple-targets](https://github.com/EvanBacon/expo-apple-targets) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=wq48r7mj)
+
+### Copilot Money · spending as an inbox
+
+[apps.apple.com/us/app/copilot-track-budget-money/id1447330651](https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651) · app · Copilot Money, Inc. · checked 2026-12-15
+
+Also: [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Only unreviewed transactions need attention today. Mark one reviewed and the queue shrinks. Open Cash Flow to compare income and spending over longer periods.
+- **Contexts:** transaction review; approval queues
+- **Not for:** A permanent record where disappearing rows might suggest deletion.
+- **Dial:** Show the remaining count first. Let each reviewed row make room for the next.
+- **Technique:** Filter the list by review state. Keep the ledger intact. Derive the remaining count from that same list and restore a row if its update fails. Share one date cursor across the charts.
+- **Needs:** Transactions with dates, amounts and review state.
+- **Build path:** [FlashList v2](https://github.com/Shopify/flash-list) · [Victory Native XL](https://github.com/FormidableLabs/victory-native-xl) · [Interaction in developer.apple.com](https://developer.apple.com/articles/copilot-money)
+- **Built with:** UIKit, Swift Charts ([source 1](https://developer.apple.com/articles/copilot-money))
+
+### The Outsiders · trace a readiness score to its inputs
+
+[apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800](https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800) · app · Gentler Stories (makers of Gentler Streak) · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Today leads with one score. Open a factor such as sleep, scrub its chart and change the range from seven days to four weeks or six months.
+- **Contexts:** health trends; composite scores
+- **Not for:** An opaque score with no underlying observations to show.
+- **Dial:** Name the factors beside the score. Let each open a chart when there is enough history.
+- **Technique:** Key each series by factor. Use a segmented range control and nearest-date selection. Keep the unit beside the value and leave a gap for missing days.
+- **Needs:** Dated observations and units for every factor.
+- **Build path:** [Victory Native XL](https://github.com/FormidableLabs/victory-native-xl) · [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/)
+
+### Perplexity · sources before the answer
+
+[apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334](https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334) · app · Perplexity AI · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The answer opens with source cards. Follow a numbered citation in the text back to its source without losing your place in the answer.
+- **Contexts:** research answers; document search
+- **Not for:** Generated text with no traceable sources.
+- **Dial:** Start with tappable citations. Put the sources first when people compare them.
+- **Technique:** Key source cards and inline citations by the same ID. Keep the strip fixed in the layout while text arrives. Validate the destination before opening a source sheet.
+- **Needs:** Verified source titles, URLs and citation IDs.
+- **Build path:** [FlashList v2](https://github.com/Shopify/flash-list) · [Expo Router formSheet](https://docs.expo.dev/router/advanced/modals/) · [Interaction in nngroup.com](https://www.nngroup.com/articles/perplexity-henry-modisett/)
+
+### Darkroom · the image stays put while tools change
+
+[apps.apple.com/us/app/darkroom-photo-video-editor/id953286746](https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746) · app · Bergen Co. · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Pick a tool from the strip below the photo. A precise slider takes its place under the same large preview, so a change in the image is easy to spot.
+- **Contexts:** photo editing; live previews
+- **Not for:** Tools that need several parameters visible together.
+- **Dial:** Show one slider below the image. Add a tick at its neutral value.
+- **Technique:** Keep one mounted image preview. Select a parameter from a horizontal strip and bind the slider to it. Preview colour changes with a Skia matrix and tick on crossing zero.
+- **Needs:** An editable photo and each tool’s neutral value.
+- **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [expo-haptics](https://docs.expo.dev/versions/v58.0.0/sdk/haptics/)
+
+### Transit · read the next departure by row
+
+[apps.apple.com/us/app/transit-subway-bus-times/id498151501](https://apps.apple.com/us/app/transit-subway-bus-times/id498151501) · app · Transit (Montreal) · checked 2026-12-15
+
+Also: [One product, many moods](q-colourway.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Nearby lines appear in their own colours with large departure countdowns. The display distinguishes a live estimate from a scheduled time.
+- **Contexts:** departures; nearby services
+- **Not for:** A feed that cannot tell a live estimate from a timetable.
+- **Dial:** Lead with the next departure. Add line colour when riders already know it.
+- **Technique:** Render one row per line with a name and tabular digits. Use a shared clock for the countdowns. Label live and scheduled times in words and stop presenting stale values as live.
+- **Needs:** Line names, route colours, times and freshness data.
+- **Build path:** [FlashList v2](https://github.com/Shopify/flash-list) · [Tabular figures](https://reactnative.dev/docs/text-style-props#fontvariant)
+
+### Loóna · one dial for both ends of sleep
+
+[apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901](https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901) · app · Loona Inc · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The moon handle sets bedtime and the sun sets wake time. A purple arc crosses midnight. The duration stays inside the clock between the two times.
+- **Contexts:** sleep schedules; overnight intervals
+- **Not for:** An interval that can span multiple days.
+- **Dial:** Show both times and the duration. Add the arc to make their relationship visible.
+- **Technique:** Map the two handles to minutes. Resolve the overnight interval before drawing the arc. Keep an accessible time picker for each endpoint and announce the duration.
+- **Needs:** Start and end times with their day boundaries.
+- **Build path:** [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [react-native-svg](https://github.com/software-mansion/react-native-svg) · [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) · [Screen reference](https://refero.design/apps/11)
+
 ## Also shows this quality
 
 - [Why Zero: draw a zero to begin](q-pointer-purpose.md#why-zero-draw-a-zero-to-begin): campaign or manifesto site; onboarding gate or unlock moment; education / recruitment storytelling
@@ -208,3 +322,9 @@ Also: [Type set like an object](q-type-object.md)
 - [Tide Guide: full-screen charts you switch with a tap](q-art-direction.md#tide-guide-full-screen-charts-you-switch-with-a-tap): data-first utilities; a chart as the main screen; widgets that repeat the main chart
 - [Gentler Streak: rest keeps the streak](q-voice.md#gentler-streak-rest-keeps-the-streak): fitness and wellbeing; habit apps; empty and missed states with a kind tone
 - [AllTrails: the paywall shows the feature working](q-real-scene.md#alltrails-the-paywall-shows-the-feature-working): subscription paywalls; feature upsells at the moment of need
+- [CARROT Weather · a setting for the forecast’s voice](q-voice.md#carrot-weather--a-setting-for-the-forecasts-voice): weather; personalised tools
+- [Mela · the recipe stays with the timer](q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): kitchen timers; parallel tasks
+- [Tiimo · a plan you can watch shrink](q-ambient-glance.md#tiimo--a-plan-you-can-watch-shrink): focus timers; daily plans
+- [Granola · one tap into a meeting note](q-ambient-glance.md#granola--one-tap-into-a-meeting-note): meeting notes; hands-busy capture
+- [How We Feel · find the word for a feeling](q-space.md#how-we-feel--find-the-word-for-a-feeling): mood check-ins; visual vocabulary
+- [Bear · file a note while writing](q-type-object.md#bear--file-a-note-while-writing): notes; inline tagging

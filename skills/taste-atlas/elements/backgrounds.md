@@ -63,4 +63,7 @@ Originkit → Background (317) · React Bits backgrounds · Paper Shaders galler
 - (candidate) [Moonlitt: Liquid Glass over a real moon](../references/qualities/q-glass.md#moonlitt-liquid-glass-over-a-real-moon): https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902
 - (candidate) [(Not Boring) Weather: skins that restyle the whole app](../references/qualities/q-colourway.md#not-boring-weather-skins-that-restyle-the-whole-app): https://apps.apple.com/us/app/not-boring-weather/id1531063436
 - (candidate) [Partiful: the invite is a poster](../references/qualities/q-colourway.md#partiful-the-invite-is-a-poster): https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
+- (candidate) [Sunlitt · a time picker set in the sky](../references/qualities/q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
+- (candidate) [Calm · a scene you can listen to](../references/qualities/q-real-scene.md#calm--a-scene-you-can-listen-to): https://apps.apple.com/us/app/calm/id571800810
+- (candidate) [Rooms · a tiny world inside native tabs](../references/qualities/q-real-scene.md#rooms--a-tiny-world-inside-native-tabs): https://apps.apple.com/us/app/rooms/id6443548715
 <!-- refs:end -->

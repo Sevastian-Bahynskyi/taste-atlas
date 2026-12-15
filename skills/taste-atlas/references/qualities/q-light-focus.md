@@ -77,6 +77,21 @@ Also: [Type set like an object](q-type-object.md)
 - **Build path:** [HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172), [source 2](https://developer.apple.com/design/awards/2025/))
 
+### Sunlitt · a time picker set in the sky
+
+[apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457](https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457) · app · Flipping Hues and Nicolas Mariniello · checked 2026-12-15
+
+Also: [One answer without opening the app](q-ambient-glance.md), [A real object or scene you can visit](q-real-scene.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Set an alarm by dragging a puck between rise and set. The sky changes colour beneath a precise time label. The widget names the location and counts down to golden hour.
+- **Contexts:** sun alarms; outdoor planning
+- **Not for:** A clock that has to work with no sunrise or sunset unless you provide another way to set it.
+- **Dial:** Start with the time and two named endpoints. Add the sky when it helps locate the hour.
+- **Technique:** Map a pan to minutes between the two events. Interpolate the sky from the same value. Offer step actions and a numeric picker. Send the next event and location to a widget in a development build.
+- **Needs:** Local sun times and a sky palette.
+- **Build path:** [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [expo-linear-gradient](https://docs.expo.dev/versions/v58.0.0/sdk/linear-gradient/) · [expo-widgets](https://docs.expo.dev/versions/v58.0.0/sdk/widgets/) · [Screen reference](https://refero.design/apps/113)
+
 ## Also shows this quality
 
 - [Immersive Garden: plaster relief home](q-real-scene.md#immersive-garden-plaster-relief-home): studio or portfolio home; luxury brand storytelling; museum or gallery
@@ -84,3 +99,4 @@ Also: [Type set like an object](q-type-object.md)
 - [Apple Music: time-synced lyrics](q-type-object.md#apple-music-time-synced-lyrics): video captions and transcripts; reading mode with a reading line; guided onboarding copy
 - [Moonlitt: Liquid Glass over a real moon](q-glass.md#moonlitt-liquid-glass-over-a-real-moon): mobile tab bar over full-bleed imagery; astronomy, weather or nature apps; a date scrubber over a visual
 - [Halide: manual focus with peaking and a loupe](q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): camera and media tools; precision sliders and dials; pro tools on a phone
+- [Lumy · the short window around sunset](q-ambient-glance.md#lumy--the-short-window-around-sunset): photography; event windows

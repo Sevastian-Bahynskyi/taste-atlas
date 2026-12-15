@@ -61,6 +61,33 @@ Also: [Content moves through space](q-space.md)
 - **Build path:** [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [Expo SDK 58: iOS 27 and iPhone Duo](https://expo.dev/changelog/sdk-58)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
 
+### Shop · a save that lands in the tab
+
+[apps.apple.com/us/app/shop-track-pay-discover/id1223471316](https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316) · app · Shopify · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** In the published save sequence, the product jumps up and drops behind the bar. The Favourites heart dips and bounces back in its place. The handoff shows where to find the item.
+- **Contexts:** shopping; saved items
+- **Not for:** A destination hidden behind a menu.
+- **Dial:** Flash the destination once. Add the travelling thumbnail when both ends are visible.
+- **Technique:** Drive an overlay and the tab icon from one Reanimated timeline. Scale the thumbnail from 0 to 1.2 to 1, pause 50 ms, then drop it. Start the heart dip as it disappears.
+- **Needs:** Product thumbnail and a measured tab position.
+- **Build path:** [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated) · [Published timings](https://shopify.engineering/building-add-to-favorite-animation-shop-app)
+- **Built with:** React Native in the published version, Reanimated ([source 1](https://shopify.engineering/building-add-to-favorite-animation-shop-app), [source 2](https://shopify.engineering/back-to-native))
+
+### Craft · open a page from inside its parent
+
+[apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127](https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127) · app · Craft Docs (Luki Labs) · checked 2026-12-15
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A child page sits in the document as a card. Tap it and the sheet grows out of that card. The parent stays visible behind it.
+- **Contexts:** nested documents; related records
+- **Not for:** A long chain of nested sheets.
+- **Dial:** Show the parent behind a sheet. Zoom from the card when its bounds are available.
+- **Technique:** Measure the card on press and interpolate the sheet from that frame. Fall back to a plain presentation when the card scrolls away or motion is reduced.
+- **Needs:** A stable child ID and the card frame.
+- **Build path:** [Measure the card](https://docs.swmansion.com/react-native-reanimated/docs/advanced/measure/) · [Expo Router formSheet](https://docs.expo.dev/router/advanced/modals/) · [Interaction in benji.org](https://benji.org/family-values)
+
 ## Also shows this quality
 
 - [Apple iMac: seven colours, one product](q-colourway.md#apple-imac-seven-colours-one-product): product with variants (colours, finishes, plans); theme picker in an app; brand with sub-brands
@@ -70,3 +97,4 @@ Also: [Content moves through space](q-space.md)
 - [Dynamic Island and Live Activities](q-control-state.md#dynamic-island-and-live-activities): delivery, ride or order status; timers, workouts, recordings; uploads and background jobs
 - [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): portfolio index; case-study gallery; media archive browsed by scrolling
 - [Retro: start from your camera roll](q-one-signature.md#retro-start-from-your-camera-roll): social apps with a cold-start problem; journals and memories; onboarding that imports instead of asking
+- [Mela · the recipe stays with the timer](q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): kitchen timers; parallel tasks

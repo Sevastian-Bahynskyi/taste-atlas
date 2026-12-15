@@ -31,7 +31,26 @@ Also: [A real object or scene you can visit](q-real-scene.md)
 - **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [React Native Gesture Handler 3](https://docs.swmansion.com/react-native-gesture-handler/) · [Pulsar haptics](https://docs.swmansion.com/pulsar/)
 - **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/not-boring-camera/id6737783441), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
 
+### Pok Pok · each toy has its own sound
+
+[apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730](https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730) · app · Pok Pok · checked 2026-12-15
+
+Also: [The pointer touches something real](q-pointer-purpose.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Touch a toy and its movement, sound and light impact agree. The response tells you what your hand did to that particular object.
+- **Contexts:** play surfaces; interactive illustration
+- **Not for:** Frequent controls in quiet settings.
+- **Dial:** Make the visual response stand alone. Add a soft impact and optional sound.
+- **Technique:** Send one touch event to a toy’s animation, a preloaded sample and a haptic. Keep sound muted until enabled and give each toy a named action.
+- **Needs:** Original toy animation and a matching sample for each action.
+- **Build path:** [Rive React Native 2 (@rive-app/react-native)](https://github.com/rive-app/rive-nitro-react-native) · [expo-audio](https://docs.expo.dev/versions/v58.0.0/sdk/audio/) · [expo-haptics](https://docs.expo.dev/versions/v58.0.0/sdk/haptics/) · [Interaction in developer.apple.com](https://developer.apple.com/design/awards/2021/)
+
 ## Also shows this quality
 
 - [(Not Boring) Weather: skins that restyle the whole app](q-colourway.md#not-boring-weather-skins-that-restyle-the-whole-app): utilities that want personality; themes as a paid extra; collectable cosmetics
 - [(Not Boring) Habits: no streaks, no guilt](q-voice.md#not-boring-habits-no-streaks-no-guilt): habit and progress trackers; learning streaks; any app tempted by streak anxiety
+- [Duolingo · a mouth that follows the words](q-voice.md#duolingo--a-mouth-that-follows-the-words): spoken lessons; character dialogue
+- [Rainbow · a line that bends to the new range](q-control-state.md#rainbow--a-line-that-bends-to-the-new-range): time series; price history
+- [Rooms · a tiny world inside native tabs](q-real-scene.md#rooms--a-tiny-world-inside-native-tabs): scene editors; model viewers
+- [Waterllama · a drink fills the character](q-colourway.md#waterllama--a-drink-fills-the-character): hydration logs; daily goals

@@ -36,3 +36,4 @@ Also: [A real object or scene you can visit](q-real-scene.md), [A control explai
 - [Bruno Simon: drive a toy car through the portfolio](q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio): personal portfolio; game or toy brand; onboarding as a small world to explore
 - [Juan Mora Romero: an endless Lab you drag](q-space.md#juan-mora-romero-an-endless-lab-you-drag): lab or experiments page; moodboard; archive of many small pieces
 - [Notion Calendar: pull to another time zone](q-control-state.md#notion-calendar-pull-to-another-time-zone): calendars and schedules; anything with units or zones; settings that can be previewed in place
+- [Pok Pok · each toy has its own sound](q-felt.md#pok-pok--each-toy-has-its-own-sound): play surfaces; interactive illustration

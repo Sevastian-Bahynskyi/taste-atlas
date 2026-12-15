@@ -37,10 +37,25 @@ Custom bar that loses the native minimise and accessibility; swipe-back that fig
 
 **App demo:** `n-tab-shrink`, a floating bar that folds to the current tab while you read ([native block](../native/INDEX.md#tab-bar)). Use NativeTabs unless the bar is the brand moment.
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Inset selection | [Orbit](https://refero.design/apps/255) has a light pill inside a floating three-tab capsule. | Set aria-current on the link. | Start with NativeTabs and keep the list inset. |
+| Forecast type | [RAD Weather](https://refero.design/apps/306) uses the same amber and mono labels for the current tab and forecast. | Inherit the table font in nav. | Match tab label type to data where supported. |
+| Action fan | [Stardust](https://refero.design/apps/192) places three actions around the central trigger above a dimmed chart. | Anchor a popover to a button. | Open a menu without changing routes. |
+| Split bar | [Loóna](https://refero.design/apps/11) groups four places around a raised plus. | Give creation its own button. | Keep creation separate from selected tab state. |
+| Drawn tabs | [Lungy](https://refero.design/apps/52) uses a mountain and branch among its icons with a bar above the selection. | Pair labelled SVGs with a top rule. | Use matching icon bounds and expose selection. |
+
+**What ordinary looks like** [Airbnb](https://refero.design/apps/2) uses five labelled outlines with the current destination in red. A good stopping point for five equal places.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
 - [Apple Liquid Glass (iOS 26 onward)](../references/qualities/q-glass.md#apple-liquid-glass-ios-26-onward): https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/
 - [Family (iOS wallet): fly, don't teleport](../references/qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport): https://benji.org/family-values
 - (candidate) [Moonlitt: Liquid Glass over a real moon](../references/qualities/q-glass.md#moonlitt-liquid-glass-over-a-real-moon): https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902
+- (candidate) [Shop · a save that lands in the tab](../references/qualities/q-continuity.md#shop--a-save-that-lands-in-the-tab): https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316
+- (candidate) [Headspace · a short list for this hour](../references/qualities/q-art-direction.md#headspace--a-short-list-for-this-hour): https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008
+- (candidate) [Rooms · a tiny world inside native tabs](../references/qualities/q-real-scene.md#rooms--a-tiny-world-inside-native-tabs): https://apps.apple.com/us/app/rooms/id6443548715
 <!-- refs:end -->

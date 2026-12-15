@@ -2,7 +2,7 @@
 
 # Library index
 
-320 entries: 129 runnable demos, 64 loved, 161 good, 1 to ask again, 35 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+350 entries: 129 runnable demos, 64 loved, 161 good, 1 to ask again, 65 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -14,9 +14,7 @@
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 ## navigation-web
-
-Page: [../elements/navigation-web.md](../elements/navigation-web.md)
-
+[Element page](../elements/navigation-web.md)
 **Already liked**
 - ✓ r4-cmdk-grow · Command palette grows out of its trigger · aka command palette · good 2026-12-09 live · demo demos/micro-interactions/r4-cmdk-grow.js
 - ✓ r4-gauss-dock · Gaussian dock · aka dock · good 2026-12-09 live · demo demos/cursor-physics/r4-gauss-dock.js
@@ -30,9 +28,7 @@ Page: [../elements/navigation-web.md](../elements/navigation-web.md)
 - ✓ reel-navweb-top-morphing-navigation · Top morphing navigation (Kopp) · aka morphing nav · good 2026-12-10 preview · live instagram.com/reel/DgbTe9aIbU8/ at 13s
 
 ## tab-bar
-
-Page: [../elements/tab-bar.md](../elements/tab-bar.md)
-
+[Element page](../elements/tab-bar.md)
 **Already liked**
 - ✓ r4-tab-liquid · Tab pill that stretches between tabs · aka liquid glass · good 2026-12-09 live "Yes, not bad, simillat to what ios native apps already do" · demo demos/micro-interactions/r4-tab-liquid.js · ref apple-liquid-glass
 - ✓ apple-liquid-glass · Apple Liquid Glass (iOS 26 onward) · aka liquid glass · good 2026-12-09 preview · live apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design
@@ -47,21 +43,18 @@ Page: [../elements/tab-bar.md](../elements/tab-bar.md)
 
 **Not judged yet**
 - · moonlitt · Moonlitt: Liquid Glass over a real moon · candidate, not judged · live apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902
+- · rooms · Rooms · a tiny world inside native tabs · candidate, not judged · live apps.apple.com/us/app/rooms/id6443548715
 
 **Rejected**
 - ✗ r4-progressive-blur-feed · Progressive blur under header and tab bar · bad 2026-12-09 live · no code kept
 
 ## headers-search
-
-Page: [../elements/headers-search.md](../elements/headers-search.md)
-
+[Element page](../elements/headers-search.md)
 **Not judged yet**
 - · arc-search · Arc Search: opens straight into typing · candidate, not judged · live apps.apple.com/us/app/arc-search-find-it-faster/id6472513080
 
 ## buttons-controls
-
-Page: [../elements/buttons-controls.md](../elements/buttons-controls.md)
-
+[Element page](../elements/buttons-controls.md)
 **Already liked**
 - ✓ r4-btn-copied · Copy says Copied for a second · good 2026-12-10 preview; good 2026-12-09 live · demo demos/micro-interactions/r4-btn-copied.js · ref family-wallet · live instagram.com/reel/Dgp_nxgSOdu/ at 11s
 - ✓ r4-btn-grey-why · The grey button explains itself · good 2026-12-10 preview; good 2026-12-09 live · demo demos/micro-interactions/r4-btn-grey-why.js · live instagram.com/reel/Dgp_nxgSOdu/ at 12s
@@ -85,21 +78,21 @@ Page: [../elements/buttons-controls.md](../elements/buttons-controls.md)
 **Not judged yet**
 - · halide · Halide: manual focus with peaking and a loupe · candidate, not judged · live apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
 - · not-boring-camera · (Not Boring) Camera: a camera you can feel · candidate, not judged · live apps.apple.com/us/app/not-boring-camera/id6737783441
+- · slopes · Slopes · one press to start in gloves · candidate, not judged · live apps.apple.com/us/app/slopes-ski-snowboard/id643351983
 
 **Rejected**
 - ✗ r4-detent-dial · Detent dial · bad 2026-12-09 live · no code kept
 - ✗ r4-heavy-sliders · Heavy sliders · bad 2026-12-09 live · no code kept
 
 ## toggles-segmented
-
-Page: [../elements/toggles-segmented.md](../elements/toggles-segmented.md)
-
+[Element page](../elements/toggles-segmented.md)
 **Already liked**
 - ✓ r4-glass-tab-thumb · Glass thumb on a segmented control · aka liquid glass · good 2026-12-09 live "But I preffer the IOS native way. Their liqud glass shoul…" · demo demos/shader-elements/r4-glass-tab-thumb.js · ref apple-liquid-glass, apple-visionos
 - ✓ r4-stretchy-tabs · Stretchy tab indicator · good 2026-12-09 live · demo demos/cursor-physics/r4-stretchy-tabs.js
 - ✓ apple-imac · Apple iMac: seven colours, one product · good 2026-12-09 preview · live apple.com/imac
 
 **Not judged yet**
+- · carrot-weather · CARROT Weather · a setting for the forecast’s voice · candidate, not judged · live apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574
 - · kino · Kino: one-tap colour grades by named filmmakers · candidate, not judged · live apps.apple.com/us/app/kino-pro-video-camera/id6472380172
 
 **Rejected**
@@ -107,17 +100,17 @@ Page: [../elements/toggles-segmented.md](../elements/toggles-segmented.md)
 - ✗ r4-pull-chain · Pull-chain lamp · bad 2026-12-09 live · no code kept
 
 ## forms-inputs
-
-Page: [../elements/forms-inputs.md](../elements/forms-inputs.md)
-
+[Element page](../elements/forms-inputs.md)
 **Not judged yet**
+- · bear · Bear · file a note while writing · candidate, not judged · live apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447
 - · fantastical · Fantastical: one field that understands sentences · candidate, not judged · live apps.apple.com/us/app/fantastical-calendar/id718043190
+- · how-we-feel · How We Feel · find the word for a feeling · candidate, not judged · live apps.apple.com/us/app/how-we-feel/id1562706384
+- · loona · Loóna · one dial for both ends of sleep · candidate, not judged · live apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901
 - · notion-calendar · Notion Calendar: pull to another time zone · candidate, not judged · live apps.apple.com/us/app/notion-calendar/id1607562761
+- · sunlitt · Sunlitt · a time picker set in the sky · candidate, not judged · live apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
 
 ## hero
-
-Page: [../elements/hero.md](../elements/hero.md)
-
+[Element page](../elements/hero.md)
 **Already liked**
 - ★ r10-ice-shard · Ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring, hold to thaw, glass block · loved 2026-12-11 live · demo demos/showpieces/r10-ice-shard.js · rebuilds daikifujita
 - ★ daikifujita · Daiki Fujita: an ice shard that holds the work · aka refraction, ice shard, iridescent glass, hold to dream, text ring · loved 2026-12-11 live "crazy… if we could build this it would be extremely valuable"; loved 2026-12-11 preview · rebuilt as r10-ice-shard · live daikifujita.com
@@ -152,9 +145,7 @@ Page: [../elements/hero.md](../elements/hero.md)
 - ✗ r4-b-point-cloud-head · Point-cloud portrait · bad 2026-12-09 preview · clip private (lab only)
 
 ## steps-how-it-works
-
-Page: [../elements/steps-how-it-works.md](../elements/steps-how-it-works.md)
-
+[Element page](../elements/steps-how-it-works.md)
 **Already liked**
 - ✓ r4-gear-train · Matte gear train that really meshes · good 2026-12-09 live · demo demos/depth-3d/r4-gear-train.js · ref meridian-calibre, animejs
 - ✓ r4-stepper-draw · Stepper whose line draws itself · good 2026-12-09 live · demo demos/micro-interactions/r4-stepper-draw.js · ref animejs
@@ -163,9 +154,7 @@ Page: [../elements/steps-how-it-works.md](../elements/steps-how-it-works.md)
 - ✗ obys-grids · Obys Grids S03: a course site that is its own lesson · bad 2026-12-09 preview "Idea is good to bring something, but I don't like the sty…" · live grids03.obys.agency
 
 ## lists-sections
-
-Page: [../elements/lists-sections.md](../elements/lists-sections.md)
-
+[Element page](../elements/lists-sections.md)
 **Already liked**
 - ★ r4-genie-pinch-list · Genie-pinch reading list · aka genie, pinch list · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-genie-pinch-list.js
 - ✓ reel-lists-diagonal-entry-rows-scale-in · Diagonal entry, rows scale in (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgdzEbsIdqC/ at 13s
@@ -173,16 +162,17 @@ Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 - ✓ reel-lists-rows-unfold-on-scroll · Rows unfold on scroll (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgdzEbsIdqC/ at 5s
 
 **Not judged yet**
+- · copilot-money · Copilot Money · spending as an inbox · candidate, not judged · live apps.apple.com/us/app/copilot-track-budget-money/id1447330651
+- · headspace · Headspace · a short list for this hour · candidate, not judged · live apps.apple.com/us/app/headspace-sleep-meditation/id493145008
 - · structured · Structured: the day as one timeline · candidate, not judged · live apps.apple.com/us/app/structured-daily-planner-todo/id1499198946
+- · transit · Transit · read the next departure by row · candidate, not judged · live apps.apple.com/us/app/transit-subway-bus-times/id498151501
 - · idea-flowing-rows · Flowing rows: touching a row runs a marquee of its images · not judged · live reactbits.dev/components/flowing-menu
 
 **Rejected**
 - ✗ r4-loose-list · Loosening list · bad 2026-12-09 live · no code kept
 
 ## cards-galleries
-
-Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
-
+[Element page](../elements/cards-galleries.md)
 **Already liked**
 - ★ r10-bend-arc · Projects on a bent arc · aka bent arc, circular gallery, bent strip, curved strip, project arc · loved 2026-12-11 live · demo demos/showpieces/r10-bend-arc.js · rebuilds mathias-adolfsson, idea-bent-strip
 - ★ r10-spiral-gallery · Spiral gallery around a headline · aka spiral gallery, spiral, images around the headline, vortex gallery, light trails · loved 2026-12-11 live "first priority: I want to get it" · demo demos/showpieces/r10-spiral-gallery.js · rebuilds idea-spiral-gallery
@@ -235,7 +225,9 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**
+- · any-distance · Any Distance · turn a run into a share card · candidate, not judged · live apps.apple.com/us/app/any-distance-running-tracker/id1545233932
 - · capwords · CapWords: a photo becomes a word sticker · candidate, not judged · live apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465
+- · craft · Craft · open a page from inside its parent · candidate, not judged · live apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
 - · partiful · Partiful: the invite is a poster · candidate, not judged · live apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards
@@ -253,9 +245,7 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ✗ idea-x-displacement-hover · Displacement on hover: the picture melts near the pointer (shader recipe removed) · aka liquid distortion, displacement on hover, displacement · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## sheets-modals
-
-Page: [../elements/sheets-modals.md](../elements/sheets-modals.md)
-
+[Element page](../elements/sheets-modals.md)
 **Already liked**
 - ✓ r4-context-origin · Context menu that opens from your thumb · good 2026-12-09 live · demo demos/micro-interactions/r4-context-origin.js
 - ✓ r4-sheet-drag · Sheet that lands where your flick was heading · aka bottom sheet · good 2026-12-09 live · demo demos/micro-interactions/r4-sheet-drag.js · ref family-wallet, vaul-drawer
@@ -264,27 +254,21 @@ Page: [../elements/sheets-modals.md](../elements/sheets-modals.md)
 - ✓ vaul-drawer · Vaul: a drawer that behaves like iOS · aka bottom sheet · good 2026-12-09 preview "not sure if it is needd for pc, but for phones - nice" · live vaul.emilkowal.ski
 
 ## feedback-toasts
-
-Page: [../elements/feedback-toasts.md](../elements/feedback-toasts.md)
-
+[Element page](../elements/feedback-toasts.md)
 **Not judged yet**
 - · locket · Locket: friends' photos on your home screen · candidate, not judged · live apps.apple.com/us/app/locket-widget/id1600525061
 - · monzo · Monzo: a notification for every payment · candidate, not judged · live apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659
 - · watch-duty · Watch Duty: alerts checked by people · candidate, not judged · live apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924
 
 ## footer
-
-Page: [../elements/footer.md](../elements/footer.md)
-
+[Element page](../elements/footer.md)
 **Already liked**
 - ✓ reel-footer-frosted-glass-slides-over-the-cta · Frosted glass slides over the CTA (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgtEFA2ItQ-/ at 6s
 - ✓ reel-footer-huge-logo-half-blurred · Huge logo half blurred (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgtEFA2ItQ-/ at 38s
 - ✓ reel-footer-photo-fades-in-behind · Photo fades in behind (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgtEFA2ItQ-/ at 14s
 
 ## backgrounds
-
-Page: [../elements/backgrounds.md](../elements/backgrounds.md)
-
+[Element page](../elements/backgrounds.md)
 **Already liked**
 - ★ grainient-supply · Grainient: what premium gradients look like · loved 2026-12-12 live "loves all 18 rebuilt gradients, but they are too similar;…"; loved 2026-12-11 live "these are what premium gradients look like" · rebuilt as r11-grain-palettes · live grainient.supply
 - ✓ r4-glass-card-refract · Glass card over an article · aka refraction · good 2026-12-09 live · demo demos/shader-elements/r4-glass-card-refract.js · ref active-theory
@@ -314,6 +298,7 @@ Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 
 **Not judged yet**
 - · r11-grain-palettes · Premium gradient palettes · not judged · demo demos/showpieces/r11-grain-palettes.js · rebuilds grainient-supply
+- · calm · Calm · a scene you can listen to · candidate, not judged · live apps.apple.com/us/app/calm/id571800810
 - · not-boring-weather · (Not Boring) Weather: skins that restyle the whole app · candidate, not judged · live apps.apple.com/us/app/not-boring-weather/id1531063436
 
 **Rejected**
@@ -330,9 +315,7 @@ Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 - ✗ idea-x-posterize · Posterize (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## type-motion
-
-Page: [../elements/type-motion.md](../elements/type-motion.md)
-
+[Element page](../elements/type-motion.md)
 **Already liked**
 - ★ r4-ghost-trails-type · Ghost trails of outlined type · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-ghost-trails-type.js
 - ✓ r4-anagram-shuffle · Letters swap places along arcs · good 2026-12-09 live · demo demos/kinetic-type/r4-anagram-shuffle.js
@@ -361,6 +344,7 @@ Page: [../elements/type-motion.md](../elements/type-motion.md)
 
 **Not judged yet**
 - · crouton · Crouton: one step at a time while you cook · candidate, not judged · live apps.apple.com/us/app/crouton-recipe-manager/id1461650987
+- · duolingo · Duolingo · a mouth that follows the words · candidate, not judged · live apps.apple.com/us/app/duolingo-learn-languages/id570060128
 - · ia-writer · iA Writer: focus mode dims all but one sentence · candidate, not judged · live apps.apple.com/us/app/ia-writer-focused-writing/id775737172
 
 **Rejected**
@@ -375,9 +359,7 @@ Page: [../elements/type-motion.md](../elements/type-motion.md)
 - ✗ r4-warp-horizon · Wall of type receding to a vanishing point · bad 2026-12-09 live · no code kept
 
 ## scroll-and-pointer-effects
-
-Page: [../elements/scroll-and-pointer-effects.md](../elements/scroll-and-pointer-effects.md)
-
+[Element page](../elements/scroll-and-pointer-effects.md)
 **Already liked**
 - ★ r4-block-tunnel-glide · Pale block city, camera glide · aka fly-through, tunnel · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-block-tunnel-glide.js
 - ★ r4-can-label-swap · Can that turns and changes flavour · aka turntable, product on scroll · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-can-label-swap.js · ref oryzo, apple-airpods-pro, apple-imac, meridian-calibre
@@ -428,18 +410,14 @@ Page: [../elements/scroll-and-pointer-effects.md](../elements/scroll-and-pointer
 - ✗ mont-fort · Montfort: descending through cloud · bad 2026-12-09 preview · live mont-fort.com
 
 ## cursor-pointer
-
-Page: [../elements/cursor-pointer.md](../elements/cursor-pointer.md)
-
+[Element page](../elements/cursor-pointer.md)
 **Already liked**
 - ✓ r4-bracket-hug · Brackets that hug · good 2026-12-09 live · demo demos/cursor-physics/r4-bracket-hug.js
 - ✓ r4-square-lens-specsheet · Square loupe over a spec sheet · aka loupe · good 2026-12-09 live · demo demos/shader-elements/r4-square-lens-specsheet.js
 - ✓ r4-trailing-loupe · Trailing loupe · aka loupe · good 2026-12-09 live · demo demos/cursor-physics/r4-trailing-loupe.js · ref why-zero
 
 ## transitions
-
-Page: [../elements/transitions.md](../elements/transitions.md)
-
+[Element page](../elements/transitions.md)
 **Already liked**
 - ★ r4-expand-to-full-bleed · Card opens to full bleed · aka shared element · loved 2026-12-11 live "the whole page"; good 2026-12-09 live · demo demos/scroll-3d/r4-expand-to-full-bleed.js · ref era-residence
 - ★ r4-zoom-through-grid · Zoom through an app grid into a screen · loved 2026-12-11 live; good 2026-12-09 live · demo demos/shader-elements/r4-zoom-through-grid.js
@@ -454,7 +432,9 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 - ✓ r4-b-island-fly-in · Fly into the island house · aka fly-through · good 2026-12-09 preview · clip private (lab only) · ref bruno-simon
 
 **Not judged yet**
+- · callie · Callie · a letter that curls under your finger · candidate, not judged · live apps.apple.com/us/app/callie-food-self-care-pet/id6480029953
 - · guitar-wiz · Guitar Wiz: the tuner unfolds with the phone · candidate, not judged · live apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002
+- · shop · Shop · a save that lands in the tab · candidate, not judged · live apps.apple.com/us/app/shop-track-pay-discover/id1223471316
 
 **Rejected**
 - ✗ r4-accordion-brochure · Folded brochure opening flat · bad 2026-12-09 live · no code kept
@@ -463,9 +443,7 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 - ✗ idea-x-pixel-dissolve · Pixel dissolve (shader recipe removed) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## numbers-data
-
-Page: [../elements/numbers-data.md](../elements/numbers-data.md)
-
+[Element page](../elements/numbers-data.md)
 **Already liked**
 - ✓ r4-odometer · Odometer for numbers that mean something · aka odometer, rolling digits · good 2026-12-09 live · demo demos/kinetic-type/r4-odometer.js · ref animejs
 - ✓ flighty · Flighty: flight state you read at a glance · good 2026-12-09 preview · live flighty.com
@@ -474,12 +452,14 @@ Page: [../elements/numbers-data.md](../elements/numbers-data.md)
 - · r4-progress-goal-gradient · A bar that starts a little full · note 2026-12-09 live "I don’t get it why is this included here?" · demo demos/micro-interactions/r4-progress-goal-gradient.js · ref flighty
 - · bevel · Bevel: one score, open for detail · candidate, not judged · live apps.apple.com/us/app/bevel-ai-health-coach/id6456176249
 - · not-boring-habits · (Not Boring) Habits: no streaks, no guilt · candidate, not judged · live apps.apple.com/us/app/not-boring-habits/id1593891243
+- · outsiders · The Outsiders · trace a readiness score to its inputs · candidate, not judged · live apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800
+- · rainbow · Rainbow · a line that bends to the new range · candidate, not judged · live apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
 - · tide-guide · Tide Guide: full-screen charts you switch with a tap · candidate, not judged · live apps.apple.com/us/app/tide-guide-charts-tables/id1406371071
+- · tiimo · Tiimo · a plan you can watch shrink · candidate, not judged · live apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328
+- · waterllama · Waterllama · a drink fills the character · candidate, not judged · live apps.apple.com/us/app/water-tracker-waterllama/id1454778585
 
 ## states-empty-404-loaders
-
-Page: [../elements/states-empty-404-loaders.md](../elements/states-empty-404-loaders.md)
-
+[Element page](../elements/states-empty-404-loaders.md)
 **Already liked**
 - ✓ r4-focus-pull-load · Focus pull on a product card · good 2026-12-09 live · demo demos/shader-elements/r4-focus-pull-load.js
 - ✓ r4-island-states · Island that changes shape per state · aka dynamic island · good 2026-12-09 live · demo demos/micro-interactions/r4-island-states.js · ref family-wallet, flighty, dynamic-island
@@ -494,29 +474,53 @@ Page: [../elements/states-empty-404-loaders.md](../elements/states-empty-404-loa
 - ✗ idea-x-radar-sweep · Radar sweep (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
 ## onboarding
-
-Page: [../elements/onboarding.md](../elements/onboarding.md)
-
+[Element page](../elements/onboarding.md)
 **Already liked**
 - ✓ sunseto · Sunseto: keep today's sun for tonight (Meng To, Claude-built) · good 2026-12-09 preview · live sunset.mengto.here.now
 - ✓ why-zero · Why Zero: draw a zero to begin · aka refraction, ice shard · good 2026-12-09 preview "not only everything on this website is incredible, glass …" · live why.zero.university
 
 **Not judged yet**
+- · bears-gratitude · Bears Gratitude · the first screen is a writing prompt · candidate, not judged · live apps.apple.com/us/app/bears-gratitude/id6443609622
 - · grug · grug: a caveman voice carries the app · candidate, not judged · live apps.apple.com/us/app/grug/id6751649802
 - · retro-app · Retro: start from your camera roll · candidate, not judged · live apps.apple.com/us/app/retro-photos-with-friends/id6443709020
 
 ## paywalls
-
-Page: [../elements/paywalls.md](../elements/paywalls.md)
-
+[Element page](../elements/paywalls.md)
 **Not judged yet**
 - · alltrails-paywall · AllTrails: the paywall shows the feature working · candidate, not judged · live apps.apple.com/us/app/alltrails-hike-bike-run/id405075943
+- · raum · raum. · the price on a receipt · candidate, not judged · live apps.apple.com/us/app/raum/id6770083227
 - · strava-trial-paywall · Strava: the trial as a timeline · candidate, not judged · live apps.apple.com/us/app/strava-run-bike-walk/id426826309
 
 ## logos-brand-marks
-
-Page: [../elements/logos-brand-marks.md](../elements/logos-brand-marks.md)
-
+[Element page](../elements/logos-brand-marks.md)
 **Already liked**
 - ✓ r4-b-noise-logo-intro · Noise-dissolve logo intro · good 2026-12-09 preview · clip private (lab only)
 - ✓ reel-repos-liquid-metal-logo · Liquid metal logo (Cindy) · good 2026-12-10 preview · live instagram.com/reel/DdrK2xeJY15/ at 48s
+
+## live-activities-widgets
+[Element page](../elements/live-activities-widgets.md)
+**Not judged yet**
+- · granola · Granola · one tap into a meeting note · candidate, not judged · live apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409
+- · lumy · Lumy · the short window around sunset · candidate, not judged · live apps.apple.com/us/app/lumy/id908905093
+- · mela · Mela · the recipe stays with the timer · candidate, not judged · live apps.apple.com/us/app/mela-recipe-manager/id1548466041
+
+## camera-media
+[Element page](../elements/camera-media.md)
+**Not judged yet**
+- · darkroom · Darkroom · the image stays put while tools change · candidate, not judged · live apps.apple.com/us/app/darkroom-photo-video-editor/id953286746
+- · sky-guide · Sky Guide · point at a star and move through time · candidate, not judged · live apps.apple.com/us/app/sky-guide/id576588894
+
+## ai-chat
+[Element page](../elements/ai-chat.md)
+**Not judged yet**
+- · perplexity · Perplexity · sources before the answer · candidate, not judged · live apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334
+
+## haptics-sound
+[Element page](../elements/haptics-sound.md)
+**Not judged yet**
+- · pok-pok · Pok Pok · each toy has its own sound · candidate, not judged · live apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730
+
+## notifications
+[Element page](../elements/notifications.md)
+**Not judged yet**
+- · bereal · BeReal · a notification that opens the camera · candidate, not judged · live apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446

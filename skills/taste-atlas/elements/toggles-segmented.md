@@ -24,6 +24,18 @@ A toggle whose state reads only by colour; a pill that jumps instead of sliding;
 
 **App demo:** `n-drag-segments`, a segmented control whose thumb you can tap or drag, with a selection tick per segment ([native block](../native/INDEX.md#toggles-segmented)).
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Oversize flash | [(Not Boring) Camera](https://refero.design/apps/222) makes a single orange lightning switch fill the screen. | Give a checkbox the whole track. | Expose switch state and move the thumb on toggle. |
+| One tint | [Lungy](https://refero.design/apps/52) matches violet switches to the settings glyphs. | Set accent-color on inputs. | Share the tint with Switch tracks. |
+| Range and year | [Gentler Streak](https://refero.design/apps/128) shows a selected Year segment above the year picker. | Use radios and a select. | Bind a native segmented control and picker to the same date. |
+| Title switch | [Loóna](https://refero.design/apps/11) sets Music and Ambience as two large headings with one brighter. | Style the selected tab at heading size. | Expose selected state on both tabs. |
+| Local range | [(Not Boring) Weather](https://refero.design/apps/159) puts Day and Week immediately under the forecast. | Group two radios with the chart. | Limit range changes to that chart. |
+
+**What ordinary looks like** [BeReal.](https://refero.design/apps/174) groups native switches with a title and one explanation per row. Use this for independent preferences.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
@@ -31,4 +43,9 @@ A toggle whose state reads only by colour; a pill that jumps instead of sliding;
 - (candidate) [Notion Calendar: pull to another time zone](../references/qualities/q-control-state.md#notion-calendar-pull-to-another-time-zone): https://apps.apple.com/us/app/notion-calendar/id1607562761
 - (candidate) [Halide: manual focus with peaking and a loupe](../references/qualities/q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
 - (candidate) [Kino: one-tap colour grades by named filmmakers](../references/qualities/q-colourway.md#kino-one-tap-colour-grades-by-named-filmmakers): https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172
+- (candidate) [CARROT Weather · a setting for the forecast’s voice](../references/qualities/q-voice.md#carrot-weather--a-setting-for-the-forecasts-voice): https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574
+- (candidate) [Lumy · the short window around sunset](../references/qualities/q-ambient-glance.md#lumy--the-short-window-around-sunset): https://apps.apple.com/us/app/lumy/id908905093
+- (candidate) [The Outsiders · trace a readiness score to its inputs](../references/qualities/q-control-state.md#the-outsiders--trace-a-readiness-score-to-its-inputs): https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800
+- (candidate) [Sky Guide · point at a star and move through time](../references/qualities/q-space.md#sky-guide--point-at-a-star-and-move-through-time): https://apps.apple.com/us/app/sky-guide/id576588894
+- (candidate) [Darkroom · the image stays put while tools change](../references/qualities/q-control-state.md#darkroom--the-image-stays-put-while-tools-change): https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746
 <!-- refs:end -->

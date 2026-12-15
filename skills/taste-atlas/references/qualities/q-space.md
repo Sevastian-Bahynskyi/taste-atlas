@@ -112,6 +112,36 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 - **Build path:** [Codrops: Juan Mora Romero '26](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/) · [GSAP Observer](https://gsap.com/docs/v3/Plugins/Observer/)
 - **Built with:** Next.js 16, React 19, React Three Fiber, GSAP, Tailwind 4, Vitest ([source 1](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/), [source 2](https://www.awwwards.com/sites/juan-mora-romero))
 
+### Sky Guide · point at a star and move through time
+
+[apps.apple.com/us/app/sky-guide/id576588894](https://apps.apple.com/us/app/sky-guide/id576588894) · app · Fifth Star Labs · checked 2026-12-15
+
+Also: [A real object or scene you can visit](q-real-scene.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Raise the phone to match the star map to the sky. Point at a light to identify it. Scrub time to see where it goes later tonight.
+- **Contexts:** sky maps; field guides
+- **Not for:** A sensor-only interface with no manual way to explore.
+- **Dial:** Start with a draggable sky. Let orientation drive it on request.
+- **Technique:** Project star positions using heading and device rotation. Use one time offset for the sky and scrubber label. Keep a manual pan when sensors are off.
+- **Needs:** Star positions, observation time and orientation.
+- **Build path:** [expo-sensors](https://docs.expo.dev/versions/v58.0.0/sdk/sensors/) · [React Native Skia](https://github.com/wcandillon/react-native-skia) · [Interaction in mentalfloss.com](https://www.mentalfloss.com/science/space/sky-guide-stargazing-app)
+
+### How We Feel · find the word for a feeling
+
+[apps.apple.com/us/app/how-we-feel/id1562706384](https://apps.apple.com/us/app/how-we-feel/id1562706384) · app · The How We Feel Project (nonprofit), with Yale Center for Emotional Intelligence (Dr Marc Brackett) · checked 2026-12-15
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Choose a coloured quadrant by energy and pleasantness. Pan through the feeling words in that region to find a closer match.
+- **Contexts:** mood check-ins; visual vocabulary
+- **Not for:** Strict classification where every choice must be visible at once.
+- **Dial:** Start with four labelled choices. Open a word field for finer distinctions.
+- **Technique:** Lay out labelled words in a pannable view. Carry the chosen quadrant into the next screen. Offer a searchable list with the same selection state.
+- **Needs:** A vocabulary grouped by two meaningful dimensions.
+- **Build path:** [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated)
+
 ## Also shows this quality
 
 - [Getty: Tracing Art, a painting's life on a timeline](q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): data or archive storytelling; product history / changelog; museum, gallery or heritage

@@ -26,4 +26,8 @@ Split text with `Intl.Segmenter` or GSAP SplitText (free); animate `transform`/`
 - (candidate) [grug: a caveman voice carries the app](../references/qualities/q-voice.md#grug-a-caveman-voice-carries-the-app): https://apps.apple.com/us/app/grug/id6751649802
 - (candidate) [iA Writer: focus mode dims all but one sentence](../references/qualities/q-light-focus.md#ia-writer-focus-mode-dims-all-but-one-sentence): https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172
 - (candidate) [Crouton: one step at a time while you cook](../references/qualities/q-control-state.md#crouton-one-step-at-a-time-while-you-cook): https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987
+- (candidate) [Duolingo · a mouth that follows the words](../references/qualities/q-voice.md#duolingo--a-mouth-that-follows-the-words): https://apps.apple.com/us/app/duolingo-learn-languages/id570060128
+- (candidate) [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
+- (candidate) [Bear · file a note while writing](../references/qualities/q-type-object.md#bear--file-a-note-while-writing): https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447
+- (candidate) [raum. · the price on a receipt](../references/qualities/q-type-object.md#raum--the-price-on-a-receipt): https://apps.apple.com/us/app/raum/id6770083227
 <!-- refs:end -->

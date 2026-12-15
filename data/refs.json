@@ -781,7 +781,8 @@
   },
   "qualities": [
    "q-control-state",
-   "q-one-signature"
+   "q-one-signature",
+   "q-ambient-glance"
   ],
   "why_good": "Every card says what is happening now in the trip's language: 'Departed gate', 'Delayed 45m' with the new time next to the old, 'Gate changed' with the new gate, '22m early', the baggage belt. The status lives on the Lock Screen and Dynamic Island as a progress line, so you never open the app to know your state. Apple Design Award winner 2023.",
   "contexts": [
@@ -814,7 +815,8 @@
    "numbers-data",
    "states-empty-404-loaders",
    "forms-inputs",
-   "feedback-toasts"
+   "feedback-toasts",
+   "live-activities-widgets"
   ]
  },
  {
@@ -2403,7 +2405,8 @@
   "checked": "2026-12-14",
   "elements": [
    "buttons-controls",
-   "toggles-segmented"
+   "toggles-segmented",
+   "camera-media"
   ],
   "status": "candidate"
  },
@@ -2454,7 +2457,9 @@
   "checked": "2026-12-14",
   "elements": [
    "buttons-controls",
-   "feedback-toasts"
+   "feedback-toasts",
+   "camera-media",
+   "haptics-sound"
   ],
   "status": "candidate"
  },
@@ -2544,7 +2549,8 @@
   "assets_needed": "Real presets with names people recognise.",
   "checked": "2026-12-14",
   "elements": [
-   "toggles-segmented"
+   "toggles-segmented",
+   "camera-media"
   ],
   "status": "candidate"
  },
@@ -2713,7 +2719,8 @@
   },
   "qualities": [
    "q-art-direction",
-   "q-control-state"
+   "q-control-state",
+   "q-ambient-glance"
   ],
   "why_good": "Tides and weather as full-screen animated charts; one tap switches the condition or view, and widgets carry the same chart to the Home and Lock Screen. Apple Design Award 2026, Visuals and Graphics, cited for animated full-screen charts and clear hourly forecasts.",
   "contexts": [
@@ -2741,7 +2748,8 @@
   "assets_needed": "Real data.",
   "checked": "2026-12-14",
   "elements": [
-   "numbers-data"
+   "numbers-data",
+   "live-activities-widgets"
   ],
   "status": "candidate"
  },
@@ -2839,7 +2847,8 @@
   "checked": "2026-12-14",
   "elements": [
    "numbers-data",
-   "states-empty-404-loaders"
+   "states-empty-404-loaders",
+   "haptics-sound"
   ],
   "status": "candidate"
  },
@@ -3112,7 +3121,8 @@
   "assets_needed": "A backend that sends events.",
   "checked": "2026-12-14",
   "elements": [
-   "feedback-toasts"
+   "feedback-toasts",
+   "notifications"
   ],
   "status": "candidate"
  },
@@ -3159,7 +3169,8 @@
   "checked": "2026-12-14",
   "elements": [
    "feedback-toasts",
-   "numbers-data"
+   "numbers-data",
+   "notifications"
   ],
   "status": "candidate"
  },
@@ -3179,7 +3190,8 @@
    ]
   },
   "qualities": [
-   "q-one-signature"
+   "q-one-signature",
+   "q-ambient-glance"
   ],
   "why_good": "The app is mostly a widget: a friend's new photo appears on your home screen, and tapping the widget opens the camera to reply. Feedback arrives outside the app, where you look many times a day.",
   "contexts": [
@@ -3199,7 +3211,8 @@
   "assets_needed": "None.",
   "checked": "2026-12-14",
   "elements": [
-   "feedback-toasts"
+   "feedback-toasts",
+   "live-activities-widgets"
   ],
   "status": "candidate"
  },
@@ -3338,6 +3351,1257 @@
   "elements": [
    "type-motion",
    "lists-sections"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "duolingo",
+  "title": "Duolingo · a mouth that follows the words",
+  "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128",
+  "kind": "app",
+  "by": "Duolingo",
+  "built_with": {
+   "stack": [
+    "Rive"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://blog.duolingo.com/world-character-visemes",
+    "https://rive.app/blog/creative-technologists-duolingo-s-solution-to-the-designer-to-developer-handoff"
+   ]
+  },
+  "qualities": [
+   "q-voice",
+   "q-felt",
+   "q-one-signature"
+  ],
+  "why_good": "During a lesson, watch the mouth line up with the sounds in each word. After an answer the face, sound and Continue button react together.",
+  "contexts": [
+   "spoken lessons",
+   "character dialogue"
+  ],
+  "not_for": "Critical instructions where a face could distract from the words.",
+  "dial": "Start with a change of expression. Add timed mouth shapes for spoken lines.",
+  "technique": "Map the playback position in expo-audio to a table of mouth poses. Set a Rive input for the current pose, including after a seek. Keep the written answer visible.",
+  "build_path": [
+   {
+    "label": "Rive React Native 2 (@rive-app/react-native)",
+    "url": "https://github.com/rive-app/rive-nitro-react-native"
+   },
+   {
+    "label": "expo-audio",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/audio/"
+   },
+   {
+    "label": "Interaction in blog.duolingo.com",
+    "url": "https://blog.duolingo.com/world-character-visemes"
+   },
+   {
+    "label": "Interaction in rive.app",
+    "url": "https://rive.app/blog/duolingo-s-ai-powered-video-call-brings-lily-to-life"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=jhkvppla"
+   }
+  ],
+  "assets_needed": "Character rig, recorded speech and a timed pose track.",
+  "checked": "2026-12-15",
+  "elements": [
+   "type-motion",
+   "feedback-toasts"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "shop",
+  "title": "Shop · a save that lands in the tab",
+  "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316",
+  "kind": "app",
+  "by": "Shopify",
+  "built_with": {
+   "stack": [
+    "React Native in the published version",
+    "Reanimated"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://shopify.engineering/building-add-to-favorite-animation-shop-app",
+    "https://shopify.engineering/back-to-native"
+   ]
+  },
+  "qualities": [
+   "q-continuity"
+  ],
+  "why_good": "In the published save sequence, the product jumps up and drops behind the bar. The Favourites heart dips and bounces back in its place. The handoff shows where to find the item.",
+  "contexts": [
+   "shopping",
+   "saved items"
+  ],
+  "not_for": "A destination hidden behind a menu.",
+  "dial": "Flash the destination once. Add the travelling thumbnail when both ends are visible.",
+  "technique": "Drive an overlay and the tab icon from one Reanimated timeline. Scale the thumbnail from 0 to 1.2 to 1, pause 50 ms, then drop it. Start the heart dip as it disappears.",
+  "build_path": [
+   {
+    "label": "React Native Reanimated",
+    "url": "https://github.com/software-mansion/react-native-reanimated"
+   },
+   {
+    "label": "Published timings",
+    "url": "https://shopify.engineering/building-add-to-favorite-animation-shop-app"
+   }
+  ],
+  "assets_needed": "Product thumbnail and a measured tab position.",
+  "checked": "2026-12-15",
+  "elements": [
+   "transitions",
+   "tab-bar",
+   "buttons-controls"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "callie",
+  "title": "Callie · a letter that curls under your finger",
+  "url": "https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953",
+  "kind": "app",
+  "by": "Nabi Health",
+  "built_with": {
+   "stack": [
+    "React Native",
+    "Skia",
+    "Reanimated"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://expo.dev/blog/making-ai-feel-human-in-a-mobile-app-with-expo-reanimated-and-skia"
+   ]
+  },
+  "qualities": [
+   "q-sheet-material",
+   "q-voice"
+  ],
+  "why_good": "The pet writes a journal entry about you. Drag the corner and the paper folds back, casting a shadow. In the task list, rows simply make room as you reorder them.",
+  "contexts": [
+   "journals",
+   "personal letters"
+  ],
+  "not_for": "Fast paging through search results.",
+  "dial": "Start with a page edge and shadow. Curl the whole page only during a drag.",
+  "technique": "Render the outgoing page to a texture. Feed a pan position to a Skia RuntimeEffect for the crease and its shadow. Keep a plain next-page action. Use sortable rows for tasks.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "react-native-sortables",
+    "url": "https://github.com/MatiPl01/react-native-sortables"
+   },
+   {
+    "label": "Interaction in expo.dev",
+    "url": "https://expo.dev/blog/making-ai-feel-human-in-a-mobile-app-with-expo-reanimated-and-skia"
+   }
+  ],
+  "assets_needed": "A page texture and the page underneath.",
+  "checked": "2026-12-15",
+  "elements": [
+   "transitions",
+   "lists-sections"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "carrot-weather",
+  "title": "CARROT Weather · a setting for the forecast’s voice",
+  "url": "https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574",
+  "kind": "app",
+  "by": "Brian Mueller (Grailr LLC)",
+  "qualities": [
+   "q-voice",
+   "q-control-state"
+  ],
+  "why_good": "Choose one of five personalities in Settings. The same weather report can read like a bulletin or a joke. The forecast remains useful at the quietest setting.",
+  "contexts": [
+   "weather",
+   "personalised tools"
+  ],
+  "not_for": "Warnings or account trouble where a joke could hide the stakes.",
+  "dial": "Offer a neutral voice first. Let people choose stronger language explicitly.",
+  "technique": "Keep the weather facts separate from the lines. Use a picker for the voice level, then select copy by condition and level. Keep a neutral fallback for every condition.",
+  "build_path": [
+   {
+    "label": "Expo UI",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/ui/"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=kf623ldf"
+   }
+  ],
+  "assets_needed": "Edited variants for each condition.",
+  "checked": "2026-12-15",
+  "elements": [
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "rainbow",
+  "title": "Rainbow · a line that bends to the new range",
+  "url": "https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021",
+  "kind": "app",
+  "by": "Rainbow Studio",
+  "built_with": {
+   "stack": [
+    "React Native",
+    "Reanimated",
+    "Skia"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://github.com/rainbow-me/rainbow"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-felt"
+  ],
+  "why_good": "Change the range on a token chart and the old line bends into the new one. Hold to scrub a point along the curve and feel the selection move.",
+  "contexts": [
+   "time series",
+   "price history"
+  ],
+  "not_for": "Series with different meanings or units.",
+  "dial": "Keep the readout tied to the finger. Add the morph for a change of range.",
+  "technique": "Resample both lines to the same point count. Interpolate the Skia paths with Reanimated. Map x to the nearest real sample for the readout and tick only on a change of sample.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "React Native Gesture Handler",
+    "url": "https://github.com/software-mansion/react-native-gesture-handler"
+   },
+   {
+    "label": "Original chart demo (archived)",
+    "url": "https://github.com/rainbow-me/react-native-animated-charts"
+   }
+  ],
+  "assets_needed": "Two ranges of dated observations.",
+  "checked": "2026-12-15",
+  "elements": [
+   "numbers-data",
+   "haptics-sound"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "mela",
+  "title": "Mela · the recipe stays with the timer",
+  "url": "https://apps.apple.com/us/app/mela-recipe-manager/id1548466041",
+  "kind": "app",
+  "by": "Silvio Rizzi",
+  "qualities": [
+   "q-ambient-glance",
+   "q-control-state",
+   "q-continuity"
+  ],
+  "why_good": "Swipe from a recipe blog into the reader. Cook mode enlarges the steps. On the Lock Screen, a large countdown sits above the recipe name, so you know which dish to check.",
+  "contexts": [
+   "kitchen timers",
+   "parallel tasks"
+  ],
+  "not_for": "A timer whose name would expose private information on the Lock Screen.",
+  "dial": "Show a named countdown first. Carry it onto the Lock Screen when hands are busy.",
+  "technique": "Page between the article and the parsed recipe. In a development build, pass the end date and dish name to a Live Activity. Let the system count down.",
+  "build_path": [
+   {
+    "label": "react-native-pager-view",
+    "url": "https://github.com/callstack/react-native-pager-view"
+   },
+   {
+    "label": "expo-widgets",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/widgets/"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/design/awards/2025/"
+   },
+   {
+    "label": "Screen reference",
+    "url": "https://refero.design/apps/261"
+   }
+  ],
+  "assets_needed": "Recipe title, steps and end date.",
+  "checked": "2026-12-15",
+  "elements": [
+   "live-activities-widgets",
+   "type-motion",
+   "transitions"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "lumy",
+  "title": "Lumy · the short window around sunset",
+  "url": "https://apps.apple.com/us/app/lumy/id908905093",
+  "kind": "app",
+  "by": "Raja Vijayaraman",
+  "qualities": [
+   "q-ambient-glance",
+   "q-light-focus"
+  ],
+  "why_good": "Switch to Photography to plan for light. The sunset Live Activity preview pairs time remaining with the start, end and time zone. You can see how little time you will have.",
+  "contexts": [
+   "photography",
+   "event windows"
+  ],
+  "not_for": "Predictions that cannot support minute precision.",
+  "dial": "Lead with the start time. Show the end as well when the window is short.",
+  "technique": "Select the layout by mode. Give the app and widget the same two dates and zone. Format a compact countdown and an expanded interval from those values in a development build.",
+  "build_path": [
+   {
+    "label": "Expo UI",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/ui/"
+   },
+   {
+    "label": "expo-widgets",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/widgets/"
+   },
+   {
+    "label": "Screen reference",
+    "url": "https://refero.design/apps/197"
+   }
+  ],
+  "assets_needed": "Two event times and a time zone.",
+  "checked": "2026-12-15",
+  "elements": [
+   "live-activities-widgets",
+   "toggles-segmented",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sunlitt",
+  "title": "Sunlitt · a time picker set in the sky",
+  "url": "https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457",
+  "kind": "app",
+  "by": "Flipping Hues and Nicolas Mariniello",
+  "qualities": [
+   "q-light-focus",
+   "q-ambient-glance",
+   "q-real-scene"
+  ],
+  "why_good": "Set an alarm by dragging a puck between rise and set. The sky changes colour beneath a precise time label. The widget names the location and counts down to golden hour.",
+  "contexts": [
+   "sun alarms",
+   "outdoor planning"
+  ],
+  "not_for": "A clock that has to work with no sunrise or sunset unless you provide another way to set it.",
+  "dial": "Start with the time and two named endpoints. Add the sky when it helps locate the hour.",
+  "technique": "Map a pan to minutes between the two events. Interpolate the sky from the same value. Offer step actions and a numeric picker. Send the next event and location to a widget in a development build.",
+  "build_path": [
+   {
+    "label": "React Native Gesture Handler",
+    "url": "https://github.com/software-mansion/react-native-gesture-handler"
+   },
+   {
+    "label": "expo-linear-gradient",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/linear-gradient/"
+   },
+   {
+    "label": "expo-widgets",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/widgets/"
+   },
+   {
+    "label": "Screen reference",
+    "url": "https://refero.design/apps/113"
+   }
+  ],
+  "assets_needed": "Local sun times and a sky palette.",
+  "checked": "2026-12-15",
+  "elements": [
+   "forms-inputs",
+   "backgrounds",
+   "live-activities-widgets"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "slopes",
+  "title": "Slopes · one press to start in gloves",
+  "url": "https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983",
+  "kind": "app",
+  "by": "Breakpoint Studio and Curtis Herbert",
+  "qualities": [
+   "q-control-state",
+   "q-ambient-glance"
+  ],
+  "why_good": "Start recording on the phone or watch with one press. The watch then locks against gloved taps and snow. It takes less care to keep a run going than to stop it.",
+  "contexts": [
+   "ski tracking",
+   "outdoor recording"
+  ],
+  "not_for": "Controls people must stop instantly.",
+  "dial": "Give Record one large target. Add a visible lock for use in gloves.",
+  "technique": "Use explicit idle, recording and locked states. While locked, leave an accessible unlock action. Give the watch its own native target and share the recording state.",
+  "build_path": [
+   {
+    "label": "Pressable",
+    "url": "https://reactnative.dev/docs/pressable"
+   },
+   {
+    "label": "@bacons/apple-targets",
+    "url": "https://github.com/EvanBacon/expo-apple-targets"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=wq48r7mj"
+   }
+  ],
+  "assets_needed": "A recording state and elapsed time.",
+  "checked": "2026-12-15",
+  "elements": [
+   "buttons-controls",
+   "live-activities-widgets"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "any-distance",
+  "title": "Any Distance · turn a run into a share card",
+  "url": "https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932",
+  "kind": "app",
+  "by": "Luke Beard (design) and Daniel Kuntz (engineering)",
+  "built_with": {
+   "stack": [
+    "Metal",
+    "SceneKit",
+    "ARKit",
+    "MapKit"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://developer.apple.com/news/?id=uiiopcl8"
+   ]
+  },
+  "qualities": [
+   "q-art-direction",
+   "q-real-scene"
+  ],
+  "why_good": "The route rises from the activity detail as a line you can spin. Pick an angle and the line becomes the image on the card you share.",
+  "contexts": [
+   "workout summaries",
+   "trip cards"
+  ],
+  "not_for": "Sharing exact locations without a privacy check.",
+  "dial": "Draw the route flat first. Let a drag turn it before export.",
+  "technique": "Project route points onto a Skia path. Rotate from a pan value and capture the chosen frame with its stats. Let people hide the start and end before sharing.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "React Native Gesture Handler",
+    "url": "https://github.com/software-mansion/react-native-gesture-handler"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=uiiopcl8"
+   }
+  ],
+  "assets_needed": "A route cleared for sharing and its distance.",
+  "checked": "2026-12-15",
+  "elements": [
+   "cards-galleries",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "copilot-money",
+  "title": "Copilot Money · spending as an inbox",
+  "url": "https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651",
+  "kind": "app",
+  "by": "Copilot Money, Inc.",
+  "built_with": {
+   "stack": [
+    "UIKit",
+    "Swift Charts"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://developer.apple.com/articles/copilot-money"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-one-signature"
+  ],
+  "why_good": "Only unreviewed transactions need attention today. Mark one reviewed and the queue shrinks. Open Cash Flow to compare income and spending over longer periods.",
+  "contexts": [
+   "transaction review",
+   "approval queues"
+  ],
+  "not_for": "A permanent record where disappearing rows might suggest deletion.",
+  "dial": "Show the remaining count first. Let each reviewed row make room for the next.",
+  "technique": "Filter the list by review state. Keep the ledger intact. Derive the remaining count from that same list and restore a row if its update fails. Share one date cursor across the charts.",
+  "build_path": [
+   {
+    "label": "FlashList v2",
+    "url": "https://github.com/Shopify/flash-list"
+   },
+   {
+    "label": "Victory Native XL",
+    "url": "https://github.com/FormidableLabs/victory-native-xl"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/articles/copilot-money"
+   }
+  ],
+  "assets_needed": "Transactions with dates, amounts and review state.",
+  "checked": "2026-12-15",
+  "elements": [
+   "lists-sections",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "tiimo",
+  "title": "Tiimo · a plan you can watch shrink",
+  "url": "https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328",
+  "kind": "app",
+  "by": "tiimo ApS (Denmark)",
+  "qualities": [
+   "q-ambient-glance",
+   "q-control-state"
+  ],
+  "why_good": "Put a jumble of tasks into the planner and it groups them into a schedule. Start a focus block and the remaining time becomes a shrinking shape in the app and widget.",
+  "contexts": [
+   "focus timers",
+   "daily plans"
+  ],
+  "not_for": "A hard deadline where the exact second matters.",
+  "dial": "Show one block and time remaining. Add a proposed schedule for several tasks.",
+  "technique": "Validate the proposed tasks before inserting them. Derive the arc from the block’s start and end dates. Give the widget those same dates in a development build.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "expo-widgets",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/widgets/"
+   }
+  ],
+  "assets_needed": "A task title and a start and end time.",
+  "checked": "2026-12-15",
+  "elements": [
+   "numbers-data",
+   "live-activities-widgets",
+   "ai-chat"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "outsiders",
+  "title": "The Outsiders · trace a readiness score to its inputs",
+  "url": "https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800",
+  "kind": "app",
+  "by": "Gentler Stories (makers of Gentler Streak)",
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "Today leads with one score. Open a factor such as sleep, scrub its chart and change the range from seven days to four weeks or six months.",
+  "contexts": [
+   "health trends",
+   "composite scores"
+  ],
+  "not_for": "An opaque score with no underlying observations to show.",
+  "dial": "Name the factors beside the score. Let each open a chart when there is enough history.",
+  "technique": "Key each series by factor. Use a segmented range control and nearest-date selection. Keep the unit beside the value and leave a gap for missing days.",
+  "build_path": [
+   {
+    "label": "Victory Native XL",
+    "url": "https://github.com/FormidableLabs/victory-native-xl"
+   },
+   {
+    "label": "Expo UI",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/ui/"
+   }
+  ],
+  "assets_needed": "Dated observations and units for every factor.",
+  "checked": "2026-12-15",
+  "elements": [
+   "numbers-data",
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "bereal",
+  "title": "BeReal · a notification that opens the camera",
+  "url": "https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446",
+  "kind": "app",
+  "by": "BeReal",
+  "qualities": [
+   "q-one-signature"
+  ],
+  "why_good": "The daily alert starts a two-minute window. Open it and the countdown runs while you take front and rear photos. The alert and the capture are one task.",
+  "contexts": [
+   "shared photo prompts",
+   "timed group activities"
+  ],
+  "not_for": "Anything that penalises a missed notification.",
+  "dial": "Open on capture. Add a deadline only for a genuinely shared window.",
+  "technique": "Validate the event and end time on open. Derive the countdown from that deadline. Offer sequential captures when simultaneous cameras are unavailable. Use a development build for VisionCamera.",
+  "build_path": [
+   {
+    "label": "VisionCamera",
+    "url": "https://github.com/margelo/react-native-vision-camera"
+   },
+   {
+    "label": "expo-camera",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/camera/"
+   }
+  ],
+  "assets_needed": "An event deadline and camera permission.",
+  "checked": "2026-12-15",
+  "elements": [
+   "notifications",
+   "camera-media"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "headspace",
+  "title": "Headspace · a short list for this hour",
+  "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008",
+  "kind": "app",
+  "by": "Headspace",
+  "qualities": [
+   "q-art-direction",
+   "q-voice"
+  ],
+  "why_good": "Open Today to find a few sessions for this part of the day. A single tap starts one. The choice is small enough to make while you are still waking up.",
+  "contexts": [
+   "daily routines",
+   "session libraries"
+  ],
+  "not_for": "A library people open to find a particular title.",
+  "dial": "Start with a named morning section. Change the selection with the hour.",
+  "technique": "Group sessions by local time and present one short list. Recheck the time on foregrounding. Keep the full library reachable and preserve a session in progress.",
+  "build_path": [
+   {
+    "label": "FlashList v2",
+    "url": "https://github.com/Shopify/flash-list"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=fkfnhq8u"
+   }
+  ],
+  "assets_needed": "Sessions tagged by time of day.",
+  "checked": "2026-12-15",
+  "elements": [
+   "lists-sections",
+   "tab-bar"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "calm",
+  "title": "Calm · a scene you can listen to",
+  "url": "https://apps.apple.com/us/app/calm/id571800810",
+  "kind": "app",
+  "by": "Calm.com",
+  "qualities": [
+   "q-real-scene",
+   "q-art-direction"
+  ],
+  "why_good": "Choose a lake, rain or mountains. A looping scene fills the space behind the controls and its soundscape continues the same setting.",
+  "contexts": [
+   "ambient listening",
+   "rest screens"
+  ],
+  "not_for": "A dense reader or a background unrelated to the content.",
+  "dial": "Start with a still. Offer motion and sound separately.",
+  "technique": "Loop a muted video behind the controls. Fade in a separate ambient track on request. Pause the video offscreen and use the still for Reduce Motion.",
+  "build_path": [
+   {
+    "label": "expo-video",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/video/"
+   },
+   {
+    "label": "expo-audio",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/audio/"
+   }
+  ],
+  "assets_needed": "A seamless clip, poster frame and matching audio.",
+  "checked": "2026-12-15",
+  "elements": [
+   "backgrounds",
+   "haptics-sound"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "perplexity",
+  "title": "Perplexity · sources before the answer",
+  "url": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334",
+  "kind": "app",
+  "by": "Perplexity AI",
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "The answer opens with source cards. Follow a numbered citation in the text back to its source without losing your place in the answer.",
+  "contexts": [
+   "research answers",
+   "document search"
+  ],
+  "not_for": "Generated text with no traceable sources.",
+  "dial": "Start with tappable citations. Put the sources first when people compare them.",
+  "technique": "Key source cards and inline citations by the same ID. Keep the strip fixed in the layout while text arrives. Validate the destination before opening a source sheet.",
+  "build_path": [
+   {
+    "label": "FlashList v2",
+    "url": "https://github.com/Shopify/flash-list"
+   },
+   {
+    "label": "Expo Router formSheet",
+    "url": "https://docs.expo.dev/router/advanced/modals/"
+   },
+   {
+    "label": "Interaction in nngroup.com",
+    "url": "https://www.nngroup.com/articles/perplexity-henry-modisett/"
+   }
+  ],
+  "assets_needed": "Verified source titles, URLs and citation IDs.",
+  "checked": "2026-12-15",
+  "elements": [
+   "ai-chat",
+   "cards-galleries"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "granola",
+  "title": "Granola · one tap into a meeting note",
+  "url": "https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409",
+  "kind": "app",
+  "by": "Granola",
+  "qualities": [
+   "q-ambient-glance",
+   "q-control-state"
+  ],
+  "why_good": "Start and stop notes from the Lock Screen. After the meeting, open the note to find decisions and actions. The useful object is the note itself.",
+  "contexts": [
+   "meeting notes",
+   "hands-busy capture"
+  ],
+  "not_for": "Recording without consent or a clearly visible recording state.",
+  "dial": "Start with a shortcut to a note. Expose a recording control only when its state is reliable.",
+  "technique": "Use a native control target and App Intent in a development build. Check permissions before starting audio. Reflect the actual recorder state and keep Stop reachable.",
+  "build_path": [
+   {
+    "label": "@bacons/apple-targets",
+    "url": "https://github.com/EvanBacon/expo-apple-targets"
+   },
+   {
+    "label": "expo-audio",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/audio/"
+   },
+   {
+    "label": "Interaction in granola.ai",
+    "url": "https://www.granola.ai/updates/introducing-notes-on-phone-calls"
+   }
+  ],
+  "assets_needed": "Recording permission and a shared session state.",
+  "checked": "2026-12-15",
+  "elements": [
+   "live-activities-widgets",
+   "ai-chat"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sky-guide",
+  "title": "Sky Guide · point at a star and move through time",
+  "url": "https://apps.apple.com/us/app/sky-guide/id576588894",
+  "kind": "app",
+  "by": "Fifth Star Labs",
+  "qualities": [
+   "q-space",
+   "q-real-scene"
+  ],
+  "why_good": "Raise the phone to match the star map to the sky. Point at a light to identify it. Scrub time to see where it goes later tonight.",
+  "contexts": [
+   "sky maps",
+   "field guides"
+  ],
+  "not_for": "A sensor-only interface with no manual way to explore.",
+  "dial": "Start with a draggable sky. Let orientation drive it on request.",
+  "technique": "Project star positions using heading and device rotation. Use one time offset for the sky and scrubber label. Keep a manual pan when sensors are off.",
+  "build_path": [
+   {
+    "label": "expo-sensors",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/sensors/"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "Interaction in mentalfloss.com",
+    "url": "https://www.mentalfloss.com/science/space/sky-guide-stargazing-app"
+   }
+  ],
+  "assets_needed": "Star positions, observation time and orientation.",
+  "checked": "2026-12-15",
+  "elements": [
+   "camera-media",
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "bears-gratitude",
+  "title": "Bears Gratitude · the first screen is a writing prompt",
+  "url": "https://apps.apple.com/us/app/bears-gratitude/id6443609622",
+  "kind": "app",
+  "by": "Isuru Wanasinghe (code) and Nayomi Hettiarachchi (illustration)",
+  "qualities": [
+   "q-art-direction",
+   "q-voice"
+  ],
+  "why_good": "Open the app and start writing without creating an account. Tap either side of the illustrated prompt deck until a question feels right.",
+  "contexts": [
+   "journals",
+   "reflection prompts"
+  ],
+  "not_for": "A large searchable collection of questions.",
+  "dial": "Show one illustrated prompt first. Let people turn the deck at their own pace.",
+  "technique": "Keep prompts in a stack. Animate just the outgoing card and expose Previous and Next actions. Save the first entry locally before offering sync.",
+  "build_path": [
+   {
+    "label": "React Native Reanimated",
+    "url": "https://github.com/software-mansion/react-native-reanimated"
+   },
+   {
+    "label": "Pressable",
+    "url": "https://reactnative.dev/docs/pressable"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=i74v3f4r"
+   }
+  ],
+  "assets_needed": "Original illustrations paired with edited prompts.",
+  "checked": "2026-12-15",
+  "elements": [
+   "onboarding",
+   "cards-galleries"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "rooms",
+  "title": "Rooms · a tiny world inside native tabs",
+  "url": "https://apps.apple.com/us/app/rooms/id6443548715",
+  "kind": "app",
+  "by": "Things, Inc.",
+  "built_with": {
+   "stack": [
+    "Unity",
+    "Lua scripting"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://developer.apple.com/news/?id=sqd5xv4n"
+   ]
+  },
+  "qualities": [
+   "q-real-scene",
+   "q-felt"
+  ],
+  "why_good": "Explore a full-screen voxel room. The tabs and editor sliders stay familiar while the room itself changes. You can spend your attention on the build.",
+  "contexts": [
+   "scene editors",
+   "model viewers"
+  ],
+  "not_for": "A flat list where 3D adds no information.",
+  "dial": "Start with a single scene. Add the editing controls around it.",
+  "technique": "Embed a 3D view inside native navigation. Keep tabs and sliders outside the render surface. Suspend the scene when its tab loses focus.",
+  "build_path": [
+   {
+    "label": "expo-gl",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/gl-view/"
+   },
+   {
+    "label": "Expo UI",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/ui/"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/news/?id=sqd5xv4n"
+   }
+  ],
+  "assets_needed": "A model, materials and camera limits.",
+  "checked": "2026-12-15",
+  "elements": [
+   "tab-bar",
+   "backgrounds"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "how-we-feel",
+  "title": "How We Feel · find the word for a feeling",
+  "url": "https://apps.apple.com/us/app/how-we-feel/id1562706384",
+  "kind": "app",
+  "by": "The How We Feel Project (nonprofit), with Yale Center for Emotional Intelligence (Dr Marc Brackett)",
+  "qualities": [
+   "q-space",
+   "q-control-state"
+  ],
+  "why_good": "Choose a coloured quadrant by energy and pleasantness. Pan through the feeling words in that region to find a closer match.",
+  "contexts": [
+   "mood check-ins",
+   "visual vocabulary"
+  ],
+  "not_for": "Strict classification where every choice must be visible at once.",
+  "dial": "Start with four labelled choices. Open a word field for finer distinctions.",
+  "technique": "Lay out labelled words in a pannable view. Carry the chosen quadrant into the next screen. Offer a searchable list with the same selection state.",
+  "build_path": [
+   {
+    "label": "React Native Gesture Handler",
+    "url": "https://github.com/software-mansion/react-native-gesture-handler"
+   },
+   {
+    "label": "React Native Reanimated",
+    "url": "https://github.com/software-mansion/react-native-reanimated"
+   }
+  ],
+  "assets_needed": "A vocabulary grouped by two meaningful dimensions.",
+  "checked": "2026-12-15",
+  "elements": [
+   "forms-inputs",
+   "buttons-controls"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "darkroom",
+  "title": "Darkroom · the image stays put while tools change",
+  "url": "https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746",
+  "kind": "app",
+  "by": "Bergen Co.",
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "Pick a tool from the strip below the photo. A precise slider takes its place under the same large preview, so a change in the image is easy to spot.",
+  "contexts": [
+   "photo editing",
+   "live previews"
+  ],
+  "not_for": "Tools that need several parameters visible together.",
+  "dial": "Show one slider below the image. Add a tick at its neutral value.",
+  "technique": "Keep one mounted image preview. Select a parameter from a horizontal strip and bind the slider to it. Preview colour changes with a Skia matrix and tick on crossing zero.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/haptics/"
+   }
+  ],
+  "assets_needed": "An editable photo and each tool’s neutral value.",
+  "checked": "2026-12-15",
+  "elements": [
+   "camera-media",
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "bear",
+  "title": "Bear · file a note while writing",
+  "url": "https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447",
+  "kind": "app",
+  "by": "Shiny Frog (Italy)",
+  "qualities": [
+   "q-type-object",
+   "q-control-state"
+  ],
+  "why_good": "Type #tag/subtag in the editor and the sidebar gains a nested tag. The words in the note also tell you where to find it later.",
+  "contexts": [
+   "notes",
+   "inline tagging"
+  ],
+  "not_for": "Documents where the same syntax has another meaning.",
+  "dial": "Recognise a single tag first. Add nesting when the sidebar supports it.",
+  "technique": "Parse tag tokens after edits. Derive a sidebar tree from the index. Style tokens without changing the editable string or moving the caret.",
+  "build_path": [
+   {
+    "label": "TextInput",
+    "url": "https://reactnative.dev/docs/textinput"
+   },
+   {
+    "label": "Text",
+    "url": "https://reactnative.dev/docs/text"
+   }
+  ],
+  "assets_needed": "A tag grammar and a searchable note index.",
+  "checked": "2026-12-15",
+  "elements": [
+   "forms-inputs",
+   "type-motion"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "craft",
+  "title": "Craft · open a page from inside its parent",
+  "url": "https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127",
+  "kind": "app",
+  "by": "Craft Docs (Luki Labs)",
+  "qualities": [
+   "q-continuity"
+  ],
+  "why_good": "A child page sits in the document as a card. Tap it and the sheet grows out of that card. The parent stays visible behind it.",
+  "contexts": [
+   "nested documents",
+   "related records"
+  ],
+  "not_for": "A long chain of nested sheets.",
+  "dial": "Show the parent behind a sheet. Zoom from the card when its bounds are available.",
+  "technique": "Measure the card on press and interpolate the sheet from that frame. Fall back to a plain presentation when the card scrolls away or motion is reduced.",
+  "build_path": [
+   {
+    "label": "Measure the card",
+    "url": "https://docs.swmansion.com/react-native-reanimated/docs/advanced/measure/"
+   },
+   {
+    "label": "Expo Router formSheet",
+    "url": "https://docs.expo.dev/router/advanced/modals/"
+   },
+   {
+    "label": "Interaction in benji.org",
+    "url": "https://benji.org/family-values"
+   }
+  ],
+  "assets_needed": "A stable child ID and the card frame.",
+  "checked": "2026-12-15",
+  "elements": [
+   "cards-galleries",
+   "sheets-modals",
+   "transitions"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "transit",
+  "title": "Transit · read the next departure by row",
+  "url": "https://apps.apple.com/us/app/transit-subway-bus-times/id498151501",
+  "kind": "app",
+  "by": "Transit (Montreal)",
+  "qualities": [
+   "q-control-state",
+   "q-colourway"
+  ],
+  "why_good": "Nearby lines appear in their own colours with large departure countdowns. The display distinguishes a live estimate from a scheduled time.",
+  "contexts": [
+   "departures",
+   "nearby services"
+  ],
+  "not_for": "A feed that cannot tell a live estimate from a timetable.",
+  "dial": "Lead with the next departure. Add line colour when riders already know it.",
+  "technique": "Render one row per line with a name and tabular digits. Use a shared clock for the countdowns. Label live and scheduled times in words and stop presenting stale values as live.",
+  "build_path": [
+   {
+    "label": "FlashList v2",
+    "url": "https://github.com/Shopify/flash-list"
+   },
+   {
+    "label": "Tabular figures",
+    "url": "https://reactnative.dev/docs/text-style-props#fontvariant"
+   }
+  ],
+  "assets_needed": "Line names, route colours, times and freshness data.",
+  "checked": "2026-12-15",
+  "elements": [
+   "lists-sections",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "waterllama",
+  "title": "Waterllama · a drink fills the character",
+  "url": "https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585",
+  "kind": "app",
+  "by": "Llama Luna Apps (Vitalii Mogylevets)",
+  "qualities": [
+   "q-colourway",
+   "q-felt"
+  ],
+  "why_good": "Log a drink and the waterline rises inside the chosen character. The surface wobbles, then the new level shows progress for the day.",
+  "contexts": [
+   "hydration logs",
+   "daily goals"
+  ],
+  "not_for": "Precision readings that would be hard to estimate from a silhouette.",
+  "dial": "Fill a still silhouette first. Add a short ripple on a new entry.",
+  "technique": "Clip a Skia fill to the character. Drive the level from logged amount divided by the goal and settle the wave after each add. Show the amount in text too.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://github.com/wcandillon/react-native-skia"
+   },
+   {
+    "label": "React Native Reanimated",
+    "url": "https://github.com/software-mansion/react-native-reanimated"
+   }
+  ],
+  "assets_needed": "A silhouette and logged amounts in a common unit.",
+  "checked": "2026-12-15",
+  "elements": [
+   "numbers-data",
+   "feedback-toasts"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "pok-pok",
+  "title": "Pok Pok · each toy has its own sound",
+  "url": "https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730",
+  "kind": "app",
+  "by": "Pok Pok",
+  "qualities": [
+   "q-felt",
+   "q-pointer-purpose"
+  ],
+  "why_good": "Touch a toy and its movement, sound and light impact agree. The response tells you what your hand did to that particular object.",
+  "contexts": [
+   "play surfaces",
+   "interactive illustration"
+  ],
+  "not_for": "Frequent controls in quiet settings.",
+  "dial": "Make the visual response stand alone. Add a soft impact and optional sound.",
+  "technique": "Send one touch event to a toy’s animation, a preloaded sample and a haptic. Keep sound muted until enabled and give each toy a named action.",
+  "build_path": [
+   {
+    "label": "Rive React Native 2 (@rive-app/react-native)",
+    "url": "https://github.com/rive-app/rive-nitro-react-native"
+   },
+   {
+    "label": "expo-audio",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/audio/"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/haptics/"
+   },
+   {
+    "label": "Interaction in developer.apple.com",
+    "url": "https://developer.apple.com/design/awards/2021/"
+   }
+  ],
+  "assets_needed": "Original toy animation and a matching sample for each action.",
+  "checked": "2026-12-15",
+  "elements": [
+   "haptics-sound",
+   "buttons-controls"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "loona",
+  "title": "Loóna · one dial for both ends of sleep",
+  "url": "https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901",
+  "kind": "app",
+  "by": "Loona Inc",
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "The moon handle sets bedtime and the sun sets wake time. A purple arc crosses midnight. The duration stays inside the clock between the two times.",
+  "contexts": [
+   "sleep schedules",
+   "overnight intervals"
+  ],
+  "not_for": "An interval that can span multiple days.",
+  "dial": "Show both times and the duration. Add the arc to make their relationship visible.",
+  "technique": "Map the two handles to minutes. Resolve the overnight interval before drawing the arc. Keep an accessible time picker for each endpoint and announce the duration.",
+  "build_path": [
+   {
+    "label": "React Native Gesture Handler",
+    "url": "https://github.com/software-mansion/react-native-gesture-handler"
+   },
+   {
+    "label": "react-native-svg",
+    "url": "https://github.com/software-mansion/react-native-svg"
+   },
+   {
+    "label": "Expo UI",
+    "url": "https://docs.expo.dev/versions/v58.0.0/sdk/ui/"
+   },
+   {
+    "label": "Screen reference",
+    "url": "https://refero.design/apps/11"
+   }
+  ],
+  "assets_needed": "Start and end times with their day boundaries.",
+  "checked": "2026-12-15",
+  "elements": [
+   "forms-inputs",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "raum",
+  "title": "raum. · the price on a receipt",
+  "url": "https://apps.apple.com/us/app/raum/id6770083227",
+  "kind": "app",
+  "qualities": [
+   "q-type-object",
+   "q-art-direction",
+   "q-one-signature"
+  ],
+  "why_good": "A tilted paper receipt itemises the features of raum+. The orange purchase button repeats the full price. The line below says it is a one-time purchase with no subscription.",
+  "contexts": [
+   "one-time unlocks",
+   "travel products"
+  ],
+  "not_for": "A renewal or trial whose terms would be crowded into the margin.",
+  "dial": "Start with an itemised total. Add the paper tilt only when every line still fits.",
+  "technique": "Set the rows in a monospaced face. Read the localised amount once from the store product and reuse it for the receipt and button. Straighten the paper at large text sizes.",
+  "build_path": [
+   {
+    "label": "Text",
+    "url": "https://reactnative.dev/docs/text"
+   },
+   {
+    "label": "Tabular figures",
+    "url": "https://reactnative.dev/docs/text-style-props#fontvariant"
+   },
+   {
+    "label": "Screen reference",
+    "url": "https://refero.design/apps/301"
+   }
+  ],
+  "assets_needed": "Localised store price and a short list of included features.",
+  "elements": [
+   "paywalls",
+   "type-motion"
   ],
   "status": "candidate"
  }

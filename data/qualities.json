@@ -172,5 +172,16 @@
    "a character or tone you would recognise without the logo"
   ],
   "fails_when": "jokes in serious moments, exclamation marks everywhere, or 'Oops! Something went wrong'."
+ },
+ {
+  "id": "q-ambient-glance",
+  "name": "One answer without opening the app",
+  "one_line": "A widget, Live Activity or watch face shows what matters now, where you already look.",
+  "signals": [
+   "a timer names the dish, a gate change names the flight",
+   "the information changes with the stage of a trip or task",
+   "a tap goes straight to the matching item or action"
+  ],
+  "fails_when": "a miniature dashboard needs decoding, a stale time looks current, or a private detail appears on a locked phone."
  }
 ]
