@@ -279,7 +279,7 @@ export default function Order(): ReactElement {
                         accessibilityRole="button"
                         onPress={j ? save : () => edit(-1)}
                         disabled={j === 1 && !draft.trim()}
-                        style={{ minHeight: 44, justifyContent: "center" }}
+                        style={{ minWidth: 44, minHeight: 44, justifyContent: "center" }}
                       >
                         <Text style={{ fontSize: 17, fontWeight: "600", color: j && !draft.trim() ? "#647388" : blue }}>
                           {n}

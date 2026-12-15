@@ -213,7 +213,7 @@ export default function Windup(): ReactElement {
         >
           {done ? "Walk 18 of 60" : holding ? "Keep holding" : "Hold the sun to finish"}
         </Text>
-        <Pressable accessibilityRole="button" onPress={toggle} style={{ minHeight: 50, justifyContent: "center" }}>
+        <Pressable accessibilityRole="button" onPress={toggle} style={{ minWidth: 50, minHeight: 50, justifyContent: "center" }}>
           <Text style={{ fontSize: 16, textAlign: "center", color: "#dfcdc4", textDecorationLine: "underline" }}>
             {done ? "Undo" : "Mark complete"}
           </Text>
