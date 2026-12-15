@@ -2,7 +2,7 @@
 
 # Native library index
 
-24 React Native demos: 0 loved, 24 good, 0 not judged, 0 rejected. How to run and port them: [README.md](README.md).
+29 React Native demos: 0 loved, 24 good, 5 not judged, 0 rejected. How to run and port them: [README.md](README.md).
 
 **Find:** `grep -i "<word>" INDEX.md`, or `node scripts/find.mjs --app <element or words>` from the skill. Open one demo file when you build that thing.
 **Line:** mark id · name · what you see and feel · when it fits · packages · file.
@@ -12,6 +12,7 @@
 
 Page: [../elements/tab-bar.md](../elements/tab-bar.md)
 
+- · n-pending-flight · Follow a pending payment · The pending mark lifts off the payment, arcs into Activity and stays on the tab until you open the matching entry. · when: an operation that finishes after you leave the screen · react-native-reanimated, react-native-svg, expo-haptics, react-native-worklets · idea: Family · https://benji.org/family-values · [demos/tab-bar/n-pending-flight.tsx](demos/tab-bar/n-pending-flight.tsx)
 - ✓ n-tab-shrink · Floating tab bar that shrinks while you read · Scroll down and the bar folds into a small pill with just the current tab; scroll up or tap it and it opens again, the selected capsule sliding between tabs with a tick · when: reading-heavy apps with a custom, branded bar; otherwise use NativeTabs, which minimises on iOS 26+ · react-native-reanimated, expo-symbols, expo-haptics · idea: Arshan Adili's tab reel (0:04 shrinks on scroll, 0:05 floating pill); iOS 26 tab bar minimise · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/tab-bar/n-tab-shrink.tsx](demos/tab-bar/n-tab-shrink.tsx)
 
 ## headers-search
@@ -44,6 +45,7 @@ Page: [../elements/forms-inputs.md](../elements/forms-inputs.md)
 Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 
 - ✓ n-drag-reorder · Hold, lift and drag to reorder · Hold a row and it lifts off the page with a firm tick; as you drag, the other rows slide apart to show where it will land and tick at each slot; release and it drops into the gap · when: short lists whose order means something: a route's stops, a playlist, priorities, a packing list · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: Apple Reminders and Music up-next; William Candillon's reorderable list · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/lists-sections/n-drag-reorder.tsx](demos/lists-sections/n-drag-reorder.tsx)
+- · n-drop-task · Drop a task into the day · Pull the plus into the running order. A gap follows your hand, then becomes an editor at the exact drop point. · when: creating in a sequence where position matters · react-native-gesture-handler, react-native-reanimated, react-native-worklets, react-native-svg, expo-haptics · idea: Things Magic Plus · https://culturedcode.com/things/support/articles/2803582/ · [demos/lists-sections/n-drop-task.tsx](demos/lists-sections/n-drop-task.tsx)
 - ✓ n-pull-sunrise · Pull to refresh that raises a sun · Pull down and a sun rises over a thin horizon as its arc fills; at the line a tick and "Release to update", let go and the rays turn while the hours below change · when: a list that people refresh by habit, where a branded indicator earns its place: weather, transit, a feed · react-native-reanimated, react-native-svg, expo-haptics · idea: Arshan Adili's lists reel; CARROT Weather · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/lists-sections/n-pull-sunrise.tsx](demos/lists-sections/n-pull-sunrise.tsx)
 - ✓ n-swipe-actions · Swipe to archive with a commit point and undo · The action grows out of the edge as you drag; past the line it fills the row with a firm tick, release and the row slides away while the list closes the gap · when: inboxes, tasks and feeds where one action is done to many rows (archive, done, pin) · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: Apple Mail; Superhuman · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/lists-sections/n-swipe-actions.tsx](demos/lists-sections/n-swipe-actions.tsx)
 
@@ -59,6 +61,7 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 
 Page: [../elements/sheets-modals.md](../elements/sheets-modals.md)
 
+- · n-confirm-letters · One more look before sending · The tray grows around a transfer. The first three letters hold still as Continue turns into Confirm. A receipt folds back to the wallet. · when: a final review before a consequential action · react-native-reanimated, react-native-svg, expo-haptics · idea: Family trays and letter morph · https://benji.org/family-values · [demos/sheets-modals/n-confirm-letters.tsx](demos/sheets-modals/n-confirm-letters.tsx)
 - ✓ n-detent-sheet · Map sheet with three heights and flick projection · The sheet sticks to your finger, stretches a little past the top and bottom, and a flick carries it to the height it was heading for with a light tick; at full height the map dims behind it · when: a persistent panel over a map, a player or a canvas that people raise and lower all the time · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics · idea: Apple Maps; WWDC18 Designing Fluid Interfaces (projection) · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/sheets-modals/n-detent-sheet.tsx](demos/sheets-modals/n-detent-sheet.tsx)
 - ✓ n-morph-tray · Button that grows into a tray, one height per step · The pill swells into a white tray from where it sits; each step resizes the tray and slides its content the way you are going, and the last step folds back into the pill · when: short flows of two to four steps started from one button: split, send, invite, confirm · react-native-reanimated, react-native-svg, expo-haptics · idea: Benji Taylor, Family Values (dynamic trays) · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/sheets-modals/n-morph-tray.tsx](demos/sheets-modals/n-morph-tray.tsx)
 
@@ -68,11 +71,18 @@ Page: [../elements/feedback-toasts.md](../elements/feedback-toasts.md)
 
 - ✓ n-island-toast · Toast that drops out of the Dynamic Island · A black pill drops out of the island and widens into a message with an Undo, waits, then rises back into it; flick it up and it goes at once · when: short confirmations after an action that happened off-screen or in the background: saved, sent, downloaded, connected · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: iOS Dynamic Island and Live Activities · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/feedback-toasts/n-island-toast.tsx](demos/feedback-toasts/n-island-toast.tsx)
 
+## haptics-sound
+
+Page: [../elements/haptics-sound.md](../elements/haptics-sound.md)
+
+- · n-windup · Catch the morning sun · Light gathers into a heavy sun as you hold. Release early and the rays rewind. Finish and a check lands with a burst. · when: an occasional daily completion with a deliberate hold and an accessible tap path · react-native-svg, expo-haptics, react-native-reanimated, react-native-worklets · idea: (Not Boring) Habits · https://notbor.ing/words/the-most-satisfying-checkbox · [demos/haptics-sound/n-windup.tsx](demos/haptics-sound/n-windup.tsx)
+
 ## transitions
 
 Page: [../elements/transitions.md](../elements/transitions.md)
 
 - ✓ n-card-expand · Card that grows into its story · The card you tap swells to fill the screen with its photo pinned on top and the story sliding up beneath; pull the photo down and it shrinks back into its slot in the feed · when: editorial feeds, collections and product stories where the card and the page are the same thing · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: App Store Today tab · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/transitions/n-card-expand.tsx](demos/transitions/n-card-expand.tsx)
+- · n-favourite-cut · Favourite with a match cut · The lamp pops above the saved tab, hangs for 50 ms and falls behind its edge. A purple heart picks up the impact. · when: saving a product to a collection in a different tab · react-native-svg, react-native-reanimated, expo-haptics · idea: Shop · https://shopify.engineering/building-add-to-favorite-animation-shop-app · [demos/transitions/n-favourite-cut.tsx](demos/transitions/n-favourite-cut.tsx)
 
 ## numbers-data
 
