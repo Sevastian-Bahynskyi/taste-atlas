@@ -22,8 +22,13 @@ Monthly/yearly toggle with the saving shown before you switch, plan cards, a com
 ## Pitfalls
 A toggle whose state reads only by colour; a pill that jumps instead of sliding; yearly savings hidden until you switch.
 
+**App demo:** `n-drag-segments`, a segmented control whose thumb you can tap or drag, with a selection tick per segment ([native block](../native/INDEX.md#toggles-segmented)).
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
 - [Apple iMac: seven colours, one product](../references/qualities/q-colourway.md#apple-imac-seven-colours-one-product): https://www.apple.com/imac/
+- (candidate) [Notion Calendar: pull to another time zone](../references/qualities/q-control-state.md#notion-calendar-pull-to-another-time-zone): https://apps.apple.com/us/app/notion-calendar/id1607562761
+- (candidate) [Halide: manual focus with peaking and a loupe](../references/qualities/q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
+- (candidate) [Kino: one-tap colour grades by named filmmakers](../references/qualities/q-colourway.md#kino-one-tap-colour-grades-by-named-filmmakers): https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172
 <!-- refs:end -->

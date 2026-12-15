@@ -29,5 +29,18 @@ The point of these sources is to know **what exists and what can be built**. A p
 
 Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat.
 
+## App screens and motion
+Checked 14 Dec 2026, not yet rated by the owner. How to use them: [mobile/references.md](mobile/references.md).
+
+| Source | What you get | Free part | Paid part | Best for |
+|---|---|---|---|---|
+| **Pablooo MCP** (pablooo.club) | ~10,000 real iOS, Android and web screenshots searched by intent; vision-ready images; `claude mcp add --transport http pablooo --scope project https://mcp.pablooo.club` | all, no account | — | real app screens for any element |
+| **iTunes Search / Lookup API** | Each app's App Store screenshots, description and release notes as JSON (`itunes.apple.com/search?entity=software`) | all, no key | — | an app's visual language; confirming a mechanic in the developer's words |
+| **Mobbin MCP** (mobbin.com/mcp) | Screens, flows and sections from shipped apps | browsing is limited; no MCP | Pro $10/mo yearly | breadth of flows |
+| **ScreensDesign MCP** (screensdesign.com/mcp) | 3,000+ top-grossing iOS apps recorded end to end, with revenue estimates | connect | Pro for research | paywalls and onboarding |
+| **60fps.design MCP** (60fps.design/mcp) | iOS motion shots with frame breakdowns and SwiftUI code | browse the site | $29/mo | motion timing |
+| **Refero MCP** (refero.design) | Web and iOS screens, flows and web styles | — | Pro, Team, Lifetime | web and iOS together |
+| Spotted in Prod (spottedinprod.com) | Short clips of shipped iOS apps | browse | — | motion to watch |
+
 ## Install only when a project needs it
 Keep a `taste.json` in the project listing the on-demand tools it uses (for example `{"tools": ["paper-shaders", "details-mcp"]}`); add an MCP with `claude mcp add --scope project …`, remove it with `claude mcp remove …` when the element is done.

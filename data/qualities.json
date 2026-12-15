@@ -150,5 +150,27 @@
    "navigation and body text are small, calm and consistent"
   ],
   "fails_when": "many unrelated effects stacked on one page, every section gets a new trick, or the signature is a template effect (cursor blob, generic gradient mesh)."
+ },
+ {
+  "id": "q-felt",
+  "name": "Feedback you can feel",
+  "one_line": "Haptics, sound and physical weight confirm what the eye sees, so a control feels like an object.",
+  "signals": [
+   "a dial ticks at each detent you can feel",
+   "a shutter or switch has its own sound and haptic",
+   "heavier actions feel heavier"
+  ],
+  "fails_when": "every tap buzzes, sounds play in silent mode, or haptics replace a visible change instead of confirming it."
+ },
+ {
+  "id": "q-voice",
+  "name": "The product speaks like someone",
+  "one_line": "Copy and character carry the product: a consistent voice in prompts, empty states and misses.",
+  "signals": [
+   "a missed day is framed kindly",
+   "the empty state sounds like the app, not a template",
+   "a character or tone you would recognise without the logo"
+  ],
+  "fails_when": "jokes in serious moments, exclamation marks everywhere, or 'Oops! Something went wrong'."
  }
 ]

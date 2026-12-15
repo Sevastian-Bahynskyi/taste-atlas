@@ -15,10 +15,15 @@
 ## Build
 Split text with `Intl.Segmenter` or GSAP SplitText (free); animate `transform`/`opacity` only; `aria-label` holds the full string, letters `aria-hidden`. Native: Reanimated per-glyph is costly; animate lines or words, or use Skia text.
 
+**App demo:** `n-stream-reply`, a streaming reply where each word fades up inside one selectable paragraph ([native block](../native/INDEX.md#type-motion)).
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
 - [The Line: wordmark as the stage](../references/qualities/q-type-object.md#the-line-wordmark-as-the-stage): https://thelinestudio.com/
 - [Apple Music: time-synced lyrics](../references/qualities/q-type-object.md#apple-music-time-synced-lyrics): https://www.apple.com/apple-music/
 - [Shopify Editions Winter '26: The Renaissance Edition](../references/qualities/q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition): https://www.shopify.com/editions/winter2026
+- (candidate) [grug: a caveman voice carries the app](../references/qualities/q-voice.md#grug-a-caveman-voice-carries-the-app): https://apps.apple.com/us/app/grug/id6751649802
+- (candidate) [iA Writer: focus mode dims all but one sentence](../references/qualities/q-light-focus.md#ia-writer-focus-mode-dims-all-but-one-sentence): https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172
+- (candidate) [Crouton: one step at a time while you cook](../references/qualities/q-control-state.md#crouton-one-step-at-a-time-while-you-cook): https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987
 <!-- refs:end -->

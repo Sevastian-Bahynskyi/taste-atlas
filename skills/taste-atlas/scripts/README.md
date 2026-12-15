@@ -8,12 +8,13 @@ Use the absolute skill directory in place of `<skill>`. Run from the project dir
 node "<skill>/scripts/find.mjs" cards-galleries
 node "<skill>/scripts/find.mjs" buttons-controls copied
 node "<skill>/scripts/find.mjs" "tilted drum"
+node "<skill>/scripts/find.mjs" --app sheets-modals         # React Native demos (native/) instead of the web library
 node "<skill>/scripts/review.mjs" src/Card.tsx src/card.css
 ```
 
 Search returns up to three short matches. It accepts an optional element slug, then English keywords, an alias or an ID. An exact lookup can explain an exclusion or locate a shader recipe by name. For a missing category use the suggested element page. To run a demo see [library playback](../library/README.md#see-it-live).
 
-Review only relevant source files. Hints are advisory. Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
+Review only relevant source files. Hints are advisory. Files that import from `react-native` also get app hints (Expo starter leftovers, `TouchableOpacity`, `Alert.alert`, fixed text size, `SafeAreaView` from `react-native`, magic insets, `useNativeDriver: false`, `runOnJS`, permission requests at launch, indigo accents, emoji icons, a disabled back gesture), each once per file; the full list is [mobile/slop.md](../mobile/slop.md). Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
 
 ## Browser verification
 
@@ -32,3 +33,13 @@ node "<skill>/scripts/verify.mjs" ref https://example.com --steps 6     # privat
 Reference captures are other people's work: keep them out of the repository.
 
 Output goes to `--out` (default `./verify/`). Healthy numbers: 0 animation frames at rest, under 100 ms of main thread per second, no task over 200 ms. Headless GPU numbers say nothing about a mid-range Android; confirm there.
+
+## App verification (iOS Simulator)
+
+Open the screen to check in the simulator first (the app's own dev build, Expo Go, or the [lab](../native/README.md#see-them-live)).
+
+```sh
+node "<skill>/scripts/verify-native.mjs" shoot --out <private-temp-dir> --name checkout
+```
+
+It captures the current screen in light, dark and the largest accessibility text size, then restores the simulator's settings. With the `agent-device` CLI installed it also lists touch targets under 44 × 44 pt and exits 1 if there are any. React Native applies a new text size on the next render: if the large-text shot looks unchanged, reopen the screen and run again. Look at all three shots: text that is clipped, overlapping or squeezed letter by letter at the largest size usually needs a row that stacks (`useWindowDimensions().fontScale`), a container with `minHeight` instead of `height`, or a scroll view so the main button stays reachable. Cap `maxFontSizeMultiplier` only on display numbers, fixed-size objects and chrome, never on body text. Haptics, gesture feel and frame rate need a real phone.

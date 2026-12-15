@@ -1,0 +1,43 @@
+# Paywalls and plans (mobile)
+
+**Job:** show what the paid version gives, what it costs and when, and let people leave or restore without a hunt. An honest paywall converts the people who want it and keeps the trust of the rest.
+
+**Owner's verdicts first:** [library block](../library/INDEX.md#paywalls) (★ loved, ✓ good, ✗ rejected). App demos: [native block](../native/INDEX.md#paywalls) (`n-trial-timeline`).
+
+## Ways to do it
+| Way | What happens | Seen in |
+|---|---|---|
+| Trial timeline | A vertical line: "Today" (unlocked), "2 days before" (reminder), "In 30 days" (charged); the exact charge date under the button | Strava (https://apps.apple.com/us/app/strava-run-bike-walk/id426826309), Pablooo screen |
+| The art is the feature | The top half shows the paid feature working (an offline map downloading), not a mascot | AllTrails (https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943), Pablooo screen |
+| Price in plain words | "€15,99 for 1 year, then €23,99/yr" and "Cancel anytime" beside the button | AllTrails, Pablooo screen |
+| Two plans, one default | Yearly and monthly side by side, the per-month equivalent shown, one preselected | Perplexity, Proton Mail (Pablooo screens) |
+| Second action, not a trap | "See all plans" as an outlined button under the main one; a visible close at the top | Strava, Pablooo screen |
+| Paywall at the moment of need | Shown when the person reaches the limit, naming what they just tried to do | AllTrails "limited time" offer on a download; [onboarding](onboarding.md) for first-run paywalls |
+| No paywall at first launch | Let people reach the first value moment, then offer the upgrade | draftbit's "honest paywall" block (https://github.com/draftbit/mobile-taste-skill) |
+
+**2 + 1 here:** the third colour only on the subscribe button; plans and features stay in the two main colours.
+
+## Rules you can check
+- What you get for the price, clearly, before asking (App Review 3.1.2(c), https://developer.apple.com/app-store/review/guidelines/).
+- A **Restore purchases** control (3.1.1: "make sure you have a restore mechanism for any restorable in-app purchases").
+- Trials state their length, what stops working and what is charged after (3.1.1 for non-subscription trials; Strava shows the date).
+- A close button that is visible and at least 44 pt, from the first frame. No delayed X.
+- Terms and privacy links; localised prices read from the store, never hard-coded.
+- Feature rows are real features of this product in its words, three to five, no ticks in tinted circles.
+
+## Build (Expo / React Native)
+- **Presentation:** a full-screen modal or `presentation: 'formSheet'` with a large detent; the close in the header, not floating at `bottom: 30`.
+- **Purchases:** use the project's store library (StoreKit through `expo-iap`, `react-native-iap` or RevenueCat's `react-native-purchases`); read prices and trial eligibility from it. Check what is already installed before adding one.
+- **Plan selector:** native segmented control (`@expo/ui`) or two selectable rows with `accessibilityState={{ selected }}`; `selectionAsync` haptic on change.
+- **Numbers:** `fontVariant: ['tabular-nums']`; per-month equivalents computed from store prices.
+- **Look for more:** ScreensDesign records full paywall flows of top-grossing apps (paid); Pablooo has static paywalls free ([references](../mobile/references.md)).
+
+## Pitfalls (paywall slop)
+Gradient hero with a crown or sparkles; "Unlock Premium 🚀"; five-star review carousel with invented names; a fake countdown; the yearly plan "save 83 %" against an inflated monthly price; a close button that fades in after three seconds; the price in small grey text under the fold; no restore; a paywall before the app has shown anything.
+
+<!-- refs:start (generated from data/refs.json) -->
+## References
+
+- (candidate) [Strava: the trial as a timeline](../references/qualities/q-control-state.md#strava-the-trial-as-a-timeline): https://apps.apple.com/us/app/strava-run-bike-walk/id426826309
+- (candidate) [AllTrails: the paywall shows the feature working](../references/qualities/q-real-scene.md#alltrails-the-paywall-shows-the-feature-working): https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943
+<!-- refs:end -->

@@ -92,3 +92,19 @@ Also: [Content moves through space](q-space.md)
 - **Needs:** A set of 8 to 20 strong pictures in one aspect (4:5 suits most layouts); a light, calm ground so the glass reads.
 - **Build path:** [Taste Atlas rebuild: library/demos/showpieces/_align.js (shared engine) and r11-align-* presets](https://github.com/Sevastian-Bahynskyi/taste-atlas) · [three.js WebGLRenderTarget (render, then post-process)](https://threejs.org/docs/#api/en/renderers/WebGLRenderTarget)
 - **Built with:** WebGL2 (own renderer), ES modules, no framework
+
+### Moonlitt: Liquid Glass over a real moon
+
+[apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902](https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902) · app · Flipping Hues · checked 2026-12-14
+
+Also: [Light and focus give depth](q-light-focus.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A realistic moon fills the screen and the system glass chrome floats over it, so the glass has something to bend. You scrub the lunar calendar to any date and preview eclipse phases and colours. Apple Design Award 2026, Interaction, cited for a clean, easy-to-learn interface and strong use of Liquid Glass.
+- **Contexts:** mobile tab bar over full-bleed imagery; astronomy, weather or nature apps; a date scrubber over a visual; widgets and Live Activities for a daily value
+- **Not for:** Flat, text-heavy screens: glass over a plain background shows nothing.
+- **Dial:** Subtle: system tab bar and toolbar over one strong picture. Loud: a scrubbable 3D object under glass controls.
+- **Technique:** Native tabs and toolbars carry the glass for free; the content layer is one full-bleed render (Skia or a video); a pan gesture scrubs the date and drives the render; glass only on controls.
+- **Needs:** A strong full-bleed visual of the product's subject.
+- **Build path:** [Expo Router native tabs](https://docs.expo.dev/router/advanced/native-tabs/) · [Expo GlassEffect](https://docs.expo.dev/versions/latest/sdk/glass-effect/) · [React Native Skia](https://shopify.github.io/react-native-skia/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))

@@ -1,14 +1,21 @@
 import { readFileSync, readdirSync } from "node:fs";
 
-const { entries } = JSON.parse(readFileSync(new URL("../library/index.json", import.meta.url), "utf8"));
+const argv = process.argv.slice(2);
+const app = argv.includes("--app"); // the React Native demos in native/ instead of the web library
+const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")).entries;
+const native = load("../native/index.json").map(e => ({
+  ...e, aliases: [], tech: e.deps.join(" ") + " " + e.when, live: [], app: true,
+  status: { none: "not judged", unseen: "not judged" }[e.status] || e.status,
+}));
+const entries = app ? native : load("../library/index.json");
 const elements = readdirSync(new URL("../elements/", import.meta.url))
   .filter(name => name.endsWith(".md") && name !== "README.md").map(name => name.slice(0, -3));
-const args = process.argv.slice(2).join(" ").trim().toLowerCase().split(/\s+/);
+const args = argv.filter(a => a !== "--app").join(" ").trim().toLowerCase().split(/\s+/).filter(Boolean);
 const element = elements.includes(args[0]) ? args.shift() : null;
 const query = args.join(" ");
 const page = element ? "elements/" + element + ".md" : "elements/README.md";
 if (!query && !element) {
-  console.error("node find.mjs [element] [English keywords, alias or id]\n" + elements.join(" "));
+  console.error("node find.mjs [--app] [element] [English keywords, alias or id]\n" + elements.join(" "));
   process.exit(2);
 }
 
@@ -28,7 +35,7 @@ const matches = entries.filter(e => !element || e.element === element)
   .map(e => ({ e, score: match(e) })).filter(x => x.score)
   .sort((a, b) => b.score - a.score);
 const exact = matches.filter(x => x.score >= 5);
-const candidates = exact.length ? exact : matches.filter(x => ["good", "loved"].includes(x.e.status));
+const candidates = exact.length ? exact : matches.filter(x => (app ? x.e.status !== "bad" : ["good", "loved"].includes(x.e.status)));
 if (!candidates.length) {
   const groups = JSON.parse(readFileSync(new URL("../techniques/recipes/gallery.json", import.meta.url), "utf8"));
   const recipe = !element && groups.flatMap(group => group.items)
@@ -58,8 +65,10 @@ for (const e of selected) {
     continue;
   }
   const action = ["good", "loved"].includes(e.status) ? e.status : e.status + " — preview and confirm first";
-  const demo = e.demo ? "library/view.html?id=" + e.id : e.code ? "library/" + e.code : "";
+  const demo = e.app ? "native/" + e.file : e.demo ? "library/view.html?id=" + e.id : e.code ? "library/" + e.code : "";
   const detail = e.feel || e.tech || "";
   console.log([e.id + " (" + action + ")", e.name, detail.length > 150 ? detail.slice(0,147) + "…" : detail,
     source(e), demo, "elements/" + e.element + ".md"].filter(Boolean).join(" · "));
 }
+const appCount = !app && element ? native.filter(e => e.element === element).length : 0;
+if (appCount) console.log(appCount + " React Native demo" + (appCount > 1 ? "s" : "") + " for " + element + ": node find.mjs --app " + element);

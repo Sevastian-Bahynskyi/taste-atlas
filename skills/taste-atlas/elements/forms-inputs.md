@@ -22,9 +22,13 @@
 ## Route
 Impeccable `harden` and `clarify` cover form faults (states, errors, copy); Emil's skill covers the button's press feel. On mobile: keyboard avoidance, `returnKeyType` chains and haptics (route to **expo-animation**).
 
+**App demo:** `n-code-cells`, one-time code boxes over a single field so paste and SMS autofill work; shake on a wrong code ([native block](../native/INDEX.md#forms-inputs)).
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
 - [Family (iOS wallet): fly, don't teleport](../references/qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport): https://benji.org/family-values
 - [Flighty: flight state you read at a glance](../references/qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance): https://flighty.com/
+- (candidate) [Fantastical: one field that understands sentences](../references/qualities/q-control-state.md#fantastical-one-field-that-understands-sentences): https://apps.apple.com/us/app/fantastical-calendar/id718043190
+- (candidate) [Notion Calendar: pull to another time zone](../references/qualities/q-control-state.md#notion-calendar-pull-to-another-time-zone): https://apps.apple.com/us/app/notion-calendar/id1607562761
 <!-- refs:end -->

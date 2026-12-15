@@ -2,7 +2,7 @@
 
 # Library index
 
-295 entries: 129 runnable demos, 64 loved, 161 good, 1 to ask again, 10 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
+320 entries: 129 runnable demos, 64 loved, 161 good, 1 to ask again, 35 not judged (or judged unseen), 59 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -45,8 +45,18 @@ Page: [../elements/tab-bar.md](../elements/tab-bar.md)
 - ✓ reel-navapp-swipe-back-anywhere · Swipe back anywhere (Arshan) · good 2026-12-10 preview · live instagram.com/reel/Dgtu1cRyLXi/ at 17s
 - ✓ reel-navapp-swipe-between-tabs · Swipe between tabs (Arshan) · good 2026-12-10 preview · live instagram.com/reel/Dgtu1cRyLXi/ at 8s
 
+**Not judged yet**
+- · moonlitt · Moonlitt: Liquid Glass over a real moon · candidate, not judged · live apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902
+
 **Rejected**
 - ✗ r4-progressive-blur-feed · Progressive blur under header and tab bar · bad 2026-12-09 live · no code kept
+
+## headers-search
+
+Page: [../elements/headers-search.md](../elements/headers-search.md)
+
+**Not judged yet**
+- · arc-search · Arc Search: opens straight into typing · candidate, not judged · live apps.apple.com/us/app/arc-search-find-it-faster/id6472513080
 
 ## buttons-controls
 
@@ -72,6 +82,10 @@ Page: [../elements/buttons-controls.md](../elements/buttons-controls.md)
 - ✓ reel-btnweb-liquid-arrow · Liquid arrow (Kopp) · good 2026-12-10 preview · live instagram.com/reel/Dgi0rGOIn31/ at 5s
 - ✓ reel-btnweb-liquid-glass · Liquid glass (Kopp) · aka liquid glass · good 2026-12-10 preview · live instagram.com/reel/Dgi0rGOIn31/ at 22s
 
+**Not judged yet**
+- · halide · Halide: manual focus with peaking and a loupe · candidate, not judged · live apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
+- · not-boring-camera · (Not Boring) Camera: a camera you can feel · candidate, not judged · live apps.apple.com/us/app/not-boring-camera/id6737783441
+
 **Rejected**
 - ✗ r4-detent-dial · Detent dial · bad 2026-12-09 live · no code kept
 - ✗ r4-heavy-sliders · Heavy sliders · bad 2026-12-09 live · no code kept
@@ -85,6 +99,9 @@ Page: [../elements/toggles-segmented.md](../elements/toggles-segmented.md)
 - ✓ r4-stretchy-tabs · Stretchy tab indicator · good 2026-12-09 live · demo demos/cursor-physics/r4-stretchy-tabs.js
 - ✓ apple-imac · Apple iMac: seven colours, one product · good 2026-12-09 preview · live apple.com/imac
 
+**Not judged yet**
+- · kino · Kino: one-tap colour grades by named filmmakers · candidate, not judged · live apps.apple.com/us/app/kino-pro-video-camera/id6472380172
+
 **Rejected**
 - ✗ r4-btn-bouncy-switch · Switch that stretches and overshoots · bad 2026-12-09 live · no code kept
 - ✗ r4-pull-chain · Pull-chain lamp · bad 2026-12-09 live · no code kept
@@ -93,7 +110,9 @@ Page: [../elements/toggles-segmented.md](../elements/toggles-segmented.md)
 
 Page: [../elements/forms-inputs.md](../elements/forms-inputs.md)
 
-Nothing judged here yet: start from the element page.
+**Not judged yet**
+- · fantastical · Fantastical: one field that understands sentences · candidate, not judged · live apps.apple.com/us/app/fantastical-calendar/id718043190
+- · notion-calendar · Notion Calendar: pull to another time zone · candidate, not judged · live apps.apple.com/us/app/notion-calendar/id1607562761
 
 ## hero
 
@@ -154,6 +173,7 @@ Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 - ✓ reel-lists-rows-unfold-on-scroll · Rows unfold on scroll (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgdzEbsIdqC/ at 5s
 
 **Not judged yet**
+- · structured · Structured: the day as one timeline · candidate, not judged · live apps.apple.com/us/app/structured-daily-planner-todo/id1499198946
 - · idea-flowing-rows · Flowing rows: touching a row runs a marquee of its images · not judged · live reactbits.dev/components/flowing-menu
 
 **Rejected**
@@ -215,6 +235,8 @@ Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**
+- · capwords · CapWords: a photo becomes a word sticker · candidate, not judged · live apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465
+- · partiful · Partiful: the invite is a poster · candidate, not judged · live apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards
 - · idea-gsap-seamless-loop · Endless loop with momentum (GSAP seamless loop helper) · not judged · live gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop
@@ -240,6 +262,15 @@ Page: [../elements/sheets-modals.md](../elements/sheets-modals.md)
 - ✓ showcase-sheets · Sheets that keep their place (Vaul, iOS sheets) · aka bottom sheet · good 2026-12-09 live · code techniques/showcase/demos/15-sheets.js
 - ✓ apple-visionos · visionOS: glass windows in your room · good 2026-12-09 preview · live apple.com/apple-vision-pro
 - ✓ vaul-drawer · Vaul: a drawer that behaves like iOS · aka bottom sheet · good 2026-12-09 preview "not sure if it is needd for pc, but for phones - nice" · live vaul.emilkowal.ski
+
+## feedback-toasts
+
+Page: [../elements/feedback-toasts.md](../elements/feedback-toasts.md)
+
+**Not judged yet**
+- · locket · Locket: friends' photos on your home screen · candidate, not judged · live apps.apple.com/us/app/locket-widget/id1600525061
+- · monzo · Monzo: a notification for every payment · candidate, not judged · live apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659
+- · watch-duty · Watch Duty: alerts checked by people · candidate, not judged · live apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924
 
 ## footer
 
@@ -283,6 +314,7 @@ Page: [../elements/backgrounds.md](../elements/backgrounds.md)
 
 **Not judged yet**
 - · r11-grain-palettes · Premium gradient palettes · not judged · demo demos/showpieces/r11-grain-palettes.js · rebuilds grainient-supply
+- · not-boring-weather · (Not Boring) Weather: skins that restyle the whole app · candidate, not judged · live apps.apple.com/us/app/not-boring-weather/id1531063436
 
 **Rejected**
 - ✗ r4-glass-block-wall · Glass block wall over a poster · bad 2026-12-09 live · no code kept
@@ -326,6 +358,10 @@ Page: [../elements/type-motion.md](../elements/type-motion.md)
 - ✓ r4-word-ring-ticker · Rolling word ticker on a 3D ring · aka text ring · good 2026-12-09 live · demo demos/kinetic-type/r4-word-ring-ticker.js
 - ✓ showcase-type-object · Type set like an object (Active Theory, The Line) · good 2026-12-09 live · code techniques/showcase/demos/23-type-object.js
 - ✓ apple-music-lyrics · Apple Music: time-synced lyrics · aka karaoke · good 2026-12-09 preview · live apple.com/apple-music
+
+**Not judged yet**
+- · crouton · Crouton: one step at a time while you cook · candidate, not judged · live apps.apple.com/us/app/crouton-recipe-manager/id1461650987
+- · ia-writer · iA Writer: focus mode dims all but one sentence · candidate, not judged · live apps.apple.com/us/app/ia-writer-focused-writing/id775737172
 
 **Rejected**
 - ✗ r4-falling-letters · Letters that fall and stack · bad 2026-12-09 live · no code kept
@@ -417,6 +453,9 @@ Page: [../elements/transitions.md](../elements/transitions.md)
 - ✓ family-wallet · Family (iOS wallet): fly, don't teleport · good 2026-12-09 preview · live benji.org/family-values
 - ✓ r4-b-island-fly-in · Fly into the island house · aka fly-through · good 2026-12-09 preview · clip private (lab only) · ref bruno-simon
 
+**Not judged yet**
+- · guitar-wiz · Guitar Wiz: the tuner unfolds with the phone · candidate, not judged · live apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002
+
 **Rejected**
 - ✗ r4-accordion-brochure · Folded brochure opening flat · bad 2026-12-09 live · no code kept
 - ✗ r4-glass-slat-transition · Glass slats turning between two stories · bad 2026-12-09 live · no code kept
@@ -433,6 +472,9 @@ Page: [../elements/numbers-data.md](../elements/numbers-data.md)
 
 **Not judged yet**
 - · r4-progress-goal-gradient · A bar that starts a little full · note 2026-12-09 live "I don’t get it why is this included here?" · demo demos/micro-interactions/r4-progress-goal-gradient.js · ref flighty
+- · bevel · Bevel: one score, open for detail · candidate, not judged · live apps.apple.com/us/app/bevel-ai-health-coach/id6456176249
+- · not-boring-habits · (Not Boring) Habits: no streaks, no guilt · candidate, not judged · live apps.apple.com/us/app/not-boring-habits/id1593891243
+- · tide-guide · Tide Guide: full-screen charts you switch with a tap · candidate, not judged · live apps.apple.com/us/app/tide-guide-charts-tables/id1406371071
 
 ## states-empty-404-loaders
 
@@ -445,6 +487,9 @@ Page: [../elements/states-empty-404-loaders.md](../elements/states-empty-404-loa
 - ✓ showcase-live-status · Live status on the control (Flighty, Live Activities) · good 2026-12-09 live · code techniques/showcase/demos/14-live-status.js
 - ✓ dynamic-island · Dynamic Island and Live Activities · aka dynamic island · good 2026-12-09 preview · live developer.apple.com/design/human-interface-guidelines/live-activities
 
+**Not judged yet**
+- · gentler-streak · Gentler Streak: rest keeps the streak · candidate, not judged · live apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102
+
 **Rejected**
 - ✗ idea-x-radar-sweep · Radar sweep (catalog ✗; shader recipe kept in techniques/recipes) · no 2026-12-08 live "date approximate: first recorded when the catalog was wri…"
 
@@ -455,6 +500,18 @@ Page: [../elements/onboarding.md](../elements/onboarding.md)
 **Already liked**
 - ✓ sunseto · Sunseto: keep today's sun for tonight (Meng To, Claude-built) · good 2026-12-09 preview · live sunset.mengto.here.now
 - ✓ why-zero · Why Zero: draw a zero to begin · aka refraction, ice shard · good 2026-12-09 preview "not only everything on this website is incredible, glass …" · live why.zero.university
+
+**Not judged yet**
+- · grug · grug: a caveman voice carries the app · candidate, not judged · live apps.apple.com/us/app/grug/id6751649802
+- · retro-app · Retro: start from your camera roll · candidate, not judged · live apps.apple.com/us/app/retro-photos-with-friends/id6443709020
+
+## paywalls
+
+Page: [../elements/paywalls.md](../elements/paywalls.md)
+
+**Not judged yet**
+- · alltrails-paywall · AllTrails: the paywall shows the feature working · candidate, not judged · live apps.apple.com/us/app/alltrails-hike-bike-run/id405075943
+- · strava-trial-paywall · Strava: the trial as a timeline · candidate, not judged · live apps.apple.com/us/app/strava-run-bike-walk/id426826309
 
 ## logos-brand-marks
 

@@ -15,7 +15,51 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 ## References
 
-None yet.
+### Arc Search: opens straight into typing
+
+[apps.apple.com/us/app/arc-search-find-it-faster/id6472513080](https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080) · app · The Browser Company of New York · checked 2026-12-14
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The app opens on a focused field with the keyboard up (its own words: a 'keyboard-ready start'), archives inactive tabs automatically and hides a fidget-spinner logo as an easter egg. The whole first screen is the one thing people came to do. Apple Design Award 2024 finalist, Interaction.
+- **Contexts:** search-first apps; launcher or capture apps; a quick-add screen; waiting states with a small toy
+- **Not for:** Apps whose first job is browsing a feed, not typing.
+- **Dial:** Subtle: autofocus the field on the search tab. Loud: the app's home is the field.
+- **Technique:** Native stack `headerSearchBarOptions` with autofocus, or a search tab with `role="search"`; recent items shown before the first keystroke; a small Reanimated spin on the logo for the easter egg.
+- **Needs:** None.
+- **Build path:** [HIG: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) · [Expo Router native tabs](https://docs.expo.dev/router/advanced/native-tabs/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080), [source 2](https://developer.apple.com/design/awards/2024/))
+
+### Retro: start from your camera roll
+
+[apps.apple.com/us/app/retro-photos-with-friends/id6443709020](https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020) · app · Lone Palm Labs · checked 2026-12-14
+
+Also: [Nothing teleports](q-continuity.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A weekly photo journal for close friends that starts by backfilling past weeks from photos you already took, so a new profile is full on day one.
+- **Contexts:** social apps with a cold-start problem; journals and memories; onboarding that imports instead of asking
+- **Not for:** Apps with nothing personal to import.
+- **Dial:** Subtle: suggest last week's photos on the first screen. Loud: onboarding is filling your own past weeks.
+- **Technique:** Photo library picker with weeks as sections; selected photos fly into their week with a layout transition; permission asked at that moment, not at launch.
+- **Needs:** The user's photos.
+- **Build path:** [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [expo-image-picker](https://docs.expo.dev/versions/latest/sdk/imagepicker/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020))
+
+### Locket: friends' photos on your home screen
+
+[apps.apple.com/us/app/locket-widget/id1600525061](https://apps.apple.com/us/app/locket-widget/id1600525061) · app · Locket Labs · checked 2026-12-14
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The app is mostly a widget: a friend's new photo appears on your home screen, and tapping the widget opens the camera to reply. Feedback arrives outside the app, where you look many times a day.
+- **Contexts:** social apps for close friends; anything glanceable; widget-first products
+- **Not for:** Content that needs context or reading.
+- **Dial:** Subtle: a widget that mirrors the latest item. Loud: the widget is the product.
+- **Technique:** WidgetKit extension (via a config plugin and a dev build) fed from shared storage; deep link from the widget into the camera route.
+- **Needs:** None.
+- **Build path:** [HIG: Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/locket-widget/id1600525061))
 
 ## Also shows this quality
 
@@ -27,3 +71,5 @@ None yet.
 - [Ponpon Mania: an interactive comic as a homepage](q-art-direction.md#ponpon-mania-an-interactive-comic-as-a-homepage): kids, games or entertainment; consumer app with a mascot; onboarding / empty states with characters
 - [Phantom: an infinite wall of work you drag](q-space.md#phantom-an-infinite-wall-of-work-you-drag): portfolio or agency index; photo or asset library; moodboard / inspiration board
 - [Goodgrowth: projects on a globe, a CD spinning at the centre](q-space.md#goodgrowth-projects-on-a-globe-a-cd-spinning-at-the-centre): portfolio index; a catalogue of 10–30 items with a theme; launch page with a nostalgic concept
+- [CapWords: a photo becomes a word sticker](q-real-scene.md#capwords-a-photo-becomes-a-word-sticker): learning apps; collections built from the camera; turning a photo into a card
+- [grug: a caveman voice carries the app](q-voice.md#grug-a-caveman-voice-carries-the-app): journaling and reflection; daily prompts; apps that want a character

@@ -91,6 +91,22 @@ Also: [Transitions made of paper and sheets](q-sheet-material.md), [Type set lik
 - **Build path:** [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [MDN mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image) · [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)
 - **Built with:** not disclosed (WebGL + layered collage) ([source 1](https://www.awwwards.com/websites/sites_of_the_month/))
 
+### Tide Guide: full-screen charts you switch with a tap
+
+[apps.apple.com/us/app/tide-guide-charts-tables/id1406371071](https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071) · app · Condor Digital · checked 2026-12-14
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Tides and weather as full-screen animated charts; one tap switches the condition or view, and widgets carry the same chart to the Home and Lock Screen. Apple Design Award 2026, Visuals and Graphics, cited for animated full-screen charts and clear hourly forecasts.
+- **Contexts:** data-first utilities; a chart as the main screen; widgets that repeat the main chart
+- **Not for:** Dense dashboards with many small charts.
+- **Dial:** Subtle: one big chart with a scrub point. Loud: the chart is the screen and morphs between conditions.
+- **Technique:** react-native-svg or Skia path with Reanimated path interpolation between datasets; scrub with a pan gesture and a selection haptic per point; tabular figures for values.
+- **Needs:** Real data.
+- **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [number-flow-react-native](https://github.com/Rednegniw/number-flow-react-native)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
+
 ## Also shows this quality
 
 - [The Line: wordmark as the stage](q-type-object.md#the-line-wordmark-as-the-stage): studio / agency home; film, music or animation portfolio; festival or event
@@ -99,3 +115,4 @@ Also: [Transitions made of paper and sheets](q-sheet-material.md), [Type set lik
 - [Getty: Tracing Art, a painting's life on a timeline](q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): data or archive storytelling; product history / changelog; museum, gallery or heritage
 - [Ridgeline: real terrain, built by Claude through the Webflow MCP](q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): outdoor, travel or sports brand; route or delivery tracking; data journalism with geography
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): energy, home or utility service; subscription pricing told as a story; real-estate or hospitality at a specific hour
+- [Partiful: the invite is a poster](q-colourway.md#partiful-the-invite-is-a-poster): invites and events; shareable cards; creator pages

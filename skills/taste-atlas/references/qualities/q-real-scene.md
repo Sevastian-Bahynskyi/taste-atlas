@@ -107,6 +107,38 @@ Also: [Content moves through space](q-space.md)
 - **Build path:** [DesignRush: ITom Dev website design](https://www.designrush.com/best-designs/websites/itom-dev-website-design) · [React Three Fiber docs](https://r3f.docs.pmnd.rs/) · [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
 - **Built with:** React, Next.js, three.js / React Three Fiber, GSAP, custom shaders, Blender, Figma ([source 1](https://www.designrush.com/best-designs/websites/itom-dev-website-design), [source 2](https://www.landing.love/sites/itomdev/))
 
+### CapWords: a photo becomes a word sticker
+
+[apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465](https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465) · app · HappyPlan Tech · checked 2026-12-14
+
+Also: [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Photograph your coffee or your dog and it becomes a cut-out word sticker with native pronunciation and a sentence, collected into your own word bank. Apple Design Award 2025, Delight and Fun.
+- **Contexts:** learning apps; collections built from the camera; turning a photo into a card
+- **Not for:** Apps where the camera is incidental.
+- **Dial:** Subtle: a cut-out subject on a card. Loud: a sticker wall that grows from everyday photos.
+- **Technique:** Subject lift (the system's image analysis or a segmentation model) to cut out the object; the sticker drops onto a card with a spring and a light haptic; cards in a FlashList grid.
+- **Needs:** The user's own photos.
+- **Build path:** [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) · [FlashList](https://shopify.github.io/flash-list/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465), [source 2](https://developer.apple.com/design/awards/2025/))
+
+### AllTrails: the paywall shows the feature working
+
+[apps.apple.com/us/app/alltrails-hike-bike-run/id405075943](https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943) · app · AllTrails · checked 2026-12-14
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The top half of the upgrade screen is the paid feature itself: a trail on a map being downloaded for offline use. Three feature rows follow, then the price in plain words ('for 1 year, then … per year') and 'Cancel anytime'. Seen as a real screen in Pablooo.
+- **Contexts:** subscription paywalls; feature upsells at the moment of need
+- **Not for:** Products whose paid feature can't be shown.
+- **Dial:** Subtle: a screenshot of the feature as the hero. Loud: a live, animated preview of the feature.
+- **Technique:** Hero area renders the real feature (map snapshot or a short loop); feature rows in the product's words; price and renewal from the store; close in the header.
+- **Needs:** A real view of the paid feature.
+- **Build path:** [App Review Guidelines 3.1 (in-app purchase, subscriptions)](https://developer.apple.com/app-store/review/guidelines/) · [Expo Router modals and form sheets](https://docs.expo.dev/router/advanced/modals/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943), [source 2](https://pablooo.club))
+
 ## Also shows this quality
 
 - [6G Studio: free-fall avatar and helix of work](q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): creative portfolio index; agency or studio home; music / artist page
@@ -115,3 +147,4 @@ Also: [Content moves through space](q-space.md)
 - [Meridian Calibre 01: a watch taken apart by the scroll](q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll): hardware or product anatomy; feature breakdown of an app (layers of a system); luxury product launch
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): energy, home or utility service; subscription pricing told as a story; real-estate or hospitality at a specific hour
 - [Daiki Fujita: an ice shard that holds the work](q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation
+- [(Not Boring) Camera: a camera you can feel](q-felt.md#not-boring-camera-a-camera-you-can-feel): camera and creative tools; a signature control in a utility app; apps where the tactile feel is the brand

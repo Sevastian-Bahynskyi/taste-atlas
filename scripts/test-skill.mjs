@@ -20,7 +20,9 @@ function find(...args) {
 
 test("lookup works outside the repo, gives short results and honours verdicts", () => {
   const gallery = find("cards-galleries");
-  assert.equal(gallery.split("\n").length, 3);
+  const lines = gallery.split("\n");
+  assert.equal(lines.filter(l => !/React Native demos? for/.test(l)).length, 3);
+  assert.match(lines.at(-1), /find\.mjs --app cards-galleries/); // points to the app demos when there are some
   assert.ok(gallery.length < 1200);
   assert.match(find("CYLINDER"), /view.html\?id=r4-tilted-drum/);
   assert.match(find("buttons-controls", "copied"), /r4-btn-copied/);
@@ -32,6 +34,14 @@ test("lookup works outside the repo, gives short results and honours verdicts", 
   assert.doesNotMatch(rejected, /view.html|https:/);
   assert.doesNotMatch(find("buttons-controls"), /bouncy-switch/);
   assert.equal(run("find").status, 2);
+});
+
+test("app lookup returns React Native demos with their file", () => {
+  const sheets = find("--app", "sheets-modals");
+  assert.match(sheets, /n-morph-tray .*native\/demos\/sheets-modals\/n-morph-tray\.tsx/);
+  assert.match(sheets, /n-morph-tray \(good\)/);
+  assert.match(find("--app", "hold"), /n-hold-to-send/);
+  assert.doesNotMatch(find("--app", "buttons-controls"), /library\/view\.html/);
 });
 
 test("source hints cover CSS, JSX, Tailwind and native styles without printing code", t => {

@@ -31,6 +31,36 @@ Also: [A control explains its state](q-control-state.md)
 - **Build path:** [Vaul docs](https://vaul.emilkowal.ski/getting-started) · [WWDC18 803: Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/) · [GSAP Draggable + InertiaPlugin](https://gsap.com/docs/v3/Plugins/Draggable/) · [Motion layout animations](https://motion.dev/docs/react-layout-animations)
 - **Built with:** React, Radix Dialog, CSS transforms ([source 1](https://github.com/emilkowalski/vaul))
 
+### Structured: the day as one timeline
+
+[apps.apple.com/us/app/structured-daily-planner-todo/id1499198946](https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946) · app · unorderly GmbH · checked 2026-12-14
+
+Also: [Content moves through space](q-space.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Tasks and calendar events sit on one visual timeline you drag to plan, with an inbox for ideas to sort later. The day's shape is visible at once. Apple Design Award 2026 finalist, Inclusivity.
+- **Contexts:** planners and schedules; routines and habits; any ordered list with a time axis
+- **Not for:** Lists without time or order.
+- **Dial:** Subtle: a vertical timeline of rows with durations. Loud: drag tasks onto the timeline and watch the rest reflow.
+- **Technique:** A list where row height follows duration; drag with Gesture Handler; neighbours reflow with layout transitions; selection haptic at each time slot.
+- **Needs:** None.
+- **Build path:** [React Native Gesture Handler 3](https://docs.swmansion.com/react-native-gesture-handler/) · [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [FlashList](https://shopify.github.io/flash-list/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
+
+### Guitar Wiz: the tuner unfolds with the phone
+
+[apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002](https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002) · app · Bijoy Thangaraj · checked 2026-12-14
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Open a foldable and the tuner transforms from the outer display to the larger inner one; spoken guidance covers pitch and finger placement. Apple Design Award 2026, Inclusivity.
+- **Contexts:** foldable and resizable layouts; tools used hands-busy; accessibility through voice
+- **Not for:** Apps that never change size.
+- **Dial:** Subtle: the layout reflows with a transition when the window changes. Loud: the main object travels and grows into the new space.
+- **Technique:** Read window size and posture (useWindowDimensions, expo-hinge on iOS 27.1+ and Android); animate the main element's frame with a layout transition; VoiceOver announcements for guidance.
+- **Needs:** None.
+- **Build path:** [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [Expo SDK 58: iOS 27 and iPhone Duo](https://expo.dev/changelog/sdk-58)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002), [source 2](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/))
+
 ## Also shows this quality
 
 - [Apple iMac: seven colours, one product](q-colourway.md#apple-imac-seven-colours-one-product): product with variants (colours, finishes, plans); theme picker in an app; brand with sub-brands
@@ -39,3 +69,4 @@ Also: [A control explains its state](q-control-state.md)
 - [Things 3: the Magic Plus button](q-control-state.md#things-3-the-magic-plus-button): task / list apps; drag to insert in any ordered list (playlists, itineraries, forms); kanban or planners
 - [Dynamic Island and Live Activities](q-control-state.md#dynamic-island-and-live-activities): delivery, ride or order status; timers, workouts, recordings; uploads and background jobs
 - [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): portfolio index; case-study gallery; media archive browsed by scrolling
+- [Retro: start from your camera roll](q-one-signature.md#retro-start-from-your-camera-roll): social apps with a cold-start problem; journals and memories; onboarding that imports instead of asking

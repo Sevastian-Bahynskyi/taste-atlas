@@ -29,7 +29,9 @@ All recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/gallerie
 **2 + 1 here:** the third colour on the active card's indicator or its action.
 
 ## Native
-Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, `react-native-pager-view` for full-page swipes.
+Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, `react-native-pager-view` for full-page swipes. A photo opens with a shared element and pinch zoom (`@nandorojo/galeria`, or `Link.AppleZoom` to a detail screen).
+- **Wallet stack:** one pass rises, the rest tuck into a pile (Apple Wallet; app demo `n-wallet-stack`, [native block](../native/INDEX.md#cards-galleries)).
+- **In apps:** CapWords turns a photo into a cut-out word sticker, ADA 2025 (https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465) · Partiful invites are themed posters (https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304).
 
 <!-- refs:start (generated from data/refs.json) -->
 ## References
@@ -42,4 +44,6 @@ Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, 
 - (candidate) [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](../references/qualities/q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): https://mathiasadolfsson.dev/
 - (candidate) [Juan Mora Romero: an endless Lab you drag](../references/qualities/q-space.md#juan-mora-romero-an-endless-lab-you-drag): https://juanmoraromero.com/
 - ★ [AlignCanvas: a library of glass-edged galleries and carousels](../references/qualities/q-glass.md#aligncanvas-a-library-of-glass-edged-galleries-and-carousels): https://aligncanvas.com/
+- (candidate) [CapWords: a photo becomes a word sticker](../references/qualities/q-real-scene.md#capwords-a-photo-becomes-a-word-sticker): https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465
+- (candidate) [Partiful: the invite is a poster](../references/qualities/q-colourway.md#partiful-the-invite-is-a-poster): https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
 <!-- refs:end -->

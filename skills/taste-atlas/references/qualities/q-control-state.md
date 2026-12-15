@@ -76,6 +76,126 @@ Also: [Nothing teleports](q-continuity.md)
 - **Build path:** [HIG: Live Activities](https://developer.apple.com/design/human-interface-guidelines/live-activities) · [ActivityKit (Live Activities, Dynamic Island)](https://developer.apple.com/documentation/activitykit) · [GSAP Flip plugin](https://gsap.com/docs/v3/Plugins/Flip/)
 - **Built with:** ActivityKit, WidgetKit, SwiftUI ([source 1](https://developer.apple.com/design/human-interface-guidelines/live-activities), [source 2](https://developer.apple.com/documentation/activitykit))
 
+### Fantastical: one field that understands sentences
+
+[apps.apple.com/us/app/fantastical-calendar/id718043190](https://apps.apple.com/us/app/fantastical-calendar/id718043190) · app · Flexibits · checked 2026-12-14
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Type 'lunch with Ana Friday 1pm at Lola' and the parser fills the date, time, people and place, with autocomplete suggestions as you go. One input replaces a form of six fields, and the preview shows what will be created before you confirm.
+- **Contexts:** event or task creation; booking and reminder inputs; quick-add from anywhere; search with structured filters
+- **Not for:** Inputs where the structure matters more than speed (legal forms, payments).
+- **Dial:** Subtle: natural dates in one field. Loud: the whole form is one sentence with a live preview.
+- **Technique:** A single TextInput; parse on each change (a date parser library or the server); render the parsed fields as a live preview row under the field; tokens highlight in the text; Return confirms.
+- **Needs:** None.
+- **Build path:** [HIG: Text fields](https://developer.apple.com/design/human-interface-guidelines/text-fields)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/fantastical-calendar/id718043190))
+
+### Notion Calendar: pull to another time zone
+
+[apps.apple.com/us/app/notion-calendar/id1607562761](https://apps.apple.com/us/app/notion-calendar/id1607562761) · app · Notion Labs · checked 2026-12-14
+
+Also: [The pointer touches something real](q-pointer-purpose.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** You pull the time-zone column to the right to 'travel to any city' and add more zones: a setting becomes a gesture on the thing it changes, and the grid shows the result while you drag.
+- **Contexts:** calendars and schedules; anything with units or zones; settings that can be previewed in place
+- **Not for:** Settings that are rarely changed or have no visible result.
+- **Dial:** Subtle: drag a column edge to reveal a second zone. Loud: every view setting is a direct gesture.
+- **Technique:** Gesture Handler pan on the column; translation maps to the revealed width with rubber-banding; snap to whole columns; a selection haptic at each snap.
+- **Needs:** None.
+- **Build path:** [React Native Gesture Handler 3](https://docs.swmansion.com/react-native-gesture-handler/) · [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/notion-calendar/id1607562761))
+
+### Halide: manual focus with peaking and a loupe
+
+[apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368](https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368) · app · Lux Optics · checked 2026-12-14
+
+Also: [Light and focus give depth](q-light-focus.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Manual controls that show their effect: focus peaking outlines what is sharp and a focus loupe magnifies while you turn the dial, so the control explains itself in the picture. Process Zero skips computational processing for natural, film-like results.
+- **Contexts:** camera and media tools; precision sliders and dials; pro tools on a phone
+- **Not for:** Casual apps where a dial is friction.
+- **Dial:** Subtle: a dial with detents and a value label. Loud: a live overlay that shows what the dial changes.
+- **Technique:** A pan-driven dial (Gesture Handler) with detent haptics; the preview overlay draws from the same shared value (Skia for peaking-style outlines); the loupe is a scaled copy of the region under the thumb.
+- **Needs:** A live camera or media preview.
+- **Build path:** [React Native Gesture Handler 3](https://docs.swmansion.com/react-native-gesture-handler/) · [React Native Skia](https://shopify.github.io/react-native-skia/) · [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368))
+
+### Bevel: one score, open for detail
+
+[apps.apple.com/us/app/bevel-ai-health-coach/id6456176249](https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249) · app · Starlight Tech · checked 2026-12-14
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Recovery and sleep each become one number for the day, with the stages, duration and interruptions one tap away. The hero metric answers the question; the drill-down explains it.
+- **Contexts:** health and fitness; finance summaries; any dashboard that wants one hero number
+- **Not for:** Domains where a single score would mislead.
+- **Dial:** Subtle: one large number with a short label. Loud: a ring or gauge that opens into the breakdown.
+- **Technique:** Hero number with rolling digits; a ring drawn in Skia or SVG; tap opens the detail with a zoom or shared transition.
+- **Needs:** Honest data behind the score.
+- **Build path:** [number-flow-react-native](https://github.com/Rednegniw/number-flow-react-native) · [React Native Skia](https://shopify.github.io/react-native-skia/) · [Expo Router zoom transition](https://docs.expo.dev/router/advanced/zoom-transition/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249))
+
+### Strava: the trial as a timeline
+
+[apps.apple.com/us/app/strava-run-bike-walk/id426826309](https://apps.apple.com/us/app/strava-run-bike-walk/id426826309) · app · Strava · checked 2026-12-14
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The upgrade screen shows the trial as a vertical timeline: today you unlock the features, two days before the end you get a reminder, in 30 days you are charged. Under the button: the exact charge date and when you can cancel. 'See all plans' is a second, outlined action and the close button is visible from the start. Seen as a real screen in Pablooo.
+- **Contexts:** subscription paywalls; trial offers; any commitment with dates
+- **Not for:** One-off purchases.
+- **Dial:** Subtle: the charge date in words under the button. Loud: a full timeline with a reminder promise.
+- **Technique:** Three rows on a vertical line drawn in SVG; dates computed from the store's trial period; schedule the reminder notification the screen promises.
+- **Needs:** Store prices and trial terms.
+- **Build path:** [App Review Guidelines 3.1 (in-app purchase, subscriptions)](https://developer.apple.com/app-store/review/guidelines/) · [Expo Router modals and form sheets](https://docs.expo.dev/router/advanced/modals/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/strava-run-bike-walk/id426826309), [source 2](https://pablooo.club))
+
+### Monzo: a notification for every payment
+
+[apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659](https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659) · app · Monzo Bank · checked 2026-12-14
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Money in and out arrives as an instant notification, so the phone confirms a card payment before the receipt does. Feedback lives where the person already looks.
+- **Contexts:** banking and payments; deliveries and orders; any event that happens away from the app
+- **Not for:** Low-value events that would become noise.
+- **Dial:** Subtle: a notification per important event. Loud: rich notifications with actions and a live balance.
+- **Technique:** Server push with expo-notifications; actionable categories; the in-app feed mirrors the notifications; permission asked after the first payment, not at launch.
+- **Needs:** A backend that sends events.
+- **Build path:** [HIG: Notifications](https://developer.apple.com/design/human-interface-guidelines/notifications) · [expo-notifications](https://docs.expo.dev/versions/latest/sdk/notifications/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659))
+
+### Watch Duty: alerts checked by people
+
+[apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924](https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924) · app · Sherwood Forestry Service · checked 2026-12-14
+
+Also: [The product speaks like someone](q-voice.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Wildfire and flood alerts vetted by active and retired firefighters and dispatchers ('not robots or AI'), shown on street and satellite maps with real-time updates. Trust is part of the feedback. Apple Design Award 2025, Social Impact.
+- **Contexts:** safety and emergency apps; alerts with a map; feeds where the source matters
+- **Not for:** Casual feeds.
+- **Dial:** Subtle: who verified it, in the alert. Loud: a live map where every update names its source.
+- **Technique:** Push alerts with critical categories where allowed; a map (expo-maps or react-native-maps) with live layers; the alert detail names its reporter and time.
+- **Needs:** A trusted data source.
+- **Build path:** [HIG: Notifications](https://developer.apple.com/design/human-interface-guidelines/notifications) · [expo-maps](https://docs.expo.dev/versions/latest/sdk/maps/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924), [source 2](https://developer.apple.com/design/awards/2025/))
+
+### Crouton: one step at a time while you cook
+
+[apps.apple.com/us/app/crouton-recipe-manager/id1461650987](https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987) · app · Devin Davies · checked 2026-12-14
+
+Also: [Type set like an object](q-type-object.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Step-by-step mode shows one step at a time; tap an ingredient inside the step to see its quantity without jumping back, and a hands-free mode moves on without touching the phone. Apple Design Award 2024, Interaction.
+- **Contexts:** recipes and instructions; workouts and routines; any flow used with busy hands
+- **Not for:** Reference content people scan rather than follow.
+- **Dial:** Subtle: large type with one step per screen. Loud: inline quantities and hands-free navigation.
+- **Technique:** A pager of steps with large type; ingredients as inline pressable tokens that open a popover; keep the screen awake; voice or gesture to advance.
+- **Needs:** None.
+- **Build path:** [HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [expo-keep-awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987), [source 2](https://developer.apple.com/design/awards/2024/))
+
 ## Also shows this quality
 
 - [Why Zero: draw a zero to begin](q-pointer-purpose.md#why-zero-draw-a-zero-to-begin): campaign or manifesto site; onboarding gate or unlock moment; education / recruitment storytelling
@@ -83,3 +203,8 @@ Also: [Nothing teleports](q-continuity.md)
 - [Vaul: a drawer that behaves like iOS](q-continuity.md#vaul-a-drawer-that-behaves-like-ios): mobile web sheets and pickers; filters and sort on a shop; share / action menus
 - [Anime.js: a mechanical engine as the homepage](q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage): developer tool or API landing; product anatomy / how it works; settings with a live preview
 - [Terminal Industries: a movie-trailer homepage for yard software](q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software): B2B / industrial SaaS; logistics or mobility; ROI or pricing calculator
+- [Arc Search: opens straight into typing](q-one-signature.md#arc-search-opens-straight-into-typing): search-first apps; launcher or capture apps; a quick-add screen
+- [Kino: one-tap colour grades by named filmmakers](q-colourway.md#kino-one-tap-colour-grades-by-named-filmmakers): preset pickers; filters and themes; any choice better shown than described
+- [Tide Guide: full-screen charts you switch with a tap](q-art-direction.md#tide-guide-full-screen-charts-you-switch-with-a-tap): data-first utilities; a chart as the main screen; widgets that repeat the main chart
+- [Gentler Streak: rest keeps the streak](q-voice.md#gentler-streak-rest-keeps-the-streak): fitness and wellbeing; habit apps; empty and missed states with a kind tone
+- [AllTrails: the paywall shows the feature working](q-real-scene.md#alltrails-the-paywall-shows-the-feature-working): subscription paywalls; feature upsells at the moment of need

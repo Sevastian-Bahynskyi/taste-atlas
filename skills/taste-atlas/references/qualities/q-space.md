@@ -119,3 +119,4 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 - [visionOS: glass windows in your room](q-glass.md#visionos-glass-windows-in-your-room): spatial or AR interfaces; media players over imagery; dashboards layered over a live map or camera
 - [ITom Dev: a hand-drawn corridor of doors](q-real-scene.md#itom-dev-a-hand-drawn-corridor-of-doors): personal or studio portfolio; game or illustration brand; a playful about page
 - [AlignCanvas: a library of glass-edged galleries and carousels](q-glass.md#aligncanvas-a-library-of-glass-edged-galleries-and-carousels): portfolio or agency index; product launch or feature tour; photo or asset library
+- [Structured: the day as one timeline](q-continuity.md#structured-the-day-as-one-timeline): planners and schedules; routines and habits; any ordered list with a time axis

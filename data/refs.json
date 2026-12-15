@@ -755,7 +755,10 @@
   "elements": [
    "transitions",
    "buttons-controls",
-   "forms-inputs"
+   "forms-inputs",
+   "sheets-modals",
+   "tab-bar",
+   "numbers-data"
   ]
  },
  {
@@ -810,7 +813,8 @@
   "elements": [
    "numbers-data",
    "states-empty-404-loaders",
-   "forms-inputs"
+   "forms-inputs",
+   "feedback-toasts"
   ]
  },
  {
@@ -1677,7 +1681,8 @@
   "assets_needed": "None; the craft is timing, springs and haptics.",
   "checked": "2026-12-09",
   "elements": [
-   "buttons-controls"
+   "buttons-controls",
+   "lists-sections"
   ]
  },
  {
@@ -1731,7 +1736,8 @@
   "checked": "2026-12-09",
   "elements": [
    "states-empty-404-loaders",
-   "buttons-controls"
+   "buttons-controls",
+   "feedback-toasts"
   ]
  },
  {
@@ -2158,5 +2164,1181 @@
    "hero"
   ],
   "owner_mark": "★ loved, 2026-12-11, seen live"
+ },
+ {
+  "id": "moonlitt",
+  "title": "Moonlitt: Liquid Glass over a real moon",
+  "url": "https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902",
+  "kind": "app",
+  "by": "Flipping Hues",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  },
+  "qualities": [
+   "q-glass",
+   "q-light-focus"
+  ],
+  "why_good": "A realistic moon fills the screen and the system glass chrome floats over it, so the glass has something to bend. You scrub the lunar calendar to any date and preview eclipse phases and colours. Apple Design Award 2026, Interaction, cited for a clean, easy-to-learn interface and strong use of Liquid Glass.",
+  "contexts": [
+   "mobile tab bar over full-bleed imagery",
+   "astronomy, weather or nature apps",
+   "a date scrubber over a visual",
+   "widgets and Live Activities for a daily value"
+  ],
+  "not_for": "Flat, text-heavy screens: glass over a plain background shows nothing.",
+  "dial": "Subtle: system tab bar and toolbar over one strong picture. Loud: a scrubbable 3D object under glass controls.",
+  "technique": "Native tabs and toolbars carry the glass for free; the content layer is one full-bleed render (Skia or a video); a pan gesture scrubs the date and drives the render; glass only on controls.",
+  "build_path": [
+   {
+    "label": "Expo Router native tabs",
+    "url": "https://docs.expo.dev/router/advanced/native-tabs/"
+   },
+   {
+    "label": "Expo GlassEffect",
+    "url": "https://docs.expo.dev/versions/latest/sdk/glass-effect/"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   }
+  ],
+  "assets_needed": "A strong full-bleed visual of the product's subject.",
+  "checked": "2026-12-14",
+  "elements": [
+   "tab-bar",
+   "backgrounds"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "arc-search",
+  "title": "Arc Search: opens straight into typing",
+  "url": "https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080",
+  "kind": "app",
+  "by": "The Browser Company of New York",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080",
+    "https://developer.apple.com/design/awards/2024/"
+   ]
+  },
+  "qualities": [
+   "q-one-signature",
+   "q-control-state"
+  ],
+  "why_good": "The app opens on a focused field with the keyboard up (its own words: a 'keyboard-ready start'), archives inactive tabs automatically and hides a fidget-spinner logo as an easter egg. The whole first screen is the one thing people came to do. Apple Design Award 2024 finalist, Interaction.",
+  "contexts": [
+   "search-first apps",
+   "launcher or capture apps",
+   "a quick-add screen",
+   "waiting states with a small toy"
+  ],
+  "not_for": "Apps whose first job is browsing a feed, not typing.",
+  "dial": "Subtle: autofocus the field on the search tab. Loud: the app's home is the field.",
+  "technique": "Native stack `headerSearchBarOptions` with autofocus, or a search tab with `role=\"search\"`; recent items shown before the first keystroke; a small Reanimated spin on the logo for the easter egg.",
+  "build_path": [
+   {
+    "label": "HIG: Search fields",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/search-fields"
+   },
+   {
+    "label": "Expo Router native tabs",
+    "url": "https://docs.expo.dev/router/advanced/native-tabs/"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "headers-search",
+   "states-empty-404-loaders"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "fantastical",
+  "title": "Fantastical: one field that understands sentences",
+  "url": "https://apps.apple.com/us/app/fantastical-calendar/id718043190",
+  "kind": "app",
+  "by": "Flexibits",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/fantastical-calendar/id718043190"
+   ]
+  },
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "Type 'lunch with Ana Friday 1pm at Lola' and the parser fills the date, time, people and place, with autocomplete suggestions as you go. One input replaces a form of six fields, and the preview shows what will be created before you confirm.",
+  "contexts": [
+   "event or task creation",
+   "booking and reminder inputs",
+   "quick-add from anywhere",
+   "search with structured filters"
+  ],
+  "not_for": "Inputs where the structure matters more than speed (legal forms, payments).",
+  "dial": "Subtle: natural dates in one field. Loud: the whole form is one sentence with a live preview.",
+  "technique": "A single TextInput; parse on each change (a date parser library or the server); render the parsed fields as a live preview row under the field; tokens highlight in the text; Return confirms.",
+  "build_path": [
+   {
+    "label": "HIG: Text fields",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "forms-inputs",
+   "headers-search"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "notion-calendar",
+  "title": "Notion Calendar: pull to another time zone",
+  "url": "https://apps.apple.com/us/app/notion-calendar/id1607562761",
+  "kind": "app",
+  "by": "Notion Labs",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/notion-calendar/id1607562761"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-pointer-purpose"
+  ],
+  "why_good": "You pull the time-zone column to the right to 'travel to any city' and add more zones: a setting becomes a gesture on the thing it changes, and the grid shows the result while you drag.",
+  "contexts": [
+   "calendars and schedules",
+   "anything with units or zones",
+   "settings that can be previewed in place"
+  ],
+  "not_for": "Settings that are rarely changed or have no visible result.",
+  "dial": "Subtle: drag a column edge to reveal a second zone. Loud: every view setting is a direct gesture.",
+  "technique": "Gesture Handler pan on the column; translation maps to the revealed width with rubber-banding; snap to whole columns; a selection haptic at each snap.",
+  "build_path": [
+   {
+    "label": "React Native Gesture Handler 3",
+    "url": "https://docs.swmansion.com/react-native-gesture-handler/"
+   },
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/latest/sdk/haptics/"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "forms-inputs",
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "halide",
+  "title": "Halide: manual focus with peaking and a loupe",
+  "url": "https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368",
+  "kind": "app",
+  "by": "Lux Optics",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-light-focus"
+  ],
+  "why_good": "Manual controls that show their effect: focus peaking outlines what is sharp and a focus loupe magnifies while you turn the dial, so the control explains itself in the picture. Process Zero skips computational processing for natural, film-like results.",
+  "contexts": [
+   "camera and media tools",
+   "precision sliders and dials",
+   "pro tools on a phone"
+  ],
+  "not_for": "Casual apps where a dial is friction.",
+  "dial": "Subtle: a dial with detents and a value label. Loud: a live overlay that shows what the dial changes.",
+  "technique": "A pan-driven dial (Gesture Handler) with detent haptics; the preview overlay draws from the same shared value (Skia for peaking-style outlines); the loupe is a scaled copy of the region under the thumb.",
+  "build_path": [
+   {
+    "label": "React Native Gesture Handler 3",
+    "url": "https://docs.swmansion.com/react-native-gesture-handler/"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/latest/sdk/haptics/"
+   }
+  ],
+  "assets_needed": "A live camera or media preview.",
+  "checked": "2026-12-14",
+  "elements": [
+   "buttons-controls",
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "not-boring-camera",
+  "title": "(Not Boring) Camera: a camera you can feel",
+  "url": "https://apps.apple.com/us/app/not-boring-camera/id6737783441",
+  "kind": "app",
+  "by": "Not Boring Software",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/not-boring-camera/id6737783441",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  },
+  "qualities": [
+   "q-felt",
+   "q-real-scene"
+  ],
+  "why_good": "The developer calls it the first fully 3D camera interface, with dynamic lighting, sounds and custom haptics that evoke holding a real camera; film looks come from professional 3D LUTs. Every control has weight. Apple Design Award 2026 finalist, Visuals and Graphics.",
+  "contexts": [
+   "camera and creative tools",
+   "a signature control in a utility app",
+   "apps where the tactile feel is the brand"
+  ],
+  "not_for": "Everyday productivity: weighty controls slow frequent tasks.",
+  "dial": "Subtle: one physical control (a shutter or dial) with sound and haptics. Loud: the whole interface as a lit 3D object.",
+  "technique": "Skia or a 3D renderer for the lit controls; Gesture Handler for dials with detents; haptic patterns per control (Pulsar for custom patterns); short UI sounds with expo-audio; respect silent mode.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "React Native Gesture Handler 3",
+    "url": "https://docs.swmansion.com/react-native-gesture-handler/"
+   },
+   {
+    "label": "Pulsar haptics",
+    "url": "https://docs.swmansion.com/pulsar/"
+   }
+  ],
+  "assets_needed": "Modelled or rendered controls; short sound effects.",
+  "checked": "2026-12-14",
+  "elements": [
+   "buttons-controls",
+   "feedback-toasts"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "not-boring-weather",
+  "title": "(Not Boring) Weather: skins that restyle the whole app",
+  "url": "https://apps.apple.com/us/app/not-boring-weather/id1531063436",
+  "kind": "app",
+  "by": "Not Boring Software",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/not-boring-weather/id1531063436"
+   ]
+  },
+  "qualities": [
+   "q-colourway",
+   "q-felt"
+  ],
+  "why_good": "A forecast designed like a 3D video game, with collectable app icons and skins that change the design of the entire app to match your mood. Same data, many moods, and a reason to open a utility every day.",
+  "contexts": [
+   "utilities that want personality",
+   "themes as a paid extra",
+   "collectable cosmetics"
+  ],
+  "not_for": "Apps where a theme would hide important state (finance, health alerts).",
+  "dial": "Subtle: two or three palettes chosen in settings. Loud: whole-app skins with their own 3D scenes and icons.",
+  "technique": "Theme tokens in one place; a skin swaps tokens, background scene and app icon (expo-dynamic-app-icon or the platform API); animate the swap with a crossfade.",
+  "build_path": [
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   }
+  ],
+  "assets_needed": "A set of designed skins.",
+  "checked": "2026-12-14",
+  "elements": [
+   "backgrounds"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "kino",
+  "title": "Kino: one-tap colour grades by named filmmakers",
+  "url": "https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172",
+  "kind": "app",
+  "by": "Lux Optics",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172"
+   ]
+  },
+  "qualities": [
+   "q-colourway",
+   "q-control-state"
+  ],
+  "why_good": "Instant Grade: pick a preset made by a named filmmaker and record with that look baked in, no edit required. A segmented choice of moods replaces a page of colour sliders, and the preview updates live.",
+  "contexts": [
+   "preset pickers",
+   "filters and themes",
+   "any choice better shown than described"
+  ],
+  "not_for": "Choices that need fine numeric control.",
+  "dial": "Subtle: a row of named presets with a live preview. Loud: presets with a face and a story per creator.",
+  "technique": "Horizontal snapping list of presets; the selected one drives a shader on the preview (Skia RuntimeEffect or a LUT); selection haptic on snap.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/latest/sdk/haptics/"
+   }
+  ],
+  "assets_needed": "Real presets with names people recognise.",
+  "checked": "2026-12-14",
+  "elements": [
+   "toggles-segmented"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "structured",
+  "title": "Structured: the day as one timeline",
+  "url": "https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946",
+  "kind": "app",
+  "by": "unorderly GmbH",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  },
+  "qualities": [
+   "q-continuity",
+   "q-space"
+  ],
+  "why_good": "Tasks and calendar events sit on one visual timeline you drag to plan, with an inbox for ideas to sort later. The day's shape is visible at once. Apple Design Award 2026 finalist, Inclusivity.",
+  "contexts": [
+   "planners and schedules",
+   "routines and habits",
+   "any ordered list with a time axis"
+  ],
+  "not_for": "Lists without time or order.",
+  "dial": "Subtle: a vertical timeline of rows with durations. Loud: drag tasks onto the timeline and watch the rest reflow.",
+  "technique": "A list where row height follows duration; drag with Gesture Handler; neighbours reflow with layout transitions; selection haptic at each time slot.",
+  "build_path": [
+   {
+    "label": "React Native Gesture Handler 3",
+    "url": "https://docs.swmansion.com/react-native-gesture-handler/"
+   },
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "FlashList",
+    "url": "https://shopify.github.io/flash-list/"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "lists-sections"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "capwords",
+  "title": "CapWords: a photo becomes a word sticker",
+  "url": "https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465",
+  "kind": "app",
+  "by": "HappyPlan Tech",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465",
+    "https://developer.apple.com/design/awards/2025/"
+   ]
+  },
+  "qualities": [
+   "q-real-scene",
+   "q-one-signature"
+  ],
+  "why_good": "Photograph your coffee or your dog and it becomes a cut-out word sticker with native pronunciation and a sentence, collected into your own word bank. Apple Design Award 2025, Delight and Fun.",
+  "contexts": [
+   "learning apps",
+   "collections built from the camera",
+   "turning a photo into a card"
+  ],
+  "not_for": "Apps where the camera is incidental.",
+  "dial": "Subtle: a cut-out subject on a card. Loud: a sticker wall that grows from everyday photos.",
+  "technique": "Subject lift (the system's image analysis or a segmentation model) to cut out the object; the sticker drops onto a card with a spring and a light haptic; cards in a FlashList grid.",
+  "build_path": [
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/latest/sdk/haptics/"
+   },
+   {
+    "label": "FlashList",
+    "url": "https://shopify.github.io/flash-list/"
+   }
+  ],
+  "assets_needed": "The user's own photos.",
+  "checked": "2026-12-14",
+  "elements": [
+   "cards-galleries",
+   "onboarding"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "partiful",
+  "title": "Partiful: the invite is a poster",
+  "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304",
+  "kind": "app",
+  "by": "Partiful Co.",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
+   ]
+  },
+  "qualities": [
+   "q-colourway",
+   "q-art-direction"
+  ],
+  "why_good": "An event page with themes, effects and posters you pick or upload, and guests who need no app to reply. The card people receive carries the mood of the event, not a form.",
+  "contexts": [
+   "invites and events",
+   "shareable cards",
+   "creator pages"
+  ],
+  "not_for": "Formal or transactional messages.",
+  "dial": "Subtle: one themed header image. Loud: full themes with motion effects behind the details.",
+  "technique": "A card component whose theme (palette, type, background effect) is data; Skia or Lottie for the effect layer; the details stay readable on top.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "lottie-react-native",
+    "url": "https://github.com/lottie-react-native/lottie-react-native"
+   }
+  ],
+  "assets_needed": "Theme artwork.",
+  "checked": "2026-12-14",
+  "elements": [
+   "cards-galleries",
+   "backgrounds"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "tide-guide",
+  "title": "Tide Guide: full-screen charts you switch with a tap",
+  "url": "https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071",
+  "kind": "app",
+  "by": "Condor Digital",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  },
+  "qualities": [
+   "q-art-direction",
+   "q-control-state"
+  ],
+  "why_good": "Tides and weather as full-screen animated charts; one tap switches the condition or view, and widgets carry the same chart to the Home and Lock Screen. Apple Design Award 2026, Visuals and Graphics, cited for animated full-screen charts and clear hourly forecasts.",
+  "contexts": [
+   "data-first utilities",
+   "a chart as the main screen",
+   "widgets that repeat the main chart"
+  ],
+  "not_for": "Dense dashboards with many small charts.",
+  "dial": "Subtle: one big chart with a scrub point. Loud: the chart is the screen and morphs between conditions.",
+  "technique": "react-native-svg or Skia path with Reanimated path interpolation between datasets; scrub with a pan gesture and a selection haptic per point; tabular figures for values.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "number-flow-react-native",
+    "url": "https://github.com/Rednegniw/number-flow-react-native"
+   }
+  ],
+  "assets_needed": "Real data.",
+  "checked": "2026-12-14",
+  "elements": [
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "bevel",
+  "title": "Bevel: one score, open for detail",
+  "url": "https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249",
+  "kind": "app",
+  "by": "Starlight Tech",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249"
+   ]
+  },
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "Recovery and sleep each become one number for the day, with the stages, duration and interruptions one tap away. The hero metric answers the question; the drill-down explains it.",
+  "contexts": [
+   "health and fitness",
+   "finance summaries",
+   "any dashboard that wants one hero number"
+  ],
+  "not_for": "Domains where a single score would mislead.",
+  "dial": "Subtle: one large number with a short label. Loud: a ring or gauge that opens into the breakdown.",
+  "technique": "Hero number with rolling digits; a ring drawn in Skia or SVG; tap opens the detail with a zoom or shared transition.",
+  "build_path": [
+   {
+    "label": "number-flow-react-native",
+    "url": "https://github.com/Rednegniw/number-flow-react-native"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "Expo Router zoom transition",
+    "url": "https://docs.expo.dev/router/advanced/zoom-transition/"
+   }
+  ],
+  "assets_needed": "Honest data behind the score.",
+  "checked": "2026-12-14",
+  "elements": [
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "not-boring-habits",
+  "title": "(Not Boring) Habits: no streaks, no guilt",
+  "url": "https://apps.apple.com/us/app/not-boring-habits/id1593891243",
+  "kind": "app",
+  "by": "Not Boring Software",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/not-boring-habits/id1593891243"
+   ]
+  },
+  "qualities": [
+   "q-voice",
+   "q-felt"
+  ],
+  "why_good": "Progress counts towards 60 repetitions instead of a streak you can break; missing a day changes nothing. The copy says it plainly ('No streaks. No guilt.') and the 3D objects make each step feel like play.",
+  "contexts": [
+   "habit and progress trackers",
+   "learning streaks",
+   "any app tempted by streak anxiety"
+  ],
+  "not_for": "Contexts where a deadline is real.",
+  "dial": "Subtle: a count towards a goal instead of a streak. Loud: a playful 3D object that grows with each repetition.",
+  "technique": "Progress as a count, not consecutive days; a rolling number and a light haptic per repetition; a 3D or Skia object whose state follows the count.",
+  "build_path": [
+   {
+    "label": "number-flow-react-native",
+    "url": "https://github.com/Rednegniw/number-flow-react-native"
+   },
+   {
+    "label": "expo-haptics",
+    "url": "https://docs.expo.dev/versions/latest/sdk/haptics/"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "numbers-data",
+   "states-empty-404-loaders"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "gentler-streak",
+  "title": "Gentler Streak: rest keeps the streak",
+  "url": "https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102",
+  "kind": "app",
+  "by": "Gentler Stories",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102",
+    "https://developer.apple.com/design/awards/2024/"
+   ]
+  },
+  "qualities": [
+   "q-voice",
+   "q-control-state"
+  ],
+  "why_good": "Health data becomes plain guidance on when to move, when to push and when to rest, and rest days keep the streak alive. The tone is encouraging and the empty day is framed as recovery, not failure. Apple Design Award 2024, Social Impact.",
+  "contexts": [
+   "fitness and wellbeing",
+   "habit apps",
+   "empty and missed states with a kind tone"
+  ],
+  "not_for": "Competitive training apps where pressure is the point.",
+  "dial": "Subtle: copy that frames a miss as rest. Loud: the whole progress model rewards recovery.",
+  "technique": "Copy and state design first; a single path chart with a band for the healthy range; Live Activity or widget for today's suggestion.",
+  "build_path": [
+   {
+    "label": "HIG: Widgets",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/widgets"
+   },
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   }
+  ],
+  "assets_needed": "Writing in the product's voice.",
+  "checked": "2026-12-14",
+  "elements": [
+   "states-empty-404-loaders",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "retro-app",
+  "title": "Retro: start from your camera roll",
+  "url": "https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020",
+  "kind": "app",
+  "by": "Lone Palm Labs",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020"
+   ]
+  },
+  "qualities": [
+   "q-one-signature",
+   "q-continuity"
+  ],
+  "why_good": "A weekly photo journal for close friends that starts by backfilling past weeks from photos you already took, so a new profile is full on day one.",
+  "contexts": [
+   "social apps with a cold-start problem",
+   "journals and memories",
+   "onboarding that imports instead of asking"
+  ],
+  "not_for": "Apps with nothing personal to import.",
+  "dial": "Subtle: suggest last week's photos on the first screen. Loud: onboarding is filling your own past weeks.",
+  "technique": "Photo library picker with weeks as sections; selected photos fly into their week with a layout transition; permission asked at that moment, not at launch.",
+  "build_path": [
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "expo-image-picker",
+    "url": "https://docs.expo.dev/versions/latest/sdk/imagepicker/"
+   }
+  ],
+  "assets_needed": "The user's photos.",
+  "checked": "2026-12-14",
+  "elements": [
+   "onboarding"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "grug",
+  "title": "grug: a caveman voice carries the app",
+  "url": "https://apps.apple.com/us/app/grug/id6751649802",
+  "kind": "app",
+  "by": "Ocho",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/grug/id6751649802",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  },
+  "qualities": [
+   "q-voice",
+   "q-one-signature"
+  ],
+  "why_good": "Daily reflection through one short wisdom a day, written in a caveman voice ('every sunrise grug share one wisdom'), which you can draw on and share. The character makes a small habit playful. Apple Design Award 2026, Delight and Fun.",
+  "contexts": [
+   "journaling and reflection",
+   "daily prompts",
+   "apps that want a character"
+  ],
+  "not_for": "Serious or sensitive domains where a joke voice would grate.",
+  "dial": "Subtle: a voice in empty states and prompts. Loud: the whole app speaks as a character.",
+  "technique": "Copy as a design system (a voice guide); one daily card; a drawing layer with Skia paths and Gesture Handler; share as an image.",
+  "build_path": [
+   {
+    "label": "React Native Skia",
+    "url": "https://shopify.github.io/react-native-skia/"
+   },
+   {
+    "label": "React Native Gesture Handler 3",
+    "url": "https://docs.swmansion.com/react-native-gesture-handler/"
+   }
+  ],
+  "assets_needed": "Writing; character art.",
+  "checked": "2026-12-14",
+  "elements": [
+   "onboarding",
+   "type-motion"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "strava-trial-paywall",
+  "title": "Strava: the trial as a timeline",
+  "url": "https://apps.apple.com/us/app/strava-run-bike-walk/id426826309",
+  "kind": "app",
+  "by": "Strava",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/strava-run-bike-walk/id426826309",
+    "https://pablooo.club"
+   ]
+  },
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "The upgrade screen shows the trial as a vertical timeline: today you unlock the features, two days before the end you get a reminder, in 30 days you are charged. Under the button: the exact charge date and when you can cancel. 'See all plans' is a second, outlined action and the close button is visible from the start. Seen as a real screen in Pablooo.",
+  "contexts": [
+   "subscription paywalls",
+   "trial offers",
+   "any commitment with dates"
+  ],
+  "not_for": "One-off purchases.",
+  "dial": "Subtle: the charge date in words under the button. Loud: a full timeline with a reminder promise.",
+  "technique": "Three rows on a vertical line drawn in SVG; dates computed from the store's trial period; schedule the reminder notification the screen promises.",
+  "build_path": [
+   {
+    "label": "App Review Guidelines 3.1 (in-app purchase, subscriptions)",
+    "url": "https://developer.apple.com/app-store/review/guidelines/"
+   },
+   {
+    "label": "Expo Router modals and form sheets",
+    "url": "https://docs.expo.dev/router/advanced/modals/"
+   }
+  ],
+  "assets_needed": "Store prices and trial terms.",
+  "checked": "2026-12-14",
+  "elements": [
+   "paywalls"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "alltrails-paywall",
+  "title": "AllTrails: the paywall shows the feature working",
+  "url": "https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943",
+  "kind": "app",
+  "by": "AllTrails",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943",
+    "https://pablooo.club"
+   ]
+  },
+  "qualities": [
+   "q-real-scene",
+   "q-control-state"
+  ],
+  "why_good": "The top half of the upgrade screen is the paid feature itself: a trail on a map being downloaded for offline use. Three feature rows follow, then the price in plain words ('for 1 year, then … per year') and 'Cancel anytime'. Seen as a real screen in Pablooo.",
+  "contexts": [
+   "subscription paywalls",
+   "feature upsells at the moment of need"
+  ],
+  "not_for": "Products whose paid feature can't be shown.",
+  "dial": "Subtle: a screenshot of the feature as the hero. Loud: a live, animated preview of the feature.",
+  "technique": "Hero area renders the real feature (map snapshot or a short loop); feature rows in the product's words; price and renewal from the store; close in the header.",
+  "build_path": [
+   {
+    "label": "App Review Guidelines 3.1 (in-app purchase, subscriptions)",
+    "url": "https://developer.apple.com/app-store/review/guidelines/"
+   },
+   {
+    "label": "Expo Router modals and form sheets",
+    "url": "https://docs.expo.dev/router/advanced/modals/"
+   }
+  ],
+  "assets_needed": "A real view of the paid feature.",
+  "checked": "2026-12-14",
+  "elements": [
+   "paywalls"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "monzo",
+  "title": "Monzo: a notification for every payment",
+  "url": "https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659",
+  "kind": "app",
+  "by": "Monzo Bank",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659"
+   ]
+  },
+  "qualities": [
+   "q-control-state"
+  ],
+  "why_good": "Money in and out arrives as an instant notification, so the phone confirms a card payment before the receipt does. Feedback lives where the person already looks.",
+  "contexts": [
+   "banking and payments",
+   "deliveries and orders",
+   "any event that happens away from the app"
+  ],
+  "not_for": "Low-value events that would become noise.",
+  "dial": "Subtle: a notification per important event. Loud: rich notifications with actions and a live balance.",
+  "technique": "Server push with expo-notifications; actionable categories; the in-app feed mirrors the notifications; permission asked after the first payment, not at launch.",
+  "build_path": [
+   {
+    "label": "HIG: Notifications",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/notifications"
+   },
+   {
+    "label": "expo-notifications",
+    "url": "https://docs.expo.dev/versions/latest/sdk/notifications/"
+   }
+  ],
+  "assets_needed": "A backend that sends events.",
+  "checked": "2026-12-14",
+  "elements": [
+   "feedback-toasts"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "watch-duty",
+  "title": "Watch Duty: alerts checked by people",
+  "url": "https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924",
+  "kind": "app",
+  "by": "Sherwood Forestry Service",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924",
+    "https://developer.apple.com/design/awards/2025/"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-voice"
+  ],
+  "why_good": "Wildfire and flood alerts vetted by active and retired firefighters and dispatchers ('not robots or AI'), shown on street and satellite maps with real-time updates. Trust is part of the feedback. Apple Design Award 2025, Social Impact.",
+  "contexts": [
+   "safety and emergency apps",
+   "alerts with a map",
+   "feeds where the source matters"
+  ],
+  "not_for": "Casual feeds.",
+  "dial": "Subtle: who verified it, in the alert. Loud: a live map where every update names its source.",
+  "technique": "Push alerts with critical categories where allowed; a map (expo-maps or react-native-maps) with live layers; the alert detail names its reporter and time.",
+  "build_path": [
+   {
+    "label": "HIG: Notifications",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/notifications"
+   },
+   {
+    "label": "expo-maps",
+    "url": "https://docs.expo.dev/versions/latest/sdk/maps/"
+   }
+  ],
+  "assets_needed": "A trusted data source.",
+  "checked": "2026-12-14",
+  "elements": [
+   "feedback-toasts",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "locket",
+  "title": "Locket: friends' photos on your home screen",
+  "url": "https://apps.apple.com/us/app/locket-widget/id1600525061",
+  "kind": "app",
+  "by": "Locket Labs",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/locket-widget/id1600525061"
+   ]
+  },
+  "qualities": [
+   "q-one-signature"
+  ],
+  "why_good": "The app is mostly a widget: a friend's new photo appears on your home screen, and tapping the widget opens the camera to reply. Feedback arrives outside the app, where you look many times a day.",
+  "contexts": [
+   "social apps for close friends",
+   "anything glanceable",
+   "widget-first products"
+  ],
+  "not_for": "Content that needs context or reading.",
+  "dial": "Subtle: a widget that mirrors the latest item. Loud: the widget is the product.",
+  "technique": "WidgetKit extension (via a config plugin and a dev build) fed from shared storage; deep link from the widget into the camera route.",
+  "build_path": [
+   {
+    "label": "HIG: Widgets",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/widgets"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "feedback-toasts"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "guitar-wiz",
+  "title": "Guitar Wiz: the tuner unfolds with the phone",
+  "url": "https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002",
+  "kind": "app",
+  "by": "Bijoy Thangaraj",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  },
+  "qualities": [
+   "q-continuity"
+  ],
+  "why_good": "Open a foldable and the tuner transforms from the outer display to the larger inner one; spoken guidance covers pitch and finger placement. Apple Design Award 2026, Inclusivity.",
+  "contexts": [
+   "foldable and resizable layouts",
+   "tools used hands-busy",
+   "accessibility through voice"
+  ],
+  "not_for": "Apps that never change size.",
+  "dial": "Subtle: the layout reflows with a transition when the window changes. Loud: the main object travels and grows into the new space.",
+  "technique": "Read window size and posture (useWindowDimensions, expo-hinge on iOS 27.1+ and Android); animate the main element's frame with a layout transition; VoiceOver announcements for guidance.",
+  "build_path": [
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   },
+   {
+    "label": "Expo SDK 58: iOS 27 and iPhone Duo",
+    "url": "https://expo.dev/changelog/sdk-58"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "transitions"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ia-writer",
+  "title": "iA Writer: focus mode dims all but one sentence",
+  "url": "https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172",
+  "kind": "app",
+  "by": "Information Architects",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172",
+    "https://developer.apple.com/design/awards/2025/"
+   ]
+  },
+  "qualities": [
+   "q-light-focus",
+   "q-type-object"
+  ],
+  "why_good": "Focus Mode dims everything except the current sentence or paragraph, so typography itself becomes the focus control. Apple Design Award 2025 finalist, Interaction.",
+  "contexts": [
+   "writing and reading apps",
+   "step-by-step instructions",
+   "any long text with a current position"
+  ],
+  "not_for": "Scanning tasks where everything must stay visible.",
+  "dial": "Subtle: the current paragraph at full contrast, the rest at 40 %. Loud: the current sentence alone, the rest nearly gone.",
+  "technique": "Split text into sentences or paragraphs; the active one follows the cursor or scroll position; opacity animates per block on the UI thread.",
+  "build_path": [
+   {
+    "label": "HIG: Typography",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+   },
+   {
+    "label": "Reanimated 4 (springs, layout transitions)",
+    "url": "https://docs.swmansion.com/react-native-reanimated/"
+   }
+  ],
+  "assets_needed": "A good reading face.",
+  "checked": "2026-12-14",
+  "elements": [
+   "type-motion"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "crouton",
+  "title": "Crouton: one step at a time while you cook",
+  "url": "https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987",
+  "kind": "app",
+  "by": "Devin Davies",
+  "built_with": {
+   "stack": [
+    "native iOS app"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987",
+    "https://developer.apple.com/design/awards/2024/"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-type-object"
+  ],
+  "why_good": "Step-by-step mode shows one step at a time; tap an ingredient inside the step to see its quantity without jumping back, and a hands-free mode moves on without touching the phone. Apple Design Award 2024, Interaction.",
+  "contexts": [
+   "recipes and instructions",
+   "workouts and routines",
+   "any flow used with busy hands"
+  ],
+  "not_for": "Reference content people scan rather than follow.",
+  "dial": "Subtle: large type with one step per screen. Loud: inline quantities and hands-free navigation.",
+  "technique": "A pager of steps with large type; ingredients as inline pressable tokens that open a popover; keep the screen awake; voice or gesture to advance.",
+  "build_path": [
+   {
+    "label": "HIG: Typography",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+   },
+   {
+    "label": "expo-keep-awake",
+    "url": "https://docs.expo.dev/versions/latest/sdk/keep-awake/"
+   }
+  ],
+  "assets_needed": "None.",
+  "checked": "2026-12-14",
+  "elements": [
+   "type-motion",
+   "lists-sections"
+  ],
+  "status": "candidate"
  }
 ]

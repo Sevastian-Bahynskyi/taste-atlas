@@ -17,6 +17,8 @@ Start with the user's task, real content, existing brand, components and platfor
 - **Create** — Reuse established patterns for a component. For new screens or direction use [design](design.md). Propose in plain text and wait for a choice before changing direction unless already decided or delegated.
 - **Explore** — Show distinct options with sources, fit and tradeoffs. Recommend one. Stop before building.
 
+**App work** (Expo, React Native): start at [mobile](mobile.md). Native first, then one signature moment per screen; it links the motion contract, real apps by element and runnable demos.
+
 ## Retrieve only what helps
 
 Resolve paths from this SKILL.md. For inspiration run `node "<skill>/scripts/find.mjs" cards-galleries` or replace the argument with an English term, alias or ID. Translate queries as needed. Use up to three results. Skip rejected ideas. Preview and confirm uncertain verdicts. If needed read one [element](elements/README.md) or [problem](problems.md). Without Node, grep [the index](library/INDEX.md) by alias. Never load whole indexes or browse demo code. Open only the chosen demo. See [library](library/README.md) for playback and verdicts. Keep personal decisions in the project.

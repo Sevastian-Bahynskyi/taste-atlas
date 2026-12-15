@@ -31,6 +31,54 @@ Also: [Nothing teleports](q-continuity.md)
 - **Build path:** [MDN: CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) · [Motion layout animations](https://motion.dev/docs/react-layout-animations) · [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API)
 - **Built with:** Apple's in-house web stack
 
+### (Not Boring) Weather: skins that restyle the whole app
+
+[apps.apple.com/us/app/not-boring-weather/id1531063436](https://apps.apple.com/us/app/not-boring-weather/id1531063436) · app · Not Boring Software · checked 2026-12-14
+
+Also: [Feedback you can feel](q-felt.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A forecast designed like a 3D video game, with collectable app icons and skins that change the design of the entire app to match your mood. Same data, many moods, and a reason to open a utility every day.
+- **Contexts:** utilities that want personality; themes as a paid extra; collectable cosmetics
+- **Not for:** Apps where a theme would hide important state (finance, health alerts).
+- **Dial:** Subtle: two or three palettes chosen in settings. Loud: whole-app skins with their own 3D scenes and icons.
+- **Technique:** Theme tokens in one place; a skin swaps tokens, background scene and app icon (expo-dynamic-app-icon or the platform API); animate the swap with a crossfade.
+- **Needs:** A set of designed skins.
+- **Build path:** [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/) · [React Native Skia](https://shopify.github.io/react-native-skia/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/not-boring-weather/id1531063436))
+
+### Kino: one-tap colour grades by named filmmakers
+
+[apps.apple.com/us/app/kino-pro-video-camera/id6472380172](https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172) · app · Lux Optics · checked 2026-12-14
+
+Also: [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Instant Grade: pick a preset made by a named filmmaker and record with that look baked in, no edit required. A segmented choice of moods replaces a page of colour sliders, and the preview updates live.
+- **Contexts:** preset pickers; filters and themes; any choice better shown than described
+- **Not for:** Choices that need fine numeric control.
+- **Dial:** Subtle: a row of named presets with a live preview. Loud: presets with a face and a story per creator.
+- **Technique:** Horizontal snapping list of presets; the selected one drives a shader on the preview (Skia RuntimeEffect or a LUT); selection haptic on snap.
+- **Needs:** Real presets with names people recognise.
+- **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172))
+
+### Partiful: the invite is a poster
+
+[apps.apple.com/us/app/partiful-party-invite-maker/id1662982304](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304) · app · Partiful Co. · checked 2026-12-14
+
+Also: [Art direction carries the page](q-art-direction.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** An event page with themes, effects and posters you pick or upload, and guests who need no app to reply. The card people receive carries the mood of the event, not a form.
+- **Contexts:** invites and events; shareable cards; creator pages
+- **Not for:** Formal or transactional messages.
+- **Dial:** Subtle: one themed header image. Loud: full themes with motion effects behind the details.
+- **Technique:** A card component whose theme (palette, type, background effect) is data; Skia or Lottie for the effect layer; the details stay readable on top.
+- **Needs:** Theme artwork.
+- **Build path:** [React Native Skia](https://shopify.github.io/react-native-skia/) · [lottie-react-native](https://github.com/lottie-react-native/lottie-react-native)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304))
+
 ## Also shows this quality
 
 - [Oryzo AI: a cork coaster sold like a launch](q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch): single-product launch; hardware or accessory page; feature-by-feature product tour

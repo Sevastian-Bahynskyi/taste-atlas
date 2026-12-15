@@ -35,7 +35,8 @@
 ## Build
 - **Feel:** press scale ~0.97 on `:active`/pressIn, 100–160 ms ease-out; exits faster than entrances; never animate from `scale(0)` (Emil's skill has the full list: route to **emil-design-eng**).
 - **Web:** Motion or CSS; rollover text = two stacked copies in an `overflow: clip` box; liquid arrow = SVG path morph or `clip-path`; tick = `stroke-dashoffset`.
-- **Native:** Reanimated `withSpring`, `expo-haptics` (`impactAsync` light on press, `notificationAsync` on success/error), shared-element via expo-router transitions; route to **expo-animation**.
+- **Native:** `pressto` `PressableScale` or Reanimated 4 `:active` for press; `withSpring` with `dampingRatio` 1; haptics from the [vocabulary](../mobile/motion.md#haptic-vocabulary) (none on plain taps, `notificationAsync` on success or error); hold and drag with Gesture Handler 3 `usePanGesture` / `useLongPressGesture`; route to **expo-animation**. App demo: [native block](../native/INDEX.md#buttons-controls) (`n-hold-to-send`).
+- **In apps:** Things 3 Magic Plus, drag the + into the list (https://apps.apple.com/us/app/things-3/id904237743) · Family, labels morph over shared letters (https://benji.org/family-values) · Halide, focus peaking and a loupe for manual focus (https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368) · (Not Boring) Calculator, a 3D keypad with sound (https://apps.apple.com/us/app/not-boring-calculator/id1533591596).
 
 ## Look for more
 Details → Button filter · Originkit → Button (30) and Interactive (149) · Magic UI / Motion Primitives buttons · KAWAI text effects for labels.
@@ -47,4 +48,6 @@ Details → Button filter · Originkit → Button (30) and Interactive (149) · 
 - [Family (iOS wallet): fly, don't teleport](../references/qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport): https://benji.org/family-values
 - [Things 3: the Magic Plus button](../references/qualities/q-control-state.md#things-3-the-magic-plus-button): https://culturedcode.com/things/
 - [Dynamic Island and Live Activities](../references/qualities/q-control-state.md#dynamic-island-and-live-activities): https://developer.apple.com/design/human-interface-guidelines/live-activities
+- (candidate) [Halide: manual focus with peaking and a loupe](../references/qualities/q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
+- (candidate) [(Not Boring) Camera: a camera you can feel](../references/qualities/q-felt.md#not-boring-camera-a-camera-you-can-feel): https://apps.apple.com/us/app/not-boring-camera/id6737783441
 <!-- refs:end -->

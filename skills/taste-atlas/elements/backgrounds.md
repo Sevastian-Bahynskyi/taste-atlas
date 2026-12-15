@@ -47,6 +47,8 @@ Gradients are not the problem; bad gradients are. The rules (light on a ground, 
 ## Look for more
 Originkit → Background (317) · React Bits backgrounds · Paper Shaders gallery (shaders.paper.design) · getlayers free tools · [`../techniques/catalog.md`](../techniques/catalog.md) (45 recipe shaders here).
 
+**App demo:** `n-dusk-field`, drifting colour fields with grain as a Skia `RuntimeEffect` (`half4 main(float2 xy)`, time from `useClock`) ([native block](../native/INDEX.md#backgrounds)).
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
@@ -58,4 +60,7 @@ Originkit → Background (317) · React Bits backgrounds · Paper Shaders galler
 - [Ridgeline: real terrain, built by Claude through the Webflow MCP](../references/qualities/q-scroll-playhead.md#ridgeline-real-terrain-built-by-claude-through-the-webflow-mcp): https://topography.webflow.io/
 - [Sunseto: keep today's sun for tonight (Meng To, Claude-built)](../references/qualities/q-light-focus.md#sunseto-keep-todays-sun-for-tonight-meng-to-claude-built): https://sunset.mengto.here.now/
 - ★ [Grainient: what premium gradients look like](../references/qualities/q-light-focus.md#grainient-what-premium-gradients-look-like): https://grainient.supply/
+- (candidate) [Moonlitt: Liquid Glass over a real moon](../references/qualities/q-glass.md#moonlitt-liquid-glass-over-a-real-moon): https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902
+- (candidate) [(Not Boring) Weather: skins that restyle the whole app](../references/qualities/q-colourway.md#not-boring-weather-skins-that-restyle-the-whole-app): https://apps.apple.com/us/app/not-boring-weather/id1531063436
+- (candidate) [Partiful: the invite is a poster](../references/qualities/q-colourway.md#partiful-the-invite-is-a-poster): https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
 <!-- refs:end -->

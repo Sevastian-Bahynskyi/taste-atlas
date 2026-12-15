@@ -7168,6 +7168,171 @@
    "demo": "demos/micro-interactions/r4-progress-goal-gradient.js"
   },
   {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943"
+   ],
+   "id": "alltrails-paywall",
+   "kind": "ref",
+   "name": "AllTrails: the paywall shows the feature working",
+   "element": "paywalls",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080"
+   ],
+   "id": "arc-search",
+   "kind": "ref",
+   "name": "Arc Search: opens straight into typing",
+   "element": "headers-search",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249"
+   ],
+   "id": "bevel",
+   "kind": "ref",
+   "name": "Bevel: one score, open for detail",
+   "element": "numbers-data",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465"
+   ],
+   "id": "capwords",
+   "kind": "ref",
+   "name": "CapWords: a photo becomes a word sticker",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987"
+   ],
+   "id": "crouton",
+   "kind": "ref",
+   "name": "Crouton: one step at a time while you cook",
+   "element": "type-motion",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/fantastical-calendar/id718043190"
+   ],
+   "id": "fantastical",
+   "kind": "ref",
+   "name": "Fantastical: one field that understands sentences",
+   "element": "forms-inputs",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102"
+   ],
+   "id": "gentler-streak",
+   "kind": "ref",
+   "name": "Gentler Streak: rest keeps the streak",
+   "element": "states-empty-404-loaders",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/grug/id6751649802"
+   ],
+   "id": "grug",
+   "kind": "ref",
+   "name": "grug: a caveman voice carries the app",
+   "element": "onboarding",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002"
+   ],
+   "id": "guitar-wiz",
+   "kind": "ref",
+   "name": "Guitar Wiz: the tuner unfolds with the phone",
+   "element": "transitions",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368"
+   ],
+   "id": "halide",
+   "kind": "ref",
+   "name": "Halide: manual focus with peaking and a loupe",
+   "element": "buttons-controls",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172"
+   ],
+   "id": "ia-writer",
+   "kind": "ref",
+   "name": "iA Writer: focus mode dims all but one sentence",
+   "element": "type-motion",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
    "aliases": [
     "infinite corridor",
     "clothesline"
@@ -7180,6 +7345,216 @@
    "kind": "ref",
    "name": "ITom Dev: a hand-drawn corridor of doors",
    "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172"
+   ],
+   "id": "kino",
+   "kind": "ref",
+   "name": "Kino: one-tap colour grades by named filmmakers",
+   "element": "toggles-segmented",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/locket-widget/id1600525061"
+   ],
+   "id": "locket",
+   "kind": "ref",
+   "name": "Locket: friends' photos on your home screen",
+   "element": "feedback-toasts",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659"
+   ],
+   "id": "monzo",
+   "kind": "ref",
+   "name": "Monzo: a notification for every payment",
+   "element": "feedback-toasts",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902"
+   ],
+   "id": "moonlitt",
+   "kind": "ref",
+   "name": "Moonlitt: Liquid Glass over a real moon",
+   "element": "tab-bar",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/not-boring-camera/id6737783441"
+   ],
+   "id": "not-boring-camera",
+   "kind": "ref",
+   "name": "(Not Boring) Camera: a camera you can feel",
+   "element": "buttons-controls",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/not-boring-habits/id1593891243"
+   ],
+   "id": "not-boring-habits",
+   "kind": "ref",
+   "name": "(Not Boring) Habits: no streaks, no guilt",
+   "element": "numbers-data",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/not-boring-weather/id1531063436"
+   ],
+   "id": "not-boring-weather",
+   "kind": "ref",
+   "name": "(Not Boring) Weather: skins that restyle the whole app",
+   "element": "backgrounds",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/notion-calendar/id1607562761"
+   ],
+   "id": "notion-calendar",
+   "kind": "ref",
+   "name": "Notion Calendar: pull to another time zone",
+   "element": "forms-inputs",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
+   ],
+   "id": "partiful",
+   "kind": "ref",
+   "name": "Partiful: the invite is a poster",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020"
+   ],
+   "id": "retro-app",
+   "kind": "ref",
+   "name": "Retro: start from your camera roll",
+   "element": "onboarding",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/strava-run-bike-walk/id426826309"
+   ],
+   "id": "strava-trial-paywall",
+   "kind": "ref",
+   "name": "Strava: the trial as a timeline",
+   "element": "paywalls",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946"
+   ],
+   "id": "structured",
+   "kind": "ref",
+   "name": "Structured: the day as one timeline",
+   "element": "lists-sections",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071"
+   ],
+   "id": "tide-guide",
+   "kind": "ref",
+   "name": "Tide Guide: full-screen charts you switch with a tap",
+   "element": "numbers-data",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924"
+   ],
+   "id": "watch-duty",
+   "kind": "ref",
+   "name": "Watch Duty: alerts checked by people",
+   "element": "feedback-toasts",
    "candidate": true,
    "verdicts": [],
    "status": "open",

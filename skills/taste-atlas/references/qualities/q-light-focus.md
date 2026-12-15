@@ -61,8 +61,26 @@ Also: [One product, many moods](q-colourway.md)
 - **Build path:** [Premium gradient rules and palettes (this repo)](https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/gradients.md) · [OKLab (Björn Ottosson)](https://bottosson.github.io/posts/oklab/)
 - **Built with:** Framer, pre-rendered 4K–12K stills, video loops, a WebGL shader tool (shader.grainient.supply) ([source 1](https://grainient.supply/collections), [source 2](https://shader.grainient.supply/))
 
+### iA Writer: focus mode dims all but one sentence
+
+[apps.apple.com/us/app/ia-writer-focused-writing/id775737172](https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172) · app · Information Architects · checked 2026-12-14
+
+Also: [Type set like an object](q-type-object.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Focus Mode dims everything except the current sentence or paragraph, so typography itself becomes the focus control. Apple Design Award 2025 finalist, Interaction.
+- **Contexts:** writing and reading apps; step-by-step instructions; any long text with a current position
+- **Not for:** Scanning tasks where everything must stay visible.
+- **Dial:** Subtle: the current paragraph at full contrast, the rest at 40 %. Loud: the current sentence alone, the rest nearly gone.
+- **Technique:** Split text into sentences or paragraphs; the active one follows the cursor or scroll position; opacity animates per block on the UI thread.
+- **Needs:** A good reading face.
+- **Build path:** [HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [Reanimated 4 (springs, layout transitions)](https://docs.swmansion.com/react-native-reanimated/)
+- **Built with:** native iOS app ([source 1](https://apps.apple.com/us/app/ia-writer-focused-writing/id775737172), [source 2](https://developer.apple.com/design/awards/2025/))
+
 ## Also shows this quality
 
 - [Immersive Garden: plaster relief home](q-real-scene.md#immersive-garden-plaster-relief-home): studio or portfolio home; luxury brand storytelling; museum or gallery
 - [Apple AirPods Pro 3 page](q-scroll-playhead.md#apple-airpods-pro-3-page): hardware product page; app feature tour; annual report / big numbers
 - [Apple Music: time-synced lyrics](q-type-object.md#apple-music-time-synced-lyrics): video captions and transcripts; reading mode with a reading line; guided onboarding copy
+- [Moonlitt: Liquid Glass over a real moon](q-glass.md#moonlitt-liquid-glass-over-a-real-moon): mobile tab bar over full-bleed imagery; astronomy, weather or nature apps; a date scrubber over a visual
+- [Halide: manual focus with peaking and a loupe](q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): camera and media tools; precision sliders and dials; pro tools on a phone

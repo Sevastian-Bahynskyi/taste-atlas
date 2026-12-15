@@ -16,11 +16,18 @@
 | Error in place, with the fix | Says what happened and how to fix it; shake + haptic for a wrong code | Arshan buttons reel 0:07, https://www.instagram.com/reel/Dgp_nxgSOdu/ |
 | Empty with one action | One sentence of why it's empty and the button that fills it | — |
 | Live state at a glance | The state lives on the item itself (Dynamic Island, Flighty) | references below |
+| A miss is not a failure | Rest days keep the streak alive; the empty day is framed as recovery | Gentler Streak, ADA 2024 (https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102) |
+| Something to play with while waiting | The logo is a fidget spinner | Arc Search (https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080) |
 
 **2 + 1 here:** the third colour on the action that gets people out of the state.
 
+## Native
+Skeletons at the final row height and radius; `expo-image` with a blurhash `placeholder` and `transition`; `RefreshControl` for refresh, distinct from first load; an offline banner with cached content; errors inline with a retry, never `Alert.alert`. Every data screen has empty, error, offline and refresh branches ([mobile/slop.md](../mobile/slop.md)).
+
 ## Look for more
 Originkit → Loader (31) · Details → filter by 404 / Empty.
+
+**App demo:** `n-skeleton-swap`, a skeleton in the final layout that the posts fade in over ([native block](../native/INDEX.md#states-empty-404-loaders)).
 
 <!-- refs:start (generated from data/refs.json) -->
 ## References
@@ -29,4 +36,7 @@ Originkit → Loader (31) · Details → filter by 404 / Empty.
 - [Flighty: flight state you read at a glance](../references/qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance): https://flighty.com/
 - [Bruno Simon: drive a toy car through the portfolio](../references/qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio): https://bruno-simon.com/
 - [Dynamic Island and Live Activities](../references/qualities/q-control-state.md#dynamic-island-and-live-activities): https://developer.apple.com/design/human-interface-guidelines/live-activities
+- (candidate) [Arc Search: opens straight into typing](../references/qualities/q-one-signature.md#arc-search-opens-straight-into-typing): https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080
+- (candidate) [(Not Boring) Habits: no streaks, no guilt](../references/qualities/q-voice.md#not-boring-habits-no-streaks-no-guilt): https://apps.apple.com/us/app/not-boring-habits/id1593891243
+- (candidate) [Gentler Streak: rest keeps the streak](../references/qualities/q-voice.md#gentler-streak-rest-keeps-the-streak): https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102
 <!-- refs:end -->

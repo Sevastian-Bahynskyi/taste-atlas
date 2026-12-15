@@ -6,6 +6,7 @@ One page per element. Each page says what the element is for, lists the ways to 
 |---|---|
 | Navigation (web) | [navigation-web.md](navigation-web.md) |
 | Tab bar and app navigation | [tab-bar.md](tab-bar.md) |
+| Headers, search and toolbars (mobile) | [headers-search.md](headers-search.md) |
 | Buttons and controls | [buttons-controls.md](buttons-controls.md) |
 | Toggles, segmented controls, pickers | [toggles-segmented.md](toggles-segmented.md) |
 | Forms and inputs | [forms-inputs.md](forms-inputs.md) |
@@ -14,6 +15,7 @@ One page per element. Each page says what the element is for, lists the ways to 
 | Lists of services, projects, features | [lists-sections.md](lists-sections.md) |
 | Cards, galleries, carousels | [cards-galleries.md](cards-galleries.md) |
 | Sheets, drawers, modals | [sheets-modals.md](sheets-modals.md) |
+| Feedback: toasts, haptics, banners, live activities | [feedback-toasts.md](feedback-toasts.md) |
 | Footer | [footer.md](footer.md) |
 | Backgrounds and surfaces | [backgrounds.md](backgrounds.md) |
 | Text and type in motion | [type-motion.md](type-motion.md) |
@@ -23,6 +25,9 @@ One page per element. Each page says what the element is for, lists the ways to 
 | Numbers, stats, data | [numbers-data.md](numbers-data.md) |
 | Empty states, errors, 404, loaders | [states-empty-404-loaders.md](states-empty-404-loaders.md) |
 | Onboarding and first run | [onboarding.md](onboarding.md) |
+| Paywalls and plans (mobile) | [paywalls.md](paywalls.md) |
 | Logos and brand marks in motion | [logos-brand-marks.md](logos-brand-marks.md) |
+
+For app work, real apps by element are in [mobile/apps.md](../mobile/apps.md).
 
 **Adding to a page:** a new way needs a name, one line of what you see, where it's live (URL, or reel + second) and how to build it. When the owner rates one, mark it ★ or remove it.

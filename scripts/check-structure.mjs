@@ -8,6 +8,7 @@ import { join, dirname, relative, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { allFiles, slug } from "./build.mjs";
 import { libraryFiles } from "./build-library.mjs";
+import { nativeFiles } from "./build-native.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ATLAS = join(ROOT, "skills/taste-atlas");
@@ -20,8 +21,11 @@ const BUDGET = [ // [path regex relative to ROOT, max lines]
   [/^skills\/taste-atlas\/(checks|mobile)\.md$/, 60],
   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],
-  [/^skills\/taste-atlas\/library\/INDEX\.md$/, 500], // grep it or read one element block; never whole
+  [/^skills\/taste-atlas\/library\/INDEX\.md$/, 540], // grep it or read one element block; never whole (540: 25 app references, 14 Dec 2026)
   [/^skills\/taste-atlas\/library\/README\.md$/, 80],
+  [/^skills\/taste-atlas\/native\/README\.md$/, 80],
+  [/^skills\/taste-atlas\/native\/INDEX\.md$/, 200],
+  [/^skills\/taste-atlas\/mobile\/.+\.md$/, 120],
 ];
 const fails = [];
 const fail = (m) => fails.push(m);
@@ -53,6 +57,9 @@ for (const e of libIdx.entries) {
     if (!src.includes(`id: "${e.id}"`) || !/export const tile\b/.test(src) || !/export const mount\b/.test(src)) fail(`library: ${e.demo} must export tile (id "${e.id}") and mount`);
   }
 }
+
+// 2c. native (React Native) index and the lab registry up to date
+for (const [p, c] of Object.entries(nativeFiles())) if (!existsSync(p) || read(p) !== c) fail(`stale native file: ${rel(p)} (run node scripts/build-native.mjs)`);
 
 // 3. links and anchors
 const mdFiles = [join(ROOT, "README.md"), join(ROOT, "AGENTS.md"), ...walk(join(ROOT, "skills")).filter((p) => p.endsWith(".md"))];

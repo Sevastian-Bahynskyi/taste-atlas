@@ -29,4 +29,18 @@ Reel https://www.instagram.com/reel/DgdzEbsIdqC/ (Kopp)
 Rows = semantic list of links; the effect sits on `:hover`/`:focus-visible` (and a tap state on phones). Scroll unfold: `animation-timeline: view()` with a `@supports` fallback. Cursor image: one absolutely positioned image, lerped with rAF only while hovering.
 
 ## Native
-FlashList with a pressable row; expand with Reanimated layout animations; images via expo-image.
+FlashList 2 for feeds, Legend List for chat; a pressable row with `Link.Preview` and `Link.Menu`; expand with Reanimated layout transitions; images via expo-image. Grouped, inset sections for settings, not a card per row.
+
+| Way (app) | What happens | Seen in |
+|---|---|---|
+| Swipe with a commit point | The action grows from the edge; past the line it fills the row with a tick, release and the gap closes, Undo offered | Apple Mail; app demo `n-swipe-actions` ([native block](../native/INDEX.md#lists-sections)) |
+| Drag to insert | Drag the add button into the list; a gap opens where the item will land | Things 3 Magic Plus (https://apps.apple.com/us/app/things-3/id904237743) |
+| Day as a timeline | Tasks and calendar on one drag-and-drop line | Structured, ADA 2026 finalist (https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946) |
+
+<!-- refs:start (generated from data/refs.json) -->
+## References
+
+- [Things 3: the Magic Plus button](../references/qualities/q-control-state.md#things-3-the-magic-plus-button): https://culturedcode.com/things/
+- (candidate) [Structured: the day as one timeline](../references/qualities/q-continuity.md#structured-the-day-as-one-timeline): https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946
+- (candidate) [Crouton: one step at a time while you cook](../references/qualities/q-control-state.md#crouton-one-step-at-a-time-while-you-cook): https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987
+<!-- refs:end -->

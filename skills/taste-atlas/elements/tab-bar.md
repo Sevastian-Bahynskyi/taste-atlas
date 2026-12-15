@@ -18,6 +18,8 @@
 | Hold a tab for shortcuts ★ | Long-press opens quick actions (like a context menu) | Arshan 0:14 |
 | Big title collapses ★ | Large title shrinks into the nav bar on scroll | Arshan 0:16 (native on iOS) |
 | Swipe back anywhere ★ | Full-screen back gesture, not only the edge | Arshan 0:17 |
+| Slides the way you tapped | The new tab enters from the side of the tab you tapped | Family (https://benji.org/family-values) |
+| Glass bar over a rich picture | The system glass bar floats over full-bleed content | Moonlitt, ADA 2026 Interaction (https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902) |
 
 ★ = the owner picked it. Reel: https://www.instagram.com/reel/Dgtu1cRyLXi/
 
@@ -26,15 +28,19 @@
 **2 + 1 here:** keep the system tint on the selected tab; the third colour belongs to the screen's main action, not the bar.
 
 ## Build (Expo / React Native)
-- **Native first:** `expo-router` NativeTabs, native stack large titles, `headerSearchBarOptions` (route to the **expo-router** and **expo-native-ui** skills).
+- **Native first:** `expo-router` NativeTabs (stable in SDK 58; `role="search"` gives the iOS 26 separate search tab: https://docs.expo.dev/router/advanced/native-tabs/), native stack large titles, `headerSearchBarOptions` (route to the **expo-router** and **expo-native-ui** skills). On Android, `NativeTabs.Trigger.Icon` with `md` needs `expo-symbols`. Headers and search: [headers-search.md](headers-search.md).
 - **Custom only for a brand moment:** Reanimated + Gesture Handler (pager: `react-native-pager-view` or `react-native-tab-view`), `expo-haptics` on selection, `useAnimatedScrollHandler` for shrink-on-scroll (route to **expo-animation**).
 - **Web version:** bottom bar with `position: fixed` + `env(safe-area-inset-bottom)`; scroll direction via one passive listener.
 
 ## Pitfalls
 Custom bar that loses the native minimise and accessibility; swipe-back that fights horizontal carousels; the back-gesture bugs in [`../checks.md`](../checks.md#back-gesture-bugs-mobile-arshan-adili).
 
+**App demo:** `n-tab-shrink`, a floating bar that folds to the current tab while you read ([native block](../native/INDEX.md#tab-bar)). Use NativeTabs unless the bar is the brand moment.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
 - [Apple Liquid Glass (iOS 26 onward)](../references/qualities/q-glass.md#apple-liquid-glass-ios-26-onward): https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/
+- [Family (iOS wallet): fly, don't teleport](../references/qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport): https://benji.org/family-values
+- (candidate) [Moonlitt: Liquid Glass over a real moon](../references/qualities/q-glass.md#moonlitt-liquid-glass-over-a-real-moon): https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902
 <!-- refs:end -->
