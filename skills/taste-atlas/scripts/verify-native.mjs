@@ -41,6 +41,8 @@ try {
   files.push(shot("dark"));
   set("appearance", "light"); set("content_size", "accessibility-extra-extra-extra-large"); await sleep(1500);
   files.push(shot("text-xxxl"));
+  set("appearance", "dark"); await sleep(1200);
+  files.push(shot("text-xxxl-dark"));
 } finally {
   set("appearance", appearance); set("content_size", size);
 }
