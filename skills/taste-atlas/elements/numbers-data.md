@@ -23,6 +23,30 @@
 ## Build
 `font-variant-numeric: tabular-nums`; `Intl.NumberFormat` for units; digits as a vertical strip moved with `transform`. Charts: route to the **dataviz** skill when it's installed. Native: `fontVariant: ['tabular-nums']`; `number-flow-react-native` for per-digit rolls; `react-native-svg` or Skia for charts; `selectionAsync` haptic on each scrub point.
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Readout on subject | [(Not Boring) Camera](https://refero.design/apps/222) puts 1/250 on the photo above the camera controls. | Overlay a tabular output. | Bind the value to the same step as the dial. |
+| Inspect a span | [The Outsiders](https://refero.design/apps/259) links a sleep stage interval to rows of percentages and durations. | Make each interval focusable. | Snap a scrubber to interval boundaries and expose a text summary. |
+| Relative and absolute | [Lumy](https://refero.design/apps/197) pairs time until glow with 5:01 AM and the time zone. | Format one timestamp two ways. | Recompute the countdown on foreground. |
+| Observations | [How We Feel](https://refero.design/apps/14) plots coloured mood samples against a temperature scale. | Give the SVG a table equivalent. | Offer the observations as labelled text on selection. |
+| Numbers in a sentence | [CapWords](https://refero.design/apps/196) embeds word count and recall rate in a readable sentence. | Use inline emphasis. | Nest Text with localised plurals and let the sentence wrap. |
+
+**What ordinary looks like** [Copilot](https://refero.design/apps/100) shows the amount left and a line in a budget card. A direct value often answers the whole question.
+
+## Maps as data
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Live session | [Any Distance](https://refero.design/apps/19) keeps recording metrics and pause immediately under the route map. | Separate the controls from map gestures. | Reserve the bottom inset for session controls. |
+| Places counted | [raum.](https://refero.design/apps/301) fills visited areas with halftone dots and shows 12 / 200. | Clip a repeating SVG pattern by region. | Draw a patterned path from the same IDs as the count. |
+| Route sketch | [Miles](https://refero.design/apps/207) pairs a thin route with distance, duration and pace. | Fit a polyline to its bounds. | Scale the path to the tile and stack the metrics. |
+| Scrub time | [Apple Weather](https://refero.design/apps/65) pairs a radar legend with a playback slider. | Use a range to select the timestamp. | Keep the viewport fixed while switching time layers. |
+| Style samples | [Sunlitt](https://refero.design/apps/113) previews three map styles in a tray over the same location. | Use thumbnail radios. | Change only the map style as the option changes. |
+
+**What ordinary looks like** [Revolut](https://refero.design/apps/74) shows one pin on a small delivery map beside an editable address. Keep the written address even with a larger map.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

@@ -18,6 +18,20 @@
 ## Build
 Keep under 300–400 ms for navigation; longer only for a one-off story. Respect reduced motion: crossfade instead. Never block input during a transition.
 
+## Where it is live on iOS
+
+These are still frames. The transitions below are ways to connect them. Under Reduce Motion, preserve position and change content without travel.
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Stacked steps | [Haptic](https://refero.design/apps/146) shows the edges of two orange cards beside the current step. | Use a snap track with inline padding. | Keep neighbours visible in a paged FlatList. |
+| Registration mark | [VWFNDR + MBL](https://refero.design/apps/320) opens on a white cross at the centre of black. | Reuse that point as the first focus target. | Align the launch mark and the camera overlay. |
+| Recipe close-up | [Crouton](https://refero.design/apps/120) fills the width with the recipe photo under a round close control. | Connect thumbnail and dialog with a view transition. | Expand from the measured crop and return to it. |
+| Lift to edit | [Cosmos](https://refero.design/apps/54) shows one image above the grid with three actions around it. | Give the tile a keyboard menu. | Keep the source cell in place under a context preview. |
+| Selection to playback | [Locket Widget](https://refero.design/apps/80) shows checked photos in a grid above Play. | Keep selected IDs through the view change. | Build playback from the same ordered selection. |
+
+**What ordinary looks like** [Revolut](https://refero.design/apps/74) shows one question, selectable chips and a disabled Continue button. A plain step change is fine when nothing needs to carry over.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

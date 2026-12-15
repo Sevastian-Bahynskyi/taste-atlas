@@ -13,7 +13,6 @@
 | Live Activity | A task in progress lives on the lock screen and the island until it ends | Flighty, flight in progress (https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008); Moonlitt, moonrise |
 | Undo bar | After a reversible delete or send, a bar offers Undo for a few seconds; the action commits when it goes | Mail's Undo Send on iOS (check live); lab demo `n-swipe-actions` |
 | Stacked toasts | Several confirmations stack and expand on touch; a promise toast turns loading into done or failed | Sonner by Emil Kowalski (https://sonner.emilkowal.ski/) |
-| Compact confirmation | A document and a check above a short copy confirmation | [Apple Invites](https://refero.design/apps/163) |
 | Notification per event | Every payment in or out arrives at once | Monzo (https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659) |
 | Widget as feedback | Friends' photos or listening land on the home screen | Locket (https://apps.apple.com/us/app/locket-widget/id1600525061) |
 | Human-checked alert | An alert says who verified it and shows it on a map | Watch Duty, ADA 2025 (https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924) |

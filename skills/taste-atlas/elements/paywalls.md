@@ -49,6 +49,19 @@ Make both reachable from Account. Show the current plan and renewal date there. 
 
 **Check** Close and reopen after cancellation. Check the end date, undo and an expired plan. Simulate a failed deletion. Keep a safe retry and never report success early.
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Receipt | [raum.](https://refero.design/apps/301) prints item codes and a one-time price on a tilted slip above the purchase button. | Use a definition list and mono numbers. | Use tabular price rows and repeat the store price on the button. |
+| Proof print | [VWFNDR + MBL](https://refero.design/apps/320) puts a real monochrome shot and exposure data above the offer. | Use a figure with a caption. | Reuse the gallery layout above purchase, restore and exit. |
+| Plan figurines | [mymind](https://refero.design/apps/3) shows a larger sculpted figure at each tier. | Put labelled radios under each illustration. | Pair every figure with price and selected state. |
+| Price slider | [Loóna](https://refero.design/apps/11) lets the person slide between prices but gives the annual total little space. | Show the full charge beside the range. | Snap to products and put the annual charge first. |
+| Trial calendar | [Opal](https://refero.design/apps/76) marks the diagnosis, today, day six and trial end. | Render an ordered list of dates. | Derive dates from the actual offer. |
+| Three durations | [The Outsiders](https://refero.design/apps/259) puts monthly, annual and lifetime choices in one row. | Keep the units beside the prices. | Stack choices at larger text sizes. |
+
+**What ordinary looks like** [ChatGPT](https://refero.design/apps/29) lists eight benefits and a monthly upgrade with renewal copy. Keep the price and renewal legible even with more elaborate art.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

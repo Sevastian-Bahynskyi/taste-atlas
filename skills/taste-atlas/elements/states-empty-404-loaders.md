@@ -29,6 +29,18 @@ Originkit → Loader (31) · Details → filter by 404 / Empty.
 
 **App demo:** `n-skeleton-swap`, a skeleton in the final layout that the posts fade in over ([native block](../native/INDEX.md#states-empty-404-loaders)).
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Empty filter | [Telegram](https://refero.design/apps/46) pairs a duck holding a phone with an invitation to start a call. | Link to the call picker. | Name the active filter and leave the call action enabled. |
+| Query in progress | [Arc Search](https://refero.design/apps/121) shows the actual query above a first result and pending cards. | Keep a stable list under the query. | Replace placeholders in place as results arrive. |
+| Quiet wait | [Pi](https://refero.design/apps/111) sets a short thinking message over three layers of hills. | Use a static illustration and a status region. | Keep the status readable independently of the art. |
+| Scene first | [Sky Guide](https://refero.design/apps/236) opens on the curve of Earth under stars. | Reuse a background in the first view. | Keep the same scene under live content and show a retry if needed. |
+| Purpose at launch | [Locket Widget](https://refero.design/apps/80) shows a friend's photo as a home screen tile above the loading indicator. | Use a small product preview. | Reuse a local widget preview while starting up. |
+
+**What ordinary looks like** [Family](https://refero.design/apps/47) shows two pale collectible placeholders, an explanation and Receive. A first-use state still needs the next action.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

@@ -17,6 +17,21 @@ Split text with `Intl.Segmenter` or GSAP SplitText (free); animate `transform`/`
 
 **App demo:** `n-stream-reply`, a streaming reply where each word fades up inside one selectable paragraph ([native block](../native/INDEX.md#type-motion)).
 
+## Where it is live on iOS
+
+The screens show type and placement. Treat any timing or movement as a build choice.
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Dimensional digits | [(Not Boring) Weather](https://refero.design/apps/159) fills half the screen with a condensed temperature above a small data table. | Offset text shadows behind live digits. | Overlap duplicate glyphs but expose a single reading. |
+| Station bands | [ROVR](https://refero.design/apps/311) crops huge yellow capitals at the edge beside play controls. | Clip the display layer only. | Keep accessible names whole on the play buttons. |
+| Count over context | [pushr](https://refero.design/apps/305) puts a heavy black 3 over the blurred previous screen. | Swap a centred digit over a backdrop. | Place one tabular digit above a blur. |
+| Bare countdown | [Miles](https://refero.design/apps/207) sets a thin white 2 against black with Cancel below. | Keep Cancel outside the changing text. | Reuse the numeral frame and leave Cancel mounted. |
+| Stacked headline | [Revolut](https://refero.design/apps/74) places white capitals over fanned metal coins. | Stagger the coins below a stable heading. | Keep text in flow and move the artwork separately. |
+| Lead and list | [mymind](https://refero.design/apps/3) pairs a large serif statement with six small lines beneath. | Use a heading and list. | Reveal lines as a group without moving the action. |
+
+**What ordinary looks like** [Loóna](https://refero.design/apps/11) uses a small label and bold sleep result over an illustration. The words can stay still when size already explains the hierarchy.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

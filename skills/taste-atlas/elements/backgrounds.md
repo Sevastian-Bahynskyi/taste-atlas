@@ -49,6 +49,19 @@ Originkit → Background (317) · React Bits backgrounds · Paper Shaders galler
 
 **App demo:** `n-dusk-field`, drifting colour fields with grain as a Skia `RuntimeEffect` (`half4 main(float2 xy)`, time from `useClock`) ([native block](../native/INDEX.md#backgrounds)).
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Light to dark | [Sunlitt](https://refero.design/apps/113) lets sunset colours fall to black behind a plan card. | End the gradient below the text. | Reserve a dark stop behind controls. |
+| Lit horizon | [Lumy](https://refero.design/apps/197) puts a sun marker on a fine arc under a cone of light. | Layer an SVG arc over a radial gradient. | Draw arc and sun from one progress value. |
+| Arch at the edge | [mymind](https://refero.design/apps/3) raises an orange and violet arch from the bottom of a cream page. | Clip an oversized gradient ellipse. | Anchor a masked gradient to the lower edge. |
+| Grain in heat | [Any Distance](https://refero.design/apps/19) uses a grainy red-orange field behind a white offer. | Overlay subtle tiled noise. | Use a static grain layer under live text. |
+| Voice object | [ChatGPT](https://refero.design/apps/29) centres a cloudy blue sphere on white near microphone controls. | Clip the effect to a circle. | Shade just the orb in Skia and freeze it for reduced motion. |
+| Spotlight | [Duolingo](https://refero.design/apps/5) aims a cone at a holographic sticker above benefits. | Mask a radial highlight. | Keep the light behind the sticker and away from copy. |
+
+**What ordinary looks like** [Shazam](https://refero.design/apps/23) uses a vertical blue gradient behind a single round control. Keep the field simple when the control is the whole task.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 

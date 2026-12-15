@@ -33,6 +33,19 @@ expo-router stack with `gestureEnabled` thought through (see the back-gesture li
 - **Show the exact alert.** [Granola](https://refero.design/apps/313) previews the notification on a phone. [Phantom](https://refero.design/apps/160) waits until home. Use the same message template as delivery. Leave Allow to the system ([notifications](notifications.md)).
 - **End in the task.** [Napper](https://refero.design/apps/239) ends in the first sleep log. Replace the setup route with the working log and carry the selected profile into it. Check a quit and restart halfway through.
 
+## Where it is live on iOS
+
+| Way | What you see | Web | App |
+|---|---|---|---|
+| Words as material | [Threads](https://refero.design/apps/42) knots printed ribbons above a single sign-in action. | Keep decorative lettering out of the accessible name. | Place the art above a separate sign-in button. |
+| Window on place | [Lumy](https://refero.design/apps/197) shows a night horizon in an aircraft window with location selection on the sill. | Clip a scene to an oval. | Position a real location button below the view. |
+| Task scatter | [Amie](https://refero.design/apps/78) fills the page with tilted sample tasks. | Rotate examples outside the heading. | Keep examples behind the usable area and clear the button. |
+| Result before filing | [mymind](https://refero.design/apps/3) shows items and a search prompt beside a promise of less organising. | Use a sample search result. | Reuse the search card from the app. |
+| Explain the scale | [Gentler Streak](https://refero.design/apps/128) labels the extremes of a condition bar with a heart in the middle. | Pair a labelled meter with text. | Reuse the same range and marker as the daily view. |
+| Corner preview | [Halide Mark II](https://refero.design/apps/27) reveals the next manual focus page beneath a lifted corner with Skip below. | Clip the current page over the next. | Use a masked corner with explicit Next and Skip. |
+
+**What ordinary looks like** [Crouton](https://refero.design/apps/120) puts an app icon and greeting over a short description and Get Started. Prefer a working example if the product can show one.
+
 <!-- refs:start (generated from data/refs.json) -->
 ## References
 
