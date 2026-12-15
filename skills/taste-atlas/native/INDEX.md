@@ -2,7 +2,7 @@
 
 # Native library index
 
-35 React Native demos: 0 loved, 24 good, 11 not judged, 0 rejected. How to run and port them: [README.md](README.md).
+42 React Native demos: 0 loved, 24 good, 18 not judged, 0 rejected. How to run and port them: [README.md](README.md).
 
 **Find:** `grep -i "<word>" INDEX.md`, or `node scripts/find.mjs --app <element or words>` from the skill. Open one demo file when you build that thing.
 **Line:** mark id · name · what you see and feel · when it fits · packages · file.
@@ -40,6 +40,8 @@ Page: [../elements/toggles-segmented.md](../elements/toggles-segmented.md)
 Page: [../elements/forms-inputs.md](../elements/forms-inputs.md)
 
 - ✓ n-code-cells · One-time code cells that pop, shake or tick · Digits pop into six boxes as you type or paste, the caret blinks in the next box; a wrong code shakes the row with an error buzz and clears, the right one fills the row with a calm tick · when: sign-in codes, two-factor, PINs you type once; keep a single field underneath so autofill and paste still work · react-native-reanimated, expo-haptics · idea: Arshan Adili's state-on-the-control reel (0:07, shake on wrong input) · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/forms-inputs/n-code-cells.tsx](demos/forms-inputs/n-code-cells.tsx)
+- · n-night-arc · One arc for the whole night · Drag the moon past midnight or move the sun around to morning. The violet arc links them, and each quarter hour clicks into the duration at its centre. · when: bedtime, quiet hours or an interval crossing midnight · react-native-svg, react-native-gesture-handler, react-native-reanimated, react-native-worklets, expo-haptics · idea: Loóna sleep schedule https://refero.design/apps/11 · [demos/forms-inputs/n-night-arc.tsx](demos/forms-inputs/n-night-arc.tsx)
+- · n-sunline · Set a reminder by moving the sun · Slide along a day of sunlight. A white block throws its shadow away from your finger and the light changes as it crosses noon. · when: photo reminders and other times chosen in relation to daylight, with a sample day and local preview here · react-native-svg, react-native-reanimated, react-native-gesture-handler, react-native-worklets, expo-haptics · idea: Sunlitt https://refero.design/apps/113 · [demos/forms-inputs/n-sunline.tsx](demos/forms-inputs/n-sunline.tsx)
 
 ## lists-sections
 
@@ -54,6 +56,7 @@ Page: [../elements/lists-sections.md](../elements/lists-sections.md)
 
 Page: [../elements/cards-galleries.md](../elements/cards-galleries.md)
 
+- · n-aura-poster · A headphone poster in three planes · Pick a finish. The headphones turn in the light, lifting off the giant letters behind them while the controls stay still. · when: a product detail page with a single object and a few variants · react-native-svg, expo-haptics, react-native-reanimated · idea: Ayo Omolewa’s poster reel https://www.instagram.com/reel/Dd-o8qwRHYh/ · [demos/cards-galleries/n-aura-poster.tsx](demos/cards-galleries/n-aura-poster.tsx)
 - ✓ n-peek-carousel · Peek carousel with parallax photos · Swipe and the next card slides to the centre and grows while its photo drifts the other way inside the frame; the title and dates below change with a small slide and a tick · when: a short, visual set to browse one at a time: places, exhibitions, rooms, collections · react-native-reanimated, expo-haptics · idea: Airbnb Experiences; Apple TV app shelves · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/cards-galleries/n-peek-carousel.tsx](demos/cards-galleries/n-peek-carousel.tsx)
 - ✓ n-swipe-deck · Flashcards you turn over and throw · Tap and the card flips; drag and it tilts as Knew it or Again stamps in on that side; a throw carries your speed off screen and the next card rises from the pile · when: one-at-a-time decisions with two answers: flashcards, triage, matching, review queues · react-native-reanimated, react-native-gesture-handler, expo-haptics · idea: Tinder's card stack; Anki-style review · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/cards-galleries/n-swipe-deck.tsx](demos/cards-galleries/n-swipe-deck.tsx)
 - ✓ n-wallet-stack · Wallet stack: a pass rises, the rest tuck away · Each pass shows its top strip; tap one and it lifts to the top as the others sink into a pile, drag it down and it settles back into the stack · when: a handful of cards someone switches between: passes, tickets, accounts, loyalty cards, saved places · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics · idea: Apple Wallet · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/cards-galleries/n-wallet-stack.tsx](demos/cards-galleries/n-wallet-stack.tsx)
@@ -122,13 +125,17 @@ Page: [../elements/states-empty-404-loaders.md](../elements/states-empty-404-loa
 
 Page: [../elements/onboarding.md](../elements/onboarding.md)
 
+- · n-first-flight · Board a focus session by replying · Your replies choose a flight length and the light outside the window. The same plane lifts off as your first focus timer begins. · when: first runs that can configure and start the real activity in a few questions · react-native-svg, expo-haptics, react-native-reanimated · idea: FocusFlight https://refero.design/apps/238 · [demos/onboarding/n-first-flight.tsx](demos/onboarding/n-first-flight.tsx)
 - ✓ n-habit-preview · First run that builds your home screen as you answer · One question, a handful of answers; each tap slides a row into a live preview of tomorrow's home screen above, and the button counts what you're starting with · when: first run of any app with a setup step: show the result forming instead of explaining the app in slides · react-native-reanimated, expo-haptics · idea: taste-atlas onboarding page (live preview, value first); (Not Boring) Habits · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/onboarding/n-habit-preview.tsx](demos/onboarding/n-habit-preview.tsx)
 - ✓ n-permission-prime · Notification priming that shows the real alert · Just after you save your first train, a lock-screen alert for that exact train drops into view; you choose which alerts you want, then the system question comes · when: any permission (notifications, location, camera, contacts) asked after the first moment of value, never at launch · react-native-reanimated, expo-haptics · idea: draftbit mobile-taste-skill (permission priming); Apple HIG, requesting permission · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/onboarding/n-permission-prime.tsx](demos/onboarding/n-permission-prime.tsx)
+- · n-want-ticket · Print your own cost per use · Edit an item, its price and expected uses on the first screen. A receipt feeds out of the slot with the maths for that exact item. · when: first runs that can give a concrete result from a few inputs, calculated locally here · react-native-svg, react-native-reanimated, expo-haptics · idea: Introspect https://refero.design/apps/281 · [demos/onboarding/n-want-ticket.tsx](demos/onboarding/n-want-ticket.tsx)
 
 ## paywalls
 
 Page: [../elements/paywalls.md](../elements/paywalls.md)
 
+- · n-close-shelf · Leave the library · Cancel renewal and a dated bookmark slips into your shelf. Delete a profile separately, with the scope visible. Undo either choice. · when: distinguishing paid access from stored data. All actions affect local sample state only. · react-native-reanimated, expo-haptics · idea: Netflix https://refero.design/apps/264 and Sora https://refero.design/apps/226 · [demos/paywalls/n-close-shelf.tsx](demos/paywalls/n-close-shelf.tsx)
+- · n-stamped-pass · A receipt for the whole trip · One paper slip lists everything in the pass. Try the unlock and a heavy ink stamp lands on the total, jolting the paper beneath it. · when: one-time upgrades with a short list of features, simulated here without a store transaction · react-native-svg, react-native-reanimated, expo-haptics · idea: raum. receipt, https://refero.design/apps/301 · [demos/paywalls/n-stamped-pass.tsx](demos/paywalls/n-stamped-pass.tsx)
 - ✓ n-trial-timeline · Paywall with a trial timeline and plain prices · A line draws down through Today, the reminder day and the billing day; two plan cards with the real monthly cost, a button that says exactly what it starts, and a close button from the first frame · when: any subscription or free trial screen; the opposite of a countdown, hidden close and fine-print price · react-native-reanimated, expo-haptics · idea: Blinkist's trial timeline (widely copied because it lowered refunds and complaints) · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/paywalls/n-trial-timeline.tsx](demos/paywalls/n-trial-timeline.tsx)
 
 ## backgrounds

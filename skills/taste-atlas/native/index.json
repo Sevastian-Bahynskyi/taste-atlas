@@ -193,6 +193,42 @@
       ]
     },
     {
+      "id": "n-night-arc",
+      "name": "One arc for the whole night",
+      "element": "forms-inputs",
+      "feel": "Drag the moon past midnight or move the sun around to morning. The violet arc links them, and each quarter hour clicks into the duration at its centre.",
+      "when": "bedtime, quiet hours or an interval crossing midnight",
+      "deps": [
+        "react-native-svg",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "Loóna sleep schedule https://refero.design/apps/11",
+      "file": "demos/forms-inputs/n-night-arc.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-sunline",
+      "name": "Set a reminder by moving the sun",
+      "element": "forms-inputs",
+      "feel": "Slide along a day of sunlight. A white block throws its shadow away from your finger and the light changes as it crosses noon.",
+      "when": "photo reminders and other times chosen in relation to daylight, with a sample day and local preview here",
+      "deps": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "expo-haptics"
+      ],
+      "credit": "Sunlitt https://refero.design/apps/113",
+      "file": "demos/forms-inputs/n-sunline.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-drag-reorder",
       "name": "Hold, lift and drag to reorder",
       "element": "lists-sections",
@@ -287,6 +323,22 @@
           "note": "owner approved the set in chat, 15 Dec 2026"
         }
       ]
+    },
+    {
+      "id": "n-aura-poster",
+      "name": "A headphone poster in three planes",
+      "element": "cards-galleries",
+      "feel": "Pick a finish. The headphones turn in the light, lifting off the giant letters behind them while the controls stay still.",
+      "when": "a product detail page with a single object and a few variants",
+      "deps": [
+        "react-native-svg",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "credit": "Ayo Omolewa’s poster reel https://www.instagram.com/reel/Dd-o8qwRHYh/",
+      "file": "demos/cards-galleries/n-aura-poster.tsx",
+      "status": "none",
+      "verdicts": []
     },
     {
       "id": "n-peek-carousel",
@@ -685,6 +737,22 @@
       ]
     },
     {
+      "id": "n-first-flight",
+      "name": "Board a focus session by replying",
+      "element": "onboarding",
+      "feel": "Your replies choose a flight length and the light outside the window. The same plane lifts off as your first focus timer begins.",
+      "when": "first runs that can configure and start the real activity in a few questions",
+      "deps": [
+        "react-native-svg",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "credit": "FocusFlight https://refero.design/apps/238",
+      "file": "demos/onboarding/n-first-flight.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
       "id": "n-habit-preview",
       "name": "First run that builds your home screen as you answer",
       "element": "onboarding",
@@ -733,6 +801,53 @@
           "note": "owner approved the set in chat, 15 Dec 2026"
         }
       ]
+    },
+    {
+      "id": "n-want-ticket",
+      "name": "Print your own cost per use",
+      "element": "onboarding",
+      "feel": "Edit an item, its price and expected uses on the first screen. A receipt feeds out of the slot with the maths for that exact item.",
+      "when": "first runs that can give a concrete result from a few inputs, calculated locally here",
+      "deps": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "expo-haptics"
+      ],
+      "credit": "Introspect https://refero.design/apps/281",
+      "file": "demos/onboarding/n-want-ticket.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-close-shelf",
+      "name": "Leave the library",
+      "element": "paywalls",
+      "feel": "Cancel renewal and a dated bookmark slips into your shelf. Delete a profile separately, with the scope visible. Undo either choice.",
+      "when": "distinguishing paid access from stored data. All actions affect local sample state only.",
+      "deps": [
+        "react-native-reanimated",
+        "expo-haptics"
+      ],
+      "credit": "Netflix https://refero.design/apps/264 and Sora https://refero.design/apps/226",
+      "file": "demos/paywalls/n-close-shelf.tsx",
+      "status": "none",
+      "verdicts": []
+    },
+    {
+      "id": "n-stamped-pass",
+      "name": "A receipt for the whole trip",
+      "element": "paywalls",
+      "feel": "One paper slip lists everything in the pass. Try the unlock and a heavy ink stamp lands on the total, jolting the paper beneath it.",
+      "when": "one-time upgrades with a short list of features, simulated here without a store transaction",
+      "deps": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "expo-haptics"
+      ],
+      "credit": "raum. receipt, https://refero.design/apps/301",
+      "file": "demos/paywalls/n-stamped-pass.tsx",
+      "status": "none",
+      "verdicts": []
     },
     {
       "id": "n-trial-timeline",
