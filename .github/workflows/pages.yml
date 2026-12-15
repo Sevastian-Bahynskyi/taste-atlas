@@ -4,7 +4,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "skills/taste-atlas/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "skills/taste-atlas/**", "native-lab/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,15 @@ jobs:
           mkdir -p site/dist/gallery
           cp index.html site/dist/gallery/
           cp -R skills data site/dist/gallery/
+      # The React Native demo lab (native-lab/) as a web app under /native/: the same demos, playable in a phone browser
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+        working-directory: native-lab
+      - run: bun run export:web
+        working-directory: native-lab
+        env:
+          LAB_BASE_URL: /taste-atlas/native
+      - run: cp -R native-lab/dist site/dist/native
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
