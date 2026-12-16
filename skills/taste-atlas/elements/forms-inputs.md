@@ -44,8 +44,8 @@ Impeccable `harden` and `clarify` cover form faults (states, errors, copy); Emil
 - [Flighty: flight state you read at a glance](../references/qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance): https://flighty.com/
 - (candidate) [Fantastical: one field that understands sentences](../references/qualities/q-control-state.md#fantastical-one-field-that-understands-sentences): https://apps.apple.com/us/app/fantastical-calendar/id718043190
 - (candidate) [Notion Calendar: pull to another time zone](../references/qualities/q-control-state.md#notion-calendar-pull-to-another-time-zone): https://apps.apple.com/us/app/notion-calendar/id1607562761
-- (candidate) [Sunlitt · a time picker set in the sky](../references/qualities/q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
-- (candidate) [How We Feel · find the word for a feeling](../references/qualities/q-space.md#how-we-feel--find-the-word-for-a-feeling): https://apps.apple.com/us/app/how-we-feel/id1562706384
-- (candidate) [Bear · file a note while writing](../references/qualities/q-type-object.md#bear--file-a-note-while-writing): https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447
-- (candidate) [Loóna · one dial for both ends of sleep](../references/qualities/q-control-state.md#loóna--one-dial-for-both-ends-of-sleep): https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901
+- ★ [Sunlitt · a time picker set in the sky](../references/qualities/q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
+- [How We Feel · find the word for a feeling](../references/qualities/q-space.md#how-we-feel--find-the-word-for-a-feeling): https://apps.apple.com/us/app/how-we-feel/id1562706384
+- [Bear · file a note while writing](../references/qualities/q-type-object.md#bear--file-a-note-while-writing): https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447
+- [Loóna · one dial for both ends of sleep](../references/qualities/q-control-state.md#loóna--one-dial-for-both-ends-of-sleep): https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901
 <!-- refs:end -->

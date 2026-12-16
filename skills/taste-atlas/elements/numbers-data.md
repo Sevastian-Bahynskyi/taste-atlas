@@ -59,13 +59,13 @@
 - (candidate) [(Not Boring) Habits: no streaks, no guilt](../references/qualities/q-voice.md#not-boring-habits-no-streaks-no-guilt): https://apps.apple.com/us/app/not-boring-habits/id1593891243
 - (candidate) [Gentler Streak: rest keeps the streak](../references/qualities/q-voice.md#gentler-streak-rest-keeps-the-streak): https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102
 - (candidate) [Watch Duty: alerts checked by people](../references/qualities/q-control-state.md#watch-duty-alerts-checked-by-people): https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924
-- (candidate) [Rainbow · a line that bends to the new range](../references/qualities/q-control-state.md#rainbow--a-line-that-bends-to-the-new-range): https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
-- (candidate) [Lumy · the short window around sunset](../references/qualities/q-ambient-glance.md#lumy--the-short-window-around-sunset): https://apps.apple.com/us/app/lumy/id908905093
-- (candidate) [Any Distance · turn a run into a share card](../references/qualities/q-art-direction.md#any-distance--turn-a-run-into-a-share-card): https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932
-- (candidate) [Copilot Money · spending as an inbox](../references/qualities/q-control-state.md#copilot-money--spending-as-an-inbox): https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651
-- (candidate) [Tiimo · a plan you can watch shrink](../references/qualities/q-ambient-glance.md#tiimo--a-plan-you-can-watch-shrink): https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328
-- (candidate) [The Outsiders · trace a readiness score to its inputs](../references/qualities/q-control-state.md#the-outsiders--trace-a-readiness-score-to-its-inputs): https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800
-- (candidate) [Transit · read the next departure by row](../references/qualities/q-control-state.md#transit--read-the-next-departure-by-row): https://apps.apple.com/us/app/transit-subway-bus-times/id498151501
-- (candidate) [Waterllama · a drink fills the character](../references/qualities/q-colourway.md#waterllama--a-drink-fills-the-character): https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585
-- (candidate) [Loóna · one dial for both ends of sleep](../references/qualities/q-control-state.md#loóna--one-dial-for-both-ends-of-sleep): https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901
+- [Rainbow · a line that bends to the new range](../references/qualities/q-control-state.md#rainbow--a-line-that-bends-to-the-new-range): https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
+- ★ [Lumy · the short window around sunset](../references/qualities/q-ambient-glance.md#lumy--the-short-window-around-sunset): https://apps.apple.com/us/app/lumy/id908905093
+- [Any Distance · turn a run into a share card](../references/qualities/q-art-direction.md#any-distance--turn-a-run-into-a-share-card): https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932
+- [Copilot Money · spending as an inbox](../references/qualities/q-control-state.md#copilot-money--spending-as-an-inbox): https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651
+- ★ [Tiimo · a plan you can watch shrink](../references/qualities/q-ambient-glance.md#tiimo--a-plan-you-can-watch-shrink): https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328
+- ★ [The Outsiders · trace a readiness score to its inputs](../references/qualities/q-control-state.md#the-outsiders--trace-a-readiness-score-to-its-inputs): https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800
+- [Transit · read the next departure by row](../references/qualities/q-control-state.md#transit--read-the-next-departure-by-row): https://apps.apple.com/us/app/transit-subway-bus-times/id498151501
+- [Waterllama · a drink fills the character](../references/qualities/q-colourway.md#waterllama--a-drink-fills-the-character): https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585
+- [Loóna · one dial for both ends of sleep](../references/qualities/q-control-state.md#loóna--one-dial-for-both-ends-of-sleep): https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901
 <!-- refs:end -->

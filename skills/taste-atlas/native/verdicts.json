@@ -214,5 +214,239 @@
     "seen": "live",
     "where": "chat",
     "note": "owner approved the set in chat, 15 Dec 2026"
+  },
+  {
+    "target": "n-favourite-cut",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:20:12.602Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-windup",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:20:15.893Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-confirm-letters",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:20:21.910Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-pending-flight",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:23:08.951Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-drop-task",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:23:15.200Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-harbour-tide",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:23:23.234Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-departure-flaps",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:23:38.892Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-sleeve-player",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:23:34.318Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-studio-notes",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:23:46.392Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-contact-sheet",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:24:40.792Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-aura-poster",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:24:32.180Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-stamped-pass",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:06.620Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": "the middle dot..."
+  },
+  {
+    "target": "n-sunline",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:25.659Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-night-arc",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:11.321Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-first-flight",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:29.555Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-want-ticket",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:41.742Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": "brilliant"
+  },
+  {
+    "target": "n-flight-board",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:52.405Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-close-shelf",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:25:49.550Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-tidal-glass",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:26:16.344Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": "looks awesome!"
+  },
+  {
+    "target": "n-flower-focus",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:26:28.616Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": "great"
+  },
+  {
+    "target": "n-grain-coast",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:26:31.121Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": "awesome"
+  },
+  {
+    "target": "n-margin-light",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:26:38.075Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-voice-tide",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:26:49.854Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-foil-century",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:27:05.702Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": "great effect! or style"
+  },
+  {
+    "target": "n-dust-print",
+    "v": "loved",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:27:08.554Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
+  },
+  {
+    "target": "n-folio-curl",
+    "v": "good",
+    "date": "2026-12-16",
+    "at": "2026-12-16T09:27:09.838Z",
+    "seen": "preview",
+    "where": "Mobile Atlas Review",
+    "note": ""
   }
 ]

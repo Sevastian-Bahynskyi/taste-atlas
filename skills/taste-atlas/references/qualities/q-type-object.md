@@ -52,7 +52,6 @@ Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give dept
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Type #tag/subtag in the editor and the sidebar gains a nested tag. The words in the note also tell you where to find it later.
 - **Contexts:** notes; inline tagging
 - **Not for:** Documents where the same syntax has another meaning.
@@ -67,7 +66,6 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [Art direction carries the page](q-art-direction.md), [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** A tilted paper receipt itemises the features of raum+. The orange purchase button repeats the full price. The line below says it is a one-time purchase with no subscription.
 - **Contexts:** one-time unlocks; travel products
 - **Not for:** A renewal or trial whose terms would be crowded into the margin.

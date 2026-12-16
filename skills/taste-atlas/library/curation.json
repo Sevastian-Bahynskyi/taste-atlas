@@ -1,5 +1,8 @@
 {
  "_about": "Hand-kept. Which element page each library entry belongs to, which outside items are the same effect as a library entry (their verdicts merge onto it), and the outside ideas that have no demo. scripts/build-library.mjs reads it.",
+ "rejected_refs": [
+  {"id": "perplexity", "title": "Perplexity · sources before the answer", "element": "ai-chat", "url": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334"}
+ ],
  "family_element": {
   "scroll-3d": "scroll-and-pointer-effects",
   "kinetic-type": "type-motion",

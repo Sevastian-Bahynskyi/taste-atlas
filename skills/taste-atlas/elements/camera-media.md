@@ -27,7 +27,7 @@
 - (candidate) [Halide: manual focus with peaking and a loupe](../references/qualities/q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
 - (candidate) [(Not Boring) Camera: a camera you can feel](../references/qualities/q-felt.md#not-boring-camera-a-camera-you-can-feel): https://apps.apple.com/us/app/not-boring-camera/id6737783441
 - (candidate) [Kino: one-tap colour grades by named filmmakers](../references/qualities/q-colourway.md#kino-one-tap-colour-grades-by-named-filmmakers): https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172
-- (candidate) [BeReal · a notification that opens the camera](../references/qualities/q-one-signature.md#bereal--a-notification-that-opens-the-camera): https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446
-- (candidate) [Sky Guide · point at a star and move through time](../references/qualities/q-space.md#sky-guide--point-at-a-star-and-move-through-time): https://apps.apple.com/us/app/sky-guide/id576588894
-- (candidate) [Darkroom · the image stays put while tools change](../references/qualities/q-control-state.md#darkroom--the-image-stays-put-while-tools-change): https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746
+- [BeReal · a notification that opens the camera](../references/qualities/q-one-signature.md#bereal--a-notification-that-opens-the-camera): https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446
+- ★ [Sky Guide · point at a star and move through time](../references/qualities/q-space.md#sky-guide--point-at-a-star-and-move-through-time): https://apps.apple.com/us/app/sky-guide/id576588894
+- [Darkroom · the image stays put while tools change](../references/qualities/q-control-state.md#darkroom--the-image-stays-put-while-tools-change): https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746
 <!-- refs:end -->

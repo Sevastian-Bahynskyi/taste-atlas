@@ -30,10 +30,10 @@
 - [Flighty: flight state you read at a glance](../references/qualities/q-control-state.md#flighty-flight-state-you-read-at-a-glance): https://flighty.com/
 - (candidate) [Tide Guide: full-screen charts you switch with a tap](../references/qualities/q-art-direction.md#tide-guide-full-screen-charts-you-switch-with-a-tap): https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071
 - (candidate) [Locket: friends' photos on your home screen](../references/qualities/q-one-signature.md#locket-friends-photos-on-your-home-screen): https://apps.apple.com/us/app/locket-widget/id1600525061
-- (candidate) [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
-- (candidate) [Lumy · the short window around sunset](../references/qualities/q-ambient-glance.md#lumy--the-short-window-around-sunset): https://apps.apple.com/us/app/lumy/id908905093
-- (candidate) [Sunlitt · a time picker set in the sky](../references/qualities/q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
-- (candidate) [Slopes · one press to start in gloves](../references/qualities/q-control-state.md#slopes--one-press-to-start-in-gloves): https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983
-- (candidate) [Tiimo · a plan you can watch shrink](../references/qualities/q-ambient-glance.md#tiimo--a-plan-you-can-watch-shrink): https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328
-- (candidate) [Granola · one tap into a meeting note](../references/qualities/q-ambient-glance.md#granola--one-tap-into-a-meeting-note): https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409
+- [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
+- ★ [Lumy · the short window around sunset](../references/qualities/q-ambient-glance.md#lumy--the-short-window-around-sunset): https://apps.apple.com/us/app/lumy/id908905093
+- ★ [Sunlitt · a time picker set in the sky](../references/qualities/q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
+- [Slopes · one press to start in gloves](../references/qualities/q-control-state.md#slopes--one-press-to-start-in-gloves): https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983
+- ★ [Tiimo · a plan you can watch shrink](../references/qualities/q-ambient-glance.md#tiimo--a-plan-you-can-watch-shrink): https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328
+- ★ [Granola · one tap into a meeting note](../references/qualities/q-ambient-glance.md#granola--one-tap-into-a-meeting-note): https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409
 <!-- refs:end -->

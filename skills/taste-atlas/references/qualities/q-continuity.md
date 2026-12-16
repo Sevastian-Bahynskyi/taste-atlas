@@ -65,7 +65,7 @@ Also: [Content moves through space](q-space.md)
 
 [apps.apple.com/us/app/shop-track-pay-discover/id1223471316](https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316) · app · Shopify · checked 2026-12-15
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** In the published save sequence, the product jumps up and drops behind the bar. The Favourites heart dips and bounces back in its place. The handoff shows where to find the item.
 - **Contexts:** shopping; saved items
 - **Not for:** A destination hidden behind a menu.
@@ -79,7 +79,6 @@ Also: [Content moves through space](q-space.md)
 
 [apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127](https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127) · app · Craft Docs (Luki Labs) · checked 2026-12-15
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** A child page sits in the document as a card. Tap it and the sheet grows out of that card. The parent stays visible behind it.
 - **Contexts:** nested documents; related records
 - **Not for:** A long chain of nested sheets.

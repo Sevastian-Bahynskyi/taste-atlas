@@ -54,5 +54,5 @@ expo-router stack with `gestureEnabled` thought through (see the back-gesture li
 - (candidate) [CapWords: a photo becomes a word sticker](../references/qualities/q-real-scene.md#capwords-a-photo-becomes-a-word-sticker): https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465
 - (candidate) [Retro: start from your camera roll](../references/qualities/q-one-signature.md#retro-start-from-your-camera-roll): https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020
 - (candidate) [grug: a caveman voice carries the app](../references/qualities/q-voice.md#grug-a-caveman-voice-carries-the-app): https://apps.apple.com/us/app/grug/id6751649802
-- (candidate) [Bears Gratitude · the first screen is a writing prompt](../references/qualities/q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): https://apps.apple.com/us/app/bears-gratitude/id6443609622
+- [Bears Gratitude · the first screen is a writing prompt](../references/qualities/q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): https://apps.apple.com/us/app/bears-gratitude/id6443609622
 <!-- refs:end -->

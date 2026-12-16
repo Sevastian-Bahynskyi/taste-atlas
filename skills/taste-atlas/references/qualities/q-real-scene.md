@@ -145,7 +145,6 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [Art direction carries the page](q-art-direction.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Choose a lake, rain or mountains. A looping scene fills the space behind the controls and its soundscape continues the same setting.
 - **Contexts:** ambient listening; rest screens
 - **Not for:** A dense reader or a background unrelated to the content.
@@ -160,7 +159,6 @@ Also: [Art direction carries the page](q-art-direction.md)
 
 Also: [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Explore a full-screen voxel room. The tabs and editor sliders stay familiar while the room itself changes. You can spend your attention on the build.
 - **Contexts:** scene editors; model viewers
 - **Not for:** A flat list where 3D adds no information.

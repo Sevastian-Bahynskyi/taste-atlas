@@ -37,8 +37,8 @@ These are still frames. The transitions below are ways to connect them. Under Re
 
 - [Family (iOS wallet): fly, don't teleport](../references/qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport): https://benji.org/family-values
 - (candidate) [Guitar Wiz: the tuner unfolds with the phone](../references/qualities/q-continuity.md#guitar-wiz-the-tuner-unfolds-with-the-phone): https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002
-- (candidate) [Shop · a save that lands in the tab](../references/qualities/q-continuity.md#shop--a-save-that-lands-in-the-tab): https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316
-- (candidate) [Callie · a letter that curls under your finger](../references/qualities/q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953
-- (candidate) [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
-- (candidate) [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
+- ★ [Shop · a save that lands in the tab](../references/qualities/q-continuity.md#shop--a-save-that-lands-in-the-tab): https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316
+- ★ [Callie · a letter that curls under your finger](../references/qualities/q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953
+- [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
+- [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
 <!-- refs:end -->

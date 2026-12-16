@@ -71,6 +71,6 @@
 - (candidate) [Monzo: a notification for every payment](../references/qualities/q-control-state.md#monzo-a-notification-for-every-payment): https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659
 - (candidate) [Watch Duty: alerts checked by people](../references/qualities/q-control-state.md#watch-duty-alerts-checked-by-people): https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924
 - (candidate) [Locket: friends' photos on your home screen](../references/qualities/q-one-signature.md#locket-friends-photos-on-your-home-screen): https://apps.apple.com/us/app/locket-widget/id1600525061
-- (candidate) [Duolingo · a mouth that follows the words](../references/qualities/q-voice.md#duolingo--a-mouth-that-follows-the-words): https://apps.apple.com/us/app/duolingo-learn-languages/id570060128
-- (candidate) [Waterllama · a drink fills the character](../references/qualities/q-colourway.md#waterllama--a-drink-fills-the-character): https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585
+- ★ [Duolingo · a mouth that follows the words](../references/qualities/q-voice.md#duolingo--a-mouth-that-follows-the-words): https://apps.apple.com/us/app/duolingo-learn-languages/id570060128
+- [Waterllama · a drink fills the character](../references/qualities/q-colourway.md#waterllama--a-drink-fills-the-character): https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585
 <!-- refs:end -->

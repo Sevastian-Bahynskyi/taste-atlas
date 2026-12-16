@@ -42,5 +42,5 @@ Scroll that leaks behind the sheet; focus not returned on close; a modal for som
 - [Family (iOS wallet): fly, don't teleport](../references/qualities/q-control-state.md#family-ios-wallet-fly-dont-teleport): https://benji.org/family-values
 - [Vaul: a drawer that behaves like iOS](../references/qualities/q-continuity.md#vaul-a-drawer-that-behaves-like-ios): https://vaul.emilkowal.ski/
 - [visionOS: glass windows in your room](../references/qualities/q-glass.md#visionos-glass-windows-in-your-room): https://www.apple.com/apple-vision-pro/
-- (candidate) [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
+- [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
 <!-- refs:end -->

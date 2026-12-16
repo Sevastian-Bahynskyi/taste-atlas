@@ -2,7 +2,7 @@
 
 # Styles
 
-81 named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Check the mobile column before choosing. A brand layer can stay on a cover, first run or share card. Keep the controls native. Preview unjudged styles first.
+81 named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Check the mobile column before choosing. A brand layer can stay on a cover, first run or share card. Keep the controls native.
 
 **When exploring a new style,** offer two or three styles that fit the product, from different families. For each, suggest a palette and a type pairing from its marks. Show one live example of each, and on the real content when you can. **Slop risk** high means AI defaults collapse into it; its page says how to do it well.
 
@@ -120,13 +120,13 @@
 ## [Mobile styles](styles/mobile.md)
 | Style | Look | Slop risk | Mobile |
 |---|---|---|---|
-| [Poster Screen](styles/mobile.md#poster-screen) | Only two sizes: huge and tiny tracked caps | low | candidate, unjudged |
-| [Instrument / Gadget UI](styles/mobile.md#instrument--gadget-ui) | Every control has a detent haptic and a click sound | low | candidate, unjudged |
-| [Dot Matrix](styles/mobile.md#dot-matrix) | Glyph-light animations | **med** | candidate, unjudged |
-| [Tactile Toy](styles/mobile.md#tactile-toy) | Game feel ('juice') in utility software | **med** | candidate, unjudged |
-| [Boarding Pass / Ticket](styles/mobile.md#boarding-pass--ticket) | Live status changes on the object | low | candidate, unjudged |
-| [Paper and Ink](styles/mobile.md#paper-and-ink) | Rules and boxed captions | **med** | candidate, unjudged |
-| [Material 3 Expressive](styles/mobile.md#material-3-expressive) | Bold colour roles and large type for the key action | low | candidate, unjudged |
-| [Ambient Calm Gradient](styles/mobile.md#ambient-calm-gradient) | Soft sound and breath-paced motion | **high** | candidate, unjudged |
-| [Chaotic Social](styles/mobile.md#chaotic-social) | Playful motion on RSVP and reactions | **med** | candidate, unjudged |
-| [Premium Fintech Dark](styles/mobile.md#premium-fintech-dark) | Haptic-rich money movement | **high** | candidate, unjudged |
+| [Poster Screen](styles/mobile.md#poster-screen) | Only two sizes: huge and tiny tracked caps | low | ★ loved |
+| [Instrument / Gadget UI](styles/mobile.md#instrument--gadget-ui) | Every control has a detent haptic and a click sound | low | good |
+| [Dot Matrix](styles/mobile.md#dot-matrix) | Glyph-light animations | **med** | good |
+| [Tactile Toy](styles/mobile.md#tactile-toy) | Game feel ('juice') in utility software | **med** | ★ loved |
+| [Boarding Pass / Ticket](styles/mobile.md#boarding-pass--ticket) | Live status changes on the object | low | ★ loved |
+| [Paper and Ink](styles/mobile.md#paper-and-ink) | Rules and boxed captions | **med** | ★ loved |
+| [Material 3 Expressive](styles/mobile.md#material-3-expressive) | Bold colour roles and large type for the key action | low | good |
+| [Ambient Calm Gradient](styles/mobile.md#ambient-calm-gradient) | Soft sound and breath-paced motion | **high** | ★ loved |
+| [Chaotic Social](styles/mobile.md#chaotic-social) | Playful motion on RSVP and reactions | **med** | good |
+| [Premium Fintech Dark](styles/mobile.md#premium-fintech-dark) | Haptic-rich money movement | **high** | good |

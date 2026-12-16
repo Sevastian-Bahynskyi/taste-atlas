@@ -25,6 +25,6 @@ Try a first visit, a return from a notification and a return with no network. If
 
 Start with the selected object. [Arc Search](https://arc.net/blog/arc-search) lets you pinch a page to summarise it. Show the result in that page's layout. Keep the original in reach. Use [chat](../elements/ai-chat.md) when the task takes several turns.
 
-Show [sources beside the answer](https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334). If the result would change something, present an editable [draft for confirmation](https://designcompass.org/en/2025/12/03/cash-apps-new-design-language-and-ai-moneybot/). Check that cancelling leaves the original intact.
+If the result would change something, present an editable [draft for confirmation](https://designcompass.org/en/2025/12/03/cash-apps-new-design-language-and-ai-moneybot/). Check that cancelling leaves the original intact.
 
 Finish with [details](details.md) and the [motion checks](motion.md).

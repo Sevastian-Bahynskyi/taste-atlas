@@ -21,7 +21,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [The product speaks like someone](q-voice.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** The pet writes a journal entry about you. Drag the corner and the paper folds back, casting a shadow. In the task list, rows simply make room as you reorder them.
 - **Contexts:** journals; personal letters
 - **Not for:** Fast paging through search results.

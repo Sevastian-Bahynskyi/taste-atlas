@@ -15,8 +15,18 @@
       ],
       "credit": "Family · https://benji.org/family-values",
       "file": "demos/tab-bar/n-pending-flight.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-pending-flight",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:23:08.951Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-sleeve-player",
@@ -33,8 +43,18 @@
       ],
       "credit": "Mini player https://www.youtube.com/watch?v=LT__1hbRf74 and https://docs.expo.dev/router/advanced/native-tabs/",
       "file": "demos/tab-bar/n-sleeve-player.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-sleeve-player",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:23:34.318Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-tab-shrink",
@@ -207,8 +227,18 @@
       ],
       "credit": "Loóna sleep schedule https://refero.design/apps/11",
       "file": "demos/forms-inputs/n-night-arc.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-night-arc",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:11.321Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-sunline",
@@ -225,8 +255,18 @@
       ],
       "credit": "Sunlitt https://refero.design/apps/113",
       "file": "demos/forms-inputs/n-sunline.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-sunline",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:25.659Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-tidal-glass",
@@ -244,8 +284,18 @@
       "credit": "https://www.youtube.com/watch?v=qYFMOMVZoPY and https://developer.apple.com/videos/play/wwdc2025/219/",
       "fullBleed": true,
       "file": "demos/forms-inputs/n-tidal-glass.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-tidal-glass",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:26:16.344Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": "looks awesome!"
+        }
+      ]
     },
     {
       "id": "n-drag-reorder",
@@ -288,8 +338,18 @@
       ],
       "credit": "Things Magic Plus · https://culturedcode.com/things/support/articles/2803582/",
       "file": "demos/lists-sections/n-drop-task.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-drop-task",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:23:15.200Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-pull-sunrise",
@@ -356,8 +416,18 @@
       ],
       "credit": "Ayo Omolewa’s poster reel https://www.instagram.com/reel/Dd-o8qwRHYh/",
       "file": "demos/cards-galleries/n-aura-poster.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-aura-poster",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:24:32.180Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-foil-century",
@@ -374,8 +444,18 @@
       "credit": "https://github.com/software-mansion-labs/react-native-shine and https://strava.com",
       "fullBleed": true,
       "file": "demos/cards-galleries/n-foil-century.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-foil-century",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:27:05.702Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": "great effect! or style"
+        }
+      ]
     },
     {
       "id": "n-peek-carousel",
@@ -468,8 +548,18 @@
       ],
       "credit": "Family trays and letter morph · https://benji.org/family-values",
       "file": "demos/sheets-modals/n-confirm-letters.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-confirm-letters",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:20:21.910Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-detent-sheet",
@@ -566,8 +656,18 @@
       "credit": "https://github.com/software-mansion/react-native-audio-api and https://teenage.engineering",
       "fullBleed": true,
       "file": "demos/haptics-sound/n-voice-tide.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-voice-tide",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:26:49.854Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-windup",
@@ -583,8 +683,18 @@
       ],
       "credit": "(Not Boring) Habits · https://notbor.ing/words/the-most-satisfying-checkbox",
       "file": "demos/haptics-sound/n-windup.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-windup",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:20:15.893Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-flight-board",
@@ -599,8 +709,18 @@
       ],
       "credit": "Flighty · https://developer.apple.com/news/?id=970ncww4",
       "file": "demos/live-activities-widgets/n-flight-board.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-flight-board",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:52.405Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-contact-sheet",
@@ -616,8 +736,18 @@
       ],
       "credit": "Photo gestures https://www.youtube.com/watch?v=ShjXRDgg5tY and https://www.youtube.com/watch?v=vdQ1uYBqDbc",
       "file": "demos/camera-media/n-contact-sheet.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-contact-sheet",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:24:40.792Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-margin-light",
@@ -633,8 +763,18 @@
       "credit": "https://www.youtube.com/watch?v=uVimvy5NaZU and https://www.granola.ai",
       "fullBleed": true,
       "file": "demos/ai-chat/n-margin-light.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-margin-light",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:26:38.075Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-studio-notes",
@@ -648,8 +788,18 @@
       ],
       "credit": "Granola https://refero.design/apps/313 and composer motion https://www.youtube.com/watch?v=oethb4xWhY8",
       "file": "demos/ai-chat/n-studio-notes.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-studio-notes",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:23:46.392Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-card-expand",
@@ -693,8 +843,18 @@
       "credit": "https://wcandillon.github.io/react-native-skia/docs/shaders/overview/",
       "fullBleed": true,
       "file": "demos/transitions/n-dust-print.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-dust-print",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:27:08.554Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-favourite-cut",
@@ -709,8 +869,18 @@
       ],
       "credit": "Shop · https://shopify.engineering/building-add-to-favorite-animation-shop-app",
       "file": "demos/transitions/n-favourite-cut.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-favourite-cut",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:20:12.602Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-folio-curl",
@@ -728,8 +898,18 @@
       "credit": "https://www.youtube.com/watch?v=xNZCQvtnhIU",
       "fullBleed": true,
       "file": "demos/transitions/n-folio-curl.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-folio-curl",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:27:09.838Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-chart-scrub",
@@ -772,8 +952,18 @@
       ],
       "credit": "Polarsteps https://apps.apple.com/us/app/polarsteps/id947925763",
       "file": "demos/numbers-data/n-departure-flaps.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-departure-flaps",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:23:38.892Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-harbour-tide",
@@ -791,8 +981,18 @@
       ],
       "credit": "Tide Guide https://developer.apple.com/videos/play/meet-with-apple/257/ and Rainbow chart morph https://www.youtube.com/watch?v=xeLdmn3se1I",
       "file": "demos/numbers-data/n-harbour-tide.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-harbour-tide",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:23:23.234Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-rolling-balance",
@@ -857,8 +1057,18 @@
       ],
       "credit": "FocusFlight https://refero.design/apps/238",
       "file": "demos/onboarding/n-first-flight.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-first-flight",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:29.555Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-habit-preview",
@@ -923,8 +1133,18 @@
       ],
       "credit": "Introspect https://refero.design/apps/281",
       "file": "demos/onboarding/n-want-ticket.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-want-ticket",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:41.742Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": "brilliant"
+        }
+      ]
     },
     {
       "id": "n-close-shelf",
@@ -938,8 +1158,18 @@
       ],
       "credit": "Netflix https://refero.design/apps/264 and Sora https://refero.design/apps/226",
       "file": "demos/paywalls/n-close-shelf.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-close-shelf",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:49.550Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "n-stamped-pass",
@@ -954,8 +1184,18 @@
       ],
       "credit": "raum. receipt, https://refero.design/apps/301",
       "file": "demos/paywalls/n-stamped-pass.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "good",
+      "verdicts": [
+        {
+          "target": "n-stamped-pass",
+          "v": "good",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:25:06.620Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": "the middle dot..."
+        }
+      ]
     },
     {
       "id": "n-trial-timeline",
@@ -1023,8 +1263,18 @@
       "credit": "https://www.youtube.com/watch?v=oboF_H1MApo",
       "fullBleed": true,
       "file": "demos/backgrounds/n-flower-focus.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-flower-focus",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:26:28.616Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": "great"
+        }
+      ]
     },
     {
       "id": "n-grain-coast",
@@ -1042,8 +1292,18 @@
       "credit": "https://bottosson.github.io/posts/oklab/ and https://grainient.supply/",
       "fullBleed": true,
       "file": "demos/backgrounds/n-grain-coast.tsx",
-      "status": "none",
-      "verdicts": []
+      "status": "loved",
+      "verdicts": [
+        {
+          "target": "n-grain-coast",
+          "v": "loved",
+          "date": "2026-12-16",
+          "at": "2026-12-16T09:26:31.121Z",
+          "seen": "preview",
+          "where": "Mobile Atlas Review",
+          "note": "awesome"
+        }
+      ]
     },
     {
       "id": "n-stream-reply",

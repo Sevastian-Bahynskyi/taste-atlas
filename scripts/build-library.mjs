@@ -192,7 +192,7 @@ export function buildEntries() {
   }
   const refVotes = Object.fromEntries(lab.refs.map((r) => [r.id, r.verdicts]));
   for (const r of refs) add({ id: r.id, kind: "ref", name: r.title, element: (r.elements || [])[0], live: [r.url], candidate: r.status === "candidate", verdicts: [...(refVotes[r.id] || [])] });
-  for (const r of lab.rejected_refs) add({ id: r.id, kind: "ref", name: r.title, element: cur.element[r.id] || "scroll-and-pointer-effects", live: [r.url], verdicts: [...(refVotes[r.id] || [])] });
+  for (const r of [...lab.rejected_refs, ...cur.rejected_refs]) add({ id: r.id, kind: "ref", name: r.title, element: r.element || cur.element[r.id] || "scroll-and-pointer-effects", live: [r.url], verdicts: [...(refVotes[r.id] || [])] });
   for (const s of lab.showcase) {
     const c = cur.showcase[s.key];
     add({ id: "showcase-" + s.key, kind: "showcase", name: c ? c.name : s.key, element: c ? c.element : "hero", code: c ? `../techniques/showcase/demos/${c.file}` : null, verdicts: [...s.verdicts] });

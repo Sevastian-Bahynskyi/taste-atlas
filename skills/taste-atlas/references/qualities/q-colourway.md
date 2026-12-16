@@ -85,7 +85,6 @@ Also: [Art direction carries the page](q-art-direction.md)
 
 Also: [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Log a drink and the waterline rises inside the chosen character. The surface wobbles, then the new level shows progress for the day.
 - **Contexts:** hydration logs; daily goals
 - **Not for:** Precision readings that would be hard to estimate from a silhouette.

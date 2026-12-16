@@ -15,7 +15,7 @@ Slop risk: low.
 
 - **Fits:** Product detail; Profile of a person or coach; Event and venue pages
 - **Avoid:** Lists and dense data; needs a real cut-out photo
-- **Mobile (candidate, unjudged).** Layer Text with maxFontSizeMultiplier 1 and adjustsFontSizeToFit at the back, expo-image transparent PNG in the middle, a bar CTA on top. Background removal at upload (iOS Vision lift-subject via a native module, or a server). [Source 1](https://www.instagram.com/reel/Dd-o8qwRHYh/)
+- **Mobile (★ loved).** Layer Text with maxFontSizeMultiplier 1 and adjustsFontSizeToFit at the back, expo-image transparent PNG in the middle, a bar CTA on top. Background removal at upload (iOS Vision lift-subject via a native module, or a server). [Source 1](https://www.instagram.com/reel/Dd-o8qwRHYh/)
 
 ## Instrument / Gadget UI
 
@@ -27,7 +27,7 @@ Slop risk: low.
 
 - **Fits:** Audio and music tools; Camera; Timers and utilities
 - **Avoid:** Content apps
-- **Mobile (candidate, unjudged).** Gesture Handler 3 rotation and pan with selectionAsync per notch, expo-audio click samples preloaded, Skia LCD segments, tabular mono numerals. [Nothing X](https://apps.apple.com/us/app/nothing-x/id1568033706) · [(Not Boring) Calculator](https://apps.apple.com/us/app/not-boring-calculator/id1533591596) · [Source 1](https://teenage.engineering)
+- **Mobile (good).** Gesture Handler 3 rotation and pan with selectionAsync per notch, expo-audio click samples preloaded, Skia LCD segments, tabular mono numerals. [Nothing X](https://apps.apple.com/us/app/nothing-x/id1568033706) · [(Not Boring) Calculator](https://apps.apple.com/us/app/not-boring-calculator/id1533591596) · [Source 1](https://teenage.engineering)
 
 ## Dot Matrix
 
@@ -39,7 +39,7 @@ Slop risk: med.
 
 - **Fits:** Clocks, widgets, music, hardware companions
 - **Avoid:** Body text and non-Latin scripts
-- **Mobile (candidate, unjudged).** Dot-matrix font for display, Skia dot grid shader for animated glyphs. [Nothing X](https://apps.apple.com/us/app/nothing-x/id1568033706) · [Source 1](https://www.digitaltrends.com/phones/nothing-os-5-0-wants-you-to-stop-switching-apps-and-start-living-in-your-phone/)
+- **Mobile (good).** Dot-matrix font for display, Skia dot grid shader for animated glyphs. [Nothing X](https://apps.apple.com/us/app/nothing-x/id1568033706) · [Source 1](https://www.digitaltrends.com/phones/nothing-os-5-0-wants-you-to-stop-switching-apps-and-start-living-in-your-phone/)
 
 ## Tactile Toy
 
@@ -51,7 +51,7 @@ Slop risk: med.
 
 - **Fits:** Habits, weather, calculators, timers
 - **Avoid:** Pro and enterprise tools
-- **Mobile (candidate, unjudged).** Rive or pre-rendered frames scrubbed by gesture, expo-haptics patterns, expo-audio. [(Not Boring) Habits](https://apps.apple.com/us/app/not-boring-habits/id1593891243) · [(Not Boring) Weather](https://apps.apple.com/us/app/not-boring-weather/id1531063436) · [Source 1](https://notbor.ing/words/the-most-satisfying-checkbox)
+- **Mobile (★ loved).** Rive or pre-rendered frames scrubbed by gesture, expo-haptics patterns, expo-audio. [(Not Boring) Habits](https://apps.apple.com/us/app/not-boring-habits/id1593891243) · [(Not Boring) Weather](https://apps.apple.com/us/app/not-boring-weather/id1531063436) · [Source 1](https://notbor.ing/words/the-most-satisfying-checkbox)
 
 ## Boarding Pass / Ticket
 
@@ -63,7 +63,7 @@ Slop risk: low.
 
 - **Fits:** Travel, events, bookings, orders
 - **Avoid:** Anything not a booking
-- **Mobile (candidate, unjudged).** SVG mask for notches, tabular numerals, Live Activity for the live state. [Flighty – Live Flight Tracker](https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008) · [Apple Wallet](https://apps.apple.com/us/app/apple-wallet/id1160481993)
+- **Mobile (★ loved).** SVG mask for notches, tabular numerals, Live Activity for the live state. [Flighty – Live Flight Tracker](https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008) · [Apple Wallet](https://apps.apple.com/us/app/apple-wallet/id1160481993)
 
 ## Paper and Ink
 
@@ -75,7 +75,7 @@ Slop risk: med.
 
 - **Fits:** Reading, journaling, faith, recipes, finance letters
 - **Avoid:** Games and photo-led apps
-- **Mobile (candidate, unjudged).** Background #F2EDE4-like, ui-serif, hairline rules, red reserved for actions. [Day One: Daily Journal & Diary](https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788) · [Source 1](https://www.instagram.com/reel/DfQczY4FE9Z/) · [Source 2](https://www.instagram.com/reel/Dd-o8qwRHYh/)
+- **Mobile (★ loved).** Background #F2EDE4-like, ui-serif, hairline rules, red reserved for actions. [Day One: Daily Journal & Diary](https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788) · [Source 1](https://www.instagram.com/reel/DfQczY4FE9Z/) · [Source 2](https://www.instagram.com/reel/Dd-o8qwRHYh/)
 
 ## Material 3 Expressive
 
@@ -87,7 +87,7 @@ Slop risk: low.
 
 - **Fits:** Android-first apps
 - **Avoid:** iOS-only apps
-- **Mobile (candidate, unjudged).** Expo UI Jetpack Compose components on Android, platform-split styling. [Source 1](https://m3.material.io/blog/building-with-m3-expressive)
+- **Mobile (good).** Borrow the responsive motion. Keep the product’s own shapes, colour and type. Expo UI Jetpack Compose components on Android, platform-split styling. [Source 1](https://m3.material.io/blog/building-with-m3-expressive)
 
 ## Ambient Calm Gradient
 
@@ -99,7 +99,7 @@ Slop risk: high.
 
 - **Fits:** Meditation, sleep, focus
 - **Avoid:** Everything else; it is the wellness default
-- **Mobile (candidate, unjudged).** Skia shader field at low speed, Reanimated breath loop (4 s in, 6 s out), expo-audio. [Headspace: Sleep & Meditation](https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008) · [Calm](https://apps.apple.com/us/app/calm/id571800810)
+- **Mobile (★ loved).** Skia shader field at low speed, Reanimated breath loop (4 s in, 6 s out), expo-audio. [Headspace: Sleep & Meditation](https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008) · [Calm](https://apps.apple.com/us/app/calm/id571800810)
 
 ## Chaotic Social
 
@@ -111,7 +111,7 @@ Slop risk: med.
 
 - **Fits:** Invites, social, events for young users
 - **Avoid:** Finance, health
-- **Mobile (candidate, unjudged).** User-chosen themes as data, Skia effects on covers, confetti on commit. [Partiful: Party Invite Maker](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304)
+- **Mobile (good).** User-chosen themes as data, Skia effects on covers, confetti on commit. [Partiful: Party Invite Maker](https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304)
 
 ## Premium Fintech Dark
 
@@ -123,4 +123,4 @@ Slop risk: high.
 
 - **Fits:** Wallets, banking, trading
 - **Avoid:** Copying the purple glow
-- **Mobile (candidate, unjudged).** Tabular numerals with number-flow, Skia card material with gyro sheen, hold-to-confirm. [Revolut: send, spend, and save](https://apps.apple.com/us/app/revolut-send-spend-and-save/id932493382) · [Robinhood: Trading & Investing](https://apps.apple.com/us/app/robinhood-trading-investing/id938003185)
+- **Mobile (good).** Tabular numerals with number-flow, Skia card material with gyro sheen, hold-to-confirm. [Revolut: send, spend, and save](https://apps.apple.com/us/app/revolut-send-spend-and-save/id932493382) · [Robinhood: Trading & Investing](https://apps.apple.com/us/app/robinhood-trading-investing/id938003185)

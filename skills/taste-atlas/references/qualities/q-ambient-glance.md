@@ -21,7 +21,6 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [A control explains its state](q-control-state.md), [Nothing teleports](q-continuity.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Swipe from a recipe blog into the reader. Cook mode enlarges the steps. On the Lock Screen, a large countdown sits above the recipe name, so you know which dish to check.
 - **Contexts:** kitchen timers; parallel tasks
 - **Not for:** A timer whose name would expose private information on the Lock Screen.
@@ -36,7 +35,7 @@ Also: [A control explains its state](q-control-state.md), [Nothing teleports](q-
 
 Also: [Light and focus give depth](q-light-focus.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Switch to Photography to plan for light. The sunset Live Activity preview pairs time remaining with the start, end and time zone. You can see how little time you will have.
 - **Contexts:** photography; event windows
 - **Not for:** Predictions that cannot support minute precision.
@@ -51,7 +50,7 @@ Also: [Light and focus give depth](q-light-focus.md)
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Put a jumble of tasks into the planner and it groups them into a schedule. Start a focus block and the remaining time becomes a shrinking shape in the app and widget.
 - **Contexts:** focus timers; daily plans
 - **Not for:** A hard deadline where the exact second matters.
@@ -66,7 +65,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Start and stop notes from the Lock Screen. After the meeting, open the note to find decisions and actions. The useful object is the note itself.
 - **Contexts:** meeting notes; hands-busy capture
 - **Not for:** Recording without consent or a clearly visible recording state.

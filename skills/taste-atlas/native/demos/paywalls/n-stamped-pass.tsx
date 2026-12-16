@@ -141,7 +141,7 @@ export default function StampedPass(): ReactElement {
             style={({ pressed }) => [s.action, { backgroundColor: pressed || unlocked ? ink : red }]}
           >
             <Text style={[s.title, { color: paper, textAlign: "center" }]}>
-              {unlocked ? "Reset pass" : wideText ? "Try unlock" : `Try unlock  ·  ${price}`}
+              {unlocked ? "Reset pass" : wideText ? "Unlock for" : `Unlock for ${price}`}
             </Text>
             {wideText && !unlocked && (
               <Text

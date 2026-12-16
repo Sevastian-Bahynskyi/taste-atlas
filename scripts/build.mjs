@@ -43,6 +43,10 @@ function importRefs(dir) {
     const path = join(DATA, file);
     const current = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : [];
     const ids = new Set(current.map(r => r.id));
+    if (file === "refs.json") {
+      const { rejected_refs } = JSON.parse(readFileSync(join(ATLAS, "library/curation.json"), "utf8"));
+      for (const ref of rejected_refs) ids.add(ref.id);
+    }
     const incoming = JSON.parse(readFileSync(join(dir, file), "utf8"));
     return [...current, ...incoming.filter(r => !ids.has(r.id))];
   }
@@ -175,11 +179,13 @@ function stylesFiles() {
   const styles = JSON.parse(readFileSync(sp, "utf8"));
   const family = s => s.mobile_only ? "mobile" : s.family;
   const fams = [...new Set(styles.map(family))];
-  const mobile = s => s.status === "candidate" ? "candidate, unjudged" : [s.on_mobile, s.layer].filter(Boolean).join(" · ");
+  const mobile = s => s.mobile_only
+    ? ({ loved: "★ loved", good: "good" }[s.status] ?? "candidate, unjudged")
+    : [s.on_mobile, s.layer].filter(Boolean).join(" · ");
   const files = {};
   const risk = (s) => (s.slop_risk === "low" ? "low" : `**${s.slop_risk}**`);
   const idx = [HEAD, "# Styles", "",
-    `${styles.length} named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Check the mobile column before choosing. A brand layer can stay on a cover, first run or share card. Keep the controls native. Preview unjudged styles first.`, "",
+    `${styles.length} named styles. Name a style instead of describing it: "Future Medieval" gets you blackletter, medieval iconography and bold contrasting colour; "historic and colourful" gets you the average. Check the mobile column before choosing. A brand layer can stay on a cover, first run or share card. Keep the controls native.`, "",
     "**When exploring a new style,** offer two or three styles that fit the product, from different families. For each, suggest a palette and a type pairing from its marks. Show one live example of each, and on the real content when you can. **Slop risk** high means AI defaults collapse into it; its page says how to do it well.", ""];
   for (const f of fams) {
     const ss = styles.filter((s) => family(s) === f);

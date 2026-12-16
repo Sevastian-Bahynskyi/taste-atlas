@@ -69,7 +69,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [Feedback you can feel](q-felt.md), [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** During a lesson, watch the mouth line up with the sounds in each word. After an answer the face, sound and Continue button react together.
 - **Contexts:** spoken lessons; character dialogue
 - **Not for:** Critical instructions where a face could distract from the words.
@@ -85,7 +85,6 @@ Also: [Feedback you can feel](q-felt.md), [One signature move, everything else q
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Choose one of five personalities in Settings. The same weather report can read like a bulletin or a joke. The forecast remains useful at the quietest setting.
 - **Contexts:** weather; personalised tools
 - **Not for:** Warnings or account trouble where a joke could hide the stakes.

@@ -3411,7 +3411,8 @@
    "type-motion",
    "feedback-toasts"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "shop",
@@ -3458,7 +3459,8 @@
    "tab-bar",
    "buttons-controls"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "callie",
@@ -3509,7 +3511,8 @@
    "transitions",
    "lists-sections"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "carrot-weather",
@@ -3544,7 +3547,7 @@
   "elements": [
    "toggles-segmented"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "rainbow",
@@ -3595,7 +3598,7 @@
    "numbers-data",
    "haptics-sound"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "mela",
@@ -3641,7 +3644,7 @@
    "type-motion",
    "transitions"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "lumy",
@@ -3682,7 +3685,8 @@
    "toggles-segmented",
    "numbers-data"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "sunlitt",
@@ -3728,7 +3732,8 @@
    "backgrounds",
    "live-activities-widgets"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "slopes",
@@ -3768,7 +3773,7 @@
    "buttons-controls",
    "live-activities-widgets"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "any-distance",
@@ -3820,7 +3825,7 @@
    "cards-galleries",
    "numbers-data"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "copilot-money",
@@ -3870,7 +3875,7 @@
    "lists-sections",
    "numbers-data"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "tiimo",
@@ -3907,7 +3912,8 @@
    "live-activities-widgets",
    "ai-chat"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "outsiders",
@@ -3942,7 +3948,8 @@
    "numbers-data",
    "toggles-segmented"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "bereal",
@@ -3977,7 +3984,7 @@
    "notifications",
    "camera-media"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "headspace",
@@ -4013,7 +4020,8 @@
    "lists-sections",
    "tab-bar"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "calm",
@@ -4049,46 +4057,7 @@
    "backgrounds",
    "haptics-sound"
   ],
-  "status": "candidate"
- },
- {
-  "id": "perplexity",
-  "title": "Perplexity · sources before the answer",
-  "url": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334",
-  "kind": "app",
-  "by": "Perplexity AI",
-  "qualities": [
-   "q-control-state"
-  ],
-  "why_good": "The answer opens with source cards. Follow a numbered citation in the text back to its source without losing your place in the answer.",
-  "contexts": [
-   "research answers",
-   "document search"
-  ],
-  "not_for": "Generated text with no traceable sources.",
-  "dial": "Start with tappable citations. Put the sources first when people compare them.",
-  "technique": "Key source cards and inline citations by the same ID. Keep the strip fixed in the layout while text arrives. Validate the destination before opening a source sheet.",
-  "build_path": [
-   {
-    "label": "FlashList v2",
-    "url": "https://github.com/Shopify/flash-list"
-   },
-   {
-    "label": "Expo Router formSheet",
-    "url": "https://docs.expo.dev/router/advanced/modals/"
-   },
-   {
-    "label": "Interaction in nngroup.com",
-    "url": "https://www.nngroup.com/articles/perplexity-henry-modisett/"
-   }
-  ],
-  "assets_needed": "Verified source titles, URLs and citation IDs.",
-  "checked": "2026-12-15",
-  "elements": [
-   "ai-chat",
-   "cards-galleries"
-  ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "granola",
@@ -4128,7 +4097,8 @@
    "live-activities-widgets",
    "ai-chat"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "sky-guide",
@@ -4168,7 +4138,8 @@
    "camera-media",
    "toggles-segmented"
   ],
-  "status": "candidate"
+  "status": "loved",
+  "owner_mark": "★ loved, 2026-12-16, app reference"
  },
  {
   "id": "bears-gratitude",
@@ -4208,7 +4179,7 @@
    "onboarding",
    "cards-galleries"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "rooms",
@@ -4258,7 +4229,7 @@
    "tab-bar",
    "backgrounds"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "how-we-feel",
@@ -4294,7 +4265,7 @@
    "forms-inputs",
    "buttons-controls"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "darkroom",
@@ -4329,7 +4300,7 @@
    "camera-media",
    "toggles-segmented"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "bear",
@@ -4365,7 +4336,7 @@
    "forms-inputs",
    "type-motion"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "craft",
@@ -4405,7 +4376,7 @@
    "sheets-modals",
    "transitions"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "transit",
@@ -4441,7 +4412,7 @@
    "lists-sections",
    "numbers-data"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "waterllama",
@@ -4477,7 +4448,7 @@
    "numbers-data",
    "feedback-toasts"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "pok-pok",
@@ -4521,7 +4492,7 @@
    "haptics-sound",
    "buttons-controls"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "loona",
@@ -4564,7 +4535,7 @@
    "forms-inputs",
    "numbers-data"
   ],
-  "status": "candidate"
+  "status": "good"
  },
  {
   "id": "raum",
@@ -4603,6 +4574,6 @@
    "paywalls",
    "type-motion"
   ],
-  "status": "candidate"
+  "status": "good"
  }
 ]

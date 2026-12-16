@@ -118,7 +118,7 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 
 Also: [A real object or scene you can visit](q-real-scene.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Raise the phone to match the star map to the sky. Point at a light to identify it. Scrub time to see where it goes later tonight.
 - **Contexts:** sky maps; field guides
 - **Not for:** A sensor-only interface with no manual way to explore.
@@ -133,7 +133,6 @@ Also: [A real object or scene you can visit](q-real-scene.md)
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Choose a coloured quadrant by energy and pleasantness. Pan through the feeling words in that region to find a closer match.
 - **Contexts:** mood check-ins; visual vocabulary
 - **Not for:** Strict classification where every choice must be visible at once.

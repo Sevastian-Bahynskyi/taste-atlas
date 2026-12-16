@@ -83,7 +83,7 @@ Also: [Type set like an object](q-type-object.md)
 
 Also: [One answer without opening the app](q-ambient-glance.md), [A real object or scene you can visit](q-real-scene.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Set an alarm by dragging a puck between rise and set. The sky changes colour beneath a precise time label. The widget names the location and counts down to golden hour.
 - **Contexts:** sun alarms; outdoor planning
 - **Not for:** A clock that has to work with no sunrise or sunset unless you provide another way to set it.

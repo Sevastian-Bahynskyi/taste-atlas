@@ -3375,11 +3375,19 @@
     "rn_build": "Layer Text with maxFontSizeMultiplier 1 and adjustsFontSizeToFit at the back, expo-image transparent PNG in the middle, a bar CTA on top. Background removal at upload (iOS Vision lift-subject via a native module, or a server).",
     "slop_risk": "low",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "loved",
     "apps": [
       {
         "title": "Source 1",
         "url": "https://www.instagram.com/reel/Dd-o8qwRHYh/"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "loved",
+        "at": "2026-12-16T09:36:03.873Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3400,7 +3408,7 @@
     "rn_build": "Gesture Handler 3 rotation and pan with selectionAsync per notch, expo-audio click samples preloaded, Skia LCD segments, tabular mono numerals.",
     "slop_risk": "low",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "good",
     "apps": [
       {
         "title": "Nothing X",
@@ -3413,6 +3421,14 @@
       {
         "title": "Source 1",
         "url": "https://teenage.engineering"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "good",
+        "at": "2026-12-16T09:37:01.528Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3431,7 +3447,7 @@
     "rn_build": "Dot-matrix font for display, Skia dot grid shader for animated glyphs.",
     "slop_risk": "med",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "good",
     "apps": [
       {
         "title": "Nothing X",
@@ -3440,6 +3456,14 @@
       {
         "title": "Source 1",
         "url": "https://www.digitaltrends.com/phones/nothing-os-5-0-wants-you-to-stop-switching-apps-and-start-living-in-your-phone/"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "good",
+        "at": "2026-12-16T09:37:49.114Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3458,7 +3482,7 @@
     "rn_build": "Rive or pre-rendered frames scrubbed by gesture, expo-haptics patterns, expo-audio.",
     "slop_risk": "med",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "loved",
     "apps": [
       {
         "title": "(Not Boring) Habits",
@@ -3471,6 +3495,14 @@
       {
         "title": "Source 1",
         "url": "https://notbor.ing/words/the-most-satisfying-checkbox"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "loved",
+        "at": "2026-12-16T09:38:40.139Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3489,7 +3521,7 @@
     "rn_build": "SVG mask for notches, tabular numerals, Live Activity for the live state.",
     "slop_risk": "low",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "loved",
     "apps": [
       {
         "title": "Flighty – Live Flight Tracker",
@@ -3498,6 +3530,14 @@
       {
         "title": "Apple Wallet",
         "url": "https://apps.apple.com/us/app/apple-wallet/id1160481993"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "loved",
+        "at": "2026-12-16T09:38:59.869Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3516,7 +3556,7 @@
     "rn_build": "Background #F2EDE4-like, ui-serif, hairline rules, red reserved for actions.",
     "slop_risk": "med",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "loved",
     "apps": [
       {
         "title": "Day One: Daily Journal & Diary",
@@ -3529,6 +3569,14 @@
       {
         "title": "Source 2",
         "url": "https://www.instagram.com/reel/Dd-o8qwRHYh/"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "loved",
+        "at": "2026-12-16T09:39:14.585Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3544,14 +3592,22 @@
       "Android-first apps"
     ],
     "avoid": "iOS-only apps",
-    "rn_build": "Expo UI Jetpack Compose components on Android, platform-split styling.",
+    "rn_build": "Borrow the responsive motion. Keep the product’s own shapes, colour and type. Expo UI Jetpack Compose components on Android, platform-split styling.",
     "slop_risk": "low",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "good",
     "apps": [
       {
         "title": "Source 1",
         "url": "https://m3.material.io/blog/building-with-m3-expressive"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "good",
+        "at": "2026-12-16T09:40:38.816Z",
+        "where": "Mobile Atlas Review",
+        "note": "don't really like how the material looks, but the responsiveness is good"
       }
     ]
   },
@@ -3570,7 +3626,7 @@
     "rn_build": "Skia shader field at low speed, Reanimated breath loop (4 s in, 6 s out), expo-audio.",
     "slop_risk": "high",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "loved",
     "apps": [
       {
         "title": "Headspace: Sleep & Meditation",
@@ -3579,6 +3635,14 @@
       {
         "title": "Calm",
         "url": "https://apps.apple.com/us/app/calm/id571800810"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "loved",
+        "at": "2026-12-16T09:40:55.269Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3597,11 +3661,19 @@
     "rn_build": "User-chosen themes as data, Skia effects on covers, confetti on commit.",
     "slop_risk": "med",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "good",
     "apps": [
       {
         "title": "Partiful: Party Invite Maker",
         "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "good",
+        "at": "2026-12-16T09:41:19.977Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   },
@@ -3620,7 +3692,7 @@
     "rn_build": "Tabular numerals with number-flow, Skia card material with gyro sheen, hold-to-confirm.",
     "slop_risk": "high",
     "mobile_only": true,
-    "status": "candidate",
+    "status": "good",
     "apps": [
       {
         "title": "Revolut: send, spend, and save",
@@ -3629,6 +3701,14 @@
       {
         "title": "Robinhood: Trading & Investing",
         "url": "https://apps.apple.com/us/app/robinhood-trading-investing/id938003185"
+      }
+    ],
+    "verdicts": [
+      {
+        "v": "good",
+        "at": "2026-12-16T09:41:24.619Z",
+        "where": "Mobile Atlas Review",
+        "note": ""
       }
     ]
   }

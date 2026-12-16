@@ -10,7 +10,7 @@
 | Trial timeline | A vertical line: "Today" (unlocked), "2 days before" (reminder), "In 30 days" (charged); the exact charge date under the button | Strava (https://apps.apple.com/us/app/strava-run-bike-walk/id426826309), Pablooo screen |
 | The art is the feature | The top half shows the paid feature working (an offline map downloading), not a mascot | AllTrails (https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943), Pablooo screen |
 | Price in plain words | "€15,99 for 1 year, then €23,99/yr" and "Cancel anytime" beside the button | AllTrails, Pablooo screen |
-| Two plans, one default | Yearly and monthly side by side, the per-month equivalent shown, one preselected | Perplexity, Proton Mail (Pablooo screens) |
+| Two plans, one default | Yearly and monthly side by side, the per-month equivalent shown, one preselected | Proton Mail (Pablooo screens) |
 | Second action, not a trap | "See all plans" as an outlined button under the main one; a visible close at the top | Strava, Pablooo screen |
 | Paywall at the moment of need | Shown when the person reaches the limit, naming what they just tried to do | AllTrails "limited time" offer on a download; [onboarding](onboarding.md) for first-run paywalls |
 | No paywall at first launch | Let people reach the first value moment, then offer the upgrade | draftbit's "honest paywall" block (https://github.com/draftbit/mobile-taste-skill) |
@@ -67,5 +67,5 @@ Make both reachable from Account. Show the current plan and renewal date there. 
 
 - (candidate) [Strava: the trial as a timeline](../references/qualities/q-control-state.md#strava-the-trial-as-a-timeline): https://apps.apple.com/us/app/strava-run-bike-walk/id426826309
 - (candidate) [AllTrails: the paywall shows the feature working](../references/qualities/q-real-scene.md#alltrails-the-paywall-shows-the-feature-working): https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943
-- (candidate) [raum. · the price on a receipt](../references/qualities/q-type-object.md#raum--the-price-on-a-receipt): https://apps.apple.com/us/app/raum/id6770083227
+- [raum. · the price on a receipt](../references/qualities/q-type-object.md#raum--the-price-on-a-receipt): https://apps.apple.com/us/app/raum/id6770083227
 <!-- refs:end -->

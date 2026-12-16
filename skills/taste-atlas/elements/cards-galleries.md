@@ -70,8 +70,7 @@ Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, 
 - ★ [AlignCanvas: a library of glass-edged galleries and carousels](../references/qualities/q-glass.md#aligncanvas-a-library-of-glass-edged-galleries-and-carousels): https://aligncanvas.com/
 - (candidate) [CapWords: a photo becomes a word sticker](../references/qualities/q-real-scene.md#capwords-a-photo-becomes-a-word-sticker): https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465
 - (candidate) [Partiful: the invite is a poster](../references/qualities/q-colourway.md#partiful-the-invite-is-a-poster): https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
-- (candidate) [Any Distance · turn a run into a share card](../references/qualities/q-art-direction.md#any-distance--turn-a-run-into-a-share-card): https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932
-- (candidate) [Perplexity · sources before the answer](../references/qualities/q-control-state.md#perplexity--sources-before-the-answer): https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334
-- (candidate) [Bears Gratitude · the first screen is a writing prompt](../references/qualities/q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): https://apps.apple.com/us/app/bears-gratitude/id6443609622
-- (candidate) [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
+- [Any Distance · turn a run into a share card](../references/qualities/q-art-direction.md#any-distance--turn-a-run-into-a-share-card): https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932
+- [Bears Gratitude · the first screen is a writing prompt](../references/qualities/q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): https://apps.apple.com/us/app/bears-gratitude/id6443609622
+- [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
 <!-- refs:end -->

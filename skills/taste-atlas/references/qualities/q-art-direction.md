@@ -113,7 +113,6 @@ Also: [A control explains its state](q-control-state.md), [One answer without op
 
 Also: [A real object or scene you can visit](q-real-scene.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** The route rises from the activity detail as a line you can spin. Pick an angle and the line becomes the image on the card you share.
 - **Contexts:** workout summaries; trip cards
 - **Not for:** Sharing exact locations without a privacy check.
@@ -129,7 +128,7 @@ Also: [A real object or scene you can visit](q-real-scene.md)
 
 Also: [The product speaks like someone](q-voice.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Open Today to find a few sessions for this part of the day. A single tap starts one. The choice is small enough to make while you are still waking up.
 - **Contexts:** daily routines; session libraries
 - **Not for:** A library people open to find a particular title.
@@ -144,7 +143,6 @@ Also: [The product speaks like someone](q-voice.md)
 
 Also: [The product speaks like someone](q-voice.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Open the app and start writing without creating an account. Tap either side of the illustrated prompt deck until a question feels right.
 - **Contexts:** journals; reflection prompts
 - **Not for:** A large searchable collection of questions.

@@ -62,8 +62,8 @@ Details → Button filter · Originkit → Button (30) and Interactive (149) · 
 - [Dynamic Island and Live Activities](../references/qualities/q-control-state.md#dynamic-island-and-live-activities): https://developer.apple.com/design/human-interface-guidelines/live-activities
 - (candidate) [Halide: manual focus with peaking and a loupe](../references/qualities/q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368
 - (candidate) [(Not Boring) Camera: a camera you can feel](../references/qualities/q-felt.md#not-boring-camera-a-camera-you-can-feel): https://apps.apple.com/us/app/not-boring-camera/id6737783441
-- (candidate) [Shop · a save that lands in the tab](../references/qualities/q-continuity.md#shop--a-save-that-lands-in-the-tab): https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316
-- (candidate) [Slopes · one press to start in gloves](../references/qualities/q-control-state.md#slopes--one-press-to-start-in-gloves): https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983
-- (candidate) [How We Feel · find the word for a feeling](../references/qualities/q-space.md#how-we-feel--find-the-word-for-a-feeling): https://apps.apple.com/us/app/how-we-feel/id1562706384
-- (candidate) [Pok Pok · each toy has its own sound](../references/qualities/q-felt.md#pok-pok--each-toy-has-its-own-sound): https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730
+- ★ [Shop · a save that lands in the tab](../references/qualities/q-continuity.md#shop--a-save-that-lands-in-the-tab): https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316
+- [Slopes · one press to start in gloves](../references/qualities/q-control-state.md#slopes--one-press-to-start-in-gloves): https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983
+- [How We Feel · find the word for a feeling](../references/qualities/q-space.md#how-we-feel--find-the-word-for-a-feeling): https://apps.apple.com/us/app/how-we-feel/id1562706384
+- [Pok Pok · each toy has its own sound](../references/qualities/q-felt.md#pok-pok--each-toy-has-its-own-sound): https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730
 <!-- refs:end -->

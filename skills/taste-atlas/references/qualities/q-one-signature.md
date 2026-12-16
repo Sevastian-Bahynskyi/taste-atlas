@@ -67,7 +67,6 @@ Also: [One answer without opening the app](q-ambient-glance.md)
 
 [apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446](https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446) · app · BeReal · checked 2026-12-15
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** The daily alert starts a two-minute window. Open it and the countdown runs while you take front and rear photos. The alert and the capture are one task.
 - **Contexts:** shared photo prompts; timed group activities
 - **Not for:** Anything that penalises a missed notification.

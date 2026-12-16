@@ -24,7 +24,7 @@
 
 - (candidate) [(Not Boring) Camera: a camera you can feel](../references/qualities/q-felt.md#not-boring-camera-a-camera-you-can-feel): https://apps.apple.com/us/app/not-boring-camera/id6737783441
 - (candidate) [(Not Boring) Habits: no streaks, no guilt](../references/qualities/q-voice.md#not-boring-habits-no-streaks-no-guilt): https://apps.apple.com/us/app/not-boring-habits/id1593891243
-- (candidate) [Rainbow · a line that bends to the new range](../references/qualities/q-control-state.md#rainbow--a-line-that-bends-to-the-new-range): https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
-- (candidate) [Calm · a scene you can listen to](../references/qualities/q-real-scene.md#calm--a-scene-you-can-listen-to): https://apps.apple.com/us/app/calm/id571800810
-- (candidate) [Pok Pok · each toy has its own sound](../references/qualities/q-felt.md#pok-pok--each-toy-has-its-own-sound): https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730
+- [Rainbow · a line that bends to the new range](../references/qualities/q-control-state.md#rainbow--a-line-that-bends-to-the-new-range): https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
+- [Calm · a scene you can listen to](../references/qualities/q-real-scene.md#calm--a-scene-you-can-listen-to): https://apps.apple.com/us/app/calm/id571800810
+- [Pok Pok · each toy has its own sound](../references/qualities/q-felt.md#pok-pok--each-toy-has-its-own-sound): https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730
 <!-- refs:end -->

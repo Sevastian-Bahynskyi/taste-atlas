@@ -202,7 +202,6 @@ Also: [Type set like an object](q-type-object.md)
 
 Also: [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Change the range on a token chart and the old line bends into the new one. Hold to scrub a point along the curve and feel the selection move.
 - **Contexts:** time series; price history
 - **Not for:** Series with different meanings or units.
@@ -218,7 +217,6 @@ Also: [Feedback you can feel](q-felt.md)
 
 Also: [One answer without opening the app](q-ambient-glance.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Start recording on the phone or watch with one press. The watch then locks against gloved taps and snow. It takes less care to keep a run going than to stop it.
 - **Contexts:** ski tracking; outdoor recording
 - **Not for:** Controls people must stop instantly.
@@ -233,7 +231,6 @@ Also: [One answer without opening the app](q-ambient-glance.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Only unreviewed transactions need attention today. Mark one reviewed and the queue shrinks. Open Cash Flow to compare income and spending over longer periods.
 - **Contexts:** transaction review; approval queues
 - **Not for:** A permanent record where disappearing rows might suggest deletion.
@@ -247,7 +244,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 [apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800](https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800) · app · Gentler Stories (makers of Gentler Streak) · checked 2026-12-15
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Owner:** ★ loved, 2026-12-16, app reference
 - **Why it is good:** Today leads with one score. Open a factor such as sleep, scrub its chart and change the range from seven days to four weeks or six months.
 - **Contexts:** health trends; composite scores
 - **Not for:** An opaque score with no underlying observations to show.
@@ -256,24 +253,10 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 - **Needs:** Dated observations and units for every factor.
 - **Build path:** [Victory Native XL](https://github.com/FormidableLabs/victory-native-xl) · [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/)
 
-### Perplexity · sources before the answer
-
-[apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334](https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334) · app · Perplexity AI · checked 2026-12-15
-
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
-- **Why it is good:** The answer opens with source cards. Follow a numbered citation in the text back to its source without losing your place in the answer.
-- **Contexts:** research answers; document search
-- **Not for:** Generated text with no traceable sources.
-- **Dial:** Start with tappable citations. Put the sources first when people compare them.
-- **Technique:** Key source cards and inline citations by the same ID. Keep the strip fixed in the layout while text arrives. Validate the destination before opening a source sheet.
-- **Needs:** Verified source titles, URLs and citation IDs.
-- **Build path:** [FlashList v2](https://github.com/Shopify/flash-list) · [Expo Router formSheet](https://docs.expo.dev/router/advanced/modals/) · [Interaction in nngroup.com](https://www.nngroup.com/articles/perplexity-henry-modisett/)
-
 ### Darkroom · the image stays put while tools change
 
 [apps.apple.com/us/app/darkroom-photo-video-editor/id953286746](https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746) · app · Bergen Co. · checked 2026-12-15
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Pick a tool from the strip below the photo. A precise slider takes its place under the same large preview, so a change in the image is easy to spot.
 - **Contexts:** photo editing; live previews
 - **Not for:** Tools that need several parameters visible together.
@@ -288,7 +271,6 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [One product, many moods](q-colourway.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Nearby lines appear in their own colours with large departure countdowns. The display distinguishes a live estimate from a scheduled time.
 - **Contexts:** departures; nearby services
 - **Not for:** A feed that cannot tell a live estimate from a timetable.
@@ -301,7 +283,6 @@ Also: [One product, many moods](q-colourway.md)
 
 [apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901](https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901) · app · Loona Inc · checked 2026-12-15
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** The moon handle sets bedtime and the sun sets wake time. A purple arc crosses midnight. The duration stays inside the clock between the two times.
 - **Contexts:** sleep schedules; overnight intervals
 - **Not for:** An interval that can span multiple days.

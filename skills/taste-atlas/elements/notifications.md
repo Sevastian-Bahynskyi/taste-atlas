@@ -27,5 +27,5 @@
 
 - (candidate) [Monzo: a notification for every payment](../references/qualities/q-control-state.md#monzo-a-notification-for-every-payment): https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659
 - (candidate) [Watch Duty: alerts checked by people](../references/qualities/q-control-state.md#watch-duty-alerts-checked-by-people): https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924
-- (candidate) [BeReal · a notification that opens the camera](../references/qualities/q-one-signature.md#bereal--a-notification-that-opens-the-camera): https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446
+- [BeReal · a notification that opens the camera](../references/qualities/q-one-signature.md#bereal--a-notification-that-opens-the-camera): https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446
 <!-- refs:end -->

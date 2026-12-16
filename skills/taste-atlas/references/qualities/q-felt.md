@@ -37,7 +37,6 @@ Also: [A real object or scene you can visit](q-real-scene.md)
 
 Also: [The pointer touches something real](q-pointer-purpose.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
 - **Why it is good:** Touch a toy and its movement, sound and light impact agree. The response tells you what your hand did to that particular object.
 - **Contexts:** play surfaces; interactive illustration
 - **Not for:** Frequent controls in quiet settings.

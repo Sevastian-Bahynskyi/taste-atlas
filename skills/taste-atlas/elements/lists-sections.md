@@ -67,8 +67,8 @@ FlashList 2 for feeds, Legend List for chat; a pressable row with `Link.Preview`
 - [Things 3: the Magic Plus button](../references/qualities/q-control-state.md#things-3-the-magic-plus-button): https://culturedcode.com/things/
 - (candidate) [Structured: the day as one timeline](../references/qualities/q-continuity.md#structured-the-day-as-one-timeline): https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946
 - (candidate) [Crouton: one step at a time while you cook](../references/qualities/q-control-state.md#crouton-one-step-at-a-time-while-you-cook): https://apps.apple.com/us/app/crouton-recipe-manager/id1461650987
-- (candidate) [Callie · a letter that curls under your finger](../references/qualities/q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953
-- (candidate) [Copilot Money · spending as an inbox](../references/qualities/q-control-state.md#copilot-money--spending-as-an-inbox): https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651
-- (candidate) [Headspace · a short list for this hour](../references/qualities/q-art-direction.md#headspace--a-short-list-for-this-hour): https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008
-- (candidate) [Transit · read the next departure by row](../references/qualities/q-control-state.md#transit--read-the-next-departure-by-row): https://apps.apple.com/us/app/transit-subway-bus-times/id498151501
+- ★ [Callie · a letter that curls under your finger](../references/qualities/q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953
+- [Copilot Money · spending as an inbox](../references/qualities/q-control-state.md#copilot-money--spending-as-an-inbox): https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651
+- ★ [Headspace · a short list for this hour](../references/qualities/q-art-direction.md#headspace--a-short-list-for-this-hour): https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008
+- [Transit · read the next departure by row](../references/qualities/q-control-state.md#transit--read-the-next-departure-by-row): https://apps.apple.com/us/app/transit-subway-bus-times/id498151501
 <!-- refs:end -->
