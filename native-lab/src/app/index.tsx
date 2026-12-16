@@ -1,12 +1,24 @@
-import { Link, Stack, router } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { Link, Stack, router, useLocalSearchParams } from "expo-router";
+import { type ReactElement, useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import { demos } from "../demos";
 import { open } from "../open";
 
 const MARK: Record<string, string> = { loved: "★", good: "✓", bad: "✗" };
 
-export default function Home() {
+export default function Home(): ReactElement {
+  const { demo } = useLocalSearchParams<{ demo?: string }>();
+  const screen = process.env.EXPO_OS === "web" && demo ? demos.find(({ meta }) => meta.id === demo) : undefined;
+  if (!screen) return <Catalogue />;
+  return (
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <screen.Component />
+    </>
+  );
+}
+
+function Catalogue(): ReactElement {
   const dark = useColorScheme() === "dark";
   const c = dark
     ? { bg: "#000", card: "#1c1c1e", text: "#fff", sub: "#98989f", line: "#38383a", group: "#8d8d93" }
