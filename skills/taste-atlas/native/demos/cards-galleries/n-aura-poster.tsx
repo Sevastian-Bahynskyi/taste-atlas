@@ -156,7 +156,7 @@ export default function AuraPoster(): ReactElement {
             maxFontSizeMultiplier={1}
             adjustsFontSizeToFit
             numberOfLines={1}
-            style={[s.poster, { fontSize: size * 0.41, letterSpacing: -size * 0.031 }]}
+            style={[s.poster, { fontSize: size * (process.env.EXPO_OS === "web" ? 0.335 : 0.41), letterSpacing: -size * 0.031 }]}
           >
             AURA
           </Text>
@@ -237,7 +237,7 @@ const s = StyleSheet.create({
     height: "96%",
     alignSelf: "center",
     shadowColor: "#23291e",
-    shadowOpacity: 0.35,
+    shadowOpacity: process.env.EXPO_OS === "web" ? 0 : 0.35,
     shadowRadius: 16,
     shadowOffset: { width: 3, height: 18 },
   },

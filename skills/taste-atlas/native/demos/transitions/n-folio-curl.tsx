@@ -161,7 +161,7 @@ const s = StyleSheet.create({
     elevation: 8,
     backgroundColor: "#f7eeda",
   },
-  controls: { flexDirection: "row", marginHorizontal: 12, maxWidth: 430 },
+  controls: { flexDirection: "row", width: "94%", maxWidth: 430 },
   option: { flex: 1, minHeight: 52, justifyContent: "center", alignItems: "center", paddingHorizontal: 6 },
   choice: { color: "#bcbab5", fontSize: 16 },
   active: { color: "#fff8e9", fontWeight: "700", textDecorationLine: "underline" },
