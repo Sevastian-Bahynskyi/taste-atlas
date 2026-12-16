@@ -147,13 +147,12 @@ function openDemo(demo, list) {
   const status = document.createElement("span");
   status.setAttribute("role", "status");
   status.textContent = "Loading demo…";
-  screen.replaceChildren(frame, cover, status);
-  if (!dialog.open) dialog.showModal();
   const timer = setTimeout(() => { status.textContent = "Demo unavailable. Try Restart."; }, 20000);
   frame.onload = () => {
     const doc = frame.contentDocument;
     const check = () => {
-      if (!doc?.getElementById("root")?.innerText.trim()) return;
+      // Entrance animations can hide all mounted text until the next frame.
+      if (!doc?.getElementById("root")?.textContent?.trim()) return;
       clearTimeout(timer);
       cover.remove();
       status.remove();
@@ -162,10 +161,12 @@ function openDemo(demo, list) {
     const observer = new MutationObserver(check);
     if (doc) {
       doc.addEventListener("keydown", shortcuts);
-      observer.observe(doc.body, { childList: true, subtree: true });
+      observer.observe(doc.body, { childList: true, characterData: true, subtree: true });
       check();
     }
   };
+  screen.replaceChildren(frame, cover, status);
+  if (!dialog.open) dialog.showModal();
 }
 function move(step) {
   openDemo(playlist[(current + step + playlist.length) % playlist.length], playlist);
