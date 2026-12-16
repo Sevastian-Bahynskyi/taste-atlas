@@ -1,7 +1,7 @@
 {
  "stats": {
   "elements": 20,
-  "ways": 174,
+  "ways": 189,
   "stars": 62,
   "styles": 71,
   "families": 10,
@@ -167,6 +167,18 @@
      "desc": "",
      "star": true,
      "seen": "Full-screen back gesture, not only the edge"
+    },
+    {
+     "name": "Slides the way you tapped",
+     "desc": "",
+     "star": false,
+     "seen": "The new tab enters from the side of the tab you tapped"
+    },
+    {
+     "name": "Glass bar over a rich picture",
+     "desc": "",
+     "star": false,
+     "seen": "The system glass bar floats over full-bleed content"
     }
    ]
   },
@@ -657,6 +669,18 @@
      "seen": "Drag between heights; release speed decides"
     },
     {
+     "name": "Tray, one height per step",
+     "desc": "",
+     "star": false,
+     "seen": "Each step of a short flow resizes the tray; the first closes, later ones go back (Family, https://benji.org/family-values)"
+    },
+    {
+     "name": "Sheet that stays over a map",
+     "desc": "",
+     "star": false,
+     "seen": "A persistent sheet on the same route, detents over live content (Apple Maps style)"
+    },
+    {
      "name": "Sheet push",
      "desc": "",
      "star": false,
@@ -1112,6 +1136,36 @@
      "desc": "",
      "star": false,
      "seen": ""
+    },
+    {
+     "name": "Scrub the chart with a thumb",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Separators slide as you type an amount",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "One score, open for detail",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Full-screen chart, one tap to switch what it shows",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Progress without guilt",
+     "desc": "",
+     "star": false,
+     "seen": ""
     }
    ]
   },
@@ -1178,6 +1232,18 @@
      "desc": "",
      "star": false,
      "seen": "The state lives on the item itself (Dynamic Island, Flighty)"
+    },
+    {
+     "name": "A miss is not a failure",
+     "desc": "",
+     "star": false,
+     "seen": "Rest days keep the streak alive; the empty day is framed as recovery"
+    },
+    {
+     "name": "Something to play with while waiting",
+     "desc": "",
+     "star": false,
+     "seen": "The logo is a fidget spinner"
     }
    ]
   },
@@ -1220,6 +1286,30 @@
     },
     {
      "name": "Permission asks in context, right before the feature needs them, with a sentence of why",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Start from what they already have",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "A voice or a guide character",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "Help them name it",
+     "desc": "",
+     "star": false,
+     "seen": ""
+    },
+    {
+     "name": "No three-slide carousel of illustration, headline, dots and Skip; a paywall comes after the first value moment",
      "desc": "",
      "star": false,
      "seen": ""
@@ -3740,7 +3830,10 @@
    "elements": [
     "transitions",
     "buttons-controls",
-    "forms-inputs"
+    "forms-inputs",
+    "sheets-modals",
+    "tab-bar",
+    "numbers-data"
    ]
   },
   {
@@ -3936,7 +4029,8 @@
    "why": "The floating + button is a control you can drag: pull it into the list and a gap opens exactly where the new to-do will land, inside a project, drop it on the left margin to make a heading, or on the Inbox target to file it there, so the control previews its own result before you let go. To-dos open in place into a card rather than navigating away, and checkboxes fill with a small, exact animation. Apple Design Award winner.",
    "technique": "Floating button becomes a drag proxy; list items spring apart to open an insertion gap at the predicted index; drop zones change the item type; new item expands in place (shared-element), with haptics on iOS.",
    "elements": [
-    "buttons-controls"
+    "buttons-controls",
+    "lists-sections"
    ]
   },
   {

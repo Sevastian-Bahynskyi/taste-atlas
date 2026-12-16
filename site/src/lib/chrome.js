@@ -1,6 +1,7 @@
 // Site chrome (Builder A): velocity cursor, top pill + push-down index, scroll-velocity type,
 // "/" quick search, smooth anchor jumps, and the shared style-font list. Imported by hero.js.
 import "../styles/chrome.css";
+import { platformSwitch } from "./platform.js";
 import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js";
 
 /* ------------------------------------------------------------------ shared data */
@@ -160,7 +161,7 @@ function buildNav(atlas) {
       <button class="chrome-btn chrome-where" type="button" tabindex="-1" aria-hidden="true" data-cursor="Index"><b class="chrome-where-n">01</b><span class="chrome-where-t"></span></button>
       <i class="chrome-prog" aria-hidden="true"></i>
     </div>`;
-  document.body.append(nav);
+  document.body.append(nav, platformSwitch("web"));
   chrome.nav = nav;
   chrome.slot = nav.querySelector(".chrome-slot");
   chrome.setSlot = (w) => { chrome.slot.style.width = w.toFixed(1) + "px"; };
@@ -176,7 +177,7 @@ function buildNav(atlas) {
     <div class="chrome-menu-in" data-lenis-prevent>
       <nav class="chrome-col chrome-col-sec" aria-label="Sections">
         <h2 class="label">Page</h2>
-        <ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}</ol>
+        <ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}${row("./mobile/", "Mobile Atlas", "↗")}</ol>
       </nav>
       <nav class="chrome-col chrome-col-el" aria-label="Elements">
         <h2 class="label">${atlas.elements.length} elements</h2>
@@ -243,6 +244,7 @@ function buildNav(atlas) {
     r.addEventListener("pointerenter", () => scramble(t));
     r.addEventListener("focus", () => scramble(t));
     r.addEventListener("click", (e) => {
+      if (!r.hash) return;
       e.preventDefault();
       const { kind, index } = r.dataset;
       const href = r.getAttribute("href").slice(1);

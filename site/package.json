@@ -5,7 +5,7 @@
   "scripts": {
     "data": "node scripts/data.mjs",
     "dev": "vite --port 5191 --strictPort",
-    "build": "node scripts/data.mjs && vite build"
+    "build": "node scripts/data.mjs && vite build && vite build mobile --config vite.config.js --outDir ../dist/mobile"
   },
   "dependencies": {
     "gsap": "3.15.1",

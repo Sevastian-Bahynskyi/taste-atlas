@@ -1,0 +1,24 @@
+.platform-switch {
+  position: fixed; top: 16px; right: var(--gutter); z-index: 42;
+  display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--k) 85%, transparent); backdrop-filter: blur(14px);
+}
+.platform-switch a {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  color: var(--b2); font: 500 13px/1 var(--mono); text-decoration: none; border-radius: inherit;
+}
+.platform-switch svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; }
+.platform-switch a:hover { color: var(--b); background: var(--k3); }
+.platform-switch [aria-current], .platform-switch [aria-current]:hover { color: var(--k); background: var(--b); }
+@media (max-width: 920px) {
+  .chrome-nav + .platform-switch { position: absolute; }
+}
+@media (max-width: 520px) {
+  .platform-switch a { padding-inline: 12px; font-size: 12px; gap: 6px; min-height: 44px; }
+  .platform-switch { padding: 1px; }
+}
+@media (max-width: 389px) {
+  .chrome-nav .chrome-btn { padding-inline: 8px; }
+  .platform-switch svg { display: none; }
+  .platform-switch a { padding-inline: 10px; }
+}

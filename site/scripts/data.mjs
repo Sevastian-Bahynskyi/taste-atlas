@@ -16,9 +16,10 @@ const strip = (s) => s.replace(/\*\*/g, "").replace(/`/g, "").replace(/\[([^\]]+
 // Elements: order from the index, ways from each page's tables (or bullets).
 const index = read("elements/README.md");
 const files = [...index.matchAll(/\]\(([a-z0-9-]+\.md)\)/g)].map((m) => m[1]).filter((f, i, a) => a.indexOf(f) === i);
-const elements = files.map((f) => {
-  const src = read(`elements/${f}`).split("<!-- refs:start")[0];
-  const lines = src.split("\n");
+const mobilePages = new Set(["headers-search", "feedback-toasts", "haptics-sound", "notifications", "live-activities-widgets", "camera-media", "ai-chat", "paywalls"]);
+const elements = files.filter(f => !mobilePages.has(f.slice(0, -3))).map((f) => {
+  const src = read(`elements/${f}`).split(/<!-- refs:start|## Where it is live on iOS/)[0];
+  const lines = src.split(/^## Native$|^- \*\*App specifics/m)[0].split("\n");
   const title = lines[0].replace(/^#\s*/, "").replace(/\s*\((web|mobile)\)/, "").trim();
   const job = strip((src.match(/\*\*Job:\*\*\s*(.+)/) ?? [, ""])[1]);
   const twoPlusOne = strip((src.match(/\*\*2 \+ 1 here:\*\*\s*(.+)/) ?? [, ""])[1]);
@@ -42,14 +43,16 @@ const elements = files.map((f) => {
 });
 
 // Styles.
-const styles = JSON.parse(readFileSync(join(atlasRepo, "data/styles.json"), "utf8")).filter(s => !s.mobile_only).map((s) => ({
+const allStyles = JSON.parse(readFileSync(join(atlasRepo, "data/styles.json"), "utf8"));
+const styles = allStyles.filter(s => !s.mobile_only).map((s) => ({
   name: s.name, family: s.family, marks: s.marks, words: s.prompt_words, fits: s.fits, avoid: s.avoid,
   web: s.web_build, slop: s.slop_risk, examples: (s.examples ?? []).filter((e) => /ok/.test(e.check ?? "ok")).map((e) => ({ title: e.title, url: e.url })),
 }));
 
 // References.
-const refs = JSON.parse(readFileSync(join(atlasRepo, "data/refs.json"), "utf8")).map((r) => ({
-  id: r.id, title: r.title, url: r.url, by: r.by, why: r.why_good, technique: r.technique, elements: r.elements ?? [],
+const allRefs = JSON.parse(readFileSync(join(atlasRepo, "data/refs.json"), "utf8"));
+const refs = allRefs.filter(r => r.kind !== "app" || !r.status).map((r) => ({
+  id: r.id, title: r.title, url: r.url, by: r.by, why: r.why_good, technique: r.technique, elements: (r.elements ?? []).filter(id => !mobilePages.has(id)),
 }));
 
 // Effects from the catalog, with the shader each one uses and the owner's ✗.
@@ -85,3 +88,15 @@ mkdirSync(join(root, "src/data"), { recursive: true });
 writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, elements, styles, refs, effects, inputs }, null, 1));
 console.log("atlas.json:", JSON.stringify(stats));
 if (!existsSync(join(root, "src/shaders/_common.glsl"))) throw new Error("missing _common.glsl");
+
+const demos = JSON.parse(read("native/index.json")).entries
+  .filter(d => ["loved", "good"].includes(d.status))
+  .map(({ id, name, element, feel, file, status }) => ({ id, name, element, feel, file, star: status === "loved" }));
+for (const demo of demos) {
+  if (!existsSync(join(root, "public/previews", demo.id + ".webp"))) throw new Error("Missing demo preview: " + demo.id);
+}
+const apps = allRefs.filter(r => r.kind === "app" && (!r.status || ["loved", "good"].includes(r.status)))
+  .map(r => ({ name: r.title, url: r.url, description: r.why_good.replace(/[^.]*\bthe owner\b[^.]*\./gi, "").trim(), build: r.technique, elements: r.elements, star: !!r.owner_mark }));
+const mobileStyles = allStyles.filter(s => s.rn_build && (!s.mobile_only || ["loved", "good"].includes(s.status)))
+  .map(s => ({ name: s.name, marks: s.marks, build: s.rn_build, examples: s.apps, fit: s.on_mobile, layer: s.layer, star: s.status === "loved" }));
+writeFileSync(join(root, "src/data/mobile.json"), JSON.stringify({ demos, apps, styles: mobileStyles }, null, 1) + "\n");
