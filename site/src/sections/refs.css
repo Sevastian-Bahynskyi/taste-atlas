@@ -1,0 +1,32 @@
+/* Places to look: bone ground, black type, no motion of its own. */
+#refs { background: var(--b); color: var(--k); padding-block: var(--sec-top) var(--sec-bottom); --focus: var(--k); }
+#refs :focus-visible { outline-color: var(--k); }
+#refs .open-h { color: var(--k); }
+#refs .open-h em { -webkit-text-stroke-color: var(--k); }
+#refs .open-lede { color: #3b3a37; max-width: 62ch; }
+.refs-filters { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s2); }
+.refs-filters button { min-height: 44px; padding: 0 16px; border: 1px solid #0b0b0c33; border-radius: 999px; background: none; color: var(--k); font: 500 var(--fs-label)/1 var(--mono); cursor: pointer; transition: background-color var(--d-hover), color var(--d-hover); }
+.refs-filters button:hover { border-color: var(--k); }
+.refs-filters [aria-pressed="true"] { background: var(--k); color: var(--b); }
+
+.refs-wall { margin: var(--s7) 0 0; font: 800 clamp(30px, 4.35vw, 84px)/.98 var(--display); letter-spacing: -.015em; text-transform: uppercase; text-align: justify; text-align-last: left; text-wrap: pretty; }
+.refs-wall a { color: var(--k); text-decoration: none; font-variation-settings: "wdth" var(--w), "wght" 800; margin-right: .22em; transition: opacity var(--d-hover) var(--e-out), color var(--d-hover); }
+.refs-wall.is-pointing a:not(.is-on) { opacity: .22; }
+.refs-wall a.is-off { opacity: .12; pointer-events: none; }
+.refs-wall a:hover, .refs-wall a:focus-visible { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
+
+/* one line at the foot says why: it stays in reach while the wall is on screen */
+.refs-line { position: sticky; bottom: 0; margin-top: var(--s6); background: var(--b); }
+.refs-line-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto; gap: var(--s6); align-items: center; min-height: 104px; padding-block: var(--s5); border-top: 2px solid var(--k); }
+.refs-line p { margin: 0; text-wrap: pretty; }
+.refs-why { font: 500 var(--fs-lede)/1.4 var(--mono); }
+.refs-how { font: 400 14px/1.5 var(--mono); color: #55534e; }
+.refs-go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--k); color: var(--b); font: 500 14px/1 var(--mono); text-decoration: none; white-space: nowrap; transition: transform var(--d-press) var(--e-out); }
+.refs-go:active { transform: scale(.97); }
+@media (max-width: 900px) {
+  .refs-wall { text-align: left; line-height: 1.06; }
+  .refs-line-in { grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-height: 210px; align-content: start; }
+  .refs-go { justify-self: start; }
+  .refs-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .refs-filters button { flex: none; }
+}

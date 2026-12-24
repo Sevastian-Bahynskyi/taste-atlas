@@ -1,127 +1,118 @@
-// Works with. W01: the network the atlas hands off to (works-net.js): you, the agent, your project skill,
-// platform conventions, the atlas with its 37-reference dial, and five skills, each with its own colour. Pick a
-// job and watch it route. W02: the references as a typographic index with element filters and live links.
+// One job, start to finish. The skill's own method, used once on an invented client (nine cabins on a mountain lake), with the
+// thing each step leaves behind shown at full size: the average answer, the facts, the ideas and why two were refused, the
+// score, the hard part alone, the quiet rest, the marked-up screenshots, and then the page itself, which opens to fill the
+// screen and runs from dawn to night under the scroll. It ends under stars, which is where the next section begins.
+//
+// The page being made (.job-page) is always laid out at the size of the screen and only scaled, so every word on it is real
+// text and growing it costs one transform. The lake is the skill's own drawing (recipes/svg/day-lake.js), untouched.
 import "./works.css";
-import { gsap, Flip, reduced } from "../lib/motion.js";
-import { shortTitle } from "../lib/chrome.js";
-import thinks from "../data/thinks.json";
-import { COL, NODES, JOBS, PRECEDENCE } from "./works-data.js";
-import { markupNet, mountNet } from "./works-net.js";
+import { onFrame, view, reduced, opening, lenis } from "../lib/motion.js";
+import { recipe, recipeUrl, recipeFonts } from "../lib/recipes.js";
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// Page copy speaks to the reader: no third person for whoever marked the atlas.
-const clean = (s) => String(s).replace(/\b(t)he owner's\s+/gi, (m, t) => (t === "T" ? "The " : "the ")).replace(/\bthe owner\b/gi, "you").replace(/\bowner\b/gi, "you");
-const firstSentence = (s) => (String(s).match(/^.+?[.!?](?=\s|$)/) || [s])[0];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * (3 - 2 * t);
+const FILES = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/";
+
+const STEPS = [
+  { name: "The ask", say: "“A site for nine cabins on a mountain lake.” This is what usually comes back. It could belong to any lodge.", hour: 13 },
+  { name: "Ten facts", say: "First it collects what only this place has: hours, temperatures, one boat. Four of them turn out to be the site.", file: "sites.md", hour: 13 },
+  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", file: "sites/concept.md", hour: 13 },
+  { name: "The score", say: "The page is planned as time, before any layout: where it is loud, where it rests, what colour the ground is.", file: "sites/storyboard.md", hour: 13 },
+  { name: "The hard part, alone", say: "What people will remember is built first, on an empty page. Here it is a lake that knows the hour.", file: "techniques/recipes/svg/day-lake.js", hour: 13 },
+  { name: "The rest, quieter", say: "Then the words, the times and one button. Nothing else on the page moves.", file: "sites/page-types.md", hour: 5.35 },
+  { name: "Look, mark, fix", say: "It takes its own screenshots and marks them up. Three faults at noon, three fixes.", file: "checks.md", hour: 12.6 },
+];
+const FACTS = [["9", "cabins, no two facing the same way"], ["08:10", "the boat arrives", 1], ["17:40", "the boat leaves", 1], ["82°", "in the sauna"], ["6°", "in the lake, in May"], ["23:00", "lamps out, all of them", 1], ["1", "rowing boat, shared"], ["October", "the road closes"], ["0", "bars of signal past the jetty"], ["05:20", "mist, most mornings", 1]];
+const IDEAS = [["A catalogue of cabins with prices.", "Any lodge could run it."], ["A guest book in many hands.", "There are no real guests to quote yet, and inventing them would be a lie."], ["One day at the lake. The scroll is the clock.", ""]];
+// the score: hour, beat, words, length in screens, sky at that hour (from the drawing's own table)
+const SCORE = [["05:20", "Opening", "The lake is still asleep.", 1.2, "#e8a99b", "#ffd39a"], ["08:10", "Arrival", "The first boat.", 1, "#a5cfe4", "#eaf0dd"], ["12:00", "Rest", "", 0.5, "#8cc4e6", "#d8ecee"], ["15:00", "Plain facts", "Sauna, boat, prices.", 1, "#a3cbdc", "#efe9d0"], ["17:40", "The turn", "The boat leaves. You don’t.", 0.8, "#bcd0cf", "#ffe2ac"], ["20:20", "Peak", "Nine lamps come on.", 1.6, "#d0708a", "#ff9d5c"], ["23:00", "Ending", "Lights out.", 0.8, "#14224a", "#2a3b68"]];
+const DAY = [[0, "05:20", "The lake is still asleep."], [8, "08:10", "The first boat ties up."], [11.5, "12:00", "Lunch is what the lake gave."], [14.5, "15:00", "Sauna at 82°. Water at 6°."], [17.3, "17:40", "The last boat leaves. You don’t."], [19.6, "20:20", "Nine lamps, nine cabins."], [22.4, "23:00", "Lights out."]];
+const FAULTS = [["White on a pale sky. Nobody can read this at noon.", "Ink follows the hour."], ["The button sits on the cabin.", "Moved under the thumb."], ["Boat times at 11 px.", "Set at 20 px."]];
+
+const STEP = 0.55, GROW = 0.55, HOLD = 0.15, RUN = 1.7; // in screens of scroll
 
 export default {
   id: "works",
-  mount(el, atlas) {
-    // All 37 references: the short lines from thinks where they exist, else the atlas's own first sentence.
-    const short = Object.fromEntries(thinks.refs.map((r) => [r.url, r]));
-    const refs = atlas.refs.map((r) => {
-      const t = short[r.url];
-      return {
-        id: r.id, title: r.title, url: r.url, elements: r.elements,
-        by: clean((t?.by ?? r.by).split(/,\s*for\s/)[0]),
-        short: clean(t?.why ?? firstSentence(r.why)),
-        technique: clean(t?.technique ?? firstSentence(r.technique).replace(/\.$/, "")),
-        builtWithClaude: !!t?.builtWithClaude || /claude/i.test(r.title),
-      };
-    });
-    const elTitle = Object.fromEntries(atlas.elements.map((e) => [e.id, shortTitle(e)]));
-    const counts = {};
-    refs.forEach((r) => r.elements.forEach((e) => { counts[e] = (counts[e] || 0) + 1; }));
-    const filters = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-    const usedBy = (job) => [...new Set(job.hops.flatMap(([a, b]) => [a, b]))].filter((id) => !["you", "agent", "atlas", "refs"].includes(id));
-    const nodeName = Object.fromEntries(NODES.map((n) => [n.id, n.short]));
-
+  mount(el) {
+    el.style.setProperty("--len", (STEP * STEPS.length + GROW + HOLD + RUN + 1).toFixed(2));
     el.innerHTML = `
-      <div class="works-head wrapx">
-        <h2 class="works-title kick">It does not<br>work alone.</h2>
-        <p class="works-lede">The atlas widens the options. Other skills check the build. Give it a job and watch the route.</p>
-      </div>
-
-      <div class="works-net wrapx">
-        <div class="works-map">${markupNet()}</div>
-        <aside class="works-side">
-          <p class="label works-side-k">Give it a job</p>
-          <ol class="works-jobs">
-            ${JOBS.map((j, i) => `<li><button type="button" class="works-job" aria-pressed="false" data-cursor="Run">
-              <span class="wj-i">${String(i + 1).padStart(2, "0")}</span><span class="wj-n">${esc(j.name)}</span>
-              <span class="wj-route" aria-label="Calls ${usedBy(j).map((id) => nodeName[id]).join(", ")}">${usedBy(j).map((id) => `<i style="--c:${COL[id]}"></i>`).join("")}</span>
-              <i class="wj-p" aria-hidden="true"></i></button></li>`).join("")}
-          </ol>
-          <div class="works-run">
-            <p class="works-run-h"><span class="label">The run</span><span class="works-hop">00 / 00</span><button type="button" class="works-replay" data-cursor="Replay">Replay ↺</button></p>
-            <ol class="works-log"></ol>
+      <header class="open wrapx">
+        <h2 class="open-h"><span class="open-l"><span>One job,</span></span><span class="open-l open-r"><span>start to <em>finish.</em></span></span></h2>
+        <div class="open-foot"><p class="open-lede">The whole method, used once on a client we made up. Every step leaves something you can look at.</p></div>
+      </header>
+      <div class="job-track"><div class="job-stage">
+        <ol class="job-steps">${STEPS.map((s, i) => `<li><button type="button" data-i="${i}"><span class="job-name">${s.name}</span></button><div class="job-more"><div><p>${s.say}</p>${s.file ? `<a href="${FILES + s.file}" target="_blank" rel="noopener">${s.file}</a>` : ""}</div></div></li>`).join("")}</ol>
+        <p class="job-count" aria-hidden="true"></p>
+        <div class="job-frame"></div>
+        <div class="job-page" data-step="0">
+          <div class="jl jl-avg is-on" data-l="0"><p class="avg-nav"><b>Vesletarn</b><span>Home&ensp; About&ensp; Contact</span></p><h3>Welcome to Your Perfect Getaway</h3><p>Experience the ultimate escape in nature with our luxury cabins.</p><span class="avg-btn">Book Now</span>
+            <div class="avg-cards">${["Comfort", "Nature", "Relax"].map((t, i) => `<div><i><svg viewBox="0 0 24 24">${['<path d="M4 11l8-7 8 7v9H4z"/>', '<path d="M12 3l6 9h-4l4 6H6l4-6H6z"/><path d="M12 18v3"/>', '<circle cx="12" cy="12" r="8"/><path d="M8 14c2 3 6 3 8 0"/>'][i]}</svg></i><b>${t}</b><span>We provide the best quality for our guests.</span></div>`).join("")}</div></div>
+          <div class="jl jl-facts" data-l="1"><ul>${FACTS.map(([b, t, hot]) => `<li${hot ? ' class="is-hot"' : ""}><b>${b}</b><span>${t}</span></li>`).join("")}</ul></div>
+          <div class="jl jl-ideas" data-l="2"><ol>${IDEAS.map(([t, no]) => `<li class="${no ? "is-no" : "is-yes"}"><span>${t}</span>${no ? `<em>${no}</em>` : ""}</li>`).join("")}</ol></div>
+          <div class="jl jl-score" data-l="3">${SCORE.map(([h, b, w, len, a, c]) => `<div style="--n:${len};--a:${a};--c:${c}" class="${h === "23:00" ? "is-dark" : ""}"><b>${h}</b><i>${b}</i><span>${w}</span></div>`).join("")}</div>
+          <div class="jl jl-lake" data-l="4"><img src="${recipeUrl("posters/day-lake.webp")}" alt="" loading="lazy"><div class="job-lake"></div></div>
+          <div class="job-ui">
+            <div class="ui-say"><p class="ui-brand">Vesletarn. Nine cabins on a lake.</p><p class="ui-hour">05:20</p><p class="ui-line">${DAY[0][2]}</p></div>
+            <div class="ui-foot"><p class="ui-times"><span>Boat <b>08:10</b> and <b>17:40</b></span><span>Sauna <b>15:00</b> to <b>21:00</b></span><span>Lamps out <b>23:00</b></span></p><button type="button" class="ui-ask">Ask for a cabin</button></div>
           </div>
-        </aside>
-      </div>
-
-      <div class="works-under wrapx">
-        <div class="works-prec">
-          <p class="label">When they disagree</p>
-          <ol>${PRECEDENCE.map(([id, t], i) => `<li data-id="${id}" style="--c:${COL[id]}"${i === 0 ? ' class="is-win"' : ""}><b>${i + 1}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+          <div class="job-marks" aria-hidden="true">${FAULTS.map(([bad, fix], i) => `<div class="mark mark-${i}"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path pathLength="1" d="M34 70C20 22 118 6 188 10c70 4 104 26 98 56-7 34-82 46-152 43C70 106 22 92 30 58c5-20 40-38 84-42"/></svg><p><b>${bad}</b><span>${fix}</span></p></div>`).join("")}</div>
+          <div class="job-night"></div>
         </div>
-        <p class="works-prec-n">A native pattern is never slop. The lime line always wins. Drag any node; the lines hold. Hover or tap the dial around the atlas to read the references.</p>
-      </div>
+      </div></div>`;
+    const $ = (q) => el.querySelector(q);
+    opening(el.querySelector(".open"));
+    const track = $(".job-track"), stage = $(".job-stage"), frame = $(".job-frame"), page = $(".job-page"), night = $(".job-night"), stepsEl = $(".job-steps"), count = $(".job-count");
+    const items = [...stepsEl.children], layers = [...el.querySelectorAll(".jl")], hourEl = $(".ui-hour"), lineEl = $(".ui-line"), ask = $(".ui-ask");
+    ask.addEventListener("click", () => { ask.textContent = ask.textContent === "Ask for a cabin" ? "Asked. Reply by the next boat." : "Ask for a cabin"; });
 
-      <div class="works-refs wrapx">
-        <div class="works-refs-head">
-          <h3 class="works-refs-title kick"><span class="works-refs-n">${refs.length}</span> places<br>to look.</h3>
-          <div class="works-refs-side">
-            <p>Hand-picked, live, each filed by quality, context and technique.</p>
-            <p class="label">Open it live. Name the trigger, timing, states. Rebuild from free parts.</p>
-            <p class="label">Never paste their code, prompts, images, fonts or logos.</p>
-          </div>
-        </div>
-        <div class="works-filters" role="group" aria-label="Filter by element">
-          <button type="button" class="works-f" aria-pressed="true" data-f="">All <sup>${refs.length}</sup></button>
-          ${filters.map((f) => `<button type="button" class="works-f" aria-pressed="false" data-f="${f}">${esc(elTitle[f] ?? f)} <sup>${counts[f]}</sup></button>`).join("")}
-        </div>
-        <ol class="works-list">
-          ${refs.map((r, i) => {
-            const [main, sub] = r.title.split(/:\s*/);
-            return `<li class="works-ref" data-els="${r.elements.join(" ")}">
-              <a href="${esc(r.url)}" target="_blank" rel="noopener" data-cursor="Open" class="works-ref-a">
-                <span class="works-ref-i">${String(i + 1).padStart(2, "0")}</span>
-                <span class="works-ref-t"><b>${esc(main)}</b>${sub ? `<em>${esc(sub)}</em>` : ""}</span>
-                <span class="works-ref-by">${esc(r.by)}${r.builtWithClaude ? ' <span class="works-claude">built with Claude</span>' : ""}</span>
-                <span class="works-ref-els">${r.elements.map((e) => esc(elTitle[e] ?? e)).join(" · ")}</span>
-                <span class="works-ref-more"><span><span class="works-ref-why">${esc(r.short)}</span><span class="works-ref-tech">${esc(r.technique)}</span></span></span>
-                <i class="works-ref-arrow" aria-hidden="true">↗</i>
-              </a></li>`;
-          }).join("")}
-        </ol>
-      </div>`;
+    /* ---------- the lake: loaded when near, asleep while it is covered or away */
+    let lake = null, near = false, hour = -1;
+    new IntersectionObserver(async ([e]) => {
+      if (e.isIntersecting === near) return; near = e.isIntersecting;
+      if (!near) { lake?.destroy(); lake = null; $(".job-lake").replaceChildren(); return; }
+      recipeFonts();
+      try { const m = await recipe("svg/day-lake.js"); if (!near || lake) return; lake = m.mount($(".job-lake"), { by: "none", idle: true, start: 13 / 24, damping: 5 }); hour = -1; paint(true); }
+      catch (err) { console.warn("lake:", err.message); } // the still picture behind it stays
+    }, { rootMargin: "100% 0px" }).observe(el);
 
-    mountNet(el, refs);
-    mountRefs(el);
+    /* ---------- one number drives it all: x, in screens scrolled past the pin */
+    let top = 0, on = false, step = -1, sub = -1, lastX = null, box = { x: 0, y: 0, s: 1 }, beat = -1, asleep = true;
+    const measure = () => {
+      top = track.getBoundingClientRect().top + scrollY;
+      const r = $(".job-frame").getBoundingClientRect(), s = stage.getBoundingClientRect();
+      box = { x: r.left - s.left, y: r.top - s.top, s: r.width / s.width };
+      paint(true);
+    };
+    new ResizeObserver(measure).observe(stage);
+    document.fonts?.ready.then(measure);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) measure(); }).observe(track);
+
+    function paint(force) {
+      const x = (view.y - top) / view.h;
+      if (!force && x === lastX) return; lastX = x;
+      const last = STEPS.length, at = clamp(Math.floor(x / STEP), 0, last), grown = reduced ? (at === last ? 1 : 0) : ease(clamp((x - STEP * last) / GROW));
+      if (at !== step || force) {
+        step = at; page.dataset.step = at; el.classList.toggle("is-done", at === last);
+        items.forEach((li, i) => { li.classList.toggle("is-on", i === at); li.classList.toggle("is-past", i < at); });
+        layers.forEach((l) => l.classList.toggle("is-on", +l.dataset.l <= at));
+        count.textContent = at < last ? `${at + 1} of ${last}` : "";
+      }
+      const inner = clamp(x / STEP - 6), marks = at < 6 ? 0 : at > 6 ? 4 : 1 + Math.min(3, Math.floor(inner * 4)); // the marks land first, then each fix in turn
+      if (marks !== sub || force) { sub = marks; page.dataset.fixed = Math.max(0, marks - 1); }
+      const sc = lerp(box.s, 1, grown);
+      page.style.transform = `translate3d(${lerp(box.x, 0, grown).toFixed(2)}px,${lerp(box.y, 0, grown).toFixed(2)}px,0) scale(${sc.toFixed(5)})`;
+      page.style.borderRadius = `${((1 - grown) * 14 / sc).toFixed(1)}px`;
+      const run = clamp((x - STEP * last - GROW - HOLD) / RUN);
+      // which hour it is: each step has its own; alone on the page the lake runs a day; at the end the scroll is the clock
+      const h = at === last ? (grown < 1 && run === 0 ? lerp(12.6, 5.35, grown) : lerp(5.35, 23.6, run)) : at === 4 ? lerp(6, 21.4, clamp(x / STEP - 4)) : STEPS[at].hour;
+      if (h !== hour) { hour = h; lake?.seek(h / 24); }
+      const covered = at < 4; if (covered !== asleep || force) { asleep = covered; if (covered) lake?.pause(); else lake?.seek(h / 24); }
+      const b = DAY.findLastIndex((d) => h >= d[0]);
+      if (b !== beat || force) { beat = b; hourEl.textContent = DAY[b][1]; lineEl.textContent = DAY[b][2]; page.dataset.sky = h > 7.6 && h < 18.6 ? "day" : "low"; }
+      night.style.opacity = clamp((run - 0.94) / 0.06).toFixed(3);
+    }
+    onFrame(() => { if (on) paint(); });
+    stepsEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) lenis.scrollTo(top + (+b.dataset.i * STEP + STEP * 0.4) * view.h, { duration: reduced ? 0 : 0.7, immediate: reduced }); });
   },
 };
-
-/* ------------------------------------------------------------ W02 references */
-function mountRefs(el) {
-  const fs = [...el.querySelectorAll(".works-f")];
-  const rows = [...el.querySelectorAll(".works-ref")];
-  const list = el.querySelector(".works-list");
-  const n = el.querySelector(".works-refs-n");
-  let cur = "";
-  fs.forEach((b) => b.addEventListener("click", () => {
-    const f = b.dataset.f;
-    if (f === cur) return;
-    cur = f;
-    fs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const state = Flip.getState(rows, { props: "opacity" });
-    let count = 0;
-    rows.forEach((r) => { const on = !f || r.dataset.els.split(" ").includes(f); r.hidden = !on; if (on) count++; });
-    n.textContent = count;
-    if (reduced) return;
-    Flip.from(state, {
-      duration: 0.5, ease: "out", absolute: false, nested: false, scale: false,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "out", stagger: 0.025 }),
-      onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.15 }),
-    });
-    list.classList.remove("is-shuffle"); void list.offsetWidth; list.classList.add("is-shuffle");
-  }));
-}

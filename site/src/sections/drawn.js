@@ -11,6 +11,7 @@
 // One piece is alive at a time. Files load from recipes/ (copied there by scripts/data.mjs) when the section is near.
 import "./drawn.css";
 import { gsap, onFrame, reduced, view, opening, D } from "../lib/motion.js";
+import { recipe, recipeUrl as url, recipeFonts } from "../lib/recipes.js";
 
 const ORDER = ["paper-dive", "heron", "colour-house", "three-colour-press", "herbarium", "product-turntable", "day-lake", "brew-cutaway", "lido", "exploded",
   "engraving", "ridge-flight", "route-map", "acorn-to-chair", "sealed-letter", "daylight-year", "plaster-relief", "icon-morph", "mark-assembly"];
@@ -21,11 +22,9 @@ const WORD = { "paper-dive": "Sea", heron: "Heron", "colour-house": "House", "th
 // A very wide view crops what is drawn to cover it: these two show all of themselves instead, and these stay clear of the fixed bar.
 const FIT = { heron: { fit: "meet" }, "sealed-letter": { fit: "meet" } }, CLEAR = new Set(["icon-morph", "daylight-year", "three-colour-press", "brew-cutaway", "exploded"]);
 const REPO = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/techniques/recipes/";
-const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap";
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const url = (f) => new URL("recipes/" + f, document.baseURI).href;
 
 /** "0 rest, 0.26 lean, 0.5 coil" → [{ at, name }]. The recipes write their own beats, so the ruler can name them. */
 const beatsOf = (story) => story.split(/,\s*/).map((q) => q.match(/(?:^|: )([\d.]+)(?: to ([\d.]+))? (.+)$/)).filter(Boolean).map((m) => ({ at: +m[1], name: m[3] }));
@@ -139,7 +138,7 @@ export default {
       const box = document.createElement("div"); box.className = "drawn-box" + (CLEAR.has(w.id) ? " is-clear" : ""); live.append(box); S.box = box;
       let h = null;
       try {
-        const m = await import(/* @vite-ignore */ url(w.file)); if (mine !== S.token) return box.remove();
+        const m = await recipe(w.file); if (mine !== S.token) return box.remove();
         await document.fonts?.load("500 20px Archivo").catch(() => {});
         h = await m.mount(box, { ...w.opts, ...(size.w > size.h * 1.3 && FIT[w.id]), by: "none", start: 0 });
       } catch (err) { console.warn(`${w.id}: ${err.message}`); }
@@ -225,7 +224,7 @@ export default {
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !S.near) {
         S.near = true;
-        if (!document.querySelector("link[data-drawn]")) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; l.dataset.drawn = ""; document.head.append(l); }
+        recipeFonts();
         show(S.i, { first: true });
       } else if (!e.isIntersecting && S.near) { S.near = false; S.token++; drop(); } // far away: give the memory and the WebGL context back
     }, { rootMargin: "120% 0px" }).observe(el);
