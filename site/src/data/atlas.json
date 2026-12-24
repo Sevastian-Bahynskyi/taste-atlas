@@ -5,7 +5,7 @@
   "stars": 62,
   "styles": 71,
   "families": 10,
-  "refs": 39,
+  "refs": 59,
   "shaders": 84,
   "effects": 111,
   "steps": 10,
@@ -4145,6 +4145,246 @@
     "backgrounds",
     "hero"
    ]
+  },
+  {
+   "id": "lando-norris",
+   "title": "Lando Norris: paint the helmet onto the face",
+   "url": "https://landonorris.com/",
+   "by": "OFF+BRAND.",
+   "why": "A plain studio portrait answers the pointer by showing patches of the driver's helmet, and does it by itself when you do nothing, so the interaction explains itself. The rest is restrained: drained photos, one neon used for signature, buttons and three words, and a thin serif arguing with a heavy grotesque in the same line. Awwwards Site of the Year 2025.",
+   "technique": "Two aligned images (face, helmet); a fluid or trail texture written by the pointer acts as the mask between them and decays over 1 to 2 s; after 2 s without input a scripted pointer draws an S curve. On touch, a visible button switches between painting and scrolling.",
+   "elements": [
+    "hero",
+    "cursor-pointer"
+   ]
+  },
+  {
+   "id": "mindmarket",
+   "title": "MindMarket: a ribbon you pull through the page",
+   "url": "https://mindmarket.com/",
+   "by": "Louis Paquet, KOKI-KIKO, Domaine Public",
+   "why": "One green ribbon, as wide as a road, draws itself with the scroll and carries four stops with cards and drawn people. It crosses itself once, and the only gradient on a flat page is the shadow at that crossing. We counted 1.4 MB for the whole page: award level with no video and no 3D. Awwwards Site of the Month, Dec 2025.",
+   "technique": "SVG path in two halves plus a shadow path between them; DrawSVG timeline scrubbed by scroll with a custom ease so the tip stays near the reader; characters spring in once when their stop enters.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "steps-how-it-works"
+   ]
+  },
+  {
+   "id": "maxima-therapy",
+   "title": "Maxima Therapy: nothing sits quite straight",
+   "url": "https://maximatherapy.com/",
+   "by": "KOKI-KIKO, Louis Paquet, Nicolas Garnier",
+   "why": "The line 'see life from a different angle' becomes a physical rule: cards, photos, menu and section edges are a few degrees off, and a big illustrated wheel turns a quarter for each programme with a small wind-up and overshoot. Warm without being childish, and about 1.7 MB. Developer jury average 7.98.",
+   "technique": "Flat shapes on canvas and SVG; rotation tween with anticipation (about 3 degrees back), a quarter turn, about 6 degrees of overshoot; a sticky pile of cards where each scroll step moves and rotates the top one away.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "son-daven",
+   "title": "Son Daven: a valley engraved in vertical lines",
+   "url": "https://sondaven.com/en",
+   "by": "The First The Last",
+   "why": "A hotel that is not built yet is sold through drawings: mountains, sheep and birds made only of vertical lines whose width follows brightness. Two colours swap roles through 37 screens, and a tight serif at 144 px faces wide flat capitals at 10 px. Awwwards Site of the Month, June 2026; highest developer score in our sample.",
+   "technique": "Fragment shader samples the image once per cell of a 100 by 100 grid and draws a vertical line as wide as the cell is dark; animating only the black and white points makes the picture appear, harden or vanish.",
+   "elements": [
+    "backgrounds",
+    "hero"
+   ]
+  },
+  {
+   "id": "floema",
+   "title": "Floema: the caption stays, the world moves",
+   "url": "https://floema.com/",
+   "by": "Bürocratik",
+   "why": "Outdoor furniture shown where it stands: five full-screen places cover each other from below while the caption, badge and button keep their position and only change their words. The reader never searches for the text. One yellow marks what can be touched and finally floods the footer. Awwwards Site of the Month, May 2026.",
+   "technique": "A sticky stage inside a tall section; scroll progress split per item drives clip-path inset from the top; the covered photo drifts up slightly; text swaps with a short exit and a longer entrance.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "aardvark-book-club",
+   "title": "Aardvark Book Club: go inside the box",
+   "url": "https://www.aardvarkbookclub.com/",
+   "by": "Future Three, Eduard Bodak, Dylan Brouwer",
+   "why": "A subscription box opens under the scroll until its white inside fills the screen and becomes the background of the next message. Around it, one flat colour per section, 120 px headlines and a single springy motion vocabulary. The offer and one button are readable on the first screen.",
+   "technique": "Pre-rendered frame sequence of the box on a canvas, scrubbed in a sticky section and scaled until the interior covers the viewport; the next section uses the same colour so there is no cut.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "hero"
+   ]
+  },
+  {
+   "id": "linear-home",
+   "title": "Linear: claim in white, consequence in grey",
+   "url": "https://linear.app/",
+   "by": "Linear",
+   "why": "Product page as quiet as the product: a 44 px headline, the real interface below it, and chapter headings that are two sentences in one size, claim in white and consequence in grey. Interface crops dissolve into the ground instead of sitting in cards, and the only bright colour belongs to customer quotes.",
+   "technique": "Real UI rebuilt in HTML and SVG, masked with a linear gradient so it fades at the edges; one 0.15 s ease for all controls; words of the headline fade in once.",
+   "elements": [
+    "hero",
+    "lists-sections"
+   ]
+  },
+  {
+   "id": "stripe-home",
+   "title": "Stripe: everything readable in the first second",
+   "url": "https://stripe.com/",
+   "by": "Stripe",
+   "why": "A very dense page that never feels lost: hairline columns align all 17 screens, type is a light weight at 48 to 56 px, and each audience gets the same section pattern. The hero is complete in the first paint, with the moving ribbon as company, not as a gate.",
+   "technique": "CSS grid with visible column hairlines reused by every section; tiles of different sizes with looping interface recordings; one dark chapter for developers as the only ground change.",
+   "elements": [
+    "hero",
+    "lists-sections"
+   ]
+  },
+  {
+   "id": "plnty",
+   "title": "Plnty: you are already a cursor on the canvas",
+   "url": "https://plnty.app/",
+   "by": "Plnty (in house)",
+   "why": "Headline, buttons and logos are done at first paint; then images start to be dropped, varied and connected below as if a colleague were working. Your pointer carries a name tag, so a web page reads as a shared file. The prompts on the arrows explain the workflow better than a feature list.",
+   "technique": "Transparent video or DOM pieces on a tiled floor, timed scenes; a custom pointer element follows with a label; every effect is a small component that switches off with reduced motion.",
+   "elements": [
+    "hero",
+    "cursor-pointer"
+   ]
+  },
+  {
+   "id": "butter-video",
+   "title": "Butter: the sentence is made of the things it names",
+   "url": "https://www.butter.video/",
+   "by": "ToyFight",
+   "why": "Five tiny design tiles sit between the words of a sentence, then fall out of it and land in an editor timeline; scroll up and they go home. The explanation and the demonstration are the same objects.",
+   "technique": "Each tile lives in the timeline; its slot in the sentence is measured and the tile is transformed there; crossing a trigger plays the flight, 1.5 s each, 0.1 s apart, with a slight random tilt.",
+   "elements": [
+    "type-motion",
+    "steps-how-it-works"
+   ]
+  },
+  {
+   "id": "moto-card",
+   "title": "Moto: light passing over one piece of metal",
+   "url": "https://www.moto-card.com/",
+   "by": "Properly Studio, Natalia Parandyk, Damian Denis, Michał Laskus",
+   "why": "A payment card treated as an object: on a plinth, then turning inside a slow ring of photographs. One black, one silver, one typeface, and a gradient fixed to the window so figures brighten as they pass. The ground flips from black to silver to white, which keeps 13 screens legible.",
+   "technique": "Scroll-scrubbed three.js card in a sticky section, image planes on a slowly rotating cylinder behind it, blurred; text uses background-clip with a viewport-fixed gradient.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "numbers-data"
+   ]
+  },
+  {
+   "id": "seasats",
+   "title": "Seasats: every product has its own hour of the day",
+   "url": "https://www.seasats.com/",
+   "by": "Raw Materials, Owls Department",
+   "why": "Three boats, three skies: dawn, sunset, deep green. Each gets the same sequence (name, approach, orbit, facts, exploded kit), so by the third you know how to read it. The coloured menu shrinks into a rail that doubles as a map of a 38-screen page.",
+   "technique": "Scroll progress written once to a CSS variable per section; CSS derives clip, scale and opacity from it; frame sequences on canvas for the orbits; fixed switcher at the bottom.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "navigation-web"
+   ]
+  },
+  {
+   "id": "crav-burgers",
+   "title": "Crav: one sauce-shaped edge for every section",
+   "url": "https://www.cravburgers.shop/",
+   "by": "Anyflow, Vasav Prajapati, Pritam Das, Gaurav Verma",
+   "why": "A free Google font at 432 px, a photographed burger with drawn eyes standing in front of it, and a wavy edge like running sauce at every ground change. Loud, funny and cheap to load: no canvas, 5.9 MB, 68 requests.",
+   "technique": "SVG section edges as clip paths; cut-out photographs layered over type; a plane moved along an SVG path with scroll.",
+   "elements": [
+    "hero",
+    "footer"
+   ]
+  },
+  {
+   "id": "lightweight-wheels",
+   "title": "Lightweight: a wheel inspected on a bench",
+   "url": "https://lightweight.info/en",
+   "by": "VKZ Studio",
+   "why": "A carbon wheel turns, narrows to its edge, splits open and closes while five short chapters pass. Silver, black, two thin circles and crosshairs, nothing else; the first colour photograph appears after ten screens and lands because of that.",
+   "technique": "Camera and part animation authored in a 3D tool and exported with the model; scroll sets the time of that clip; studio environment map for the light.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "hero"
+   ]
+  },
+  {
+   "id": "squarespace-foundations",
+   "title": "Squarespace Foundations: a brand book you operate",
+   "url": "https://brand.squarespace.com/",
+   "by": "Resn, Squarespace",
+   "why": "Six full-screen covers, each showing its subject at the most extreme crop: a letter with its handles, one object on brown, light on black. Inside, you type into a specimen, widen colour stripes with the pointer and turn an alphabet with the wheel. Trying replaces explaining.",
+   "technique": "Wheel and arrows step a full-screen carousel; pointer-driven widths and positions use one time-corrected damping function with a different strength per element.",
+   "elements": [
+    "cards-galleries",
+    "type-motion"
+   ]
+  },
+  {
+   "id": "dropbox-brand",
+   "title": "Dropbox Brand: the scroll ends on the menu",
+   "url": "https://brand.dropbox.com/",
+   "by": "Daybreak Studio, Dropbox",
+   "why": "Hairlines draw the logo, leave a grid behind, and in two screens nine coloured panels slide in and lock into one full-screen map that is the navigation. Each panel is one word and one glyph. 2.4 MB, DOM and SVG only. Awwwards Site of the Month; responsive score 8.6.",
+   "technique": "Absolutely placed panels in one large plane; scroll scales the plane from a close-up to fit the viewport; lines are 1 px elements or SVG strokes.",
+   "elements": [
+    "navigation-web",
+    "cards-galleries"
+   ]
+  },
+  {
+   "id": "teenage-engineering-calendar",
+   "title": "Teenage Engineering: a shop window moulded from one sheet",
+   "url": "https://teenage.engineering/",
+   "by": "Teenage Engineering",
+   "why": "For December the home page is an advent calendar: 25 white relief shapes under a single light, complete at first paint, no headline and no animation. One material turns a plain grid into an object. This is a seasonal page and may change.",
+   "technique": "Rendered relief images in a hairline grid; the same can be made in CSS or SVG with paired highlights and shadows from one light direction, or as one lit normal-mapped plane.",
+   "elements": [
+    "cards-galleries",
+    "backgrounds"
+   ]
+  },
+  {
+   "id": "sleep-well-creative",
+   "title": "Sleep Well Creative: argument, then picture",
+   "url": "https://sleep-well-creatives.com/",
+   "by": "Victor Costa",
+   "why": "Sleep science as a two-ink picture book: a flat text chapter, then a 3D plate that acts it out, for 46 screens. The 3D is patterned and outlined so it looks printed, not rendered. On the phone every plate is recomposed for portrait. Made by one person; Awwwards 8.03.",
+   "technique": "Unlit materials with hand-painted textures, outlines, two shared colours between page and scenes, a paper texture over everything; alternating static and scrubbed sections.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "backgrounds"
+   ]
+  },
+  {
+   "id": "the-watch-60fps",
+   "title": "The Watch: an object between layers of type",
+   "url": "https://thewatch.60fps.fr/",
+   "by": "60fps",
+   "why": "The loading circle stays and becomes the dial behind a real-time watch that lands inside the letters FS 60P. Type at 24 percent of the window and labels at 12 px, nothing between. Words settle a beat before the object, which is what gives it mass.",
+   "technique": "Type as planes in the scene, or two DOM layers with the canvas between them; separate damping for text and model; parts offset along one axis from named meshes.",
+   "elements": [
+    "hero",
+    "scroll-and-pointer-effects"
+   ]
+  },
+  {
+   "id": "lama-lama",
+   "title": "Lama Lama: transitions built from the logo",
+   "url": "https://lamalama.com/",
+   "by": "Lama Lama",
+   "why": "The logo is a four by four pixel mark, so covers, image reveals and the seams between sections are all drawn in that square, in the logo's own drawing order. It cannot be swapped to another brand. The client list stays a plain table with moving thumbnails. Awwwards Site of the Month, July 2026.",
+   "technique": "Full-screen canvas over the page draws a cell grid; per-cell order comes from the logo; a noise field decides which cells start first; section seams are tied to scroll.",
+   "elements": [
+    "transitions",
+    "logos-brand-marks"
+   ]
   }
  ],
  "effects": [
@@ -5582,5 +5822,387 @@
    "kind": "generator",
    "suits": []
   }
- }
+ },
+ "drawn": [
+  {
+   "id": "colour-house",
+   "kind": "scene",
+   "name": "A walk through a coloured house",
+   "see": "You walk through a pink court, a yellow door, a striped blue passage and into a garden with an orange tree. The colour in the shadows is path traced.",
+   "story": "0 pink court, 0.38 yellow door, 0.54 passage, 1 the tree",
+   "touch": "Scroll or drag the slider to walk",
+   "file": "scenes/colour-house.js",
+   "bytes": 13384,
+   "poster": "posters/colour-house.webp",
+   "opts": {
+    "idle": true
+   },
+   "at": [
+    0,
+    2
+   ],
+   "ground": "#4a86d8",
+   "scrub": true
+  },
+  {
+   "id": "product-turntable",
+   "kind": "scene",
+   "name": "A radio on a studio table",
+   "see": "A white radio with a drilled grille, a knurled dial and an aerial, shot in four chapters: portrait, macro, from above, the back.",
+   "story": "0 portrait, 0.33 dial, 0.66 aerial, 1 back",
+   "file": "scenes/product-turntable.js",
+   "bytes": 15851,
+   "poster": "posters/product-turntable.webp",
+   "opts": {},
+   "at": [
+    0,
+    0
+   ],
+   "ground": "#8fbdd2",
+   "scrub": true
+  },
+  {
+   "id": "lido",
+   "kind": "scene",
+   "name": "A pool from above",
+   "see": "Noon over an open-air pool. The headline and depth marks are painted on the floor and bend under real refraction and caustics.",
+   "story": "0 shallow end, 0.4 the ring, 1 the diving board",
+   "touch": "Move or tap to make rings",
+   "file": "scenes/lido.js",
+   "bytes": 11041,
+   "poster": "posters/lido.webp",
+   "opts": {
+    "idle": true
+   },
+   "at": [
+    0.06,
+    6
+   ],
+   "ground": "#57d6d8",
+   "scrub": true
+  },
+  {
+   "id": "ridge-flight",
+   "kind": "scene",
+   "name": "A flight up a valley",
+   "see": "Over a lake, through forest and up to a snow summit in the last hour of sun, on land shaped by simulated rain.",
+   "story": "0 the lake, 0.35 forest, 0.78 the wall, 1 summit",
+   "file": "scenes/ridge-flight.js",
+   "bytes": 18298,
+   "poster": "posters/ridge-flight.webp",
+   "opts": {},
+   "at": [
+    0.72,
+    0
+   ],
+   "ground": "#5673b5",
+   "scrub": true
+  },
+  {
+   "id": "acorn-to-chair",
+   "kind": "scene",
+   "name": "Acorn, oak, chair",
+   "see": "84,000 lit grains form an acorn, grow into an oak and settle as a spindle-back chair.",
+   "story": "0 acorn, 0.5 oak, 1 chair",
+   "file": "scenes/acorn-to-chair.js",
+   "bytes": 14551,
+   "poster": "posters/acorn-to-chair.webp",
+   "opts": {},
+   "at": [
+    0.5,
+    0
+   ],
+   "ground": "#ecd98f",
+   "scrub": true
+  },
+  {
+   "id": "plaster-relief",
+   "kind": "scene",
+   "name": "Type carved in plaster",
+   "see": "Your headline and a spray of leaves raised in white plaster. The sun crosses and every letter throws a shadow.",
+   "story": "0 low sun from the left, 0.5 noon, 1 low sun from the right",
+   "touch": "The pointer leans the sun a little",
+   "file": "scenes/plaster-relief.js",
+   "bytes": 8606,
+   "poster": "posters/plaster-relief.webp",
+   "opts": {},
+   "at": [
+    0.08,
+    0
+   ],
+   "ground": "#d2cec9",
+   "scrub": true
+  },
+  {
+   "id": "paper-dive",
+   "kind": "svg",
+   "name": "A cut-paper sea",
+   "see": "Paper sheets with real shadows: a boat, a shoal, a whale, jellyfish, and a lamp on the sea floor, joined by one fishing line.",
+   "story": "0 surface, 0.24 shoal, 0.48 whale, 0.72 jellyfish, 1 sea floor",
+   "file": "svg/paper-dive.js",
+   "bytes": 16128,
+   "poster": "posters/paper-dive.webp",
+   "opts": {
+    "by": "time",
+    "duration": 16,
+    "idle": true
+   },
+   "at": [
+    0.48,
+    0
+   ],
+   "ground": "#f4dfa8",
+   "scrub": true
+  },
+  {
+   "id": "brew-cutaway",
+   "kind": "svg",
+   "name": "Inside a coffee pot",
+   "see": "A polished pot is wiped open into an engineering section, then works: water heats, rises through the grounds and fills the top.",
+   "story": "0 outside, 0.2 cut open, 0.5 rising, 0.8 pouring, 1 done",
+   "file": "svg/brew-cutaway.js",
+   "bytes": 14700,
+   "poster": "posters/brew-cutaway.webp",
+   "opts": {
+    "by": "time",
+    "duration": 14,
+    "idle": true
+   },
+   "at": [
+    0.8,
+    2
+   ],
+   "ground": "#dfe5e6",
+   "scrub": true
+  },
+  {
+   "id": "day-lake",
+   "kind": "svg",
+   "name": "A valley through a day",
+   "see": "Mountains, a cabin and a lake through 24 hours: mist, a rowing boat, lamps, stars. Every colour comes from one table of hours.",
+   "story": "p is the clock: 0 midnight, 0.26 dawn, 0.5 noon, 0.82 sunset, 1 midnight",
+   "file": "svg/day-lake.js",
+   "bytes": 18153,
+   "poster": "posters/day-lake.webp",
+   "opts": {
+    "by": "time",
+    "duration": 24,
+    "loop": true,
+    "idle": true
+   },
+   "at": [
+    0.82,
+    3
+   ],
+   "ground": "#5fa0d6",
+   "scrub": true
+  },
+  {
+   "id": "heron",
+   "kind": "svg",
+   "name": "A heron in shallow water",
+   "see": "A rigged heron stands among reeds, looks round and blinks, then strikes at a fish and swallows it.",
+   "story": "0 rest, 0.26 lean, 0.5 coil, 0.56 strike, 0.76 lift, 1 rest",
+   "touch": "Click, tap or press Enter to start the hunt; the bill follows the pointer",
+   "file": "svg/heron.js",
+   "bytes": 16212,
+   "poster": "posters/heron.webp",
+   "opts": {
+    "by": "none",
+    "duration": 6,
+    "idle": true
+   },
+   "at": [
+    0,
+    1
+   ],
+   "ground": "#dfe6e2",
+   "scrub": true
+  },
+  {
+   "id": "exploded",
+   "kind": "svg",
+   "name": "A grinder taken apart",
+   "see": "A hand grinder opens along its axis into ten turned parts, each with a callout that stays on it.",
+   "story": "0 closed, 0.6 open, 1 every callout",
+   "file": "svg/exploded.js",
+   "bytes": 14425,
+   "poster": "posters/exploded.webp",
+   "opts": {
+    "by": "time",
+    "duration": 5
+   },
+   "at": [
+    1,
+    0
+   ],
+   "ground": "#e9ebe9",
+   "scrub": true
+  },
+  {
+   "id": "route-map",
+   "kind": "svg",
+   "name": "A map that walks its route",
+   "see": "Relief from illuminated contours, a route found over the terrain by cost, and a height profile that fills as it walks.",
+   "story": "0.2 land raised, 0.22 to 0.98 the walk, 1 totals",
+   "file": "svg/route-map.js",
+   "bytes": 15580,
+   "poster": "posters/route-map.webp",
+   "opts": {
+    "by": "time",
+    "duration": 9
+   },
+   "at": [
+    1,
+    0
+   ],
+   "ground": "#c9cfc0",
+   "scrub": true
+  },
+  {
+   "id": "daylight-year",
+   "kind": "svg",
+   "name": "A year of daylight",
+   "see": "365 threads, one a day, coloured by where the sun really is at a latitude you choose.",
+   "story": "0 to 1 weaves January to December",
+   "touch": "Move round the ring or use the arrow keys to read a day",
+   "file": "svg/daylight-year.js",
+   "bytes": 8609,
+   "poster": "posters/daylight-year.webp",
+   "opts": {
+    "by": "time",
+    "duration": 3.2
+   },
+   "at": [
+    1,
+    0
+   ],
+   "ground": "#0d1220",
+   "scrub": true
+  },
+  {
+   "id": "herbarium",
+   "kind": "svg",
+   "name": "Three plants that grow",
+   "see": "A fern uncoils, cow parsley branches and flowers, a poppy lifts its bud and opens, then all three lean in the wind.",
+   "story": "0 bare ground, 0.35 shoots, 0.72 buds, 1 in flower",
+   "file": "svg/herbarium.js",
+   "bytes": 15388,
+   "poster": "posters/herbarium.webp",
+   "opts": {
+    "by": "time",
+    "duration": 9,
+    "idle": true
+   },
+   "at": [
+    1,
+    0
+   ],
+   "ground": "#1e3831",
+   "scrub": true
+  },
+  {
+   "id": "three-colour-press",
+   "kind": "svg",
+   "name": "A three-colour press",
+   "see": "An isometric press feeds blank sheets through yellow, red and blue stations and stacks finished prints.",
+   "story": "runs by itself; by scroll, p is six sheets",
+   "file": "svg/three-colour-press.js",
+   "bytes": 10925,
+   "poster": "posters/three-colour-press.webp",
+   "opts": {
+    "by": "none",
+    "idle": true
+   },
+   "at": [
+    0,
+    1.3
+   ],
+   "ground": "#cddde4",
+   "scrub": false
+  },
+  {
+   "id": "engraving",
+   "kind": "svg",
+   "name": "Two pears, engraved",
+   "see": "A still life in swelling lines like a banknote. The light moves and every line is cut again.",
+   "story": "0 to 0.4 the plate is cut, 0.3 to 1 the light crosses",
+   "touch": "The pointer or the arrow keys hold the light",
+   "file": "svg/engraving.js",
+   "bytes": 14935,
+   "poster": "posters/engraving.webp",
+   "opts": {
+    "by": "time",
+    "duration": 5
+   },
+   "at": [
+    0.52,
+    0
+   ],
+   "ground": "#f3efe6",
+   "scrub": true
+  },
+  {
+   "id": "icon-morph",
+   "kind": "svg",
+   "name": "Icons that change into each other",
+   "see": "Twelve useful pairs, menu to close and play to pause among them, where strokes turn instead of collapsing.",
+   "story": "a wave of changes there and back",
+   "touch": "Hover, press or focus an icon",
+   "file": "svg/icon-morph.js",
+   "bytes": 12134,
+   "poster": "posters/icon-morph.webp",
+   "opts": {
+    "by": "time",
+    "duration": 7,
+    "loop": true
+   },
+   "at": [
+    0.5,
+    0
+   ],
+   "ground": "#0f4a3c",
+   "scrub": true
+  },
+  {
+   "id": "sealed-letter",
+   "kind": "svg",
+   "name": "A letter closed with wax",
+   "see": "Paper, letterpress, a riso stamp and a wax seal that is poured and pressed, all made with SVG filters.",
+   "story": "0.3 wax poured, 0.55 pressed, 1 sealed",
+   "file": "svg/sealed-letter.js",
+   "bytes": 15216,
+   "poster": "posters/sealed-letter.webp",
+   "opts": {
+    "by": "time",
+    "duration": 4.2
+   },
+   "at": [
+    1,
+    0
+   ],
+   "ground": "#3f5a52",
+   "scrub": true
+  },
+  {
+   "id": "mark-assembly",
+   "kind": "svg",
+   "name": "A mark drawn from its geometry",
+   "see": "Construction lines draw, the shapes they define fill, and a wordmark is written from the same circle and stem.",
+   "story": "0.3 guides, 0.5 mark, 1 lockup",
+   "file": "svg/mark-assembly.js",
+   "bytes": 5960,
+   "poster": "posters/mark-assembly.webp",
+   "opts": {
+    "by": "time",
+    "duration": 3.6
+   },
+   "at": [
+    1,
+    0
+   ],
+   "ground": "#e9b84a",
+   "scrub": true
+  }
+ ]
 }

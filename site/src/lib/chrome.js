@@ -7,8 +7,8 @@ import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js"
 /* ------------------------------------------------------------------ shared data */
 
 export const SECTIONS = [
-  ["average", "The average"], ["elements", "Elements"], ["ways", "Show work"], ["shaders", "The lenses"], ["styles", "Styles"], ["gradients", "Gradients"],
-  ["thinks", "How it thinks"], ["works", "Works with"], ["universe", "The universe"],
+  ["average", "The average"], ["elements", "Elements"], ["ways", "Show work"], ["shaders", "Materials"], ["styles", "Styles"], ["gradients", "Gradients"], ["drawn", "Drawn in code"],
+  ["thinks", "How it thinks"], ["refs", "Places to look"], ["works", "One job"], ["universe", "The universe"],
 ];
 
 // what people type when they mean a section

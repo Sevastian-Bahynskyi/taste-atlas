@@ -3,19 +3,13 @@
 #gradients { --ink: var(--b); --ink2: var(--b2); }
 .gr-stage { position: relative; color: var(--ink); }
 
-.gr-head {
-  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 46ch); justify-content: space-between; align-items: end;
-  gap: var(--s6) var(--s8); padding: var(--s10) var(--gutter) var(--s7);
-}
-.gr-k { margin: 0 0 var(--s4); color: var(--ink2); }
-.gr-h { margin: 0; font-size: clamp(64px, 8.6vw, 160px); font-variation-settings: "wdth" 70, "wght" 860; color: var(--ink); }
-.gr-h-l { display: block; overflow: hidden; padding-block: .02em; }
-/* the comma after LIGHT descends: give line one room for its tail so it never reads as an accent on the C below */
-.gr-h-l:first-child { padding-bottom: .13em; }
+.gr-head { padding: var(--sec-top) var(--gutter) var(--s5); }
+/* the comma after LIGHT descends: give line one room for its tail so it never reads as an accent on the N below */
+.gr-h-l:first-child { padding-bottom: .13em; margin-bottom: -.1em; }
 .gr-h-in { display: inline-block; }
-.gr-say { padding-bottom: .4em; }
-.gr-say p { margin: 0; font: 400 15px/1.6 var(--mono); color: var(--ink); text-wrap: pretty; }
-.gr-say p + p { margin-top: var(--s3); color: var(--ink2); }
+.gr-say { display: grid; grid-template-columns: minmax(0, 56ch) minmax(0, 46ch); justify-content: space-between; gap: var(--s5) var(--s8); margin-top: var(--s6); }
+.gr-say p { margin: 0; font: 400 var(--fs-body)/1.6 var(--mono); color: var(--ink); text-wrap: pretty; }
+.gr-say p + p { color: var(--ink2); }
 
 /* one screen: the band fills it, the chips sit at its foot; the top leaves room for the fixed nav pill */
 .gr-room { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 620px; max-height: 1200px; padding-top: 80px; }
@@ -29,8 +23,8 @@
 /* the tags ride on the tiles (bottom-left corner), positioned every frame; the layer clips so none widens the page */
 .gr-tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .gr-tag {
-  position: absolute; left: 0; top: 0; padding: 3px 8px; border: 0; border-radius: 999px; cursor: pointer;
-  background: rgba(8, 8, 10, .62); color: #f4f2ec; font: 500 10px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  position: absolute; left: 0; top: 0; padding: 3px 9px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(8, 8, 10, .62); color: #f4f2ec; font: 500 12px/1.5 var(--mono);
   white-space: nowrap; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; will-change: transform, opacity;
 }
 .gr-tag.is-pale { background: rgba(247, 246, 242, .72); color: #17161a; }
@@ -39,7 +33,7 @@
 
 /* the open palette: a solid plate (a backdrop blur over the stage canvas blanks the canvas in some compositors) */
 .gr-panel {
-  position: absolute; z-index: 2; top: 50%; right: var(--gutter); translate: 0 -50%; width: min(400px, 32%); max-height: 100%;
+  position: absolute; z-index: 2; top: 50%; right: var(--gutter); translate: 0 -50%; width: min(420px, 34%); max-height: 100%;
   overflow: auto; overscroll-behavior: contain; padding: 22px 22px 18px; border-radius: 18px; cursor: auto; touch-action: pan-y;
   background: var(--k2); border: 1px solid var(--line); color: var(--b); -webkit-user-select: text; user-select: text;
   animation: gr-in .45s var(--ease, cubic-bezier(.2, .8, .2, 1)) both;
@@ -51,15 +45,14 @@
 .gr-pn { margin: 0 0 var(--s4); font: 900 clamp(34px, 3.2vw, 52px)/.9 var(--display); font-variation-settings: "wdth" 80, "wght" 880; text-transform: uppercase; }
 .gr-pdl { margin: 0 0 var(--s4); }
 .gr-pdl > div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
-.gr-pdl dt { padding-top: 1px; font: 500 10.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.gr-pdl dd { margin: 0; font: 400 13px/1.45 var(--mono); color: var(--b2); }
-.gr-pdl dd small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--dim); }
+.gr-pdl dt { padding-top: 1px; font: 500 var(--fs-label)/1.5 var(--mono); color: var(--b2); }
+.gr-pdl dd { margin: 0; font: 400 14px/1.45 var(--mono); color: var(--b2); }
+.gr-pdl dd small { display: block; margin-top: 2px; font-size: 12px; color: var(--dim); }
 .gr-pdl .is-on dt, .gr-pdl .is-on dd { color: var(--b); }
 .gr-pdl .is-on dd { font-weight: 600; }
-.gr-pstops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0 0 var(--s4); padding: 0; list-style: none; }
-.gr-pstops li { display: grid; gap: 3px; min-width: 0; font: 500 9.5px/1.3 var(--mono); color: var(--dim); }
-.gr-pstops i { display: block; height: 26px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); }
-.gr-pstops span { letter-spacing: .06em; text-transform: uppercase; }
+.gr-pstops { display: grid; gap: 4px; margin: 0 0 var(--s4); padding: 0; list-style: none; }
+.gr-pstops li { display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: center; font: 400 var(--fs-label)/1 var(--mono); color: var(--b2); }
+.gr-pstops i { display: block; height: 22px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); }
 .gr-pstops code { font: inherit; color: var(--b); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gr-pnav { display: flex; gap: var(--s2); }
 .gr-pbtn {
@@ -71,7 +64,7 @@
 .gr-pclose { margin-left: auto; }
 
 .gr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: var(--s4) var(--gutter) var(--s5); }
-.gr-lab { color: var(--ink2); }
+.gr-lab { font: 400 var(--fs-label)/1 var(--mono); color: var(--ink2); }
 .gr-facets { display: flex; flex-wrap: wrap; gap: 6px; }
 .gr-chip {
   min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink);
@@ -81,36 +74,34 @@
 .gr-chip:hover { border-color: var(--ink2); }
 .gr-chip:active { transform: scale(.95); }
 .gr-chip[aria-pressed="true"] { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
-.gr-hint { margin: 0 0 0 auto; font: 400 12px/1.4 var(--mono); color: var(--dim); }
+.gr-hint { margin-left: auto; }
 
 /* no WebGL2: the same eighteen as still CSS gradients */
 .gr-grid { position: absolute; inset: 0 var(--gutter); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-content: center; }
 .gr-grid[hidden] { display: none; }
 .gr-gtile { aspect-ratio: .9; border: 0; padding: 0; border-radius: 12px; cursor: pointer; display: flex; align-items: flex-end; }
-.gr-gt { margin: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(8, 8, 10, .62); color: #f4f2ec; font: 500 10px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.gr-gt { margin: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(8, 8, 10, .62); color: #f4f2ec; font: 500 12px/1.5 var(--mono); }
 
 /* standing band (portrait): the plate is a bottom sheet and the open tile stands above it */
 .is-standing .gr-panel { top: auto; bottom: 0; left: var(--gutter); right: var(--gutter); translate: none; width: auto; padding: 16px 16px 12px; border-radius: 16px; }
 .is-standing .gr-pn { font-size: 32px; margin-bottom: var(--s2); }
-.is-standing .gr-pdl > div { grid-template-columns: 76px 1fr; padding: 6px 0; }
+.is-standing .gr-pdl { margin-bottom: var(--s3); }
+.is-standing .gr-pdl > div { grid-template-columns: 76px 1fr; padding: 3px 0; }
+.is-standing .gr-pstops { margin-bottom: var(--s3); }
 .is-standing .gr-pstops i { height: 20px; }
 
-@media (max-width: 1000px) {
-  .gr-head { grid-template-columns: 1fr; }
-}
 @media (max-width: 700px) {
-  .gr-head { padding: var(--s9) var(--gutter) var(--s6); gap: var(--s5); }
-  .gr-h { font-size: clamp(52px, 16vw, 88px); }
-  .gr-say p { font-size: 14px; }
+  .gr-say { grid-template-columns: minmax(0, 1fr); }
   .gr-room { padding-top: 76px; min-height: 600px; }
   .gr-bar { padding: var(--s3) var(--gutter) var(--s4); gap: 8px; }
   .gr-lab { display: none; }
   .gr-facets { flex-wrap: nowrap; width: 100%; gap: 5px; }
   .gr-chip { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 12px; }
-  .gr-hint { margin: 0; width: 100%; font-size: 11.5px; }
-  .gr-tag { font-size: 9.5px; padding: 2px 7px; }
+  .gr-hint { margin: 0; width: 100%; }
+  .gr-tag { padding: 2px 7px; }
   .gr-pdl dd small { display: none; }
-  .gr-pstops code { font-size: 8.5px; }
+  .gr-pstops { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .gr-pstops li { grid-template-columns: 1fr; gap: 5px; } .gr-pstops code { display: none; }
   .gr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-panel { animation: none; } }
+@media (max-width: 380px) { #gradients .open-h { font-size: 14vw; } }

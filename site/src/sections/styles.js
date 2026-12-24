@@ -1,12 +1,14 @@
 // Styles: the 71 named styles as generated posters on an endless wall you drag (S01, src/lib/wall.js), family chips
 // that swap the wall's posters (S04), the focused style's sheet with copyable prompt words (S05), "Wear it" that
 // re-skins the whole page (S02, src/lib/skin.js), and posters that ignite with their own shader when the wall rests (S03).
-import { gsap, ScrollTrigger, lenis, reduced } from "../lib/motion.js";
+import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
 import { createWall } from "../lib/wall.js";
 import { tile, textCanvas } from "../lib/stage.js";
 import { familyName, families } from "../lib/chrome.js";
 import { SKINS, HOME, skinFonts, fullFamilies, preloadSkin, wearStyle, takeOff, worn } from "../lib/skin.js";
+import { mountFitting } from "./styles-fit.js";
 import "./styles.css";
+import "./styles-fit.css";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const pad2 = (n) => String(n).padStart(2, "0");
@@ -65,16 +67,12 @@ export default {
     const byName = new Map(styles.map((s) => [s.name, s]));
 
     sec.innerHTML = `
-      <header class="styles-head wrapx">
-        <h2 class="styles-h" aria-label="${stats.styles} named styles.">
-          <span class="styles-h-line" aria-hidden="true"><span class="styles-h-in"><em>${stats.styles}</em> named</span></span>
-          <span class="styles-h-line styles-h-line--r" aria-hidden="true"><span class="styles-h-in"><span class="styles-h-word">styles.</span></span></span>
+      <header class="open styles-head wrapx">
+        <h2 class="open-h" aria-label="${stats.styles} named styles.">
+          <span class="open-l" aria-hidden="true"><span>${stats.styles} <em>named</em></span></span>
+          <span class="open-l open-r" aria-hidden="true"><span><span class="styles-h-word">styles.</span></span></span>
         </h2>
-        <p class="styles-h-cap label" aria-hidden="true"><span class="styles-h-set">set in Anybody</span></p>
-        <div class="styles-lede">
-          <p>“Historic and colourful” gets you the average. Swiss Style gets you Swiss Style.</p>
-          <p>${stats.families} families. Each style comes with a palette, a type pairing and a live example.</p>
-        </div>
+        <div class="open-foot"><p class="open-lede">“Historic and colourful” gets you the average. Swiss Style gets you Swiss Style. Wear one: this whole page changes clothes.</p><p class="styles-h-set" aria-hidden="true">set in Anybody</p></div>
       </header>
       <div class="styles-chips wrapx" role="toolbar" aria-label="Filter by family">
         <button type="button" class="styles-chip is-on" aria-pressed="true" data-fam="" data-cursor="Pick">All <small>${N}</small></button>
@@ -84,9 +82,10 @@ export default {
         <div class="styles-hud" aria-hidden="true">
           <p class="styles-hud-n"><b class="styles-hud-i">01</b> / <span class="styles-hud-of">${N}</span></p>
           <p class="styles-hud-name"></p>
-          <p class="styles-hud-keys">Drag anywhere · scroll to glide · click the middle one to wear it</p>
+          <p class="hint styles-hud-keys"><span><b>Drag</b> the wall</span><span class="hint-fine"><b>Click</b> the middle one to wear it</span><span class="hint-touch"><b>Tap</b> the middle one to wear it</span></p>
         </div>
       </div>
+      <div class="styles-fit wrapx"></div>
       <div class="styles-panel wrapx" aria-live="polite">
         <div class="styles-p-id">
           <p class="styles-p-n"><b class="styles-p-i">01</b><span class="styles-p-of">/ ${N}</span></p>
@@ -112,7 +111,7 @@ export default {
           <ul class="styles-p-ex"></ul>
         </div>
       </div>
-      <p class="styles-foot wrapx label"><span>Wear it re-skins this page in the style’s palette and type. Take it off whenever.</span><span><b>Slop high</b>, high slop risk: AI defaults collapse into it. The page says how to do it well.</span></p>`;
+      <p class="styles-foot wrapx">High slop risk means agents fall into this style by themselves. Its page says how to do it well.</p>`;
 
     const $ = (s) => sec.querySelector(s);
     const ribbonEl = $(".styles-wall");
@@ -204,6 +203,7 @@ export default {
 
     // ---------------------------------------------------------------- ribbon, filters, panel
     let lazyT = 0;
+    let held = false; // while the page reflows into a new skin the wall slides under us: keep what is being shown
     let list = styles.slice(), ribbon = null, active = "", focusedIdx = 0, inView = false;
     const panel = {
       i: $(".styles-p-i"), of: $(".styles-p-of"), name: $(".styles-p-name"), fam: $(".styles-p-fam"), note: $(".styles-p-note"),
@@ -212,7 +212,12 @@ export default {
     };
     const hWord = $(".styles-h-word"), hSet = $(".styles-h-set");
 
+    // what the fitting room needs to dress a page: the poster's variables and its figure
+    const dressed = new Map();
+    const dress = (s) => { if (!dressed.has(s)) { const c = cards[s.idx]; dressed.set(s, { name: s.name, fig: s.fig, vars: c.style.cssText, kids: c.querySelector(".styles-fig").innerHTML }); } return dressed.get(s); };
+    const fitting = mountFitting($(".styles-fit"), { onWear: (n, btn) => toggleWear(byName.get(n), btn) });
     function showPanel(s, k) {
+      fitting.show(dress(s));
       panel.i.textContent = pad2(k + 1);
       panel.of.textContent = `/ ${pad2(list.length)}`;
       panel.name.textContent = s.name;
@@ -236,10 +241,10 @@ export default {
       hWord.style.fontWeight = s.f.displayWeight;
       hWord.style.fontVariationSettings = s.name === HOME ? "" : "normal";
       hWord.style.textTransform = s.t["--display-transform"] === "none" ? "none" : s.t["--display-transform"];
-      hSet.textContent = `set in ${s.f.display}, from ${s.name}`;
+      hSet.textContent = `Set in ${s.f.display}, from ${s.name}`;
       // keep the word on one line whatever the face is
       hWord.style.fontSize = "";
-      const line = hWord.closest(".styles-h-line");
+      const line = hWord.closest(".open-l");
       requestAnimationFrame(() => { const r = line.clientWidth / Math.max(1, hWord.scrollWidth); if (r < 1) hWord.style.fontSize = (r * 0.98).toFixed(3) + "em"; });
     }
 
@@ -255,7 +260,7 @@ export default {
         },
         onFocus(k) {
           const s = list[k];
-          if (!s) return;
+          if (!s || held) return;
           focusedIdx = s.idx;
           douse();
           panel.i.textContent = pad2(k + 1);
@@ -267,7 +272,7 @@ export default {
         },
         onSettle(k, cardEl) {
           const s = list[k];
-          if (!s) return;
+          if (!s || held) return;
           clearTimeout(lazyT); showPanel(s, k); loadBatch(onScreen());
           typeWords(s);
           setHeadWord(s);
@@ -362,10 +367,11 @@ export default {
     }
     addEventListener("atlas:skin", () => {
       // the page reflows in the new type: hold the wall on the poster it shows until ScrollTrigger has caught up
-      const keep = ribbon.index;
+      const keep = list.findIndex((s) => s.idx === focusedIdx);
+      held = true;
       ribbon.lockScroll(true);
       let t = 0;
-      const done = () => { clearTimeout(t); ScrollTrigger.removeEventListener("refresh", done); requestAnimationFrame(() => { ribbon.lockScroll(false); if (keep >= 0) ribbon.focus(keep, false); }); };
+      const done = () => { clearTimeout(t); ScrollTrigger.removeEventListener("refresh", done); requestAnimationFrame(() => { ribbon.lockScroll(false); held = false; if (keep >= 0) ribbon.focus(keep, false); }); };
       ScrollTrigger.addEventListener("refresh", done);
       t = setTimeout(done, 3000);
       syncWear();
@@ -416,18 +422,6 @@ export default {
     addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => fit(list.filter((s) => asked.has(s.idx))), 150); });
     syncWear();
 
-    // heading entrance
-    const ins = sec.querySelectorAll(".styles-h-in");
-    if (!reduced) {
-      gsap.set(ins, { yPercent: 108 });
-      gsap.set(sec, { "--hw": 50 });
-      ScrollTrigger.create({
-        trigger: sec, start: "top 78%", once: true,
-        onEnter: () => {
-          gsap.to(ins, { yPercent: 0, duration: 1.1, ease: "out", stagger: 0.12 });
-          gsap.to(sec, { "--hw": 100, duration: 1.6, ease: "out", delay: 0.1 });
-        },
-      });
-    }
+    opening(sec.querySelector(".open"));
   },
 };
