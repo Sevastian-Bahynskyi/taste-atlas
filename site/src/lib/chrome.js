@@ -135,7 +135,7 @@ export function scramble(el, { duration = 0.45 } = {}) {
 
 let chrome = null;
 
-/** Build the chrome once. Returns { nav, slot, setSlot(px), menu: { y } } for the hero's dock. */
+/** Build the chrome once. */
 export function initChrome(atlas) {
   if (chrome) return chrome;
   chrome = { menu: { y: 0, open: false } };
@@ -153,7 +153,7 @@ function buildNav(atlas) {
   const nav = h("header", "chrome-nav");
   nav.innerHTML = `
     <div class="chrome-pill">
-      <a class="chrome-home" href="#top" aria-label="Taste Atlas, back to top" data-cursor="Top"><span class="chrome-slot"></span></a>
+      <a class="chrome-home" href="#top" aria-label="Taste Atlas, back to top" data-cursor="Top"><span class="chrome-logo" aria-hidden="true">Taste Atlas</span></a>
       <button class="chrome-btn chrome-find" type="button" data-cursor="Search" aria-label="Search the atlas (press /)"><span>Search</span><kbd>/</kbd></button>
       <button class="chrome-btn chrome-open" type="button" aria-expanded="false" aria-controls="chrome-menu" data-cursor="Open">
         <span class="chrome-open-label">Index</span><span class="chrome-burger" aria-hidden="true"><i></i><i></i></span>
@@ -161,10 +161,9 @@ function buildNav(atlas) {
       <button class="chrome-btn chrome-where" type="button" tabindex="-1" aria-hidden="true" data-cursor="Index"><b class="chrome-where-n">01</b><span class="chrome-where-t"></span></button>
       <i class="chrome-prog" aria-hidden="true"></i>
     </div>`;
-  document.body.append(nav, platformSwitch("web"));
+  const platform = platformSwitch("web");
+  document.body.append(nav, platform);
   chrome.nav = nav;
-  chrome.slot = nav.querySelector(".chrome-slot");
-  chrome.setSlot = (w) => { chrome.slot.style.width = w.toFixed(1) + "px"; };
 
   const fams = families(atlas);
   const menu = h("div", "chrome-menu");
@@ -221,6 +220,7 @@ function buildNav(atlas) {
     const tag = document.querySelector(".chrome-cursor.is-label .chrome-cursor-tag span");
     if (tag && openBtn.matches(":hover")) tag.textContent = openBtn.dataset.cursor;
     nav.classList.toggle("is-open", open);
+    platform.classList.toggle("is-open", open);
     menu.inert = !open; page.inert = open;
     shade.style.display = open ? "block" : "none";
     if (open) lenis.stop(); else lenis.start();
@@ -254,6 +254,44 @@ function buildNav(atlas) {
   nav.querySelector(".chrome-find").addEventListener("click", () => chrome.openSearch?.());
   menu.style.visibility = "hidden";
   initWhere(nav, () => setOpen(true));
+  initDock(nav, platform);
+}
+
+/* ---------- the pill takes the name, the switch steps aside, and sections know how much room is left */
+
+function initDock(nav, platform) {
+  const home = nav.querySelector(".chrome-home"), logo = nav.querySelector(".chrome-logo"), pill = nav.querySelector(".chrome-pill");
+  const root = document.documentElement;
+  let w = 0, lastP = -1;
+  const place = () => {
+    // the hero says the name in letters a third of a screen high; the pill says it once those have gone
+    const p = gsap.utils.clamp(0, 1, (view.y - view.h * 0.3) / (view.h * 0.3));
+    if (p === lastP) return;
+    lastP = p;
+    home.style.width = (p * w).toFixed(1) + "px";
+    logo.style.transform = p === 1 ? "" : `translateY(${((1 - p) * 110).toFixed(1)}%)`;
+    home.tabIndex = p > 0.5 ? 0 : -1;
+    // Web or Mobile is a choice for the door and for the index; past the hero that corner belongs to the page
+    platform.classList.toggle("is-away", p > 0);
+  };
+  const measure = () => { w = Math.ceil(logo.getBoundingClientRect().width); lastP = -1; place(); };
+  onFrame(place);
+  document.fonts?.ready.then(measure);
+  addEventListener("resize", measure);
+  addEventListener("atlas:skin", () => setTimeout(measure, 0));
+  measure();
+
+  // --chrome-left / --chrome-right: from the screen's edge to the end of what is fixed in that corner
+  const room = () => {
+    root.style.setProperty("--chrome-left", Math.round(pill.getBoundingClientRect().right) + "px");
+    const right = [platform, document.querySelector(".skin-pill:not([hidden])")].map((x) => (x && !x.matches(".is-away") && getComputedStyle(x).display !== "none" ? innerWidth - x.getBoundingClientRect().left : 0));
+    root.style.setProperty("--chrome-right", Math.round(Math.max(0, ...right)) + "px");
+  };
+  new ResizeObserver(room).observe(pill);
+  new MutationObserver(room).observe(platform, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("atlas:skin", () => setTimeout(room, 60));
+  addEventListener("resize", room);
+  room();
 }
 
 /* ---------- where you are: the pill names the section on screen and draws the page's progress along its foot */

@@ -15,9 +15,9 @@ atlas.stats.shaders -= droppedShaders.size;
 
 const app = document.getElementById("app");
 // Each section builds its own DOM into a <section> and wires its own motion; order is the page order.
-// The first screens mount now; the rest mount one per frame behind the loader, so the first paint and the
-// loader's own motion never wait on sections far down the page. A deep link mounts everything at once.
-const EAGER = location.hash.length > 1 ? Infinity : 3; // loader, hero, average
+// The hero mounts now; the rest mount one per frame while its opening plays, so the opening never waits on sections
+// far down the page. A deep link mounts everything at once.
+const EAGER = location.hash.length > 1 ? Infinity : 1; // the hero
 const mount = (s, el) => { try { s.mount(el, atlas); } catch (err) { console.error(`section ${s.id}:`, err); } };
 const later = [];
 sections.forEach((s, i) => {

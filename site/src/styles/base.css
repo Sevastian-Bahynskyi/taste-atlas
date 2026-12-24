@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 section[data-section] { position: relative; }
 .wrapx { padding-inline: var(--gutter); }
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b); font: 500 14px var(--mono); cursor: pointer; text-decoration: none; transition: transform var(--d-press) var(--e-out), background-color var(--d-hover), color var(--d-hover), border-color var(--d-hover); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b); font: 500 14px var(--mono); cursor: pointer; text-decoration: none; transition: transform var(--d-press) var(--e-out), background-color var(--d-hover), color var(--d-hover), border-color var(--d-hover); }
 .btn:hover { border-color: var(--b2); }
 .btn:active { transform: scale(.97); }
 .btn.go { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }

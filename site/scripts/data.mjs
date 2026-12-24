@@ -77,11 +77,28 @@ for (const f of shaders) copyFileSync(join(shaderSrc, f), join(shaderOut, f));
 // What each shader takes as input (generator, filter, transition, type) and the pictures that suit it.
 const inputs = Object.fromEntries(Object.entries(JSON.parse(read("techniques/recipes/inputs.json")).shaders).map(([k, v]) => [k, { kind: v.kind, suits: v.suits ?? [] }]));
 
+// The parts that are not lookups: the whole-site method, the kits, the drawing recipes, the finished builds.
+// Counted from the skill's folders and tables, so the site never states a number nobody keeps; a missing part is 0.
+const list = (dir, re) => (existsSync(join(skill, dir)) ? readdirSync(join(skill, dir)).filter((f) => re.test(f)) : []);
+const rows = (page, re) => (existsSync(join(skill, page)) ? [...read(page).matchAll(re)].length : 0);
+const native = JSON.parse(read("native/index.json")).entries;
+const parts = {
+  steps: rows("sites.md", /^\| \d+ \|/gm),                         // brief to finished page
+  studied: rows("sites/teardowns/README.md", /^\| \[/gm),          // sites taken apart
+  starters: list("kit/starter/types", /\.html$/).length,            // page types to start from
+  appParts: list("native/kit", /\.tsx$/).length,                    // React Native kit components
+  screens: native.filter((d) => ["loved", "good"].includes(d.status)).length,
+  drawings: list("techniques/recipes/svg", /^[a-z][a-z0-9-]*\.js$/).length,
+  scenes: list("techniques/recipes/scenes", /^[a-z][a-z0-9-]*\.js$/).length,
+  builds: list("builds", /^[a-z0-9-]+$/).filter((d) => existsSync(join(skill, "builds", d, "index.html"))).length,
+};
+
 const ways = elements.reduce((n, e) => n + e.ways.length, 0);
 const stats = {
   elements: elements.length, ways, stars: elements.reduce((n, e) => n + e.ways.filter((w) => w.star).length, 0),
   styles: styles.length, families: new Set(styles.map((s) => s.family)).size, refs: refs.length,
   shaders: shaders.filter((f) => f.endsWith(".frag")).length, effects: effects.length,
+  ...parts,
 };
 
 mkdirSync(join(root, "src/data"), { recursive: true });

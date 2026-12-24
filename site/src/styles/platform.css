@@ -10,9 +10,10 @@
 .platform-switch svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; }
 .platform-switch a:hover { color: var(--b); background: var(--k3); }
 .platform-switch [aria-current], .platform-switch [aria-current]:hover { color: var(--k); background: var(--b); }
-@media (max-width: 920px) {
-  .chrome-nav + .platform-switch { position: absolute; }
-}
+/* Past the hero the switch steps aside (lib/chrome.js), and comes back with the index. */
+.platform-switch { transition: transform var(--d-ui) var(--e-out), opacity var(--d-hover), visibility 0s; }
+.platform-switch.is-away:not(.is-open) { transform: translateY(-72px); opacity: 0; visibility: hidden; transition: transform var(--d-ui) var(--e-leave), opacity var(--d-hover), visibility 0s var(--d-ui); }
+html.skin-on .platform-switch:not(.is-open) { display: none; }
 @media (max-width: 520px) {
   .platform-switch a { padding-inline: 12px; font-size: 12px; gap: 6px; min-height: 44px; }
   .platform-switch { padding: 1px; }
