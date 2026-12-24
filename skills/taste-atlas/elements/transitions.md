@@ -41,4 +41,5 @@ These are still frames. The transitions below are ways to connect them. Under Re
 - ★ [Callie · a letter that curls under your finger](../references/qualities/q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953
 - [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
 - [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
+- (candidate) [Lama Lama: transitions built from the logo](../references/qualities/q-continuity.md#lama-lama-transitions-built-from-the-logo): https://lamalama.com/
 <!-- refs:end -->

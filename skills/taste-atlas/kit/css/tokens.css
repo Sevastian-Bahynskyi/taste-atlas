@@ -129,6 +129,7 @@
   [data-surface="accent"] {
     --color-bg: light-dark(var(--accent), var(--accent-dark));
     --color-text: var(--accent-ink);
+    --color-muted: var(--accent-ink);      /* a mid-tone accent has no contrast to spare: use size, not grey */
     --color-accent: var(--accent-ink);
     --color-on-accent: light-dark(var(--accent), var(--accent-dark));
     --color-danger: var(--accent-ink);

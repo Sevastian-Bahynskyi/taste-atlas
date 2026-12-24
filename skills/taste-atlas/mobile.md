@@ -26,6 +26,9 @@ Native chrome is the floor, not the design. On top of it:
 ## Pages
 | Need | Page |
 |---|---|
+| Starting an app: theme, primitives, states | [native/kit/README.md](native/kit/README.md) |
+| What kind of app it is, its screens in order | [mobile/app-types.md](mobile/app-types.md) |
+| A website on a phone | [mobile/mobile-web.md](mobile/mobile-web.md) |
 | First screen, places, steps and AI actions | [mobile/structure.md](mobile/structure.md) |
 | Keyboard, type, persistence and recovery | [mobile/details.md](mobile/details.md) |
 | Springs, gestures, continuity, haptic vocabulary | [mobile/motion.md](mobile/motion.md) |

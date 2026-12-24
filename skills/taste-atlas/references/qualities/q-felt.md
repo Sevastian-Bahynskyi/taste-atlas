@@ -53,3 +53,5 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 - [Rainbow · a line that bends to the new range](q-control-state.md#rainbow--a-line-that-bends-to-the-new-range): time series; price history
 - [Rooms · a tiny world inside native tabs](q-real-scene.md#rooms--a-tiny-world-inside-native-tabs): scene editors; model viewers
 - [Waterllama · a drink fills the character](q-colourway.md#waterllama--a-drink-fills-the-character): hydration logs; daily goals
+- [Maxima Therapy: nothing sits quite straight](q-one-signature.md#maxima-therapy-nothing-sits-quite-straight): care, education or family services; programmes or stages of life; playful pricing or service cards
+- [Aardvark Book Club: go inside the box](q-real-scene.md#aardvark-book-club-go-inside-the-box): subscription or packaged goods; unboxing and gifting; shops with a playful voice

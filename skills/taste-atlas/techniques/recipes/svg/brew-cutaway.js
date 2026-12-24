@@ -21,7 +21,8 @@ const at = (half, y) => { for (let i = 1; i < half.length; i++) if (y <= half[i]
 export function mount(el, opts = {}) {
   const { onStep, labels = true } = opts, c = { ...COLORS, ...opts.colors };
   el.style.background = c.ground;
-  const svg = root(el, { view: [0, 0, 800, 900], title: "Inside a stovetop coffee pot", desc: "The pot is cut open. Water heats in the base, pressure pushes it up through the grounds, and coffee fills the top." });
+  const px = clamp(12 / ((Math.min(el.clientWidth / 800, el.clientHeight / 900)) * 21) || 1, 1, 1.35), pad = (px - 1) * 150; // names at 12 px or more, and the room they then need
+  const svg = root(el, { view: [-pad, 0, 800 + pad, 900], title: "Inside a stovetop coffee pot", desc: "The pot is cut open. Water heats in the base, pressure pushes it up through the grounds, and coffee fills the top." });
   const defs = s("defs", {}, svg), P = (d, attrs, g) => s("path", { d, ...attrs }, g), line = { stroke: c.ink, "stroke-width": 2, "stroke-linejoin": "round" };
   const hatch = s("pattern", { id: uid("h"), width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs); s("rect", { width: 7, height: 7, fill: c.cut }, hatch); s("line", { x1: 0, x2: 0, y1: 0, y2: 7, stroke: c.hatch, "stroke-width": 1.7 }, hatch);
   const hatchB = s("pattern", { id: uid("h"), width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, defs); s("rect", { width: 6, height: 6, fill: c.cut }, hatchB); s("line", { x1: 0, x2: 0, y1: 0, y2: 6, stroke: c.hatch, "stroke-width": 1.5 }, hatchB);
@@ -88,7 +89,7 @@ export function mount(el, opts = {}) {
 
   // names: one size, one rule, all leaders horizontal
   const NOTES = [["Column", 388, 330, 1, 0.62], ["Filter plate", 330, 512, 1, 0.3], ["Ground coffee", 340, 540, 1, 0.24], ["Safety valve", 254, 612, 1, 0.3], ["Funnel", 391, 662, 1, 0.5], ["Water", 300, 706, 1, 0.24]];
-  const names = labels ? NOTES.map(([name, x, y, , when], i) => { const g = s("g", { fill: c.ink, "font-size": 21 }, svg), ty = y + [0, -14, 14, 0, 0, 0][i]; P(`M160 ${ty}H${x - 60 - (i === 1 || i === 2 ? 20 : 0)}L${x} ${y}`, { stroke: c.ink, "stroke-width": 1.3, fill: "none" }, g); s("circle", { cx: x, cy: y, r: 3.4 }, g); s("text", { x: 150, y: ty + 7, "text-anchor": "end", text: name }, g); return { g, when }; }) : [];
+  const names = labels ? NOTES.map(([name, x, y, , when], i) => { const g = s("g", { fill: c.ink, "font-size": f(21 * px) }, svg), ty = y + [0, -14, 14, 0, 0, 0][i]; P(`M160 ${ty}H${x - 60 - (i === 1 || i === 2 ? 20 : 0)}L${x} ${y}`, { stroke: c.ink, "stroke-width": 1.3, fill: "none" }, g); s("circle", { cx: x, cy: y, r: 3.4 }, g); s("text", { x: 150, y: ty + 7, "text-anchor": "end", text: name }, g); return { g, when }; }) : [];
   const beads = Array.from({ length: 46 }, () => ({ x: r() * 2 - 1, v: 0.35 + r() * 0.65, o: r(), k: 1.6 + r() * 4.2, n: s("circle", {}, bubbles) }));
 
   let step = -1;

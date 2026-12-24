@@ -7867,6 +7867,21 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://www.aardvarkbookclub.com/"
+   ],
+   "id": "aardvark-book-club",
+   "kind": "ref",
+   "name": "Aardvark Book Club: go inside the box",
+   "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/alltrails-hike-bike-run/id405075943"
    ],
    "id": "alltrails-paywall",
@@ -7912,12 +7927,42 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://www.butter.video/"
+   ],
+   "id": "butter-video",
+   "kind": "ref",
+   "name": "Butter: the sentence is made of the things it names",
+   "element": "type-motion",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465"
    ],
    "id": "capwords",
    "kind": "ref",
    "name": "CapWords: a photo becomes a word sticker",
    "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.cravburgers.shop/"
+   ],
+   "id": "crav-burgers",
+   "kind": "ref",
+   "name": "Crav: one sauce-shaped edge for every section",
+   "element": "hero",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -7942,12 +7987,42 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://brand.dropbox.com/"
+   ],
+   "id": "dropbox-brand",
+   "kind": "ref",
+   "name": "Dropbox Brand: the scroll ends on the menu",
+   "element": "navigation-web",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/fantastical-calendar/id718043190"
    ],
    "id": "fantastical",
    "kind": "ref",
    "name": "Fantastical: one field that understands sentences",
    "element": "forms-inputs",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://floema.com/"
+   ],
+   "id": "floema",
+   "kind": "ref",
+   "name": "Floema: the caption stays, the world moves",
+   "element": "scroll-and-pointer-effects",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -8065,12 +8140,102 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://lamalama.com/"
+   ],
+   "id": "lama-lama",
+   "kind": "ref",
+   "name": "Lama Lama: transitions built from the logo",
+   "element": "transitions",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://landonorris.com/"
+   ],
+   "id": "lando-norris",
+   "kind": "ref",
+   "name": "Lando Norris: paint the helmet onto the face",
+   "element": "hero",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://lightweight.info/en"
+   ],
+   "id": "lightweight-wheels",
+   "kind": "ref",
+   "name": "Lightweight: a wheel inspected on a bench",
+   "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://linear.app/"
+   ],
+   "id": "linear-home",
+   "kind": "ref",
+   "name": "Linear: claim in white, consequence in grey",
+   "element": "hero",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/locket-widget/id1600525061"
    ],
    "id": "locket",
    "kind": "ref",
    "name": "Locket: friends' photos on your home screen",
    "element": "feedback-toasts",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://maximatherapy.com/"
+   ],
+   "id": "maxima-therapy",
+   "kind": "ref",
+   "name": "Maxima Therapy: nothing sits quite straight",
+   "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://mindmarket.com/"
+   ],
+   "id": "mindmarket",
+   "kind": "ref",
+   "name": "MindMarket: a ribbon you pull through the page",
+   "element": "scroll-and-pointer-effects",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -8101,6 +8266,21 @@
    "kind": "ref",
    "name": "Moonlitt: Liquid Glass over a real moon",
    "element": "tab-bar",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.moto-card.com/"
+   ],
+   "id": "moto-card",
+   "kind": "ref",
+   "name": "Moto: light passing over one piece of metal",
+   "element": "scroll-and-pointer-effects",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -8185,12 +8365,87 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://plnty.app/"
+   ],
+   "id": "plnty",
+   "kind": "ref",
+   "name": "Plnty: you are already a cursor on the canvas",
+   "element": "hero",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020"
    ],
    "id": "retro-app",
    "kind": "ref",
    "name": "Retro: start from your camera roll",
    "element": "onboarding",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://www.seasats.com/"
+   ],
+   "id": "seasats",
+   "kind": "ref",
+   "name": "Seasats: every product has its own hour of the day",
+   "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://sleep-well-creatives.com/"
+   ],
+   "id": "sleep-well-creative",
+   "kind": "ref",
+   "name": "Sleep Well Creative: argument, then picture",
+   "element": "scroll-and-pointer-effects",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://sondaven.com/en"
+   ],
+   "id": "son-daven",
+   "kind": "ref",
+   "name": "Son Daven: a valley engraved in vertical lines",
+   "element": "backgrounds",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://brand.squarespace.com/"
+   ],
+   "id": "squarespace-foundations",
+   "kind": "ref",
+   "name": "Squarespace Foundations: a brand book you operate",
+   "element": "cards-galleries",
    "candidate": true,
    "verdicts": [],
    "status": "open",
@@ -8215,12 +8470,57 @@
    "aliases": [],
    "refs": [],
    "live": [
+    "https://stripe.com/"
+   ],
+   "id": "stripe-home",
+   "kind": "ref",
+   "name": "Stripe: everything readable in the first second",
+   "element": "hero",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
     "https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946"
    ],
    "id": "structured",
    "kind": "ref",
    "name": "Structured: the day as one timeline",
    "element": "lists-sections",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://teenage.engineering/"
+   ],
+   "id": "teenage-engineering-calendar",
+   "kind": "ref",
+   "name": "Teenage Engineering: a shop window moulded from one sheet",
+   "element": "cards-galleries",
+   "candidate": true,
+   "verdicts": [],
+   "status": "open",
+   "demo": null
+  },
+  {
+   "aliases": [],
+   "refs": [],
+   "live": [
+    "https://thewatch.60fps.fr/"
+   ],
+   "id": "the-watch-60fps",
+   "kind": "ref",
+   "name": "The Watch: an object between layers of type",
+   "element": "hero",
    "candidate": true,
    "verdicts": [],
    "status": "open",

@@ -93,6 +93,22 @@ Also: [Feedback you can feel](q-felt.md)
 - **Needs:** A silhouette and logged amounts in a common unit.
 - **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated)
 
+### Seasats: every product has its own hour of the day
+
+[seasats.com](https://www.seasats.com/) · site · Raw Materials, Owls Department · checked 2026-12-24
+
+Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give depth](q-light-focus.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Three boats, three skies: dawn, sunset, deep green. Each gets the same sequence (name, approach, orbit, facts, exploded kit), so by the third you know how to read it. The coloured menu shrinks into a rail that doubles as a map of a 38-screen page.
+- **Contexts:** product families; hardware with specifications; long pages that need orientation
+- **Not for:** Slow connections: a full scroll is about 60 MB.
+- **Dial:** Subtle: one gradient ground per product page. Loud: the full repeated tour.
+- **Technique:** Scroll progress written once to a CSS variable per section; CSS derives clip, scale and opacity from it; frame sequences on canvas for the orbits; fixed switcher at the bottom.
+- **Needs:** A render sequence per product and a gradient per product.
+- **Build path:** [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [MDN Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)
+- **Built with:** Next.js, GSAP, Payload CMS, three.js ([source 1](https://www.awwwards.com/sites/seasats), [source 2](https://animorio.com/en/journal/seasats-how-its-made/))
+
 ## Also shows this quality
 
 - [Oryzo AI: a cork coaster sold like a launch](q-scroll-playhead.md#oryzo-ai-a-cork-coaster-sold-like-a-launch): single-product launch; hardware or accessory page; feature-by-feature product tour

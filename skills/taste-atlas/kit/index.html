@@ -11,9 +11,10 @@
 <script>try{document.documentElement.style.colorScheme=localStorage.theme||"";sessionStorage.seen?document.documentElement.dataset.visited="":sessionStorage.seen=1}catch{}</script>
 <link rel="stylesheet" href="css/kit.css">
 <link rel="stylesheet" href="specimen/specimen.css">
-<!-- The only thing the skin switch changes is this one file. Before first paint, so a shared ?skin= link never flashes. -->
-<link rel="stylesheet" id="skin" href="skins/plain.css">
-<script>{const s=new URLSearchParams(location.search).get("skin");if(/^(signal|regatta|nocturne)$/.test(s))document.getElementById("skin").href=`skins/${s}.css`,document.documentElement.dataset.skin=s}</script>
+<!-- The only thing the skin switch changes is this one file. Written while the head is parsed, so it blocks the first paint like
+     any stylesheet and a shared ?skin= link never flashes or shifts. -->
+<script>{const s=new URLSearchParams(location.search).get("skin"),n=/^(signal|regatta|nocturne)$/.test(s)?s:"plain";document.documentElement.dataset.skin=n;document.write(`<link rel="stylesheet" id="skin" href="skins/${n}.css">`)}</script>
+<noscript><link rel="stylesheet" href="skins/plain.css"></noscript>
 <script type="module">import { start } from "./js/kit.js"; start(); import "./specimen/specimen.js";</script>
 </head>
 <body class="curtain">

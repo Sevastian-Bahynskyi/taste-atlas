@@ -1,5 +1,5 @@
 // Behaviour of the specimen page only. The kit's own parts are started by js/kit.js.
-import { motion } from "../js/env.js";
+import { motion, onView } from "../js/env.js";
 import { toast } from "../js/toast.js";
 import { busy } from "../js/button.js";
 import { roll } from "../js/number.js";
@@ -29,6 +29,9 @@ const mark = () => $$("button", skins).forEach((b) => b.setAttribute("aria-press
 skins.addEventListener("click", (e) => e.target.dataset.skin && skin(e.target.dataset.skin));
 document.documentElement.dataset.skin ??= "plain";
 mark();
+
+// an endless CSS animation keeps costing main-thread time after it has left the screen, so it stops there
+onView($(".hero-art"), (seen) => { $(".hero-ferry").style.animationPlayState = seen ? "" : "paused"; });
 
 // THE CROSSING: progress → clock and log
 const stops = $$("#log li"), minutes = stops.map((li) => { const [h, m] = $("time", li).textContent.split(":"); return h * 60 + +m; });

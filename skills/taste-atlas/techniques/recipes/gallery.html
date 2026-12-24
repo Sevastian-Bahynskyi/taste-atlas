@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drawings and scenes, Taste Atlas</title>
 <meta name="description" content="Thirteen SVG drawings and six real-time scenes, all made in code, each running with a slider for its story.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
 <style>
@@ -28,7 +29,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px;
 footer { padding: clamp(48px, 10vh, 120px) var(--edge) calc(32px + env(safe-area-inset-bottom)); color: var(--soft); max-width: 70ch; }
 /* one work alone: gallery.html?id=heron */
 .solo { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--paper); } .solo .stage { height: 100%; } .solo .label { padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; gap: 4px 24px; align-items: center; }
-.solo b { font-weight: 650; } .solo nav { display: flex; gap: 20px; } .solo nav a { min-height: 44px; display: inline-flex; align-items: center; } .solo details { grid-column: 1 / -1; } .solo summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; width: fit-content; list-style: none; } .solo summary::-webkit-details-marker { display: none; }
+.solo h1 { font-size: 1.05rem; font-weight: 650; font-stretch: 100%; letter-spacing: 0; line-height: 1.3; } .solo nav { display: flex; gap: 20px; } .solo nav a { min-height: 44px; min-width: 32px; justify-content: center; display: inline-flex; align-items: center; } .solo details { grid-column: 1 / -1; } .solo summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; width: fit-content; list-style: none; } .solo summary::-webkit-details-marker { display: none; }
 dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 32px; margin: 4px 0 8px; max-height: 38svh; overflow: auto; } dt { font-weight: 650; } dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
 @media (max-width: 760px) { header { grid-template-columns: 1fr; } .work, .work.big, .work.small { grid-column: 1 / -1; } .work.wide { margin: 0 calc(var(--edge) * -1); } .work.wide figcaption { padding-inline: var(--edge); } .solo .label { grid-template-columns: 1fr auto; } .solo .label input { grid-column: 1 / -1; order: 3; } }
 @media (prefers-reduced-motion: reduce) { .stage > .live { transition: none; } }
@@ -80,7 +81,7 @@ async function solo(id) {
   const i = works.findIndex((w) => w.id === id), w = works[i]; if (!w) return wall(); document.title = `${w.name}, Taste Atlas`; const s = stageOf(w, { fill: true }), go = (d) => `?id=${works[(i + d + works.length) % works.length].id}`, cost = w.cost;
   const facts = { "Fits": w.fits, "Not for": w.avoid, "Story (p)": w.story, "Cost": [cost.frameMs && `${cost.frameMs} ms main thread a frame (slow 2-core machine)`, cost.nodes && `${cost.nodes} nodes`, cost.draws && `${cost.draws} draw calls`, cost.triangles > 9 && `${cost.triangles.toLocaleString("en")} triangles`, cost.points && `${cost.points.toLocaleString("en")} points`, `${cost.kb} KB unminified`, cost.plus].filter(Boolean).join(", "), "Files": w.files.join(", "), ...(w.note && { "Note": w.note }) };
   const dl = el("dl"); for (const [k, v] of Object.entries(facts)) dl.append(el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })));
-  const label = el("div", { className: "label" }, el("b", { textContent: w.name }), s.slider ?? el("span"), el("nav", {}, el("a", { href: go(-1), textContent: "Previous" }), el("a", { href: go(1), textContent: "Next" }), el("a", { href: "gallery.html#" + w.id, textContent: "All" })), el("details", {}, el("summary", { textContent: "When to use it, and what it costs" }), dl)); app.append(el("div", { className: "solo" }, s.stage, label));
+  const label = el("div", { className: "label" }, el("h1", { textContent: w.name }), s.slider ?? el("span"), el("nav", {}, el("a", { href: go(-1), textContent: "Previous" }), el("a", { href: go(1), textContent: "Next" }), el("a", { href: "gallery.html#" + w.id, textContent: "All" })), el("details", {}, el("summary", { textContent: "When to use it, and what it costs" }), dl)); app.append(el("div", { className: "solo" }, s.stage, label));
   await s.start(q.has("p") ? { by: "none" } : {}); if (q.has("p")) s.live?.frame(+q.get("p"), +(q.get("t") ?? w.at[1])); window.fx = s.live; window.ready = true;
 }
 q.has("id") ? solo(q.get("id")) : wall();

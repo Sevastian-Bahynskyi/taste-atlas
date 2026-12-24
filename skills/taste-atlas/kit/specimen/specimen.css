@@ -20,7 +20,10 @@
   .page > .hero-art { grid-column: full; }
   .hero-scene { position: absolute; inset: 0; block-size: 100%; }
   .hero-ferry { position: absolute; inline-size: clamp(12rem, 33%, 34rem); inset-inline-start: 34%; inset-block-end: 27%; animation: bob 7s ease-in-out infinite; }
-  @keyframes bob { 50% { translate: 0 calc(0.35rem * var(--travel)); rotate: calc(-0.6deg * var(--travel)); } }
+  /* a plain transform on its own layer: with separate translate and rotate this one line cost 170 ms of main thread a second */
+  .hero-ferry { will-change: transform; }
+  @keyframes bob { 50% { transform: translateY(6px) rotate(-0.6deg); } }
+  :root[data-motion="reduced"] .hero-ferry { animation: none; }
   .board { font-size: var(--step-0); }
   .board td:first-child { font-weight: 650; inline-size: 5.2em; }
   .board td:last-child { text-align: end; padding-inline-end: 0; }

@@ -73,4 +73,9 @@ Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, 
 - [Any Distance · turn a run into a share card](../references/qualities/q-art-direction.md#any-distance--turn-a-run-into-a-share-card): https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932
 - [Bears Gratitude · the first screen is a writing prompt](../references/qualities/q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): https://apps.apple.com/us/app/bears-gratitude/id6443609622
 - [Craft · open a page from inside its parent](../references/qualities/q-continuity.md#craft--open-a-page-from-inside-its-parent): https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
+- (candidate) [Maxima Therapy: nothing sits quite straight](../references/qualities/q-one-signature.md#maxima-therapy-nothing-sits-quite-straight): https://maximatherapy.com/
+- (candidate) [Floema: the caption stays, the world moves](../references/qualities/q-continuity.md#floema-the-caption-stays-the-world-moves): https://floema.com/
+- (candidate) [Squarespace Foundations: a brand book you operate](../references/qualities/q-control-state.md#squarespace-foundations-a-brand-book-you-operate): https://brand.squarespace.com/
+- (candidate) [Dropbox Brand: the scroll ends on the menu](../references/qualities/q-space.md#dropbox-brand-the-scroll-ends-on-the-menu): https://brand.dropbox.com/
+- (candidate) [Teenage Engineering: a shop window moulded from one sheet](../references/qualities/q-sheet-material.md#teenage-engineering-a-shop-window-moulded-from-one-sheet): https://teenage.engineering/
 <!-- refs:end -->

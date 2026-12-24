@@ -91,6 +91,22 @@ Also: [Type set like an object](q-type-object.md), [Art direction carries the pa
 - **Build path:** [Codrops: Building Ridgeline](https://tympanus.net/codrops/2026/07/22/building-ridgeline-engineering-a-real-time-3D-experience-in-webflow/) · [React Three Fiber docs](https://r3f.docs.pmnd.rs/getting-started/introduction) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [Lenis smooth scroll](https://github.com/darkroomengineering/lenis)
 - **Built with:** Webflow (structure, CMS), three.js, React Three Fiber, drei, GSAP ScrollTrigger, Lenis, Blender (Draco glTF), SRTM elevation data, Cloudflare R2. Claude: Claude (Opus 4.8 and Fable 5) built and maintains the whole site through the Webflow MCP server (pages, components, classes, variables, custom code, SEO, publishing); Blender MCP handled model tweaks. Markup and CSS live in Webflow; 3D and animation code is versioned JS on Cloudflare R2. Built in about a week. ([source 1](https://tympanus.net/codrops/2026/07/22/building-ridgeline-engineering-a-real-time-3D-experience-in-webflow/))
 
+### MindMarket: a ribbon you pull through the page
+
+[mindmarket.com](https://mindmarket.com/) · site · Louis Paquet, KOKI-KIKO, Domaine Public · checked 2026-12-24
+
+Also: [One signature move, everything else quiet](q-one-signature.md), [Art direction carries the page](q-art-direction.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** One green ribbon, as wide as a road, draws itself with the scroll and carries four stops with cards and drawn people. It crosses itself once, and the only gradient on a flat page is the shadow at that crossing. We counted 1.4 MB for the whole page: award level with no video and no 3D. Awwwards Site of the Month, Dec 2025.
+- **Contexts:** service with nothing to photograph; how it works in four steps; explainers and onboarding
+- **Not for:** Dense catalogues; brands that cannot commission or draw a consistent illustration set.
+- **Dial:** Subtle: a thin route line with three stops. Loud: a ribbon a quarter of the window wide that overlaps itself.
+- **Technique:** SVG path in two halves plus a shadow path between them; DrawSVG timeline scrubbed by scroll with a custom ease so the tip stays near the reader; characters spring in once when their stop enters.
+- **Needs:** A path hand-fitted per breakpoint and a small set of drawings in one style.
+- **Build path:** [GSAP DrawSVG](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** Astro, GSAP DrawSVG, Locomotive Scroll, Rive ([source 1](https://www.awwwards.com/mindmarket-case-study.html), [source 2](https://www.awwwards.com/sites/mindmarket))
+
 ## Also shows this quality
 
 - [Igloo Inc: dust hologram landing](q-real-scene.md#igloo-inc-dust-hologram-landing): company or holding landing; portfolio index of a few flagship items; product launch teaser
@@ -98,3 +114,9 @@ Also: [Type set like an object](q-type-object.md), [Art direction carries the pa
 - [Pear: a classical-painting world for an SEO agency](q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency): service business or agency landing; fintech / revenue-share explainer; brand manifesto
 - [Anime.js: a mechanical engine as the homepage](q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage): developer tool or API landing; product anatomy / how it works; settings with a live preview
 - [Terminal Industries: a movie-trailer homepage for yard software](q-art-direction.md#terminal-industries-a-movie-trailer-homepage-for-yard-software): B2B / industrial SaaS; logistics or mobility; ROI or pricing calculator
+- [Son Daven: a valley engraved in vertical lines](q-art-direction.md#son-daven-a-valley-engraved-in-vertical-lines): hospitality or property before it exists; heritage and nature brands; mixing poor photos and video into one look
+- [Floema: the caption stays, the world moves](q-continuity.md#floema-the-caption-stays-the-world-moves): collections or categories; locations, projects or case studies; feature tours on phones
+- [Seasats: every product has its own hour of the day](q-colourway.md#seasats-every-product-has-its-own-hour-of-the-day): product families; hardware with specifications; long pages that need orientation
+- [Lightweight: a wheel inspected on a bench](q-real-scene.md#lightweight-a-wheel-inspected-on-a-bench): engineered objects; material and process stories; technical luxury
+- [Sleep Well Creative: argument, then picture](q-art-direction.md#sleep-well-creative-argument-then-picture): long explainers; health and education campaigns; annual reports
+- [The Watch: an object between layers of type](q-type-object.md#the-watch-an-object-between-layers-of-type): single hero products; numbers or short model names; launch teasers

@@ -31,8 +31,25 @@ Also: [The product speaks like someone](q-voice.md)
 - **Build path:** [React Native Skia](https://github.com/wcandillon/react-native-skia) · [react-native-sortables](https://github.com/MatiPl01/react-native-sortables) · [Interaction in expo.dev](https://expo.dev/blog/making-ai-feel-human-in-a-mobile-app-with-expo-reanimated-and-skia)
 - **Built with:** React Native, Skia, Reanimated ([source 1](https://expo.dev/blog/making-ai-feel-human-in-a-mobile-app-with-expo-reanimated-and-skia))
 
+### Teenage Engineering: a shop window moulded from one sheet
+
+[teenage.engineering](https://teenage.engineering/) · site · Teenage Engineering · checked 2026-12-24
+
+Also: [Art direction carries the page](q-art-direction.md), [Light and focus give depth](q-light-focus.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** For December the home page is an advent calendar: 25 white relief shapes under a single light, complete at first paint, no headline and no animation. One material turns a plain grid into an object. This is a seasonal page and may change.
+- **Contexts:** seasonal or campaign home pages; icon or category grids; quiet pages that need a tactile idea
+- **Not for:** Pages that must explain an unknown product.
+- **Dial:** Subtle: one relief tile as a section divider. Loud: the whole page as one moulded sheet.
+- **Technique:** Rendered relief images in a hairline grid; the same can be made in CSS or SVG with paired highlights and shadows from one light direction, or as one lit normal-mapped plane.
+- **Needs:** A set of relief shapes with identical light, scale and depth.
+- **Build path:** [three.js normal maps](https://threejs.org/docs/#api/en/materials/MeshStandardMaterial.normalMap) · [MDN SVG lighting filters](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDiffuseLighting)
+- **Built with:** not disclosed ([source 1](https://teenage.engineering/))
+
 ## Also shows this quality
 
 - [The Line: wordmark as the stage](q-type-object.md#the-line-wordmark-as-the-stage): studio / agency home; film, music or animation portfolio; festival or event
 - [Pear: a classical-painting world for an SEO agency](q-art-direction.md#pear-a-classical-painting-world-for-an-seo-agency): service business or agency landing; fintech / revenue-share explainer; brand manifesto
 - [Shopify Editions Winter '26: The Renaissance Edition](q-art-direction.md#shopify-editions-winter-26-the-renaissance-edition): product release notes / changelog; feature index of a big platform; conference or keynote site
+- [Lama Lama: transitions built from the logo](q-continuity.md#lama-lama-transitions-built-from-the-logo): agencies and studios; brands with a geometric logo; page transitions

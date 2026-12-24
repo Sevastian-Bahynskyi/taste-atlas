@@ -87,6 +87,54 @@ Also: [Content moves through space](q-space.md)
 - **Needs:** A stable child ID and the card frame.
 - **Build path:** [Measure the card](https://docs.swmansion.com/react-native-reanimated/docs/advanced/measure/) · [Expo Router formSheet](https://docs.expo.dev/router/advanced/modals/) · [Interaction in benji.org](https://benji.org/family-values)
 
+### Floema: the caption stays, the world moves
+
+[floema.com](https://floema.com/) · site · Bürocratik · checked 2026-12-24
+
+Also: [Scroll is the playhead](q-scroll-playhead.md), [Art direction carries the page](q-art-direction.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Outdoor furniture shown where it stands: five full-screen places cover each other from below while the caption, badge and button keep their position and only change their words. The reader never searches for the text. One yellow marks what can be touched and finally floods the footer. Awwwards Site of the Month, May 2026.
+- **Contexts:** collections or categories; locations, projects or case studies; feature tours on phones
+- **Not for:** Comparing many items side by side.
+- **Dial:** Subtle: two photos with a blind between them. Loud: five places in a nine-screen sticky stage.
+- **Technique:** A sticky stage inside a tall section; scroll progress split per item drives clip-path inset from the top; the covered photo drifts up slightly; text swaps with a short exit and a longer entrance.
+- **Needs:** One strong location photo per category, with calm space where the caption sits.
+- **Build path:** [MDN clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)
+- **Built with:** Nuxt, GSAP, Lenis, three.js, Sanity ([source 1](https://www.awwwards.com/sites/floema), [source 2](https://animorio.com/en/journal/floema-how-its-made/))
+
+### Butter: the sentence is made of the things it names
+
+[butter.video](https://www.butter.video/) · site · ToyFight · checked 2026-12-24
+
+Also: [Type set like an object](q-type-object.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Five tiny design tiles sit between the words of a sentence, then fall out of it and land in an editor timeline; scroll up and they go home. The explanation and the demonstration are the same objects.
+- **Contexts:** tools built from blocks; ingredients, parts or plugins; explaining an integration
+- **Not for:** Body copy that must be read quickly or translated often.
+- **Dial:** Subtle: small real objects set inline in a headline. Loud: they leave the line and assemble the product.
+- **Technique:** Each tile lives in the timeline; its slot in the sentence is measured and the tile is transformed there; crossing a trigger plays the flight, 1.5 s each, 0.1 s apart, with a slight random tilt.
+- **Needs:** Three to six distinct tiles that stay recognisable at letter size.
+- **Build path:** [GSAP Flip](https://gsap.com/docs/v3/Plugins/Flip/) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/)
+- **Built with:** Next.js, GSAP, Lenis, three.js, Rive, Prismic ([source 1](https://animorio.com/en/journal/butter-how-its-made/))
+
+### Lama Lama: transitions built from the logo
+
+[lamalama.com](https://lamalama.com/) · site · Lama Lama · checked 2026-12-24
+
+Also: [Transitions made of paper and sheets](q-sheet-material.md), [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The logo is a four by four pixel mark, so covers, image reveals and the seams between sections are all drawn in that square, in the logo's own drawing order. It cannot be swapped to another brand. The client list stays a plain table with moving thumbnails. Awwwards Site of the Month, July 2026.
+- **Contexts:** agencies and studios; brands with a geometric logo; page transitions
+- **Not for:** Copying the opening: several seconds of black before any content.
+- **Dial:** Subtle: one branded page cover under 0.7 s. Loud: every image assembled from squares.
+- **Technique:** Full-screen canvas over the page draws a cell grid; per-cell order comes from the logo; a noise field decides which cells start first; section seams are tied to scroll.
+- **Needs:** A logo with a repeatable unit.
+- **Build path:** [The Book of Shaders](https://thebookofshaders.com/) · [MDN View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** custom WebGL2 engine, GSAP, Lenis ([source 1](https://www.awwwards.com/sites/lama-lama-2), [source 2](https://rickcreates.com/design/r/2026-07-20-lama-lama))
+
 ## Also shows this quality
 
 - [Apple iMac: seven colours, one product](q-colourway.md#apple-imac-seven-colours-one-product): product with variants (colours, finishes, plans); theme picker in an app; brand with sub-brands
@@ -97,3 +145,5 @@ Also: [Content moves through space](q-space.md)
 - [Mathias Adolfsson: projects on a bent arc, a barrel gallery inside](q-space.md#mathias-adolfsson-projects-on-a-bent-arc-a-barrel-gallery-inside): portfolio index; case-study gallery; media archive browsed by scrolling
 - [Retro: start from your camera roll](q-one-signature.md#retro-start-from-your-camera-roll): social apps with a cold-start problem; journals and memories; onboarding that imports instead of asking
 - [Mela · the recipe stays with the timer](q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): kitchen timers; parallel tasks
+- [Aardvark Book Club: go inside the box](q-real-scene.md#aardvark-book-club-go-inside-the-box): subscription or packaged goods; unboxing and gifting; shops with a playful voice
+- [Dropbox Brand: the scroll ends on the menu](q-space.md#dropbox-brand-the-scroll-ends-on-the-menu): guidelines and documentation hubs; product families; any site with 6 to 10 equal chapters

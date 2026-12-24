@@ -27,6 +27,8 @@ The point of these sources is to know **what exists and what can be built**. A p
 | **React Three Fiber** | Real 3D scenes | all, MIT | — | only when 3D is the signature (owner: maybe) |
 | Godly, Awwwards, Land-book, Siteinspire, Mobbin (free: 4 screens/app) | Galleries of live sites and apps | browse | Mobbin full | wide looking |
 
+**Breakdowns of award sites, found 24 Dec 2026, not yet approved by the owner:** [Animorio journal](https://animorio.com/en/journal) and [Rick Xi](https://rickcreates.com/design) describe how recent winners move, with timings. Our own measurements are in [sites/teardowns](sites/teardowns/README.md).
+
 Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat.
 
 ## App screens and motion

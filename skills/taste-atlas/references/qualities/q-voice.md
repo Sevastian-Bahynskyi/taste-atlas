@@ -93,9 +93,42 @@ Also: [A control explains its state](q-control-state.md)
 - **Needs:** Edited variants for each condition.
 - **Build path:** [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=kf623ldf)
 
+### Linear: claim in white, consequence in grey
+
+[linear.app](https://linear.app/) · site · Linear · checked 2026-12-24
+
+Also: [One signature move, everything else quiet](q-one-signature.md), [A control explains its state](q-control-state.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Product page as quiet as the product: a 44 px headline, the real interface below it, and chapter headings that are two sentences in one size, claim in white and consequence in grey. Interface crops dissolve into the ground instead of sitting in cards, and the only bright colour belongs to customer quotes.
+- **Contexts:** software home pages; feature chapters; dark interfaces that must stay readable
+- **Not for:** Brands with nothing real to show yet.
+- **Dial:** Subtle: the two-tone heading alone. Loud: a hero where two real windows build up in two seconds.
+- **Technique:** Real UI rebuilt in HTML and SVG, masked with a linear gradient so it fades at the edges; one 0.15 s ease for all controls; words of the headline fade in once.
+- **Needs:** Your own real interface with specific data.
+- **Build path:** [MDN mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image) · [MDN oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch)
+- **Built with:** custom front end, not disclosed ([source 1](https://linear.app/))
+
+### Stripe: everything readable in the first second
+
+[stripe.com](https://stripe.com/) · site · Stripe · checked 2026-12-24
+
+Also: [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A very dense page that never feels lost: hairline columns align all 17 screens, type is a light weight at 48 to 56 px, and each audience gets the same section pattern. The hero is complete in the first paint, with the moving ribbon as company, not as a gate.
+- **Contexts:** platforms with many products; several audiences on one page; enterprise pages that need facts
+- **Not for:** Copying the violet and the ribbon: they are Stripe's signature.
+- **Dial:** Subtle: the shared column lines. Loud: product tiles that each run a working screen.
+- **Technique:** CSS grid with visible column hairlines reused by every section; tiles of different sizes with looping interface recordings; one dark chapter for developers as the only ground change.
+- **Needs:** Real interface states for every tile.
+- **Build path:** [MDN oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) · [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)
+- **Built with:** three.js (hero ribbon) ([source 1](https://stripe.com/))
+
 ## Also shows this quality
 
 - [Watch Duty: alerts checked by people](q-control-state.md#watch-duty-alerts-checked-by-people): safety and emergency apps; alerts with a map; feeds where the source matters
 - [Callie · a letter that curls under your finger](q-sheet-material.md#callie--a-letter-that-curls-under-your-finger): journals; personal letters
 - [Headspace · a short list for this hour](q-art-direction.md#headspace--a-short-list-for-this-hour): daily routines; session libraries
 - [Bears Gratitude · the first screen is a writing prompt](q-art-direction.md#bears-gratitude--the-first-screen-is-a-writing-prompt): journals; reflection prompts
+- [Crav: one sauce-shaped edge for every section](q-type-object.md#crav-one-sauce-shaped-edge-for-every-section): restaurants and snacks; campaign pages; brands with a cartoon voice

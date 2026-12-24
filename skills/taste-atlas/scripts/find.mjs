@@ -2,6 +2,20 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const argv = process.argv.slice(2);
 const app = argv.includes("--app"); // the React Native demos in native/ instead of the web library
+
+// --draw searches the drawn recipes: SVG, 3D scenes and shaders you mount on a page. None is judged by the owner yet.
+if (argv.includes("--draw")) {
+  const words = argv.filter(a => a !== "--draw").join(" ").toLowerCase().split(/\s+/).filter(Boolean);
+  const all = JSON.parse(readFileSync(new URL("../techniques/recipes/visuals.json", import.meta.url), "utf8"));
+  const text = v => [v.id, v.kind, v.name, v.see, v.fits, ...(v.aliases || [])].join(" ").toLowerCase();
+  const found = all.map(v => ({ v, hits: words.filter(w => text(v).includes(w)).length + words.filter(w => v.id.includes(w)).length }))
+    .filter(x => x.hits || !words.length).sort((a, b) => b.hits - a.hits);
+  if (!words.length) console.log(all.map(v => v.id + " (" + v.kind + ")").join(" · "));
+  else if (!found.length) console.log("No drawn recipe matches. Draw your own: techniques/svg.md, techniques/scenes.md");
+  else for (const { v } of found.slice(0, 3)) console.log([v.id + " (" + v.kind + ")", v.see, "Fits: " + v.fits, "techniques/recipes/" + v.files[0]].join(" · "));
+  process.exit(0);
+}
+
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")).entries;
 const native = load("../native/index.json").map(e => ({
   ...e, aliases: [], tech: e.deps.join(" ") + " " + e.when, live: [], app: true,

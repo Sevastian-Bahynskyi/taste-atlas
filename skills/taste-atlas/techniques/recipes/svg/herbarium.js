@@ -112,9 +112,10 @@ const KINDS = { fern, umbel, poppy };
 export function mount(el, opts = {}) {
   const c = { ...COLORS, ...opts.colors }, plants = opts.plants ?? DEFAULT; el.style.background = c.ground;
   const svg = root(el, { view: opts.view ?? [0, 90, 1000, 800], title: "Three plants growing", desc: plants.map((q) => q.common ?? q.kind).join(", ") });
+  const u = Math.max(1, 12 / ((el.clientWidth / 1000) * 19) || 1); // labels stay readable on a phone
   const grow = plants.map((q) => { const g = s("g", {}, svg), draw = KINDS[q.kind](g, c, { size: 1, ...q }); return draw; });
   s("path", { d: `M60 ${GROUND + 0.5}H940`, stroke: c.label, "stroke-width": 1, "stroke-opacity": 0.55 }, svg);
-  if (opts.labels !== false) for (const q of plants) if (q.label) { s("text", { x: q.x, y: GROUND + 34, "text-anchor": "middle", "font-size": 19, fill: c.label, text: q.common }, svg); s("text", { x: q.x, y: GROUND + 58, "text-anchor": "middle", "font-size": 15, "font-style": "italic", fill: c.label, "fill-opacity": 0.75, text: q.label }, svg); }
+  if (opts.labels !== false) for (const q of plants) if (q.label) { s("text", { x: q.x, y: f(GROUND + 18 + 16 * u), "text-anchor": "middle", "font-size": f(19 * u), fill: c.label, text: q.common }, svg); s("text", { x: q.x, y: f(GROUND + 18 + 38 * u), "text-anchor": "middle", "font-size": f(15.5 * u), "font-style": "italic", fill: c.label, "fill-opacity": 0.75, text: q.label }, svg); }
   let was = -1, turn = 0;
   const render = (p, t, dt) => { // growing redraws everything; a plant that only sways takes every third frame, which the eye can't tell
     const only = p === was && dt ? turn++ % grow.length : -1; was = p;

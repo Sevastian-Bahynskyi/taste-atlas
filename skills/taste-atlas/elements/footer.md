@@ -27,3 +27,9 @@ Curtain: footer `position: sticky; bottom: 0` under a page with a background and
 
 ## Look for more
 Details → Footer (≈400) · Godly.
+
+<!-- refs:start (generated from data/refs.json) -->
+## References
+
+- (candidate) [Crav: one sauce-shaped edge for every section](../references/qualities/q-type-object.md#crav-one-sauce-shaped-edge-for-every-section): https://www.cravburgers.shop/
+<!-- refs:end -->

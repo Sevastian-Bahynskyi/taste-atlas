@@ -39,12 +39,12 @@ First: `grep -rn "TODO\|lorem\|example.com" .` is empty, and `node "<skill>/scri
 
 ## Speed budgets
 
-The public bar, at the 75th percentile of visits ([web.dev](https://web.dev/articles/vitals)): LCP 2.5 s, INP 200 ms, CLS 0.1. Aim under it. Numbers for a mid-range phone on 4G:
+The public bar, at the 75th percentile of visits ([web.dev](https://web.dev/articles/vitals)): LCP 2.5 s, INP 200 ms, CLS 0.1. Aim under it. Levels are the ones in [sites](../sites.md#1-pick-the-level-first), which also caps the whole page. Numbers for a mid-range phone on 4G:
 
 | Level | JS (gzip) | Total before scroll | LCP | At rest |
 |---|---|---|---|---|
-| Content: article, docs, menu, shop | 30 KB | 300 KB | 1.5 s | 0 frames |
-| Brand and product landing | 100 KB | 900 KB | 2.0 s | 0 frames |
+| Quiet | 30 KB | 300 KB | 1.5 s | 0 frames |
+| Distinctive | 100 KB | 900 KB | 2.0 s | 0 frames |
 | Showpiece with a scene | 350 KB, the scene loaded after first paint | 2 MB, then stream | 2.5 s for the **still** version | paused off screen, 0 frames when nothing moves |
 
 Check: `verify.mjs perf <page>`; then a real phone, warm hand, battery saver on. A showpiece is allowed to be heavy, never to be blank: the poster, headline and action are there first.

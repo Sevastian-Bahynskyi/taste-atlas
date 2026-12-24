@@ -13,5 +13,9 @@
   @media (height >= 44rem) and (width >= 60rem) {
     .curtain > main { position: relative; z-index: var(--z-raised); background: var(--color-bg); }
     .curtain > .footer { position: sticky; inset-block-end: 0; }
+    /* While it waits behind the first screen it is transparent, so sizing its name or a late font is not a layout shift.
+       Opacity, not visibility: screen readers and Tab still find it. */
+    @supports (animation-timeline: scroll()) { .curtain > .footer { animation: kit-backstage linear both; animation-timeline: scroll(root); animation-range: 0% 10%; } }
   }
+  @keyframes kit-backstage { 0%, 50% { opacity: 0; } 51%, 100% { opacity: 1; } }
 }
