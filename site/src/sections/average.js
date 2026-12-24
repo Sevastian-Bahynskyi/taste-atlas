@@ -1,12 +1,17 @@
-// The average (Builder D): A01 the blob over the average, T04 velocity statement.
-// A01: a generic AI landing page in dead grey; the pointer is a living blob, and inside it a galaxy, with the same page
-// rebuilt as Kinetic Typography floating on it. Hold and the blob swallows the whole exhibit; keep holding and you fall
-// through the galaxy into the universe (chapter 01 further down), one continuous dive.
+// The average, in three beats.
+//   1. Six people asked an agent for a website. Six pages, side by side, each under its brief. Scrolling slides them onto
+//      each other and they line up to the pixel, because they are one page; then that page grows to the full screen.
+//   2. The blob over it: a living hole in the dead grey page. Inside is a galaxy, and on it the same business in a named
+//      style (Kinetic Typography). Hold and it swallows the page; keep holding and you fall through the galaxy into the
+//      universe further down, one continuous dive. The bar at the foot swaps the brief: grey changes one noun, the
+//      other page changes everything it says.
+//   3. The verdict, in the widest type on the site.
 // The blob and the galaxy are one stage tile (galaxy-blob.frag). The stage canvas sits under the page, so each frame
 // the drawn pixels are copied onto a canvas above the grey page, and the type (drawn once from the hidden named page's
 // layout) is laid over them with source-atop, so it is cut to the blob's exact shape. No DOM mask, clip or filter changes.
 import "./average.css";
-import { gsap, ScrollTrigger, onFrame, lenis, reduced, view } from "../lib/motion.js";
+import { gsap, ScrollTrigger, onFrame, lenis, reduced, view, opening, D } from "../lib/motion.js";
+import { BRIEFS } from "./average-briefs.js";
 import { tile, warm, drewAt } from "../lib/stage.js";
 
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -32,112 +37,192 @@ const ICON = {
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
 };
 
-function slopPage() {
+/** The page every brief gets. A word marked w() is all that differs between them. note: mark the tells for the leaders. */
+function slopPage(b, note = false) {
+  const w = (k) => `<span class="average-w" data-w="${k}">${b.w[k]}</span>`;
+  const tell = (k) => (note ? ` data-note="${k}"` : "");
   const card = (icon, h, p) => `<div class="average-s-card"><span class="average-s-ico">${ICON[icon]}</span><h4>${h}</h4><p>${p}</p></div>`;
   return `
     <div class="average-s-wrap">
-      <nav class="average-s-nav" data-note="nav">
-        <span class="average-s-logo"><i></i>Flowly</span>
+      <nav class="average-s-nav"${tell("nav")}>
+        <span class="average-s-logo"><i></i>${w("brand")}</span>
         <span class="average-s-links"><span>Product</span><span>Features</span><span>Pricing</span><span>Log in</span></span>
         <span class="average-s-btn average-s-sm">Get started</span>
       </nav>
       <div class="average-s-hero">
-        <span class="average-s-pill" data-note="eyebrow"><b>${ICON.spark}New</b>Now with AI <em>&rarr;</em></span>
-        <p class="average-s-h1">Supercharge your <span class="average-s-grad" data-note="grad">workflow</span></p>
-        <p class="average-s-sub">The all-in-one platform that helps teams do more, faster, together.</p>
-        <div class="average-s-ctas"><span class="average-s-btn" data-note="purple">Get started free</span><span class="average-s-ghost">${ICON.play}Watch demo</span></div>
-        <p class="average-s-trust">Trusted by 10,000+ teams worldwide</p>
+        <span class="average-s-pill"${tell("eyebrow")}><b>${ICON.spark}New</b>Now with AI <em>&rarr;</em></span>
+        <p class="average-s-h1">Supercharge your<br><span class="average-s-grad"${tell("grad")}>${w("h1")}</span></p>
+        <p class="average-s-sub">The all-in-one platform that helps ${w("who")} do more, faster, together.</p>
+        <div class="average-s-ctas"><span class="average-s-btn"${tell("purple")}>Get started free</span><span class="average-s-ghost">${ICON.play}Watch demo</span></div>
+        <p class="average-s-trust">Trusted by 10,000+ ${w("who")} worldwide</p>
       </div>
-      <div class="average-s-cards" data-note="cards">
-        ${card("bolt", "Lightning fast", "Experience blazing-fast performance that scales with your needs.")}
-        ${card("team", "Built for teams", "Collaborate effortlessly with powerful tools designed for modern teams.")}
+      <div class="average-s-cards"${tell("cards")}>
+        ${card("bolt", "Lightning fast", `Experience blazing-fast ${w("what")} that scales with your needs.`)}
+        ${card("team", "Built for teams", `Collaborate effortlessly with powerful tools designed for modern ${w("place")}.`)}
         ${card("plug", "Seamless integrations", "Connect with all your favourite tools in just a few clicks.")}
       </div>
       <div class="average-s-bento">
         <div class="average-s-tile average-s-big">
-          <span class="average-s-badge" data-note="badge">${ICON.spark}AI-powered</span>
-          <h4>Your AI copilot for everything</h4>
+          <span class="average-s-badge"${tell("badge")}>${ICON.spark}AI-powered</span>
+          <h4>Your AI copilot for ${w("what")}</h4>
           <p>Smart insights that help you make better decisions, faster.</p>
           <div class="average-s-bars">${[38, 52, 44, 66, 58, 80, 72, 94].map((h) => `<i style="height:${h}%"></i>`).join("")}</div>
         </div>
-        <div class="average-s-tile"><b class="average-s-num">10x</b><span>faster workflows</span></div>
+        <div class="average-s-tile"><b class="average-s-num">10x</b><span>${w("stat")}</span></div>
         <div class="average-s-tile"><b class="average-s-num">99.9%</b><span>uptime guaranteed</span></div>
         <div class="average-s-tile"><b class="average-s-num">24/7</b><span>world-class support</span></div>
         <div class="average-s-tile"><b class="average-s-num">50+</b><span>native integrations</span></div>
-        <div class="average-s-tile average-s-logos"><span>Loved by teams at</span><div>${"<i></i>".repeat(6)}</div></div>
+        <div class="average-s-tile average-s-logos"><span>Loved by ${w("place")} at</span><div>${"<i></i>".repeat(6)}</div></div>
       </div>
     </div>`;
 }
 
-function namedPage() {
+function namedPage({ n }) {
   return `
     <div class="average-n-top">
-      <span class="average-n-logo">Flowly</span>
-      <span class="average-n-links"><span>What it does</span><span>Price</span><span>Log in</span><span class="average-n-out">Try it</span></span>
+      <span class="average-n-logo">${n.logo}</span>
+      <span class="average-n-links">${n.links.map((l) => `<span>${l}</span>`).join("")}<span class="average-n-out">${n.out}</span></span>
     </div>
-    <p class="average-n-h1"><span>Your workflow,</span><span>minus the</span><span>adjectives.</span></p>
+    <p class="average-n-h1">${n.h1.map((l) => `<span>${l}</span>`).join("")}</p>
     <div class="average-n-row">
-      <p class="average-n-sub">One sentence about what it does. Written by someone who knows.</p>
-      <div class="average-n-ctas"><span class="average-n-go">Try it</span><span class="average-n-see">See it work</span></div>
+      <p class="average-n-sub">${n.sub}</p>
+      <div class="average-n-ctas"><span class="average-n-go">${n.go}</span><span class="average-n-see">${n.see}</span></div>
       <p class="average-n-spec">Named: Kinetic Typography<br>Bone on deep space, one lime<br>Anybody + Geist Mono</p>
     </div>
     <div class="average-n-cards">
-      <div class="average-n-c1"><b>0.2<small>s</small></b><span>Prompt to first draft. Measured on a 2020 laptop, not promised.</span></div>
-      <div class="average-n-c2"><b>Teams</b><span>Twelve people, one doc, no meeting about the doc.</span></div>
-      <div class="average-n-c3"><span>Plugs into</span><ol><li>Slack</li><li>Linear</li><li>GitHub</li><li>Figma</li></ol></div>
+      <div class="average-n-c1"><b>${n.big[0]}<small>${n.big[1]}</small></b><span>${n.bigText}</span></div>
+      <div class="average-n-c2"><b>${n.tall}</b><span>${n.tallText}</span></div>
+      <div class="average-n-c3"><span>${n.listHead}</span><ol>${n.list.map((l) => `<li>${l}</li>`).join("")}</ol></div>
     </div>
-    <div class="average-n-foot"><b>99.9</b><span>% up over the last 90 days. The number, not the adjective.</span></div>`;
+    <div class="average-n-foot"><b>${n.foot}</b><span>${n.footText}</span></div>`;
 }
 
 export default {
   id: "average",
   mount(el, atlas) {
-    const SAY = ["A MENU", "IS NOT", "TASTE"];
+    const SAY = ["SAFE", "IS NOT", "A STYLE"];
+    const first = BRIEFS.at(-1); // the page the six become
 
     el.innerHTML = `
-      <header class="average-head wrapx">
-        <h2 class="average-title kick">The average<br>has a name.</h2>
-        <div class="average-lede">
-          <p>Move the blob. Same content, rebuilt in a named style.</p>
-          <p class="average-hint">Hold anywhere on the page to open all of it. Keep holding to fall in.</p>
+      <header class="open wrapx">
+        <h2 class="open-h" aria-label="The average has a name."><span class="open-l" aria-hidden="true"><span>The average</span></span><span class="open-l open-r" aria-hidden="true"><span><em>has a</em> name.</span></span></h2>
+        <div class="open-foot">
+          <p class="open-lede">Six people asked an agent for a website: a bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. This is what each of them got.</p>
         </div>
       </header>
 
-      <div class="average-exhibit" data-cursor="Light it" role="img" aria-label="A generic AI-made landing page in grey. Under the blob a galaxy opens, and the same page is rebuilt on it as Kinetic Typography.">
-        <div class="average-slop" aria-hidden="true">${slopPage()}</div>
-        <svg class="average-leaders" aria-hidden="true"></svg>
-        <ul class="average-notes" aria-label="What makes it generic">
-          ${NOTES.map((n, i) => `<li class="average-note" data-i="${i}"><span>${esc(n.text)}</span></li>`).join("")}
-        </ul>
-        <div class="average-named" aria-hidden="true">${namedPage()}</div>
-        <canvas class="average-gl" aria-hidden="true"></canvas>
-        <div class="average-tag" aria-hidden="true"><span>Kinetic Typography</span></div>
+      <div class="average-six">
+        <div class="average-six-stage">
+          <p class="average-six-a" aria-hidden="true">Six briefs.</p>
+          <div class="average-pages" role="img" aria-label="Six landing pages for six different businesses. All six are the same page; only one noun changes.">
+            ${BRIEFS.map((b) => `<div class="average-page" aria-hidden="true"><div class="average-slop">${slopPage(b)}</div></div>`).join("")}
+          </div>
+          <div class="average-asks" aria-hidden="true">${BRIEFS.map((b) => `<p><span>“A website for a </span>${b.id}<span>.”</span></p>`).join("")}</div>
+          <p class="average-six-b" aria-hidden="true">One page.</p>
+        </div>
       </div>
-      <div class="average-under wrapx">
-        <p>Grey is not taste.</p>
-        <div class="average-btns">
-          <button class="btn average-all" type="button" aria-pressed="false" data-cursor="Name it">Show all of it</button>
-          <button class="btn average-fall" type="button" data-cursor="Fall in">Fall into it</button>
+
+      <div class="average-on">
+        <div class="average-exhibit" data-cursor="Hold" role="img" aria-label="The page all six got, in grey. Under the blob a galaxy opens, and the same business is rebuilt on it in a named style, Kinetic Typography.">
+          <div class="average-slop" aria-hidden="true">${slopPage(first, true)}</div>
+          <svg class="average-leaders" aria-hidden="true"></svg>
+          <ul class="average-notes" aria-label="What makes it generic">
+            ${NOTES.map((n, i) => `<li class="average-note" data-i="${i}"><span>${esc(n.text)}</span></li>`).join("")}
+          </ul>
+          <div class="average-named" aria-hidden="true">${namedPage(first)}</div>
+          <canvas class="average-gl" aria-hidden="true"></canvas>
+          <div class="average-tag" aria-hidden="true"><span>The same brief, named</span></div>
+        </div>
+        <div class="average-bar" data-cursor="">
+          <span class="average-bar-ask" id="average-ask">A website for a</span>
+          <div class="average-briefs" role="group" aria-labelledby="average-ask">${BRIEFS.map((b) => `<button type="button" aria-pressed="${b === first}" data-id="${b.id}">${b.id}</button>`).join("")}</div>
+          <button class="btn go average-all" type="button" aria-pressed="false">Name a style</button>
+          <button class="btn average-fall" type="button">Fall in</button>
         </div>
       </div>
 
       <div class="average-say" data-kick="own">
-        <p class="sr">A menu is not taste.</p>
+        <p class="sr">Safe is not a style.</p>
         ${SAY.map((line, i) => `<p class="average-say-line average-say-l${i}" aria-hidden="true">${[...line].map((c) => `<span class="average-say-ch${c === " " ? " average-say-sp" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join("")}</p>`).join("")}
         <div class="average-say-body wrapx">
-          <p>Atlas pages are what a well-travelled designer has seen. Not a checklist.</p>
-          <p>Read them, then think about this product. The answer is often not on any page.</p>
-          <p>The ★ marks are a compass for new ideas, not a list to repeat.</p>
+          <p>Describe a look and an agent gives you the middle of everything it has seen. Name one and it knows the type, the grid, the colours and what to leave out.</p>
+          <p>So the atlas is a book of names: styles, elements, effects, and the many ways to build each. It is what a well-travelled designer has seen.</p>
+          <p>It is not a menu, though. Read it, then think about this product. The best answer is often on none of its pages.</p>
         </div>
       </div>
 `;
 
-    torch(el);
+    opening(el.querySelector(".open"));
+    const blob = torch(el);
+    six(el, blob.wake);
     statement(el);
   },
 };
 
-/* ------------------------------------------------------------------ A01 the blob */
+/* ------------------------------------------------------------------ six briefs, one page */
+
+// Each page is laid out at the size of the real one below and only transformed, so when it reaches full size it is the
+// exhibit, pixel for pixel, and the stage can step aside without a seam. p: 0 the grid · 0.1-0.48 they gather ·
+// 0.48-0.66 the nouns run through the one page · 0.66-1 it grows to the screen.
+function six(el, wake) {
+  const track = el.querySelector(".average-six"), stage = el.querySelector(".average-six-stage");
+  const pages = [...el.querySelectorAll(".average-page")], asks = [...el.querySelectorAll(".average-asks p")];
+  const above = el.querySelector(".average-six-a"), below = el.querySelector(".average-six-b");
+  const N = pages.length, ease = gsap.parseEase("inOut"), out = gsap.parseEase("out"), c01 = gsap.utils.clamp(0, 1);
+  let W = 1, H = 1, cells = [], mid = {}, part = 1, lastP = -1; // part: how much of each page's height the grid shows
+
+  function measure() {
+    W = stage.clientWidth; H = reduced ? Math.min(innerHeight, W * 0.75) : stage.clientHeight;
+    const cols = W < 760 ? 2 : 3, rowsN = N / cols, gut = parseFloat(getComputedStyle(el.querySelector(".open")).paddingLeft);
+    const top = reduced ? 0 : 84, gap = W < 760 ? 14 : 28, cap = W < 760 ? 30 : 38;
+    part = W < 760 ? 0.6 : 1;
+    // the biggest page that fits the grid both ways; then the grid is centred in what is left
+    const k = Math.min((W - 2 * gut - (cols - 1) * gap) / cols / W, reduced ? 1 : ((H - top - 20) / rowsN - cap - 8) / H / part);
+    const w = W * k, h = H * k * part, gx = Math.min(gap * 3, cols > 1 ? (W - 2 * gut - cols * w) / (cols - 1) : 0);
+    const x0 = (W - cols * w - (cols - 1) * gx) / 2, y0 = top + (reduced ? 0 : Math.max(0, (H - top - rowsN * (h + cap)) / 2));
+    cells = pages.map((_, i) => ({ x: x0 + (i % cols) * (w + gx), y: y0 + Math.floor(i / cols) * (h + cap) + cap, k }));
+    const mk = W < 760 ? 0.6 : 0.5;
+    mid = { x: W * (1 - mk) / 2, y: H * (1 - mk) / 2 + 26, k: mk };
+    stage.style.setProperty("--ask-w", w.toFixed(0) + "px");
+    if (reduced) stage.style.height = (cells.at(-1).y + h).toFixed(0) + "px";
+    lastP = -1;
+  }
+
+  function apply(p) {
+    if (p === lastP) return;
+    lastP = p;
+    const grow = ease(c01((p - 0.66) / 0.34));
+    const flick = p >= 0.48 && p < 0.66 ? Math.floor((p - 0.48) / 0.18 * N) : -1; // which noun is on top while it waits
+    let landed = 0;
+    pages.forEach((el, i) => {
+      const t = ease(c01((p - 0.1 - i * 0.028) / 0.24)), a = cells[i];
+      if (t >= 1) landed++;
+      let x = a.x + (mid.x - a.x) * t, y = a.y + (mid.y - a.y) * t, k = a.k + (mid.k - a.k) * t;
+      x += (0 - x) * grow; y += (0 - y) * grow; k += (1 - k) * grow;
+      el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${k.toFixed(5)})`;
+      el.style.clipPath = grow >= 1 ? "" : `inset(0 0 ${((1 - part) * (1 - t) * 100).toFixed(2)}% 0 round ${((1 - grow) * 10 / k).toFixed(1)}px)`;
+      el.style.setProperty("--edge", (1 - grow).toFixed(3)); // the sheet's edge, gone by the time it is the screen
+      const top = p >= 0.66 ? i === N - 1 : flick >= 0 ? i === flick : true;
+      el.style.visibility = top ? "" : "hidden";
+      const c = asks[i];
+      c.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) translateY(-100%)`;
+      c.style.opacity = (1 - c01(t * 3)).toFixed(3);
+    });
+    // the two lines close in on the stack as it completes, and leave as the page grows
+    const say = out(c01((p - 0.36) / 0.14)), go = c01((p - 0.66) / 0.1);
+    above.style.transform = `translateY(${((1 - say) * -60).toFixed(1)}px)`; below.style.transform = `translateY(${((1 - say) * 60).toFixed(1)}px)`;
+    above.style.opacity = below.style.opacity = (say * (1 - go)).toFixed(3);
+    stage.style.visibility = p >= 1 ? "hidden" : "";
+    wake(p >= 1);
+  }
+
+  if (reduced) { track.classList.add("is-still"); wake(true); }
+  measure(); apply(0);
+  const st = reduced ? null : ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", onUpdate: (s) => apply(s.progress), onRefresh: (s) => { measure(); apply(s.progress); } });
+  if (!st) addEventListener("resize", () => { measure(); apply(0); });
+}
+
+/* ------------------------------------------------------------------ the blob */
 
 // The type layer: the hidden named page's own layout, drawn once into a canvas (on load, fonts, resize). Canvas text
 // has no font-variation-settings, so each word takes the nearest width keyword and is then fitted to its DOM box.
@@ -224,7 +309,7 @@ function torch(el) {
   const fallBtn = el.querySelector(".average-fall");
 
   const geo = { top: 0, left: 0, w: 0, h: 0 };
-  let px = -1, py = -1, on = false, seeded = false, baseR = 150;
+  let px = -1, py = -1, on = false, seeded = false, fullR = 150;
   // The head springs after the pointer; each drop eases after the one before it, so a fast move leaves a liquid tail
   // that catches up and melts back in. open: 0 the pointer blob .. 1 the whole exhibit, a spring that may overshoot.
   const head = { x: 0, y: 0, vx: 0, vy: 0 };
@@ -232,6 +317,7 @@ function torch(el) {
   const vel = { x: 0, y: 0 };
   const open = { v: 0, dv: 0 };
   let held = false, pinned = false, wob = 0, U = null, box = null, tagA = -1;
+  let awake = false, born = 0; // the blob opens once the six pages have become this one
 
   const outDpr = () => Math.min(2, devicePixelRatio || 1);
   let typeCv = null, typeDpr = 1;
@@ -245,7 +331,7 @@ function torch(el) {
   function measure() {
     const r = ex.getBoundingClientRect();
     geo.top = r.top + scrollY; geo.left = r.left + scrollX; geo.w = r.width; geo.h = r.height;
-    baseR = Math.max(110, Math.min(170, geo.w * 0.105));
+    fullR = Math.max(110, Math.min(190, geo.w * 0.12));
     if (!seeded) {
       head.x = geo.w * 0.62; head.y = Math.min(geo.h * 0.3, innerHeight * 0.45);
       for (const d of drops) { d.x = head.x; d.y = head.y; }
@@ -297,6 +383,7 @@ function torch(el) {
   function wireNotes() {
     triggers.splice(0).forEach((t) => t.kill());
     if (reduced) { notes.forEach((n) => n.classList.add("is-in")); return; }
+    const onset = el.querySelector(".average-on"); // the exhibit waits under the six until they have become it
     notes.forEach((label, i) => {
       const a = ex.querySelector(`[data-note="${NOTES[i].at}"]`);
       if (!a || !label._lead) return;
@@ -306,7 +393,7 @@ function torch(el) {
         .to(path, { strokeDashoffset: 0, duration: 0.45, ease: "out" }, 0.05)
         .add(() => label.classList.toggle("is-in", !tl.reversed()), 0.3);
       triggers.push(ScrollTrigger.create({
-        trigger: a, start: "top 82%",
+        start: () => Math.max(a.getBoundingClientRect().top + scrollY - innerHeight * 0.82, onset.getBoundingClientRect().top + scrollY + 30 + i * 45), end: "max",
         onEnter: () => tl.timeScale(1).play(),
         onLeaveBack: () => { label.classList.remove("is-in"); tl.timeScale(2.2).reverse(); },
       }));
@@ -352,11 +439,28 @@ function torch(el) {
   allBtn.addEventListener("click", () => {
     pinned = !pinned;
     allBtn.setAttribute("aria-pressed", String(pinned));
-    allBtn.classList.toggle("go", pinned);
-    allBtn.textContent = pinned ? "Back to the average" : "Show all of it";
+    allBtn.classList.toggle("go", !pinned);
+    allBtn.textContent = pinned ? "Back to average" : "Name a style";
     setOpen();
     if (!reduced && !pinned && !held) open.dv = Math.min(open.dv, -1.4);
   });
+
+  // ---- another brief: the grey page changes its nouns, the named one says something else entirely
+  const slop = ex.querySelector(".average-slop"), chips = [...el.querySelectorAll(".average-briefs button")];
+  const strip = chips[0].parentElement, inStrip = (c) => strip.scrollTo({ left: c.offsetLeft - (strip.clientWidth - c.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+  strip.scrollLeft = 1e4; // the chosen one is the last
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    const b = BRIEFS.find((x) => x.id === chip.dataset.id);
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    const words = [...slop.querySelectorAll(".average-w")];
+    words.forEach((w) => { w.textContent = b.w[w.dataset.w]; });
+    if (!reduced) gsap.fromTo(words, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: D.ui, ease: "out", stagger: 0.03, overwrite: true, clearProps: "transform,opacity" });
+    named.innerHTML = namedPage(b);
+    inStrip(chip);
+    placeNotes(ex.getBoundingClientRect());
+    wireNotes();
+    buildType();
+  }));
 
   // ---- the stage tile, and the copy of its pixels above the grey page
   // copier(cv, size): copies the pixels a tile just drew onto cv (a canvas over the viewport, above the page) and lays
@@ -434,6 +538,9 @@ function torch(el) {
       ty = (v0 + v1) / 2 + (v1 - v0) * 0.28 * Math.sin(t * 0.67 + 1.3);
     }
     const want = held || pinned || fall.auto || fall.mode >= 2 ? 1 : 0;
+    born = reduced ? 1 : born + ((awake ? 1 : 0) - born) * (1 - Math.exp(-dt / (awake ? 0.22 : 0.05)));
+    if (!awake && born < 0.02) { box = [0, 0, 0, 0]; if (tagA !== 0) { tagA = 0; tag.style.opacity = "0"; } return; }
+    const baseR = fullR * born;
     if (reduced) {
       // Still: the blob sits where the pointer is, a plain reveal, no wobble, no tail, no swell.
       if (inside) { head.x = tx; head.y = ty; }
@@ -489,7 +596,7 @@ function torch(el) {
       box = [x0, y0, x1, y1];
     }
     // the style's name rides the blob's lower right edge and fades as it opens
-    const ta = Math.max(0, 1 - e01 * 3);
+    const ta = Math.max(0, 1 - e01 * 3) * born;
     tag.style.transform = `translate3d(${(head.x + baseR * 0.7).toFixed(1)}px, ${(head.y + baseR * 0.72).toFixed(1)}px, 0)`;
     if (Math.abs(ta - tagA) > 0.004) { tagA = ta; tag.style.opacity = ta.toFixed(3); }
   });
@@ -525,7 +632,7 @@ function torch(el) {
     Object.assign(fall, { mode: 0, c: 0, cs: 0, d: 0, a: 0, auto: false, kb: false, heldAt: 0, uni: null });
     // the average is calm again when you scroll back up to it
     held = false; open.v = 0; open.dv = 0;
-    if (pinned) { pinned = false; allBtn.setAttribute("aria-pressed", "false"); allBtn.classList.remove("go"); allBtn.textContent = "Show all of it"; }
+    if (pinned) { pinned = false; allBtn.setAttribute("aria-pressed", "false"); allBtn.classList.add("go"); allBtn.textContent = "Name a style"; }
     setOpen();
     lenis.start();
     if (kb) uni?.pin.querySelector(".uni-rail button")?.focus({ preventScroll: true });
@@ -622,9 +729,11 @@ function torch(el) {
     if (F.mode === 2 && F.d >= 1) jump(now);
     else if (F.mode === 4 && F.a >= 1) finish();
   });
+
+  return { wake: (v) => { awake = v; } };
 }
 
-/* ------------------------------------------------------------------ T04 velocity statement */
+/* ------------------------------------------------------------------ the verdict */
 
 function statement(el) {
   const box = el.querySelector(".average-say");
