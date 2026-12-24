@@ -58,7 +58,7 @@
 .uni-shuffle { background: rgb(var(--night) / .6); }
 
 /* Chapters */
-.uni-rail { position: absolute; z-index: 4; right: var(--gutter); top: 50%; translate: 0 -50%; margin: 0; padding: 0; list-style: none; display: grid; justify-items: end; isolation: isolate; }
+.uni-rail { position: absolute; z-index: 4; right: var(--gutter); bottom: calc(clamp(32px, 5vh, 56px) + 66px); margin: 0; padding: 0; list-style: none; display: grid; justify-items: end; isolation: isolate; }
 .uni-rail::before { content: ""; position: absolute; z-index: -1; inset: -48px calc(-1 * var(--gutter)) -48px -64px; pointer-events: none; background: radial-gradient(farthest-side at 100% 50%, rgb(var(--night) / .74), rgb(var(--night) / .5) 50%, rgb(var(--night) / 0)); }
 .uni-rail button { padding: 9px 0; border: 0; background: none; cursor: pointer; font: 500 13px/1 var(--mono); color: var(--b2); text-shadow: 0 0 6px rgb(var(--night) / .9); transition: color .2s; }
 .uni-rail button:hover { color: var(--b); }
@@ -110,3 +110,8 @@ html.uni-average .platform-switch [aria-current] { background: #7c7c7f !importan
   .uni-end { right: var(--gutter); bottom: 28px; gap: 12px; }
   .uni-end .uni-p { display: none; }
 }
+/* Fewer motions: one still per screen, cut from one to the next (see STILLS in cosmos/shot.js). */
+#universe.uni-stepped { height: calc(8 * 100vh); height: calc(8 * 100svh); }
+.uni-sky picture { position: absolute; inset: 0; visibility: hidden; }
+.uni-sky picture.on { visibility: visible; }
+.uni-sky img { width: 100%; height: 100%; object-fit: cover; }

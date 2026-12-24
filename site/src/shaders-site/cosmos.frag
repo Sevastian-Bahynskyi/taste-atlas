@@ -33,7 +33,7 @@ vec3 starlight(vec4 m) {                          // thin clouds are deep blue, 
 vec4 galaxyMap(vec2 q, float lod) {
   float c = cos(ROT), s = sin(ROT); vec4 m = textureLod(MAP, mat2(c, -s, s, c) * q / EXT * 0.5 + 0.5, lod);
   m = m * m / vec4(0.8, 0.45, 0.5, 0.5);
-  return vec4(m.r, m.g * sqrt(m.g), m.b, m.a);
+  return vec4(m.r * smoothstep(-0.02, 0.22, m.r), m.g * sqrt(m.g), m.b, m.a);
 }
 
 // The bulge: a slightly flattened ball of old stars, integrated along the ray.
@@ -54,14 +54,15 @@ void galaxy(vec3 ro, vec3 rd, float far, inout vec3 col, inout float tr) {
   if ((abs(ro.y) < THICK || tp > 0.0 && tp < far) && dot(mid, mid) < 260.0) {
     float slant = min(1.0 / abs(vy), 7.0), foot = max(tp, 0.2) * PXA * sqrt(slant), lod = log2(max(foot * float(textureSize(MAP, 0).x) / (2.0 * EXT), 1.0));
     vec3 around = starlight(galaxyMap(mid, 6.0));                // the light the dust sits in
-    float near = smoothstep(0.030, 0.006, foot), top = clamp(down * ro.y, -THICK, THICK);
+    float near = smoothstep(0.022, 0.007, foot), top = clamp(down * ro.y, -THICK, THICK);
     for (float i = 0.0; i < LAYERS; i++) {
       float k = 1.0 - 2.0 * (i + 1.0) / LAYERS, z = i > LAYERS - 1.5 ? -THICK : min(top, sign(k) * k * k * THICK), h = 0.5 * (top + z);
       vec2 q = ro.xz + rd.xz * ((down * h - ro.y) / vy);
       vec4 m = galaxyMap(q, lod);
       if (near > 0.0) {                                          // up close: detail finer than the map
         vec4 n = texture(NX, q * 0.9 + h * 0.7), n2 = texture(NX, q.yx * 2.7 - h); float f = n.r * 0.6 + n2.g * 0.4;
-        m *= mix(vec4(1.0), vec4(1.0, 0.35 + 1.3 * f, 1.0, 0.25 + 1.5 * mix(n.b, n2.b, 0.4)), near);
+        // The haze resolves: smooth light thins out into clumps, and the stars themselves (points) take over.
+        m *= mix(vec4(1.0), vec4(0.62, 0.02 + 1.15 * f * f * f, 0.9, 0.2 + 1.9 * mix(n.b, n2.b, 0.4)), near);
       }
       float hd = 0.08 + 0.05 * m.a, wd = 0.5 * (edge(top / hd) - edge(z / hd)), wy = 0.5 * (edge(top / 0.07) - edge(z / 0.07)), wo = 0.5 * (edge(top / 0.20) - edge(z / 0.20));
       vec3 pass = exp(-m.a * wd * slant * vec3(1.7, 2.4, 3.2)), light = starlight(vec4(m.r, 0.0, 0.0, 0.0)) * wo + starlight(vec4(0.0, m.gb, 0.0)) * wy;
@@ -107,7 +108,7 @@ float word(vec3 ro, vec3 rd, out float far, out vec3 face) {
   far = s;
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
   vec3 l = WC + q - WL.xyz;
-  face = vec3(0.93, 0.90, 0.82) * 0.15 + vec3(1.0, 0.76, 0.50) * 0.75 / (1.0 + dot(l, l) * WL.w);
+  face = vec3(0.95, 0.93, 0.87) * (0.09 + 2.9 / (1.0 + dot(l, l) * WL.w)) + vec3(1.0, 0.62, 0.30) * 0.6 / (1.0 + dot(l, l) * WL.w * 4.0);
   return textureLod(WORD, vec2(uv.x, 1.0 - uv.y), 0.0).a * WA;
 }
 
@@ -209,7 +210,7 @@ void flying(vec3 x0, vec3 rd, inout vec3 col, inout float tr) {
     vec3 q = x0 + rd * s + off - PC[i].xyz; vec2 uv = vec2(dot(q, X) / dot(X, X), dot(q, Y) / dot(Y, Y)) * 0.5 + 0.5;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) continue;
     vec2 st = PR[i].zw * float(textureSize(SHEET, 0).x) * s * PXA * 0.5 / vec2(length(X), length(Y));   // texels per pixel
-    vec4 c = textureLod(SHEET, PR[i].xy + PR[i].zw * vec2(uv.x, 1.0 - uv.y), max(log2(max(st.x, st.y)) + 0.4 * log2(clamp(length(n) / abs(dn), 1.0, 5.0)), 0.0)) * PC[i].w * PA;
+    vec4 c = textureLod(SHEET, PR[i].xy + PR[i].zw * vec2(uv.x, 1.0 - uv.y), max(log2(max(st.x, st.y)) + 0.4 * log2(clamp(length(n) / abs(dn), 1.0, 5.0)), 0.0)) * PC[i].w * PA * smoothstep(0.03, 0.10, abs(dn) / length(n));   // edge on, a sheet has nothing to show
     if (c.a <= 0.0) continue;
     vec3 at = PC[i].xyz + q; float lamp = abs(dot(normalize(n), normalize(at))) * 26.0 / dot(at, at);       // the disk's light on its face
     col += tr * pow(c.rgb / c.a, vec3(2.2)) * c.a * (vec3(0.5) + vec3(1.0, 0.66, 0.34) * lamp) * GLOW;

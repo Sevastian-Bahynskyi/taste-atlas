@@ -87,7 +87,8 @@ function frostMaps(seed, S = 256) {
     const vein = (1 - smooth(clamp((f2 - f1) / 0.008))) * (0.45 + 0.55 * smooth(clamp(fbm(n3, u * 5, v * 5, 6.6, 2) * 2 + 0.5))), grain = fbm(n3, u * 26, v * 26, 0.5, 3), cloud = fbm(n3, u * 4 + 7, v * 4, 2.1, 3);
     H[y * S + x] = vein * 0.4 + grain * 0.14 + cloud * 0.5;
     const rough = clamp(0.5 + cloud * 0.55 + vein * 0.35 + grain * 0.15, 0.12, 1);
-    const o = (y * S + x) * 4; R[o] = vein * 255; R[o + 1] = rough * 255; R[o + 2] = 255; R[o + 3] = 255;
+    const o = (y * S + x) * 4; R[o] = (1 - clamp((f2 - f1) / 0.034)) * 255; // distance to the crack, so the shader can draw it sharp at any size
+     R[o + 1] = rough * 255; R[o + 2] = 255; R[o + 3] = 255;
   }
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const h = (xx, yy) => H[((yy + S) % S) * S + ((xx + S) % S)];
@@ -185,10 +186,11 @@ function wordmark(portrait) {
 // exactly the flat page, and it stays on the ice when the camera leaves. Cracks open outwards from the hold point.
 const FROZEN = `
   vec2 nd = vStart.xy / ((uStand - vStart.z) * uTan);
-  float onFace = smoothstep(.0, .25, vStartN.z) * step(max(abs(nd.x), abs(nd.y)), 1.);
-  float crack = texture2D(roughnessMap, vRoughnessMapUv).r;
+  float rim = max(abs(nd.x), abs(nd.y));
+  float onFace = smoothstep(.0, .25, vStartN.z) * mix(1., smoothstep(1.02, .74, rim), min(uAway * 5., 1.));
+  float line = texture2D(roughnessMap, vRoughnessMapUv).r, crack = smoothstep(.90, .985, line) + .28 * smoothstep(.55, 1., line);
   float away = length((nd - uHit) * vec2(uTan.x / uTan.y, 1.)), open = uCrack > 0. ? smoothstep(uCrack * 2.7, uCrack * 2.7 - .5, away) : 0.;
-  vec3 page = texture2D(uPage, (nd + normal.xy * .06 * open) * .5 + .5).rgb;
+  vec3 page = texture2D(uPage, clamp((nd + normal.xy * .06 * open) * .5 + .5, .002, .998)).rgb;
   float keep = onFace * mix(mix(1., .66, open), .30 * (.55 + .45 * smoothstep(.2, .9, normal.z)), uAway) * (1. - uThaw);
   gl_FragColor.rgb = mix(gl_FragColor.rgb, page, uFlat > .5 ? max(keep, 1. - open - uAway) : keep);
   gl_FragColor.rgb += vec3(.62,.84,1.) * crack * open * onFace * (1. - uAway) * .75;
@@ -230,7 +232,7 @@ const INTERIOR = `
   totalDiffuse += vec3(.32,.65,1.) * (glint + .06 * material.roughness) * (1. - uThaw);
   float reveal = mix(.14, .91, uThaw) * front;
   totalDiffuse = mix(totalDiffuse, art * mask * 1.2, reveal);
-  float vein = texture2D(roughnessMap, vRoughnessMapUv).r;
+  float vein = smoothstep(.77, .97, texture2D(roughnessMap, vRoughnessMapUv).r);
   float sweep = 1. - smoothstep(.0, .35, abs(posInIce.y + .26 * posInIce.x - (uThaw * 2.6 - 1.3)));
   totalDiffuse += vec3(.44,.8,1.) * (sweep * (.08 + vein * 3.) + .065 * vein);
 `;

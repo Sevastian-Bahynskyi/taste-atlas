@@ -14,9 +14,10 @@ import { goTo } from "../lib/chrome.js";
 import { createCosmos } from "../lib/cosmos/render.js";
 import { layout, toWorld, crest } from "../lib/cosmos/world.js";
 import { pose, facing, SCORE, LENGTH, BH } from "../lib/cosmos/path.js";
-import { shotAt, spin } from "../lib/cosmos/shot.js";
+import { shotAt, spin, STILLS, STILL_T } from "../lib/cosmos/shot.js";
 import { drawPieces, SHEET } from "../lib/cosmos/pieces.js";
 import { drawGrey } from "../lib/cosmos/grey.js";
+import { drawMast, TALL } from "../lib/cosmos/mast.js";
 import { placeLabels } from "../lib/cosmos/labels.js";
 import { findMarkup, mountFind } from "../lib/cosmos/find.js";
 import { briefMarkup, mountBrief } from "../lib/cosmos/brief.js";
@@ -36,16 +37,6 @@ const CH = [
   { name: "Escape", from: 6.2, to: 99, go: LENGTH },
 ];
 const chapterAt = (s) => { let k = 0; CH.forEach((c, i) => { if (s >= c.from - 0.1) k = i; }); return k; };
-
-/** The masthead word as the ice finale letters it: stretched to fill its box. */
-function mastCanvas(word) {
-  const c = document.createElement("canvas"); c.width = 2048; c.height = 512;
-  const x = c.getContext("2d"); x.font = '870 320px "Anybody", sans-serif'; x.fillStyle = "#fff";
-  const m = x.measureText(word);
-  x.translate(4, 500); x.scale(2040 / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight), 488 / m.actualBoundingBoxAscent);
-  x.fillText(word, m.actualBoundingBoxLeft, 0);
-  return c;
-}
 
 export default {
   id: "universe",
@@ -105,6 +96,12 @@ export default {
       l.onload = () => Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(`${w} 20px Inter`))).then(() => { if (art) art.sheet = sheetArt(); paintGrey(); }).catch(() => {});
       document.head.append(l);
     }
+    let mastTall = null;
+    function setMast() {
+      if (!art) return;
+      mastTall = view.w / H < TALL;
+      for (const [k, w, gap] of [["universe", "THE UNIVERSE", 0.06], ["average", "THE AVERAGE", 0.52]]) { const c = document.createElement("canvas"); c.width = 2048; c.height = mastTall ? 2048 : 512; drawMast(c.getContext("2d"), c.width, c.height, w, mastTall, gap); art.words[k] = { tex: upload(c, { mipmap: true }) }; }
+    }
     const sheetArt = () => { const c = document.createElement("canvas"), k = phone() ? 0.5 : 1; c.width = c.height = SHEET * k; const x = c.getContext("2d"); x.scale(k, k); drawPieces(x); return { tex: upload(c, { mipmap: true, premultiply: true }) }; };
     const paintGrey = () => drawGrey(greyCv, pin.offsetWidth || view.w, H, Math.min(2, devicePixelRatio || 1));
     // Called on every frame the section is near until everything is there; the galaxy's map is painted a strip at a time.
@@ -112,31 +109,39 @@ export default {
       if (!cosmos) {
         cosmos = createCosmos(gl, world, phone() ? { map: 1024, ring: [512, 256], sky: 6000, field: 11000, layers: 5 } : { map: 2048, ring: [1024, 512], sky: 14000, field: 26000, layers: 7 });
         art = { words: { universe: null, average: null }, sheet: sheetArt() };
-        document.fonts.ready.then(() => { for (const [k, w] of [["universe", "THE UNIVERSE"], ["average", "THE AVERAGE"]]) art.words[k] = { tex: upload(mastCanvas(w), { mipmap: true }) }; });
+        document.fonts.ready.then(setMast);
         loadInter();
       }
       return cosmos.ready || cosmos.prepare();
     }
     let shot = null;
-    const sh = tile(sky, "cosmos", {
+    let sh = null;
+    sh = tile(sky, "cosmos", {
+      ...(reduced ? { fps: 0.1 } : {}),     // stills: draw when something changes, not sixty times a second
       draw(gl, o) {
-        if (!prepare(gl) || !shot || !art.words.universe) return false;
+        if (!prepare(gl) || !shot || !art.words.universe) { sh?.touch(); return false; }
         const w = Math.max(2, Math.round(o.w * quality)), h = Math.max(2, Math.round(o.h * quality));
         return cosmos.draw(shot(), w, h, { x: Math.round(o.x), y: Math.round(o.y), w: Math.round(o.w), h: Math.round(o.h), scissor: o.scissor });
       },
     });
     el.__sky = sh;                          // for checks
+    // Less motion, or no WebGL: the same journey as a row of stills, cut from one to the next. Without WebGL they are
+    // pictures of the same scene (public/universe), fetched only then.
+    const noGL = sky.classList.contains("no-gl"), stepped = reduced || noGL;
+    if (stepped) el.classList.add("uni-stepped");
+    if (noGL) { el.classList.add("uni-flatart"); sky.innerHTML = STILLS.slice(0, 5).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join(""); }
 
     /* ---------------------------------------------------------------- where the reader is */
     let S = 0, active = false, fadeTop = 1, fadeEnd = 0;
     new IntersectionObserver(([e]) => { active = e.isIntersecting; if (!active) { ice.reset(); hide(); } }).observe(el);
-    const yAt = (s) => el.getBoundingClientRect().top + lenis.scroll + s * H;
-    const go = (s, o = {}) => lenis.scrollTo(yAt(s), { duration: 1.6, ...o });
+    const nearestStill = (s) => STILLS.reduce((b, v, i) => (Math.abs(v - s) < Math.abs(STILLS[b] - s) ? i : b), 0);
+    const yAt = (s) => el.getBoundingClientRect().top + lenis.scroll + (stepped ? nearestStill(s) : s) * H;
+    const go = (s, o = {}) => lenis.scrollTo(yAt(s), stepped ? { immediate: true } : { duration: 1.6, ...o });
     railBtns.forEach((b, i) => b.addEventListener("click", () => go(CH[i].go, { duration: Math.min(5.5, 1.2 + Math.abs(CH[i].go - S) * 0.9) })));
     const ice = mountIce(button, {
       page: () => greyCv,
       // Holding on the grey page carries you out: slowly while it only cracks, then it gives.
-      push: (dt) => { const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0])); lenis.scrollTo(lenis.scroll + H * dt * mix(0.34, 0.85, smooth(0.3, 0.7, out)), { immediate: true, force: true }); },
+      push: (dt) => { if (stepped) { go(LENGTH); return; } const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0])); lenis.scrollTo(lenis.scroll + H * dt * mix(0.34, 0.85, smooth(0.3, 0.7, out)), { immediate: true, force: true }); },
     });
 
     const orbit = { yaw: 0, pitch: 0, vy: 0, vp: 0, drag: false, moved: 0 }, lean = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -221,7 +226,7 @@ export default {
         if (best) { e.preventDefault(); flyTo(best); }
       }
     });
-    const find = mountFind(el, stars, { live: () => active && starsOn, pick: (s) => { if (pairing()) brief.pick(s); else flyTo(s); } });
+    const find = mountFind(el, stars, { live: () => active && starsOn, pick: (s) => { if (noGL) open(s); else if (pairing()) brief.pick(s); else flyTo(s); } });
 
     /* ---- the brief's three stars, as strings you can pluck */
     let three = null;
@@ -247,9 +252,10 @@ export default {
     el.__arrive = arrive;
     let lastCam = null;
     function camera(s, rot, t) {
-      let c = pose(s, rot);
-      const wide = c.z * Math.max(1, Math.pow(1.45 / (view.w / H), 0.55));
+      const aspect = view.w / H; let c = pose(s, rot, aspect);
+      const wide = c.z, free = pose(s, rot);               // free: the same pose with the subject in the middle
       const loose = 1 - smooth(4.9, 5.2, s);              // near the hole the view is no longer yours
+      const tip = aspect < TALL ? Math.asin(clamp(dot(cross(free.f, c.f), c.r), -1, 1)) : 0;
       let tgt = c.tgt, o = sub(c.pos, tgt), z = wide;
       if (arrive.v > 0) o = scl(o, 1 + 6 * arrive.v);
       if (loose > 0) {
@@ -257,7 +263,8 @@ export default {
         o = turn(o, up, -yaw);
         const ax = norm(cross(o, up)), el0 = Math.asin(clamp(dot(o, up) / len(o), -1, 1)), lo = c.near ? -0.3 : 0.2, want = clamp(el0 + (orbit.pitch - lean.y * 0.05) * loose, Math.min(lo, el0), 1.35);
         o = turn(o, ax, want - el0);
-        c = { ...c, ...(c.near ? aimed(add(tgt, o), tgt, c.u) : facing(add(tgt, o), tgt)) };
+        const near = c.near; c = { ...c, ...(near ? aimed(add(tgt, o), tgt, free.u) : facing(add(tgt, o), tgt)) };
+        if (tip) { c.f = turn(c.f, c.r, tip); c.u = cross(c.r, c.f); }
       }
       c.z = z;
       if (focus.f !== 0 && focus.s) {
@@ -267,7 +274,7 @@ export default {
         const hop = Math.sin(clamp(f) * Math.PI) * 0.10 * len(sub(base.pos, near));
         const pos = add(mix3(base.pos, near, e), [0, hop, 0]), t0 = base.near ? base.tgt : base.tgt ?? add(base.pos, base.f);
         const g = facing(pos, mix3(t0, add(P, scl(norm(cross([0, 1, 0], out)), -side)), clamp(e * 1.25)));
-        c = { ...g, z: mix(base.z, 0.86 * (wide / pose(s, rot).z), e) + 0.10 * Math.sin(clamp(f) * Math.PI), near: false };
+        c = { ...g, z: mix(base.z, 0.86 * (wide / free.z), e) + 0.10 * Math.sin(clamp(f) * Math.PI), near: false };
       }
       return c;
     }
@@ -346,24 +353,25 @@ export default {
     /* ---------------------------------------------------------------- every frame */
     const t0 = performance.now(), fades = new Map();
     const fade = (node, v) => { const o = fades.get(node); if (o !== undefined && Math.abs(o - v) < 0.004 && !(v === 0 && o !== 0)) return; fades.set(node, v); node.style.opacity = v.toFixed(3); node.style.visibility = v < 0.01 ? "hidden" : "visible"; };
-    let ema = 16.7, seen = 0, chap = -1, boxes = [];
-    const measure = () => { H = pin.offsetHeight || view.h; paintGrey(); chap = -1; };
+    let ema = 16.7, seen = 0, chap = -1, boxes = [], lastF = 0;
+    const measure = () => { H = pin.offsetHeight || view.h; paintGrey(); chap = -1; if (art && mastTall !== null && mastTall !== view.w / H < TALL) setMast(); };
     addEventListener("resize", measure);
     function frame(now, dt) {
       if (!active) return;
       const top = el.getBoundingClientRect().top;
-      S = clamp(-top / H, 0, LENGTH); fadeTop = clamp((2.2 * top) / H); fadeEnd = 0;
-      const t = (now - t0) / 1000, rot = spin(t), awake = S < SCORE.grey[0] + 0.02;
+      const was = S; S = stepped ? STILLS[clamp(Math.round(-top / H), 0, STILLS.length - 1)] : clamp(-top / H, 0, LENGTH); fadeTop = clamp((2.2 * top) / H); fadeEnd = 0;
+      const t = stepped ? STILL_T : (now - t0) / 1000 + 6, rot = spin(t), awake = S < SCORE.grey[0] + 0.02;
       if (awake) {
         // Keep the frame rate: a slow GPU gets fewer pixels, a step at a time.
         ema += (Math.min(dt, 100) - ema) * 0.05;
-        if (++seen > 70 && ema > 21 && quality > 0.5) { quality = Math.max(0.5, quality - 0.12); seen = 0; ema = 16.7; }
+        if (!stepped && ++seen > 70 && ema > 21 && quality > 0.5) { quality = Math.max(0.5, quality - 0.12); seen = 0; ema = 16.7; }
         if (!orbit.drag) { const k = Math.pow(0.92, dt / 16.7); orbit.yaw += orbit.vy; orbit.pitch = clamp(orbit.pitch + orbit.vp, -0.5, 0.6); orbit.vy *= k; orbit.vp *= k; if (S > 3.5) { orbit.yaw *= k; orbit.pitch *= k; } }
         const lk = 1 - Math.exp(-dt / 220); lean.x += (lean.tx - lean.x) * lk; lean.y += (lean.ty - lean.y) * lk;
         if (focus.s && Math.abs(S - focus.at) > 0.12 && !focus.tw?.isActive()) release();
         const cam = (lastCam = camera(S, rot, t));
-        shot = () => ({ ...shotAt(S, t, view.w / H, art, { cam }), fade: [fadeTop, fadeEnd], starGain: 1, dim: clamp(focus.f) });
-        starsOn = S > 0.1 && S < 3.45;
+        shot = () => ({ ...shotAt(S, t, view.w / H, art, { cam }), fade: [fadeTop, fadeEnd], expo: 1 - 0.3 * clamp(focus.f) });
+        if (stepped && (S !== was || focus.tw?.isActive() || focus.f !== lastF || orbit.drag || Math.abs(orbit.vy) > 1e-4)) { lastF = focus.f; sh.touch(); }
+        starsOn = !noGL && S > 0.02 && S < 3.45;
         for (const s of stars) { const P = project(toWorld(s.x, s.z, s.y, rot), cam); s.on = !!P && P[0] > 4 && P[0] < view.w - 4 && P[1] > 4 && P[1] < H - 4; if (P) { s.sx = P[0]; s.sy = P[1]; s.sz = P[2]; } }
         stringsOn = smooth(2.32, 2.5, S) * (1 - smooth(3.3, 3.45, S)) * (1 - clamp(focus.f));
         const ci = chapterAt(S);
@@ -373,8 +381,9 @@ export default {
           const p = pin.getBoundingClientRect(), box = (n, m) => { const r = n.getBoundingClientRect(); return { l: r.left - p.left - m, t: r.top - p.top - m, r: r.right - p.left + m, b: r.bottom - p.top + m }; };
           boxes = [...(copies[ci] ? [...copies[ci].children].map((n) => box(n, 14)) : []), box(rail, 10), box(find.box, 10), { l: 0, t: 0, r: view.w, b: 76 }];
         }
-        fade(find.box, smooth(0.05, 0.15, S + 0.15) * (1 - smooth(3.3, 3.45, S)));
-        drawLabels(cam, rot, boxes); drawStrings(dt, cam, rot);
+        fade(find.box, 1 * (1 - smooth(3.3, 3.45, S)));
+        if (!noGL) { drawLabels(cam, rot, boxes); drawStrings(stepped ? 1e4 : dt, cam, rot); }
+        else [...sky.children].forEach((n, i) => n.classList.toggle("on", STILLS[i] === S));
         if (hot && hot.on) {
           if (phone()) card.style.transform = `translate3d(16px,${(H - cardH - 88).toFixed(0)}px,0)`;
           else { const left = hot.sx < view.w * 0.62, y = clamp(hot.sy + (focus.s ? -cardH / 2 : 24), 88, H - cardH - 24); card.style.transform = `translate3d(${(left ? hot.sx + (focus.s ? 64 : 30) : hot.sx - 30 - cardW).toFixed(0)}px,${y.toFixed(0)}px,0)`; }
@@ -386,8 +395,8 @@ export default {
       const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0]));
       sh.pause(!awake); flight.inert = S > 5.9; fade(flight, S < 6.15 ? 1 : 0);
       ice.enter(out, S > 6.2);
-      fade(end, smooth(7.45, 7.6, S)); fade(rail, S > 6.05 && S < 7.3 ? 0 : 1);
-      if (S > 5.9 && chap !== 4) { chap = 4; railBtns.forEach((b, i) => b.classList.toggle("on", i === 4)); }
+      fade(end, smooth(7.45, 7.6, S)); fade(rail, 1 - smooth(5.0, 5.3, S));
+      if (S > 5.9) chap = -1;
     }
     onFrame(frame);
     // Everything heavy is made ahead, in idle time, so arriving never waits.

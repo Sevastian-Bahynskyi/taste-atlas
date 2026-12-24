@@ -87,8 +87,21 @@ const over = curve([
   [4.05, ...first.pos, ...gaze, 0.86, 0],
 ]);
 
+/* A tall screen sees far more up and down than across, so it gets a wider lens, and aims lower where the words sit. */
+const tallLens = (aspect) => Math.max(1, Math.pow(1.45 / aspect, 0.55));
+
 /** Where the camera stands at scroll s with the galaxy turned by rot: { pos, f, r, u, z, tgt, near } (near: at the hole). */
-export function pose(s, rot = 0) {
+export function pose(s, rot = 0, aspect = 1.6) {
+  const c = place(s, rot);
+  c.z *= tallLens(aspect);
+  if (aspect < 0.9) {
+    // Raise the picture on the screen: the object keeps the upper part, words and hands the lower.
+    const lift = 0.10 * smooth(-0.2, 0, s) * (1 - smooth(5.1, 5.5, s)) * c.z, f = norm(sub(c.f, scl(c.u, lift)));
+    c.f = f; c.u = cross(c.r, f);
+  }
+  return c;
+}
+function place(s, rot) {
   if (s >= 4.05) { const h = atHole(Math.min(s, 6.15)); return { ...h, z: 0.86, tgt: BH, near: true }; }
   const v = over(s), co = v[7], a = rot * co, c = Math.cos(a), n = Math.sin(a), spin = (p) => [p[0] * c - p[2] * n, p[1], p[0] * n + p[2] * c];
   return { ...facing(spin(v.slice(0, 3)), spin(v.slice(3, 6))), z: v[6], near: false };
