@@ -11,6 +11,12 @@ export const SECTIONS = [
   ["thinks", "How it thinks"], ["works", "Works with"], ["universe", "The universe"],
 ];
 
+// what people type when they mean a section
+const WORDS = {
+  average: "slop generic AI look blob galaxy", elements: "components barrel", ways: "gallery carousel portfolio", shaders: "webgl glsl lens effects ribbon",
+  styles: "wear it posters look", gradients: "grain mesh light colour", thinks: "options pick flow", works: "skills references sources", universe: "stars galaxy black hole ice shard",
+};
+
 const FAMILY_NAMES = {
   "historical-movement": "Historical movements", "digital-era": "Digital era", "material-surface": "Material and surface",
   "tech-ui": "Tech UI", typographic: "Typographic", illustrative: "Illustrative", "graphic-print": "Graphic print",
@@ -470,6 +476,10 @@ function initSearch(atlas) {
     e.ways.forEach((w, wi) => index.push({ kind: "element", index: ei, way: wi, name: w.name, sub: e.title, desc: w.desc ?? "", star: !!w.star, rank: 0 }));
   });
   atlas.styles.forEach((s, si) => index.push({ kind: "style", index: si, name: s.name, sub: `Style · ${fams[s.family]}`, desc: s.words ?? "", star: false, rank: 0.5 }));
+  const st = atlas.stats;
+  for (const [id, name, desc] of [["top", "What is in it", `${st.steps} steps from brief to site, web kit, page types, SVG drawings, 3D scenes, Expo app parts, builds`], ["install", "Install", "skill Claude Code Codex command setup"], ...SECTIONS.map(([id, name]) => [id, name, WORDS[id] ?? ""])]) {
+    index.push({ kind: "page", index: null, id, name, sub: "On this page", desc, star: false, rank: 0.8 });
+  }
   for (const it of index) it.hay = (it.name + " " + it.sub + " " + (it.desc || "")).toLowerCase();
 
   const box = h("div", "chrome-search");
@@ -519,7 +529,7 @@ function initSearch(atlas) {
     active = Math.min(active, Math.max(0, results.length - 1));
     list.innerHTML = results.length ? results.map((r, i) => `
       <li role="option" id="chrome-r${i}" class="chrome-result${i === active ? " is-active" : ""}" aria-selected="${i === active}" data-i="${i}">
-        <span class="chrome-result-k">${r.kind === "style" ? "Style" : r.way != null ? "Way" : "Element"}</span>
+        <span class="chrome-result-k">${r.kind === "page" ? "Section" : r.kind === "style" ? "Style" : r.way != null ? "Way" : "Element"}</span>
         <span class="chrome-result-n">${mark(r.name, input.value)}${r.star ? '<span class="chrome-star" title="Starred">★</span>' : ""}</span>
         <span class="chrome-result-s">${esc(r.sub)}</span>
       </li>`).join("") : `<li class="chrome-empty">Nothing named that. Try a feeling: “quiet”, “glass”, “drag”.</li>`;
@@ -538,7 +548,7 @@ function initSearch(atlas) {
     box.hidden = true; lenis.start();
     prevFocus?.focus?.({ preventScroll: true });
   }
-  function pick(r) { if (!r) return; close(); goTo(r.kind, r.index, r.way != null ? { way: r.way } : {}); }
+  function pick(r) { if (!r) return; close(); if (r.kind === "page") { scrollToTarget(r.id); return; } goTo(r.kind, r.index, r.way != null ? { way: r.way } : {}); }
   chrome.openSearch = open;
 
   input.addEventListener("input", () => { active = 0; render(); });

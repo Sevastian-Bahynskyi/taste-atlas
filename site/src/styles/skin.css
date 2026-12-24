@@ -71,7 +71,7 @@ html.skin-on .chrome-logo { font-weight: var(--display-wght, 700); font-size: 22
 html.skin-logo-base body .chrome-nav .chrome-logo { font: 800 26px/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
 
 /* ---------- Blotch: the drips hang below the letters; the display lines' reveal mask gives them room to end */
-html.skin-is-blotch #app [class*='-h-line'] { padding-bottom: .34em; margin-bottom: -.31em; }
+html.skin-is-blotch #app :is([class*='-h-line'], .open-l) { padding-bottom: .34em; margin-bottom: -.31em; }
 
 /* ---------- Skeuomorphism: real materials on the controls. Buttons are a stitched leather tab and a raised
    aluminium key that both press in. */
@@ -93,5 +93,5 @@ html.skin-is-skeuomorphism .btn:active { box-shadow: inset 0 2px 4px rgb(0 0 0 /
 html.skin-is-skeuomorphism .btn:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
 
 /* a wider face needs the whole line: ledes that sit beside a display line drop below it */
-html.skin-on :is(.elements-lede, .styles-lede) { position: static; margin-top: var(--s5); }
+html.skin-on :is(.styles-lede) { position: static; margin-top: var(--s5); }
 html.skin-on .styles-tape { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 25%, transparent); }

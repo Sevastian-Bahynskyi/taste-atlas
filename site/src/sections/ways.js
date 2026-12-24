@@ -8,7 +8,7 @@
 // still moment) and torn down when it is two away. Nothing exists while the section is far from the screen.
 // Near a boundary the scroll settles softly onto a gallery. Reduced motion: no scrubbed motion, plain cuts.
 import "./ways.css";
-import { gsap, onFrame, reduced, lenis, view } from "../lib/motion.js";
+import { gsap, onFrame, reduced, lenis, view, opening } from "../lib/motion.js";
 import { FAMS, WAYS, mountWay } from "../lib/align/ways.js";
 import { LAYOUTS } from "../lib/align/presets.js";
 import { createAlignStage } from "../lib/align/engine.js";
@@ -28,12 +28,15 @@ export default {
   id: "ways",
   mount(el) {
     el.innerHTML = `
-      <header class="ways-head wrapx">
-        <h2 class="ways-h" aria-label="Every way to show work.">
-          <span class="ways-h-line" aria-hidden="true"><span class="ways-h-in">Every way</span></span>
-          <span class="ways-h-line ways-h-line--r" aria-hidden="true"><span class="ways-h-in"><em>to show</em> work.</span></span>
+      <header class="open wrapx">
+        <h2 class="open-h" aria-label="Every way to show work.">
+          <span class="open-l" aria-hidden="true"><span>Every way</span></span>
+          <span class="open-l open-r" aria-hidden="true"><span><em>to show</em> work.</span></span>
         </h2>
-        <p class="ways-lede">A grid is the default. These are the rest: rings, globes, walls, streams, steps and lenses, every gallery the atlas keeps. Keep scrolling: each one moves with you, then hands over to the next.</p>
+        <div class="open-foot">
+          <p class="open-lede">Ask an agent for a gallery and you get a grid. Here are ${N} other answers: rings, globes, walls, streams, steps and lenses.</p>
+          <p class="hint"><span><b>Scroll</b> to turn each one</span></p>
+        </div>
       </header>
       <div class="ways-track">
         <div class="ways-stage" role="region" aria-roledescription="gallery" aria-label="Galleries, one at a time">
@@ -50,7 +53,7 @@ export default {
     const numB = el.querySelector(".ways-num b"), nameEl = el.querySelector(".ways-name"), lineEl = el.querySelector(".ways-line");
     const famBtns = [...el.querySelectorAll(".ways-fam")];
 
-    if (!reduced) gsap.from(el.querySelectorAll(".ways-h-in"), { yPercent: 105, duration: 1, ease: "out", stagger: 0.08, scrollTrigger: { trigger: el.querySelector(".ways-h"), start: "top 82%", once: true } });
+    opening(el.querySelector(".open"));
 
     // ---- geometry: each gallery owns `seg` px of the track; the stage is pinned for N * seg
     let seg = 600, top0 = 0, vh = innerHeight;

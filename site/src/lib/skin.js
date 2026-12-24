@@ -126,7 +126,7 @@ function settle() {
 
 /* Display lines sized for Anybody at wdth 60-100 can overflow in a wide face (Michroma, Rubik Mono).
    Shrink only what overflows, and give it back when the skin comes off. */
-const FIT_SEL = "#app h1, #app h2, #app [class*='-h-line'], #app .kick"; // *= so the right-hand '-h-line--r' lines count too
+const FIT_SEL = "#app h1, #app h2, #app [class*='-h-line'], #app .open-l, #app .kick"; // *= so the right-hand '-h-line--r' lines count too
 function fitGuard() {
   for (const el of document.querySelectorAll("[data-skin-fit]")) { el.style.fontSize = el.dataset.skinFit; delete el.dataset.skinFit; }
   if (!current) return;

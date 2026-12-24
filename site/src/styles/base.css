@@ -78,7 +78,8 @@ button { font: inherit; color: inherit; }
 .open-h em { font-style: normal; color: transparent; -webkit-text-stroke: max(1.5px, .012em) var(--b); }
 .open-foot { display: flex; justify-content: space-between; align-items: end; gap: var(--s6) var(--s8); margin-top: var(--s6); }
 .open-lede { margin: 0; max-width: var(--measure); font: 400 var(--fs-lede)/1.5 var(--mono); color: var(--b2); text-wrap: pretty; }
-@media (max-width: 760px) { .open-foot { flex-direction: column; align-items: start; } .open-r { text-align: left; } }
+@media (max-width: 760px) { :root { --fs-open: 11.4vw; } /* thirteen wide capitals fit a phone */
+  .open-foot { flex-direction: column; align-items: start; } .open-r { text-align: left; } }
 .pop { color: var(--pop); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 section[data-section] { position: relative; }
