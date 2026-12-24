@@ -1,0 +1,43 @@
+/* The fitting room: two full pages on top of each other, the upper one cut at the seam. */
+.styles-fit { margin-top: var(--s7); }
+.fit-stage { --at: 56%; position: relative; height: clamp(440px, 74svh, 860px); border-radius: var(--radius); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; container-type: size; }
+.fit-half { position: absolute; inset: 0; }
+.fit-a { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.fit-seam { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--at); width: 44px; margin-left: -22px; outline: none; display: grid; place-items: center; }
+.fit-seam::before { content: ""; position: absolute; inset: 0 21px; background: #0b0b0c; }
+.fit-seam i { position: relative; width: 44px; height: 44px; border-radius: 50%; background: #c8ff2e; box-shadow: 0 0 0 2px #0b0b0c; }
+.fit-seam i::before, .fit-seam i::after { content: ""; position: absolute; top: 16px; border: 6px solid transparent; }
+.fit-seam i::before { left: 5px; border-right-color: #0b0b0c; } .fit-seam i::after { right: 5px; border-left-color: #0b0b0c; }
+.fit-seam:focus-visible i { box-shadow: 0 0 0 2px #0b0b0c, 0 0 0 5px #c8ff2e; }
+
+.fit-page { position: absolute; inset: 0; isolation: isolate; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 5cqw; padding: 4.5cqh 4cqw 5cqh; background: var(--pk); color: var(--pb); font-family: var(--pm); }
+.fit-bg { position: absolute; inset: 0; z-index: -1; background: var(--ptex), var(--pk); }
+.fit-nav { grid-column: 1 / -1; display: flex; gap: 2.4cqw; font-size: 15px; }
+.fit-nav b { margin-right: auto; font-family: var(--pf); font-weight: var(--pw); text-transform: var(--pt); font-size: 18px; }
+.fit-main { align-self: center; }
+.fit-h { margin: 0; max-width: 15ch; font-family: var(--pf); font-weight: var(--pw); text-transform: var(--pt); text-shadow: var(--psh); font-size: min(5.6cqw, 11cqh); line-height: 1; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+.fit-p { margin: 3cqh 0 4cqh; max-width: 44ch; font-size: clamp(15px, 1.3cqw, 19px); line-height: 1.5; color: var(--pb2); }
+.fit-btn { display: inline-grid; place-items: center; min-height: 52px; padding: 0 26px; border-radius: min(var(--pr), 999px); background: var(--pp); color: var(--pon); font-size: 16px; font-weight: 600; }
+.fit-pic { position: relative; margin-block: 3cqh; overflow: hidden; border-radius: var(--pr); background: var(--pk2); }
+.fit-pic .styles-fig { inset: 0; z-index: 0; }
+.styles-is-plain .fit-pic { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.fit-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw; margin: 0; font-size: 16px; }
+.fit-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--pb) 30%, transparent); }
+.fit-list dd { margin: 0; font-family: var(--pf); font-weight: var(--pw); font-size: 22px; }
+
+.fit-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s5); align-items: center; margin-top: var(--s5); }
+.fit-acts { display: flex; gap: var(--s3); }
+.fit-name { margin: 0; display: grid; gap: 6px; min-height: 58px; align-content: start; }
+.fit-name small { font: 400 var(--fs-label)/1.2 var(--mono); color: var(--b2); }
+.fit-name b { font: var(--pw) clamp(20px, 2vw, 32px)/1.1 var(--pf); text-transform: var(--pt); color: var(--b); text-wrap: balance; }
+.fit-name-b { text-align: right; justify-items: end; }
+@media (max-width: 760px) {
+  .styles-fit { padding-inline: 0; }
+  .fit-stage { height: 66svh; border-radius: 0; }
+  .fit-page { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); padding: 24px 20px; }
+  .fit-nav span { display: none; }
+  .fit-main { margin-top: 24px; } .fit-h { font-size: min(11cqw, 9cqh); max-width: none; } .fit-p { margin: 14px 0 18px; }
+  .fit-pic { margin-block: 20px; } .fit-pic .styles-fig { inset: 0 0 auto; height: 200%; }
+  .fit-list { grid-template-columns: 1fr 1fr; } .fit-list div:last-child { display: none; } .fit-list dt { font-size: 14px; }
+  .fit-bar { grid-template-columns: 1fr 1fr; padding-inline: var(--gutter); } .fit-acts { grid-row: 2; grid-column: 1 / -1; } .fit-acts .btn { flex: 1; justify-content: center; }
+}
