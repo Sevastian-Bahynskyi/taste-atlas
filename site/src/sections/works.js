@@ -110,7 +110,7 @@ export default {
       const covered = at < 4; if (covered !== asleep || force) { asleep = covered; if (covered) lake?.pause(); else lake?.seek(h / 24); }
       const b = DAY.findLastIndex((d) => h >= d[0]);
       if (b !== beat || force) { beat = b; hourEl.textContent = DAY[b][1]; lineEl.textContent = DAY[b][2]; page.dataset.sky = h > 7.6 && h < 18.6 ? "day" : "low"; }
-      night.style.opacity = clamp((run - 0.94) / 0.06).toFixed(3);
+      night.style.opacity = clamp((run - 0.9) / 0.1).toFixed(3); // the button and the words go with the lake
     }
     onFrame(() => { if (on) paint(); });
     stepsEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) lenis.scrollTo(top + (+b.dataset.i * STEP + STEP * 0.4) * view.h, { duration: reduced ? 0 : 0.7, immediate: reduced }); });

@@ -99,7 +99,8 @@
 [data-fixed="1"] .mark-0 path, [data-fixed="2"] :is(.mark-0, .mark-1) path, [data-fixed="3"] .mark path { opacity: 0; }
 [data-fixed="1"] .mark-0 b, [data-fixed="2"] :is(.mark-0, .mark-1) b, [data-fixed="3"] .mark b { display: none; }
 [data-fixed="1"] .mark-0 span, [data-fixed="2"] :is(.mark-0, .mark-1) span, [data-fixed="3"] .mark span { display: inline; }
-.job-night { position: absolute; inset: 0; background: var(--k); opacity: 0; pointer-events: none; }
+/* the last of the night: the lake sinks into the black the next section starts with, the moon and stars go last */
+.job-night { position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--k) 20%, transparent), var(--k) 82%); opacity: 0; pointer-events: none; }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .job-frame { width: 62vw; height: 62svh; left: 19vw; right: auto; top: 76px; translate: none; }
