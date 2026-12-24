@@ -131,3 +131,4 @@
   .job-steps { top: 56%; } .job-more p { font-size: 13px; }
   .ui-hour, .ui-line { font-size: 38px; } .ui-hour { margin-top: 0 !important; } .job-ui { padding-top: 70px; } .ui-times { font-size: 15px; } .ui-ask { min-height: 48px; }
 }
+@media (max-width: 600px) { #works .open-l { white-space: normal; } }

@@ -5,7 +5,7 @@
 
 .thinks-ask-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
 .thinks-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.thinks-chip { flex: none; min-height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b2); font: 500 13px var(--mono); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .15s var(--e); }
+.thinks-chip { flex: none; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b2); font: 500 13px var(--mono); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .15s var(--e); }
 .thinks-chip:hover { color: var(--b); border-color: color-mix(in srgb, var(--b) 40%, transparent); }
 .thinks-chip:active { transform: scale(.97); }
 .thinks-chip[aria-pressed="true"] { background: var(--b); color: var(--k); border-color: var(--b); }
@@ -469,7 +469,7 @@
 .thinks-l-pr-col small { font: 400 13px/1.4 var(--mono); color: var(--dim); }
 .thinks-l-pr-col small b { color: var(--pop); font-weight: 500; }
 .thinks-l-pr-area { position: relative; height: 136px; }
-.thinks-l-pr-btn { position: relative; z-index: 2; min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--k3); color: var(--b); font: 500 14px var(--mono); cursor: pointer; transition: transform .14s var(--e); }
+.thinks-l-pr-btn { position: relative; z-index: 2; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--k3); color: var(--b); font: 500 14px var(--mono); cursor: pointer; transition: transform .14s var(--e); }
 .thinks-l-pr-btn:active { transform: scale(.97); }
 .thinks-l-pr-card { position: absolute; left: 0; right: 0; top: 46px; height: 68px; border-radius: 12px; background: var(--b); color: var(--k); display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 16px var(--display); font-variation-settings: "wdth" 80; text-transform: uppercase; transform-origin: 50% 0; }
 .thinks-l-pr-card svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

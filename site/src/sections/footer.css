@@ -86,7 +86,8 @@
 @media (max-width: 600px) {
   .footer-col-el ol { columns: 1; }
   .footer-act { padding: var(--s4) var(--s4) var(--s5); margin-top: var(--s6); }
-  .footer-tabs { gap: var(--s4); } .footer-tab { font-size: 17px; }
+  .footer-tabs { gap: var(--s4); } .footer-tab { font-size: min(17px, 4.3vw); white-space: nowrap; }
+  .footer-row { padding: 11px 0; } .footer-gh { min-height: 44px; display: inline-flex; align-items: center; }
   .footer-copy { min-width: 6.4em; min-height: 48px; padding: 0 16px; }
 }
 

@@ -75,3 +75,5 @@
   .drawn-keys button { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .drawn-track { height: auto; } .drawn-stage { position: relative; } }
+@media (max-width: 760px) { .drawn-code { white-space: nowrap; min-height: 44px; line-height: 44px; } }
+@media (max-width: 380px) { .drawn-fact { font-size: 0; } .drawn-fact b { font-size: var(--fs-note); } }

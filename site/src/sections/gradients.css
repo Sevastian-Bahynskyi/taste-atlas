@@ -104,3 +104,4 @@
   .gr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-panel { animation: none; } }
+@media (max-width: 380px) { #gradients .open-h { font-size: 14vw; } }

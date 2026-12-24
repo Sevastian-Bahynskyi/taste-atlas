@@ -79,3 +79,4 @@
 .is-text .lenses-list { columns: 3 300px; column-gap: var(--s7); margin: 0; padding: 0 var(--gutter) var(--sec-bottom); list-style: none; }
 .is-text .lenses-list p { margin: 0 0 var(--s4); break-inside: avoid; font: 400 14px/1.45 var(--mono); color: var(--b2); }
 .is-text .lenses-list b { display: block; font: 800 22px/1.1 var(--display); text-transform: uppercase; color: var(--b); }
+@media (max-width: 380px) { .lenses-hub .hint { font-size: 12px; gap: var(--s3); } .lenses-hub .hint b { font-size: 12px; padding: 0 6px; } .lenses-title { font-size: 38px; } }
