@@ -31,7 +31,8 @@ export function mount(el, opts = {}) {
   const { place = "Aarhus", palette = "dusk", onDay, readout = true } = opts, pal = { ...PALETTES[palette] ?? PALETTES.dusk, ...opts.colors };
   let lat = opts.latitude ?? 56.2, name = place, day = opts.day ?? 171, tween = 0;
   el.style.background = pal.ground;
-  const svg = root(el, { view: [0, 0, 1000, 1000], title: `A year of daylight in ${name}`, desc: "365 threads, one per day, coloured by the height of the sun from midnight to midnight." });
+  const u = Math.max(1, 12 / ((Math.min(el.clientWidth, el.clientHeight) / 1000) * 17) || 1), m = Math.min(26, (u - 1) * 26); // keeps the small type at 12 px or more on a phone
+  const svg = root(el, { view: [-m, -m, 1000 + 2 * m, 1000 + 2 * m], title: `A year of daylight in ${name}`, desc: "365 threads, one per day, coloured by the height of the sun from midnight to midnight." });
   const C = 500, R0 = 232, R1 = 430, tone = ramp(pal.stops);
   // A thread runs outward: 00:00 at the inner edge, 24:00 at the outer. Twelve stops are enough for a clean edge.
   const HOURS = Array.from({ length: 25 }, (_, i) => i);
@@ -43,15 +44,15 @@ export function mount(el, opts = {}) {
     rows.push({ i, a, x, y, stops: [...g.node.children], line: s("line", { stroke: g.url, x1: f(C + x * R0), y1: f(C + y * R0) }, ring) });
   }
   // months: a hairline at each first, the name on the ring's own curve
-  const marks = s("g", { fill: pal.quiet, "font-size": 15, "letter-spacing": ".04em" }, svg);
+  const marks = s("g", { fill: pal.quiet, "font-size": f(17 * u), "letter-spacing": ".02em" }, svg);
   STARTS.forEach((d, i) => {
     const mid = ((d + 15) / N) * TAU - Math.PI / 2, a = (d / N) * TAU - Math.PI / 2;
     s("line", { x1: f(C + Math.cos(a) * (R1 + 8)), y1: f(C + Math.sin(a) * (R1 + 8)), x2: f(C + Math.cos(a) * (R1 + 18)), y2: f(C + Math.sin(a) * (R1 + 18)), stroke: pal.quiet, "stroke-width": 1 }, marks);
-    s("text", { x: f(C + Math.cos(mid) * (R1 + 30)), y: f(C + Math.sin(mid) * (R1 + 30) + 5), "text-anchor": "middle", text: MONTHS[i] }, marks);
+    s("text", { x: f(C + Math.cos(mid) * (R1 + 24 + 8 * u)), y: f(C + Math.sin(mid) * (R1 + 24 + 8 * u) + 5), "text-anchor": "middle", text: MONTHS[i] }, marks);
   });
   const hand = s("g", {}, svg), under = s("line", { stroke: pal.ground, "stroke-width": 7 }, hand), over = s("line", { stroke: pal.ink, "stroke-width": 1.8 }, hand); // an own-colour gap keeps it visible on any thread
   const label = s("g", { fill: pal.ink, "text-anchor": "middle" }, svg);
-  const t1 = s("text", { x: C, y: 446, "font-size": 20, fill: pal.quiet }, label), t2 = s("text", { x: C, y: 528, "font-size": 76, "font-weight": 500, "letter-spacing": "-.035em", style: "font-variant-numeric:tabular-nums" }, label), t3 = s("text", { x: C, y: 570, "font-size": 20, fill: pal.quiet, style: "font-variant-numeric:tabular-nums" }, label);
+  const t1 = s("text", { x: C, y: f(446 - (u - 1) * 14), "font-size": f(20 * Math.min(u, 1.5)), fill: pal.quiet }, label), t2 = s("text", { x: C, y: 528, "font-size": 76, "font-weight": 500, "letter-spacing": "-.035em", style: "font-variant-numeric:tabular-nums" }, label), t3 = s("text", { x: C, y: f(570 + (u - 1) * 12), "font-size": f(20 * Math.min(u, 1.5)), fill: pal.quiet, style: "font-variant-numeric:tabular-nums" }, label);
   if (!readout) label.style.display = "none";
 
   const colour = () => { for (const r of rows) r.stops.forEach((st, h) => st.setAttribute("stop-color", tone(altitude(r.i, lat, h)))); };
@@ -79,7 +80,7 @@ export function mount(el, opts = {}) {
   el.addEventListener("pointermove", move); el.addEventListener("pointerdown", move); el.addEventListener("keydown", keys);
   if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
   return {
-    ...d, svg, day: pick, info: () => info(day),
+    ...d, get progress() { return d.progress; }, svg, day: pick, info: () => info(day),
     latitude(to, label = name) {
       cancelAnimationFrame(tween); name = label; svg.querySelector("title").textContent = `A year of daylight in ${name}`;
       const from = lat, t0 = performance.now(), dur = d.reduced ? 0 : 1200;

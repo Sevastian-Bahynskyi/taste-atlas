@@ -50,15 +50,16 @@ export function material(defs, kind, { color = "#a3221f", depth, seed = 3 } = {}
 export function mount(el, opts = {}) {
   const c = { desk: "#3f5a52", envelope: "#d9c3a0", card: "#f6f2e8", ink: "#23343a", wax: "#a3221f", blue: "#2f5fb3", pink: "#f0605d", yellow: "#ffc93c", ...opts.colors }, lines = opts.lines ?? ["You are asked", "to supper"], seal = opts.seal ?? "TARN HOUSE";
   el.style.background = c.desk;
-  const svg = root(el, { view: [0, 0, 1200, 820], title: "A letter closed with wax", desc: "A pressed invitation, a stamped envelope and a wax seal.", fit: opts.fit ?? "slice" }), defs = s("defs", {}, svg), P = (d, attrs, g) => s("path", { d, ...attrs }, g);
+  const asp = el.clientWidth / el.clientHeight || 1.46, tall = asp < 0.9, at = tall ? { post: [800, -40], card: [570, 190], env: [640, 660] } : { post: [902, 236], card: [330, 262], env: [640, 566] }; // three things on a desk, laid out again for a phone
+  const svg = root(el, { view: tall ? [285, 435 - 355 / asp, 710, 710 / asp] : asp > 1.5 ? [600 - 410 * asp, 0, 820 * asp, 820] : [0, 0, 1200, 820], title: "A letter closed with wax", desc: "A pressed invitation, a stamped envelope and a wax seal.", fit: opts.fit ?? "slice" }), defs = s("defs", {}, svg), P = (d, attrs, g) => s("path", { d, ...attrs }, g);
   const paper = material(defs, "paper"), soft = s("filter", { id: uid("sh"), x: "-20%", y: "-20%", width: "150%", height: "150%" }, defs); s("feGaussianBlur", { stdDeviation: 16 }, soft); const tight = s("filter", { id: uid("sh"), x: "-20%", y: "-20%", width: "150%", height: "150%" }, defs); s("feGaussianBlur", { stdDeviation: 4 }, tight);
-  s("rect", { x: -300, y: -300, width: 1800, height: 1420, fill: c.desk, filter: material(defs, "paper", { depth: 1.5, seed: 8 }) }, svg);
-  s("rect", { x: -300, y: -300, width: 1800, height: 1420, fill: gradient(defs, [[0, "#fff6dc", 0.3], [0.45, "#fff6dc", 0.05], [1, "#04100d", 0.5]], { cx: 0.36, cy: 0.3, r: 0.72 }, "radialGradient").url }, svg);
+  s("rect", { x: -500, y: -500, width: 2200, height: 1900, fill: c.desk, filter: material(defs, "paper", { depth: 1.5, seed: 8 }) }, svg);
+  s("rect", { x: -500, y: -500, width: 2200, height: 1900, fill: gradient(defs, [[0, "#fff6dc", 0.3], [0.45, "#fff6dc", 0.05], [1, "#04100d", 0.5]], { cx: 0.36, cy: 0.3, r: 0.72 }, "radialGradient").url }, svg);
   /** A sheet lying on the desk: contact shadow, cast shadow, then the paper itself. */
   const lie = (x, y, w, h, turn, fill, draw) => { const g = s("g", { transform: `translate(${x} ${y}) rotate(${turn})` }, svg); s("rect", { x: -w / 2 + 14, y: -h / 2 + 20, width: w, height: h, fill: "#06110e", opacity: 0.42, filter: `url(#${soft.id})` }, g); s("rect", { x: -w / 2 + 2, y: -h / 2 + 4, width: w, height: h, fill: "#06110e", opacity: 0.55, filter: `url(#${tight.id})` }, g); s("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 2, fill, filter: paper }, g); draw(g, w, h); return g; };
 
   // the addressed envelope, half off the desk, with a riso stamp and a dry postmark
-  lie(902, 236, 560, 370, 7, mix(c.envelope, "#ffffff", 0.18), (g, w, h) => {
+  lie(...at.post, 560, 370, 7, mix(c.envelope, "#ffffff", 0.18), (g, w, h) => {
     const st = s("g", { transform: `translate(${w / 2 - 128} ${-h / 2 + 26})` }, g), W = 100, H = 122, R = 4.6; let d = "M0 0"; const tooth = (n, dx, dy) => { for (let i = 0; i < n; i++) d += `l${f(dx * 0.42)} ${f(dy * 0.42)}a${R} ${R} 0 0 0 ${f(dx * 1.16)} ${f(dy * 1.16)}l${f(dx * 0.42)} ${f(dy * 0.42)}`; }; tooth(8, W / 16, 0); tooth(10, 0, H / 20); tooth(8, -W / 16, 0); tooth(10, 0, -H / 20);
     P(d + "Z", { fill: "#06110e", opacity: 0.35, transform: "translate(2 3)", filter: `url(#${tight.id})` }, st); P(d + "Z", { fill: c.card }, st);
     const art = s("g", { style: "mix-blend-mode:multiply" }, st), a = s("g", { fill: c.yellow, filter: material(defs, "riso", { seed: 2 }) }, art), b = s("g", { fill: c.pink, filter: material(defs, "riso", { seed: 5 }), style: "mix-blend-mode:multiply" }, art), e = s("g", { fill: c.blue, filter: material(defs, "riso", { seed: 9 }), style: "mix-blend-mode:multiply" }, art);
@@ -68,12 +69,12 @@ export function mount(el, opts = {}) {
     ["Ines Holloway", "4 Quarry Lane", "Upper Tarn"].forEach((q, i) => s("text", { x: -150, y: 22 + i * 36, "font-size": 27, "font-style": "italic", "font-family": opts.serif ?? "Newsreader, Georgia, serif", fill: c.ink, text: q }, g));
   });
   // the card: type pressed into cotton paper
-  lie(330, 262, 430, 560, -6, c.card, (g, w, h) => {
+  lie(...at.card, 430, 560, -6, c.card, (g, w, h) => {
     const t = s("g", { filter: material(defs, "press"), fill: c.ink, "text-anchor": "middle", "font-family": opts.serif ?? "Newsreader, Georgia, serif" }, g);
     s("rect", { x: -w / 2 + 24, y: -h / 2 + 24, width: w - 48, height: h - 48, fill: "none", stroke: c.ink, "stroke-width": 2 }, t); lines.forEach((q, i) => s("text", { y: -148 + i * 60, "font-size": 58, "letter-spacing": "-.02em", text: q }, t)); (opts.small ?? ["Saturday the fourteenth", "Seven o'clock, coats for the walk back"]).forEach((q, i) => s("text", { y: -30 + i * 30, "font-size": 21, "font-style": "italic", text: q }, t));
   });
   // the sealed envelope in front, flap down
-  const env = lie(640, 566, 640, 410, -2.5, c.envelope, (g, w, h) => {
+  const env = lie(...at.env, 640, 410, -2.5, c.envelope, (g, w, h) => {
     const flap = `M${-w / 2} ${-h / 2}H${w / 2}L26 46Q0 68 -26 46Z`; P(`M${-w / 2} ${h / 2}L-20 6M${w / 2} ${h / 2}L20 6`, { stroke: mix(c.envelope, "#3a2a12", 0.35), "stroke-width": 1.6, fill: "none" }, g);
     P(flap, { fill: "#2a1c08", opacity: 0.5, transform: "translate(3 9)", filter: `url(#${tight.id})` }, g); P(flap, { fill: mix(c.envelope, "#ffffff", 0.1), filter: paper }, g); P(`M${-w / 2} ${-h / 2}L-26 46Q0 68 26 46L${w / 2} ${-h / 2}`, { fill: "none", stroke: mix(c.envelope, "#ffffff", 0.6), "stroke-width": 1.6 }, g);
   });

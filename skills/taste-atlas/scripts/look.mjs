@@ -36,7 +36,9 @@ export function inspectLook(phone = false) {
 
   // --- broken ---
   const faint = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o < 0.05; };
-  list(broken, "text still invisible after scrolling past it", [...headings, ...texts.filter((e) => e.matches("p, li, a, button"))].filter(faint));
+  // one step of several shown in turn (aria-current / aria-selected marks the visible one) is hidden on purpose
+  const inTurn = (el) => { for (let e = el; e.parentElement; e = e.parentElement) if (e.parentElement.querySelector(":scope > [aria-current], :scope > [aria-selected='true']")) return true; return false; };
+  list(broken, "text still invisible after scrolling past it", [...headings, ...texts.filter((e) => e.matches("p, li, a, button"))].filter((e) => faint(e) && !inTurn(e)));
   const low = [], tiny = [], wide = [];
   for (const el of texts) {
     const s = getComputedStyle(el), px = parseFloat(s.fontSize);

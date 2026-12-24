@@ -30,8 +30,9 @@ function pose(p, t, idle) { // the whole performance as a function of time: no s
 
 export function mount(el, opts = {}) {
   const c = { ...COLORS, ...opts.colors }; el.style.background = c.water;
+  const asp = clamp(el.clientWidth / el.clientHeight || 1.3, 1000 / 760, 2.8); // a wide screen shows more marsh, never less bird
   const tall = el.clientHeight > el.clientWidth * 1.25, low = tall ? 170 : 0; // a tall screen gets its own framing: the whole bird, more sky and water, reeds from the lower edge
-  const svg = root(el, { view: tall ? [180, -180, 610, 1170] : [0, 40, 1000, 760], title: "A heron in shallow water", desc: "It stands still among reeds, looks round, then strikes at a fish.", fit: opts.fit ?? "slice" });
+  const svg = root(el, { view: tall ? [180, -180, 610, 1170] : [500 - 380 * asp, 40, 760 * asp, 760], title: "A heron in shallow water", desc: "It stands still among reeds, looks round, then strikes at a fish.", fit: opts.fit ?? "slice" });
   const defs = s("defs", {}, svg), P = (d, attrs, g) => s("path", { d, ...attrs }, g), r = rng(5);
   // place: one low sun behind mist, two flat shores, water that is the sky again but darker
   s("rect", { x: -600, y: -400, width: 2200, height: WATER - 130 + 400, fill: gradient(defs, [[0, c.sky], [1, mix(c.sky, c.sun, 0.34)]], { x1: 0, x2: 0, y1: 0, y2: 1 }).url }, svg);

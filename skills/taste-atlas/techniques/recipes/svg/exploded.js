@@ -20,14 +20,14 @@ const MATS = {
 };
 // z runs along the axis from the crank (0) to the foot; `move` is how far the part travels when open
 const PARTS = [
-  { name: "Crank", note: "Stainless arm, 158 mm", mat: "steel", z: 22, move: -272, rings: [[0, 13], [3, 16], [15, 16], [18, 13]], crank: true },
+  { name: "Crank", note: "Steel, 158 mm", mat: "steel", z: 22, move: -300, rings: [[0, 13], [3, 16], [15, 16], [18, 13]], crank: true },
   { name: "Cap", note: "Keeps beans in at speed", mat: "dark", z: 40, move: -188, rings: [[0, 44], [4, 49], [16, 49], [18, 47]], bore: 9 },
   { name: "Upper bearing", note: "Sealed, 8 × 22 mm", mat: "steel", z: 43, move: -113, rings: [[0, 25], [2, 27], [12, 27], [14, 25]], bore: 15, balls: true },
   { name: "Body", note: "Walnut sleeve on a steel tube", mat: "walnut", z: 58, move: -34, rings: [[0, 50], [3, 52], [120, 52], [123, 50]], bore: 42, bands: [[8, 2], [112, 2]] },
   { name: "Shaft", note: "Hex, 9 mm", mat: "steel", z: 80, move: 130, rings: [[0, 7], [3, 9], [58, 9], [60, 14], [66, 14], [68, 9], [78, 9]] },
   { name: "Conical burr", note: "Steel, 38 mm, 7 blades", mat: "steel", z: 140, move: 172, rings: [[0, 12], [6, 17], [34, 33], [38, 33], [40, 30]], flutes: 13 },
   { name: "Ring burr", note: "Fixed to the body", mat: "dark", z: 152, move: 222, rings: [[0, 44], [2, 46], [26, 46], [28, 44]], bore: 35, teeth: 30 },
-  { name: "Grind dial", note: "36 clicks, 0.02 mm each", mat: "brass", z: 182, move: 266, rings: [[0, 46], [3, 50], [15, 50], [18, 46]], knurl: 72, bore: 20 },
+  { name: "Grind dial", note: "36 clicks, 20 µm", mat: "brass", z: 182, move: 266, rings: [[0, 46], [3, 50], [15, 50], [18, 46]], knurl: 72, bore: 20 },
   { name: "Seal", note: "Silicone, food grade", mat: "rubber", z: 201, move: 299, rings: [[0, 47], [2, 49], [5, 49], [7, 47]], bore: 42 },
   { name: "Jar", note: "Holds 30 g, screws on", mat: "ceramic", z: 206, move: 338, rings: [[0, 45], [14, 45], [16, 51], [88, 51], [100, 47], [104, 41]], bore: 40, threads: 3 },
 ];
@@ -55,7 +55,7 @@ export function mount(el, opts = {}) {
   const turn = tall ? 90 : angle, ax = Math.cos((turn * Math.PI) / 180), ay = Math.sin((turn * Math.PI) / 180);
   const k = tall ? Math.min((H * 0.92) / span_, W / 330) : Math.min((W * 0.86) / (span_ * ax), (H * 0.74) / (span_ * Math.abs(ay) + rmax * 2.1)), cx = tall ? W * 0.3 : W / 2, cy = H * (tall ? 0.5 : 0.52);
   let mid = 0, zoom = 1; // the camera: close on the assembled object, backing off as it opens
-  const shut = [parts[0].z - (tall ? 0 : 20), parts.at(-1).z + parts.at(-1).rings.at(-1)[0]], near = Math.min(1.75, tall ? W / (rmax * 3.4 * k) : (H * 0.8) / (rmax * 4.4 * k));
+  const near = Math.min(1.75, tall ? W / (rmax * 3.4 * k) : (H * 0.8) / (rmax * 4.4 * k));
   const place = (z, r = 0) => [cx + ((z - mid) * ax - r * ay) * k * zoom, cy + ((z - mid) * ay + r * ax) * k * zoom];
   const metal = {};
   const tone = (m, v) => { const M = MATS[m]; return v > 0 ? mix(M.base, M.light, v * M.gloss) : mix(M.base, M.dark, -v); };
@@ -102,17 +102,18 @@ export function mount(el, opts = {}) {
   if (tall) { let y = -1e9; for (const d of drawn) { const own = place(d.part.z + d.part.move + d.mid)[1]; y = Math.max(own, y + 40); d.shift = y - own; } } // stacked labels keep 40 px apart
   let heard = -1;
   const render = (p) => {
-    const back = span(p, 0, 0.6); zoom = lerp(near, 1, back); mid = lerp((shut[0] + shut[1]) / 2, (from + to) / 2, back);
+    const pos = drawn.map((d, i) => { const rank = order.indexOf(i) / drawn.length; return d.part.z + d.part.move * span(p, rank * 0.28, rank * 0.28 + 0.6, (x) => 1 - (1 - x) ** 3 * (1 + 0.8 * x)); }), a0 = pos[0] - lerp(20, tall ? 60 : 50, span(p, 0, 0.6)), a1 = pos.at(-1) + parts.at(-1).rings.at(-1)[0];
+    zoom = Math.min(near, span_ / (a1 - a0 + rmax + 150 * Math.sin(Math.PI * span(p, 0, 0.6)))); mid = (a0 + a1) / 2; // as close as the parts allow right now, so none ever leaves the sheet
     set(stage, { transform: `translate(${f(cx)} ${f(cy)}) rotate(${turn}) scale(${f(k * zoom * 1000) / 1000}) translate(${f(-mid)} 0)` });
     drawn.forEach((d, i) => {
-      const rank = order.indexOf(i) / drawn.length, open = span(p, rank * 0.28, rank * 0.28 + 0.6, (x) => 1 - (1 - x) ** 3 * (1 + 0.8 * x)), z = d.part.z + d.part.move * open;
+      const z = pos[i];
       d.g.setAttribute("transform", `translate(${f(z)} 0)`);
       const show = span(p, 0.3 + (i / drawn.length) * 0.5, 0.3 + (i / drawn.length) * 0.5 + 0.12), [x, y] = place(z + d.mid, tall ? -d.big * 0.96 : d.side * d.big * 0.92);
       const reach = tall ? W * 0.56 - x : 0, up = tall ? d.shift * show : d.side * lerp(26, H * 0.1 + ((i >> 1) + (i & 1)) % 2 * 46, show), ex = x + (tall ? reach * show : 0), ey = y + up, tx = tall ? ex + 6 : ex, ty = tall ? ey - 1 : ey + (d.side > 0 ? 18 : -22);
       set(d.lead, { d: `M${f(x)} ${f(y)}${tall ? `L${f(x + (ex - x) * 0.72)} ${f(y)}` : ""}L${f(ex)} ${f(ey)}` }); set(d.dot, { cx: f(x), cy: f(y) }); set(d.t1, { x: f(tx), y: f(ty) }); set(d.t2, { x: f(tx), y: f(ty + 16) }); d.label.style.opacity = f(show);
       if (show > 0.5 && i > heard) onPart?.((heard = i)); else if (show < 0.5 && i === heard) onPart?.((heard = i - 1));
     });
-    const z0 = drawn[0].part.z + drawn[0].part.move * span(p, 0, 0.6), z1 = drawn.at(-1).part.z + drawn.at(-1).part.move * span(p, 0, 0.6) + 130, [a, b] = place(z0 - 60), [q, r] = place(z1); set(axis, { x1: f(a), y1: f(b), x2: f(q), y2: f(r) });
+    const [a, b] = place(pos[0] - 60), [q, r] = place(pos.at(-1) + 130); set(axis, { x1: f(a), y1: f(b), x2: f(q), y2: f(r) });
   };
   const d = drive(el, { by: "time", duration: 5, still: 1, ...opts, render });
   return { ...d, get progress() { return d.progress; }, svg, destroy() { d.destroy(); svg.remove(); } };

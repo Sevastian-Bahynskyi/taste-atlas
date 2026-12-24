@@ -26,7 +26,7 @@ Next: `--paper-dark`, `--ink-dark`, `--accent-dark` when dark is designed; `--di
 
 ## CSS
 
-`css/kit.css` imports all parts into one layer, `kit`. Unlayered rules (your `site.css`) win without `!important`. All 15 parts: **11.1 KB gzip** minified.
+`css/kit.css` imports all parts into one layer, `kit`. Unlayered rules (your `site.css`) win without `!important`. All 15 parts: **11.2 KB gzip** minified.
 
 | Part | Gives |
 |---|---|
@@ -47,7 +47,7 @@ Next: `--paper-dark`, `--ink-dark`, `--accent-dark` when dark is designed; `--di
 
 ## JavaScript
 
-`import { start } from "./kit/js/kit.js"; start();` finds the attributes and loads only those files. Each also works alone: `import mount from "./kit/js/split.js"; const part = mount(el, opts); part.destroy()`. All 26: 16.8 KB gzip minified; a normal page loads 4 to 7 KB. Snippets: the comment at the top of each file, and "How this section is built" in the specimen.
+`import { start } from "./kit/js/kit.js"; start();` finds the attributes and loads only those files. Each also works alone: `import mount from "./kit/js/split.js"; const part = mount(el, opts); part.destroy()`. All 26: 16.8 KB gzip minified; the six starters load 3 to 8 KB. Snippets: the comment at the top of each file, and "How this section is built" in the specimen.
 
 | Write | Get (KB gzip) |
 |---|---|
@@ -77,7 +77,7 @@ Next: `--paper-dark`, `--ink-dark`, `--accent-dark` when dark is designed; `--di
 | `data-consent="topic"` | equal answers, nothing loads before yes (0.6) |
 | `<html data-smooth>` | Lenis, 5 to 6 KB more, mouse only. Runs a frame loop: use it only when scroll drives a scene (0.4) |
 
-**Motion rule:** `env.js` puts `data-motion="full"` or `"reduced"` on `<html>`. In CSS multiply every distance by `--travel` (1 or 0) and use `--dur-*`; in JS ask `motion.reduced`. Nothing else decides.
+**Motion rule:** `env.js` puts `data-motion="full"` or `"reduced"` on `<html>`. In CSS multiply every distance by `--travel` (1 or 0) and use `--dur-*`; in JS ask `motion.reduced`. Nothing else decides. An endless animation uses plain `transform` or `opacity` and pauses off screen (`onView` in `env.js`): on the specimen one bobbing boat cost 170 ms of main thread a second until it did.
 
 ## Into a stack
 

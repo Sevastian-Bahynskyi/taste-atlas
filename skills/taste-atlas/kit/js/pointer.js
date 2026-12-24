@@ -18,8 +18,9 @@ export default function mount(el) {
   }
   if (el.dataset.cursor !== undefined) {
     label ??= document.body.appendChild(Object.assign(document.createElement("div"), { className: "cursor-label", ariaHidden: "true" }));
-    on(el, "pointerenter", () => { label.textContent = el.dataset.cursor; label.toggleAttribute("data-on", true); });
-    on(el, "pointermove", (e) => { label.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 14}px)`; });
+    const follow = (e) => { label.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 14}px)`; };
+    on(el, "pointerenter", (e) => { label.textContent = el.dataset.cursor; follow(e); label.toggleAttribute("data-on", true); });
+    on(el, "pointermove", follow);
     on(el, "pointerleave", () => label.removeAttribute("data-on"));
   }
   return { destroy() { off(); el.style.transform = ""; } };

@@ -9,11 +9,11 @@ import {
 import { trips, wait } from "./data";
 
 export type Look = { theme: "Regatta" | "Buoy" | "Logbook"; appearance: "Light" | "Dark"; text: "Normal" | "Large" };
-type Props = { look: Look; onLook: (l: Look) => void; onBack: () => void; photo?: string };
+type Props = { look: Look; onLook: (l: Look) => void; onBack: () => void };
 
 const roles: [TypeRole, string][] = [["display", "17:00"], ["title", "Berth 14"], ["heading", "Before you cast off"], ["strong", "Overnight at Kalvøya"], ["body", "Pump by hand until the new float switch is in."], ["note", "Updated 20 minutes ago"]];
 
-export function Parts({ look, onLook, onBack, photo }: Props) {
+export function Parts({ look, onLook, onBack }: Props) {
   const t = useTheme();
   const toast = useToast();
   const [sheet, setSheet] = useState(false);
@@ -77,7 +77,7 @@ export function Parts({ look, onLook, onBack, photo }: Props) {
           <Txt as="note" style={{ fontWeight: "700" }}>Season card</Txt>
           <Txt as="title" style={{ marginTop: 28 }}>Sølvi, 1971</Txt>
         </Card>
-        <Photo alt="Sølvi at her berth in June" source={photo ? { uri: photo } : undefined} ratio={16 / 9} colour="#7fa3b0" />
+        <Photo alt="Sølvi at her berth in June" source={require("./berth.jpg")} ratio={16 / 9} colour="#7fa3b0" />
       </View>
 
       <Notice title="Nobody’s out" text="The boat is free from Sunday evening until Friday." action={{ label: "Book it", onPress: () => setSheet(true) }} />

@@ -23,7 +23,7 @@ export function drive(el, o) {
   const wants = () => seen && !frozen && !document.hidden && (playing || Math.abs(target - p) > 1e-4 || (o.idle && !reduced));
   const tick = (now) => {
     raf = 0;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; // a frame's timestamp can be earlier than the performance.now() that asked for it
     if (!reduced) t += dt;
     if (playing) {
       p += dt / duration;
