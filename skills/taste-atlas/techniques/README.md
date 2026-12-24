@@ -4,6 +4,14 @@
 
 Come here last: quality first, then context, then a reference, then a technique to build it.
 
+**Drawing or moving something rather than adding an effect?** Read the guide first, then open its recipes. All run in [`recipes/gallery.html`](recipes/gallery.html); find one with `node scripts/find.mjs --draw <word>`.
+
+| Guide | For | Recipes |
+|---|---|---|
+| [`svg.md`](svg.md) | illustration, diagrams, characters, maps, materials, drawn with measured points | 13 in `recipes/svg/` |
+| [`scenes.md`](scenes.md) | real-time 3D that carries a page: light, lens, materials, space for text | 6 in `recipes/scenes/` |
+| [`choreography.md`](choreography.md) | how everything on a page moves together; seven motion personalities with numbers | [`recipes/personalities.html`](recipes/personalities.html) plays one score in all seven |
+
 ## Files
 
 - [`catalog.md`](catalog.md): every sketch by family, with its feeling, where it fits, where to avoid it, the recipe file and outside links; then techniques with no recipe yet.

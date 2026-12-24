@@ -1,5 +1,7 @@
 # Choosing a direction
 
+For one screen or a change of direction. For a whole site use [sites](sites.md), which goes further.
+
 1. Name the audience, decision or action and the content that supports it. Inspect the project's tokens and existing flows. For a new page outline the sections in reading order. For an existing page identify the bottleneck and what must stay. If the brief settles a choice, use it.
 2. When direction is open, offer two or three different structures or interactions in plain language. Recommend one with a reason and a tradeoff. Bundle structure and style into one decision. Wait before building unless the user delegated it. A targeted fix needs no pitch.
 3. Build the chosen flow with real copy, working controls and states first. Use the project's rhythm, type and colour roles. Without a brand, choose a [style](styles.md), type pairing and a restrained palette for the task. Try two base colours and one action accent. Respect monochrome designs and semantic colours. Check hierarchy without decoration.
@@ -15,4 +17,14 @@ Link the actual example or name the local demo. Distinguish a proposed adaptatio
 
 ## Optional help
 
-When installed and relevant, use Impeccable for a focused critique, Emil for web motion, apple-design for gestures, frontend-design for visual direction or Expo skills for native implementation. Use the selected direction and request one specific check. Skip redundant passes. Without them use [checks](checks.md), the project's existing controls and its platform test tools.
+Atlas works alone. When one of these is installed, hand it one specific job after the direction is chosen, give it the chosen direction, and keep Atlas's decision if they disagree on taste. Skip redundant passes.
+
+| Job | Skill | Without it |
+|---|---|---|
+| Focused critique of a finished screen | Impeccable | [checks](checks.md), then the questions in [sites](sites.md#5-the-polish-loop) |
+| Easing, springs and gesture feel on the web | Emil Kowalski's skill | [choreography](techniques/choreography.md) |
+| Apple platform conventions | apple-design | [mobile](mobile.md) |
+| Native modules, routing, EAS builds | the Expo skills | [libraries](mobile/libraries.md) |
+| Charts and dashboards | dataviz | [numbers and data](elements/numbers-data.md) |
+| A second opinion on visual direction | frontend-design | [concept tests](sites/concept.md#tests-that-kill-weak-ideas) |
+| Pictures or film nobody can draw in code | whichever image or video tool the user has | [assets](techniques/assets.md) |

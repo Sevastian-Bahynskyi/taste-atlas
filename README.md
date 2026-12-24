@@ -1,6 +1,6 @@
 # Taste Atlas
 
-A standalone skill for **Claude Code** and **Codex** for web and mobile UI. Create a screen, improve an existing design, audit a flow, explore references or fix one component. It keeps the product's brand, asks before changing direction and checks for decorative status dots and side stripes.
+A standalone skill for **Claude Code** and **Codex** for web and mobile UI. Build a whole site, from a quiet product page to an award-level showpiece, or an Expo app. Create a screen, improve an existing design, audit a flow, explore references or fix one component. It keeps the product's brand, asks before changing direction and checks for decorative status dots and side stripes.
 
 Try “Show me three mobile gallery ideas for a ceramicist” or “Проверь, почему форма выглядит шаблонно. Пока без правок.” The [library index](skills/taste-atlas/library/INDEX.md) lists current demo counts.
 
@@ -11,6 +11,11 @@ Try “Show me three mobile gallery ideas for a ceramicist” or “Провер
 | Job | Go to |
 |---|---|
 | The entry point the agent reads first | [`skills/taste-atlas/SKILL.md`](skills/taste-atlas/SKILL.md) |
+| A whole site: idea, storyboard, signature, polish | [`sites.md`](skills/taste-atlas/sites.md) and [`sites/`](skills/taste-atlas/sites/) |
+| What award winners really do, measured on 25 sites | [`sites/awards.md`](skills/taste-atlas/sites/awards.md), [teardowns](skills/taste-atlas/sites/teardowns/README.md) |
+| A base to start from | [web kit](skills/taste-atlas/kit/README.md), [React Native kit](skills/taste-atlas/native/kit/README.md) |
+| Drawing and motion in code | [SVG](skills/taste-atlas/techniques/svg.md), [3D scenes](skills/taste-atlas/techniques/scenes.md), [choreography](skills/taste-atlas/techniques/choreography.md) |
+| Finished examples, brief to page | [`builds/`](skills/taste-atlas/builds/README.md) |
 | Ways to build an element | [`elements/`](skills/taste-atlas/elements/README.md) |
 | A problem and the moves that solve it | [`problems.md`](skills/taste-atlas/problems.md) |
 | Named styles | [`styles.md`](skills/taste-atlas/styles.md) |
@@ -25,7 +30,11 @@ Try “Show me three mobile gallery ideas for a ceramicist” or “Провер
 
 ```
 skills/taste-atlas/
-  SKILL.md        five task modes, design constraints and verification
+  SKILL.md        the task modes, design constraints and verification
+  sites.md        a whole site, from brief to finished page
+  sites/          finding an idea, storyboards, page types, awards measured, 25 teardowns, finish list
+  kit/            web foundation: tokens, components, behaviours, starter pages; no build step
+  builds/         finished sites and an app made with the skill, with notes
   design.md       choosing a direction and adapting references
   elements/       one page per element: ways, live examples (URL or reel + second), web and app build, references
   problems.md     problems and different moves for each
@@ -36,8 +45,8 @@ skills/taste-atlas/
   checks.md       review criteria and craft defaults
   mobile.md       app entry: native first (Expo SDK 58), the distinctive layer, which Expo skill does what
   mobile/         motion and haptics, benchmark apps by element, libraries, slop and craft markers, looking at real apps
-  native/         React Native demos you can run in the lab app, native-lab/
-  techniques/     recipes (84 shaders incl. 25 transitions, galleries, showcase), effects catalog, libraries and licences, assets
+  native/         a kit to start an app from, and React Native demos you can run in the lab app, native-lab/
+  techniques/     recipes (13 SVG drawings, 6 3D scenes, 84 shaders incl. 25 transitions, galleries, showcase), effects catalog, libraries and licences, assets
   scripts/        compact search, source review, browser checks and captures
 native-lab/       Expo app that runs the native/ demos on a phone, the simulator or the web (bun run ios | web)
 data/             refs.json, qualities.json (the reference atlas)
