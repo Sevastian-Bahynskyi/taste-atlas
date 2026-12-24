@@ -99,7 +99,7 @@ html.uni-average .platform-switch [aria-current] { background: #7c7c7f !importan
 @media (max-width: 1023px) { .uni-rail { display: none; } }
 @media (max-width: 767px) {
   .uni-copy { right: var(--gutter); max-width: none; bottom: 104px; }
-  .uni-copy::before { right: calc(-1.5 * var(--gutter)); top: -28%; bottom: -60%; background: linear-gradient(0deg, rgb(var(--night) / .86), rgb(var(--night) / .7) 62%, rgb(var(--night) / 0)); }
+  .uni-copy::before { right: calc(-1.5 * var(--gutter)); top: -84px; bottom: -104px; background: linear-gradient(0deg, rgb(var(--night) / .86), rgb(var(--night) / .7) 62%, rgb(var(--night) / 0)); }
   .uni-h { font-size: clamp(38px, 11.4vw, 60px); margin-bottom: 12px; }
   .uni-h-small { font-size: clamp(28px, 8.4vw, 40px); }
   .uni-ask { margin: 16px 0 14px; font-size: 23px; }

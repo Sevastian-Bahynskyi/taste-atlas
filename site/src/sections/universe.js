@@ -13,7 +13,7 @@ import { tile, warm, upload } from "../lib/stage.js";
 import { goTo } from "../lib/chrome.js";
 import { createCosmos } from "../lib/cosmos/render.js";
 import { layout, toWorld, crest } from "../lib/cosmos/world.js";
-import { pose, facing, SCORE, LENGTH, BH } from "../lib/cosmos/path.js";
+import { pose, facing, SCORE, LENGTH, BH, RS } from "../lib/cosmos/path.js";
 import { shotAt, spin, STILLS, STILL_T } from "../lib/cosmos/shot.js";
 import { drawPieces, SHEET } from "../lib/cosmos/pieces.js";
 import { drawGrey } from "../lib/cosmos/grey.js";
@@ -251,11 +251,24 @@ export default {
     const arrive = { v: 0, pin, at: () => { const v = arrive.v; arrive.v = 1; const c = camera(0, 0, 0); arrive.v = v; return project([0, 0, 0], c); } };
     el.__arrive = arrive;
     let lastCam = null;
+    // In Pairs the camera frames the three stars, whichever they are: near a tight triangle, back from a wide one.
+    const frameOn = { c: null, r: 4 };
+    function follow(c, w, rot, aspect, dt) {
+      const P = [three.element, three.style, three.effect].map((s) => toWorld(s.x, s.z, 0, rot)), mid = scl(add(add(P[0], P[1]), P[2]), 1 / 3), wide = Math.max(2.4, ...P.map((p) => len(sub(p, mid))));
+      const k = frameOn.c && !stepped ? 1 - Math.exp(-dt / 420) : 1;
+      frameOn.c = frameOn.c ? mix3(frameOn.c, mid, k) : mid; frameOn.r = mix(frameOn.r, wide, k);
+      const back = norm(sub(c.pos, c.tgt)), d = frameOn.r * (aspect < TALL ? 2.35 / (c.z * aspect) : 2.75 / c.z), side = aspect < TALL ? 0 : 0.13 * c.z * aspect * d;
+      const at = facing(add(frameOn.c, scl(back, d)), frameOn.c), shift = scl(at.r, -side);
+      return { pos: mix3(c.pos, add(at.pos, shift), w), tgt: mix3(c.tgt, add(frameOn.c, shift), w) };
+    }
+    let frameDt = 16;
     function camera(s, rot, t) {
       const aspect = view.w / H; let c = pose(s, rot, aspect);
       const wide = c.z, free = pose(s, rot);               // free: the same pose with the subject in the middle
       const loose = 1 - smooth(4.9, 5.2, s);              // near the hole the view is no longer yours
       const tip = aspect < TALL ? Math.asin(clamp(dot(cross(free.f, c.f), c.r), -1, 1)) : 0;
+      const pw = three ? smooth(2.2, 2.55, s) * (1 - smooth(3.3, 3.75, s)) : 0;
+      if (pw > 0) c = { ...c, ...follow({ ...free, z: wide }, pw, rot, aspect, frameDt) }; else frameOn.c = null;
       let tgt = c.tgt, o = sub(c.pos, tgt), z = wide;
       if (arrive.v > 0) o = scl(o, 1 + 6 * arrive.v);
       if (loose > 0) {
@@ -305,7 +318,7 @@ export default {
         let P = null;
         if (m.k == null) P = project(BH, cam);
         else for (const r of [10.4, 9.2, 8.0, 6.8]) { const a = crest(m.k, r), q = project(toWorld(r * Math.cos(a), r * Math.sin(a), 0, rot), cam); if (q && q[0] > 60 && q[0] < view.w - 60 && q[1] > 90 && q[1] < H - 60 && !avoid.some((b) => q[0] > b.l && q[0] < b.r && q[1] > b.t && q[1] < b.b)) { P = q; break; } }
-        if (P && P[0] > 0 && P[0] < view.w) wants.push({ id: m.id, x: P[0], y: P[1], w: m.t.length * CHAR + 4, pri: 5, m });
+        if (P && P[0] > 0 && P[0] < view.w) wants.push({ id: m.id, x: P[0], y: P[1], w: m.t.length * CHAR + 4, r: m.k == null ? (11 * RS / P[2] / cam.z) * H : 0, pri: 5, m });
       }
       if (namesOn || pairs || hot) {
         const lit = pairs && three ? [three.element, three.style, three.effect] : [], near = pairs && three ? three.element.rel : [];
@@ -368,6 +381,7 @@ export default {
         if (!orbit.drag) { const k = Math.pow(0.92, dt / 16.7); orbit.yaw += orbit.vy; orbit.pitch = clamp(orbit.pitch + orbit.vp, -0.5, 0.6); orbit.vy *= k; orbit.vp *= k; if (S > 3.5) { orbit.yaw *= k; orbit.pitch *= k; } }
         const lk = 1 - Math.exp(-dt / 220); lean.x += (lean.tx - lean.x) * lk; lean.y += (lean.ty - lean.y) * lk;
         if (focus.s && Math.abs(S - focus.at) > 0.12 && !focus.tw?.isActive()) release();
+        frameDt = Math.min(dt, 100);
         const cam = (lastCam = camera(S, rot, t));
         shot = () => ({ ...shotAt(S, t, view.w / H, art, { cam }), fade: [fadeTop, fadeEnd], expo: 1 - 0.3 * clamp(focus.f) });
         if (stepped && (S !== was || focus.tw?.isActive() || focus.f !== lastF || orbit.drag || Math.abs(orbit.vy) > 1e-4)) { lastF = focus.f; sh.touch(); }

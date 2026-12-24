@@ -188,7 +188,7 @@ const FROZEN = `
   vec2 nd = vStart.xy / ((uStand - vStart.z) * uTan);
   float rim = max(abs(nd.x), abs(nd.y));
   float onFace = smoothstep(.0, .25, vStartN.z) * mix(1., smoothstep(1.02, .74, rim), min(uAway * 5., 1.));
-  float line = texture2D(roughnessMap, vRoughnessMapUv).r, crack = smoothstep(.90, .985, line) + .28 * smoothstep(.55, 1., line);
+  float line = texture2D(roughnessMap, vRoughnessMapUv).r, crack = smoothstep(.70, .84, line) + .22 * smoothstep(.2, .8, line);
   float away = length((nd - uHit) * vec2(uTan.x / uTan.y, 1.)), open = uCrack > 0. ? smoothstep(uCrack * 2.7, uCrack * 2.7 - .5, away) : 0.;
   vec3 page = texture2D(uPage, clamp((nd + normal.xy * .06 * open) * .5 + .5, .002, .998)).rgb;
   float keep = onFace * mix(mix(1., .66, open), .30 * (.55 + .45 * smoothstep(.2, .9, normal.z)), uAway) * (1. - uThaw);
@@ -232,7 +232,7 @@ const INTERIOR = `
   totalDiffuse += vec3(.32,.65,1.) * (glint + .06 * material.roughness) * (1. - uThaw);
   float reveal = mix(.14, .91, uThaw) * front;
   totalDiffuse = mix(totalDiffuse, art * mask * 1.2, reveal);
-  float vein = smoothstep(.77, .97, texture2D(roughnessMap, vRoughnessMapUv).r);
+  float vein = smoothstep(.72, .90, texture2D(roughnessMap, vRoughnessMapUv).r);
   float sweep = 1. - smoothstep(.0, .35, abs(posInIce.y + .26 * posInIce.x - (uThaw * 2.6 - 1.3)));
   totalDiffuse += vec3(.44,.8,1.) * (sweep * (.08 + vein * 3.) + .065 * vein);
 `;

@@ -6,17 +6,18 @@ const GAP = 12, H = 26;
 // dx, dy: direction of the label from its star; far > 0: the leader line's length.
 const SLOTS = [[1, 0, 0], [-1, 0, 0], [1, -1, 26], [1, 1, 26], [-1, -1, 26], [-1, 1, 26], [1, -1, 58], [1, 1, 58], [-1, -1, 58], [-1, 1, 58], [1, -1, 96], [-1, -1, 96], [1, 1, 96], [-1, 1, 96]];
 
-/** The label's box and its leader for a star at (x, y), text w px wide, in slot k. */
-function boxAt(x, y, w, k) {
+/** The label's box and its leader for a star at (x, y), text w px wide, in slot k, the thing itself r px in radius. */
+function boxAt(x, y, w, k, r) {
   const [dx, dy, far] = SLOTS[k];
-  if (!far) return { l: dx > 0 ? x + GAP : x - GAP - w, t: y - H / 2, line: null };
+  if (!far) return { l: dx > 0 ? x + GAP + r : x - GAP - r - w, t: y - H / 2, line: null };
+  x += dx * r * 0.7; y += dy * r * 0.7;
   const ex = x + dx * far * 0.72, ey = y + dy * far * 0.70;
   return { l: dx > 0 ? ex + 6 : ex - 6 - w, t: ey - H / 2, line: [x + dx * 7, y + dy * 7, ex, ey] };
 }
 const hit = (a, b, m) => a.l < b.r + m && a.r > b.l - m && a.t < b.b + m && a.b > b.t - m;
 
 /**
- * items: [{ id, x, y, w (text width), pri (higher chooses first) }]; frame: { w, h, avoid: [{ l, t, r, b }], max, pad }.
+ * items: [{ id, x, y, w (text width), r (radius of a thing bigger than a star), pri (higher chooses first) }]; frame: { w, h, avoid: [{ l, t, r, b }], max, pad }.
  * last: Map id -> slot from the frame before (updated here). Returns [{ item, l, t, line }].
  */
 export function placeLabels(items, frame, last) {
@@ -28,7 +29,7 @@ export function placeLabels(items, frame, last) {
     if (out.length >= frame.max) break;
     const was = last.get(it.id), tries = was === undefined ? SLOTS.keys() : [was, ...SLOTS.keys()];
     for (const k of tries) {
-      const { l, t, line } = boxAt(it.x, it.y, it.w, k), box = { l, t, r: l + it.w, b: t + H };
+      const { l, t, line } = boxAt(it.x, it.y, it.w, k, it.r ?? 0), box = { l, t, r: l + it.w, b: t + H };
       if (box.l < pad || box.r > frame.w - pad || box.t < pad || box.b > frame.h - pad || taken.some((b) => hit(box, b, 5))) continue;
       // A leader may not run through another label.
       if (line && out.some((o) => hit({ l: Math.min(line[0], line[2]), r: Math.max(line[0], line[2]), t: Math.min(line[1], line[3]), b: Math.max(line[1], line[3]) }, o.box, 1))) continue;

@@ -25,7 +25,7 @@ export function shotAt(s, t, aspect, art, { cam = null } = {}) {
   const tall = aspect < TALL, open = pose(0.35, 0, aspect), hole = pose(4.4, 0, aspect);
   let word = null;
   if (s < 1.6) word = board(open, art.words.universe, { d: 32, w: 0.92, h: tall ? 0.25 : 0.27, up: tall ? 0.25 : 0.18, aspect, lamp: [0, 1, 0], fall: 0.020, a: 1 - smooth(0.95, 1.35, s) });
-  else if (s > 3.5) word = board(hole, art.words.average, { d: (19 + 14) * RS, w: tall ? 0.74 : 0.80, h: tall ? 0.62 : 0.24, up: tall ? 0.06 : 0, aspect, lamp: BH, fall: 0.03 / (RS * RS), a: smooth(3.55, 4.0, s) * (1 - smooth(5.22, 5.5, s)) });
+  else if (s > 3.5) word = board(hole, art.words.average, { d: (19 + 14) * RS, w: tall ? 0.74 : 0.80, h: tall ? 0.56 : 0.24, up: tall ? 0.115 : 0, aspect, lamp: BH, fall: 0.03 / (RS * RS), a: smooth(3.55, 4.0, s) * (1 - smooth(5.22, 5.5, s)) });
   const eye = scl(sub(c.pos, BH), 1 / RS), near = len(eye), fallIn = smooth(4.95, 5.35, s);
   const base = pose(4.05, 0, aspect), o = sub(base.pos, BH), from = add(scl(o, 0.52 / RS), add(scl(base.r, tall ? -5.4 : -9.5), scl(base.u, tall ? 9.0 : 5.6)));
   return {
