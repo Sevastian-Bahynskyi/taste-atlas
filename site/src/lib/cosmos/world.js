@@ -57,7 +57,7 @@ export function layout(atlas) {
       knots.push([rc * Math.cos(tc), rc * Math.sin(tc), sig * 1.25, (kind === "style" ? 1 : 2) * 10 + Math.min(9, members.length)]);
       for (const [x, i] of members) {
         const r = rc + gauss(R) * sig * 0.85, th = tc + (gauss(R) * sig * 1.6) / rc;
-        stars.push(mk(kind, i, x.name, kind === "style" ? x.marks?.[0] ?? x.words : x.what, kind === "style" ? familyName(x.family) : x.family, r * Math.cos(th), r * Math.sin(th), (R() - 0.5) * 0.12, 0.55 + 0.45 * R() ** 2));
+        stars.push(mk(kind, i, x.name, kind === "style" ? cap(x.words) : x.what, kind === "style" ? familyName(x.family) : x.family, r * Math.cos(th), r * Math.sin(th), (R() - 0.5) * 0.12, 0.55 + 0.45 * R() ** 2));
       }
     });
   };

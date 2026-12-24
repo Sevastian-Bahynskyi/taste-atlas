@@ -129,7 +129,7 @@ export default {
     // pictures of the same scene (public/universe), fetched only then.
     const noGL = sky.classList.contains("no-gl"), stepped = reduced || noGL;
     if (stepped) el.classList.add("uni-stepped");
-    if (noGL) { el.classList.add("uni-flatart"); sky.innerHTML = STILLS.slice(0, 5).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join(""); }
+    if (noGL) { copies[1].querySelector(".uni-p").textContent = "Search for one by name to open it."; copies[2].querySelector(".uni-p").textContent = "Press a word to swap it. Shuffle finds three more."; sky.innerHTML = STILLS.slice(0, 5).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join(""); }
 
     /* ---------------------------------------------------------------- where the reader is */
     let S = 0, active = false, fadeTop = 1, fadeEnd = 0;
@@ -139,9 +139,11 @@ export default {
     const go = (s, o = {}) => lenis.scrollTo(yAt(s), stepped ? { immediate: true } : { duration: 1.6, ...o });
     railBtns.forEach((b, i) => b.addEventListener("click", () => go(CH[i].go, { duration: Math.min(5.5, 1.2 + Math.abs(CH[i].go - S) * 0.9) })));
     const ice = mountIce(button, {
+      webgl: !noGL,
       page: () => greyCv,
       // Holding on the grey page carries you out: slowly while it only cracks, then it gives.
       push: (dt) => { if (stepped) { go(LENGTH); return; } const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0])); lenis.scrollTo(lenis.scroll + H * dt * mix(0.34, 0.85, smooth(0.3, 0.7, out)), { immediate: true, force: true }); },
+      freed: () => { if (!stepped) lenis.scrollTo(yAt(7.9), { duration: 1.4, force: true }); },
     });
 
     const orbit = { yaw: 0, pitch: 0, vy: 0, vp: 0, drag: false, moved: 0 }, lean = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -283,7 +285,7 @@ export default {
       if (focus.f !== 0 && focus.s) {
         const P = toWorld(focus.s.x, focus.s.z, focus.s.y, rot), out = norm([P[0] || 0.01, 0, P[2] || 0.01]), f = focus.f, e = clamp(f, 0, 1.2);
         // A close place a little outside the star and above it, looking in; the star sits left of the middle, the card beside it.
-        const near = add(P, [out[0] * 2.1 + out[2] * 0.5, 1.25, out[2] * 2.1 - out[0] * 0.5]), base = focus.from && f < 1 ? focus.from : c, side = phone() ? 0 : 0.42;
+        const near = add(P, [out[0] * 1.55 + out[2] * 0.7, 0.62, out[2] * 1.55 - out[0] * 0.7]), base = focus.from && f < 1 ? focus.from : c, side = phone() ? 0 : 0.34;
         const hop = Math.sin(clamp(f) * Math.PI) * 0.10 * len(sub(base.pos, near));
         const pos = add(mix3(base.pos, near, e), [0, hop, 0]), t0 = base.near ? base.tgt : base.tgt ?? add(base.pos, base.f);
         const g = facing(pos, mix3(t0, add(P, scl(norm(cross([0, 1, 0], out)), -side)), clamp(e * 1.25)));
@@ -325,7 +327,7 @@ export default {
         for (const s of stars) {
           if (!s.on) continue;
           const chosen = lit.includes(s), pal = near.includes(s);
-          if (!(namesOn && !focus.s) && !chosen && !pal && s !== hot) continue;
+          if (focus.s === s || (!(namesOn && !focus.s) && !chosen && !pal && s !== hot)) continue;
           const mid = Math.hypot((s.sx - view.w * 0.56) / view.w, (s.sy - H * 0.5) / H);
           wants.push({ id: s.kind + s.i, x: s.sx, y: s.sy, w: s.t.length * CHAR + 4, pri: s === hot ? 9 : chosen ? 8 : pal ? 4 - mid : 2 - mid * 2 - s.sz * 0.05 + (s.kind === "element" ? 0.3 : 0), s, chosen });
         }
@@ -383,7 +385,7 @@ export default {
         if (focus.s && Math.abs(S - focus.at) > 0.12 && !focus.tw?.isActive()) release();
         frameDt = Math.min(dt, 100);
         const cam = (lastCam = camera(S, rot, t));
-        shot = () => ({ ...shotAt(S, t, view.w / H, art, { cam }), fade: [fadeTop, fadeEnd], expo: 1 - 0.3 * clamp(focus.f) });
+        shot = () => ({ ...shotAt(S, t, view.w / H, art, { cam }), fade: [fadeTop, fadeEnd], expo: 1 - 0.18 * clamp(focus.f), streak: stepped ? 0 : clamp(16.7 / Math.max(dt, 8), 0.3, 1) * 0.8, hero: focus.s ? [focus.s.x, focus.s.y, focus.s.z, clamp(focus.f)] : null });
         if (stepped && (S !== was || focus.tw?.isActive() || focus.f !== lastF || orbit.drag || Math.abs(orbit.vy) > 1e-4)) { lastF = focus.f; sh.touch(); }
         starsOn = !noGL && S > 0.02 && S < 3.45;
         for (const s of stars) { const P = project(toWorld(s.x, s.z, s.y, rot), cam); s.on = !!P && P[0] > 4 && P[0] < view.w - 4 && P[1] > 4 && P[1] < H - 4; if (P) { s.sx = P[0]; s.sy = P[1]; s.sz = P[2]; } }
@@ -409,7 +411,7 @@ export default {
       const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0]));
       sh.pause(!awake); flight.inert = S > 5.9; fade(flight, S < 6.15 ? 1 : 0);
       ice.enter(out, S > 6.2);
-      fade(end, smooth(7.45, 7.6, S)); fade(rail, 1 - smooth(5.0, 5.3, S));
+      fade(end, smooth(7.45, 7.6, S)); fade(rail, (1 - smooth(5.0, 5.3, S)) * (1 - clamp(focus.f)));
       if (S > 5.9) chap = -1;
     }
     onFrame(frame);

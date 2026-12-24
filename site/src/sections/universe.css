@@ -64,6 +64,9 @@
 .uni-rail button:hover { color: var(--b); }
 .uni-rail button.on { color: var(--pop); }
 
+/* The list of found stars opens over the rail */
+.uni-pin:has(.uni-sug:not(:empty)) .uni-rail { visibility: hidden !important; }
+
 /* Find a star */
 .uni-find { position: absolute; z-index: 4; right: var(--gutter); bottom: clamp(32px, 5vh, 56px); width: 320px; opacity: 0; visibility: hidden; }
 .uni-find svg { position: absolute; left: 18px; top: 15px; width: 18px; height: 18px; fill: none; stroke: var(--b); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
@@ -83,8 +86,9 @@
 .uni-grey { opacity: 0; visibility: hidden; pointer-events: none; }
 .uni-ice { display: grid; place-items: center; padding: 0; border: 0; color: var(--b); background: none; touch-action: pan-y; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .uni-ice:disabled { pointer-events: none; visibility: hidden; }
-.uni-ice.no-gl { background: #08090d; }
-.uni-ice.no-gl::before { content: "Taste Atlas"; font: 900 14vw/.9 var(--display); text-transform: uppercase; }
+.uni-ice.no-gl.is-out { background: #08090d; }
+.uni-ice.no-gl.is-out::before { content: "Taste Atlas"; font: 900 14vw/.9 var(--display); text-transform: uppercase; }
+.uni-ice.no-gl.is-out .uni-hold { display: none; }
 .uni-hold { position: absolute; bottom: max(7%, 32px); z-index: 1; padding: 14px 22px; border-radius: 999px; background: var(--k); font: 500 15px/1 var(--mono); white-space: nowrap; }
 .uni-ice:focus-visible { outline: none; }
 .uni-ice:focus-visible .uni-hold { outline: 2px solid var(--pop); outline-offset: 4px; }

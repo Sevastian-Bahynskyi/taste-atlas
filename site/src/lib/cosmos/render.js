@@ -32,7 +32,7 @@ export function createCosmos(gl, world, quality) {
     return strip >= STRIPS;
   }
 
-  let lensAt = -1, lens = null;
+  let lensAt = -1, lens = null, was = null;
   function stars(s, to, common) {
     if (!dots.ready()) return;
     const rc = len(sub(s.cam.pos, s.bh)) / s.rs, bent = s.hole && rc < 60;
@@ -42,7 +42,9 @@ export function createCosmos(gl, world, quality) {
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
     // The galaxy's stars bend only once the camera is near the hole and they lie far beyond it.
     const near = bent && rc < 14;
-    setUniforms(gl, dots, { ...common, SIZE: [to.w, to.h], GAIN: s.starGain ?? 1, SPIKES: near ? 0 : 1, SCENE: T.cover, MAP: T.map, GAL: s.galaxy ? 1 : 0 });
+    setUniforms(gl, dots, { ...common, SIZE: [to.w, to.h], GAIN: s.starGain ?? 1, SPIKES: near ? 0 : 1, SCENE: T.cover, MAP: T.map, GAL: s.galaxy ? 1 : 0,
+      STREAK: was && s.streak ? s.streak : 0, ...(was ? { QP: was.pos, QF: was.f, QR: was.r, QU: was.u, QZ: was.z } : {}), HERO: s.hero ?? [0, 0, 0, 0] });
+    was = s.cam;
     const run = (LENS, IMAGE, from, n) => { if (n > 0) { setUniforms(gl, dots, { LENS, IMAGE, ...(LENS ? { LN: IMAGE ? lens.second : lens.first } : {}) }); gl.drawArrays(gl.POINTS, from, n); } };
     run(bent ? 1 : 0, 0, 0, S.sky);
     if (s.galaxy) run(near ? 1 : 0, 0, S.sky, S.count - S.sky);
@@ -56,7 +58,8 @@ export function createCosmos(gl, world, quality) {
     get ready() { return strip >= STRIPS; },
     /**
      * s: { t, cam: { pos, f, r, u, z }, rot, bh, bhn, rs, hole, galaxy, glow, word: { tex, c, x, y, lamp, fall, a } | null,
-     *      pieces: uniforms from debris() | null, sheet, piecesOn, expo, bloom, fade: [top, bottom], grey, flat }.
+     *      pieces: uniforms from debris() | null, sheet, piecesOn, expo, bloom, fade: [top, bottom], grey, flat,
+     *      streak: how much of the last frame's movement shows as motion blur, hero: [x, y, z, 0..1] the star in focus }.
      * w, h: size to render at. out: where on the canvas ({ x, y, w, h, scissor }).
      */
     draw(s, w, h, out) {

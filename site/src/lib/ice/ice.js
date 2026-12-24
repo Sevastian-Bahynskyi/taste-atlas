@@ -188,7 +188,7 @@ const FROZEN = `
   vec2 nd = vStart.xy / ((uStand - vStart.z) * uTan);
   float rim = max(abs(nd.x), abs(nd.y));
   float onFace = smoothstep(.0, .25, vStartN.z) * mix(1., smoothstep(1.02, .74, rim), min(uAway * 5., 1.));
-  float line = texture2D(roughnessMap, vRoughnessMapUv).r, crack = smoothstep(.70, .84, line) + .22 * smoothstep(.2, .8, line);
+  float line = texture2D(roughnessMap, vRoughnessMapUv).r, crack = .8 * smoothstep(.82, .94, line) + .20 * smoothstep(.3, .9, line);
   float away = length((nd - uHit) * vec2(uTan.x / uTan.y, 1.)), open = uCrack > 0. ? smoothstep(uCrack * 2.7, uCrack * 2.7 - .5, away) : 0.;
   vec3 page = texture2D(uPage, clamp((nd + normal.xy * .06 * open) * .5 + .5, .002, .998)).rgb;
   float keep = onFace * mix(mix(1., .66, open), .30 * (.55 + .45 * smoothstep(.2, .9, normal.z)), uAway) * (1. - uThaw);
@@ -363,9 +363,9 @@ function create(host, map, page) {
 
 /**
  * host: the button the ice lives in. page(): the canvas of the average page. push(dtSeconds): called while someone holds
- * before the ice is free, to carry them out.
+ * before the ice is free, to carry them out; freed(): that hold has just got them out.
  */
-export function mountIce(host, { page, push }) {
+export function mountIce(host, { page, push, freed, webgl = true }) {
   const hint = host.querySelector(".uni-hold");
   const pointer = { x: 0, y: 0 }, hit = { x: 0, y: 0 };
   let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0, shown = false;
@@ -403,10 +403,12 @@ export function mountIce(host, { page, push }) {
     // The grey page under it is the same picture, so it can simply be there or not.
     if (gl) gl.canvas.style.visibility = approach > 0 ? "visible" : "hidden";
     host.disabled = !shown;
+    host.classList.toggle("is-out", approach > .5);
     says();
   };
+  if (!webgl) host.classList.add("no-gl");
   async function prepare() {
-    if (!near || gl || loading) return;
+    if (!webgl || !near || gl || loading) return;
     loading = true;
     try {
       const map = await gallery();
@@ -434,7 +436,7 @@ export function mountIce(host, { page, push }) {
     }
   }, { rootMargin: "400px 0px" }).observe(host);
 
-  let visible = false;
+  let visible = false, pushed = false;
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) reset();
@@ -442,7 +444,9 @@ export function mountIce(host, { page, push }) {
   onFrame((now, ms) => {
     if (!visible || !shown) return;
     const dt = clamp(ms / 1000, 0, .05), prev = progress, out = free();
-    if (holding && !out) push(dt);
+    if (holding && !out) { push(dt); pushed = true; }
+    if (out && pushed) { pushed = false; freed(); }
+    if (!holding && !out) pushed = false;
     if (!gl || !approach) return;
     progress = !out ? 0 : reduced ? Number(holding) : clamp(progress + dt * (holding ? 1 / 1.25 : -1 / 2.2));
     if (prev !== progress) {
