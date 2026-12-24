@@ -57,7 +57,7 @@ export function createCosmos(gl, world, quality) {
     prepare: paintMap,
     get ready() { return strip >= STRIPS; },
     /**
-     * s: { t, cam: { pos, f, r, u, z }, rot, bh, bhn, rs, hole, galaxy, glow, word: { tex, c, x, y, lamp, fall, a } | null,
+     * s: { t, cam: { pos, f, r, u, z }, rot, bh, bhn, rs, hole, galaxy, glow, word: { tex, c, x, y, lamp, fall, a, tear } | null,
      *      pieces: uniforms from debris() | null, sheet, piecesOn, expo, bloom, fade: [top, bottom], grey, flat,
      *      streak: how much of the last frame's movement shows as motion blur, hero: [x, y, z, 0..1] the star in focus }.
      * w, h: size to render at. out: where on the canvas ({ x, y, w, h, scissor }).
@@ -76,7 +76,7 @@ export function createCosmos(gl, world, quality) {
       const pieces = s.hole && s.pieces && s.piecesOn > 0;
       if (!pass(gl, "cosmos", T.scene, {
         ...common, HOLE: s.hole ? 1 : 0, BHN: s.bhn, E1: s.bhe, RING: T.ring ?? NX, GLOW: s.glow ?? 1, BLUE: Math.min(1.5, 1 / Math.sqrt(1 - 1 / Math.max(1.0001, len(sub(s.cam.pos, s.bh)) / s.rs))), GAL: s.galaxy ? 1 : 0, LAYERS: quality.layers, MAP: T.map, NX,
-        WL: word ? [...word.lamp, word.fall] : [0, 0, 0, 1], PA: pieces ? s.piecesOn : 0, SHEET: s.sheet ?? NX, ...(pieces ? s.pieces : {}),
+        TEAR: word?.tear ?? 1, WL: word ? [...word.lamp, word.fall] : [0, 0, 0, 1], PA: pieces ? s.piecesOn : 0, SHEET: s.sheet ?? NX, ...(pieces ? s.pieces : {}),
       })) return false;
       // Stars read what covers them from a small copy: a target cannot be read while it is drawn to.
       T.cover = target(gl, fmt, Math.max(1, w >> 1), Math.max(1, h >> 1), T.cover);

@@ -58,8 +58,8 @@
 .uni-shuffle { background: rgb(var(--night) / .6); }
 
 /* Chapters */
-.uni-rail { position: absolute; z-index: 4; right: var(--gutter); bottom: calc(clamp(32px, 5vh, 56px) + 66px); margin: 0; padding: 0; list-style: none; display: grid; justify-items: end; isolation: isolate; }
-.uni-rail::before { content: ""; position: absolute; z-index: -1; inset: -48px calc(-1 * var(--gutter)) -48px -64px; pointer-events: none; background: radial-gradient(farthest-side at 100% 50%, rgb(var(--night) / .74), rgb(var(--night) / .5) 50%, rgb(var(--night) / 0)); }
+.uni-rail { position: absolute; z-index: 4; right: var(--gutter); bottom: calc(clamp(32px, 5vh, 56px) + 88px); margin: 0; padding: 0; list-style: none; display: grid; justify-items: end; isolation: isolate; }
+.uni-rail::before { content: ""; position: absolute; z-index: -1; inset: -40px calc(-1 * var(--gutter)) -28px -64px; pointer-events: none; background: radial-gradient(farthest-side at 100% 50%, rgb(var(--night) / .74), rgb(var(--night) / .5) 50%, rgb(var(--night) / 0)); }
 .uni-rail button { padding: 9px 0; border: 0; background: none; cursor: pointer; font: 500 13px/1 var(--mono); color: var(--b2); text-shadow: 0 0 6px rgb(var(--night) / .9); transition: color .2s; }
 .uni-rail button:hover { color: var(--b); }
 .uni-rail button.on { color: var(--pop); }
@@ -86,8 +86,6 @@
 .uni-grey { opacity: 0; visibility: hidden; pointer-events: none; }
 .uni-ice { display: grid; place-items: center; padding: 0; border: 0; color: var(--b); background: none; touch-action: pan-y; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .uni-ice:disabled { pointer-events: none; visibility: hidden; }
-.uni-ice.no-gl.is-out { background: #08090d; }
-.uni-ice.no-gl.is-out::before { content: "Taste Atlas"; font: 900 14vw/.9 var(--display); text-transform: uppercase; }
 .uni-ice.no-gl.is-out .uni-hold { display: none; }
 .uni-hold { position: absolute; bottom: max(7%, 32px); z-index: 1; padding: 14px 22px; border-radius: 999px; background: var(--k); font: 500 15px/1 var(--mono); white-space: nowrap; }
 .uni-ice:focus-visible { outline: none; }
@@ -119,3 +117,4 @@ html.uni-average .platform-switch [aria-current] { background: #7c7c7f !importan
 .uni-sky picture { position: absolute; inset: 0; visibility: hidden; }
 .uni-sky picture.on { visibility: visible; }
 .uni-sky img { width: 100%; height: 100%; object-fit: cover; }
+.uni-flight.is-done > :not(.uni-sky) { visibility: hidden !important; }

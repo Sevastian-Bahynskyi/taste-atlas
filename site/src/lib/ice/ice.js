@@ -363,17 +363,20 @@ function create(host, map, page) {
 
 /**
  * host: the button the ice lives in. page(): the canvas of the average page. push(dtSeconds): called while someone holds
- * before the ice is free, to carry them out; freed(): that hold has just got them out.
+ * before the ice is free, to carry them out; freed(seconds): glide on to the finished picture.
  */
 export function mountIce(host, { page, push, freed, webgl = true }) {
   const hint = host.querySelector(".uni-hold");
   const pointer = { x: 0, y: 0 }, hit = { x: 0, y: 0 };
   let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0, shown = false;
   const free = () => approach >= .97;
-  const says = () => { const t = free() ? (progress === 1 ? "Release to freeze" : "Hold to thaw") : "Hold to break out"; if (hint.textContent !== t) hint.textContent = t; };
+  const says = () => { const t = free() ? (progress === 1 ? "Release to freeze" : "Hold to thaw") : "Hold or scroll to break out"; if (hint.textContent !== t) hint.textContent = t; };
   const release = () => { holding = false; };
+  // A press (keyboard, switch, screen reader) does what a hold does, without holding: out of the ice, then thaw or freeze.
+  let latched = false, downAt = 0;
+  const press = () => { if (!free()) freed(2.6); else latched = !latched; };
   const reset = () => {
-    release();
+    release(); latched = false;
     progress = 0;
     pointer.x = pointer.y = 0;
     host.dataset.cursor = "Hold";
@@ -394,8 +397,9 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
   host.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; });
   for (const event of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) host.addEventListener(event, release);
   host.addEventListener("contextmenu", (e) => e.preventDefault());
-  host.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); holding = true; } });
-  host.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") release(); });
+  host.addEventListener("keydown", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!e.repeat) downAt = e.timeStamp; holding = true; });
+  host.addEventListener("keyup", (e) => { if (e.key !== " " && e.key !== "Enter") return; release(); if (e.timeStamp - downAt < 350) press(); });
+  host.addEventListener("click", (e) => { if (e.detail === 0) press(); });
   window.addEventListener("blur", release);
   document.addEventListener("visibilitychange", release);
 
@@ -448,7 +452,7 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
     if (out && pushed) { pushed = false; freed(); }
     if (!holding && !out) pushed = false;
     if (!gl || !approach) return;
-    progress = !out ? 0 : reduced ? Number(holding) : clamp(progress + dt * (holding ? 1 / 1.25 : -1 / 2.2));
+    progress = !out ? 0 : reduced ? Number(holding || latched) : clamp(progress + dt * (holding || latched ? 1 / 1.25 : -1 / 2.2));
     if (prev !== progress) {
       host.style.setProperty("--thaw", progress.toFixed(3));
       if (!prev || !progress) host.dataset.cursor = progress ? "" : "Hold";

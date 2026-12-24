@@ -9,7 +9,7 @@
 uniform vec3 CP; uniform vec3 CF; uniform vec3 CR; uniform vec3 CU; uniform float Z;
 uniform float HOLE; uniform vec3 BH; uniform vec3 BHN; uniform vec3 E1; uniform float RS; uniform sampler2D RING; uniform float GLOW; uniform float BLUE;
 uniform float GAL; uniform float ROT; uniform float LAYERS; uniform sampler2D MAP; uniform sampler2D NX;
-uniform float WA; uniform vec3 WC; uniform vec3 WX; uniform vec3 WY; uniform vec4 WL; uniform sampler2D WORD;
+uniform float WA; uniform vec3 WC; uniform vec3 WX; uniform vec3 WY; uniform vec4 WL; uniform float TEAR; uniform sampler2D WORD;
 uniform float PA; uniform sampler2D SHEET; uniform vec4 PK[6]; uniform vec4 PS[6]; uniform vec4 PR[6]; uniform vec4 PC[6]; uniform vec4 PX[6]; uniform vec4 PY[6];
 
 const float PI = 3.1415927, TAU = 6.2831853;
@@ -98,13 +98,16 @@ vec3 sky(vec3 d) {
 }
 
 // The masthead: a flat word in space. far = distance along the ray (or -1), ink = how much of a letter is there.
-// WL.xyz = the lamp that lights it, WL.w = how quickly that light falls off.
-float word(vec3 ro, vec3 rd, out float far, out vec3 face) {
+// WL.xyz = the lamp that lights it, WL.w = how quickly that light falls off. TEAR: how far the hole's bend has taken hold
+// of it (0 the letters are whole, as if light ran straight from ro0 along rd0; 1 the truth).
+float word(vec3 ro, vec3 rd, vec3 ro0, vec3 rd0, out float far, out vec3 face) {
   far = -1.0; face = vec3(0.0);
   if (WA <= 0.0) return 0.0;
   vec3 n = cross(WX, WY); float s = dot(WC - ro, n) / dot(rd, n);
   if (s <= 0.0) return 0.0;
-  vec3 q = ro + rd * s - WC; vec2 uv = vec2(dot(q, WX) / dot(WX, WX), dot(q, WY) / dot(WY, WY)) * 0.5 + 0.5;
+  vec3 q = ro + rd * s - WC;
+  if (TEAR < 1.0) { float s0 = dot(WC - ro0, n) / dot(rd0, n); q = mix(ro0 + rd0 * s0 - WC, q, TEAR); }
+  vec2 uv = vec2(dot(q, WX) / dot(WX, WX), dot(q, WY) / dot(WY, WY)) * 0.5 + 0.5;
   far = s;
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
   vec3 l = WC + q - WL.xyz;
@@ -283,7 +286,7 @@ void main() {
   }
 
   // The galaxy and the masthead, whichever is nearer first; then the sky.
-  float far; vec3 face; float ink = word(ro, rd, far, face), tp = -ro.y / (abs(rd.y) < 1e-4 ? 1e-4 : rd.y);
+  float far; vec3 face; float ink = word(ro, rd, CP, rd0, far, face), tp = -ro.y / (abs(rd.y) < 1e-4 ? 1e-4 : rd.y);
   bool wordFirst = ink > 0.0 && (tp < 0.0 || far < tp);
   if (wordFirst) { col += tr * ink * face; tr *= 1.0 - ink; }
   if (GAL > 0.0 && !before && tr > 0.004) galaxy(ro, rd, 1e4, col, tr);

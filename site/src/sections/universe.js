@@ -33,7 +33,7 @@ const CH = [
   { name: "Universe", from: -1, to: 0.80, go: 0 },
   { name: "Names", from: 1.10, to: 2.12, go: 1.6 },
   { name: "Pairs", from: 2.38, to: 3.36, go: 2.85 },
-  { name: "The average", from: 3.85, to: 5.02, go: 4.35 },
+  { name: "The average", from: 3.85, to: 5.02, go: 4.62 },
   { name: "Escape", from: 6.2, to: 99, go: LENGTH },
 ];
 const chapterAt = (s) => { let k = 0; CH.forEach((c, i) => { if (s >= c.from - 0.1) k = i; }); return k; };
@@ -74,8 +74,8 @@ export default {
           <div class="uni-card" role="status" aria-live="polite"><span class="uni-card-k"></span><strong class="uni-card-t"></strong><span class="uni-card-d"></span><span class="uni-card-p"></span></div>
         </div>
         <canvas class="uni-grey" aria-hidden="true"></canvas>
-        <button class="uni-ice" type="button" data-cursor="Hold" aria-label="Everything here is average, and frozen. Hold to break out of the ice; hold again to thaw it and see the gallery inside." disabled>
-          <span class="uni-hold">Hold to break out</span>
+        <button class="uni-ice" type="button" data-cursor="Hold" aria-label="Everything here is average, and frozen. Hold or press to break out of the ice; again to thaw it and see the gallery inside." disabled>
+          <span class="uni-hold">Hold or scroll to break out</span>
         </button>
         <div class="uni-end">
           <p class="uni-p">All of it is one folder your agent reads before it writes a line of interface.</p>
@@ -129,11 +129,13 @@ export default {
     // pictures of the same scene (public/universe), fetched only then.
     const noGL = sky.classList.contains("no-gl"), stepped = reduced || noGL;
     if (stepped) el.classList.add("uni-stepped");
-    if (noGL) { copies[1].querySelector(".uni-p").textContent = "Search for one by name to open it."; copies[2].querySelector(".uni-p").textContent = "Press a word to swap it. Shuffle finds three more."; sky.innerHTML = STILLS.slice(0, 5).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join(""); }
+    if (noGL && !touch) copies[1].querySelector(".uni-p").textContent = "Point at one to read it, click to open it. Or search for it by name."; sky.innerHTML = STILLS.slice(0, 5).concat(LENGTH).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join(""); }
 
     /* ---------------------------------------------------------------- where the reader is */
+    // Inside the hole the site's own bar turns average with the rest, and only there: also on leaving in a jump.
+    const average = (on) => document.documentElement.classList.toggle("uni-average", on);
     let S = 0, active = false, fadeTop = 1, fadeEnd = 0;
-    new IntersectionObserver(([e]) => { active = e.isIntersecting; if (!active) { ice.reset(); hide(); } }).observe(el);
+    new IntersectionObserver(([e]) => { active = e.isIntersecting; if (!active) { ice.reset(); hide(); average(false); } }).observe(el);
     const nearestStill = (s) => STILLS.reduce((b, v, i) => (Math.abs(v - s) < Math.abs(STILLS[b] - s) ? i : b), 0);
     const yAt = (s) => el.getBoundingClientRect().top + lenis.scroll + (stepped ? nearestStill(s) : s) * H;
     const go = (s, o = {}) => lenis.scrollTo(yAt(s), stepped ? { immediate: true } : { duration: 1.6, ...o });
@@ -143,7 +145,7 @@ export default {
       page: () => greyCv,
       // Holding on the grey page carries you out: slowly while it only cracks, then it gives.
       push: (dt) => { if (stepped) { go(LENGTH); return; } const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0])); lenis.scrollTo(lenis.scroll + H * dt * mix(0.34, 0.85, smooth(0.3, 0.7, out)), { immediate: true, force: true }); },
-      freed: () => { if (!stepped) lenis.scrollTo(yAt(7.9), { duration: 1.4, force: true }); },
+      freed: (seconds = 1.4) => { if (stepped) go(LENGTH); else lenis.scrollTo(yAt(7.9), { duration: seconds, force: true }); },
     });
 
     const orbit = { yaw: 0, pitch: 0, vy: 0, vp: 0, drag: false, moved: 0 }, lean = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -201,7 +203,7 @@ export default {
     function choose(s) {
       if (pairing() && !focus.s) { brief.pick(s); if (touch) show(s); return; }
       if (touch && hot !== s) { show(s); return; }
-      if (focus.s === s) open(s); else flyTo(s);
+      if (focus.s === s || noGL) open(s); else flyTo(s);
     }
     const open = (s) => { const k = s.kind === "effect" ? ["shaders"] : [s.kind, s.i]; release(true); goTo(...k); };
 
@@ -228,7 +230,7 @@ export default {
         if (best) { e.preventDefault(); flyTo(best); }
       }
     });
-    const find = mountFind(el, stars, { live: () => active && starsOn, pick: (s) => { if (noGL) open(s); else if (pairing()) brief.pick(s); else flyTo(s); } });
+    const find = mountFind(el, stars, { live: () => active && starsOn, pick: (s) => { if (pairing()) brief.pick(s); else if (noGL) open(s); else flyTo(s); } });
 
     /* ---- the brief's three stars, as strings you can pluck */
     let three = null;
@@ -265,11 +267,11 @@ export default {
     }
     let frameDt = 16;
     function camera(s, rot, t) {
-      const aspect = view.w / H; let c = pose(s, rot, aspect);
+      const aspect = noGL ? art_() : view.w / H; let c = pose(s, rot, aspect);
       const wide = c.z, free = pose(s, rot);               // free: the same pose with the subject in the middle
       const loose = 1 - smooth(4.9, 5.2, s);              // near the hole the view is no longer yours
       const tip = aspect < TALL ? Math.asin(clamp(dot(cross(free.f, c.f), c.r), -1, 1)) : 0;
-      const pw = three ? smooth(2.2, 2.55, s) * (1 - smooth(3.3, 3.75, s)) : 0;
+      const pw = three && !noGL ? smooth(2.2, 2.55, s) * (1 - smooth(3.3, 3.75, s)) : 0;
       if (pw > 0) c = { ...c, ...follow({ ...free, z: wide }, pw, rot, aspect, frameDt) }; else frameOn.c = null;
       let tgt = c.tgt, o = sub(c.pos, tgt), z = wide;
       if (arrive.v > 0) o = scl(o, 1 + 6 * arrive.v);
@@ -293,10 +295,12 @@ export default {
       }
       return c;
     }
+    // Without WebGL the sky is a picture cropped to cover the screen; stars are placed through that picture's own frame.
+    const art_ = () => (view.w / H <= 0.9 ? 860 / 1860 : 1.6), tallness = () => (noGL ? Math.max(H, view.w / art_()) : H);
     function aimed(pos, tgt, up) { const f = norm(sub(tgt, pos)), r = norm(cross(f, up)); return { pos, f, r, u: cross(r, f) }; }
     function project(p, c) {
       const q = sub(p, c.pos), z = dot(q, c.f);
-      return z < 0.15 ? null : [view.w / 2 + (dot(q, c.r) / z / c.z) * H, H / 2 - (dot(q, c.u) / z / c.z) * H, z];
+      return z < 0.15 ? null : [view.w / 2 + (dot(q, c.r) / z / c.z) * tallness(), H / 2 - (dot(q, c.u) / z / c.z) * tallness(), z];
     }
 
     /* ---------------------------------------------------------------- names on the sky */
@@ -387,7 +391,7 @@ export default {
         const cam = (lastCam = camera(S, rot, t));
         shot = () => ({ ...shotAt(S, t, view.w / H, art, { cam }), fade: [fadeTop, fadeEnd], expo: 1 - 0.18 * clamp(focus.f), streak: stepped ? 0 : clamp(16.7 / Math.max(dt, 8), 0.3, 1) * 0.8, hero: focus.s ? [focus.s.x, focus.s.y, focus.s.z, clamp(focus.f)] : null });
         if (stepped && (S !== was || focus.tw?.isActive() || focus.f !== lastF || orbit.drag || Math.abs(orbit.vy) > 1e-4)) { lastF = focus.f; sh.touch(); }
-        starsOn = !noGL && S > 0.02 && S < 3.45;
+        starsOn = S > 0.02 && S < 3.45;
         for (const s of stars) { const P = project(toWorld(s.x, s.z, s.y, rot), cam); s.on = !!P && P[0] > 4 && P[0] < view.w - 4 && P[1] > 4 && P[1] < H - 4; if (P) { s.sx = P[0]; s.sy = P[1]; s.sz = P[2]; } }
         stringsOn = smooth(2.32, 2.5, S) * (1 - smooth(3.3, 3.45, S)) * (1 - clamp(focus.f));
         const ci = chapterAt(S);
@@ -398,18 +402,18 @@ export default {
           boxes = [...(copies[ci] ? [...copies[ci].children].map((n) => box(n, 14)) : []), box(rail, 10), box(find.box, 10), { l: 0, t: 0, r: view.w, b: 76 }];
         }
         fade(find.box, 1 * (1 - smooth(3.3, 3.45, S)));
-        if (!noGL) { drawLabels(cam, rot, boxes); drawStrings(stepped ? 1e4 : dt, cam, rot); }
-        else [...sky.children].forEach((n, i) => n.classList.toggle("on", STILLS[i] === S));
+        drawLabels(cam, rot, boxes); drawStrings(stepped ? 1e4 : dt, cam, rot);
+        if (noGL) [...sky.children].forEach((n, i) => n.classList.toggle("on", STILLS[i] === S));
         if (hot && hot.on) {
           if (phone()) card.style.transform = `translate3d(16px,${(H - cardH - 88).toFixed(0)}px,0)`;
-          else { const left = hot.sx < view.w * 0.62, y = clamp(hot.sy + (focus.s ? -cardH / 2 : 24), 88, H - cardH - 24); card.style.transform = `translate3d(${(left ? hot.sx + (focus.s ? 64 : 30) : hot.sx - 30 - cardW).toFixed(0)}px,${y.toFixed(0)}px,0)`; }
+          else { const y = clamp(hot.sy + (focus.s ? -cardH / 2 : 24), 88, H - cardH - 24), r = hot.sx + 30 + cardW, left = r < view.w - 24 && !(!focus.s && r > view.w - 350 && y + cardH > H - 330); card.style.transform = `translate3d(${(left ? hot.sx + (focus.s ? 64 : 30) : hot.sx - 30 - cardW).toFixed(0)}px,${y.toFixed(0)}px,0)`; }
         }
       }
       fade(too, smooth(5.46, 5.56, S) * (1 - smooth(5.70, 5.78, S)));
-      fade(greyCv, smooth(6.12, 6.24, S));
-      document.documentElement.classList.toggle("uni-average", S > 6.1 && S < SCORE.escape[0] + 0.42);
+      fade(greyCv, noGL && S === LENGTH ? 0 : smooth(6.12, 6.24, S)); if (noGL) { sky.lastChild.classList.toggle("on", S === LENGTH); flight.classList.toggle("is-done", S === LENGTH); }
+      average(S > 6.1 && S < SCORE.escape[0] + 0.36 && top <= 0 && top > -(stepped ? STILLS.length - 1 : LENGTH) * H);
       const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0]));
-      sh.pause(!awake); flight.inert = S > 5.9; fade(flight, S < 6.15 ? 1 : 0);
+      sh.pause(!awake); flight.inert = S > 5.9; fade(flight, S < 6.15 || (noGL && S === LENGTH) ? 1 : 0);
       ice.enter(out, S > 6.2);
       fade(end, smooth(7.45, 7.6, S)); fade(rail, (1 - smooth(5.0, 5.3, S)) * (1 - clamp(focus.f)));
       if (S > 5.9) chap = -1;
