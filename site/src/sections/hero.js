@@ -22,6 +22,7 @@ const say = (name) => name.split(" / ")[0];
 export default {
   id: "hero",
   mount(el, atlas) {
+    const away = scrollY > innerHeight || location.hash.length > 1; // read before anything is built: it forces a layout
     initChrome(atlas);
     const s = atlas.stats, styleAt = new Map(atlas.styles.map((x, i) => [x.name, i]));
     const names = Object.keys(POSTERS).filter((n) => styleAt.has(n) && isSkinnable(n));
@@ -94,12 +95,14 @@ export default {
     try { seen = sessionStorage.getItem(SEEN) === "1"; sessionStorage.setItem(SEEN, "1"); } catch { /* private mode: play it */ }
     // The first frame leaves once this one, which looks the same, has been laid out.
     const first = document.getElementById("first");
-    const settle = () => {
+    const settle = () => { // may be called twice: at the end of the timeline and by its clock
       el.classList.remove("is-opening"); wall.classList.remove("is-average"); claim.classList.remove("is-average");
       if (shape()) tiles.forEach((t, i) => set(i, t.name, false));
+      if (live) return;
       speak("Bauhaus"); live = true;
+      window.__atlasOpened = true; dispatchEvent(new Event("atlas:opened")); // main.js mounts the sections below now
     };
-    const skip = seen || reduced || scrollY > innerHeight || location.hash.length > 1;
+    const skip = seen || reduced || away;
     el.classList.toggle("is-opening", !skip); // before anything is measured, so nothing fades out first
     shape();
     if (skip) {

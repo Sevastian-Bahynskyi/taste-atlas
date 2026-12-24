@@ -15,8 +15,8 @@ atlas.stats.shaders -= droppedShaders.size;
 
 const app = document.getElementById("app");
 // Each section builds its own DOM into a <section> and wires its own motion; order is the page order.
-// The hero mounts now; the rest mount one per frame while its opening plays, so the opening never waits on sections
-// far down the page. A deep link mounts everything at once.
+// The hero mounts now; the rest mount one per frame once its opening has played (or as soon as someone touches the
+// page), so the opening never waits on sections far down the page. A deep link mounts everything at once.
 const EAGER = location.hash.length > 1 ? Infinity : 1; // the hero
 const mount = (s, el) => { try { s.mount(el, atlas); } catch (err) { console.error(`section ${s.id}:`, err); } };
 const later = [];
@@ -33,7 +33,16 @@ const next = () => {
   if (job) { mount(...job); requestAnimationFrame(() => setTimeout(next, 0)); }
   else settle();
 };
-if (later.length) requestAnimationFrame(() => setTimeout(next, 0));
+let begun = false;
+const begin = () => { if (begun) return; begun = true; requestAnimationFrame(() => setTimeout(next, 0)); };
+if (later.length) {
+  if (window.__atlasOpened) begin();
+  else { addEventListener("atlas:opened", begin, { once: true }); setTimeout(begin, 4000); }
+  for (const ev of ["wheel", "touchmove", "scroll"]) addEventListener(ev, begin, { once: true, passive: true });
+  // a press or a key may jump to any section: have them all there before it is handled
+  const all = () => { begun = true; while (later.length) mount(...later.shift()); settle(); };
+  for (const ev of ["pointerdown", "keydown"]) addEventListener(ev, all, { once: true, capture: true });
+}
 document.fonts?.ready.then(() => { fontsIn = true; settle(); });
 
 // Compile every recipe that can run while the page is idle after the intro.
