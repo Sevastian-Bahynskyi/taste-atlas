@@ -136,13 +136,10 @@ export default {
     el.innerHTML = `
       <div class="gr-stage">
         <header class="gr-head">
-          <div class="gr-title">
-            <p class="label gr-k">Gradients · learned from grainient.supply</p>
-            <h2 class="gr-h kick"><span class="gr-h-l"><span class="gr-h-in">Light,</span></span><span class="gr-h-l"><span class="gr-h-in">not colour.</span></span></h2>
-          </div>
+          <h2 class="open-h gr-h"><span class="open-l gr-h-l"><span class="gr-h-in">Light,</span></span><span class="open-l open-r gr-h-l"><span class="gr-h-in">not <em>colour.</em></span></span></h2>
           <div class="gr-say">
             <p>A premium gradient is light falling on a dark ground. Most of the frame stays dark, colour peaks halfway up the ramp, the brightest point turns near-white, and a film grain keeps it from banding. It drifts 2&ndash;3&nbsp;% a second, no faster.</p>
-            <p>Five things vary from one to the next: the shape of the light, the ground, the hue, where the light comes from, and the grain. Sort the band by one, or open a tile.</p>
+            <p>Five things vary from one to the next: the shape of the light, the ground, the hue, where the light comes from, and the grain. Sort the band by one, or open a tile. Learned from grainient.supply.</p>
           </div>
         </header>
         <div class="gr-room">
@@ -152,9 +149,9 @@ export default {
             <aside class="gr-panel" hidden aria-live="polite" data-lenis-prevent></aside>
           </div>
           <div class="gr-bar">
-            <span class="label gr-lab" id="gr-lab">Sort by</span>
+            <span class="gr-lab" id="gr-lab">Sort by</span>
             <div class="gr-facets" role="group" aria-labelledby="gr-lab">${FACETS.map((F, i) => `<button type="button" class="gr-chip" data-f="${i}" aria-pressed="${i === 0}" data-cursor="Sort">${F.name}</button>`).join("")}</div>
-            <p class="gr-hint"></p>
+            <p class="hint gr-hint"></p>
           </div>
         </div>
       </div>`;
@@ -305,7 +302,7 @@ export default {
       }
       el.classList.toggle("is-standing", !ctx.horiz);
       if (arr) refreshTags();
-      hint.textContent = ctx.phone ? "Swipe sideways to turn it · tap a tile" : ctx.horiz ? "Drag or swipe sideways to turn the band · tap a tile to open it" : "Drag to turn the band · tap a tile to open it";
+      hint.innerHTML = `<span><b>Drag</b> to turn</span><span class="hint-fine"><b>Click</b> to open</span><span class="hint-touch"><b>Tap</b> to open</span>`;
       // camera: the z = 0 plane maps 1:1 to CSS px of the band
       const dist = (H / 2) / Math.tan(FOV / 2), f = 1 / Math.tan(FOV / 2), n = dist * 0.1, fa = dist * 6, a = W / H;
       const P = new Float32Array([f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, (2 * fa * n) / (n - fa), 0]);

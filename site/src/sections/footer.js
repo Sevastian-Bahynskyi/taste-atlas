@@ -1,4 +1,6 @@
-// Footer curtain, index, install tabs and copy controls.
+// The ending. After the ice there is one quiet page: the sentence, and the command as the largest thing you can press.
+// Press anywhere on the slab and it is copied; the slab says so and tells you what to ask first. Below it the index, and at
+// the very foot the first chapter comes back changed: THE AVERAGE, melting behind glass.
 import "./footer.css";
 import { gsap, ScrollTrigger, lenis, onFrame, reduced } from "../lib/motion.js";
 import { tile } from "../lib/stage.js";
@@ -8,12 +10,14 @@ const REPO = "https://github.com/Sevastian-Bahynskyi/taste-atlas";
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const CLONE = "git clone https://github.com/Sevastian-Bahynskyi/taste-atlas.git ~/.taste-atlas";
 const TARGETS = [
-  { id: "claude", label: "Claude Code", link: "ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas" },
-  { id: "codex", label: "Codex", link: "ln -s ~/.taste-atlas/skills/taste-atlas ~/.codex/skills/taste-atlas" },
+  { id: "claude", label: "Claude Code", link: "mkdir -p ~/.claude/skills && ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas" },
+  { id: "codex", label: "Codex", link: "mkdir -p ~/.codex/skills && ln -s ~/.taste-atlas/skills/taste-atlas ~/.codex/skills/taste-atlas" },
 ];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// How far each letter of TASTE ATLAS drops (scaleY − 1), an uneven drip rather than a wave.
-const DRIP = [0.55, 1.35, 0.3, 0.95, 1.7, 0, 0.8, 1.9, 0.45, 1.2, 0.65];
+// What to ask first, one per copy.
+const ASKS = ["options for a pricing toggle", "a one-page site for a night ferry", "why does this page look generic?", "wear Swiss Style on the settings screen", "a 404 people will send to a friend"];
+// How far each letter of THE AVERAGE drops (scaleY − 1), an uneven drip rather than a wave.
+const DRIP = [0.55, 1.35, 0.3, 0, 0.95, 1.7, 0.8, 1.9, 0.45, 1.2, 0.65];
 
 export default {
   id: "footer",
@@ -25,36 +29,34 @@ export default {
       <div class="footer-curtain">
         <div class="footer-panel">
           <div class="footer-top wrapx">
-            <h2 class="footer-say kick">Stop shipping<br>the average.</h2>
+            <h2 class="open-h footer-say"><span class="open-l"><span>Stop shipping</span></span><span class="open-l open-r"><span>the <em>average.</em></span></span></h2>
             <div class="footer-act" id="install" aria-label="Install">
-              <p class="footer-act-t">One folder in your agent's skills. Clone once, link it, then ask for a screen or a fix. It reads the atlas before it writes a line of UI.</p>
-              <div class="footer-tabs" role="tablist" aria-label="Where to install">
-                ${TARGETS.map((t, i) => `<button type="button" role="tab" class="footer-tab" id="footer-tab-${t.id}" aria-controls="footer-p-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.label}</button>`).join("")}
-                <span class="footer-tab-ink" aria-hidden="true"></span>
+              <div class="footer-bar">
+                <div class="footer-tabs" role="tablist" aria-label="Where to install">
+                  ${TARGETS.map((t, i) => `<button type="button" role="tab" class="footer-tab" id="footer-tab-${t.id}" aria-controls="footer-p-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.label}</button>`).join("")}
+                </div>
+                <button type="button" class="btn go footer-copy"><span class="footer-copy-k">${TICK}</span><span class="footer-copy-t">Copy</span></button>
               </div>
               ${TARGETS.map((t, i) => `
                 <div class="footer-pane" role="tabpanel" id="footer-p-${t.id}" aria-labelledby="footer-tab-${t.id}"${i ? " hidden" : ""}>
-                  <pre class="footer-cmd"><code><span class="footer-ln"><span class="footer-ps">$ </span>${esc(CLONE)}</span><span class="footer-ln"><span class="footer-ps">$ </span>${esc(t.link)}</span><span class="footer-ln footer-ask"><span class="footer-ps">&gt; </span>options for a pricing toggle</span></code></pre>
+                  <pre class="footer-cmd"><code><span class="footer-ln">${esc(CLONE)}</span><span class="footer-ln">${esc(t.link).replace(" &amp;&amp; ", " &amp;&amp; <wbr>")}</span></code></pre>
                 </div>`).join("")}
-              <div class="footer-btns">
-                <button type="button" class="btn go footer-copy" data-cursor="Copy"><span class="footer-copy-t">Copy</span><span class="footer-copy-k">${TICK}</span></button>
-                <a class="btn footer-gh" href="${REPO}" target="_blank" rel="noopener" data-cursor="Open">GitHub</a>
-              </div>
-              <p class="footer-also">Also install what it hands off to: Impeccable, emil-design-eng, apple-design, frontend-design, Expo.</p>
+              <p class="footer-then" aria-live="polite"><span>Then ask:</span> <b>${ASKS[0]}</b></p>
             </div>
+            <p class="footer-also"><span>One folder, nothing else to install. To update it: <code>git -C ~/.taste-atlas pull</code></span><a class="footer-gh" href="${REPO}" target="_blank" rel="noopener">Read the source on GitHub</a></p>
           </div>
           <nav class="footer-index wrapx" aria-label="Site index">
             <div class="footer-col"><h3 class="footer-h">Page</h3><ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}</ol></div>
             <div class="footer-col footer-col-el"><h3 class="footer-h">${atlas.elements.length} elements</h3><ol>${atlas.elements.map((e, i) => row("#elements", shortTitle(e), e.ways.length + " ways", `data-kind="element" data-index="${i}"`)).join("")}</ol></div>
             <div class="footer-col"><h3 class="footer-h">${fams.length} style families</h3><ol>${fams.map((f) => row("#styles", f.name, String(f.count), `data-kind="style" data-index="${f.first}"`)).join("")}</ol></div>
           </nav>
-          <p class="footer-credits wrapx">Taste Atlas is MIT. Reels by Kevin Kopp, Dzianis Kravchu, Arshan Adili, Diego Aranda and others taught it. <a href="${REPO}" target="_blank" rel="noopener" data-cursor="Open">Read the source</a>.</p>
+          <p class="footer-credits wrapx">Taste Atlas is MIT. Reels by Kevin Kopp, Dzianis Kravchu, Arshan Adili, Diego Aranda and others taught it.</p>
           <div class="footer-markwrap" aria-hidden="true">
-            <div class="footer-mark">${[..."TASTE ATLAS"].map((c) => `<span class="footer-ch${c === " " ? " footer-sp" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join("")}</div>
+            <div class="footer-mark">${[..."THE AVERAGE"].map((c) => `<span class="footer-ch${c === " " ? " footer-sp" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join("")}</div>
           </div>
           <div class="footer-glass">
             <span>© 2026 Taste Atlas</span>
-            <span class="footer-hint">Type <kbd>slop</kbd>. Or <kbd>invent</kbd>.</span>
+            <span class="footer-hint">Type <kbd>slop</kbd> or <kbd>invent</kbd></span>
             <a href="#top" data-cursor="Top">Back to the top</a>
           </div>
         </div>
@@ -123,7 +125,7 @@ export default {
     const act = el.querySelector("#install");
     const installY = () => {
       const F = el.getBoundingClientRect().top + lenis.scroll, Hf = el.offsetHeight, C = reduced ? 0 : curtain();
-      const target = innerWidth < 1024 && innerHeight >= 720 ? el.querySelector(".footer-say") : act;
+      const target = innerHeight >= 720 ? el.querySelector(".footer-say") : act;
       const oi = target.getBoundingClientRect().top - panel.getBoundingClientRect().top;
       const want = Math.min(140, innerHeight * 0.16), LIP = 72; // below the page's rounded edge, with air
       const shift = (y) => C * (1 - Math.min(1, Math.max(0, (innerHeight - (F - y)) / Hf)));
@@ -158,44 +160,34 @@ async function write(text) {
 }
 
 function mountInstall(el) {
-  const tabs = [...el.querySelectorAll(".footer-tab")], ink = el.querySelector(".footer-tab-ink");
-  const panes = [...el.querySelectorAll(".footer-pane")];
-  let cur = 0;
-  const place = (anim) => { const t = tabs[cur]; gsap.to(ink, { x: t.offsetLeft, width: t.offsetWidth, duration: anim && !reduced ? 0.3 : 0, ease: "out" }); };
+  const tabs = [...el.querySelectorAll(".footer-tab")], panes = [...el.querySelectorAll(".footer-pane")], slab = el.querySelector(".footer-act");
+  let cur = 0, timer = 0, times = 0;
   const set = (i, focus) => {
     cur = i;
     tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
     panes.forEach((p, j) => { p.hidden = i !== j; });
-    place(true);
     if (focus) tabs[i].focus();
   };
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => set(i));
     t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); set((i + 1) % tabs.length, true); } });
   });
-  requestAnimationFrame(() => place(false));
-  document.fonts?.ready.then(() => place(false));
-  addEventListener("resize", () => place(false));
 
-  // Copy takes the two lines of the tab on show; the label scrambles to "Copied" and a tick draws.
-  const b = el.querySelector(".footer-copy"), t = b.querySelector(".footer-copy-t"), tick = b.querySelector(".footer-copy-k path");
-  gsap.set(tick, { strokeDashoffset: 1 });
-  let timer = 0;
-  b.addEventListener("click", async () => {
+  // The button is the control; the slab is a bigger target for the same thing, and stays selectable text.
+  const b = el.querySelector(".footer-copy"), t = b.querySelector(".footer-copy-t"), tick = b.querySelector("path"), ask = el.querySelector(".footer-then b"), then = el.querySelector(".footer-then span");
+  async function copy() {
     const ok = await write(CLONE + "\n" + TARGETS[cur].link);
     clearTimeout(timer);
-    b.classList.add("is-copied");
-    const label = ok ? "Copied" : "Select it";
-    if (reduced) t.textContent = label;
-    else gsap.to(t, { duration: 0.35, scrambleText: { text: label, chars: "upperAndLowerCase", speed: 1 }, overwrite: true });
-    gsap.fromTo(tick, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: reduced ? 0 : 0.32, ease: "out", delay: 0.08 });
-    timer = setTimeout(() => {
-      b.classList.remove("is-copied");
-      if (reduced) t.textContent = "Copy";
-      else gsap.to(t, { duration: 0.3, scrambleText: { text: "Copy", chars: "upperAndLowerCase", speed: 1 }, overwrite: true });
-      gsap.to(tick, { strokeDashoffset: 1, duration: 0.2 });
-    }, 1400);
-  });
+    t.textContent = ok ? "Copied" : "Select the lines";
+    if (!ok) return;
+    slab.classList.add("is-copied"); then.textContent = "Paste it in a terminal, then ask:";
+    const say = ASKS[times++ % ASKS.length];
+    if (reduced) ask.textContent = say; else gsap.to(ask, { duration: 0.5, scrambleText: { text: say, chars: "lowerCase", speed: 1 }, overwrite: true });
+    gsap.fromTo(tick, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: reduced ? 0 : 0.32, ease: "out" });
+    timer = setTimeout(() => { slab.classList.remove("is-copied"); t.textContent = "Copy"; }, 2600);
+  }
+  b.addEventListener("click", copy);
+  slab.addEventListener("click", (e) => { if (!e.target.closest("button, a") && !String(getSelection())) copy(); });
 }
 
 /* ------------------------------------------------------------------ easter eggs */
