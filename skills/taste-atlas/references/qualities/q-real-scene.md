@@ -168,6 +168,38 @@ Also: [Feedback you can feel](q-felt.md)
 - **Build path:** [expo-gl](https://docs.expo.dev/versions/v58.0.0/sdk/gl-view/) · [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=sqd5xv4n)
 - **Built with:** Unity, Lua scripting ([source 1](https://developer.apple.com/news/?id=sqd5xv4n))
 
+### Aardvark Book Club: go inside the box
+
+[aardvarkbookclub.com](https://www.aardvarkbookclub.com/) · site · Future Three, Eduard Bodak, Dylan Brouwer · checked 2026-12-24
+
+Also: [Nothing teleports](q-continuity.md), [Feedback you can feel](q-felt.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A subscription box opens under the scroll until its white inside fills the screen and becomes the background of the next message. Around it, one flat colour per section, 120 px headlines and a single springy motion vocabulary. The offer and one button are readable on the first screen.
+- **Contexts:** subscription or packaged goods; unboxing and gifting; shops with a playful voice
+- **Not for:** Quiet or luxury brands.
+- **Dial:** Subtle: a lid that lifts on hover. Loud: the three-screen zoom into the box.
+- **Technique:** Pre-rendered frame sequence of the box on a canvas, scrubbed in a sticky section and scaled until the interior covers the viewport; the next section uses the same colour so there is no cut.
+- **Needs:** A rendered or filmed box opening, 60 to 120 compressed frames, or the same built in CSS or SVG.
+- **Build path:** [MDN Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** Webflow, GSAP, Lenis, Barba ([source 1](https://www.awwwards.com/sites/aardvark-book-club), [source 2](https://animorio.com/en/journal/aardvark-book-club-how-its-made/))
+
+### Lightweight: a wheel inspected on a bench
+
+[lightweight.info/en](https://lightweight.info/en) · site · VKZ Studio · checked 2026-12-24
+
+Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give depth](q-light-focus.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A carbon wheel turns, narrows to its edge, splits open and closes while five short chapters pass. Silver, black, two thin circles and crosshairs, nothing else; the first colour photograph appears after ten screens and lands because of that.
+- **Contexts:** engineered objects; material and process stories; technical luxury
+- **Not for:** Shops where people come to compare models quickly.
+- **Dial:** Subtle: one part with two labelled views. Loud: a continuous scene of six screens.
+- **Technique:** Camera and part animation authored in a 3D tool and exported with the model; scroll sets the time of that clip; studio environment map for the light.
+- **Needs:** An accurate model with a baked animation clip.
+- **Build path:** [three.js glTF loading](https://threejs.org/manual/#en/load-gltf) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [React Three Fiber docs](https://r3f.docs.pmnd.rs/)
+- **Built with:** Next.js, React Three Fiber, three.js, GSAP ScrollSmoother ([source 1](https://www.awwwards.com/sites/lightweight), [source 2](https://animorio.com/en/journal/lightweight-how-its-made/))
+
 ## Also shows this quality
 
 - [6G Studio: free-fall avatar and helix of work](q-space.md#6g-studio-free-fall-avatar-and-helix-of-work): creative portfolio index; agency or studio home; music / artist page
@@ -180,3 +212,6 @@ Also: [Feedback you can feel](q-felt.md)
 - [Sunlitt · a time picker set in the sky](q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): sun alarms; outdoor planning
 - [Any Distance · turn a run into a share card](q-art-direction.md#any-distance--turn-a-run-into-a-share-card): workout summaries; trip cards
 - [Sky Guide · point at a star and move through time](q-space.md#sky-guide--point-at-a-star-and-move-through-time): sky maps; field guides
+- [Moto: light passing over one piece of metal](q-light-focus.md#moto-light-passing-over-one-piece-of-metal): cards, keys, tickets and other flat objects; membership or premium tiers; fintech without charts
+- [Sleep Well Creative: argument, then picture](q-art-direction.md#sleep-well-creative-argument-then-picture): long explainers; health and education campaigns; annual reports
+- [The Watch: an object between layers of type](q-type-object.md#the-watch-an-object-between-layers-of-type): single hero products; numbers or short model names; launch teasers

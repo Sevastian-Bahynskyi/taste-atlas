@@ -75,6 +75,21 @@ Also: [One answer without opening the app](q-ambient-glance.md)
 - **Needs:** An event deadline and camera permission.
 - **Build path:** [VisionCamera](https://github.com/margelo/react-native-vision-camera) · [expo-camera](https://docs.expo.dev/versions/v58.0.0/sdk/camera/)
 
+### Maxima Therapy: nothing sits quite straight
+
+[maximatherapy.com](https://maximatherapy.com/) · site · KOKI-KIKO, Louis Paquet, Nicolas Garnier · checked 2026-12-24
+
+Also: [Art direction carries the page](q-art-direction.md), [Feedback you can feel](q-felt.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The line 'see life from a different angle' becomes a physical rule: cards, photos, menu and section edges are a few degrees off, and a big illustrated wheel turns a quarter for each programme with a small wind-up and overshoot. Warm without being childish, and about 1.7 MB. Developer jury average 7.98.
+- **Contexts:** care, education or family services; programmes or stages of life; playful pricing or service cards
+- **Not for:** Brands whose promise is precision.
+- **Dial:** Subtle: cards tilted 2 to 6 degrees that straighten on focus. Loud: the page-wide wheel and a pile of cards peeled by scroll.
+- **Technique:** Flat shapes on canvas and SVG; rotation tween with anticipation (about 3 degrees back), a quarter turn, about 6 degrees of overshoot; a sticky pile of cards where each scroll step moves and rotates the top one away.
+- **Needs:** Flat illustrations built from simple shapes.
+- **Build path:** [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/)
+
 ## Also shows this quality
 
 - [Mecha Corporation: isometric robot street](q-real-scene.md#mecha-corporation-isometric-robot-street): hardware / robotics product landing; deep-tech company home; feature tour where each object is a feature
@@ -90,3 +105,10 @@ Also: [One answer without opening the app](q-ambient-glance.md)
 - [Duolingo · a mouth that follows the words](q-voice.md#duolingo--a-mouth-that-follows-the-words): spoken lessons; character dialogue
 - [Copilot Money · spending as an inbox](q-control-state.md#copilot-money--spending-as-an-inbox): transaction review; approval queues
 - [raum. · the price on a receipt](q-type-object.md#raum--the-price-on-a-receipt): one-time unlocks; travel products
+- [Lando Norris: paint the helmet onto the face](q-pointer-purpose.md#lando-norris-paint-the-helmet-onto-the-face): athlete, artist or founder site; a product with a hidden inside or a second state; campaign around one person
+- [MindMarket: a ribbon you pull through the page](q-scroll-playhead.md#mindmarket-a-ribbon-you-pull-through-the-page): service with nothing to photograph; how it works in four steps; explainers and onboarding
+- [Linear: claim in white, consequence in grey](q-voice.md#linear-claim-in-white-consequence-in-grey): software home pages; feature chapters; dark interfaces that must stay readable
+- [Stripe: everything readable in the first second](q-voice.md#stripe-everything-readable-in-the-first-second): platforms with many products; several audiences on one page; enterprise pages that need facts
+- [Plnty: you are already a cursor on the canvas](q-pointer-purpose.md#plnty-you-are-already-a-cursor-on-the-canvas): creative tools; collaborative software; AI tools that need to show a process
+- [Moto: light passing over one piece of metal](q-light-focus.md#moto-light-passing-over-one-piece-of-metal): cards, keys, tickets and other flat objects; membership or premium tiers; fintech without charts
+- [Lama Lama: transitions built from the logo](q-continuity.md#lama-lama-transitions-built-from-the-logo): agencies and studios; brands with a geometric logo; page transitions

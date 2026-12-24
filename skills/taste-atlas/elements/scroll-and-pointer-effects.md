@@ -41,4 +41,13 @@ Reanimated scroll handlers + Skia for shaders; keep it to one screen.
 - [Getty: Tracing Art, a painting's life on a timeline](../references/qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): https://www.getty.edu/tracingart/
 - [Anime.js: a mechanical engine as the homepage](../references/qualities/q-real-scene.md#animejs-a-mechanical-engine-as-the-homepage): https://animejs.com/
 - (candidate) [ITom Dev: a hand-drawn corridor of doors](../references/qualities/q-real-scene.md#itom-dev-a-hand-drawn-corridor-of-doors): https://itomdev.com/
+- (candidate) [MindMarket: a ribbon you pull through the page](../references/qualities/q-scroll-playhead.md#mindmarket-a-ribbon-you-pull-through-the-page): https://mindmarket.com/
+- (candidate) [Maxima Therapy: nothing sits quite straight](../references/qualities/q-one-signature.md#maxima-therapy-nothing-sits-quite-straight): https://maximatherapy.com/
+- (candidate) [Floema: the caption stays, the world moves](../references/qualities/q-continuity.md#floema-the-caption-stays-the-world-moves): https://floema.com/
+- (candidate) [Aardvark Book Club: go inside the box](../references/qualities/q-real-scene.md#aardvark-book-club-go-inside-the-box): https://www.aardvarkbookclub.com/
+- (candidate) [Moto: light passing over one piece of metal](../references/qualities/q-light-focus.md#moto-light-passing-over-one-piece-of-metal): https://www.moto-card.com/
+- (candidate) [Seasats: every product has its own hour of the day](../references/qualities/q-colourway.md#seasats-every-product-has-its-own-hour-of-the-day): https://www.seasats.com/
+- (candidate) [Lightweight: a wheel inspected on a bench](../references/qualities/q-real-scene.md#lightweight-a-wheel-inspected-on-a-bench): https://lightweight.info/en
+- (candidate) [Sleep Well Creative: argument, then picture](../references/qualities/q-art-direction.md#sleep-well-creative-argument-then-picture): https://sleep-well-creatives.com/
+- (candidate) [The Watch: an object between layers of type](../references/qualities/q-type-object.md#the-watch-an-object-between-layers-of-type): https://thewatch.60fps.fr/
 <!-- refs:end -->

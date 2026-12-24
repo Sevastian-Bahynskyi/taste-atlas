@@ -24,4 +24,6 @@ One rAF loop only while the pointer moves; `pointer: fine` media query; nothing 
 
 - [Why Zero: draw a zero to begin](../references/qualities/q-pointer-purpose.md#why-zero-draw-a-zero-to-begin): https://why.zero.university/
 - [Immersive Garden: plaster relief home](../references/qualities/q-real-scene.md#immersive-garden-plaster-relief-home): https://immersive-g.com/
+- (candidate) [Lando Norris: paint the helmet onto the face](../references/qualities/q-pointer-purpose.md#lando-norris-paint-the-helmet-onto-the-face): https://landonorris.com/
+- (candidate) [Plnty: you are already a cursor on the canvas](../references/qualities/q-pointer-purpose.md#plnty-you-are-already-a-cursor-on-the-canvas): https://plnty.app/
 <!-- refs:end -->

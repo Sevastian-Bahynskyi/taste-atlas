@@ -151,6 +151,38 @@ Also: [The product speaks like someone](q-voice.md)
 - **Needs:** Original illustrations paired with edited prompts.
 - **Build path:** [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated) · [Pressable](https://reactnative.dev/docs/pressable) · [Interaction in developer.apple.com](https://developer.apple.com/news/?id=i74v3f4r)
 
+### Son Daven: a valley engraved in vertical lines
+
+[sondaven.com/en](https://sondaven.com/en) · site · The First The Last · checked 2026-12-24
+
+Also: [Light and focus give depth](q-light-focus.md), [Scroll is the playhead](q-scroll-playhead.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A hotel that is not built yet is sold through drawings: mountains, sheep and birds made only of vertical lines whose width follows brightness. Two colours swap roles through 37 screens, and a tight serif at 144 px faces wide flat capitals at 10 px. Awwwards Site of the Month, June 2026; highest developer score in our sample.
+- **Contexts:** hospitality or property before it exists; heritage and nature brands; mixing poor photos and video into one look
+- **Not for:** Products people must see in true colour.
+- **Dial:** Subtle: one hatched divider or footer scene. Loud: every landscape drawn live and redrawn per season.
+- **Technique:** Fragment shader samples the image once per cell of a 100 by 100 grid and draws a vertical line as wide as the cell is dark; animating only the black and white points makes the picture appear, harden or vanish.
+- **Needs:** High-contrast source images or short clips on a plain background.
+- **Build path:** [The Book of Shaders](https://thebookofshaders.com/) · [three.js render targets](https://threejs.org/manual/#en/rendertargets) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** Webflow, GSAP, Lenis, Barba, custom WebGL ([source 1](https://www.awwwards.com/sites/son-daven), [source 2](https://animorio.com/en/journal/son-daven-how-its-made/))
+
+### Sleep Well Creative: argument, then picture
+
+[sleep-well-creatives.com](https://sleep-well-creatives.com/) · site · Victor Costa · checked 2026-12-24
+
+Also: [A real object or scene you can visit](q-real-scene.md), [Scroll is the playhead](q-scroll-playhead.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Sleep science as a two-ink picture book: a flat text chapter, then a 3D plate that acts it out, for 46 screens. The 3D is patterned and outlined so it looks printed, not rendered. On the phone every plate is recomposed for portrait. Made by one person; Awwwards 8.03.
+- **Contexts:** long explainers; health and education campaigns; annual reports
+- **Not for:** Quick answers; it hides everything behind an Enter button and more than 40 MB of video.
+- **Dial:** Subtle: two inks and one illustrated plate per chapter. Loud: full 3D scenes between chapters.
+- **Technique:** Unlit materials with hand-painted textures, outlines, two shared colours between page and scenes, a paper texture over everything; alternating static and scrubbed sections.
+- **Needs:** A small set of painted patterns and simple models.
+- **Build path:** [three.js toon and basic materials](https://threejs.org/docs/#api/en/materials/MeshBasicMaterial) · [three.js glTF loading](https://threejs.org/manual/#en/load-gltf) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** Webflow, three.js, GSAP ([source 1](https://www.awwwards.com/sites/sleep-well-creative), [source 2](https://rickcreates.com/design/r/2026-02-07-sleep-well-creative))
+
 ## Also shows this quality
 
 - [The Line: wordmark as the stage](q-type-object.md#the-line-wordmark-as-the-stage): studio / agency home; film, music or animation portfolio; festival or event
@@ -162,3 +194,10 @@ Also: [The product speaks like someone](q-voice.md)
 - [Partiful: the invite is a poster](q-colourway.md#partiful-the-invite-is-a-poster): invites and events; shareable cards; creator pages
 - [Calm · a scene you can listen to](q-real-scene.md#calm--a-scene-you-can-listen-to): ambient listening; rest screens
 - [raum. · the price on a receipt](q-type-object.md#raum--the-price-on-a-receipt): one-time unlocks; travel products
+- [MindMarket: a ribbon you pull through the page](q-scroll-playhead.md#mindmarket-a-ribbon-you-pull-through-the-page): service with nothing to photograph; how it works in four steps; explainers and onboarding
+- [Maxima Therapy: nothing sits quite straight](q-one-signature.md#maxima-therapy-nothing-sits-quite-straight): care, education or family services; programmes or stages of life; playful pricing or service cards
+- [Floema: the caption stays, the world moves](q-continuity.md#floema-the-caption-stays-the-world-moves): collections or categories; locations, projects or case studies; feature tours on phones
+- [Crav: one sauce-shaped edge for every section](q-type-object.md#crav-one-sauce-shaped-edge-for-every-section): restaurants and snacks; campaign pages; brands with a cartoon voice
+- [Squarespace Foundations: a brand book you operate](q-control-state.md#squarespace-foundations-a-brand-book-you-operate): design systems and guidelines; documentation covers; portfolios with few chapters
+- [Dropbox Brand: the scroll ends on the menu](q-space.md#dropbox-brand-the-scroll-ends-on-the-menu): guidelines and documentation hubs; product families; any site with 6 to 10 equal chapters
+- [Teenage Engineering: a shop window moulded from one sheet](q-sheet-material.md#teenage-engineering-a-shop-window-moulded-from-one-sheet): seasonal or campaign home pages; icon or category grids; quiet pages that need a tactile idea

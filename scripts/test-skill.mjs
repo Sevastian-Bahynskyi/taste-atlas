@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -162,4 +162,22 @@ test("the look audit separates broken pages from generic ones and passes a sound
   assert.match(names(generic.generic), /gradient text/);
   assert.match(names(generic.generic), /purple gradient/);
   assert.match(names(generic.generic), /row of equal icon cards/);
+});
+
+test("directions prints three different starting points and its data is sound", () => {
+  assert.equal(run("directions", "--check").status, 0);
+  const out = run("directions", "rope maker shop", "--seed", "4").stdout;
+  for (const axis of ["Structure", "Opening", "Signature", "Style", "Type", "Colour"]) {
+    const lines = out.split("\n").filter(l => l.trim().startsWith(axis + " "));
+    assert.equal(lines.length, 3, axis);
+    assert.equal(new Set(lines).size, 3, axis + " repeats");
+  }
+  assert.equal(run("directions", "rope maker shop", "--seed", "4").stdout, out); // same seed, same answer
+});
+
+test("drawn recipes can be found and their files exist", () => {
+  const recipes = new URL("../skills/taste-atlas/techniques/recipes/", import.meta.url);
+  for (const v of JSON.parse(readFileSync(new URL("visuals.json", recipes), "utf8")))
+    for (const f of [...v.files, v.poster]) assert.ok(existsSync(new URL(f, recipes)), v.id + ": " + f);
+  assert.match(find("--draw", "lake"), /^day-lake \(svg\)/);
 });

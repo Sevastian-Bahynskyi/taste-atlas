@@ -4575,5 +4575,1040 @@
    "type-motion"
   ],
   "status": "good"
+ },
+ {
+  "id": "lando-norris",
+  "title": "Lando Norris: paint the helmet onto the face",
+  "url": "https://landonorris.com/",
+  "kind": "site",
+  "by": "OFF+BRAND.",
+  "built_with": {
+   "stack": [
+    "Webflow",
+    "three.js",
+    "GSAP",
+    "Lenis",
+    "Rive"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/lando-norris",
+    "https://rickcreates.com/design/r/2025-11-20-lando-norris"
+   ]
+  },
+  "qualities": [
+   "q-pointer-purpose",
+   "q-one-signature",
+   "q-type-object"
+  ],
+  "why_good": "A plain studio portrait answers the pointer by showing patches of the driver's helmet, and does it by itself when you do nothing, so the interaction explains itself. The rest is restrained: drained photos, one neon used for signature, buttons and three words, and a thin serif arguing with a heavy grotesque in the same line. Awwwards Site of the Year 2025.",
+  "contexts": [
+   "athlete, artist or founder site",
+   "a product with a hidden inside or a second state",
+   "campaign around one person"
+  ],
+  "not_for": "Pages without one strong portrait or object pair.",
+  "dial": "Subtle: a before and after portrait with a soft mask. Loud: fluid mask, idle sweep, streaming type tied to scroll speed.",
+  "technique": "Two aligned images (face, helmet); a fluid or trail texture written by the pointer acts as the mask between them and decays over 1 to 2 s; after 2 s without input a scripted pointer draws an S curve. On touch, a visible button switches between painting and scrolling.",
+  "build_path": [
+   {
+    "label": "three.js render targets",
+    "url": "https://threejs.org/manual/#en/rendertargets"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "Lenis smooth scroll",
+    "url": "https://github.com/darkroomengineering/lenis"
+   }
+  ],
+  "assets_needed": "Two perfectly registered images of the same subject.",
+  "checked": "2026-12-24",
+  "elements": [
+   "hero",
+   "cursor-pointer"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "mindmarket",
+  "title": "MindMarket: a ribbon you pull through the page",
+  "url": "https://mindmarket.com/",
+  "kind": "site",
+  "by": "Louis Paquet, KOKI-KIKO, Domaine Public",
+  "built_with": {
+   "stack": [
+    "Astro",
+    "GSAP DrawSVG",
+    "Locomotive Scroll",
+    "Rive"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/mindmarket-case-study.html",
+    "https://www.awwwards.com/sites/mindmarket"
+   ]
+  },
+  "qualities": [
+   "q-scroll-playhead",
+   "q-one-signature",
+   "q-art-direction"
+  ],
+  "why_good": "One green ribbon, as wide as a road, draws itself with the scroll and carries four stops with cards and drawn people. It crosses itself once, and the only gradient on a flat page is the shadow at that crossing. We counted 1.4 MB for the whole page: award level with no video and no 3D. Awwwards Site of the Month, Dec 2025.",
+  "contexts": [
+   "service with nothing to photograph",
+   "how it works in four steps",
+   "explainers and onboarding"
+  ],
+  "not_for": "Dense catalogues; brands that cannot commission or draw a consistent illustration set.",
+  "dial": "Subtle: a thin route line with three stops. Loud: a ribbon a quarter of the window wide that overlaps itself.",
+  "technique": "SVG path in two halves plus a shadow path between them; DrawSVG timeline scrubbed by scroll with a custom ease so the tip stays near the reader; characters spring in once when their stop enters.",
+  "build_path": [
+   {
+    "label": "GSAP DrawSVG",
+    "url": "https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "A path hand-fitted per breakpoint and a small set of drawings in one style.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "steps-how-it-works"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "maxima-therapy",
+  "title": "Maxima Therapy: nothing sits quite straight",
+  "url": "https://maximatherapy.com/",
+  "kind": "site",
+  "by": "KOKI-KIKO, Louis Paquet, Nicolas Garnier",
+  "built_with": {
+   "stack": [],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/maxima-therapy",
+    "https://rickcreates.com/design/r/2026-04-07-maxima-therapy"
+   ]
+  },
+  "qualities": [
+   "q-one-signature",
+   "q-art-direction",
+   "q-felt"
+  ],
+  "why_good": "The line 'see life from a different angle' becomes a physical rule: cards, photos, menu and section edges are a few degrees off, and a big illustrated wheel turns a quarter for each programme with a small wind-up and overshoot. Warm without being childish, and about 1.7 MB. Developer jury average 7.98.",
+  "contexts": [
+   "care, education or family services",
+   "programmes or stages of life",
+   "playful pricing or service cards"
+  ],
+  "not_for": "Brands whose promise is precision.",
+  "dial": "Subtle: cards tilted 2 to 6 degrees that straighten on focus. Loud: the page-wide wheel and a pile of cards peeled by scroll.",
+  "technique": "Flat shapes on canvas and SVG; rotation tween with anticipation (about 3 degrees back), a quarter turn, about 6 degrees of overshoot; a sticky pile of cards where each scroll step moves and rotates the top one away.",
+  "build_path": [
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "GSAP SplitText",
+    "url": "https://gsap.com/docs/v3/Plugins/SplitText/"
+   }
+  ],
+  "assets_needed": "Flat illustrations built from simple shapes.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "cards-galleries"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "son-daven",
+  "title": "Son Daven: a valley engraved in vertical lines",
+  "url": "https://sondaven.com/en",
+  "kind": "site",
+  "by": "The First The Last",
+  "built_with": {
+   "stack": [
+    "Webflow",
+    "GSAP",
+    "Lenis",
+    "Barba",
+    "custom WebGL"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/son-daven",
+    "https://animorio.com/en/journal/son-daven-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-art-direction",
+   "q-light-focus",
+   "q-scroll-playhead"
+  ],
+  "why_good": "A hotel that is not built yet is sold through drawings: mountains, sheep and birds made only of vertical lines whose width follows brightness. Two colours swap roles through 37 screens, and a tight serif at 144 px faces wide flat capitals at 10 px. Awwwards Site of the Month, June 2026; highest developer score in our sample.",
+  "contexts": [
+   "hospitality or property before it exists",
+   "heritage and nature brands",
+   "mixing poor photos and video into one look"
+  ],
+  "not_for": "Products people must see in true colour.",
+  "dial": "Subtle: one hatched divider or footer scene. Loud: every landscape drawn live and redrawn per season.",
+  "technique": "Fragment shader samples the image once per cell of a 100 by 100 grid and draws a vertical line as wide as the cell is dark; animating only the black and white points makes the picture appear, harden or vanish.",
+  "build_path": [
+   {
+    "label": "The Book of Shaders",
+    "url": "https://thebookofshaders.com/"
+   },
+   {
+    "label": "three.js render targets",
+    "url": "https://threejs.org/manual/#en/rendertargets"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "High-contrast source images or short clips on a plain background.",
+  "checked": "2026-12-24",
+  "elements": [
+   "backgrounds",
+   "hero"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "floema",
+  "title": "Floema: the caption stays, the world moves",
+  "url": "https://floema.com/",
+  "kind": "site",
+  "by": "Bürocratik",
+  "built_with": {
+   "stack": [
+    "Nuxt",
+    "GSAP",
+    "Lenis",
+    "three.js",
+    "Sanity"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/floema",
+    "https://animorio.com/en/journal/floema-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-continuity",
+   "q-scroll-playhead",
+   "q-art-direction"
+  ],
+  "why_good": "Outdoor furniture shown where it stands: five full-screen places cover each other from below while the caption, badge and button keep their position and only change their words. The reader never searches for the text. One yellow marks what can be touched and finally floods the footer. Awwwards Site of the Month, May 2026.",
+  "contexts": [
+   "collections or categories",
+   "locations, projects or case studies",
+   "feature tours on phones"
+  ],
+  "not_for": "Comparing many items side by side.",
+  "dial": "Subtle: two photos with a blind between them. Loud: five places in a nine-screen sticky stage.",
+  "technique": "A sticky stage inside a tall section; scroll progress split per item drives clip-path inset from the top; the covered photo drifts up slightly; text swaps with a short exit and a longer entrance.",
+  "build_path": [
+   {
+    "label": "MDN clip-path",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "MDN: CSS scroll-driven animations",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   }
+  ],
+  "assets_needed": "One strong location photo per category, with calm space where the caption sits.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "cards-galleries"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "aardvark-book-club",
+  "title": "Aardvark Book Club: go inside the box",
+  "url": "https://www.aardvarkbookclub.com/",
+  "kind": "site",
+  "by": "Future Three, Eduard Bodak, Dylan Brouwer",
+  "built_with": {
+   "stack": [
+    "Webflow",
+    "GSAP",
+    "Lenis",
+    "Barba"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/aardvark-book-club",
+    "https://animorio.com/en/journal/aardvark-book-club-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-real-scene",
+   "q-continuity",
+   "q-felt"
+  ],
+  "why_good": "A subscription box opens under the scroll until its white inside fills the screen and becomes the background of the next message. Around it, one flat colour per section, 120 px headlines and a single springy motion vocabulary. The offer and one button are readable on the first screen.",
+  "contexts": [
+   "subscription or packaged goods",
+   "unboxing and gifting",
+   "shops with a playful voice"
+  ],
+  "not_for": "Quiet or luxury brands.",
+  "dial": "Subtle: a lid that lifts on hover. Loud: the three-screen zoom into the box.",
+  "technique": "Pre-rendered frame sequence of the box on a canvas, scrubbed in a sticky section and scaled until the interior covers the viewport; the next section uses the same colour so there is no cut.",
+  "build_path": [
+   {
+    "label": "MDN Canvas API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "A rendered or filmed box opening, 60 to 120 compressed frames, or the same built in CSS or SVG.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "hero"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "linear-home",
+  "title": "Linear: claim in white, consequence in grey",
+  "url": "https://linear.app/",
+  "kind": "site",
+  "by": "Linear",
+  "built_with": {
+   "stack": [
+    "custom front end, not disclosed"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://linear.app/"
+   ]
+  },
+  "qualities": [
+   "q-voice",
+   "q-one-signature",
+   "q-control-state"
+  ],
+  "why_good": "Product page as quiet as the product: a 44 px headline, the real interface below it, and chapter headings that are two sentences in one size, claim in white and consequence in grey. Interface crops dissolve into the ground instead of sitting in cards, and the only bright colour belongs to customer quotes.",
+  "contexts": [
+   "software home pages",
+   "feature chapters",
+   "dark interfaces that must stay readable"
+  ],
+  "not_for": "Brands with nothing real to show yet.",
+  "dial": "Subtle: the two-tone heading alone. Loud: a hero where two real windows build up in two seconds.",
+  "technique": "Real UI rebuilt in HTML and SVG, masked with a linear gradient so it fades at the edges; one 0.15 s ease for all controls; words of the headline fade in once.",
+  "build_path": [
+   {
+    "label": "MDN mask-image",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image"
+   },
+   {
+    "label": "MDN oklch()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch"
+   }
+  ],
+  "assets_needed": "Your own real interface with specific data.",
+  "checked": "2026-12-24",
+  "elements": [
+   "hero",
+   "lists-sections"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "stripe-home",
+  "title": "Stripe: everything readable in the first second",
+  "url": "https://stripe.com/",
+  "kind": "site",
+  "by": "Stripe",
+  "built_with": {
+   "stack": [
+    "three.js (hero ribbon)"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://stripe.com/"
+   ]
+  },
+  "qualities": [
+   "q-voice",
+   "q-one-signature"
+  ],
+  "why_good": "A very dense page that never feels lost: hairline columns align all 17 screens, type is a light weight at 48 to 56 px, and each audience gets the same section pattern. The hero is complete in the first paint, with the moving ribbon as company, not as a gate.",
+  "contexts": [
+   "platforms with many products",
+   "several audiences on one page",
+   "enterprise pages that need facts"
+  ],
+  "not_for": "Copying the violet and the ribbon: they are Stripe's signature.",
+  "dial": "Subtle: the shared column lines. Loud: product tiles that each run a working screen.",
+  "technique": "CSS grid with visible column hairlines reused by every section; tiles of different sizes with looping interface recordings; one dark chapter for developers as the only ground change.",
+  "build_path": [
+   {
+    "label": "MDN oklch()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch"
+   },
+   {
+    "label": "MDN: CSS scroll-driven animations",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   }
+  ],
+  "assets_needed": "Real interface states for every tile.",
+  "checked": "2026-12-24",
+  "elements": [
+   "hero",
+   "lists-sections"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "plnty",
+  "title": "Plnty: you are already a cursor on the canvas",
+  "url": "https://plnty.app/",
+  "kind": "site",
+  "by": "Plnty (in house)",
+  "built_with": {
+   "stack": [
+    "Astro",
+    "GSAP ScrollSmoother",
+    "Lottie"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://animorio.com/en/journal/plnty-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-pointer-purpose",
+   "q-control-state",
+   "q-one-signature"
+  ],
+  "why_good": "Headline, buttons and logos are done at first paint; then images start to be dropped, varied and connected below as if a colleague were working. Your pointer carries a name tag, so a web page reads as a shared file. The prompts on the arrows explain the workflow better than a feature list.",
+  "contexts": [
+   "creative tools",
+   "collaborative software",
+   "AI tools that need to show a process"
+  ],
+  "not_for": "Products without a canvas or a live process.",
+  "dial": "Subtle: one named second cursor performing a task. Loud: the whole hero as a working board.",
+  "technique": "Transparent video or DOM pieces on a tiled floor, timed scenes; a custom pointer element follows with a label; every effect is a small component that switches off with reduced motion.",
+  "build_path": [
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "GSAP Flip",
+    "url": "https://gsap.com/docs/v3/Plugins/Flip/"
+   }
+  ],
+  "assets_needed": "Real output made with the tool.",
+  "checked": "2026-12-24",
+  "elements": [
+   "hero",
+   "cursor-pointer"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "butter-video",
+  "title": "Butter: the sentence is made of the things it names",
+  "url": "https://www.butter.video/",
+  "kind": "site",
+  "by": "ToyFight",
+  "built_with": {
+   "stack": [
+    "Next.js",
+    "GSAP",
+    "Lenis",
+    "three.js",
+    "Rive",
+    "Prismic"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://animorio.com/en/journal/butter-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-continuity",
+   "q-type-object"
+  ],
+  "why_good": "Five tiny design tiles sit between the words of a sentence, then fall out of it and land in an editor timeline; scroll up and they go home. The explanation and the demonstration are the same objects.",
+  "contexts": [
+   "tools built from blocks",
+   "ingredients, parts or plugins",
+   "explaining an integration"
+  ],
+  "not_for": "Body copy that must be read quickly or translated often.",
+  "dial": "Subtle: small real objects set inline in a headline. Loud: they leave the line and assemble the product.",
+  "technique": "Each tile lives in the timeline; its slot in the sentence is measured and the tile is transformed there; crossing a trigger plays the flight, 1.5 s each, 0.1 s apart, with a slight random tilt.",
+  "build_path": [
+   {
+    "label": "GSAP Flip",
+    "url": "https://gsap.com/docs/v3/Plugins/Flip/"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "GSAP SplitText",
+    "url": "https://gsap.com/docs/v3/Plugins/SplitText/"
+   }
+  ],
+  "assets_needed": "Three to six distinct tiles that stay recognisable at letter size.",
+  "checked": "2026-12-24",
+  "elements": [
+   "type-motion",
+   "steps-how-it-works"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "moto-card",
+  "title": "Moto: light passing over one piece of metal",
+  "url": "https://www.moto-card.com/",
+  "kind": "site",
+  "by": "Properly Studio, Natalia Parandyk, Damian Denis, Michał Laskus",
+  "built_with": {
+   "stack": [
+    "Webflow",
+    "GSAP",
+    "Lenis",
+    "three.js"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://animorio.com/en/journal/moto-finance-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-light-focus",
+   "q-real-scene",
+   "q-one-signature"
+  ],
+  "why_good": "A payment card treated as an object: on a plinth, then turning inside a slow ring of photographs. One black, one silver, one typeface, and a gradient fixed to the window so figures brighten as they pass. The ground flips from black to silver to white, which keeps 13 screens legible.",
+  "contexts": [
+   "cards, keys, tickets and other flat objects",
+   "membership or premium tiers",
+   "fintech without charts"
+  ],
+  "not_for": "Copying as is on phones: its headlines clip at 390 px.",
+  "dial": "Subtle: numbers that catch a fixed light while scrolling. Loud: the card in its ring.",
+  "technique": "Scroll-scrubbed three.js card in a sticky section, image planes on a slowly rotating cylinder behind it, blurred; text uses background-clip with a viewport-fixed gradient.",
+  "build_path": [
+   {
+    "label": "three.js glTF loading",
+    "url": "https://threejs.org/manual/#en/load-gltf"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "three.js render targets",
+    "url": "https://threejs.org/manual/#en/rendertargets"
+   }
+  ],
+  "assets_needed": "A clean card model and 20 to 40 images in one grade.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "numbers-data"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "seasats",
+  "title": "Seasats: every product has its own hour of the day",
+  "url": "https://www.seasats.com/",
+  "kind": "site",
+  "by": "Raw Materials, Owls Department",
+  "built_with": {
+   "stack": [
+    "Next.js",
+    "GSAP",
+    "Payload CMS",
+    "three.js"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/seasats",
+    "https://animorio.com/en/journal/seasats-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-colourway",
+   "q-scroll-playhead",
+   "q-light-focus"
+  ],
+  "why_good": "Three boats, three skies: dawn, sunset, deep green. Each gets the same sequence (name, approach, orbit, facts, exploded kit), so by the third you know how to read it. The coloured menu shrinks into a rail that doubles as a map of a 38-screen page.",
+  "contexts": [
+   "product families",
+   "hardware with specifications",
+   "long pages that need orientation"
+  ],
+  "not_for": "Slow connections: a full scroll is about 60 MB.",
+  "dial": "Subtle: one gradient ground per product page. Loud: the full repeated tour.",
+  "technique": "Scroll progress written once to a CSS variable per section; CSS derives clip, scale and opacity from it; frame sequences on canvas for the orbits; fixed switcher at the bottom.",
+  "build_path": [
+   {
+    "label": "MDN: CSS scroll-driven animations",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "MDN Canvas API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+   }
+  ],
+  "assets_needed": "A render sequence per product and a gradient per product.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "navigation-web"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "crav-burgers",
+  "title": "Crav: one sauce-shaped edge for every section",
+  "url": "https://www.cravburgers.shop/",
+  "kind": "site",
+  "by": "Anyflow, Vasav Prajapati, Pritam Das, Gaurav Verma",
+  "built_with": {
+   "stack": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://animorio.com/en/journal/crav-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-type-object",
+   "q-art-direction",
+   "q-voice"
+  ],
+  "why_good": "A free Google font at 432 px, a photographed burger with drawn eyes standing in front of it, and a wavy edge like running sauce at every ground change. Loud, funny and cheap to load: no canvas, 5.9 MB, 68 requests.",
+  "contexts": [
+   "restaurants and snacks",
+   "campaign pages",
+   "brands with a cartoon voice"
+  ],
+  "not_for": "Menus people need to read fast; the ordering page should be plain.",
+  "dial": "Subtle: the shaped edge between two flat colours. Loud: googly eyes, thrown ingredients, giant words.",
+  "technique": "SVG section edges as clip paths; cut-out photographs layered over type; a plane moved along an SVG path with scroll.",
+  "build_path": [
+   {
+    "label": "GSAP MotionPath",
+    "url": "https://gsap.com/docs/v3/Plugins/MotionPathPlugin/"
+   },
+   {
+    "label": "MDN clip-path",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "Cut-out product photos and a few line drawings.",
+  "checked": "2026-12-24",
+  "elements": [
+   "hero",
+   "footer"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "lightweight-wheels",
+  "title": "Lightweight: a wheel inspected on a bench",
+  "url": "https://lightweight.info/en",
+  "kind": "site",
+  "by": "VKZ Studio",
+  "built_with": {
+   "stack": [
+    "Next.js",
+    "React Three Fiber",
+    "three.js",
+    "GSAP ScrollSmoother"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/lightweight",
+    "https://animorio.com/en/journal/lightweight-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-real-scene",
+   "q-scroll-playhead",
+   "q-light-focus"
+  ],
+  "why_good": "A carbon wheel turns, narrows to its edge, splits open and closes while five short chapters pass. Silver, black, two thin circles and crosshairs, nothing else; the first colour photograph appears after ten screens and lands because of that.",
+  "contexts": [
+   "engineered objects",
+   "material and process stories",
+   "technical luxury"
+  ],
+  "not_for": "Shops where people come to compare models quickly.",
+  "dial": "Subtle: one part with two labelled views. Loud: a continuous scene of six screens.",
+  "technique": "Camera and part animation authored in a 3D tool and exported with the model; scroll sets the time of that clip; studio environment map for the light.",
+  "build_path": [
+   {
+    "label": "three.js glTF loading",
+    "url": "https://threejs.org/manual/#en/load-gltf"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "React Three Fiber docs",
+    "url": "https://r3f.docs.pmnd.rs/"
+   }
+  ],
+  "assets_needed": "An accurate model with a baked animation clip.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "hero"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "squarespace-foundations",
+  "title": "Squarespace Foundations: a brand book you operate",
+  "url": "https://brand.squarespace.com/",
+  "kind": "site",
+  "by": "Resn, Squarespace",
+  "built_with": {
+   "stack": [
+    "Nuxt",
+    "GSAP",
+    "Lenis",
+    "Rive",
+    "three.js"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://animorio.com/en/journal/squarespace-foundations-how-its-made/"
+   ]
+  },
+  "qualities": [
+   "q-control-state",
+   "q-art-direction",
+   "q-type-object"
+  ],
+  "why_good": "Six full-screen covers, each showing its subject at the most extreme crop: a letter with its handles, one object on brown, light on black. Inside, you type into a specimen, widen colour stripes with the pointer and turn an alphabet with the wheel. Trying replaces explaining.",
+  "contexts": [
+   "design systems and guidelines",
+   "documentation covers",
+   "portfolios with few chapters"
+  ],
+  "not_for": "Pages that must load light: the home page pulls over 100 MB.",
+  "dial": "Subtle: one live specimen in a guideline page. Loud: a cover per chapter with hard cuts.",
+  "technique": "Wheel and arrows step a full-screen carousel; pointer-driven widths and positions use one time-corrected damping function with a different strength per element.",
+  "build_path": [
+   {
+    "label": "GSAP Observer",
+    "url": "https://gsap.com/docs/v3/Plugins/Observer/"
+   },
+   {
+    "label": "GSAP Flip",
+    "url": "https://gsap.com/docs/v3/Plugins/Flip/"
+   }
+  ],
+  "assets_needed": "One iconic image per chapter.",
+  "checked": "2026-12-24",
+  "elements": [
+   "cards-galleries",
+   "type-motion"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "dropbox-brand",
+  "title": "Dropbox Brand: the scroll ends on the menu",
+  "url": "https://brand.dropbox.com/",
+  "kind": "site",
+  "by": "Daybreak Studio, Dropbox",
+  "built_with": {
+   "stack": [
+    "Webflow"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/dropbox-brand"
+   ]
+  },
+  "qualities": [
+   "q-space",
+   "q-continuity",
+   "q-art-direction"
+  ],
+  "why_good": "Hairlines draw the logo, leave a grid behind, and in two screens nine coloured panels slide in and lock into one full-screen map that is the navigation. Each panel is one word and one glyph. 2.4 MB, DOM and SVG only. Awwwards Site of the Month; responsive score 8.6.",
+  "contexts": [
+   "guidelines and documentation hubs",
+   "product families",
+   "any site with 6 to 10 equal chapters"
+  ],
+  "not_for": "Sites where one item matters far more than the others.",
+  "dial": "Subtle: tiles that assemble once on load. Loud: the camera pull-back over two screens.",
+  "technique": "Absolutely placed panels in one large plane; scroll scales the plane from a close-up to fit the viewport; lines are 1 px elements or SVG strokes.",
+  "build_path": [
+   {
+    "label": "MDN: CSS scroll-driven animations",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "A short name and a simple glyph per chapter.",
+  "checked": "2026-12-24",
+  "elements": [
+   "navigation-web",
+   "cards-galleries"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "teenage-engineering-calendar",
+  "title": "Teenage Engineering: a shop window moulded from one sheet",
+  "url": "https://teenage.engineering/",
+  "kind": "site",
+  "by": "Teenage Engineering",
+  "built_with": {
+   "stack": [
+    "not disclosed"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://teenage.engineering/"
+   ]
+  },
+  "qualities": [
+   "q-sheet-material",
+   "q-art-direction",
+   "q-light-focus"
+  ],
+  "why_good": "For December the home page is an advent calendar: 25 white relief shapes under a single light, complete at first paint, no headline and no animation. One material turns a plain grid into an object. This is a seasonal page and may change.",
+  "contexts": [
+   "seasonal or campaign home pages",
+   "icon or category grids",
+   "quiet pages that need a tactile idea"
+  ],
+  "not_for": "Pages that must explain an unknown product.",
+  "dial": "Subtle: one relief tile as a section divider. Loud: the whole page as one moulded sheet.",
+  "technique": "Rendered relief images in a hairline grid; the same can be made in CSS or SVG with paired highlights and shadows from one light direction, or as one lit normal-mapped plane.",
+  "build_path": [
+   {
+    "label": "three.js normal maps",
+    "url": "https://threejs.org/docs/#api/en/materials/MeshStandardMaterial.normalMap"
+   },
+   {
+    "label": "MDN SVG lighting filters",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDiffuseLighting"
+   }
+  ],
+  "assets_needed": "A set of relief shapes with identical light, scale and depth.",
+  "checked": "2026-12-24",
+  "elements": [
+   "cards-galleries",
+   "backgrounds"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sleep-well-creative",
+  "title": "Sleep Well Creative: argument, then picture",
+  "url": "https://sleep-well-creatives.com/",
+  "kind": "site",
+  "by": "Victor Costa",
+  "built_with": {
+   "stack": [
+    "Webflow",
+    "three.js",
+    "GSAP"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/sleep-well-creative",
+    "https://rickcreates.com/design/r/2026-02-07-sleep-well-creative"
+   ]
+  },
+  "qualities": [
+   "q-art-direction",
+   "q-real-scene",
+   "q-scroll-playhead"
+  ],
+  "why_good": "Sleep science as a two-ink picture book: a flat text chapter, then a 3D plate that acts it out, for 46 screens. The 3D is patterned and outlined so it looks printed, not rendered. On the phone every plate is recomposed for portrait. Made by one person; Awwwards 8.03.",
+  "contexts": [
+   "long explainers",
+   "health and education campaigns",
+   "annual reports"
+  ],
+  "not_for": "Quick answers; it hides everything behind an Enter button and more than 40 MB of video.",
+  "dial": "Subtle: two inks and one illustrated plate per chapter. Loud: full 3D scenes between chapters.",
+  "technique": "Unlit materials with hand-painted textures, outlines, two shared colours between page and scenes, a paper texture over everything; alternating static and scrubbed sections.",
+  "build_path": [
+   {
+    "label": "three.js toon and basic materials",
+    "url": "https://threejs.org/docs/#api/en/materials/MeshBasicMaterial"
+   },
+   {
+    "label": "three.js glTF loading",
+    "url": "https://threejs.org/manual/#en/load-gltf"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "A small set of painted patterns and simple models.",
+  "checked": "2026-12-24",
+  "elements": [
+   "scroll-and-pointer-effects",
+   "backgrounds"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "the-watch-60fps",
+  "title": "The Watch: an object between layers of type",
+  "url": "https://thewatch.60fps.fr/",
+  "kind": "site",
+  "by": "60fps",
+  "built_with": {
+   "stack": [
+    "three.js",
+    "GSAP"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://rickcreates.com/design/r/2026-08-17-the-watch"
+   ]
+  },
+  "qualities": [
+   "q-type-object",
+   "q-real-scene",
+   "q-scroll-playhead"
+  ],
+  "why_good": "The loading circle stays and becomes the dial behind a real-time watch that lands inside the letters FS 60P. Type at 24 percent of the window and labels at 12 px, nothing between. Words settle a beat before the object, which is what gives it mass.",
+  "contexts": [
+   "single hero products",
+   "numbers or short model names",
+   "launch teasers"
+  ],
+  "not_for": "Anything with a price list; it ends without an action.",
+  "dial": "Subtle: a cut-out object covering one letter. Loud: the model passing through three type layouts and coming apart.",
+  "technique": "Type as planes in the scene, or two DOM layers with the canvas between them; separate damping for text and model; parts offset along one axis from named meshes.",
+  "build_path": [
+   {
+    "label": "three.js glTF loading",
+    "url": "https://threejs.org/manual/#en/load-gltf"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   },
+   {
+    "label": "GSAP SplitText",
+    "url": "https://gsap.com/docs/v3/Plugins/SplitText/"
+   }
+  ],
+  "assets_needed": "A detailed model with named parts.",
+  "checked": "2026-12-24",
+  "elements": [
+   "hero",
+   "scroll-and-pointer-effects"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "lama-lama",
+  "title": "Lama Lama: transitions built from the logo",
+  "url": "https://lamalama.com/",
+  "kind": "site",
+  "by": "Lama Lama",
+  "built_with": {
+   "stack": [
+    "custom WebGL2 engine",
+    "GSAP",
+    "Lenis"
+   ],
+   "claude": null,
+   "evidence": [
+    "https://www.awwwards.com/sites/lama-lama-2",
+    "https://rickcreates.com/design/r/2026-07-20-lama-lama"
+   ]
+  },
+  "qualities": [
+   "q-continuity",
+   "q-sheet-material",
+   "q-one-signature"
+  ],
+  "why_good": "The logo is a four by four pixel mark, so covers, image reveals and the seams between sections are all drawn in that square, in the logo's own drawing order. It cannot be swapped to another brand. The client list stays a plain table with moving thumbnails. Awwwards Site of the Month, July 2026.",
+  "contexts": [
+   "agencies and studios",
+   "brands with a geometric logo",
+   "page transitions"
+  ],
+  "not_for": "Copying the opening: several seconds of black before any content.",
+  "dial": "Subtle: one branded page cover under 0.7 s. Loud: every image assembled from squares.",
+  "technique": "Full-screen canvas over the page draws a cell grid; per-cell order comes from the logo; a noise field decides which cells start first; section seams are tied to scroll.",
+  "build_path": [
+   {
+    "label": "The Book of Shaders",
+    "url": "https://thebookofshaders.com/"
+   },
+   {
+    "label": "MDN View Transition API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+   },
+   {
+    "label": "GSAP ScrollTrigger docs",
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+   }
+  ],
+  "assets_needed": "A logo with a repeatable unit.",
+  "checked": "2026-12-24",
+  "elements": [
+   "transitions",
+   "logos-brand-marks"
+  ],
+  "status": "candidate"
  }
 ]

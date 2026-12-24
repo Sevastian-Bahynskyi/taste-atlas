@@ -79,4 +79,7 @@ Originkit → Background (317) · React Bits backgrounds · Paper Shaders galler
 - ★ [Sunlitt · a time picker set in the sky](../references/qualities/q-light-focus.md#sunlitt--a-time-picker-set-in-the-sky): https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457
 - [Calm · a scene you can listen to](../references/qualities/q-real-scene.md#calm--a-scene-you-can-listen-to): https://apps.apple.com/us/app/calm/id571800810
 - [Rooms · a tiny world inside native tabs](../references/qualities/q-real-scene.md#rooms--a-tiny-world-inside-native-tabs): https://apps.apple.com/us/app/rooms/id6443548715
+- (candidate) [Son Daven: a valley engraved in vertical lines](../references/qualities/q-art-direction.md#son-daven-a-valley-engraved-in-vertical-lines): https://sondaven.com/en
+- (candidate) [Teenage Engineering: a shop window moulded from one sheet](../references/qualities/q-sheet-material.md#teenage-engineering-a-shop-window-moulded-from-one-sheet): https://teenage.engineering/
+- (candidate) [Sleep Well Creative: argument, then picture](../references/qualities/q-art-direction.md#sleep-well-creative-argument-then-picture): https://sleep-well-creatives.com/
 <!-- refs:end -->

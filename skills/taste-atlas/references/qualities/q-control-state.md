@@ -291,6 +291,22 @@ Also: [One product, many moods](q-colourway.md)
 - **Needs:** Start and end times with their day boundaries.
 - **Build path:** [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [react-native-svg](https://github.com/software-mansion/react-native-svg) · [Expo UI](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) · [Screen reference](https://refero.design/apps/11)
 
+### Squarespace Foundations: a brand book you operate
+
+[brand.squarespace.com](https://brand.squarespace.com/) · site · Resn, Squarespace · checked 2026-12-24
+
+Also: [Art direction carries the page](q-art-direction.md), [Type set like an object](q-type-object.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Six full-screen covers, each showing its subject at the most extreme crop: a letter with its handles, one object on brown, light on black. Inside, you type into a specimen, widen colour stripes with the pointer and turn an alphabet with the wheel. Trying replaces explaining.
+- **Contexts:** design systems and guidelines; documentation covers; portfolios with few chapters
+- **Not for:** Pages that must load light: the home page pulls over 100 MB.
+- **Dial:** Subtle: one live specimen in a guideline page. Loud: a cover per chapter with hard cuts.
+- **Technique:** Wheel and arrows step a full-screen carousel; pointer-driven widths and positions use one time-corrected damping function with a different strength per element.
+- **Needs:** One iconic image per chapter.
+- **Build path:** [GSAP Observer](https://gsap.com/docs/v3/Plugins/Observer/) · [GSAP Flip](https://gsap.com/docs/v3/Plugins/Flip/)
+- **Built with:** Nuxt, GSAP, Lenis, Rive, three.js ([source 1](https://animorio.com/en/journal/squarespace-foundations-how-its-made/))
+
 ## Also shows this quality
 
 - [Why Zero: draw a zero to begin](q-pointer-purpose.md#why-zero-draw-a-zero-to-begin): campaign or manifesto site; onboarding gate or unlock moment; education / recruitment storytelling
@@ -309,3 +325,5 @@ Also: [One product, many moods](q-colourway.md)
 - [Granola · one tap into a meeting note](q-ambient-glance.md#granola--one-tap-into-a-meeting-note): meeting notes; hands-busy capture
 - [How We Feel · find the word for a feeling](q-space.md#how-we-feel--find-the-word-for-a-feeling): mood check-ins; visual vocabulary
 - [Bear · file a note while writing](q-type-object.md#bear--file-a-note-while-writing): notes; inline tagging
+- [Linear: claim in white, consequence in grey](q-voice.md#linear-claim-in-white-consequence-in-grey): software home pages; feature chapters; dark interfaces that must stay readable
+- [Plnty: you are already a cursor on the canvas](q-pointer-purpose.md#plnty-you-are-already-a-cursor-on-the-canvas): creative tools; collaborative software; AI tools that need to show a process

@@ -141,6 +141,22 @@ Also: [A control explains its state](q-control-state.md)
 - **Needs:** A vocabulary grouped by two meaningful dimensions.
 - **Build path:** [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [React Native Reanimated](https://github.com/software-mansion/react-native-reanimated)
 
+### Dropbox Brand: the scroll ends on the menu
+
+[brand.dropbox.com](https://brand.dropbox.com/) · site · Daybreak Studio, Dropbox · checked 2026-12-24
+
+Also: [Nothing teleports](q-continuity.md), [Art direction carries the page](q-art-direction.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Hairlines draw the logo, leave a grid behind, and in two screens nine coloured panels slide in and lock into one full-screen map that is the navigation. Each panel is one word and one glyph. 2.4 MB, DOM and SVG only. Awwwards Site of the Month; responsive score 8.6.
+- **Contexts:** guidelines and documentation hubs; product families; any site with 6 to 10 equal chapters
+- **Not for:** Sites where one item matters far more than the others.
+- **Dial:** Subtle: tiles that assemble once on load. Loud: the camera pull-back over two screens.
+- **Technique:** Absolutely placed panels in one large plane; scroll scales the plane from a close-up to fit the viewport; lines are 1 px elements or SVG strokes.
+- **Needs:** A short name and a simple glyph per chapter.
+- **Build path:** [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** Webflow ([source 1](https://www.awwwards.com/sites/dropbox-brand))
+
 ## Also shows this quality
 
 - [Getty: Tracing Art, a painting's life on a timeline](q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): data or archive storytelling; product history / changelog; museum, gallery or heritage

@@ -2,7 +2,7 @@
 
 # Library index
 
-350 entries: 129 runnable demos, 74 loved, 180 good, 1 to ask again, 35 not judged (or judged unseen), 60 rejected. How it works: [README.md](README.md).
+370 entries: 129 runnable demos, 74 loved, 180 good, 1 to ask again, 55 not judged (or judged unseen), 60 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
@@ -26,6 +26,9 @@
 - ✓ reel-navweb-morphing-navigation · Morphing navigation (Kopp) · aka morphing nav · good 2026-12-10 preview · live instagram.com/reel/DgbTe9aIbU8/ at 6s
 - ✓ reel-navweb-push-down-drawer · Push-down drawer (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DgbTe9aIbU8/ at 67s
 - ✓ reel-navweb-top-morphing-navigation · Top morphing navigation (Kopp) · aka morphing nav · good 2026-12-10 preview · live instagram.com/reel/DgbTe9aIbU8/ at 13s
+
+**Not judged yet**
+- · dropbox-brand · Dropbox Brand: the scroll ends on the menu · candidate, not judged · live brand.dropbox.com
 
 ## tab-bar
 [Element page](../elements/tab-bar.md)
@@ -136,6 +139,14 @@
 - ✓ reel-hero-minimal-hero-reveal · Minimal hero reveal (Kopp) · good 2026-12-10 preview · live instagram.com/reel/DggL9gwqxbW/ at 15s
 - ✓ reel-repos-3d-scenes-react-three-fiber · 3D scenes (React Three Fiber) (Cindy) · good 2026-12-10 preview · live instagram.com/reel/DdrK2xeJY15/ at 27s
 
+**Not judged yet**
+- · crav-burgers · Crav: one sauce-shaped edge for every section · candidate, not judged · live cravburgers.shop
+- · lando-norris · Lando Norris: paint the helmet onto the face · candidate, not judged · live landonorris.com
+- · linear-home · Linear: claim in white, consequence in grey · candidate, not judged · live linear.app
+- · plnty · Plnty: you are already a cursor on the canvas · candidate, not judged · live plnty.app
+- · stripe-home · Stripe: everything readable in the first second · candidate, not judged · live stripe.com
+- · the-watch-60fps · The Watch: an object between layers of type · candidate, not judged · live thewatch.60fps.fr
+
 **Rejected**
 - ✗ r4-depth-map-painting · Painted landscape with a depth map · bad 2026-12-09 live · no code kept
 - ✗ r4-depth-relight-poster · Depth-mapped photo, relit by the pointer · bad 2026-12-09 live · no code kept · ref immersive-garden
@@ -231,6 +242,8 @@
 **Not judged yet**
 - · capwords · CapWords: a photo becomes a word sticker · candidate, not judged · live apps.apple.com/us/app/capwords-ai-visual-flashcards/id6738896465
 - · partiful · Partiful: the invite is a poster · candidate, not judged · live apps.apple.com/us/app/partiful-party-invite-maker/id1662982304
+- · squarespace-foundations · Squarespace Foundations: a brand book you operate · candidate, not judged · live brand.squarespace.com
+- · teenage-engineering-calendar · Teenage Engineering: a shop window moulded from one sheet · candidate, not judged · live teenage.engineering
 - · idea-element-orbits · Element orbits: rings of cards you scroll down through (invented, not built) · aka orbit · not judged
 - · idea-fanned-cards · Fanned cards that spring apart when touched · not judged · live reactbits.dev/components/bounce-cards
 - · idea-gsap-seamless-loop · Endless loop with momentum (GSAP seamless loop helper) · not judged · live gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop
@@ -302,6 +315,7 @@
 **Not judged yet**
 - · r11-grain-palettes · Premium gradient palettes · not judged · demo demos/showpieces/r11-grain-palettes.js · rebuilds grainient-supply
 - · not-boring-weather · (Not Boring) Weather: skins that restyle the whole app · candidate, not judged · live apps.apple.com/us/app/not-boring-weather/id1531063436
+- · son-daven · Son Daven: a valley engraved in vertical lines · candidate, not judged · live sondaven.com/en
 
 **Rejected**
 - ✗ r4-glass-block-wall · Glass block wall over a poster · bad 2026-12-09 live · no code kept
@@ -346,6 +360,7 @@
 - ✓ apple-music-lyrics · Apple Music: time-synced lyrics · aka karaoke · good 2026-12-09 preview · live apple.com/apple-music
 
 **Not judged yet**
+- · butter-video · Butter: the sentence is made of the things it names · candidate, not judged · live butter.video
 - · crouton · Crouton: one step at a time while you cook · candidate, not judged · live apps.apple.com/us/app/crouton-recipe-manager/id1461650987
 - · ia-writer · iA Writer: focus mode dims all but one sentence · candidate, not judged · live apps.apple.com/us/app/ia-writer-focused-writing/id775737172
 
@@ -394,7 +409,15 @@
 - ✓ meridian-calibre · Meridian Calibre 01: a watch taken apart by the scroll · aka product on scroll · good 2026-12-09 preview · live meridian-mu-brown.vercel.app
 
 **Not judged yet**
+- · aardvark-book-club · Aardvark Book Club: go inside the box · candidate, not judged · live aardvarkbookclub.com
+- · floema · Floema: the caption stays, the world moves · candidate, not judged · live floema.com
 - · itom-dev · ITom Dev: a hand-drawn corridor of doors · aka infinite corridor, clothesline · candidate, not judged · live itomdev.com
+- · lightweight-wheels · Lightweight: a wheel inspected on a bench · candidate, not judged · live lightweight.info/en
+- · maxima-therapy · Maxima Therapy: nothing sits quite straight · candidate, not judged · live maximatherapy.com
+- · mindmarket · MindMarket: a ribbon you pull through the page · candidate, not judged · live mindmarket.com
+- · moto-card · Moto: light passing over one piece of metal · candidate, not judged · live moto-card.com
+- · seasats · Seasats: every product has its own hour of the day · candidate, not judged · live seasats.com
+- · sleep-well-creative · Sleep Well Creative: argument, then picture · candidate, not judged · live sleep-well-creatives.com
 
 **Rejected**
 - ✗ r4-contour-map-camera · Contour map with a scroll camera · bad 2026-12-09 live · no code kept · ref ridgeline
@@ -437,6 +460,7 @@
 
 **Not judged yet**
 - · guitar-wiz · Guitar Wiz: the tuner unfolds with the phone · candidate, not judged · live apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002
+- · lama-lama · Lama Lama: transitions built from the logo · candidate, not judged · live lamalama.com
 
 **Rejected**
 - ✗ r4-accordion-brochure · Folded brochure opening flat · bad 2026-12-09 live · no code kept

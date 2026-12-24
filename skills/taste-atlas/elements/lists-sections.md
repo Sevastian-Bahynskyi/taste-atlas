@@ -71,4 +71,6 @@ FlashList 2 for feeds, Legend List for chat; a pressable row with `Link.Preview`
 - [Copilot Money · spending as an inbox](../references/qualities/q-control-state.md#copilot-money--spending-as-an-inbox): https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651
 - ★ [Headspace · a short list for this hour](../references/qualities/q-art-direction.md#headspace--a-short-list-for-this-hour): https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008
 - [Transit · read the next departure by row](../references/qualities/q-control-state.md#transit--read-the-next-departure-by-row): https://apps.apple.com/us/app/transit-subway-bus-times/id498151501
+- (candidate) [Linear: claim in white, consequence in grey](../references/qualities/q-voice.md#linear-claim-in-white-consequence-in-grey): https://linear.app/
+- (candidate) [Stripe: everything readable in the first second](../references/qualities/q-voice.md#stripe-everything-readable-in-the-first-second): https://stripe.com/
 <!-- refs:end -->

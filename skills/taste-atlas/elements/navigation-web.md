@@ -40,4 +40,6 @@ Menu that traps scroll on iOS; morph that drops focus; hover-only reveals on tou
 
 - [Mecha Corporation: isometric robot street](../references/qualities/q-real-scene.md#mecha-corporation-isometric-robot-street): https://mechacorp.ai/
 - (candidate) [ITom Dev: a hand-drawn corridor of doors](../references/qualities/q-real-scene.md#itom-dev-a-hand-drawn-corridor-of-doors): https://itomdev.com/
+- (candidate) [Seasats: every product has its own hour of the day](../references/qualities/q-colourway.md#seasats-every-product-has-its-own-hour-of-the-day): https://www.seasats.com/
+- (candidate) [Dropbox Brand: the scroll ends on the menu](../references/qualities/q-space.md#dropbox-brand-the-scroll-ends-on-the-menu): https://brand.dropbox.com/
 <!-- refs:end -->

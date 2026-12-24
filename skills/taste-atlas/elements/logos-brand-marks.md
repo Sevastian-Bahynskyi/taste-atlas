@@ -23,4 +23,5 @@ One appearance per session; the logo in the nav stays still.
 
 - [The Line: wordmark as the stage](../references/qualities/q-type-object.md#the-line-wordmark-as-the-stage): https://thelinestudio.com/
 - ★ [Daiki Fujita: an ice shard that holds the work](../references/qualities/q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): https://daikifujita.com/
+- (candidate) [Lama Lama: transitions built from the logo](../references/qualities/q-continuity.md#lama-lama-transitions-built-from-the-logo): https://lamalama.com/
 <!-- refs:end -->

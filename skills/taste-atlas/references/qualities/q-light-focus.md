@@ -92,6 +92,22 @@ Also: [One answer without opening the app](q-ambient-glance.md), [A real object 
 - **Needs:** Local sun times and a sky palette.
 - **Build path:** [React Native Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) · [expo-linear-gradient](https://docs.expo.dev/versions/v58.0.0/sdk/linear-gradient/) · [expo-widgets](https://docs.expo.dev/versions/v58.0.0/sdk/widgets/) · [Screen reference](https://refero.design/apps/113)
 
+### Moto: light passing over one piece of metal
+
+[moto-card.com](https://www.moto-card.com/) · site · Properly Studio, Natalia Parandyk, Damian Denis, Michał Laskus · checked 2026-12-24
+
+Also: [A real object or scene you can visit](q-real-scene.md), [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A payment card treated as an object: on a plinth, then turning inside a slow ring of photographs. One black, one silver, one typeface, and a gradient fixed to the window so figures brighten as they pass. The ground flips from black to silver to white, which keeps 13 screens legible.
+- **Contexts:** cards, keys, tickets and other flat objects; membership or premium tiers; fintech without charts
+- **Not for:** Copying as is on phones: its headlines clip at 390 px.
+- **Dial:** Subtle: numbers that catch a fixed light while scrolling. Loud: the card in its ring.
+- **Technique:** Scroll-scrubbed three.js card in a sticky section, image planes on a slowly rotating cylinder behind it, blurred; text uses background-clip with a viewport-fixed gradient.
+- **Needs:** A clean card model and 20 to 40 images in one grade.
+- **Build path:** [three.js glTF loading](https://threejs.org/manual/#en/load-gltf) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [three.js render targets](https://threejs.org/manual/#en/rendertargets)
+- **Built with:** Webflow, GSAP, Lenis, three.js ([source 1](https://animorio.com/en/journal/moto-finance-how-its-made/))
+
 ## Also shows this quality
 
 - [Immersive Garden: plaster relief home](q-real-scene.md#immersive-garden-plaster-relief-home): studio or portfolio home; luxury brand storytelling; museum or gallery
@@ -100,3 +116,7 @@ Also: [One answer without opening the app](q-ambient-glance.md), [A real object 
 - [Moonlitt: Liquid Glass over a real moon](q-glass.md#moonlitt-liquid-glass-over-a-real-moon): mobile tab bar over full-bleed imagery; astronomy, weather or nature apps; a date scrubber over a visual
 - [Halide: manual focus with peaking and a loupe](q-control-state.md#halide-manual-focus-with-peaking-and-a-loupe): camera and media tools; precision sliders and dials; pro tools on a phone
 - [Lumy · the short window around sunset](q-ambient-glance.md#lumy--the-short-window-around-sunset): photography; event windows
+- [Son Daven: a valley engraved in vertical lines](q-art-direction.md#son-daven-a-valley-engraved-in-vertical-lines): hospitality or property before it exists; heritage and nature brands; mixing poor photos and video into one look
+- [Seasats: every product has its own hour of the day](q-colourway.md#seasats-every-product-has-its-own-hour-of-the-day): product families; hardware with specifications; long pages that need orientation
+- [Lightweight: a wheel inspected on a bench](q-real-scene.md#lightweight-a-wheel-inspected-on-a-bench): engineered objects; material and process stories; technical luxury
+- [Teenage Engineering: a shop window moulded from one sheet](q-sheet-material.md#teenage-engineering-a-shop-window-moulded-from-one-sheet): seasonal or campaign home pages; icon or category grids; quiet pages that need a tactile idea

@@ -30,6 +30,38 @@ Also: [A real object or scene you can visit](q-real-scene.md), [A control explai
 - **Build path:** [Codrops: ZERO, the engineering behind it](https://tympanus.net/codrops/2026/07/17/zero-the-engineering-behind-a-defiant-interactive-narrative/) · [three.js manual](https://threejs.org/manual/) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [MDN Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
 - **Built with:** three.js, custom GLSL (frost ping-pong shader), GSAP, Howler, Draco, KTX2, Vite ([source 1](https://tympanus.net/codrops/2026/07/17/zero-the-engineering-behind-a-defiant-interactive-narrative/), [source 2](https://www.awwwards.com/sites/why-zero))
 
+### Lando Norris: paint the helmet onto the face
+
+[landonorris.com](https://landonorris.com/) · site · OFF+BRAND. · checked 2026-12-24
+
+Also: [One signature move, everything else quiet](q-one-signature.md), [Type set like an object](q-type-object.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A plain studio portrait answers the pointer by showing patches of the driver's helmet, and does it by itself when you do nothing, so the interaction explains itself. The rest is restrained: drained photos, one neon used for signature, buttons and three words, and a thin serif arguing with a heavy grotesque in the same line. Awwwards Site of the Year 2025.
+- **Contexts:** athlete, artist or founder site; a product with a hidden inside or a second state; campaign around one person
+- **Not for:** Pages without one strong portrait or object pair.
+- **Dial:** Subtle: a before and after portrait with a soft mask. Loud: fluid mask, idle sweep, streaming type tied to scroll speed.
+- **Technique:** Two aligned images (face, helmet); a fluid or trail texture written by the pointer acts as the mask between them and decays over 1 to 2 s; after 2 s without input a scripted pointer draws an S curve. On touch, a visible button switches between painting and scrolling.
+- **Needs:** Two perfectly registered images of the same subject.
+- **Build path:** [three.js render targets](https://threejs.org/manual/#en/rendertargets) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [Lenis smooth scroll](https://github.com/darkroomengineering/lenis)
+- **Built with:** Webflow, three.js, GSAP, Lenis, Rive ([source 1](https://www.awwwards.com/sites/lando-norris), [source 2](https://rickcreates.com/design/r/2025-11-20-lando-norris))
+
+### Plnty: you are already a cursor on the canvas
+
+[plnty.app](https://plnty.app/) · site · Plnty (in house) · checked 2026-12-24
+
+Also: [A control explains its state](q-control-state.md), [One signature move, everything else quiet](q-one-signature.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** Headline, buttons and logos are done at first paint; then images start to be dropped, varied and connected below as if a colleague were working. Your pointer carries a name tag, so a web page reads as a shared file. The prompts on the arrows explain the workflow better than a feature list.
+- **Contexts:** creative tools; collaborative software; AI tools that need to show a process
+- **Not for:** Products without a canvas or a live process.
+- **Dial:** Subtle: one named second cursor performing a task. Loud: the whole hero as a working board.
+- **Technique:** Transparent video or DOM pieces on a tiled floor, timed scenes; a custom pointer element follows with a label; every effect is a small component that switches off with reduced motion.
+- **Needs:** Real output made with the tool.
+- **Build path:** [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [GSAP Flip](https://gsap.com/docs/v3/Plugins/Flip/)
+- **Built with:** Astro, GSAP ScrollSmoother, Lottie ([source 1](https://animorio.com/en/journal/plnty-how-its-made/))
+
 ## Also shows this quality
 
 - [Igloo Inc: dust hologram landing](q-real-scene.md#igloo-inc-dust-hologram-landing): company or holding landing; portfolio index of a few flagship items; product launch teaser

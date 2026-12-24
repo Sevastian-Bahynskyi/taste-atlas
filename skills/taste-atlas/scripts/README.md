@@ -9,12 +9,23 @@ node "<skill>/scripts/find.mjs" cards-galleries
 node "<skill>/scripts/find.mjs" buttons-controls copied
 node "<skill>/scripts/find.mjs" "tilted drum"
 node "<skill>/scripts/find.mjs" --app sheets-modals         # React Native demos (native/) instead of the web library
+node "<skill>/scripts/find.mjs" --draw lake                 # drawn recipes: SVG, 3D scenes, shaders; no word lists them all
 node "<skill>/scripts/review.mjs" src/Card.tsx src/card.css
 ```
 
 Search returns up to three short matches. It accepts an optional element slug, then English keywords, an alias or an ID. An exact lookup can explain an exclusion or locate a shader recipe by name. For a missing category use the suggested element page. To run a demo see [library playback](../library/README.md#see-it-live).
 
 Review only relevant source files. Hints are advisory. For React Native files add `--counts` for literal tints, radii, gradients, emoji and start labels. Check [native hints](../mobile/slop.md) against the [finish list](../mobile/details.md). Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
+
+## Starting something new
+
+```sh
+node "<skill>/scripts/directions.mjs" "rope maker shop" --level distinctive   # three contrasting starting points to argue with (--avoid, --field, --seed)
+node "<skill>/scripts/start.mjs" ./site --type shop                           # copy the web kit and a starter page; never overwrites
+node "<skill>/scripts/start-app.mjs" ./my-app                                 # copy the React Native kit into an Expo app; never overwrites
+```
+
+`directions` knows structures, styles and type, not your subject: rewrite its lines with real objects from the brief ([concept](../sites/concept.md)). If it prints the wrong field, pass `--field`.
 
 ## Browser verification
 

@@ -29,4 +29,6 @@ Scroll-driven animations or Motion `useScroll` for pinned steps; keep the text r
 - [Apple AirPods Pro 3 page](../references/qualities/q-scroll-playhead.md#apple-airpods-pro-3-page): https://www.apple.com/airpods-pro/
 - [Meridian Calibre 01: a watch taken apart by the scroll](../references/qualities/q-scroll-playhead.md#meridian-calibre-01-a-watch-taken-apart-by-the-scroll): https://meridian-mu-brown.vercel.app/
 - [Getty: Tracing Art, a painting's life on a timeline](../references/qualities/q-scroll-playhead.md#getty-tracing-art-a-paintings-life-on-a-timeline): https://www.getty.edu/tracingart/
+- (candidate) [MindMarket: a ribbon you pull through the page](../references/qualities/q-scroll-playhead.md#mindmarket-a-ribbon-you-pull-through-the-page): https://mindmarket.com/
+- (candidate) [Butter: the sentence is made of the things it names](../references/qualities/q-continuity.md#butter-the-sentence-is-made-of-the-things-it-names): https://www.butter.video/
 <!-- refs:end -->

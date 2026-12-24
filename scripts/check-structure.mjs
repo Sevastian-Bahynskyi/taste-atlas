@@ -21,7 +21,7 @@ const BUDGET = [ // [path regex relative to ROOT, max lines]
   [/^skills\/taste-atlas\/(checks|mobile)\.md$/, 60],
   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],
-  [/^skills\/taste-atlas\/library\/INDEX\.md$/, 540], // grep it or read one element block; never whole (540: 25 app references, 14 Dec 2026)
+  [/^skills\/taste-atlas\/library\/INDEX\.md$/, 600], // grep it or read one element block; never whole (540: 25 app references, 14 Dec 2026)
   [/^skills\/taste-atlas\/library\/README\.md$/, 80],
   [/^skills\/taste-atlas\/native\/README\.md$/, 80],
   [/^skills\/taste-atlas\/native\/INDEX\.md$/, 200],

@@ -45,4 +45,6 @@ The screens show type and placement. Treat any timing or movement as a build cho
 - [Mela · the recipe stays with the timer](../references/qualities/q-ambient-glance.md#mela--the-recipe-stays-with-the-timer): https://apps.apple.com/us/app/mela-recipe-manager/id1548466041
 - [Bear · file a note while writing](../references/qualities/q-type-object.md#bear--file-a-note-while-writing): https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447
 - [raum. · the price on a receipt](../references/qualities/q-type-object.md#raum--the-price-on-a-receipt): https://apps.apple.com/us/app/raum/id6770083227
+- (candidate) [Butter: the sentence is made of the things it names](../references/qualities/q-continuity.md#butter-the-sentence-is-made-of-the-things-it-names): https://www.butter.video/
+- (candidate) [Squarespace Foundations: a brand book you operate](../references/qualities/q-control-state.md#squarespace-foundations-a-brand-book-you-operate): https://brand.squarespace.com/
 <!-- refs:end -->

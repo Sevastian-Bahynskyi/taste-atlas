@@ -74,6 +74,38 @@ Also: [Art direction carries the page](q-art-direction.md), [One signature move,
 - **Needs:** Localised store price and a short list of included features.
 - **Build path:** [Text](https://reactnative.dev/docs/text) · [Tabular figures](https://reactnative.dev/docs/text-style-props#fontvariant) · [Screen reference](https://refero.design/apps/301)
 
+### Crav: one sauce-shaped edge for every section
+
+[cravburgers.shop](https://www.cravburgers.shop/) · site · Anyflow, Vasav Prajapati, Pritam Das, Gaurav Verma · checked 2026-12-24
+
+Also: [Art direction carries the page](q-art-direction.md), [The product speaks like someone](q-voice.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** A free Google font at 432 px, a photographed burger with drawn eyes standing in front of it, and a wavy edge like running sauce at every ground change. Loud, funny and cheap to load: no canvas, 5.9 MB, 68 requests.
+- **Contexts:** restaurants and snacks; campaign pages; brands with a cartoon voice
+- **Not for:** Menus people need to read fast; the ordering page should be plain.
+- **Dial:** Subtle: the shaped edge between two flat colours. Loud: googly eyes, thrown ingredients, giant words.
+- **Technique:** SVG section edges as clip paths; cut-out photographs layered over type; a plane moved along an SVG path with scroll.
+- **Needs:** Cut-out product photos and a few line drawings.
+- **Build path:** [GSAP MotionPath](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/) · [MDN clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- **Built with:** Next.js, GSAP, Lenis ([source 1](https://animorio.com/en/journal/crav-how-its-made/))
+
+### The Watch: an object between layers of type
+
+[thewatch.60fps.fr](https://thewatch.60fps.fr/) · site · 60fps · checked 2026-12-24
+
+Also: [A real object or scene you can visit](q-real-scene.md), [Scroll is the playhead](q-scroll-playhead.md)
+
+- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Why it is good:** The loading circle stays and becomes the dial behind a real-time watch that lands inside the letters FS 60P. Type at 24 percent of the window and labels at 12 px, nothing between. Words settle a beat before the object, which is what gives it mass.
+- **Contexts:** single hero products; numbers or short model names; launch teasers
+- **Not for:** Anything with a price list; it ends without an action.
+- **Dial:** Subtle: a cut-out object covering one letter. Loud: the model passing through three type layouts and coming apart.
+- **Technique:** Type as planes in the scene, or two DOM layers with the canvas between them; separate damping for text and model; parts offset along one axis from named meshes.
+- **Needs:** A detailed model with named parts.
+- **Build path:** [three.js glTF loading](https://threejs.org/manual/#en/load-gltf) · [GSAP ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) · [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/)
+- **Built with:** three.js, GSAP ([source 1](https://rickcreates.com/design/r/2026-08-17-the-watch))
+
 ## Also shows this quality
 
 - [ERA Residence: editorial real-estate story](q-art-direction.md#era-residence-editorial-real-estate-story): real estate or hospitality; hotel / restaurant; fashion or beauty brand
@@ -83,3 +115,6 @@ Also: [Art direction carries the page](q-art-direction.md), [One signature move,
 - [Daiki Fujita: an ice shard that holds the work](q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation
 - [iA Writer: focus mode dims all but one sentence](q-light-focus.md#ia-writer-focus-mode-dims-all-but-one-sentence): writing and reading apps; step-by-step instructions; any long text with a current position
 - [Crouton: one step at a time while you cook](q-control-state.md#crouton-one-step-at-a-time-while-you-cook): recipes and instructions; workouts and routines; any flow used with busy hands
+- [Lando Norris: paint the helmet onto the face](q-pointer-purpose.md#lando-norris-paint-the-helmet-onto-the-face): athlete, artist or founder site; a product with a hidden inside or a second state; campaign around one person
+- [Butter: the sentence is made of the things it names](q-continuity.md#butter-the-sentence-is-made-of-the-things-it-names): tools built from blocks; ingredients, parts or plugins; explaining an integration
+- [Squarespace Foundations: a brand book you operate](q-control-state.md#squarespace-foundations-a-brand-book-you-operate): design systems and guidelines; documentation covers; portfolios with few chapters

@@ -48,4 +48,13 @@ Supahero (573 heroes, free, each links to the live site) · Details → Hero · 
 - [Bruno Simon: drive a toy car through the portfolio](../references/qualities/q-real-scene.md#bruno-simon-drive-a-toy-car-through-the-portfolio): https://bruno-simon.com/
 - ★ [Daiki Fujita: an ice shard that holds the work](../references/qualities/q-glass.md#daiki-fujita-an-ice-shard-that-holds-the-work): https://daikifujita.com/
 - ★ [Grainient: what premium gradients look like](../references/qualities/q-light-focus.md#grainient-what-premium-gradients-look-like): https://grainient.supply/
+- (candidate) [Lando Norris: paint the helmet onto the face](../references/qualities/q-pointer-purpose.md#lando-norris-paint-the-helmet-onto-the-face): https://landonorris.com/
+- (candidate) [Son Daven: a valley engraved in vertical lines](../references/qualities/q-art-direction.md#son-daven-a-valley-engraved-in-vertical-lines): https://sondaven.com/en
+- (candidate) [Aardvark Book Club: go inside the box](../references/qualities/q-real-scene.md#aardvark-book-club-go-inside-the-box): https://www.aardvarkbookclub.com/
+- (candidate) [Linear: claim in white, consequence in grey](../references/qualities/q-voice.md#linear-claim-in-white-consequence-in-grey): https://linear.app/
+- (candidate) [Stripe: everything readable in the first second](../references/qualities/q-voice.md#stripe-everything-readable-in-the-first-second): https://stripe.com/
+- (candidate) [Plnty: you are already a cursor on the canvas](../references/qualities/q-pointer-purpose.md#plnty-you-are-already-a-cursor-on-the-canvas): https://plnty.app/
+- (candidate) [Crav: one sauce-shaped edge for every section](../references/qualities/q-type-object.md#crav-one-sauce-shaped-edge-for-every-section): https://www.cravburgers.shop/
+- (candidate) [Lightweight: a wheel inspected on a bench](../references/qualities/q-real-scene.md#lightweight-a-wheel-inspected-on-a-bench): https://lightweight.info/en
+- (candidate) [The Watch: an object between layers of type](../references/qualities/q-type-object.md#the-watch-an-object-between-layers-of-type): https://thewatch.60fps.fr/
 <!-- refs:end -->
