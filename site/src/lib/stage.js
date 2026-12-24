@@ -302,7 +302,7 @@ function drawOwn(t, now, x, y, w, h, sx, sy, sw, sh) {
   const iw = Math.min(canvas.width, Math.ceil(sx + sw)) - ix, ih = Math.min(canvas.height, Math.ceil(sy + sh)) - iy;
   if (iw <= 0 || ih <= 0) return;
   gl.viewport(x, y, w, h); gl.scissor(ix, iy, iw, ih);
-  try { t.draw(gl, { now, x, y, w, h, dpr, scissor: [ix, iy, iw, ih] }); t.drewAt = now; } catch (err) { console.warn(err.message); tiles.delete(t); }
+  try { if (t.draw(gl, { now, x, y, w, h, dpr, scissor: [ix, iy, iw, ih] }) !== false) t.drewAt = now; } catch (err) { console.warn(err.message); tiles.delete(t); }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindVertexArray(null); gl.activeTexture(gl.TEXTURE0);
   gl.disable(gl.BLEND); gl.enable(gl.SCISSOR_TEST);
 }
@@ -345,7 +345,8 @@ function offscreen(t, w, h) {
  *         fps: redraw at most this often while nothing moves (slow tiles: gradients); scroll, pointer and changes still draw,
  *         after(drawn): called right after the tile draws with { canvas, x, y, w, h, dpr } (GL space, device px), or
  *           with null when it drew nothing; lets a tile copy its pixels onto a canvas that sits above the DOM,
- *         draw(gl, { now, x, y, w, h, dpr, scissor }): the tile draws itself instead of running the recipe (see drawOwn);
+ *         draw(gl, { now, x, y, w, h, dpr, scissor }): the tile draws itself instead of running the recipe (see drawOwn),
+ *           and returns false when it was not ready to draw;
  *           with fps it redraws only when due or touched, so call touch() from inside draw to keep animating }
  */
 export function tile(el, name, opts = {}) {
