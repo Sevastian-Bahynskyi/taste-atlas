@@ -2,7 +2,7 @@
 // themselves under their kind: adopt / adapt / invent, each naming what it grew from), the A08 problem picker
 // (before / after of the same screen) and the T06 craft lab.
 import "./thinks.css";
-import { gsap, reduced } from "../lib/motion.js";
+import { gsap, reduced, opening } from "../lib/motion.js";
 import thinks from "../data/thinks.json";
 import { make } from "./thinks-demos.js";
 import { mountProblems, mountLab } from "./thinks-lab.js";
@@ -36,10 +36,10 @@ export default {
   id: "thinks",
   mount(el, atlas) {
     el.innerHTML = `
-      <div class="thinks-head wrapx">
-        <h2 class="thinks-title kick">It thinks first.</h2>
-        <p class="thinks-lede">Every ask comes back as three options of different kinds, each naming what it grew from. At least one is adapted or invented. You pick.</p>
-      </div>
+      <header class="open wrapx">
+        <h2 class="open-h"><span class="open-l"><span>It thinks</span></span><span class="open-l open-r"><span><em>first.</em></span></span></h2>
+        <div class="open-foot"><p class="open-lede">Every ask comes back as three options of different kinds, running, each naming what it grew from. At least one is adapted or invented. You pick.</p></div>
+      </header>
 
       <div class="thinks-ask wrapx" aria-label="The ask box">
         <div class="thinks-ask-top">
@@ -53,14 +53,13 @@ export default {
             <article class="thinks-opt is-empty" data-kind="${k}">
               <header class="thinks-opt-head">
                 <h3 class="thinks-opt-kind" aria-label="${k}" data-cursor="${k === "adopt" ? "As is" : k === "adapt" ? "Moved" : "Fused"}">${[...k.toUpperCase()].map((ch) => `<span aria-hidden="true">${ch}</span>`).join("")}</h3>
-                <span class="thinks-opt-n">${"ABC"[i]}</span>
               </header>
               <p class="thinks-opt-def">${def}</p>
               <div class="thinks-stage-wrap"><div class="thinks-stage"></div><i class="thinks-scan" aria-hidden="true"></i><i class="thinks-grid" aria-hidden="true"></i></div>
               <h4 class="thinks-opt-name">&nbsp;</h4>
               <p class="thinks-opt-what"></p>
-              <p class="thinks-opt-from"><span class="label">Grew from</span> <span class="thinks-opt-src"></span></p>
-              <button type="button" class="thinks-rerun" data-cursor="Run">Run it again</button>
+              <p class="thinks-opt-from"><span class="label">Grew from:</span> <span class="thinks-opt-src"></span></p>
+              <div class="thinks-acts"><button type="button" class="thinks-pick" aria-pressed="false">Pick this one</button><button type="button" class="thinks-rerun">Run it again</button></div>
             </article>`).join("")}
         </div>
       </div>
@@ -68,6 +67,7 @@ export default {
       <div class="thinks-problems wrapx"></div>
       <div class="thinks-lab wrapx"></div>`;
 
+    opening(el.querySelector(".open"));
     mountAsk(el);
     mountProblems(el.querySelector(".thinks-problems"), thinks.problems);
     mountLab(el.querySelector(".thinks-lab"), thinks.craft);
@@ -112,6 +112,7 @@ function mountAsk(el) {
     if (i === cur) return;
     if (!auto) touched = true;
     cur = i;
+    choose(-1);
     const my = ++token;
     const ask = thinks.ask[i];
     chips.forEach((c, j) => c.setAttribute("aria-pressed", String(i === j)));
@@ -178,6 +179,14 @@ function mountAsk(el) {
     name.dataset.text = op.name;
     tl.to(name, { duration: 0.6, scrambleText: { text: op.name, chars: "upperCase", speed: 1 } }, 0.35);
   }
+
+  // Your pick: the others step back and the prompt says what happens next.
+  function choose(k) {
+    box.classList.toggle("is-picked", k >= 0);
+    opts.forEach((o, j) => { o.classList.toggle("is-pick", j === k); const b = o.querySelector(".thinks-pick"); b.setAttribute("aria-pressed", String(j === k)); b.textContent = j === k ? "Picked" : "Pick this one"; });
+    if (k >= 0) { gsap.killTweensOf([q, r]); q.textContent = `> ${opts[k].querySelector(".thinks-opt-name").dataset.text ?? opts[k].querySelector(".thinks-opt-name").textContent}`; r.textContent = "  building it, with every state"; }
+  }
+  opts.forEach((o, k) => o.querySelector(".thinks-pick").addEventListener("click", () => { touched = true; choose(o.classList.contains("is-pick") ? -1 : k); }));
 
   chips.forEach((c, i) => c.addEventListener("click", () => pick(i)));
   opts.forEach((o, k) => o.querySelector(".thinks-rerun").addEventListener("click", () => {
