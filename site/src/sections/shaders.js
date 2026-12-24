@@ -1,9 +1,11 @@
-// The lenses: every shader the atlas keeps, as a ribbon of tiles that twists while the page scrolls past it.
+// The materials: every shader the atlas keeps, as one swatch book. The leaves turn round a hub at the foot of the screen,
+// as a paint fan does; the scroll (or a sideways drag) riffles them, and the leaf that reaches the top comes out of the
+// book into your hand: large, live, tilting to the pointer. Click it to fill the screen.
 // Each shader is shown on what suits it (the atlas's recipes/inputs.json): a generator runs raw, a filter sits on
 // a kit photo whose tags it suits, a transition loops between the two photos of a kit pair, a type shader burns one
-// of the site's own numbers. The tile nearest the middle (or under the pointer) runs live; click one to look at it
-// full size. Drawing: pass 1 renders lenses into cells of one offscreen atlas (a few per frame, round-robin, the
-// count backing off when frames run long); pass 2 draws the tiles as bent quads on the page's one WebGL2 canvas.
+// of the site's own numbers. Drawing: pass 1 renders lenses into cells of one offscreen atlas (a few per frame,
+// round-robin, the count backing off when frames run long); pass 2 draws the leaves as bent quads on the page's one
+// WebGL2 canvas.
 import "./shaders.css";
 import { onFrame, lenis, reduced, view, ScrollTrigger } from "../lib/motion.js";
 import { recipeNames, warm, upload, layer, target, drawRecipe, variant } from "../lib/stage.js";
@@ -97,13 +99,13 @@ export default {
       <div class="lenses-pin">
         <div class="lenses-stage">
           <div class="lenses-hit" data-cursor=""></div>
-          <div class="lenses-scrim-t"></div><div class="lenses-scrim-b"></div>
-          <header class="lenses-head wrapx">
-            <h2 class="lenses-title kick">The lenses.</h2>
-            <p class="lenses-lede">${N} shaders, each on what suits it: light and texture run raw, filters sit on a photo, transitions move between two. Scroll to twist the ribbon; click a lens to look.</p>
+          <header class="lenses-head">
+            <h2 class="lenses-title kick"><span>${N}</span> materials.</h2>
+            <div class="lenses-say"><p class="lenses-lede">Every shader in the skill, on what suits it: light and texture run raw, filters sit on a photo, transitions move between two.</p>
+              <p class="lenses-credit">From this repo, Paper Shaders (Apache-2.0), shaders.com (MIT) and gl-transitions (MIT).</p></div>
           </header>
-          <p class="lenses-count"><b>${N}</b><span>lenses</span></p>
-          <div class="lenses-focus" aria-hidden="true"><p class="lenses-f-name"></p><p class="lenses-f-line"></p><p class="lenses-f-on"></p></div>
+          <div class="lenses-hub"><div class="lenses-focus" aria-hidden="true"><p class="lenses-f-n"></p><p class="lenses-f-name"></p><p class="lenses-f-line"></p><p class="lenses-f-on"></p></div>
+            <p class="hint"><span><b>Drag</b> to turn</span><span class="hint-fine"><b>Click</b> to fill the screen</span><span class="hint-touch"><b>Tap</b> to fill the screen</span></p></div>
           <div class="lenses-look" aria-hidden="true">
             <button class="lenses-x" type="button">Close</button>
             <div class="lenses-l-meta"><p class="lenses-l-on"></p><h3 class="lenses-l-name kick"></h3><p class="lenses-l-line"></p></div>
@@ -112,13 +114,12 @@ export default {
               <div class="lenses-nav"><button class="lenses-prev" type="button" aria-label="Previous lens">&larr;</button><button class="lenses-next" type="button" aria-label="Next lens">&rarr;</button></div>
             </div>
           </div>
-          <p class="lenses-credit">Shaders: this repo, Paper Shaders (Apache-2.0), shaders.com (MIT), gl-transitions (MIT)</p>
         </div>
       </div>
       <ol class="sr lenses-list" aria-label="Lenses">${lenses.map((l) => `<li><button type="button" data-i="${l.i}">${esc(l.title)}: ${esc(l.line)}</button></li>`).join("")}</ol>`;
     const $ = (q) => el.querySelector(q);
     const pin = $(".lenses-pin"), stageEl = $(".lenses-stage"), hit = $(".lenses-hit");
-    const dom = { fName: $(".lenses-f-name"), fLine: $(".lenses-f-line"), fOn: $(".lenses-f-on"), look: $(".lenses-look"), lName: $(".lenses-l-name"), lLine: $(".lenses-l-line"), lOn: $(".lenses-l-on"), chips: $(".lenses-chips") };
+    const dom = { fName: $(".lenses-f-name"), fLine: $(".lenses-f-line"), fOn: $(".lenses-f-on"), fN: $(".lenses-f-n"), look: $(".lenses-look"), lName: $(".lenses-l-name"), lLine: $(".lenses-l-line"), lOn: $(".lenses-l-on"), chips: $(".lenses-chips") };
 
     /* ---------- pictures: kit photos (decoded once), photos cut to another aspect, number masks */
     const imgs = {};
@@ -168,14 +169,12 @@ export default {
     }
     const onWhat = (l, ch) => l.kind === "generator" && !ch ? "raw" : ch?.photo ? "on " + PHRASE[ch.photo.tag] : ch?.pair ? "between " + PAIRNAME[ch.pair.tag] : ch?.num ? `on the number ${ch.num}, ${ch.what}` : "raw";
 
-    /* ---------- ribbon geometry: rows of tiles, the last row centred; pictures dealt so neighbours never repeat */
-    let cols = 5, NR = 1, tiles = [];
-    function layout(phone) {
-      cols = phone ? 3 : 5; NR = Math.ceil(N / cols);
-      const lastN = N - (NR - 1) * cols;
+    /* ---------- the book: one ring of leaves; pictures dealt so neighbours never repeat */
+    let tiles = [];
+    function layout() {
       const use = {};
-      tiles = lenses.map((l) => { const j = Math.floor(l.i / cols); let c = l.i % cols; if (j === NR - 1) c += (cols - lastN) / 2; return { l, c, j, ch: null, has: false, last: -1, f: 0, vis: false, hit: new Float32Array(8), sx: 0, sy: 0, rec: null }; });
-      const near = (t) => tiles.filter((o) => o !== t && o.ch && ((o.j === t.j && Math.abs(o.c - t.c) <= 2) || (Math.abs(o.j - t.j) === 1 && Math.abs(o.c - t.c) <= 1.5) || (Math.abs(o.j - t.j) === NR - 1 && Math.abs(o.c - t.c) <= 1.5)));
+      tiles = lenses.map((l) => ({ l, ch: null, has: false, last: -1, f: 0, hov: 0, vis: false, hit: new Float32Array(8), sx: 0, sy: 0, rec: null, asp: 0.8, side: 0, uk: 1 }));
+      const near = (t) => tiles.filter((o) => { const d = Math.abs(o.l.i - t.l.i); return o !== t && o.ch && Math.min(d, N - d) <= 4; });
       const ids = (ch) => ch.photo ? [ch.photo.id] : ch.pair ? [ch.pair.a.id, ch.pair.b.id] : ch.num ? [ch.num] : [];
       for (const t of tiles) {
         const l = t.l;
@@ -193,19 +192,18 @@ export default {
     }
 
     /* ---------- engine state */
-    const G = { cx: 0, W: 1, H: 1, left: 0, top: 0, phone: innerWidth < 640, s: 0, tilePx: 200, D: 4, fy: 1 / Math.tan((35 * Math.PI) / 360), focus: null, pinTop: 0, pinLen: 1, on: false, liveN: 6, dtAcc: 0, dtN: 0 };
+    const G = { cx: 0, W: 1, H: 1, left: 0, top: 0, phone: innerWidth < 640, s: 0, v: 0, D: 4, hover: null, rx: 0, ry: 0, fy: 1 / Math.tan((35 * Math.PI) / 360), focus: null, pinTop: 0, pinLen: 1, on: false, liveN: 6, dtAcc: 0, dtN: 0 };
     const P = { x: -1, y: -1, inside: false, touch: false, down: null };
     const L = { open: false, t: 0, i: 0, ch: null, from: [0, 0, 1, 1], dirty: true, mx: null, my: null, y0: 0, at: 0, fix: null };
     let hiDirty = true;
     // GL state (created on the first frame the section draws)
     let atlas_ = null, acols = 8, CW = 256, CH = 320, hi = null, flood = null, cprog = null, cu = null, cvao = null, cbuf = null;
-    layout(G.phone);
+    layout();
 
     function measure() {
       const r = pin.getBoundingClientRect();
       G.pinTop = r.top + scrollY; G.pinLen = Math.max(1, pin.offsetHeight - innerHeight);
       G.phone = innerWidth < 640;
-      if ((G.phone ? 3 : 5) !== cols) { layout(G.phone); atlas_ = null; }
     }
     measure();
     ScrollTrigger.addEventListener("refresh", measure);
@@ -215,7 +213,7 @@ export default {
     /* ---------- focus label */
     function showFocus(t) {
       if (!t) return;
-      dom.fName.textContent = t.l.title; dom.fLine.textContent = t.l.line; dom.fOn.textContent = onWhat(t.l, t.ch);
+      dom.fName.textContent = t.l.title; dom.fLine.textContent = t.l.line; dom.fOn.textContent = onWhat(t.l, t.ch); dom.fN.textContent = `${t.l.i + 1} / ${N}`;
     }
     function setFocus(t) {
       if (t === G.focus) return;
@@ -281,10 +279,10 @@ export default {
       if (e.key === "Escape") closeLook(); else if (e.key === "ArrowRight") stepLook(1); else if (e.key === "ArrowLeft") stepLook(-1);
     });
 
-    /* ---------- keyboard and screen readers: a hidden list; focusing a lens brings its row to the middle */
-    const rowPx = () => G.pinLen / Math.max(1, NR - 1);
+    /* ---------- keyboard and screen readers: a hidden list; focusing a lens turns the book to it */
+    const rowPx = () => G.pinLen / Math.max(1, N - 1);
     function goTo(i) {
-      const j = tiles[i].j, y = G.pinTop + j * rowPx();
+      const y = G.pinTop + i * rowPx();
       lenis.scrollTo(y, { duration: reduced ? 0 : 0.6, immediate: reduced });
     }
     el.querySelector(".lenses-list").addEventListener("focusin", (e) => { const b = e.target.closest("button"); if (b) { kbd = +b.dataset.i; goTo(kbd); } });
@@ -292,24 +290,35 @@ export default {
     el.querySelector(".lenses-list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openLook(+b.dataset.i); });
     let kbd = -1;
 
-    /* ---------- pointer: hover focuses, a tap or click looks; vertical drags stay the page's */
+    /* ---------- pointer: a sideways drag turns the book (through the page's own scroll), a click on a leaf turns to it,
+       a click on the one in your hand fills the screen; vertical drags stay the page's */
     const rel = (e) => { const r = stageEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    hit.addEventListener("pointermove", (e) => { [P.x, P.y] = rel(e); P.touch = e.pointerType !== "mouse"; P.inside = !P.touch; });
-    hit.addEventListener("pointerleave", () => { P.inside = false; hit.dataset.cursor = ""; });
-    hit.addEventListener("pointerdown", (e) => { const [x, y] = rel(e); P.down = { x, y, t: performance.now() }; P.touch = e.pointerType !== "mouse"; });
+    const TURN = () => rowPx() / (G.phone ? 26 : 44); // page px per px of drag: one leaf per 44 px of hand
+    hit.addEventListener("pointermove", (e) => {
+      [P.x, P.y] = rel(e); P.touch = e.pointerType !== "mouse"; P.inside = !P.touch;
+      if (!P.down || L.open) return;
+      const dx = P.x - P.down.x;
+      if (!P.drag && Math.abs(dx) > 7) { P.drag = true; hit.setPointerCapture(e.pointerId); hit.classList.add("is-held"); }
+      if (P.drag) lenis.scrollTo(clamp(P.down.scroll - dx * TURN(), G.pinTop, G.pinTop + G.pinLen), { immediate: true, force: true });
+    });
+    hit.addEventListener("pointerleave", () => { P.inside = false; G.hover = null; });
+    hit.addEventListener("pointerdown", (e) => { const [x, y] = rel(e); P.down = { x, y, t: performance.now(), scroll: view.y }; P.drag = false; P.touch = e.pointerType !== "mouse"; });
     hit.addEventListener("pointerup", (e) => {
-      const d = P.down; P.down = null;
+      const d = P.down, dragged = P.drag; P.down = null; P.drag = false; hit.classList.remove("is-held");
       if (!d || L.open) return;
       const [x, y] = rel(e);
-      if (Math.hypot(x - d.x, y - d.y) > 7 || performance.now() - d.t > 600) return;
-      const t = hitTest(d.x, d.y);
-      if (t) openLook(t.l.i);
+      if (dragged) { // let go: carry on for a few leaves, then sit square on one
+        const v = (x - d.x) / Math.max(60, performance.now() - d.t) * 180, i = clamp(Math.round((view.y - v * TURN() - G.pinTop) / rowPx()), 0, N - 1);
+        lenis.scrollTo(G.pinTop + i * rowPx(), { duration: reduced ? 0 : 0.6, immediate: reduced }); return;
+      }
+      if (performance.now() - d.t > 600) return;
+      const t = hitTest(x, y);
+      if (t) t === G.focus ? openLook(t.l.i) : goTo(t.l.i);
     });
-    hit.addEventListener("pointercancel", () => { P.down = null; });
+    hit.addEventListener("pointercancel", () => { P.down = null; P.drag = false; hit.classList.remove("is-held"); });
 
     /* ---------- placement (CPU, every frame the section is on screen) */
-    const SEG = 6, VPT = SEG * SEG * 6, FL = 10, PXr = 1.0, PYr = 1.28, TWr = 0.9, THr = 1.125;
-    const TWIST = reduced ? 0 : 0.52;
+    const SEG = 6, VPT = SEG * SEG * 6, FL = 10;
     const verts = new Float32Array(FL * (VPT * (N + 1) + 6));
     const pv = new Float32Array((SEG + 1) * (SEG + 1) * 4), P3 = [0, 0, 0];
     let recs = [], nv = 0;
@@ -339,26 +348,41 @@ export default {
       for (const r of rs) { const h = r.t.hit; let pos = 0, neg = 0; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, c = (h[j * 2] - h[i * 2]) * (py - h[i * 2 + 1]) - (h[j * 2 + 1] - h[i * 2 + 1]) * (px - h[i * 2]); if (c > 0) pos++; else if (c < 0) neg++; } if (!pos || !neg) return r.t; }
       return null;
     }
+    // Everything is measured in stage heights, y up from the middle. The pivot sits just under the bottom edge.
+    const BOOK = { hub: 0.27, tip: 0.8, w: 0.17, card: 0.56, cardY: 0.065, pivot: -0.53 }, BOOK_PHONE = { hub: 0.2, tip: 0.6, w: 0.13, card: 0.43, cardY: 0.03, pivot: -0.51 };
+    const angle = (d) => Math.sign(d) * (0.078 * Math.abs(d) + 0.15 * (1 - Math.exp(-Math.abs(d) * 1.1))); // the leaves open a gap beside the one in your hand
     function place(dt) {
       recs = []; nv = 0;
-      const D = G.D, s = G.s, k = reduced ? 1 : 1 - Math.exp(-dt * 9);
+      const B = G.phone ? BOOK_PHONE : BOOK, s = G.s, k = reduced ? 1 : 1 - Math.exp(-dt * 11), lag = reduced ? 0 : clamp(G.v * 0.006, -0.22, 0.22);
+      const cardH = Math.min(B.card, (G.W / G.H) * 0.98), cardW = cardH * 0.8;
       for (const t of tiles) {
         t.vis = false; t.rec = null;
-        const yj = mod(t.j - s + NR / 2, NR) - NR / 2, Y = yj * PYr;
-        t.f += ((t === G.focus && !L.open ? 1 : 0) - t.f) * k;
-        const f = t.f, sc = 1 + 0.1 * f, ca = (t.c - (cols - 1) / 2) * PXr;
-        const cosC = Math.cos(yj * TWIST);
-        if (cosC < 0.1) continue;
+        const d = mod(t.l.i - s + N / 2, N) - N / 2, th = angle(d);
+        t.f += ((t === G.focus && (!L.open || L.i === t.l.i) ? 1 : 0) - t.f) * k;
+        t.hov += ((t === G.hover && t !== G.focus ? 1 : 0) - t.hov) * k;
+        if (t.f < 0.002) t.f = 0;
+        if (Math.abs(th) > 1.75) continue;
+        const f = ease(t.f), r0 = B.hub * 0.86, len = B.tip - r0 + 0.035 * t.hov, slat = clamp(d * 0.5, -1, 1) * 0.42, z0 = -Math.abs(d) * 0.012;
+        const sx = Math.sin(G.rx), cxr = Math.cos(G.rx), sy = Math.sin(G.ry), cyr = Math.cos(G.ry);
         const fn = (u, v, o) => {
-          const a = ca + (u - 0.5) * TWr * sc, yv = Y + (v - 0.5) * THr * sc, phi = (yv / PYr) * TWIST, zl = 0.6 * f;
-          o[0] = a * Math.cos(phi) + zl * Math.sin(phi); o[1] = yv; o[2] = -a * Math.sin(phi) + zl * Math.cos(phi) - D;
+          // in the book: a tapered leaf along its ray; its tip lags behind the turn, its plane leans on the next one
+          const a = th - lag * v * v, r = r0 + len * v, w = (u - 0.5) * B.w * (0.5 + 0.5 * v), sn = Math.sin(a), cs = Math.cos(a), wc = w * Math.cos(slat);
+          let x = sn * r + cs * wc, y = B.pivot + cs * r - sn * wc, z = z0 + w * Math.sin(slat);
+          if (f > 0) { // in the hand: flat, square to you, turning with the pointer, with a little flex left in the sheet
+            const X = (u - 0.5) * cardW, Y = (v - 0.5) * cardH, Z = 0.05 * Math.sin(Math.PI * u) * G.ry + 0.02 * Math.sin(Math.PI * v) * lag * 6;
+            const x1 = X * cyr + Z * sy, z1 = -X * sy + Z * cyr, y1 = Y * cxr - z1 * sx, z2 = Y * sx + z1 * cxr;
+            x = lerp(x, x1, f); y = lerp(y, B.cardY + y1, f); z = lerp(z, 0.12 + z2, f) + 0.16 * Math.sin(Math.PI * f) * (t === G.focus ? 1 : 0.2);
+          }
+          o[0] = x; o[1] = y; o[2] = z - G.D;
         };
-        const bright = lerp(0.22, 1, Math.pow(cosC, 1.5)) * (G.phone ? 1 : 0.82 + 0.18 * f) * (1 - 0.82 * ease(L.t));
-        addTile(t, fn, bright, sstep(0.1, 0.34, cosC));
+        const wAsp = (B.w * 0.75) / len; // a leaf shows the middle strip of its picture, uncropped in height
+        t.asp = lerp(wAsp, 0.8, f); t.uk = lerp(wAsp / 0.8, 1, f); t.side = -clamp(d, -1, 1) * (1 - f);
+        const bright = lerp(1, 0.34, sstep(0.3, 1.7, Math.abs(th))) * lerp(0.9 + 0.25 * t.hov, 1, f) * (1 - 0.82 * ease(L.t));
+        addTile(t, fn, bright, sstep(1.74, 1.5, Math.abs(th)));
       }
     }
 
-    /* ---------- per frame: where the ribbon is, which lens is lit */
+    /* ---------- per frame: how far the book is turned, which leaf is out */
     let lastY = view.y, idleOn = false;
     new IntersectionObserver(([e]) => { G.on = e.isIntersecting; if (lay) lay.on = G.on; if (G.on && !idleOn) { idleOn = true; warm(lenses.map((l) => l.key)); } if (!G.on && L.open) closeLook(); }).observe(el);
     onFrame((_, dtMs) => {
@@ -371,21 +395,22 @@ export default {
       const r = stageEl.getBoundingClientRect();
       G.left = r.left; G.top = r.top;
       if (r.width !== G.W || r.height !== G.H) { G.W = Math.max(1, r.width); G.H = Math.max(1, r.height); L.dirty = true; }
-      G.cx = G.W > 1000 ? 0.1 : 0; // wide screens: the ribbon leans right of the title block
-      G.tilePx = G.phone ? G.W / 3.55 : Math.min(G.W / 6.1, G.H / 3.0);
-      G.D = ((G.H / 2) * G.fy) / G.tilePx;
-      G.s = (view.y - G.pinTop) / rowPx();
+      G.cx = 0; G.D = G.fy / 2; // one unit is the height of the stage
+      const turned = (view.y - G.pinTop) / rowPx();
+      G.v = lerp(G.v, dt > 0 ? (turned - G.s) / dt : 0, 0.25); if (Math.abs(G.v) < 0.01) G.v = 0;
+      G.s = turned;
+      const px = P.inside || P.down ? clamp(P.x / G.W * 2 - 1, -1, 1) : 0, py = P.inside || P.down ? clamp(P.y / G.H * 2 - 1, -1, 1) : 0, kt = reduced ? 1 : 1 - Math.exp(-dt * 7);
+      G.ry += ((reduced ? 0 : px * 0.42 - clamp(G.v * 0.02, -0.5, 0.5)) - G.ry) * kt; G.rx += ((reduced ? 0 : py * 0.26) - G.rx) * kt;
       if (L.open) L.t = reduced ? 1 : Math.min(1, L.t + dt / 0.38); else L.t = reduced ? 0 : Math.max(0, L.t - dt / 0.26);
       // Scrolling the page away from an open look closes it, so the page is never held.
       if (L.open && now - L.at > 800 && Math.abs(view.y - L.y0) > 80) closeLook();
       if (L.open && now - L.at <= 800) L.y0 = clamp(view.y, G.pinTop, G.pinTop + G.pinLen);
       place(dt);
       if (!L.open) {
-        let fo = null;
-        if (kbd >= 0) fo = tiles[kbd];
-        else if (P.inside && !P.touch && Math.abs(view.y - lastY) < 0.5) { fo = hitTest(P.x, P.y); hit.dataset.cursor = fo ? "Look" : ""; }
-        if (!fo) { let best = 1e9; for (const t of tiles) if (t.vis) { const d = Math.hypot(t.sx - G.W * (1 + G.cx) / 2, t.sy - G.H * 0.47); if (d < best) { best = d; fo = t; } } }
-        if (fo && fo !== G.focus) setFocus(fo);
+        const over = P.inside && !P.drag && Math.abs(view.y - lastY) < 0.5 ? hitTest(P.x, P.y) : null;
+        G.hover = over; hit.dataset.cursor = P.drag ? "" : over ? (over === G.focus ? "Look" : "Turn") : "";
+        const fo = tiles[clamp(Math.round(G.s), 0, N - 1)];
+        if (fo !== G.focus) setFocus(fo);
       }
       lastY = view.y;
     });
@@ -414,7 +439,7 @@ export default {
       const AW = Math.min(4096, max); acols = Math.floor(AW / CW);
       atlas_ = target(AW, Math.ceil(N / acols) * CH);
       for (const t of tiles) { t.cx = (t.l.i % acols) * CW; t.cy = Math.floor(t.l.i / acols) * CH; t.has = false; }
-      hi = target(CW * 2, CH * 2, hi); hi.tile = null;
+      hi = target(CW * 3, CH * 3, hi); hi.tile = null;
       if (!cprog) {
         const gl = glc;
         const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
@@ -422,7 +447,7 @@ export default {
         gl.attachShader(cprog, sh(gl.VERTEX_SHADER, COMPOSITE_VS)); gl.attachShader(cprog, sh(gl.FRAGMENT_SHADER, COMPOSITE_FS));
         gl.bindAttribLocation(cprog, 0, "aPos"); gl.bindAttribLocation(cprog, 1, "aUV"); gl.bindAttribLocation(cprog, 2, "aAtl"); gl.bindAttribLocation(cprog, 3, "aTint");
         gl.linkProgram(cprog);
-        cu = { tex: gl.getUniformLocation(cprog, "uTex"), asp: gl.getUniformLocation(cprog, "uAsp"), rad: gl.getUniformLocation(cprog, "uRad") };
+        cu = { tex: gl.getUniformLocation(cprog, "uTex"), asp: gl.getUniformLocation(cprog, "uAsp"), rad: gl.getUniformLocation(cprog, "uRad"), side: gl.getUniformLocation(cprog, "uSide"), tilt: gl.getUniformLocation(cprog, "uTilt") };
         cvao = gl.createVertexArray(); gl.bindVertexArray(cvao);
         cbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cbuf); gl.bufferData(gl.ARRAY_BUFFER, verts.byteLength, gl.DYNAMIC_DRAW);
         [[0, 4, 0], [1, 2, 16], [2, 2, 24], [3, 2, 32]].forEach(([loc, n, o]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, FL * 4, o); });
@@ -430,6 +455,7 @@ export default {
       }
       return true;
     }
+    const handOn = (t) => { const h = t.hit; return [clamp((P.x - h[0]) / Math.max(1, h[2] - h[0]), 0, 1), clamp((h[1] - P.y) / Math.max(1, h[1] - h[7]), 0, 1)]; }; // where the pointer is on the sheet
     function handBack(t) { // the live focus frame goes back into the tile's cell, so the tile never jumps to an old frame
       const gl = glc;
       gl.disable(gl.SCISSOR_TEST);
@@ -461,7 +487,7 @@ export default {
       if (f && f.vis && !L.open) {
         if (!reduced || hiDirty || hi.tile !== f) {
           const tm = reduced ? STILL + f.l.seed : clock(now, f.l);
-          if (lens(f.l, f.ch, hi, 0, 0, hi.w, hi.h, tm, [0.5 + 0.25 * Math.sin(tm * 0.5), 0.5 + 0.25 * Math.cos(tm * 0.4)])) { hiDirty = false; hi.tile = f; f.has = true; f.last = now; }
+          if (lens(f.l, f.ch, hi, 0, 0, hi.w, hi.h, tm, G.hover === f ? handOn(f) : [0.5 + 0.25 * Math.sin(tm * 0.5), 0.5 + 0.25 * Math.cos(tm * 0.4)])) { hiDirty = false; hi.tile = f; f.has = true; f.last = now; }
         }
         useHi = hi.tile === f;
       }
@@ -494,7 +520,7 @@ export default {
       for (const r of recs) {
         const t = r.t, own = useHi && t === f;
         for (let q = 0; q < r.count; q++) {
-          const o = (r.first + q) * FL, u = verts[o + 4], v = verts[o + 5];
+          const o = (r.first + q) * FL, u = 0.5 + (verts[o + 4] - 0.5) * t.uk, v = verts[o + 5];
           if (own) { verts[o + 6] = (0.5 + u * (hi.w - 1)) / hi.w; verts[o + 7] = (0.5 + v * (hi.h - 1)) / hi.h; }
           else { verts[o + 6] = (t.cx + 0.5 + u * (CW - 1)) / AW; verts[o + 7] = (t.cy + 0.5 + v * (CH - 1)) / AH; }
           if (!t.has && !own) verts[o + 8] *= 0.35;
@@ -502,11 +528,12 @@ export default {
         r.hi = own;
       }
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, verts, 0, nv * FL);
-      gl.activeTexture(gl.TEXTURE0); gl.uniform1i(cu.tex, 0); gl.uniform1f(cu.asp, 0.8); gl.uniform1f(cu.rad, 0.06);
+      gl.activeTexture(gl.TEXTURE0); gl.uniform1i(cu.tex, 0);
       let cur = null;
       for (const r of recs.slice().sort((a, b) => b.depth - a.depth)) {
         const tex = r.hi ? hi.tex : atlas_.tex;
         if (tex !== cur) { gl.bindTexture(gl.TEXTURE_2D, tex); cur = tex; }
+        gl.uniform1f(cu.asp, r.t.asp); gl.uniform1f(cu.rad, lerp(0.022, 0.05, r.t.f)); gl.uniform1f(cu.side, r.t.side); gl.uniform3f(cu.tilt, G.ry, G.rx, r.t.f);
         gl.drawArrays(gl.TRIANGLES, r.first, r.count);
       }
       if (L.t > 0.001 && flood) {
@@ -516,14 +543,14 @@ export default {
         const base = VPT * (N + 1), fq = verts.subarray(base * FL, (base + 6) * FL); let o = 0;
         for (const [px, py, u, v] of [[x0, y1, 0, 0], [x1, y1, 1, 0], [x1, y0, 1, 1], [x0, y1, 0, 0], [x1, y0, 1, 1], [x0, y0, 0, 1]]) { fq[o++] = px; fq[o++] = py; fq[o++] = 0; fq[o++] = 1; fq[o++] = u; fq[o++] = v; fq[o++] = u; fq[o++] = v; fq[o++] = 1; fq[o++] = Math.min(1, L.t * 3); }
         gl.bufferSubData(gl.ARRAY_BUFFER, base * FL * 4, fq);
-        gl.uniform1f(cu.asp, w / Math.max(1, h)); gl.uniform1f(cu.rad, lerp(0.06, G.phone ? 0 : 16 / Math.max(h, 1), e));
+        gl.uniform1f(cu.side, 0); gl.uniform3f(cu.tilt, 0, 0, 0); gl.uniform1f(cu.asp, w / Math.max(1, h)); gl.uniform1f(cu.rad, lerp(0.06, G.phone ? 0 : 16 / Math.max(h, 1), e));
         gl.bindTexture(gl.TEXTURE_2D, flood.tex); gl.drawArrays(gl.TRIANGLES, base, 6);
       }
     }
 
     // Review hooks (contact sheets): every lens drawn once into a sheet at tile size, and a fixed frame in the look.
     el.__lenses = {
-      list: () => tiles.map((t) => ({ i: t.l.i, c: t.c, j: t.j, name: t.l.name, kind: t.l.kind, title: t.l.title, on: onWhat(t.l, t.ch), pics: t.ch?.photo ? [t.ch.photo.id] : t.ch?.pair ? [t.ch.pair.a.id, t.ch.pair.b.id] : [] })),
+      list: () => tiles.map((t) => ({ i: t.l.i, name: t.l.name, kind: t.l.kind, title: t.l.title, on: onWhat(t.l, t.ch), pics: t.ch?.photo ? [t.ch.photo.id] : t.ch?.pair ? [t.ch.pair.a.id, t.ch.pair.b.id] : [] })),
       open(i, time, k) { openLook(i); if (time != null) L.fix = { time, k }; L.dirty = true; },
       close: closeLook,
       async sheet({ time = 3.2, k = 0.5, w = 256, h = 320, per = 9 } = {}) {
@@ -549,10 +576,11 @@ const COMPOSITE_VS = `#version 300 es
 in vec4 aPos; in vec2 aUV; in vec2 aAtl; in vec2 aTint;
 out vec2 vUV; out vec2 vAtl; out vec2 vTint;
 void main() { gl_Position = aPos; vUV = aUV; vAtl = aAtl; vTint = aTint; }`;
-// A rounded tile with a faint bone rim and a soft sheen in its top-left corner; premultiplied out.
+// A rounded sheet with a faint bone rim, premultiplied out. uSide: the neighbour lies over this edge, so it is in shade there.
+// uTilt: the lean of the sheet in the hand (y, x) and how far out it is; a band of light slides across it as it leans.
 const COMPOSITE_FS = `#version 300 es
 precision highp float;
-uniform sampler2D uTex; uniform float uAsp; uniform float uRad;
+uniform sampler2D uTex; uniform float uAsp; uniform float uRad; uniform float uSide; uniform vec3 uTilt;
 in vec2 vUV; in vec2 vAtl; in vec2 vTint; out vec4 o;
 void main() {
   vec2 hs = vec2(uAsp, 1.0) * 0.5;
@@ -563,7 +591,10 @@ void main() {
   vec3 c = texture(uTex, vAtl).rgb * vTint.x;
   float rim = smoothstep(-aa * 3.0, -aa * 0.5, d) * (1.0 - smoothstep(-aa * 0.5, aa, d));
   c = mix(c, vec3(0.96, 0.94, 0.9), rim * 0.22 * vTint.x);
-  c += 0.04 * vTint.x * smoothstep(0.95, 0.0, length(vUV - vec2(0.12, 0.95)));
+  float lap = uSide > 0.0 ? vUV.x : 1.0 - vUV.x;
+  c *= mix(1.0, mix(0.35, 1.0, 1.0 - smoothstep(0.25, 1.0, lap)), abs(uSide));
+  float band = (vUV.x + vUV.y * 0.55) - (0.72 + uTilt.x * 2.1 + uTilt.y * 1.2);
+  c += uTilt.z * vTint.x * (0.16 * exp(-band * band * 9.0) + 0.1 * exp(-band * band * 160.0));
   float a = m * vTint.y;
   o = vec4(c * a, a);
 }`;
