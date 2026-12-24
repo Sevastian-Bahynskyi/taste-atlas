@@ -129,7 +129,8 @@ export default {
     // pictures of the same scene (public/universe), fetched only then.
     const noGL = sky.classList.contains("no-gl"), stepped = reduced || noGL;
     if (stepped) el.classList.add("uni-stepped");
-    if (noGL && !touch) copies[1].querySelector(".uni-p").textContent = "Point at one to read it, click to open it. Or search for it by name."; sky.innerHTML = STILLS.slice(0, 5).concat(LENGTH).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join(""); }
+    if (noGL && !touch) copies[1].querySelector(".uni-p").textContent = "Point at one to read it, click to open it. Or search for it by name.";
+    if (noGL) sky.innerHTML = STILLS.slice(0, 5).concat(LENGTH).map((_, i) => `<picture><source media="(max-aspect-ratio: 9/10)" srcset="./universe/${i}-tall.webp"><img src="./universe/${i}.webp" alt="" loading="lazy"></picture>`).join("");
 
     /* ---------------------------------------------------------------- where the reader is */
     // Inside the hole the site's own bar turns average with the rest, and only there: also on leaving in a jump.

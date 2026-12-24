@@ -373,7 +373,7 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
   const says = () => { const t = free() ? (progress === 1 ? "Release to freeze" : "Hold to thaw") : "Hold or scroll to break out"; if (hint.textContent !== t) hint.textContent = t; };
   const release = () => { holding = false; };
   // A press (keyboard, switch, screen reader) does what a hold does, without holding: out of the ice, then thaw or freeze.
-  let latched = false, downAt = 0;
+  let latched = false;
   const press = () => { if (!free()) freed(2.6); else latched = !latched; };
   const reset = () => {
     release(); latched = false;
@@ -397,8 +397,8 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
   host.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; });
   for (const event of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) host.addEventListener(event, release);
   host.addEventListener("contextmenu", (e) => e.preventDefault());
-  host.addEventListener("keydown", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!e.repeat) downAt = e.timeStamp; holding = true; });
-  host.addEventListener("keyup", (e) => { if (e.key !== " " && e.key !== "Enter") return; release(); if (e.timeStamp - downAt < 350) press(); });
+  host.addEventListener("keydown", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); holding = true; });
+  host.addEventListener("keyup", (e) => { if (e.key !== " " && e.key !== "Enter") return; release(); if (progress < 1 || latched) press(); });   // let go early: it was a press, not a hold
   host.addEventListener("click", (e) => { if (e.detail === 0) press(); });
   window.addEventListener("blur", release);
   document.addEventListener("visibilitychange", release);
