@@ -18,6 +18,8 @@ const ORDER = ["paper-dive", "heron", "colour-house", "three-colour-press", "her
 const WORD = { "paper-dive": "Sea", heron: "Heron", "colour-house": "House", "three-colour-press": "Press", herbarium: "Plants", "product-turntable": "Radio", "day-lake": "Lake",
   "brew-cutaway": "Coffee", lido: "Pool", exploded: "Grinder", engraving: "Pears", "ridge-flight": "Ridge", "route-map": "Map", "acorn-to-chair": "Acorn", "sealed-letter": "Letter",
   "daylight-year": "Year", "plaster-relief": "Plaster", "icon-morph": "Icons", "mark-assembly": "Mark" };
+// A very wide view crops what is drawn to cover it: these two show all of themselves instead, and these stay clear of the fixed bar.
+const FIT = { heron: { fit: "meet" }, "sealed-letter": { fit: "meet" } }, CLEAR = new Set(["icon-morph", "daylight-year", "three-colour-press", "brew-cutaway", "exploded"]);
 const REPO = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/techniques/recipes/";
 const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap";
 
@@ -134,12 +136,12 @@ export default {
       S.lines = S.text.split("\n").length;
       describe(); measure(); setText(null); paint(true);
       poster.src = url(w.poster); poster.hidden = true; viewEl.style.background = w.ground;
-      const box = document.createElement("div"); box.className = "drawn-box"; live.append(box); S.box = box;
+      const box = document.createElement("div"); box.className = "drawn-box" + (CLEAR.has(w.id) ? " is-clear" : ""); live.append(box); S.box = box;
       let h = null;
       try {
         const m = await import(/* @vite-ignore */ url(w.file)); if (mine !== S.token) return box.remove();
         await document.fonts?.load("500 20px Archivo").catch(() => {});
-        h = await m.mount(box, { ...w.opts, by: "none", start: 0 });
+        h = await m.mount(box, { ...w.opts, ...(size.w > size.h * 1.3 && FIT[w.id]), by: "none", start: 0 });
       } catch (err) { console.warn(`${w.id}: ${err.message}`); }
       if (mine !== S.token) { h?.destroy?.(); box.remove(); return; }
       S.h = h ?? { ok: false };
