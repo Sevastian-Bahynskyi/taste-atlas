@@ -93,13 +93,21 @@ html.elements-locked { overflow: hidden; }
 .elements-extra figcaption { margin-top: var(--s2); font: 400 var(--fs-label) var(--mono); color: var(--b2); }
 
 @media (max-width: 640px) {
+  .elements-sheet-close kbd { display: none; }
+  .elements-sheet-close { min-height: 44px; padding-right: 16px; }
+  .elements-sheet-nav button { width: 44px; height: 44px; }
+  .elements-sheet-title { font-size: clamp(48px, 17.5vw, 80px); }
+  .elements-sheet-frame { height: 50vh !important; }
   .elements-rail { padding-inline: 12px; }
   .elements-tick { padding: 0 1px; }
   .elements-tick.is-on { flex-basis: 40px; }
   .elements-barrel { height: calc(var(--ch) + 64px); }
 }
 @media (max-width: 1100px) {
-  .elements-sheet-in { grid-template-columns: 1fr; grid-template-rows: auto auto; overflow-y: auto; }
-  .elements-sheet-right { overflow: visible; }
+  .elements-sheet-in { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .elements-sheet-top { position: sticky; top: 0; z-index: 2; background: var(--k2); gap: var(--s4); }
+  .elements-sheet-left { padding-top: var(--s5); }
+  .elements-sheet-right { overflow: visible; padding-top: 0; }
   .elements-sheet-frame { flex: none; height: 56vh; }
+  .elements-sheet-crumb { min-width: 0; }
 }

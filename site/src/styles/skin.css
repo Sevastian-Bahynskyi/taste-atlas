@@ -46,6 +46,15 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
   flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 14px; border: 0; border-radius: 999px;
   background: var(--k); color: var(--b); font: 600 13px var(--mono); cursor: pointer; transition: transform .15s var(--e-out);
 }
+/* a phone: no room for a sentence beside the nav pill. The pill gives up its section number, this keeps its colours and "Off". */
+.skin-pill-off span + span { display: none; }
+@media (max-width: 600px) {
+  .skin-pill { padding: 5px; gap: 0; max-width: none; right: 16px; }
+  .skin-pill-t, .skin-pill-sw, .skin-pill-off kbd, .skin-pill-off span:first-child { display: none; }
+  .skin-pill-off { min-height: 38px; padding: 0 14px; }
+  .skin-pill-off span + span { display: inline; }
+  html.skin-on .chrome-nav.has-where .chrome-where { display: none; }
+}
 .skin-pill-off:active { transform: scale(.97); }
 .skin-pill-off kbd { font: 500 12px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
 .skin-pill-off:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }

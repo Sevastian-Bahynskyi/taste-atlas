@@ -61,7 +61,7 @@
 .chrome-col .label { margin: 0 0 16px; }
 .chrome-col ol { list-style: none; margin: 0; padding: 0; }
 .chrome-row {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; text-decoration: none; color: var(--b);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: var(--b);
   padding: 5px 0; border-bottom: 1px solid var(--line); transition: color .15s var(--chrome-ease);
 }
 .chrome-row-t { white-space: nowrap; overflow: hidden; text-overflow: clip; }
@@ -69,7 +69,7 @@
 .chrome-row:hover, .chrome-row:focus-visible { color: var(--pop); outline: none; }
 .chrome-row:hover .chrome-row-m, .chrome-row:focus-visible .chrome-row-m { color: var(--pop); }
 .chrome-col-sec .chrome-row { padding: 2px 0 4px; border-bottom-color: transparent; }
-.chrome-col-sec .chrome-row-t { font: 400 clamp(24px, min(3.2vw, (var(--menu-h) - 270px) / 11.6), 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
+.chrome-col-sec .chrome-row-t { font: 400 clamp(24px, min(3.2vw, (var(--menu-h) - 250px) / 10.4), 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
 .chrome-col-sec .chrome-row:hover .chrome-row-t { font-variation-settings: "wdth" 120, "wght" 800; }
 .chrome-col-sec .chrome-row-t { transition: font-variation-settings .35s var(--chrome-ease); }
 .chrome-col-el ol { columns: 2; column-gap: 32px; }
@@ -144,6 +144,13 @@
 }
 /* a phone: one column, so the elements and style families keep their counts inside the gutters */
 @media (max-width: 600px) {
+  .chrome-search { padding-top: 76px; }
+  .chrome-search-field input { height: 60px; font-size: 22px; }
+  .chrome-result { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 12px; }
+  .chrome-result-n { grid-column: 1; grid-row: 1; }
+  .chrome-result-s { grid-column: 1; grid-row: 2; max-width: none; }
+  .chrome-result-k { grid-column: 2; grid-row: 1; }
+  .chrome-search-foot { display: none; }
   .chrome-menu-in { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .chrome-col-el { grid-row: auto; }
   .chrome-col-el ol { columns: 1; }

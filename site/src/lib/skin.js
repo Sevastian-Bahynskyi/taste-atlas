@@ -289,7 +289,7 @@ const toast = (() => {
 const pill = (() => {
   const el = document.createElement("div");
   el.className = "skin-pill"; el.hidden = true;
-  el.innerHTML = `<span class="skin-pill-sw" aria-hidden="true"><i></i><i></i><i></i></span><p class="skin-pill-t">You are wearing <b></b>.</p><button type="button" class="skin-pill-off" data-cursor="Off">Take it off <kbd>Esc</kbd></button>`;
+  el.innerHTML = `<span class="skin-pill-sw" aria-hidden="true"><i></i><i></i><i></i></span><p class="skin-pill-t">You are wearing <b></b>.</p><button type="button" class="skin-pill-off" aria-label="Take it off" data-cursor="Off"><span>Take it off</span><span>Off</span> <kbd>Esc</kbd></button>`;
   const name = el.querySelector("b"), off = el.querySelector(".skin-pill-off");
   off.addEventListener("click", () => takeOff({ to: off }));
   let shown = false;
