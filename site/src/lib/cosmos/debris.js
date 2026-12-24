@@ -10,17 +10,14 @@ export const SLOTS = 6;                  // pieces alive at once (array size in 
 const FLIGHT = 8.0, GAP = 4.4, CAUGHT = SLOTS * GAP - FLIGHT, R0 = 10.2;
 const ORDER = [0, 4, 1, 2, 5, 3, 6, 7];  // the hero first, then a mix of wide and small
 
-/** The disk's own axes for its normal n: e1 where the orbit's angle is 0, e2 a quarter turn on. */
-export function diskAxes(n) { const e1 = norm(cross(n, [0, 0, 1])); return { e1, e2: cross(n, e1) }; }
-
 /**
- * Uniforms for all pieces at time t. from: where they come from (hole units), up: the viewer's up, eye: the viewer.
- * speed scales nothing here: pass a t that already runs faster when the visitor scrolls.
+ * Uniforms for all pieces at time t. n: the disk's normal (the orbit turns about it), e1: where its angle is 0.
+ * from: where pieces come from, up and eye: the viewer's up and place (hole units).
  */
-export function debris(t, n, { from, up, eye }) {
+export function debris(t, { n, e1, from, up, eye }) {
   const K = new Float32Array(SLOTS * 4), S = new Float32Array(SLOTS * 4), R = new Float32Array(SLOTS * 4);
   const C = new Float32Array(SLOTS * 4), X = new Float32Array(SLOTS * 4), Y = new Float32Array(SLOTS * 4);
-  const { e1, e2 } = diskAxes(n);
+  const e2 = cross(n, e1);
   for (let i = 0; i < SLOTS; i++) {
     const turnNo = Math.floor(t / (SLOTS * GAP) - i / SLOTS + 1), age = t - (turnNo + i / SLOTS - 1) * SLOTS * GAP; // 0..SLOTS*GAP
     const k = turnNo * SLOTS + i, p = PIECES[ORDER[((k % ORDER.length) + ORDER.length) % ORDER.length]];

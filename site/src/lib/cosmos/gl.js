@@ -58,31 +58,67 @@ export function pass(gl, name, to, values) {
   return true;
 }
 
-/** Tileable noise, four kinds in one texture: r clouds, g clouds (finer), b ridges, a grain. Drawn once on the CPU. */
-export function noiseTexture(gl, S = 256) {
+/** Tileable noise, four kinds: r clouds, g finer clouds, b ridges, a grain. { size, data } on the CPU, once per page. */
+let sheet = null;
+export function noise(S = 256) {
+  if (sheet) return sheet;
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const layer = (cells) => { const g = new Float32Array(cells * cells); for (let i = 0; i < g.length; i++) g[i] = rnd(); return (x, y) => {
-    const fx = x * cells, fy = y * cells, ix = Math.floor(fx), iy = Math.floor(fy); let u = fx - ix, v = fy - iy;
-    u = u * u * u * (u * (u * 6 - 15) + 10); v = v * v * v * (v * (v * 6 - 15) + 10);
-    const at = (a, b) => g[((b % cells) + cells) % cells * cells + ((a % cells) + cells) % cells];
-    return (at(ix, iy) * (1 - u) + at(ix + 1, iy) * u) * (1 - v) + (at(ix, iy + 1) * (1 - u) + at(ix + 1, iy + 1) * u) * v;
-  }; };
-  const octaves = (from, n, gain) => { const L = Array.from({ length: n }, (_, i) => layer(Math.min(S, from << i))); return (x, y, ridge) => {
-    let s = 0, a = 1, w = 0; for (const f of L) { let v = f(x, y); if (ridge) v = 1 - Math.abs(v * 2 - 1); s += v * a; w += a; a *= gain; } return s / w; }; };
-  const A = octaves(5, 5, 0.55), B = octaves(11, 4, 0.6), C = octaves(7, 5, 0.6), D = octaves(64, 2, 0.8);
-  const f = [new Float32Array(S * S), new Float32Array(S * S), new Float32Array(S * S), new Float32Array(S * S)];
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = y * S + x, u = x / S, v = y / S; f[0][i] = A(u, v); f[1][i] = B(u, v); f[2][i] = C(u, v, true); f[3][i] = D(u, v); }
-  // Each kind stretched to use the whole 0..1 range, so thresholds in the shaders mean the same thing everywhere.
-  const out = new Uint8Array(S * S * 4);
-  f.forEach((ch, k) => { const s = Float32Array.from(ch).sort(), lo = s[(s.length * 0.004) | 0], hi = s[(s.length * 0.996) | 0]; for (let i = 0; i < ch.length; i++) out[i * 4 + k] = Math.max(0, Math.min(255, ((ch[i] - lo) / (hi - lo)) * 255)); });
+  const layer = (cells) => {
+    const g = new Float32Array(cells * cells); for (let i = 0; i < g.length; i++) g[i] = rnd();
+    const wrap = (i) => ((i % cells) + cells) % cells, fade = (u) => u * u * u * (u * (u * 6 - 15) + 10);
+    return (x, y) => {
+      const fx = x * cells, fy = y * cells, ix = Math.floor(fx), iy = Math.floor(fy), u = fade(fx - ix), v = fade(fy - iy), at = (a, b) => g[wrap(iy + b) * cells + wrap(ix + a)];
+      return (at(0, 0) * (1 - u) + at(1, 0) * u) * (1 - v) + (at(0, 1) * (1 - u) + at(1, 1) * u) * v;
+    };
+  };
+  const octaves = (from, n, gain, ridged) => {
+    const L = Array.from({ length: n }, (_, i) => layer(Math.min(S, from << i)));
+    return (x, y) => { let s = 0, a = 1; for (const f of L) { const v = f(x, y); s += a * (ridged ? 1 - Math.abs(v * 2 - 1) : v); a *= gain; } return s; };
+  };
+  const kinds = [octaves(5, 5, 0.55), octaves(11, 4, 0.6), octaves(7, 5, 0.6, true), octaves(64, 2, 0.8)], data = new Uint8Array(S * S * 4);
+  kinds.forEach((f, k) => {
+    const ch = new Float32Array(S * S); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) ch[y * S + x] = f(x / S, y / S);
+    // Stretched to use the whole 0..1 range, so a threshold in a shader means the same thing for every kind.
+    const sorted = Float32Array.from(ch).sort(), lo = sorted[(ch.length * 0.004) | 0], hi = sorted[(ch.length * 0.996) | 0];
+    for (let i = 0; i < ch.length; i++) data[i * 4 + k] = Math.max(0, Math.min(255, ((ch[i] - lo) / (hi - lo)) * 255));
+  });
+  return (sheet = { size: S, data });
+}
+/** The noise read on the CPU the way cosmos-map.frag reads it (nx there): channel k at (x, y) in tiles. */
+export function noiseAt(x, y, k) {
+  const { size: S, data } = noise(), fx = x * S, fy = y * S, ix = Math.floor(fx), iy = Math.floor(fy), e = (f) => f * f * (3 - 2 * f), u = e(fx - ix), v = e(fy - iy), w = (i) => ((i % S) + S) % S;
+  const at = (a, b) => data[(w(iy + b) * S + w(ix + a)) * 4 + k] / 255;
+  return (at(0, 0) * (1 - u) + at(1, 0) * u) * (1 - v) + (at(0, 1) * (1 - u) + at(1, 1) * u) * v;
+}
+
+/** A texture from pixels ({ size | width, height, data }) or a canvas, with mipmaps. premultiply: for art with soft edges. */
+export function texture(gl, src, { wrap = gl.CLAMP_TO_EDGE, mips = true, premultiply = false } = {}) {
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, S, S, 0, gl.RGBA, gl.UNSIGNED_BYTE, out);
-  gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premultiply);
+  if (src.data) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, src.size ?? src.width, src.size ?? src.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, src.data);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
   return { tex };
+}
+
+/** A program with its own vertex shader. ready() is true once it has linked (compiled off the main thread if possible). */
+export function program(gl, vert, frag, attribs) {
+  const p = gl.createProgram(), parallel = gl.getExtension("KHR_parallel_shader_compile");
+  for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); }
+  attribs.forEach((n, i) => gl.bindAttribLocation(p, i, n));
+  gl.linkProgram(p);
+  let ok = false;
+  return { p, u: {}, ready() {
+    if (ok) return true;
+    if (parallel?.COMPLETION_STATUS_KHR && !gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR)) return false;
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("cosmos: " + gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join(" ") + gl.getProgramInfoLog(p));
+    return (ok = true);
+  } };
 }

@@ -1,0 +1,9 @@
+#version 300 es
+precision highp float;
+in vec3 light; in vec3 shape; out vec4 O;
+void main() {
+  vec2 q = (gl_PointCoord - 0.5) * shape.x; float r2 = dot(q, q), k2 = shape.y * shape.y, rim = 1.0 - smoothstep(0.30, 0.5, length(gl_PointCoord - 0.5));
+  float i = exp(-r2 / k2) + 0.035 / (1.0 + r2 / (k2 * 3.0)) * rim;                    // core, and the faint wings every lens gives
+  if (shape.z > 0.0) { vec2 s = abs(q); float reach = shape.x * 0.16; i += shape.z * 0.22 * rim * (exp(-s.x / reach - s.y * s.y / (k2 * 0.45)) + exp(-s.y / reach - s.x * s.x / (k2 * 0.45))); }
+  O = vec4(light * i, 0.0);
+}
