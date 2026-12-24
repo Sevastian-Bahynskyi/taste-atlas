@@ -353,7 +353,7 @@ export default {
     const angle = (d) => Math.sign(d) * (0.078 * Math.abs(d) + 0.15 * (1 - Math.exp(-Math.abs(d) * 1.1))); // the leaves open a gap beside the one in your hand
     function place(dt) {
       recs = []; nv = 0;
-      const B = G.phone ? BOOK_PHONE : BOOK, s = G.s, k = reduced ? 1 : 1 - Math.exp(-dt * 11), lag = reduced ? 0 : clamp(G.v * 0.006, -0.22, 0.22);
+      const B = G.W < G.H * 0.9 ? BOOK_PHONE : BOOK, s = G.s, k = reduced ? 1 : 1 - Math.exp(-dt * 11), lag = reduced ? 0 : clamp(G.v * 0.006, -0.22, 0.22);
       const cardH = Math.min(B.card, (G.W / G.H) * 0.98), cardW = cardH * 0.8;
       for (const t of tiles) {
         t.vis = false; t.rec = null;
@@ -418,6 +418,12 @@ export default {
     /* ---------- GL: atlas cells, the focus texture, the look flood, and the composite onto the page canvas */
     const lay = layer(draw);
     const glc = lay.gl;
+    if (!glc) { // no WebGL2: the book cannot be drawn, so it is read instead
+      el.classList.add("is-text"); $(".lenses-list").classList.remove("sr");
+      $(".lenses-lede").textContent = "This browser has no WebGL2, so here they are by name, each with what it does.";
+      for (const b of el.querySelectorAll(".lenses-list button")) { const l = lenses[+b.dataset.i], p = document.createElement("p"); p.innerHTML = `<b>${esc(l.title)}</b> ${esc(l.line)}`; b.replaceWith(p); }
+      G.on = false; return;
+    }
     const t0 = performance.now();
     const clock = (now, l) => (now - t0) / 1000 * (l.tune.speed ?? 1) + l.seed;
     const STILL = 3.2;

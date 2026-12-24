@@ -509,13 +509,13 @@
   .thinks-l-grid { grid-template-columns: 1fr 1fr; }
 }
 /* a phone: the options, the problems and the toys each become one row you swipe, so the section stays short */
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .thinks-ask-top { flex-direction: column; align-items: stretch; }
   .thinks-chips, .thinks-opts, .thinks-l-grid { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
   .thinks-chips::-webkit-scrollbar, .thinks-opts::-webkit-scrollbar, .thinks-l-grid::-webkit-scrollbar { display: none; }
   .thinks-chip { scroll-snap-align: start; }
   .thinks-prompt-r { white-space: normal; }
-  .thinks-opts { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; gap: var(--s4); }
+  .thinks-opts { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(84%, 420px); gap: var(--s4); }
   .thinks-opt { scroll-snap-align: start; }
   .thinks-opt-def { min-height: 0; }
   .thinks-opt-what { min-height: 0; }
@@ -528,7 +528,7 @@
   .thinks-p-mlist { grid-template-columns: minmax(0, 1fr); }
   .thinks-lab { margin-top: var(--s8); }
   .thinks-l-head { flex-direction: column; align-items: flex-start; gap: var(--s3); }
-  .thinks-l-grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%; border: 0; gap: var(--s3); }
+  .thinks-l-grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(86%, 420px); border: 0; gap: var(--s3); }
   .thinks-l-toy { scroll-snap-align: start; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s5) var(--s4); }
 }
 /* move combinations: the later move wins where two would hide the same rows */

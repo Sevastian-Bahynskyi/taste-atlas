@@ -54,6 +54,7 @@
 .lenses-nav { display: flex; gap: 6px; flex: none; }
 .lenses-nav button { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 16px; color: var(--b); transition: transform .16s; }
 
+@media (max-aspect-ratio: 9/10) { .lenses-say { display: none; } }
 @media (max-width: 640px) {
   .lenses-say { display: none; }
   .lenses-hub { width: 100%; height: 25svh; border-radius: 50% 50% 0 0 / 42% 42% 0 0; padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom)); }
@@ -66,3 +67,15 @@
   .lenses-x { right: var(--gutter); top: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .lenses-look, .lenses-look * { transition: none !important; } }
+
+/* a phone on its side: the sheet and its name, nothing else */
+@media (max-height: 560px) {
+  .lenses-say, .lenses-f-line, .lenses-hub .hint { display: none; }
+  .lenses-title { font-size: 30px; margin-top: 0; }
+  .lenses-hub { padding-bottom: var(--s3); } .lenses-f-name { font-size: 18px; margin-top: 6px !important; }
+}
+/* no WebGL2: the names as a page of type */
+.is-text .lenses-pin { height: auto; } .is-text .lenses-stage { position: relative; height: 340px; } .is-text :is(.lenses-hub, .lenses-look, .lenses-credit) { display: none; }
+.is-text .lenses-list { columns: 3 300px; column-gap: var(--s7); margin: 0; padding: 0 var(--gutter) var(--sec-bottom); list-style: none; }
+.is-text .lenses-list p { margin: 0 0 var(--s4); break-inside: avoid; font: 400 14px/1.45 var(--mono); color: var(--b2); }
+.is-text .lenses-list b { display: block; font: 800 22px/1.1 var(--display); text-transform: uppercase; color: var(--b); }

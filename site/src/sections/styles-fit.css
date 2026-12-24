@@ -1,6 +1,6 @@
 /* The fitting room: two full pages on top of each other, the upper one cut at the seam. */
 .styles-fit { margin-top: var(--s7); }
-.fit-stage { --at: 56%; position: relative; height: clamp(440px, 74svh, 860px); border-radius: var(--radius); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; container-type: size; }
+.fit-stage { --at: 56%; position: relative; height: clamp(320px, 74svh, 860px); border-radius: var(--radius); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; container-type: size; }
 .fit-half { position: absolute; inset: 0; }
 .fit-a { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
 .fit-seam { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--at); width: 44px; margin-left: -22px; outline: none; display: grid; place-items: center; }
@@ -41,3 +41,4 @@
   .fit-list { grid-template-columns: 1fr 1fr; } .fit-list div:last-child { display: none; } .fit-list dt { font-size: 14px; }
   .fit-bar { grid-template-columns: 1fr 1fr; padding-inline: var(--gutter); } .fit-acts { grid-row: 2; grid-column: 1 / -1; } .fit-acts .btn { flex: 1; justify-content: center; }
 }
+@media (max-height: 560px) { .fit-stage { height: 84svh; } .fit-p { display: none; } .fit-main { margin-top: 0; } .fit-btn { margin-top: 3cqh; min-height: 44px; } }
