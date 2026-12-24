@@ -48,7 +48,9 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 }
 /* a phone: no room for a sentence beside the nav pill. The pill gives up its section number, this keeps its colours and "Off". */
 .skin-pill-off span + span { display: none; }
+@media (max-width: 1023px) { .skin-pill-t { display: none; } .skin-pill { max-width: none; } }
 @media (max-width: 600px) {
+  html.skin-on .chrome-logo { font-size: 18px; line-height: 1.25; }
   .skin-pill { padding: 5px; gap: 0; max-width: none; right: 16px; }
   .skin-pill-t, .skin-pill-sw, .skin-pill-off kbd, .skin-pill-off span:first-child { display: none; }
   .skin-pill-off { min-height: 38px; padding: 0 14px; }

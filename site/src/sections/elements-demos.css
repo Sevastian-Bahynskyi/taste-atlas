@@ -147,7 +147,7 @@ html.skin-on .elements-hold-label { font-size: min(13cqh, 9.6cqw); }
 .elements-deck-card.is-dark { background: var(--pop); color: var(--on-pop); }
 .elements-deck-card:nth-child(3n) { background: var(--k2); color: var(--b); border: 1px solid var(--line); }
 .elements-deck-card span, .elements-deck-card em { font: 500 12px var(--mono); font-style: normal; opacity: .6; }
-.elements-deck-card b { font: 900 min(9cqh, 36px)/.9 var(--display); font-variation-settings: "wdth" 70; text-transform: uppercase; word-break: break-word; }
+.elements-deck-card b { font: 900 min(8.4cqh, 7.4cqw, 34px)/.9 var(--display); font-variation-settings: "wdth" 62; text-transform: uppercase; }
 .elements-deck-hint { position: absolute; bottom: 10px; left: 0; right: 0; margin: 0; text-align: center; font: 400 12px var(--mono); color: var(--dim); }
 
 /* sheet */

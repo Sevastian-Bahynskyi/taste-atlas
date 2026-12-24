@@ -50,6 +50,19 @@ function tones([bg, ink, acc], err) {
   };
 }
 const toneStyle = (t) => Object.entries(t).map(([k, v]) => `${k}:${v}`).join(";");
+/* The atlas notes where each way was seen, in its own shorthand: demo ids, recipe files, reel timecodes, who said what
+   about it. A visitor gets the sentence or the credit, never the shorthand. */
+function credit(seen, element) {
+  const parts = String(seen ?? "").split(" · ").map((x) => x.replace(/^candidate:\s*/, "like ")).filter((x) => !/^(demos?|recipe)\s|presets?:/.test(x)).map((x) => x
+    .replace(/\s*\([^()]*(★|reference|"|“)[^()]*\)/g, "")      // (reference, ★ loved …)
+    .replace(/\s*\([^()]*\d:\d\d[^()]*\)/g, "")               // (0:15), (Kopp nav 0:24)
+    .replace(/^Dzianis effects [\d:]+ \(([^)]+)\)/, "$1")
+    .replace(/^[\d:–]+$/, "").trim()).filter(Boolean);
+  if (!parts.length) return "";
+  const t = parts.join(", ");
+  if (/^[a-z0-9-]+\.[a-z]+\//.test(t)) return "Live at " + t;
+  return element === "lists-sections" || (element === "cards-galleries" && !/^like /.test(t)) ? "As on " + t : t.replace(/^like /, "As on ");
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // phones get one card across with a sliver of each neighbour; desktops a quarter of the width
 const cardWidth = (W) => Math.round(W < 640 ? Math.min(360, W * 0.78) : Math.min(480, Math.max(340, W * 0.27)));
@@ -247,8 +260,8 @@ export default {
       const liveNames = (LIVE[e.id] || []).map((x) => x.toLowerCase());
       sWays.innerHTML = e.ways.map((w, k) => {
         const live = liveNames.some((x) => w.name.toLowerCase().startsWith(x));
-        const seen = /^\d+:\d+/.test(w.seen || "") ? `in the reel at ${w.seen}` : w.seen;
-        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running above</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
+        const seen = credit(w.seen, e.id);
+        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running here</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
       }).join("");
       sFrame.innerHTML = ""; sFrame.className = "elements-sheet-frame elements-stage"; sFrame.style.cssText = toneStyle(e.tones);
       sExtras.innerHTML = c.extras.length ? `<p class="elements-sheet-h">Also running</p>` : "";
