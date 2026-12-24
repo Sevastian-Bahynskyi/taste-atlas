@@ -1,4 +1,6 @@
-// The Round 10 shard, with the galaxy and the Atlas gallery inside its transmission pass.
+// The Round 10 shard. It arrives as the average page: flat grey filling the frame, because the camera is right up against
+// one face of the ice with that page frozen into it. Cracks run out from where you hold, the camera breaks away, and the
+// shard hangs before the wordmark. Held again it thaws, and the Atlas gallery is inside.
 import * as THREE from "three";
 import { onFrame, reduced } from "../motion.js";
 import { rng, noise3, fbm, clamp, smooth, damp, canvas } from "../align/lib/kit-show.js";
@@ -85,7 +87,8 @@ function frostMaps(seed, S = 256) {
     const vein = (1 - smooth(clamp((f2 - f1) / 0.008))) * (0.45 + 0.55 * smooth(clamp(fbm(n3, u * 5, v * 5, 6.6, 2) * 2 + 0.5))), grain = fbm(n3, u * 26, v * 26, 0.5, 3), cloud = fbm(n3, u * 4 + 7, v * 4, 2.1, 3);
     H[y * S + x] = vein * 0.4 + grain * 0.14 + cloud * 0.5;
     const rough = clamp(0.5 + cloud * 0.55 + vein * 0.35 + grain * 0.15, 0.12, 1);
-    const o = (y * S + x) * 4; R[o] = vein * 255; R[o + 1] = rough * 255; R[o + 2] = 255; R[o + 3] = 255;
+    const o = (y * S + x) * 4; R[o] = (1 - clamp((f2 - f1) / 0.034)) * 255; // distance to the crack, so the shader can draw it sharp at any size
+     R[o + 1] = rough * 255; R[o + 2] = 255; R[o + 3] = 255;
   }
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const h = (xx, yy) => H[((yy + S) % S) * S + ((xx + S) % S)];
@@ -156,7 +159,7 @@ void main(){
     title.y = .5 + row * .5 * clamp((abs(vUv.y - .5) - gap) / h, .001, .999);
   }
   float ink = texture2D(uText, clamp(title, 0., 1.)).a;
-  col = mix(col, vec3(.965,.948,.91), ink * (.98 - .52 * uThaw) * smoothstep(.08,.86,uEnter));
+  col = mix(col, vec3(.965,.948,.91), ink * (.98 - .52 * uThaw) * smoothstep(.30,.60,uEnter));
   col += (hash(px) - .5) * .028;
   gl_FragColor = vec4(pow(max(col, vec3(0.)), vec3(2.2)), 1.);
   #include <colorspace_fragment>
@@ -178,6 +181,20 @@ function wordmark(portrait) {
   });
   return new THREE.CanvasTexture(c);
 }
+
+// The page frozen on the front face: painted as if projected from where the camera first stood, so at the start it is
+// exactly the flat page, and it stays on the ice when the camera leaves. Cracks open outwards from the hold point.
+const FROZEN = `
+  vec2 nd = vStart.xy / ((uStand - vStart.z) * uTan);
+  float rim = max(abs(nd.x), abs(nd.y));
+  float onFace = smoothstep(.0, .25, vStartN.z) * mix(1., smoothstep(1.02, .74, rim), min(uAway * 5., 1.));
+  float line = texture2D(roughnessMap, vRoughnessMapUv).r, crack = .8 * smoothstep(.82, .94, line) + .20 * smoothstep(.3, .9, line);
+  float away = length((nd - uHit) * vec2(uTan.x / uTan.y, 1.)), open = uCrack > 0. ? smoothstep(uCrack * 2.7, uCrack * 2.7 - .5, away) : 0.;
+  vec3 page = texture2D(uPage, clamp((nd + normal.xy * .06 * open) * .5 + .5, .002, .998)).rgb;
+  float keep = onFace * mix(mix(1., .66, open), .30 * (.55 + .45 * smoothstep(.2, .9, normal.z)), uAway) * (1. - uThaw);
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, page, uFlat > .5 ? max(keep, 1. - open - uAway) : keep);
+  gl_FragColor.rgb += vec3(.62,.84,1.) * crack * open * onFace * (1. - uAway) * .75;
+`;
 
 async function gallery() {
   const sources = [waves, jacket, street, 0, flowers, 7, arch, sneaker, dunes];
@@ -215,12 +232,12 @@ const INTERIOR = `
   totalDiffuse += vec3(.32,.65,1.) * (glint + .06 * material.roughness) * (1. - uThaw);
   float reveal = mix(.14, .91, uThaw) * front;
   totalDiffuse = mix(totalDiffuse, art * mask * 1.2, reveal);
-  float vein = texture2D(roughnessMap, vRoughnessMapUv).r;
+  float vein = smoothstep(.72, .90, texture2D(roughnessMap, vRoughnessMapUv).r);
   float sweep = 1. - smoothstep(.0, .35, abs(posInIce.y + .26 * posInIce.x - (uThaw * 2.6 - 1.3)));
   totalDiffuse += vec3(.44,.8,1.) * (sweep * (.08 + vein * 3.) + .065 * vein);
 `;
 
-function create(host, map) {
+function create(host, map, page) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 40);
@@ -232,6 +249,7 @@ function create(host, map) {
     uText: { value: null }, uGallery: { value: map }, uTime: { value: 0 }, uEnter: { value: 1 },
     uThaw: { value: 0 }, uFilm: { value: 0 }, uCentre: { value: new THREE.Vector2() }, uSize: { value: 1 },
     uAspect: { value: 1 }, uRes: { value: new THREE.Vector2() },
+    uPage: { value: new THREE.CanvasTexture(page()) }, uFlat: { value: 1 }, uCrack: { value: 0 }, uAway: { value: 0 }, uHit: { value: new THREE.Vector2() }, uStand: { value: 1.5 }, uTan: { value: new THREE.Vector2(1, 1) }, uK: { value: 1 },
   };
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     uniforms: u, vertexShader: BG_VERT, fragmentShader: BG_FRAG, toneMapped: false, depthWrite: false,
@@ -246,9 +264,10 @@ function create(host, map) {
   });
   ice.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, u);
-    shader.fragmentShader = `uniform sampler2D uGallery;
-      uniform float uThaw, uFilm, uSize; uniform vec2 uCentre;
-      ` + shader.fragmentShader.replace("#include <transmission_fragment>", "#include <transmission_fragment>\n" + INTERIOR);
+    shader.vertexShader = "uniform float uK; varying vec3 vStart, vStartN;\n" + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vStart = position * uK; vStartN = normal;");
+    shader.fragmentShader = `uniform sampler2D uGallery, uPage; varying vec3 vStart, vStartN;
+      uniform float uThaw, uFilm, uSize, uFlat, uCrack, uAway, uStand; uniform vec2 uCentre, uHit, uTan;
+      ` + shader.fragmentShader.replace("#include <transmission_fragment>", "#include <transmission_fragment>\n" + INTERIOR).replace("#include <dithering_fragment>", FROZEN + "\n#include <dithering_fragment>");
   };
   const shard = new THREE.Mesh(shardGeometry(5), ice);
   scene.add(shard);
@@ -261,14 +280,15 @@ function create(host, map) {
     scene.add(mesh);
     return mesh;
   });
-  let portrait, size, dirty = true;
+  let portrait, size, stand, dirty = true;
+  const TAN = Math.tan(camera.fov * Math.PI / 360), FAR = camera.position.z;
   const resize = () => {
     const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight), a = w / h;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(1700000 / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = a;
     camera.updateProjectionMatrix();
-    const vh = 2 * Math.tan(camera.fov * Math.PI / 360) * (camera.position.z - bg.position.z);
+    const vh = 2 * Math.tan(camera.fov * Math.PI / 360) * (FAR - bg.position.z);
     bg.scale.set(vh * a, vh, 1);
     u.uAspect.value = a;
     u.uRes.value.set(w, h);
@@ -278,28 +298,38 @@ function create(host, map) {
       u.uText.value = wordmark(portrait);
     }
     size = Math.min(1.03, a * 1.42);
+    // Where the camera first stands: near enough that the front face covers the frame, whatever its shape.
+    stand = .5 * size + Math.min(.86 * size / (2 * TAN * a), 1.25 * size / (2 * TAN));
+    u.uK.value = size; u.uStand.value = stand; u.uTan.value.set(TAN * a, TAN);
+    if (u.uPage.value.image !== page()) u.uPage.value.image = page();
+    u.uPage.value.needsUpdate = true;
     dirty = true;
   };
   const ro = new ResizeObserver(resize);
   ro.observe(host);
   resize();
-  let time = 0, angle = 0, film = 0, x = 0, y = 0, last;
+  let time = 0, film = 0, x = 0, y = 0, last, lastA;
   const face = new THREE.Quaternion().setFromEuler(new THREE.Euler(.06, -.1, -.035));
   return {
-    draw(dt, approach, thaw, pointer) {
-      if (reduced && !dirty && thaw === last) return;
-      last = thaw; dirty = false;
+    draw(dt, approach, thaw, pointer, hit) {
+      if (reduced && !dirty && thaw === last && approach === lastA) return;
+      last = thaw; lastA = approach; dirty = false;
       if (!reduced) {
         time += dt * (1 - .8 * thaw);
-        if (thaw === 0) angle += dt * .22;
         film += dt * .28 * thaw;
         x = damp(x, pointer.x, 4, dt);
         y = damp(y, pointer.y, 4, dt);
       }
-      const k = size * (.18 + .82 * approach) * (1 + .13 * thaw);
+      // First it cracks (uCrack), then it gives way and the camera is thrown back (away).
+      const crack = clamp(approach / .52), away = 1 - Math.pow(1 - smooth(clamp((approach - .40) / .60)), 1.6);
+      const k = size * (1 + .13 * thaw);
+      camera.position.z = Math.exp(Math.log(stand + .05 * crack) * (1 - away) + Math.log(FAR) * away);
+      u.uCrack.value = crack * crack * (3 - 2 * crack); u.uAway.value = smooth(clamp(away * 1.4)); u.uFlat.value = away < .02 ? 1 : 0;
+      if (hit) u.uHit.value.set(hit.x, hit.y);
       shard.scale.setScalar(k);
-      shard.position.y = .035 * Math.sin(time * .62);
-      shard.rotation.set(.24 * Math.sin(time * .32 + .6) + y, .48 + angle + x, .26 * Math.cos(time * .27));
+      // It leaves the frame face on, then sways: mostly the side with the frozen page towards you.
+      shard.position.y = .035 * Math.sin(time * .62) * away;
+      shard.rotation.set((.16 * Math.sin(time * .32 + .6) + .10 + y) * away, (.40 + .34 * Math.sin(time * .21) + x) * away, .12 * Math.cos(time * .27) * away);
       shard.quaternion.slerp(face, thaw);
       ice.roughness = .96 - .88 * thaw;
       ice.normalScale.setScalar(1 - .78 * thaw);
@@ -323,7 +353,7 @@ function create(host, map) {
     dispose() {
       ro.disconnect();
       for (const mesh of [shard, bg, ...fragments]) mesh.material.dispose();
-      for (const res of [chip, shard.geometry, bg.geometry, env, map, maps.rough, maps.normal, u.uText.value]) res.dispose();
+      for (const res of [chip, u.uPage.value, shard.geometry, bg.geometry, env, map, maps.rough, maps.normal, u.uText.value]) res.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
@@ -331,23 +361,33 @@ function create(host, map) {
   };
 }
 
-export function mountIce(host) {
+/**
+ * host: the button the ice lives in. page(): the canvas of the average page. push(dtSeconds): called while someone holds
+ * before the ice is free, to carry them out; freed(seconds): glide on to the finished picture.
+ */
+export function mountIce(host, { page, push, freed, webgl = true }) {
   const hint = host.querySelector(".uni-hold");
-  const pointer = { x: 0, y: 0 };
-  let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0;
+  const pointer = { x: 0, y: 0 }, hit = { x: 0, y: 0 };
+  let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0, shown = false;
+  const free = () => approach >= .97;
+  const says = () => { const t = free() ? (progress < 1 ? "Hold to thaw" : latched ? "Press to freeze" : "Release to freeze") : "Hold or scroll to break out"; if (hint.textContent !== t) hint.textContent = t; };
   const release = () => { holding = false; };
+  // A press (keyboard, switch, screen reader) does what a hold does, without holding: out of the ice, then thaw or freeze.
+  let latched = false;
+  const press = () => { if (!free()) freed(2.6); else latched = !latched; };
   const reset = () => {
-    release();
+    release(); latched = false;
     progress = 0;
     pointer.x = pointer.y = 0;
     host.dataset.cursor = "Hold";
-    hint.textContent = "Hold to thaw";
+    says();
     host.style.setProperty("--thaw", 0);
   };
   host.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || !e.isPrimary || host.disabled) return;
     host.setPointerCapture(e.pointerId);
     holding = true;
+    if (approach < .1) { const r = host.getBoundingClientRect(); hit.x = (e.clientX - r.left) / r.width * 2 - 1; hit.y = 1 - (e.clientY - r.top) / r.height * 2; }
   });
   host.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
@@ -357,31 +397,34 @@ export function mountIce(host) {
   host.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; });
   for (const event of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) host.addEventListener(event, release);
   host.addEventListener("contextmenu", (e) => e.preventDefault());
-  host.addEventListener("keydown", (e) => {
-    if (e.key === " " || e.key === "Enter") { e.preventDefault(); holding = true; }
-  });
-  host.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") release(); });
+  host.addEventListener("keydown", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); holding = true; });
+  host.addEventListener("keyup", (e) => { if (e.key !== " " && e.key !== "Enter") return; release(); if (progress < 1 || latched) press(); });   // let go early: it was a press, not a hold
+  host.addEventListener("click", (e) => { if (e.detail === 0) press(); });
   window.addEventListener("blur", release);
   document.addEventListener("visibilitychange", release);
 
   const update = () => {
-    host.style.opacity = smooth(clamp(approach * 1.65));
-    host.disabled = !gl || approach < .8;
-    if (host.disabled && (holding || progress)) reset();
+    // The grey page under it is the same picture, so it can simply be there or not.
+    if (gl) gl.canvas.style.visibility = approach > 0 ? "visible" : "hidden";
+    host.disabled = !shown;
+    host.classList.toggle("is-out", approach > .5);
+    says();
   };
+  if (!webgl) host.classList.add("no-gl");
   async function prepare() {
-    if (!near || gl || loading) return;
+    if (!webgl || !near || gl || loading) return;
     loading = true;
     try {
       const map = await gallery();
       if (!near) { map.dispose(); return; }
-      gl = create(host, map);
-      gl.draw(0, Math.max(.01, approach), 0, pointer);
-      host.append(gl.canvas);
+      gl = create(host, map, page);
+      gl.draw(0, Math.max(.01, approach), 0, pointer, hit);
+      host.prepend(gl.canvas);
       update();
     } catch {
       gl?.dispose();
       gl = null;
+      host.classList.add("no-gl");
       update();
     } finally { loading = false; }
   }
@@ -397,25 +440,29 @@ export function mountIce(host) {
     }
   }, { rootMargin: "400px 0px" }).observe(host);
 
-  let visible = false;
+  let visible = false, pushed = false;
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) reset();
   }).observe(host);
   onFrame((now, ms) => {
-    if (!gl || !visible || !approach) return;
-    const dt = clamp(ms / 1000, 0, .05);
-    const prev = progress;
-    progress = reduced ? Number(holding) : clamp(progress + dt * (holding ? 1 / 1.25 : -1 / 2.2));
+    if (!visible || !shown) return;
+    const dt = clamp(ms / 1000, 0, .05), prev = progress, out = free();
+    if (holding && !out) { push(dt); pushed = true; }
+    if (out && pushed) { pushed = false; freed(); }
+    if (!holding && !out) pushed = false;
+    if (!gl || !approach) return;
+    progress = !out ? 0 : reduced ? Number(holding || latched) : clamp(progress + dt * (holding || latched ? 1 / 1.25 : -1 / 2.2));
     if (prev !== progress) {
       host.style.setProperty("--thaw", progress.toFixed(3));
-      if (progress === 1 || prev === 1) hint.textContent = progress === 1 ? "Release to freeze" : "Hold to thaw";
       if (!prev || !progress) host.dataset.cursor = progress ? "" : "Hold";
     }
-    gl.draw(dt, approach, smooth(progress), pointer);
+    says();
+    gl.draw(dt, approach, smooth(progress), pointer, hit);
   });
   return {
-    enter(value) { if (value !== approach) { approach = value; update(); } },
+    /** on: the button is on stage (from the grey page on). value: 0 flat page .. 1 free of the ice. */
+    enter(value, on) { if (value !== approach || on !== shown) { approach = value; shown = on; update(); } },
     reset,
   };
 }
