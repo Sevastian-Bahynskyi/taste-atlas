@@ -89,7 +89,7 @@ export default {
       for (let k = 0; k < PICS * 2; k++) { const c = document.createElement("canvas"); c.width = 480; c.height = 600; c.getContext("2d").drawImage(picture(k % PICS, 480, 600), 0, 0); row.append(c); }
     }
     const engine = () => {
-      if (!eng) {
+      if (eng === null) { // false once it has failed: ask once, not every frame
         try { eng = createAlignStage(glHost, { picture, pics: PICS, ground: GROUND, haze: HAZE, reduced }); }
         catch (err) { console.warn("ways:", err.message); eng = false; plainRow(); }
       }
