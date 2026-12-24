@@ -1,0 +1,25 @@
+/* This file is unlayered, so it wins over the whole kit. First decide the twelve tokens; then compose the page. */
+:root {
+  --paper: oklch(0.985 0.002 240);
+  --ink: oklch(0.21 0.012 250);
+  --accent: var(--ink);
+  /* --paper-dark, --ink-dark, --accent-dark: derived; set them when dark is designed */
+
+  --font-text: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-text);
+  --display-weight: 650;
+
+  --radius: 8px;
+  --line: 1px;
+  --density: 1;
+  --scale: 1.28;
+  --lift: 1;
+  --tempo: 1;
+}
+
+/* Fonts: subset, woff2, served from here. --text-aspect is the font's x-height ÷ 1000 units: it keeps the swap from moving lines.
+@font-face { font-family: "Display"; src: url("/fonts/display.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+:root { --font-display: "Display", Georgia, serif; --display-aspect: 0.47; } */
+
+/* The page. Delete the starter's plain layout as soon as you know what the first screen is. */
+.first { padding-block: var(--space-9) var(--space-10); row-gap: var(--space-6); }

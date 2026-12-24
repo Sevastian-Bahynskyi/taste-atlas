@@ -24,11 +24,17 @@ Captures for web work: showing options side by side, checking a build at phone a
 
 ```sh
 node "<skill>/scripts/verify.mjs" shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, 320 px, 200 % text; overflow + console errors
+node "<skill>/scripts/verify.mjs" audit page.html                       # scrolls the page, then lists what is broken and what looks generic, at 390 and 1440
+node "<skill>/scripts/verify.mjs" story page.html --frames 24           # the whole scroll on one contact sheet per viewport (--phone or --desktop for one)
 node "<skill>/scripts/verify.mjs" perf page.html                        # idle and main-thread cost at 390 px, 4× CPU throttle (nonzero exit on gate failure)
 node "<skill>/scripts/verify.mjs" strip page.html --sel .gallery --do hold   # frame strip: flick | hold | idle | tap | scroll | play
 node "<skill>/scripts/verify.mjs" shoot page.html --steps 6             # also first-screen shots at 6 scroll positions (pinned sections)
 node "<skill>/scripts/verify.mjs" ref https://example.com --steps 6     # private captures of a reference for the reviewer; blank frames skipped
 ```
+
+**Reading `audit`:** `broken` lines are measured (contrast, invisible text, targets, missing title) and fail the run. `generic` lines are patterns that make pages look alike: keep one only with a reason. Text over a photo, gradient or canvas can't be measured, so check it in the screenshots. A page of live interface miniatures reports their tiny labels too.
+
+**Reading `story`:** squint at the sheet. Neighbouring frames that look the same are dead scroll. One frame should clearly be the peak. The last frame should not be the emptiest.
 
 Reference captures are other people's work: keep them out of the repository.
 

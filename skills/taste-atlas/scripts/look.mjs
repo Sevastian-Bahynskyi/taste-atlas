@@ -1,0 +1,104 @@
+// Runs in the page (verify.mjs audit). Reads the rendered result, so it works for any stack.
+// Returns { broken, generic, facts }: broken = fix it; generic = a pattern that makes pages look alike, judge it in context.
+export function inspectLook(phone = false) {
+  const broken = [], generic = [];
+  const shown = (el) => el.checkVisibility({ checkOpacity: false, checkVisibilityCSS: true }) && !el.closest('[aria-hidden="true"], dialog:not([open]), [hidden], [inert]');
+  const where = (el) => {
+    const r = el.getBoundingClientRect();
+    return `${el.localName} at ${Math.round(r.left + scrollX)},${Math.round(r.top + scrollY)}`;
+  };
+  const list = (out, name, els) => { if (els.length) out.push(`${els.length} × ${name}: ${els.slice(0, 3).map(where).join("; ")}`); };
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join("").trim();
+
+  // any CSS colour (oklch, color-mix, named) to sRGB bytes, by letting the canvas parse it
+  const cx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  const rgba = (css) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = css; cx.fillRect(0, 0, 1, 1); return [...cx.getImageData(0, 0, 1, 1).data]; };
+  const lum = (c) => c.slice(0, 3).map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const hue = ([r, g, b]) => {
+    const mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
+    if (d < 40) return null; // too grey to have a hue
+    return ((mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+  };
+  // the flat colour behind an element, or null when a picture, gradient or canvas is behind it (check those by eye)
+  const ground = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.backgroundImage !== "none" || s.backdropFilter !== "none" || s.mixBlendMode !== "normal") return null;
+      const c = rgba(s.backgroundColor);
+      if (c[3] === 255) return c;
+      if (c[3] > 0 || ["fixed", "absolute", "sticky"].includes(s.position)) return null;
+    }
+    return [255, 255, 255, 255];
+  };
+
+  const texts = [...document.body.querySelectorAll("*")].filter((el) => !el.closest("svg, script, style, noscript, template") && ownText(el) && shown(el));
+  const headings = texts.length ? [...document.querySelectorAll("h1, h2, h3")].filter(shown) : [];
+
+  // --- broken ---
+  const faint = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o < 0.05; };
+  list(broken, "text still invisible after scrolling past it", [...headings, ...texts.filter((e) => e.matches("p, li, a, button"))].filter(faint));
+  const low = [], tiny = [], wide = [];
+  for (const el of texts) {
+    const s = getComputedStyle(el), px = parseFloat(s.fontSize);
+    if (px < 11) tiny.push(el);
+    if (el.matches("p, li, dd, blockquote") && ownText(el).length > 160 && el.clientWidth / px > 42) wide.push(el); // about 85 characters
+    if (el.matches(":disabled, [aria-disabled='true']") || s.backgroundClip === "text" || s.webkitTextFillColor === "rgba(0, 0, 0, 0)") continue;
+    const bg = ground(el), fg = rgba(s.color);
+    if (!bg || fg[3] < 255 || faint(el)) continue;
+    const [a, b] = [lum(bg), lum(fg)].sort((x, y) => y - x);
+    if ((a + 0.05) / (b + 0.05) < (px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5)) low.push(el);
+  }
+  list(broken, "low contrast text", low);
+  list(broken, "text under 11 px", tiny);
+  list(broken, "line longer than about 85 characters", wide);
+  if (phone) list(broken, "tap target under 24 px", [...document.querySelectorAll("a, button, input, select, summary, [role=button]")].filter((el) => {
+    const r = el.getBoundingClientRect();
+    const inline = el.localName === "a" && getComputedStyle(el).display === "inline"; // links inside a sentence are exempt (WCAG 2.5.8)
+    return shown(el) && !inline && r.width && el.type !== "hidden" && !el.closest("label") && (r.width < 24 || r.height < 24);
+  }));
+  list(broken, "image without alt", [...document.images].filter((i) => !i.hasAttribute("alt")));
+  if (document.querySelectorAll("h1").length !== 1) broken.push(`${document.querySelectorAll("h1").length} h1 headings (want 1)`);
+  for (const [name, ok] of [["title", document.title.trim()], ["lang", document.documentElement.lang], ["description", document.querySelector('meta[name="description" i]')?.content]]) if (!ok) broken.push(`missing ${name}`);
+
+  // --- generic ---
+  const h2s = headings.filter((h) => h.localName !== "h3");
+  const eyebrows = h2s.filter((h) => {
+    const p = h.previousElementSibling; if (!p || !shown(p)) return false;
+    const s = getComputedStyle(p), px = parseFloat(s.fontSize);
+    return p.innerText.trim().length < 40 && px <= 15 && (s.textTransform === "uppercase" || parseFloat(s.letterSpacing) > 0.4 || /mono/i.test(s.fontFamily));
+  });
+  if (eyebrows.length > 2) list(generic, "small label above a heading", eyebrows);
+  list(generic, "gradient text", texts.filter((el) => { const s = getComputedStyle(el); return s.backgroundClip === "text" && s.backgroundImage.includes("gradient"); }));
+  list(generic, "purple gradient", [...document.body.querySelectorAll("*")].filter((el) => {
+    const img = getComputedStyle(el).backgroundImage; if (!img.includes("gradient") || !shown(el)) return false;
+    const hues = (img.match(/(?:rgba?|oklch|oklab|hsla?|color)\([^()]*\)|#[0-9a-f]{3,8}/gi) || []).map((c) => hue(rgba(c))).filter((h) => h !== null);
+    return hues.filter((h) => h > 245 && h < 300).length >= 1 && hues.length >= 2;
+  }));
+  const centred = h2s.filter((h) => getComputedStyle(h).textAlign === "center");
+  if (h2s.length > 3 && centred.length / h2s.length > 0.7) generic.push(`${centred.length} of ${h2s.length} section headings are centred`);
+  // rows of equal cards that each hold icon + heading + sentence
+  const trios = [...document.body.querySelectorAll("*")].filter((el) => {
+    const kids = [...el.children].filter(shown); if (kids.length < 3 || kids.length > 6) return false;
+    const w = kids.map((k) => Math.round(k.getBoundingClientRect().width));
+    return Math.max(...w) - Math.min(...w) < 3 && kids.every((k) => {
+      const icon = k.querySelector("svg, img"), r = icon?.getBoundingClientRect();
+      return icon && r.width <= 64 && k.querySelector("h3, h4") && k.querySelector("p") && k.innerText.length < 260;
+    });
+  });
+  list(generic, "row of equal icon cards", trios);
+  const sizes = new Map(), families = new Map();
+  for (const el of texts) {
+    const s = getComputedStyle(el), n = ownText(el).length, f = s.fontFamily.split(",")[0].replace(/["']/g, "");
+    sizes.set(Math.round(parseFloat(s.fontSize)), (sizes.get(Math.round(parseFloat(s.fontSize))) || 0) + n);
+    families.set(f, (families.get(f) || 0) + n);
+  }
+  const ranked = [...families].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+  if (ranked.length && ranked.every((f) => /^(inter|geist|geist mono|roboto|arial|helvetica|system-ui|ui-sans-serif|-apple-system)$/i.test(f))) generic.push(`only default typefaces (${ranked.join(", ")})`);
+  if (sizes.size > 10) generic.push(`${sizes.size} font sizes on one page`);
+  const bg = rgba(getComputedStyle(document.body).backgroundColor), [r, g, b] = bg;
+  if (r > 235 && r - b > 8 && r - b < 45 && g > b && headings[0] && /serif|garamond|playfair|fraunces|instrument|cormorant|newsreader/i.test(getComputedStyle(headings[0]).fontFamily.replace(/sans-serif/gi, "")))
+    generic.push("cream ground with a display serif: the current default look");
+  const big = Math.max(0, ...headings.map((h) => parseFloat(getComputedStyle(h).fontSize)));
+  const body = [...sizes].sort((a, b) => b[1] - a[1])[0]?.[0] || 16;
+  return { broken, generic, facts: { fonts: ranked.slice(0, 4), sizes: sizes.size, bodyPx: body, largestHeadingPx: Math.round(big), ratio: +(big / body).toFixed(1), screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) } };
+}

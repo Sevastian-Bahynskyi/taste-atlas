@@ -1,0 +1,53 @@
+/* SIGNAL. A quay sign: enamel yellow, black condensed capitals, square corners, thick rules, no shadows, quick. */
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400..700&display=swap");
+@layer kit.skin {
+  :root {
+    --paper: oklch(0.87 0.178 92);
+    --ink: oklch(0.17 0.012 90);
+    --accent: var(--ink);
+    --paper-dark: oklch(0.17 0.008 90);
+    --ink-dark: oklch(0.88 0.172 93);
+    --accent-dark: oklch(0.88 0.172 93);
+    --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+    --font-text: "Sofia Sans", system-ui, sans-serif;
+    --display-aspect: 0.486; --text-aspect: 0.488;     /* x-height ÷ em of the two fonts */
+    --display-weight: 900;
+    --radius: 0px;
+    --line: 3px;
+    --density: 0.92;
+    --scale: 1.44;
+    --lift: 0;
+    --tempo: 0.7;
+    --tint: oklch(0.915 0.12 95);
+    --display-case: uppercase; --display-tracking: -0.012em; --display-leading: 0.86; --ease-move: var(--ease-out);
+
+    --a-sky: var(--color-bg); --a-haze: var(--color-bg); --a-glow: light-dark(white, var(--color-text)); --a-foam: var(--color-text); --a-line: var(--color-text);
+    --a-far: color-mix(in oklab, var(--color-bg), var(--color-text) 22%); --a-mid: color-mix(in oklab, var(--color-bg), var(--color-text) 34%);
+    --a-land: light-dark(var(--ink), oklch(0.3 0.03 90)); --a-near: light-dark(var(--ink), oklch(0.24 0.02 90)); --a-sea: var(--color-bg); --a-cut: var(--color-bg);
+    --a-cabin: white; --a-hull: var(--ink); --a-pop: light-dark(oklch(0.62 0.2 35), oklch(0.62 0.2 35)); --a-ink: var(--ink);
+    --a-shoal: color-mix(in oklab, var(--color-bg), light-dark(white, black) 45%); --a-contour: color-mix(in oklab, var(--color-bg), var(--color-text) 40%);
+  }
+  /* the board is the hero: departures in letters you can read from the car deck */
+  .hero { row-gap: 0; padding-block-start: var(--space-5); }
+  .hero-title { grid-column: wide; grid-row: 1; max-inline-size: none; font-size: clamp(4.6rem, min(20.5vw, 25svh), 21rem); line-height: 0.78; text-wrap: wrap; }
+  .hero-text { grid-row: 2; grid-column: wide; justify-self: stretch; inline-size: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; padding-block: var(--space-6); }
+  .hero-text .btn { --btn-size: var(--step-2); }
+  .page > .hero-board { grid-column: full; grid-row: 3; background: var(--ink); color: var(--paper); padding-inline: max(var(--gutter), (100% - var(--width) - 12rem) / 2); padding-block: var(--space-4) var(--space-6); --color-rule: color-mix(in oklab, var(--paper) 35%, var(--ink)); }
+  .page > .hero-art { grid-row: 4; block-size: max(15rem, 31vw); }
+  .board { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.9rem, 4.1vw, 3.9rem); line-height: 0.95; text-transform: uppercase; }
+  .board caption { font: 700 var(--step-0) var(--font-text); text-transform: none; }
+  .board :is(td, th) { padding-block: 0.16em 0.12em; font-weight: 900; }
+  .board td:first-child { inline-size: 3em; }
+  @media (width >= 26rem) { .board td { white-space: nowrap; } }
+  @media (width < 70rem) { .board td:nth-child(3) { display: none; } .board td:last-child { font-size: 0.62em; } }
+  .btn { --btn-font: var(--font-display); --btn-weight: 900; --btn-case: uppercase; --btn-size: 1.45rem; --btn-tracking: 0.01em; }
+  .btn[data-size="s"] { --btn-size: 1.2rem; } .btn[data-size="l"] { --btn-size: 1.9rem; }
+  .stops { margin-block-start: 0; border-block-start: 0; background: var(--color-bg); }
+  .ticket { --ticket-bg: white; --ticket-ink: var(--ink); --notch: 0px; }
+  .log, .dialog, .menu, .consent, .drawer, .dock { border: var(--line) solid var(--color-text); }
+  .dock { box-shadow: none; }
+  .log { --clock: 49cqi; }
+  .window { border-radius: 0; }
+  .window > video { mix-blend-mode: multiply; filter: contrast(1.5) brightness(1.15); }
+  .window { background: var(--paper); }
+}

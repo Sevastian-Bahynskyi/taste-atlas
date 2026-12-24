@@ -1,0 +1,16 @@
+@layer kit.print {
+  @media print {
+    @page { margin: 18mm 16mm; }
+    :root { color-scheme: light; --paper: white; --ink: black; --lift: 0; }
+    html, body { font-size: 10.5pt; background: none; }
+    .header, .menu-screen, .toasts, .consent, .cursor-label, .preloader, .read-bar, .carousel-bar, .marquee, .skip, dialog, video, [data-print="no"] { display: none !important; }
+    .is-waiting, .is-waiting > *, .split-unit { opacity: 1 !important; translate: none !important; scale: none !important; clip-path: none !important; }
+    .pin, .pin-stage { block-size: auto !important; position: static !important; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    figure, .plan, tr, blockquote { break-inside: avoid; }
+    p { orphans: 3; widows: 3; }
+    .prose a[href^="http"]::after, .print-url[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; overflow-wrap: anywhere; }
+    details::details-content { block-size: auto !important; opacity: 1 !important; content-visibility: visible !important; }
+    .carousel-track { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  }
+}

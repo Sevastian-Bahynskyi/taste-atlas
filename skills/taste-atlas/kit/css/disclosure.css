@@ -1,0 +1,21 @@
+@layer kit.parts {
+  /* ACCORDION: <details>, no JS. name="…" makes a group exclusive; the browser finds text inside closed ones and opens them */
+  .accordion { border-block-end: var(--line) solid var(--color-rule); }
+  .accordion > details { border-block-start: var(--line) solid var(--color-rule); interpolate-size: allow-keywords; }
+  .accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-block-size: 3.25rem; padding-block: var(--space-4); font-weight: 600; font-size: var(--step-0); line-height: 1.35; }
+  .accordion summary::after { content: ""; flex: none; inline-size: 0.95em; block-size: 0.95em; background: linear-gradient(currentColor 0 0) 50% / 100% max(1.5px, var(--line)) no-repeat, linear-gradient(currentColor 0 0) 50% / max(1.5px, var(--line)) 100% no-repeat; transition: rotate var(--dur-3) var(--ease-move), background-size var(--dur-3) var(--ease-out); }
+  .accordion details[open] > summary::after { rotate: calc(180deg * var(--travel)); background-size: 100% max(1.5px, var(--line)), max(1.5px, var(--line)) 0; }
+  .accordion details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size var(--dur-3) var(--ease-out), opacity var(--dur-2), content-visibility var(--dur-3) allow-discrete; }
+  .accordion details[open]::details-content { block-size: auto; opacity: 1; }
+  .accordion details > :not(summary) { padding-block-end: var(--space-5); padding-inline-end: 2.5rem; }
+
+  /* TABS: links to sections until tabs.js upgrades them; without JS every panel is simply readable in order */
+  .tablist { display: flex; gap: var(--space-5); overflow-x: auto; scrollbar-width: none; border-block-end: var(--line) solid var(--color-rule); }
+  .tablist > a { position: relative; flex: none; display: inline-flex; align-items: center; min-block-size: 2.875rem; text-decoration: none; color: var(--color-muted); font-weight: 600; transition: color var(--dur-1); }
+  .tablist > a:is(:hover, [aria-selected="true"]) { color: var(--color-text); }
+  .tablist > a:focus-visible { outline-offset: -3px; }
+  .tablist > a[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 0; block-size: max(2px, var(--line) * 1.5); background: currentColor; view-transition-name: var(--tab-mark, none); }
+  [role="tabpanel"] > .tab-title { display: none; }     /* names the panel when there are no tabs: no script, print */
+  [role="tabpanel"] { padding-block-start: var(--space-5); }
+  [role="tabpanel"]:not([hidden]) { animation: kit-fade var(--dur-2); }
+}

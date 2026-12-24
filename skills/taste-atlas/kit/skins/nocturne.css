@@ -1,0 +1,51 @@
+/* NOCTURNE. The last boat home: bottle green, shell pink, light italic letters, hairlines, slow. Dark by default. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap");
+@layer kit.skin {
+  :root {
+    color-scheme: dark;
+    --paper: oklch(0.925 0.026 14);
+    --ink: oklch(0.3 0.055 170);
+    --accent: oklch(0.42 0.1 12);
+    --paper-dark: oklch(0.232 0.042 172);
+    --ink-dark: oklch(0.915 0.032 18);
+    --accent-dark: oklch(0.82 0.082 16);
+    --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --font-text: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --display-aspect: 0.426; --text-aspect: 0.426;     /* x-height ÷ em of the two fonts */
+    --display-weight: 300;
+    --radius: 2px;
+    --line: 1px;
+    --density: 1.16;
+    --scale: 1.36;
+    --lift: 0.5;
+    --tempo: 1.5;
+    --display-tracking: -0.028em; --display-leading: 0.98; --base-min: 1.17; --base-max: 1.28;
+
+    --a-sky: light-dark(oklch(0.86 0.045 14), oklch(0.27 0.048 172)); --a-haze: light-dark(oklch(0.9 0.035 14), oklch(0.3 0.05 172)); --a-glow: light-dark(oklch(0.97 0.015 30), oklch(0.86 0.065 18));
+    --a-far: light-dark(oklch(0.76 0.045 20), oklch(0.345 0.05 172)); --a-mid: light-dark(oklch(0.68 0.045 30), oklch(0.385 0.05 172)); --a-land: light-dark(oklch(0.36 0.055 170), oklch(0.185 0.035 172)); --a-near: light-dark(oklch(0.3 0.055 170), oklch(0.155 0.03 172));
+    --a-sea: light-dark(oklch(0.8 0.045 14), oklch(0.25 0.045 172)); --a-foam: light-dark(oklch(0.9 0.035 14), oklch(0.42 0.05 172)); --a-cut: light-dark(oklch(0.62 0.06 170), oklch(0.45 0.05 172)); --a-cabin: oklch(0.93 0.025 20); --a-hull: light-dark(var(--ink), oklch(0.62 0.09 14)); --a-pop: oklch(0.52 0.12 12); --a-ink: oklch(0.2 0.035 172);
+    --a-line: var(--color-text); --a-shoal: light-dark(oklch(0.87 0.04 14), oklch(0.29 0.048 172)); --a-contour: light-dark(oklch(0.62 0.05 20), oklch(0.47 0.05 172));
+  }
+  h1, h2, .price, .footer-mark, .log-clock, .ticket-route { font-style: italic; }
+  strong, b, .btn, .label, .field > :is(label, legend), .accordion summary, .table :is(th, caption), .go { font-weight: 500; }
+  .btn { --btn-weight: 500; border-radius: 99em; }
+  /* a tall picture on the right, a narrow column of words on the left, the table under it like a programme */
+  @media (width >= 60rem) {
+    .hero { grid-template-rows: auto auto auto; padding-block-start: 0; row-gap: var(--space-5); }
+    .page > .hero-art { grid-column: content-start / full-end; margin-inline-start: 46%; grid-row: 1 / 4; block-size: auto; min-block-size: min(56rem, 100svh - var(--header-h)); border-start-start-radius: 99em; }
+    .hero-title { grid-row: 1; align-self: end; max-inline-size: 9ch; z-index: 1; padding-block-start: var(--space-3); font-size: clamp(4rem, min(9.2vw, 14.4svh), 9.5rem); }
+    .hero-text { grid-row: 2; justify-self: start; inline-size: min(23rem, 40%); }
+    .hero-board { grid-row: 3; inline-size: 43%; }
+    .board td:nth-child(3) { display: none; }
+  }
+  @media (width < 60rem) { .hero { padding-block-start: var(--space-5); } .hero-title { font-size: min(var(--step-hero), 15vw); } .page > .hero-art { grid-column: content; border-radius: 99em 99em 0 0; block-size: 112vw; } }
+  .hero-scene { inline-size: 200%; inset-inline: -98% auto; max-inline-size: none; }
+  .hero-ferry { inline-size: 58%; inset-inline-start: 30%; inset-block-end: 19%; }
+  .stops { font-style: italic; }
+  .log { --clock: 38cqi; }
+  .isle .frame { border-radius: 99em 99em 0 0; }
+  .plan { border-width: 1px 0 0; border-radius: 0; padding-inline: 0; } .plan[data-pick] { padding-inline: var(--space-5); }
+  .plans { gap: var(--space-6); }
+  .window > video { mix-blend-mode: soft-light; filter: contrast(1.6); }
+  .window { background: light-dark(oklch(0.55 0.06 170), oklch(0.5 0.07 12)); }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Halla: a sauna you carry to the lake</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  @property --f { syntax:"<number>"; inherits:true; initial-value:0 }
+  :root { --night:#10202b; --snow:#eef3f2; --fire:#ff7a1a; --display:"Anybody","Arial Narrow",system-ui,sans-serif }
+  * { box-sizing:border-box; margin:0 }
+  html { background:var(--snow); color:var(--night); font:400 17px/1.45 "Instrument Sans",system-ui,sans-serif; -webkit-text-size-adjust:100% }
+  button { font:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+  :focus-visible { outline:3px solid currentColor; outline-offset:3px }
+
+  /* The page underneath: it has to work on its own. */
+  .page { min-height:100svh; padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px); display:flex; flex-direction:column }
+  .page h1 { font:800 clamp(58px,20vw,92px)/.84 var(--display); font-stretch:75%; letter-spacing:-.03em }
+  .page p { margin-top:16px; max-width:22em; font-size:19px; line-height:1.4 }
+  .page dl { margin-top:auto; padding-top:28px } .page dl div { display:flex; justify-content:space-between; padding:13px 0; border-top:1px solid #10202b2e } .page dd { margin:0; font-weight:650 }
+  .watch { display:grid; grid-template-columns:92px 1fr; gap:16px; align-items:center; text-align:left; width:100%; padding:0; margin-top:26px }
+  .watch i { position:relative; height:124px; border-radius:14px; overflow:hidden; background:#22445a } .watch i svg { width:100%; height:100% }
+  .watch b { font:750 24px/1.02 var(--display); font-stretch:85%; letter-spacing:-.02em; display:block } .watch span span { display:block; margin-top:4px; opacity:.72 }
+
+  .story { position:fixed; inset:0; background:#10202b; color:#10202b; overflow:hidden; touch-action:none; transition:color .6s; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transform-origin:50% 40% }
+  .story:focus { outline:0 } .story[hidden] { display:none } .story:is([data-step="3"],[data-step="4"]) { color:#fff }
+  .story.is-live { animation:rise .42s cubic-bezier(.2,.9,.2,1) } @keyframes rise { from { translate:0 40%; scale:.86; border-radius:40px; opacity:0 } }
+  .scene { position:absolute; inset:0; width:100%; height:100% }
+  .bars { position:absolute; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 10px); display:flex; gap:4px }
+  .bars i { flex:1; height:3px; border-radius:2px; background:color-mix(in srgb,currentColor 24%,transparent); overflow:hidden } .bars i::after { content:""; display:block; height:100%; background:currentColor; transform-origin:0 50%; scale:var(--f,0) 1 }
+  .chrome { position:absolute; left:12px; right:4px; top:calc(env(safe-area-inset-top) + 18px); display:flex; justify-content:flex-end; z-index:3 }
+  .chrome button { width:48px; height:48px; display:grid; place-items:center } .chrome svg { width:20px }
+  .tap { position:absolute; top:0; bottom:0; width:34%; left:0; z-index:2; border-radius:0 } .tap.next { left:34%; width:66% } .tap:focus-visible { outline-offset:-8px; border-radius:24px }
+  .words { position:absolute; left:20px; right:20px; top:calc(env(safe-area-inset-top) + 74px); z-index:2; pointer-events:none }
+  .words h2 { font:800 clamp(44px,14.6vw,66px)/.86 var(--display); font-stretch:75%; letter-spacing:-.025em; text-wrap:balance }
+  .words p { margin-top:12px; max-width:21em; font-size:18px; line-height:1.38 }
+  .order { position:absolute; z-index:3; left:20px; right:20px; bottom:calc(env(safe-area-inset-bottom) + 20px); min-height:56px; border-radius:14px; background:var(--fire); color:#1d0d00; font-weight:700; display:none }
+  .story[data-step="4"] .order { display:block }
+  .words > * { transition:opacity .22s, translate .3s } .is-swapping .words > * { opacity:0; translate:0 10px; transition-duration:.09s }
+  .is-held .bars, .is-held .chrome, .is-held .words { opacity:0 } .bars,.chrome,.words { transition:opacity .2s }
+
+  /* One scene, five moments. Parts of the drawing move between them; nothing is swapped out. */
+  .scene * { transition:opacity .7s, transform .9s cubic-bezier(.3,1.2,.4,1), fill .9s; transform-box:fill-box }
+  .sky { fill:#9fc9d8 } .far { fill:#6f9fb0 } .ice { fill:#e4eeee } .snow { fill:#f6faf9 } .stars,.moon,.glow,.stove,.steam,.swim,.poles,.cloth,.lit { opacity:0 }
+  .cloth { transform:scaleY(.08); transform-origin:50% 100% } .poles { transform:scaleY(.1); transform-origin:50% 100% }
+  [data-step="1"] .sky { fill:#7fb2c6 } [data-step="1"] :is(.poles) { opacity:1; transform:none } [data-step="1"] .bag, [data-step="2"] .bag, [data-step="3"] .bag, [data-step="4"] .bag { opacity:0; transform:translateY(30px) scale(.7) }
+  [data-step="2"] .sky { fill:#f0a879 } [data-step="2"] .far { fill:#8b6f7f } [data-step="2"] .ice { fill:#f3cfb2 } [data-step="2"] .snow { fill:#fdeee2 }
+  [data-step="2"] :is(.poles,.cloth), [data-step="3"] :is(.poles,.cloth,.stove,.lit,.glow,.steam,.stars), [data-step="4"] :is(.poles,.cloth,.stove,.lit,.glow,.steam,.stars,.moon,.swim) { opacity:1; transform:none }
+  [data-step="3"] .sky { fill:#2b3f63 } [data-step="3"] .far { fill:#1f2f4c } [data-step="3"] .ice { fill:#4d6687 } [data-step="3"] .snow { fill:#8ea5bd }
+  [data-step="4"] .sky { fill:#0d1a2c } [data-step="4"] .far { fill:#0a1422 } [data-step="4"] .ice { fill:#20385a } [data-step="4"] .snow { fill:#5c7696 }
+  .moon { transform:translateY(90px) }
+  .camera { transition:transform 1.1s cubic-bezier(.3,.9,.3,1) !important; transform-origin:195px 520px; transform-box:view-box !important }
+  [data-step="0"] .camera { transform:scale(1.34) translate(0,10px) } [data-step="3"] .camera { transform:scale(1.16) translate(0,-10px) }
+  .is-live .puff { animation:puff 3.2s infinite linear } .puff:nth-child(2) { animation-delay:-1.1s } .puff:nth-child(3) { animation-delay:-2.2s } @keyframes puff { from { transform:translate(0,0) scale(.4); opacity:.9 } to { transform:translate(26px,-120px) scale(2.2); opacity:0 } }
+  .is-held .puff { animation-play-state:paused }
+  @media (prefers-reduced-motion:reduce) { .scene *, .words > *, .camera { transition-duration:.01s !important } .story.is-live, .is-live .puff { animation:none } .puff { opacity:.4 } }
+  @media (min-width:700px) { .story { left:50%; right:auto; width:min(100%,56.25vh); translate:-50% 0 } .page { max-width:560px } }
+</style>
+</head>
+<body>
+<div id="demo">
+  <main class="page">
+    <h1>Halla goes where the lake is</h1>
+    <p>A two-person sauna tent with its own stove. Fourteen kilos, one bag, warm in twenty minutes.</p>
+    <button class="watch"><i></i><span><b>From bag to steam</b><span>Five steps, half a minute</span></span></button>
+    <dl><div><dt>Seats</dt><dd>Two, or three friends</dd></div><div><dt>Wood for an evening</dt><dd>One armful</dd></div><div><dt>Next batch ships</dt><dd>9 February</dd></div><div><dt>Price with stove</dt><dd>€940</dd></div></dl>
+  </main>
+  <section class="story" tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="From bag to steam" data-step="0">
+    <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect class="sky" width="390" height="844"/>
+      <g class="stars" fill="#fff"><circle cx="24" cy="318" r="1.6"/><circle cx="58" cy="262" r="1.2"/><circle cx="112" cy="292" r="1.8"/><circle cx="150" cy="262" r="1.2"/><circle cx="252" cy="282" r="1.6"/><circle cx="286" cy="258" r="1.2"/><circle cx="372" cy="276" r="1.4"/><circle cx="246" cy="322" r="1.2"/><circle cx="366" cy="348" r="1.6"/></g>
+      <circle class="moon" cx="326" cy="306" r="24" fill="#f6f1dc"/>
+      <g class="camera">
+        <path class="far" d="M-120 440L-40 372L30 424L96 340L168 416L236 366L300 420L372 330L440 398L520 360V520H-120Z"/>
+        <g class="far"><path d="M-10 470l16-56 16 56zM18 476l13-48 13 48zM334 474l16-62 16 62zM364 478l13-46 13 46zM304 478l11-38 11 38z"/></g>
+        <path class="ice" d="M-120 470H520V640H-120Z"/>
+        <g class="swim"><ellipse cx="66" cy="556" rx="58" ry="14" fill="#06101d"/><circle cx="48" cy="546" r="9" fill="#ffd9b8"/><circle cx="84" cy="549" r="9" fill="#e9b48c"/><path d="M39 544a9 9 0 0118 0z" fill="#ff7a1a"/><path d="M24 562q24 7 48 0M64 566q20 5 42-1" stroke="#6f8fb4" stroke-width="2" fill="none"/></g>
+        <path class="snow" d="M-120 604C20 566 120 588 210 580C300 572 420 590 520 566V1000H-120Z"/>
+        <ellipse class="glow" cx="196" cy="604" rx="190" ry="34" fill="#ff9a3d" fill-opacity=".45"/>
+        <g class="steam" transform="translate(206 334)"><circle class="puff" r="11" fill="#fff"/><circle class="puff" r="11" fill="#fff"/><circle class="puff" r="11" fill="#fff"/></g>
+        <g class="stove"><path d="M198 430V348H214V430Z" fill="#33424c"/><path d="M193 342H219V351H193Z" fill="#1d2a33"/></g>
+        <g class="poles" fill="none" stroke="#e0b15e" stroke-width="6" stroke-linecap="round"><path d="M104 602L176 410M288 602L216 410M176 410H216M128 540H264M150 480H242M196 410V602"/></g>
+        <g class="cloth"><path d="M94 606L172 404Q196 396 220 404L298 606Q196 622 94 606Z" fill="#c8402b"/><path d="M196 398Q212 398 220 404L298 606Q250 614 206 615Z" fill="#a3301f"/><path d="M172 404Q196 396 220 404L230 430Q196 420 162 430Z" fill="#e8583e"/></g>
+        <g class="lit"><path d="M150 612L178 496Q194 488 208 496L222 614Q186 618 150 612Z" fill="#ffb347"/><path d="M160 612L183 512Q194 506 203 512L212 613Q186 616 160 612Z" fill="#ffe2a0"/><path d="M176 566a10 10 0 0120 0l4 47h-28z" fill="#8c3a1c"/><circle cx="186" cy="548" r="9" fill="#8c3a1c"/></g>
+        <g class="bag"><path d="M140 548q0-26 26-26h62q26 0 26 26v44q0 16-16 16H156q-16 0-16-16z" fill="#c8402b"/><path d="M140 562H254V578H140Z" fill="#a3301f"/><path d="M172 522q0-26 25-26t25 26" fill="none" stroke="#10202b" stroke-width="6"/><path d="M160 522v86M234 522v86" stroke="#10202b" stroke-width="7"/></g>
+        <path d="M20 700q30-8 64 0M250 740q40-10 90 0M90 790q30-8 60 0" stroke="#10202b" stroke-opacity=".12" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="bars" aria-hidden="true"></div>
+    <div class="chrome"><button class="pause" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor"><path class="pp" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
+    <button class="tap prev" aria-label="Previous step"></button><button class="tap next" aria-label="Next step"></button>
+    <div class="words" aria-live="polite"><h2></h2><p></p></div>
+    <button class="order">Reserve one from the February batch</button>
+  </section>
+</div>
+<script type="module">
+  import { mount } from "./pattern.js";
+  mount(document.getElementById("demo"), { history: window === window.top, open: new URLSearchParams(location.search).has("open") });
+</script>
+</body>
+</html>

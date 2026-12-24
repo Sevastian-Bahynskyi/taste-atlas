@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Mobile web patterns</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 }
+  html { background:#e9ebea; color:#121515; font:450 17px/1.45 "Schibsted Grotesk",system-ui,sans-serif; -webkit-text-size-adjust:100% }
+  a { color:inherit } :focus-visible { outline:3px solid #121515; outline-offset:4px }
+  header { padding:clamp(28px,6vw,72px) clamp(20px,5vw,72px) 0 } h1 { font-size:clamp(52px,10vw,136px); line-height:.86; letter-spacing:-.055em; font-weight:850; max-width:8em } header p { margin-top:22px; max-width:34em; font-size:clamp(18px,1.6vw,22px); line-height:1.4 }
+  ul { list-style:none; padding:clamp(36px,5vw,80px) clamp(20px,5vw,72px) 96px; display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:72px 40px }
+  h2 { font-size:28px; line-height:1.02; letter-spacing:-.035em; font-weight:800; margin-top:20px } li p { margin-top:8px; max-width:23em; color:#434a49 } li a.full { display:inline-flex; min-height:44px; align-items:center; font-weight:700; text-underline-offset:4px }
+  /* A real 390 x 844 page inside, scaled to the column. */
+  .phone { --s:.82; position:relative; width:calc(390px * var(--s) + 16px); height:calc(844px * var(--s) + 16px); border-radius:52px; background:#121515; padding:8px } .phone iframe { width:390px; height:844px; border:0; border-radius:52px; transform:scale(var(--s)); transform-origin:0 0; background:#fff; display:block }
+  @media (max-width:699px) { /* on a phone the phone is already there: open the pattern itself */
+    .phone { display:none } ul { gap:0; padding-top:28px } li { border-top:2px solid #121515; padding:18px 0 10px; position:relative } h2 { margin:0; font-size:34px } li a.full::after { content:""; position:absolute; inset:0 }
+  }
+</style>
+</head>
+<body>
+<header><h1>Six ways to use a thumb</h1><p>Web patterns for phones, in plain HTML, CSS and one small module each. On a computer use the trackpad, wheel or arrow keys. To judge one, open it full screen on a phone: that is where they are meant to live.</p></header>
+<ul id="list"></ul>
+<script type="module">
+  const patterns = [
+    ["detent-sheet", "A sheet that stops where you throw it", "Details over a map or a list. The browser does the dragging: the sheet is the content of a snapping scroller.", ""],
+    ["story-tour", "A tour told like a story", "Explain a product in five beats. Tap to go on, hold to look, pull down to leave.", "?open"],
+    ["thumb-search", "A bar that opens into search", "One-handed finding. The field, the best match and the answer all stay near the thumb.", "?q=gate"],
+    ["pull-through", "Scroll on into the next article", "Reading that continues. The next cover grows out of the end of the page, with no jump.", ""],
+    ["swatch-fan", "A fan you flick through", "Choose from many when the choice is visual. A snap scroller drawn as a paint fan.", ""],
+    ["poster-page", "A poster that becomes its page", "Move from a wall of things to one of them and back without losing your place.", ""],
+  ];
+  const wide = matchMedia("(min-width: 700px)").matches;
+  document.getElementById("list").innerHTML = patterns.map(([id, title, job, q]) =>
+    `<li>${wide ? `<div class="phone"><iframe src="${id}/index.html${q}" title="${title}" loading="lazy" onload="this.contentDocument.documentElement.style.scrollbarWidth='none'"></iframe></div>` : ""}<h2>${title}</h2><p>${job}</p><a class="full" href="${id}/index.html">Open full screen</a></li>`).join("");
+</script>
+<noscript><p style="padding:20px"><a href="detent-sheet/index.html">Sheet</a>, <a href="story-tour/index.html">tour</a>, <a href="thumb-search/index.html">search</a>, <a href="pull-through/index.html">articles</a>, <a href="swatch-fan/index.html">fan</a>, <a href="poster-page/index.html">posters</a></p></noscript>
+</body>
+</html>

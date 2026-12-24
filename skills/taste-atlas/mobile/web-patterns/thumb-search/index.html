@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<link rel="icon" href="data:,">
+<title>Halvorsen Jern: find it in the shop</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500..900&family=Sofia+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --steel:#d5dbdc; --pale:#eef1f1; --ink:#14191b; --vis:#e2ff3b; --soft:#50595c; --cond:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif; --bar:64px; --kb:0px }
+  * { box-sizing:border-box; margin:0 }
+  html { background:var(--steel); color:var(--ink); font:400 17px/1.35 "Sofia Sans",system-ui,sans-serif; -webkit-text-size-adjust:100% }
+  button,input { font:inherit; color:inherit; border:0; background:none; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent } button { cursor:pointer }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:2px }
+  .app { position:fixed; inset:0; overflow:hidden; background:var(--steel); display:flex; flex-direction:column }
+  .title { padding:calc(env(safe-area-inset-top) + 14px) 20px 0; font:850 clamp(40px,13vw,54px)/.86 var(--cond); letter-spacing:-.025em; transition:opacity .2s }
+  .has-found .title { opacity:0 } .has-found .floor { translate:0 -92px }
+  .floor { flex:1; min-height:0; width:100%; padding:14px 14px calc(env(safe-area-inset-bottom) + 100px); transition:opacity .2s, translate .45s cubic-bezier(.2,.9,.2,1) }
+  .floor svg { width:100%; height:100%; display:block } .floor text { font:800 15px var(--cond) }
+  .shelf { fill:var(--ink); transition:fill .25s } .shelf.on { fill:var(--vis) } .num { fill:#fff; transition:fill .25s } .num.on { fill:var(--ink) }
+  .route { fill:none; stroke:var(--ink); stroke-width:5; stroke-linejoin:round; stroke-linecap:round } .you { fill:var(--ink) }
+
+  /* What you found, or your list. Sits right above the bar. */
+  .found { position:absolute; left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom) + var(--bar) + 20px); background:var(--pale); border-radius:22px; padding:16px; transition:translate .38s cubic-bezier(.2,1.1,.3,1), opacity .2s, visibility .2s; max-height:54%; overflow:auto }
+  .found:not(.is-up) { translate:0 30px; opacity:0; visibility:hidden }
+  .item { display:grid; grid-template-columns:76px 1fr; gap:2px 14px; align-items:center } .item .art { grid-row:span 2; height:76px; border-radius:14px; background:#fff }
+  .item h2 { font:800 23px/1 var(--cond); letter-spacing:-.01em } .item p { color:var(--soft) }
+  .place { display:flex; align-items:flex-end; justify-content:space-between; margin-top:12px; gap:14px } .place b { font:900 84px/.74 var(--cond); letter-spacing:-.04em; padding-bottom:3px }
+  .act { min-height:52px; padding:0 20px; border-radius:26px; background:var(--ink); color:#fff; font-weight:700; transition:scale .12s } .act:active { scale:.97 }
+  .rows { list-style:none; padding:0 } .rows li { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid #c6cecf } .rows li:first-child { border:0; padding-top:0 } .rows b { font:850 20px var(--cond) }
+
+  /* The bar. Search is not a second bar: its field is already there, clipped to the round button, and opens out over the tabs. */
+  .bar { position:absolute; left:10px; right:10px; bottom:calc(max(env(safe-area-inset-bottom), 10px) + 2px); height:var(--bar); border-radius:32px; background:var(--ink); color:#fff; z-index:3; transition:translate .28s cubic-bezier(.2,.9,.3,1); translate:0 calc(var(--kb) * -1) }
+  .tabs { display:flex; height:100%; padding:6px 70px 6px 6px; gap:4px; transition:opacity .16s } .tabs button { flex:1; border-radius:26px; font-weight:650 } .tabs [aria-selected=true] { background:#fff2; } .tabs :focus-visible,.field :focus-visible { outline-color:var(--vis) }
+  .field { position:absolute; inset:5px; border-radius:27px; background:var(--vis); color:var(--ink); clip-path:inset(0 0 0 calc(100% - 54px) round 27px); transition:clip-path .34s cubic-bezier(.2,1,.3,1); display:flex; align-items:center }
+  .field input { flex:1; min-width:0; height:100%; padding-left:22px; font-size:19px; font-weight:600; outline:0; opacity:0; transition:opacity .15s } .field input::placeholder { color:#14191ba6 } .field input::-webkit-search-cancel-button { display:none }
+  .field button { width:54px; height:54px; display:grid; place-items:center; flex:none } .field svg { width:24px } .field path,.field circle { transition:.25s; transform-origin:12px 12px } .field .x { opacity:0; scale:.4 }
+  .is-searching .field { clip-path:inset(0 round 27px) } .is-searching .field input { opacity:1 } .is-searching .tabs { opacity:0; visibility:hidden } .is-searching .glass { opacity:0; scale:.4 } .is-searching .field .x { opacity:1; scale:1 }
+  .is-searching .floor { opacity:.25 }
+
+  /* Results grow up from the thumb: the best match is the one nearest the bar. */
+  .results { position:absolute; inset:0 0 0; padding:calc(env(safe-area-inset-top) + 8px) 10px calc(max(env(safe-area-inset-bottom), 10px) + var(--bar) + 12px + var(--kb)); display:flex; flex-direction:column; justify-content:flex-end; pointer-events:none; visibility:hidden; z-index:2 }
+  .is-searching .results { visibility:visible; pointer-events:auto; background:linear-gradient(#d5dbdc00,#d5dbdcf2 40%) }
+  .results ul { list-style:none; padding:0; display:flex; flex-direction:column-reverse; overflow-y:auto; overscroll-behavior:contain; border-radius:24px; background:var(--pale) }
+  .results li button { display:grid; grid-template-columns:52px 1fr auto; gap:12px; align-items:center; width:100%; min-height:68px; padding:6px 16px 6px 8px; text-align:left } .results li:first-child button { background:#fff } .results .art { width:52px; height:52px } .results strong { font-weight:750; display:block; line-height:1.15 } .results small { color:var(--soft); font-size:15px } .results b { font:850 25px var(--cond) } .results mark { background:var(--vis); color:inherit }
+  .none { padding:22px 18px; background:var(--pale); border-radius:24px } .none strong { font:800 24px/1 var(--cond); display:block; margin-bottom:6px }
+  .quick { display:flex; flex-wrap:wrap; gap:8px; padding:4px 4px 10px } .quick button { min-height:44px; padding:0 16px; border-radius:22px; background:var(--pale); font-weight:650 } .quick p { width:100%; font-weight:650; padding-left:6px }
+  @media (prefers-reduced-motion:reduce) { *,*::before { transition-duration:.01s !important } }
+  @media (min-width:700px) { .app { left:50%; right:auto; width:430px; translate:-50% 0 } }
+</style>
+</head>
+<body>
+<div class="app" id="demo">
+  <h1 class="title">Hold it up, type it in</h1>
+  <div class="floor"><svg viewBox="0 0 390 560" role="img" aria-label="Floor plan of the shop, sixteen aisles"></svg></div>
+  <section class="found" aria-live="polite"></section>
+  <div class="results"><div class="quick"></div><ul></ul></div>
+  <nav class="bar">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="floor">Floor</button><button role="tab" aria-selected="false" data-tab="list">List</button></div>
+    <form class="field" role="search"><input type="search" aria-label="Search the shop" placeholder="Coach bolt, M8, hinge" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" tabindex="-1"><button type="button" class="toggle" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><g class="glass"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+  </nav>
+</div>
+<script type="module">
+  import { mount } from "./pattern.js";
+  mount(document.getElementById("demo"), { history: window === window.top, query: new URLSearchParams(location.search).get("q") });
+</script>
+</body>
+</html>

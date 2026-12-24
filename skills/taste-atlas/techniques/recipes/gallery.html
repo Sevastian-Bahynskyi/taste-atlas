@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drawings and scenes, Taste Atlas</title>
+<meta name="description" content="Thirteen SVG drawings and six real-time scenes, all made in code, each running with a slider for its story.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+<style>
+/* A hanging plan: big works alone, small ones in company, captions like wall labels. The page has no colour of its own; the works do. */
+:root { --paper: #fff; --ink: #111315; --soft: #5b6167; --rule: #d9dcdf; --edge: clamp(16px, 4vw, 64px); --sans: "Archivo", "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; } html { background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--sans); -webkit-text-size-adjust: 100%; } body { margin: 0; }
+header { padding: clamp(28px, 7vh, 88px) var(--edge) clamp(28px, 6vh, 72px); display: grid; gap: 20px clamp(24px, 6vw, 120px); grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
+h1 { margin: 0; font-size: clamp(2.9rem, 9.6vw, 9rem); font-weight: 700; font-stretch: 86%; line-height: .86; letter-spacing: -.045em; }
+header p { margin: 0; max-width: 40ch; font-size: clamp(1rem, 1.25vw, 1.2rem); } header p + p { margin-top: .8em; color: var(--soft); font-size: 1rem; }
+h2 { margin: 0; padding: clamp(40px, 9vh, 120px) var(--edge) 24px; font-size: clamp(1.8rem, 3.6vw, 3.4rem); font-weight: 650; font-stretch: 90%; letter-spacing: -.03em; line-height: 1; }
+.wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 7vh, 88px) clamp(14px, 2vw, 32px); padding: 0 var(--edge); align-items: start; }
+.work { grid-column: span 6; margin: 0; min-width: 0; } .work.wide { grid-column: 1 / -1; } .work.big { grid-column: span 8; } .work.small { grid-column: span 4; }
+.stage { position: relative; overflow: hidden; width: 100%; background: var(--g); font-family: var(--sans); }
+.stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .stage > .live { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; } .stage.on > .live { opacity: 1; }
+figcaption { padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; } figcaption h3 { margin: 0; font-size: 1.12rem; font-weight: 650; letter-spacing: -.01em; } figcaption p { margin: 0; grid-column: 1 / -1; color: var(--soft); max-width: 62ch; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; } a:hover { text-decoration-thickness: 2px; } :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; } 
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; } figcaption input { grid-column: 1 / -1; margin: -6px 0 -10px; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: currentColor; } input[type=range]::-moz-range-track { height: 1px; background: currentColor; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 24px; margin-top: -12px; background: currentColor; border: 0; border-radius: 0; } input[type=range]::-moz-range-thumb { width: 10px; height: 24px; background: currentColor; border: 0; border-radius: 0; }
+footer { padding: clamp(48px, 10vh, 120px) var(--edge) calc(32px + env(safe-area-inset-bottom)); color: var(--soft); max-width: 70ch; }
+/* one work alone: gallery.html?id=heron */
+.solo { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--paper); } .solo .stage { height: 100%; } .solo .label { padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; gap: 4px 24px; align-items: center; }
+.solo b { font-weight: 650; } .solo nav { display: flex; gap: 20px; } .solo nav a { min-height: 44px; display: inline-flex; align-items: center; } .solo details { grid-column: 1 / -1; } .solo summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; width: fit-content; list-style: none; } .solo summary::-webkit-details-marker { display: none; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 32px; margin: 4px 0 8px; max-height: 38svh; overflow: auto; } dt { font-weight: 650; } dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+@media (max-width: 760px) { header { grid-template-columns: 1fr; } .work, .work.big, .work.small { grid-column: 1 / -1; } .work.wide { margin: 0 calc(var(--edge) * -1); } .work.wide figcaption { padding-inline: var(--edge); } .solo .label { grid-template-columns: 1fr auto; } .solo .label input { grid-column: 1 / -1; order: 3; } }
+@media (prefers-reduced-motion: reduce) { .stage > .live { transition: none; } }
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">These are running works, so this page needs JavaScript. The still of each one is in <a href="posters/">posters/</a>.</p></noscript>
+<main id="app"></main>
+<script type="module">
+// Serve the skill folder over HTTP and open techniques/recipes/gallery.html, or gallery.html?id=<id> for one work alone (&p=0.4&t=2 freezes a frame).
+// A work runs only while you can see it. SVG drawings mount as they arrive and are removed when they leave; of the 3D scenes only the one nearest
+// the middle of the screen is alive, so there is never more than one WebGL context. Everything else is its poster.
+const app = document.getElementById("app"), q = new URLSearchParams(location.search), works = await (await fetch("visuals.json")).json();
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const SIZE = { "colour-house": "wide", "product-turntable": "", lido: "", "ridge-flight": "wide", "paper-dive": "big", "brew-cutaway": "small", "day-lake": "wide", heron: "", exploded: "", "route-map": "big", "daylight-year": "small", herbarium: "", "three-colour-press": "", engraving: "big", "icon-morph": "small" };
+
+function stageOf(w, { fill } = {}) {
+  const stage = el("div", { className: "stage" }), poster = el("img", { src: w.poster, alt: w.see, decoding: "async", loading: fill ? "eager" : "lazy" }); stage.style.setProperty("--g", w.ground); if (!fill) stage.style.aspectRatio = w.ratio; stage.append(poster);
+  const slider = w.scrub === false ? null : el("input", { type: "range", min: 0, max: 1000, value: Math.round(w.at[0] * 1000), ariaLabel: `Move through ${w.name}` }); let live = null, box = null, token = 0, timer = 0;
+  slider?.addEventListener("input", () => live?.seek(slider.value / 1000));
+  return {
+    w, stage, slider, get live() { return live; },
+    async start(extra) {
+      if (live || box) return; const mine = ++token; box = el("div", { className: "live" }); stage.append(box);
+      try {
+        const m = await import("./" + w.files[0]); if (mine !== token) return; const h = await m.mount(box, { ...(w.kind === "scene" && { by: "time", duration: 18 }), ...w.opts, ...extra }); if (mine !== token) return h.destroy();
+        if (h.ok === false) return; live = h; requestAnimationFrame(() => stage.classList.add("on")); if (slider) timer = setInterval(() => { if (document.activeElement !== slider || !slider.matches(":active")) slider.value = Math.round(h.progress * 1000); }, 250);
+      } catch (e) { console.error(w.id, e); box?.remove(); box = null; } // the poster stays
+    },
+    stop() { token++; clearInterval(timer); live?.destroy(); live = null; box?.remove(); box = null; stage.classList.remove("on"); },
+  };
+}
+
+function wall() {
+  const intro = el("header", {}, el("h1", { textContent: "Drawn and built in code" }), el("div", {}, el("p", { textContent: "Six scenes and thirteen drawings that can carry a page. No photos and no 3D models: geometry, light and a clock." }), el("p", { textContent: "Drag a slider to move through a story. On a page the scroll does that." }))); app.append(intro);
+  const shown = new Map(), scenes = [];
+  for (const [kind, title] of [["scene", "Scenes"], ["svg", "Drawings"]]) {
+    const list = el("div", { className: "wall" }); for (const w of works.filter((x) => x.kind === kind)) { const s = stageOf(w), cap = el("figcaption", {}, el("h3", { textContent: w.name }), el("a", { href: `?id=${w.id}`, textContent: "Open", ariaLabel: `Open ${w.name}` }), el("p", { textContent: w.see + (w.touch ? ` ${w.touch}.` : "") })); if (s.slider) cap.append(s.slider); const fig = el("figure", { className: "work " + (SIZE[w.id] ?? "") }, s.stage, cap); fig.id = w.id; list.append(fig); shown.set(s.stage, s); if (kind === "scene") scenes.push(s); }
+    app.append(el("h2", { textContent: title }), list);
+  }
+  app.append(el("footer", {}, "How they are made and when to use one: ", el("a", { href: "../svg.md", textContent: "svg.md" }), ", ", el("a", { href: "../scenes.md", textContent: "scenes.md" }), " and ", el("a", { href: "../choreography.md", textContent: "choreography.md" }), ". The data for this page is ", el("a", { href: "visuals.json", textContent: "visuals.json" }), "."));
+  const seen = new Set(); let wait = 0; const settle = () => { // give the one WebGL context to the scene nearest the middle, once the scroll has calmed down
+    const mid = innerHeight / 2, near = scenes.filter((s) => seen.has(s)).map((s) => { const b = s.stage.getBoundingClientRect(); return [Math.abs((b.top + b.bottom) / 2 - mid), s]; }).sort((a, b) => a[0] - b[0])[0]?.[1]; for (const s of scenes) if (s !== near) s.stop(); near?.start(); };
+  const io = new IntersectionObserver((es) => { for (const e of es) { const s = shown.get(e.target), on = e.isIntersecting; on ? seen.add(s) : seen.delete(s); if (s.w.kind === "svg") on ? s.start() : s.stop(); } clearTimeout(wait); wait = setTimeout(settle, 160); }, { rootMargin: "-8% 0px" }); for (const st of shown.keys()) io.observe(st);
+  addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(settle, 160); }, { passive: true });
+}
+
+async function solo(id) {
+  const i = works.findIndex((w) => w.id === id), w = works[i]; if (!w) return wall(); document.title = `${w.name}, Taste Atlas`; const s = stageOf(w, { fill: true }), go = (d) => `?id=${works[(i + d + works.length) % works.length].id}`, cost = w.cost;
+  const facts = { "Fits": w.fits, "Not for": w.avoid, "Story (p)": w.story, "Cost": [cost.frameMs && `${cost.frameMs} ms main thread a frame (slow 2-core machine)`, cost.nodes && `${cost.nodes} nodes`, cost.draws && `${cost.draws} draw calls`, cost.triangles > 9 && `${cost.triangles.toLocaleString("en")} triangles`, cost.points && `${cost.points.toLocaleString("en")} points`, `${cost.kb} KB unminified`, cost.plus].filter(Boolean).join(", "), "Files": w.files.join(", "), ...(w.note && { "Note": w.note }) };
+  const dl = el("dl"); for (const [k, v] of Object.entries(facts)) dl.append(el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })));
+  const label = el("div", { className: "label" }, el("b", { textContent: w.name }), s.slider ?? el("span"), el("nav", {}, el("a", { href: go(-1), textContent: "Previous" }), el("a", { href: go(1), textContent: "Next" }), el("a", { href: "gallery.html#" + w.id, textContent: "All" })), el("details", {}, el("summary", { textContent: "When to use it, and what it costs" }), dl)); app.append(el("div", { className: "solo" }, s.stage, label));
+  await s.start(q.has("p") ? { by: "none" } : {}); if (q.has("p")) s.live?.frame(+q.get("p"), +(q.get("t") ?? w.at[1])); window.fx = s.live; window.ready = true;
+}
+q.has("id") ? solo(q.get("id")) : wall();
+</script>
+</body>
+</html>

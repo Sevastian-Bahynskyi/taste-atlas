@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Tern: three short reads</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root { --big:"Big Shoulders","Arial Narrow",system-ui,sans-serif }
+  * { box-sizing:border-box; margin:0 }
+  html { font:400 20px/1.5 "Newsreader",Georgia,serif; -webkit-text-size-adjust:100%; background:var(--bg,#0a4bd6) }
+  body { background:#fff; color:#111 }
+  a { color:inherit; -webkit-tap-highlight-color:transparent } :focus-visible { outline:3px solid currentColor; outline-offset:4px }
+  article { --bg:#0a4bd6; --fg:#fff }
+  /* Every cover is one full screen, drawn the same way whether it opens an article or waits at the end of the one before.
+     That is what makes the hand-over invisible. */
+  .cover { position:relative; height:100svh; background:var(--bg); color:var(--fg); overflow:hidden }
+  .cover svg { position:absolute; inset:0; width:100%; height:100% }
+  .cover h1,.cover h2 { position:absolute; left:18px; right:18px; top:calc(env(safe-area-inset-top) + 16px); font:900 clamp(64px,22.5vw,128px)/.87 var(--big); letter-spacing:-.02em; text-transform:uppercase; text-wrap:balance }
+  .cover p { position:absolute; left:20px; right:20px; bottom:calc(env(safe-area-inset-bottom) + 22px); font-size:20px; line-height:1.3; max-width:20em }
+  .text { padding:44px 22px 40px; max-width:36em; margin:auto } .text p { hyphens:auto; -webkit-hyphens:auto } .text p + p { margin-top:1em } .text p:first-child { font-size:27px; line-height:1.28; letter-spacing:-.01em }
+  .text .by { margin-top:2em; font-style:italic; opacity:.7 }
+
+  /* The runway: one and a half screens of ordinary scrolling with the next cover stuck inside it. */
+  .next { display:block; position:relative; text-decoration:none; height:150svh; background:#fff }
+  .js .next .cover { position:sticky; top:0; clip-path:inset(calc((1 - var(--p,0)) * 74svh) calc((1 - var(--p,0)) * 18px) 0 calc((1 - var(--p,0)) * 18px) round calc((1 - var(--p,0)) * 26px)) }
+  .js .next .cover h2 { translate:0 calc((1 - var(--p,0)) * 76svh); scale:calc(.62 + var(--p,0) * .38); transform-origin:0 0 }
+  .js .next .cover p { opacity:calc((var(--p,0) - .7) * 3.4) }
+  .js .next .cover svg { translate:0 calc((1 - var(--p,0)) * 22svh) }
+  html:not(.js) .next { height:auto }
+  .js article:not(.is-here) { display:none }
+  .end { padding:60px 22px calc(env(safe-area-inset-bottom) + 60px); text-align:center }
+  .end a { display:inline-block; min-height:48px; font:800 30px/48px var(--big); text-transform:uppercase }
+  /* Reduce Motion: the next cover is a plain block to scroll to and tap. */
+  @media (prefers-reduced-motion:reduce) { .js .next { height:100svh } .js .next .cover { position:relative; clip-path:none } .js .next .cover :is(h2,svg) { translate:none; scale:none } .js .next .cover p { opacity:1 } }
+</style>
+</head>
+<body>
+<main id="demo">
+  <article id="bridge" style="--bg:#0a4bd6;--fg:#fff">
+    <header class="cover"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 640H390V844H0Z" fill="#0838a3"/><circle cx="196" cy="560" r="128" fill="#ffd21e"/><path d="M0 640H390V700H0Z" fill="#0838a3" opacity=".9"/><g fill="#fff"><path d="M-10 604H150L118 622H-10Z"/><path d="M400 604H252L282 622H400Z"/><path d="M44 622h14v96H44zM330 622h14v96h-14z"/><g transform="rotate(-52 58 604)"><path d="M48 594H250V608H48Z"/><path d="M60 594L108 562H190L236 594" fill="none" stroke="#fff" stroke-width="7"/></g><g transform="rotate(52 340 604)"><path d="M342 594H150V608H342Z"/><path d="M330 594L284 562H206L160 594" fill="none" stroke="#fff" stroke-width="7"/></g></g><path d="M170 662H226L216 684H180ZM196 612V660M198 616L218 650H198Z" fill="#ff4b26" stroke="#ff4b26" stroke-width="3"/><path d="M20 740h70M250 764h90M120 792h60" stroke="#fff" stroke-width="4" opacity=".5"/></svg><h1>The bridge for one boat</h1></header>
+    <div class="text"><p>At ten past five each morning, eleven cars stop so that Agnete Holm can go fishing.</p><p>The law is from 1911 and nobody has got round to changing it. Any vessel taller than four metres may ask the bridge to lift, at any hour, for nothing. Holm’s mast is four metres and twenty. She has measured it, and so has the council.</p><p>Per Rask has worked the levers for nineteen years. He says the bridge takes ninety seconds to open and a hundred and ten to close, because of the bolts. In that time the baker’s van turns its engine off. A nurse coming off the night shift closes her eyes.</p><p>There was a plan to shorten the mast. The drivers signed against it. “It is the only part of the day,” the nurse wrote, “when it is nobody’s fault.”</p><p class="by">Words by Ilse Brandt</p></div>
+  </article>
+  <article id="bread" style="--bg:#ffc21a;--fg:#1c1208">
+    <header class="cover"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="195" cy="590" r="176" fill="#e04a1b"/><circle cx="195" cy="590" r="176" fill="none" stroke="#1c1208" stroke-width="9"/><g stroke="#1c1208" stroke-width="9" stroke-linecap="round"><path d="M195 434v26M195 746v-26M39 590h26M351 590h-26M85 480l16 16M305 700l-16-16M305 480l-16 16M85 700l16-16"/></g><g fill="none" stroke="#ffe7b0" stroke-width="13" stroke-linecap="round"><path d="M128 520q34 24 24 66M176 498q36 26 26 78M228 494q36 26 26 78"/></g><path d="M195 590L112 648" stroke="#1c1208" stroke-width="15" stroke-linecap="round"/><path d="M195 590V690" stroke="#1c1208" stroke-width="9" stroke-linecap="round"/><circle cx="195" cy="590" r="13" fill="#1c1208"/></svg><h1>A clock you can smell</h1></header>
+    <div class="text"><p>The church clock in Nørre Vang has been wrong since 1987. People use the bakery.</p><p>Rye comes out at four. You smell it if you live on Smedegade and sleep with the window open. At six it is cardamom, and that means the school bus is twelve minutes away. When there is no smell at all, it is Monday.</p><p>The baker, Yusuf Demir, learned about this only when he changed his recipe. Two people missed a train. A man came in at half past seven, quite angry, still in his slippers.</p><p>He has put the old recipe back. The council has offered to mend the clock. A meeting was held, and it was agreed that this would be confusing.</p><p class="by">Words by Mads Keller</p></div>
+  </article>
+  <article id="lamp" style="--bg:#0f3d2e;--fg:#f3ffe9">
+    <header class="cover"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M212 470L-60 392V548Z" fill="#d9ff5a"/><path d="M212 470L450 418V522Z" fill="#d9ff5a" opacity=".55"/><path d="M0 760C90 724 160 720 240 730C310 740 350 760 390 754V844H0Z" fill="#08261c"/><path d="M182 498H242L262 742H162Z" fill="#f3ffe9"/><path d="M178 548H246L250 596H174ZM170 646H254L258 694H166Z" fill="#ff5a3c"/><path d="M174 488H250V502H174ZM188 448H236V488H188Z" fill="#f3ffe9"/><path d="M184 448Q212 416 240 448Z" fill="#ff5a3c"/><path d="M200 454H224V484H200Z" fill="#0f3d2e"/><g fill="none" stroke="#f3ffe9" stroke-width="5"><circle cx="58" cy="736" r="19"/><circle cx="112" cy="736" r="19"/><path d="M58 736L76 706H102L112 736M76 706L88 736H58M102 706L98 696H110M70 700H82"/></g></svg><h1>Forty lamps, one bicycle</h1></header>
+    <div class="text"><p>Every lighthouse on this coast runs by itself now. Somebody still has to wipe the salt off.</p><p>That is Tove Lind, who is sixty-three and has a folding ladder, a chamois and a bicycle with a trailer. She does forty lamps in nine days, sleeps in the old keepers’ rooms, and starts again.</p><p>The ships do not need the lights. They have satellites. When the authority proposed switching off the smallest twelve, it asked for comments and received four hundred, most of them from people who live inland.</p><p>Lind did not write one. She says she would clean them either way. “You go up,” she says, “and there is the whole sea, and it is a bit clearer than when you came.”</p><p class="by">Words by Ilse Brandt</p></div>
+  </article>
+</main>
+<script type="module">
+  import { mount } from "./pattern.js";
+  mount(document.getElementById("demo"), { history: window === window.top });
+</script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tolsay Line, the kit's specimen page</title>
+<meta name="description" content="Every part of the Taste Atlas kit on one page, as the site of a made-up ferry company, in four skins.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafbfc">
+<link rel="icon" href="starter/icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.style.colorScheme=localStorage.theme||"";sessionStorage.seen?document.documentElement.dataset.visited="":sessionStorage.seen=1}catch{}</script>
+<link rel="stylesheet" href="css/kit.css">
+<link rel="stylesheet" href="specimen/specimen.css">
+<!-- The only thing the skin switch changes is this one file. Before first paint, so a shared ?skin= link never flashes. -->
+<link rel="stylesheet" id="skin" href="skins/plain.css">
+<script>{const s=new URLSearchParams(location.search).get("skin");if(/^(signal|regatta|nocturne)$/.test(s))document.getElementById("skin").href=`skins/${s}.css`,document.documentElement.dataset.skin=s}</script>
+<script type="module">import { start } from "./js/kit.js"; start(); import "./specimen/specimen.js";</script>
+</head>
+<body class="curtain">
+<a class="skip sr-only" href="#main">Skip to the timetable</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M4 12h15M13 5.5 19.5 12 13 18.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M20 12H5M11 5.5 4.500 12 11 18.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M7.500 20V4.500M3.500 8.500l4-4 4 4M16.500 4v15.500M12.500 15.500l4 4 4-4"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path pathLength="1" d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+</defs></svg>
+
+<header class="header page" data-header>
+  <div class="header-row wide">
+    <a class="wordmark" href="#top" aria-label="Tolsay Line, home"><svg viewBox="0 0 610 210" aria-hidden="true"><use href="art.svg#ferry"/></svg>Tolsay Line</a>
+    <nav aria-label="Main"><a href="#crossing">The crossing</a><a href="#timetable">Timetable</a><a href="#islands">Islands</a><a href="#fares">Fares</a><a href="#parts">Parts</a></nav>
+    <div class="cluster">
+      <a class="btn" href="#book" data-sound="tap"><span>Book</span></a>
+      <button class="btn" data-variant="quiet" commandfor="menu" command="show-modal"><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu-screen" id="menu" aria-label="Menu">
+  <div class="header-row"><span class="wordmark">Tolsay Line</span><button class="btn" data-variant="quiet" commandfor="menu" command="close"><span>Close</span></button></div>
+  <ul role="list">
+    <li style="--i:0"><a href="#crossing">The crossing <small>06:40, hour by hour</small></a></li>
+    <li style="--i:1"><a href="#timetable">Timetable <small>Winter, until 28 March</small></a></li>
+    <li style="--i:2"><a href="#islands">Islands <small>Six of them</small></a></li>
+    <li style="--i:3"><a href="#book">Book <small>From €14.50</small></a></li>
+    <li style="--i:4"><a href="#fares">Fares <small>And the two boats</small></a></li>
+    <li style="--i:5"><a href="#parts">Parts <small>Buttons, fields, states</small></a></li>
+  </ul>
+  <p class="small muted">Port Arden harbour office, open 05:45 to 18:30. Call +00 555 0140.</p>
+</dialog>
+
+<main id="main">
+
+<section class="hero page" id="top">
+  <h1 class="hero-title hero-size enter">The boat to the outer islands</h1>
+  <div class="hero-text stack enter" style="--i:2">
+    <p class="lede">Two ferries, six islands, every day but Christmas. The first leaves Port Arden at 06:40 with the post on board.</p>
+    <div class="cluster">
+      <a class="btn" data-size="l" href="#book" data-sound="tap"><span>Book a crossing</span></a>
+      <a class="go" href="#timetable"><span>See the timetable</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+  <figure class="hero-art" role="img" aria-label="A ferry passing a lighthouse on a headland, low sun behind the far islands">
+    <svg class="hero-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="art.svg#scene"/></svg>
+    <svg class="hero-ferry" viewBox="0 0 610 210"><use href="art.svg#ferry"/></svg>
+  </figure>
+  <div class="hero-board enter" style="--i:3">
+    <table class="table board">
+      <caption>Next from Port Arden</caption>
+      <thead class="sr-only"><tr><th scope="col">Leaves</th><th scope="col">For</th><th scope="col">Boat</th><th scope="col">Today</th></tr></thead>
+      <tbody>
+        <tr><td><time>11:00</time></td><th scope="row">Merrow</th><td>Ingrid Moe</td><td>On time</td></tr>
+        <tr><td><time>12:25</time></td><th scope="row">Tolsay, Sandvey</th><td>Patience</td><td>10 min late, swell</td></tr>
+        <tr><td><time>14:10</time></td><th scope="row">Quern</th><td>Ingrid Moe</td><td>On time</td></tr>
+        <tr><td><time>16:45</time></td><th scope="row">All six islands</th><td>Patience</td><td>Last boat</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="marquee stops" data-marquee role="group" aria-label="Where the boats stop">
+  <ul role="list"><li>Port Arden</li><li>Little Quern</li><li>Quern</li><li>Merrow</li><li>Tolsay</li><li>Sandvey</li><li>Ness Holm</li></ul>
+</div>
+
+<section class="pin crossing" id="crossing" data-progress="held" style="--hold:320vh">
+  <div class="pin-stage">
+    <svg class="chart" viewBox="0 0 1200 760" role="img" aria-label="Sea chart of the route from Port Arden past Little Quern, Quern, Merrow and Tolsay to Sandvey">
+      <use href="art.svg#chart"/>
+      <path class="route-plan" d="M190 612C222 560 262 526 322 516C400 503 408 372 474 350C540 330 590 318 652 306C712 296 742 322 764 352C792 330 850 322 900 330C960 340 992 334 1024 318"/>
+      <path class="route-done" pathLength="1" d="M190 612C222 560 262 526 322 516C400 503 408 372 474 350C540 330 590 318 652 306C712 296 742 322 764 352C792 330 850 322 900 330C960 340 992 334 1024 318"/>
+      <g class="stops-on-chart"><text x="128" y="690">Port Arden</text><text x="296" y="424" text-anchor="middle">Little Quern</text><text x="462" y="180" text-anchor="middle">Quern</text><text x="705" y="120" text-anchor="middle">Merrow</text><text x="872" y="556" text-anchor="middle">Tolsay</text><text x="1100" y="362" text-anchor="middle">Sandvey</text><text x="985" y="66" text-anchor="middle">Ness Holm</text></g>
+      <g class="route-boat"><path d="M-24-10H8Q24-8 32 0 24 8 8 10H-24z"/><path class="cabin" d="M-16-6H4v12h-20z"/></g>
+    </svg>
+    <div class="log">
+      <h2>The 06:40, stop by stop</h2>
+      <p class="log-clock" aria-hidden="true"><output id="clock">06:40</output></p>
+      <ol role="list" id="log">
+        <li><time>06:40</time><h3>Port Arden</h3><p>The post, forty loaves and a vet come aboard.</p></li>
+        <li><time>07:15</time><h3>Little Quern</h3><p>Four people live here. One of them waves.</p></li>
+        <li><time>07:50</time><h3>Quern</h3><p>Flour from the mill goes on. The rolls in the saloon are made from it.</p></li>
+        <li><time>08:35</time><h3>Merrow</h3><p>Seals on the north beach until about ten. Look right.</p></li>
+        <li><time>09:30</time><h3>Tolsay</h3><p>The vet gets off. The lighthouse is a twenty-minute walk.</p></li>
+        <li><time>10:20</time><h3>Sandvey</h3><p>End of the line. The boat waits an hour, the gulls do not.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section page" id="timetable">
+  <div class="cols timetable">
+    <div class="stack" style="--span:4">
+      <h2 data-split="lines">Winter timetable</h2>
+      <p>Valid until 28 March. Boats leave on the minute and arrive when the sea lets them.</p>
+      <div class="cluster">
+        <button class="btn" data-variant="outline" data-menu popovertarget="tt-menu"><span>Take it with you</span></button>
+        <div class="menu" id="tt-menu" popover>
+          <button data-say="Calendar file saved">Add to calendar <kbd>.ics</kbd></button>
+          <button data-print-page>Print this page</button>
+          <hr>
+          <button data-say="Link copied">Copy a link to this day</button>
+        </div>
+      </div>
+    </div>
+    <div data-tabs style="--span:8" class="fill">
+      <nav class="tablist" aria-label="Days"><a href="#weekdays">Monday to Friday</a><a href="#saturday">Saturday</a><a href="#sunday">Sunday and holidays</a></nav>
+      <section id="weekdays"><h3 class="tab-title">Monday to Friday</h3><div class="table-wrap" tabindex="0" role="group" aria-label="Weekday timetable, scrolls sideways"><table class="table tt" data-hover>
+        <thead><tr><th scope="col">Stop</th><th scope="col" data-num>Post boat</th><th scope="col" data-num>Late morning</th><th scope="col" data-num>Midday</th><th scope="col" data-num>Last boat</th></tr></thead>
+        <tbody><tr><th scope="row">Port Arden</th><td data-num>06:40</td><td data-num>11:00</td><td data-num>12:25</td><td data-num>16:45</td></tr>
+        <tr><th scope="row">Little Quern <button class="ask" data-tip="Tell the crew before you leave Port Arden, or wave from the pier.">on request</button></th><td data-num>07:15</td><td data-num><span class="muted">–</span></td><td data-num><span class="muted">–</span></td><td data-num>17:20</td></tr>
+        <tr><th scope="row">Quern</th><td data-num>07:50</td><td data-num><span class="muted">–</span></td><td data-num>13:30</td><td data-num>17:55</td></tr>
+        <tr><th scope="row">Merrow</th><td data-num>08:35</td><td data-num>12:15</td><td data-num><span class="muted">–</span></td><td data-num>18:40</td></tr>
+        <tr><th scope="row">Tolsay</th><td data-num>09:30</td><td data-num><span class="muted">–</span></td><td data-num>14:55</td><td data-num>19:35</td></tr>
+        <tr><th scope="row">Sandvey</th><td data-num>10:20</td><td data-num><span class="muted">–</span></td><td data-num>15:40</td><td data-num>20:25</td></tr></tbody>
+      </table></div></section>
+      <section id="saturday"><h3 class="tab-title">Saturday</h3><div class="table-wrap" tabindex="0" role="group" aria-label="Saturday timetable, scrolls sideways"><table class="table tt" data-hover>
+        <thead><tr><th scope="col">Stop</th><th scope="col" data-num>Morning</th><th scope="col" data-num>Market boat</th><th scope="col" data-num>Last boat</th></tr></thead>
+        <tbody><tr><th scope="row">Port Arden</th><td data-num>07:30</td><td data-num>10:15</td><td data-num>17:30</td></tr><tr><th scope="row">Quern</th><td data-num>08:40</td><td data-num>11:25</td><td data-num>18:40</td></tr><tr><th scope="row">Merrow</th><td data-num>09:25</td><td data-num>12:10</td><td data-num>19:25</td></tr><tr><th scope="row">Tolsay</th><td data-num>10:20</td><td data-num><span class="muted">–</span></td><td data-num>20:20</td></tr></tbody>
+      </table></div></section>
+      <section id="sunday"><h3 class="tab-title">Sunday and holidays</h3><div class="table-wrap" tabindex="0" role="group" aria-label="Sunday timetable, scrolls sideways"><table class="table tt" data-hover>
+        <thead><tr><th scope="col">Stop</th><th scope="col" data-num>Morning</th><th scope="col" data-num>Last boat</th></tr></thead>
+        <tbody><tr><th scope="row">Port Arden</th><td data-num>09:00</td><td data-num>16:00</td></tr><tr><th scope="row">Quern</th><td data-num>10:10</td><td data-num>17:10</td></tr><tr><th scope="row">Merrow</th><td data-num>10:55</td><td data-num>17:55</td></tr><tr><th scope="row">Tolsay</th><td data-num>11:50</td><td data-num>18:50</td></tr></tbody>
+      </table></div></section>
+    </div>
+  </div>
+  <details class="recipe"><summary>How this section is built</summary><pre><code>&lt;div data-tabs&gt;
+  &lt;nav class="tablist"&gt;&lt;a href="#weekdays"&gt;Monday to Friday&lt;/a&gt; …&lt;/nav&gt;
+  &lt;section id="weekdays"&gt;&lt;div class="table-wrap" tabindex="0"&gt;&lt;table class="table"&gt;…
+&lt;button data-tip="Tell the crew before you leave"&gt;on request&lt;/button&gt;
+&lt;button data-menu popovertarget="m"&gt;Take it with you&lt;/button&gt; &lt;div class="menu" id="m" popover&gt;…
+&lt;h2 data-split="lines"&gt;</code></pre></details>
+</section>
+
+<section class="section page islands" id="islands">
+  <h2 data-split="lines">Six islands, no two alike</h2>
+  <section class="carousel full" data-carousel aria-label="Islands">
+    <ul class="carousel-track" role="list" tabindex="0" data-cursor="Drag or click">
+      <li><a class="isle" href="#tolsay" data-isle="tolsay"><span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use href="art.svg#tolsay"/></svg></span><h3>Tolsay</h3><p>Lighthouse, one pub, 212 people. Two hours fifty from Port Arden.</p></a></li>
+      <li><a class="isle" href="#merrow" data-isle="merrow"><span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use href="art.svg#merrow"/></svg></span><h3>Merrow</h3><p>Seven kilometres of sand. The seals have the north end.</p></a></li>
+      <li><a class="isle" href="#quern" data-isle="quern"><span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use href="art.svg#quern"/></svg></span><h3>Quern</h3><p>A working windmill and the only bakery on the route.</p></a></li>
+      <li><a class="isle" href="#little-quern" data-isle="little-quern"><span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use href="art.svg#little-quern"/></svg></span><h3>Little Quern</h3><p>Four people, thirty-one sheep. The boat stops if you ask.</p></a></li>
+      <li><a class="isle" href="#sandvey" data-isle="sandvey"><span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use href="art.svg#sandvey"/></svg></span><h3>Sandvey</h3><p>Bird cliffs. Bring a hat, for the usual reason.</p></a></li>
+      <li><a class="isle" href="#ness-holm" data-isle="ness-holm"><span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use href="art.svg#ness-holm"/></svg></span><h3>Ness Holm</h3><p>Standing stones, dark skies and no street lamps at all.</p></a></li>
+    </ul>
+    <div class="carousel-bar"><output class="small muted" aria-live="off"></output><div class="cluster"><button class="btn" data-variant="outline" data-icon data-prev aria-label="Earlier islands"><svg><use href="#i-back"/></svg></button><button class="btn" data-variant="outline" data-icon data-next aria-label="More islands"><svg><use href="#i-arrow"/></svg></button></div></div>
+  </section>
+  <details class="recipe"><summary>How this section is built</summary><pre><code>&lt;section class="carousel full" data-carousel&gt;
+  &lt;ul class="carousel-track" tabindex="0" data-cursor="Drag or click"&gt;&lt;li&gt;…
+  &lt;div class="carousel-bar"&gt;&lt;output&gt;&lt;/output&gt; &lt;button data-prev&gt; &lt;button data-next&gt;
+swap(() =&gt; dialog.showModal(), { from: smallPicture, to: () =&gt; bigPicture })   // transitions.js</code></pre></details>
+</section>
+
+<dialog class="dialog isle-dialog" id="isle" closedby="any" aria-labelledby="isle-name">
+  <span class="frame"><svg viewBox="0 0 400 500" aria-hidden="true"><use id="isle-art" href="art.svg#tolsay"/></svg></span>
+  <div class="stack"><h3 id="isle-name">Tolsay</h3><p id="isle-text"></p><div class="cluster"><a class="btn" href="#book" id="isle-book"><span>Book to Tolsay</span></a><button class="btn" data-variant="quiet" commandfor="isle" command="close"><span>Close</span></button></div></div>
+</dialog>
+
+<section class="section page booking" id="book" data-surface="tint">
+  <div class="split">
+    <form class="stack grow" id="booking" data-done="Booked" style="--gap:var(--space-5);--min:22rem">
+      <h2 data-split="lines">Book a crossing</h2>
+      <div class="cols">
+        <div class="field" style="--span:6"><label for="from">From</label><select class="input" id="from" name="from"><option>Port Arden</option><option>Little Quern</option><option>Quern</option><option>Merrow</option><option>Tolsay</option><option>Sandvey</option></select></div>
+        <div class="field" style="--span:6"><label for="to">To</label><select class="input" id="to" name="to" required data-missing="Choose where you are going"><option>Tolsay</option><option>Sandvey</option><option>Merrow</option><option>Quern</option><option>Little Quern</option><option>Port Arden</option></select></div>
+        <div class="field" style="--span:6"><label for="day">Day</label><input class="input" id="day" name="day" type="date" value="2027-01-16" min="2026-12-26" max="2027-03-28" required data-missing="Choose a day" data-wrong="The winter timetable runs from 26 December to 28 March"></div>
+        <fieldset class="field" style="--span:6"><legend>How you travel</legend><div class="btn-group"><label><input class="sr-only" type="radio" name="with" value="0" checked>On foot</label><label><input class="sr-only" type="radio" name="with" value="3">Bicycle</label><label><input class="sr-only" type="radio" name="with" value="38">Car</label></div></fieldset>
+        <div class="field" style="--span:6"><label for="adults">Adults</label><div class="stepper" data-stepper><button type="button" aria-label="One adult fewer">−</button><input id="adults" name="adults" type="number" inputmode="numeric" min="1" max="9" value="2" required data-wrong="Between 1 and 9 adults"><button type="button" aria-label="One adult more">+</button></div></div>
+        <div class="field" style="--span:6"><label for="kids">Under 16</label><div class="stepper" data-stepper><button type="button" aria-label="One child fewer">−</button><input id="kids" name="kids" type="number" inputmode="numeric" min="0" max="9" value="0" required data-wrong="Between 0 and 9 children"><button type="button" aria-label="One child more">+</button></div></div>
+        <div class="field" style="--span:12"><label for="name">Name on the ticket</label><input class="input" id="name" name="name" autocomplete="name" required data-missing="Write the name the crew should look for"></div>
+        <div class="field" style="--span:12"><label for="email">Email</label><p class="field-hint" id="email-hint">For the ticket, and one message if the boat is cancelled.</p><input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-hint" required data-missing="Write an email address, or the ticket has nowhere to go" data-wrong="That address is missing something, for example ana@harbour.example"></div>
+      </div>
+      <div class="cluster" style="--gap:var(--space-5)">
+        <button class="btn" data-size="l" type="submit" data-sound="tap"><svg class="btn-tick"><use href="#i-tick"/></svg><span>Book for <span id="pay">€29.00</span></span></button>
+        <label class="check"><input type="checkbox" id="fail" data-print="no">Pretend the connection fails once</label>
+      </div>
+    </form>
+    <aside class="ticket" aria-label="Your ticket so far">
+      <div class="ticket-main">
+        <p class="ticket-route"><span id="t-from">Port Arden</span><svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">to</span><span id="t-to">Tolsay</span></p>
+        <svg class="ticket-art" viewBox="0 0 610 210" aria-hidden="true"><use href="art.svg#ferry"/></svg>
+        <dl><div><dt>Day</dt><dd id="t-day">16 January</dd></div><div><dt>Leaves</dt><dd>06:40</dd></div><div><dt>Passengers</dt><dd id="t-who">2 adults</dd></div><div><dt>With</dt><dd id="t-with">On foot</dd></div></dl>
+      </div>
+      <div class="ticket-stub"><p><span class="small">Total</span><output class="price" id="total" data-roll>€29.00</output></p><svg class="barcode" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h3v40H0zM5 0h1v40H5zM9 0h5v40H9zM16 0h2v40h-2zM21 0h1v40h-1zM24 0h4v40h-4zM31 0h1v40h-1zM34 0h2v40h-2zM39 0h6v40h-6zM47 0h1v40h-1zM51 0h3v40h-3zM56 0h1v40h-1zM60 0h2v40h-2zM65 0h5v40h-5zM72 0h1v40h-1zM75 0h3v40h-3zM81 0h2v40h-2zM85 0h1v40h-1zM89 0h4v40h-4zM96 0h1v40h-1zM99 0h5v40h-5zM107 0h1v40h-1zM110 0h3v40h-3zM116 0h1v40h-1zM118 0h2v40h-2z"/></svg></div>
+    </aside>
+  </div>
+  <details class="recipe"><summary>How this section is built</summary><pre><code>&lt;input class="input" id="email" type="email" required
+       data-missing="Write an email address, or the ticket has nowhere to go"&gt;
+import form from "./js/form.js";
+form(el, { send: (data) =&gt; fetch("/book", { method: "POST", body: data }) });
+roll(total, "€43.50");   // number.js: only the digits that changed move</code></pre></details>
+</section>
+
+<section class="section page" id="fares">
+  <h2 data-split="lines">Fares</h2>
+  <ul class="plans" role="list" data-reveal-group>
+    <li class="plan"><h3>One crossing</h3><p class="price">€14.50</p><p class="muted">Any distance. Under 16 for €4, under 6 free.</p><a class="btn" data-variant="outline" href="#book"><span>Book one</span></a><ul class="ticks" role="list"><li>Change the day for free until 18:00 the evening before</li><li>Bicycle €3, car €38</li></ul></li>
+    <li class="plan" data-pick><h3>Ten crossings</h3><p class="price">€110 <small>saves €35</small></p><p class="muted">What most islanders carry. A card with ten boxes to punch.</p><a class="btn" href="#book"><span>Buy the card</span></a><ul class="ticks" role="list"><li>Share it with anyone on the same boat</li><li>Never expires</li><li>Bicycle travels free</li></ul></li>
+    <li class="plan"><h3>A whole year</h3><p class="price">€390</p><p class="muted">Pays for itself after 27 crossings. We will tell you if it does not.</p><a class="btn" data-variant="outline" href="#book"><span>Get the year card</span></a><ul class="ticks" role="list"><li>One named person, every boat</li><li>Four car crossings included</li><li>Cancel and get the unused months back</li></ul></li>
+  </ul>
+  <div class="table-wrap boats" tabindex="0" role="group" aria-label="The two boats compared, scrolls sideways">
+    <table class="table compare">
+      <caption class="sr-only">The two boats compared</caption>
+      <thead><tr><th scope="col">The two boats</th><th scope="col">Ingrid Moe</th><th scope="col">Patience</th></tr></thead>
+      <tbody><tr><th scope="row">Built</th><td>1998, Port Arden</td><td>2019, Port Arden</td></tr><tr><th scope="row">Cars</th><td>18</td><td>34</td></tr><tr><th scope="row">Step-free from pier to saloon</th><td>No, two steps at the ramp</td><td>Yes, all decks</td></tr><tr><th scope="row">Hot food</th><td>Soup and rolls</td><td>Full kitchen until 18:00</td></tr><tr><th scope="row">Dogs</th><td>Everywhere</td><td>Aft saloon</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section page aboard" id="aboard">
+  <figure class="wide window depth" style="--by:12%"><video data-video poster="window.webp" width="640" height="400" playsinline muted loop preload="none" aria-label="Grey swell and a far island, seen from the saloon"><source data-src="window.mp4" type="video/mp4"></video></figure>
+  <div class="cols">
+    <article class="prose" style="--span:7">
+      <h2>Notes from the bridge</h2>
+      <p>People ask how we know the sea will be too much. Mostly we do not, not from the pier. We look at the marker off Quern: if the third white band goes under, <em>Ingrid Moe</em> stays home and <em>Patience</em> takes the long way round.</p>
+      <blockquote>“A timetable is a promise. Weather is only an opinion, but it is a loud one.”<cite>Marit Aune, master of Patience</cite></blockquote>
+      <p>When a boat is cancelled you hear from us before 05:30, once, with three things in the message:</p>
+      <ol><li>which boat, and why;</li><li>the next one that will run;</li><li>a link that moves your ticket to it, or pays it back.</li></ol>
+      <h3>What to bring</h3>
+      <p>A windproof layer, even in July. The deck is the best seat on the ship and it costs nothing. See <a href="#fares">fares</a> if you plan to do this often.</p>
+    </article>
+    <div style="--span:5" class="stack fill">
+      <h3>Asked at the ramp</h3>
+      <div class="accordion fill">
+        <details name="faq" open><summary>What if the boat is cancelled?</summary><p>Your ticket moves to the next boat by itself. Want the money instead? One tap in the same message, back on your card in two days.</p></details>
+        <details name="faq"><summary>Can I stay on for the round trip?</summary><p>Yes, one ticket covers it on the same boat. The 06:40 is back in Port Arden at 13:55.</p></details>
+        <details name="faq"><summary>Is there a quiet place?</summary><p>The forward lounge on Patience. No announcements, no television, dimmed lights.</p></details>
+        <details name="faq"><summary>How early should I be there?</summary><p>Ten minutes on foot, twenty-five with a car.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section page parts" id="parts" data-scheme="dark">
+  <h2 data-split="lines">Every state, on the table</h2>
+  <p class="lede">What is above is the kit at work. Here it is taken apart: press things, break things, tab through it.</p>
+  <div class="bench">
+    <div class="tray" style="--span:7"><h3>Buttons</h3>
+      <div class="cluster"><button class="btn" data-sound="tap"><span>Default</span></button><button class="btn" data-variant="outline" data-sound="tap"><span>Outline</span></button><button class="btn" data-variant="quiet" data-sound="tap"><span>Quiet</span></button><button class="btn" data-size="s"><span>Small</span></button><button class="btn" data-variant="outline" data-icon data-tip="Swap harbours" aria-label="Swap harbours"><svg><use href="#i-swap"/></svg></button></div>
+      <div class="cluster"><button class="btn" id="checkin"><svg class="btn-tick"><use href="#i-tick"/></svg><span>Check in</span></button><button class="btn" data-variant="outline" data-copy="TL-4471-SEAL"><svg class="btn-tick"><use href="#i-tick"/></svg><span>Copy TL-4471-SEAL</span></button><button class="btn" data-variant="danger" data-hold="900" id="cancel"><span>Hold to cancel booking</span></button><button class="btn" aria-disabled="true" data-why="Choose a boat first, then we can hold a seat."><span>Choose a seat</span></button></div>
+      <p class="small muted">Check in waits and draws a tick. Copy confirms on itself. Cancel needs a held press. The grey one says why.</p>
+    </div>
+    <div class="tray" style="--span:5"><h3>Choices</h3>
+      <div><label class="check"><input type="checkbox" checked>Tell me about cancellations</label><label class="check"><input type="checkbox">And about the soup of the day</label><label class="check"><input type="radio" name="deck" checked>Seat inside</label><label class="check"><input type="radio" name="deck">Seat on deck</label><label class="check"><input type="checkbox" role="switch" checked>Quiet lounge</label></div>
+      <div class="field"><label for="luggage">Luggage, <output id="kilos">14</output> kg</label><input class="range" type="range" id="luggage" min="0" max="40" value="14"></div>
+    </div>
+    <div class="tray" style="--span:5"><h3>Fields</h3>
+      <div class="field"><label for="f1">Ticket code</label><input class="input" id="f1" data-code inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="447103"></div>
+      <div class="field"><label for="f2">Car registration</label><input class="input" id="f2" value="PA 41" aria-invalid="true" aria-describedby="f2-e"><p class="field-error" id="f2-e">Two letters and five digits, for example PA 41 220</p></div>
+      <div class="field"><label for="f3">Message to the crew <span class="optional">optional</span></label><textarea class="input" id="f3" rows="2" style="min-block-size:3lh" placeholder="It grows as you write"></textarea></div>
+    </div>
+    <div class="tray" style="--span:7"><h3>Layers</h3>
+      <div class="cluster"><button class="btn" data-variant="outline" commandfor="d1" command="show-modal"><span>Dialog</span></button><button class="btn" data-variant="outline" commandfor="d2" command="show-modal"><span>Drawer</span></button><button class="btn" data-variant="outline" id="undo"><span>Toast with undo</span></button><button class="btn" data-variant="outline" data-consent-open><span>Consent question</span></button></div>
+      <h3>Waiting, empty, failed</h3>
+      <div class="btn-group" role="group" aria-label="State of the list" id="state-pick"><button aria-pressed="true" data-state="ready">Ready</button><button aria-pressed="false" data-state="loading">Loading</button><button aria-pressed="false" data-state="empty">Empty</button><button aria-pressed="false" data-state="failed">Failed</button></div>
+      <div id="state" aria-live="polite">
+        <ul class="trips" role="list" data-show="ready loading"><li><h4>Port Arden to Tolsay</h4><p>16 January, 06:40</p><p>2 adults</p></li><li><h4>Tolsay to Sandvey</h4><p>17 January, 14:55</p><p>2 adults</p></li><li><h4>Sandvey to Port Arden</h4><p>19 January, 11:20</p><p>2 adults, 1 bicycle</p></li></ul>
+        <div class="state" data-show="empty" hidden><h3>No crossings yet</h3><p>Booked tickets land here, and stay here when you have no signal.</p><a class="btn" href="#book"><span>Book the first one</span></a></div>
+        <div class="state" data-show="failed" hidden><h3>We could not fetch your crossings</h3><p>Your tickets are safe. The connection dropped on the way.</p><button class="btn" id="retry"><span>Try again</span></button></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 data-split="lines">What a skin changes</h2>
+  <div class="bench">
+    <div class="tray" style="--span:7"><h3>Type</h3><ul class="steps" role="list" id="steps"><li style="font-size:var(--step-5)">Harbour</li><li style="font-size:var(--step-4)">Harbour master</li><li style="font-size:var(--step-3)">Ask the harbour master</li><li style="font-size:var(--step-2)">Ask the harbour master first</li><li style="font-size:var(--step-1)">Ask the harbour master first, he is up early</li></ul></div>
+    <div class="tray" style="--span:5"><h3>Colour roles</h3><ul class="roles" role="list" id="roles"><li data-role="bg">Paper</li><li data-role="raised">Raised</li><li data-role="sunken">Sunken</li><li data-role="text">Ink</li><li data-role="muted">Muted</li><li data-role="accent">Accent</li><li data-role="danger">Danger</li><li data-role="ok">All well</li></ul></div>
+    <div class="tray" style="--span:5"><h3>Corners and lift</h3><div class="corners"><div class="nest"><div class="nest"><div></div></div></div><div style="box-shadow:var(--shadow-1)"></div><div style="box-shadow:var(--shadow-2)"></div><div style="box-shadow:var(--shadow-3)"></div></div><p class="small muted">Inner corner = outer corner minus the gap.</p></div>
+    <div class="tray" style="--span:7"><h3>Movement</h3><div class="curves" id="curves"><button data-curve="--ease-out">ease-out</button><button data-curve="--ease-inout">ease-inout</button><button data-curve="--spring-soft">spring-soft</button><button data-curve="--spring">spring</button><button data-curve="--spring-bounce">spring-bounce</button></div><p class="small muted">Press a row. The curve is drawn from the real value.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer page" data-surface="accent">
+  <div class="cols">
+    <div class="stack" style="--span:5"><p class="lede">Ring the harbour office. Somebody picks up from 05:45.</p><a class="go" href="tel:+005550140"><span>+00 555 0140</span><svg><use href="#i-arrow"/></svg></a></div>
+    <nav class="footer-links" style="--from:7;--span:6" aria-label="Footer"><div><h2>Travel</h2><ul role="list"><li><a href="#timetable">Timetable</a></li><li><a href="#fares">Fares</a></li><li><a href="#aboard">On board</a></li></ul></div><div><h2>This page</h2><ul role="list"><li><a href="README.md">Kit manual</a></li><li><a href="starter/404.html">The 404 page</a></li><li><button data-consent-open style="min-block-size:2.25rem">Privacy choices</button></li></ul></div></nav>
+  </div>
+  <p class="footer-mark full" aria-hidden="true" data-fit style="--chars:11">Tolsay Line</p>
+  <p class="footer-fine wide"><span>A made-up company, drawn and written for this specimen.</span><span>Artwork and code MIT, 2026.</span></p>
+</footer>
+
+<dialog class="dialog" id="d1" closedby="any" aria-labelledby="d1-t"><h3 id="d1-t">Move this crossing to Sunday?</h3><p style="margin-block-start:var(--space-3)">The Sunday boat leaves at 09:00. The price stays the same.</p><div class="cluster"><button class="btn" data-variant="quiet" commandfor="d1" command="close"><span>Keep Saturday</span></button><button class="btn" commandfor="d1" command="close" data-say="Moved to Sunday, 09:00"><span>Move to Sunday</span></button></div></dialog>
+<dialog class="drawer" id="d2" closedby="any" aria-labelledby="d2-t"><div class="drawer-grip" aria-hidden="true"></div><div class="stack"><h3 id="d2-t">Patience, deck plan</h3><p>From the side on a desk, from below on a phone, where you can also pull it away.</p><svg viewBox="0 0 610 210" aria-hidden="true"><use href="art.svg#ferry"/></svg><button class="btn" commandfor="d2" command="close"><span>Done</span></button></div></dialog>
+<div class="consent" data-consent="statistics" data-quiet hidden role="region" aria-label="Privacy choice"><p><strong>May we count visits?</strong> One cookie, kept for a year, read only by us. The site works the same either way.</p><div class="consent-answers"><button class="btn" data-variant="outline" data-answer="no"><span>No</span></button><button class="btn" data-variant="outline" data-answer="yes"><span>Yes</span></button></div></div>
+
+<aside class="dock" aria-label="Specimen controls" data-print="no">
+  <div class="btn-group" role="group" aria-label="Skin" id="skins"><button aria-pressed="true" data-skin="plain">Plain</button><button aria-pressed="false" data-skin="signal">Signal</button><button aria-pressed="false" data-skin="regatta">Regatta</button><button aria-pressed="false" data-skin="nocturne">Nocturne</button></div>
+  <button class="btn" data-size="s" data-variant="quiet" data-menu popovertarget="dock-more"><span>More</span></button>
+  <div class="menu" id="dock-more" popover>
+    <button data-theme-toggle data-keep>Dark</button><button data-motion-toggle data-keep>Less motion</button><button data-sound-toggle data-keep>Sound</button><button id="grid-toggle" aria-pressed="false" data-keep>Show the grid</button><hr><button commandfor="tune" command="show-modal">Tune the twelve tokens</button>
+  </div>
+</aside>
+<dialog class="drawer tune" id="tune" closedby="any" aria-labelledby="tune-t"><div class="drawer-grip" aria-hidden="true"></div>
+  <form class="stack" method="dialog" id="tuner"><h3 id="tune-t">Tune it</h3><p class="small">Everything on the page follows. Copy the result into your own <code>site.css</code>.</p><div class="fill" id="knobs"></div><pre class="small" id="tune-css"></pre><div class="cluster"><button type="button" class="btn" data-copy="#tune-css"><svg class="btn-tick"><use href="#i-tick"/></svg><span>Copy CSS</span></button><button type="button" class="btn" data-variant="quiet" id="tune-reset"><span>Reset</span></button></div></form></dialog>
+<div class="grid-overlay page" aria-hidden="true" hidden><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</body>
+</html>

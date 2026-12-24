@@ -1,0 +1,31 @@
+@layer kit.parts {
+  /* EMPTY, ERROR, OFFLINE: one sentence of why, one way out. Same box as the content it replaces, so nothing jumps. */
+  .state { display: grid; justify-items: start; align-content: center; gap: var(--space-3); min-block-size: var(--state-h, 16rem); padding: var(--space-6); border-radius: var(--radius-l); background: var(--color-sunken); }
+  .state > :is(h2, h3) { font-size: var(--step-2); }
+  .state > .btn, .state > .cluster { margin-block-start: var(--space-2); }
+
+  /* SKELETON: put the class on the real layout while it waits. Text becomes bars of its own length; screen readers hear aria-busy. */
+  .skeleton :is(h1, h2, h3, h4, p, span, time, td, .btn, img), .skeleton-bar {
+    color: transparent !important; background: color-mix(in oklab, var(--color-text) 11%, var(--color-bg)) !important; border-color: transparent !important; box-shadow: none !important;
+    border-radius: min(var(--radius-s), 0.4em); -webkit-box-decoration-break: clone; box-decoration-break: clone; user-select: none; pointer-events: none;
+    animation: kit-breathe 1.8s ease-in-out infinite;
+  }
+  .skeleton :is(p, h3) { inline-size: fit-content; }
+  .skeleton-bar { display: block; block-size: 1em; inline-size: var(--w, 100%); }
+  .arrive { animation: kit-fade var(--dur-3); }
+
+  .progress { appearance: none; inline-size: 100%; block-size: 6px; border: 0; border-radius: var(--radius-s); overflow: clip; background: var(--color-sunken); }
+  .progress::-webkit-progress-bar { background: color-mix(in oklab, var(--color-text) 12%, var(--color-bg)); }
+  .progress::-webkit-progress-value { background: var(--color-accent); transition: inline-size var(--dur-3) var(--ease-out); }
+  .progress::-moz-progress-bar { background: var(--color-accent); }
+
+  /* PRELOADER: only a visitor who really waits sees it: it appears after 400 ms and gives up by itself after 6 s, script or not. */
+  .preloader { position: fixed; inset: 0; z-index: var(--z-cursor); display: grid; place-content: center; gap: var(--space-4); background: var(--color-bg); color: var(--color-text); visibility: hidden; animation: kit-show 0s 400ms forwards, kit-hide 0s 6s forwards; }
+  .preloader[data-done] { animation: none; visibility: visible; clip-path: inset(0 0 100% 0); opacity: var(--travel); transition: clip-path var(--dur-4) var(--ease-inout), opacity var(--dur-2); pointer-events: none; }
+  html[data-visited] .preloader { display: none; }
+  @keyframes kit-show { to { visibility: visible; } }
+  @keyframes kit-hide { to { visibility: hidden; } }
+
+  /* 404: a full page with the way back, a search and the three likeliest places */
+  .lost { min-block-size: 100svh; display: grid; align-content: space-between; gap: var(--space-7); padding: var(--gutter); }
+}

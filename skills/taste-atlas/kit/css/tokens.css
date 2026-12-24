@@ -1,0 +1,146 @@
+@layer kit.tokens {
+  @property --progress { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --page-progress { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+  :root {
+    color-scheme: light dark;
+
+    /* ── BRAND: twelve inputs. A skin sets these and stops. ───────────────────────────────────────────── */
+    --paper: oklch(0.985 0.002 240);
+    --ink: oklch(0.21 0.012 250);
+    --accent: var(--ink);              /* the neutral kit is monochrome on purpose */
+    --font-display: var(--font-text);
+    --font-text: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --display-weight: 650;
+    --radius: 8px;                     /* 0 = square; everything else is derived from it */
+    --line: 1px;                       /* weight of every rule and outline */
+    --density: 1;                      /* 0.8 tight … 1.25 airy: multiplies all space */
+    --scale: 1.28;                     /* ratio of the type scale on wide screens; phones use a calmer one */
+    --lift: 1;                         /* 0 = flat, 1 = soft shadows, 2 = deep */
+    --tempo: 1;                        /* 0.7 snappy … 1.6 slow */
+
+    /* Dark is derived. Design it instead by setting these three (see sites/finish.md, dark mode). */
+    --paper-dark: oklch(from var(--ink) 0.175 min(c, 0.035) h);
+    --ink-dark: oklch(from var(--paper) 0.94 min(c, 0.02) h);
+    --accent-dark: oklch(from var(--accent) max(l, 0.8) c h);
+
+    /* a second ground of the same hue, for a section that should step back or forward */
+    --tint: oklch(from var(--paper) calc(l - 0.04) calc(c * 1.35) h);
+    --tint-dark: oklch(from var(--paper-dark) calc(l + 0.045) calc(c * 1.1) h);
+
+    /* ── TYPE ─────────────────────────────────────────────────────────────────────────────────────────── */
+    --display-tracking: -0.022em;
+    --display-leading: 1.04;
+    --display-case: none;
+    --display-width: normal;
+    --text-leading: 1.55;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    /* x-height ÷ font size of the real webfont. A fallback is scaled to the same x-height, so the swap barely moves. */
+    --text-aspect: none;
+    --display-aspect: none;
+
+    /* Fluid without media queries: --t runs 0 → 1rem between a 320 px and a 1280 px viewport. */
+    --t: clamp(0rem, (100vw - 20rem) / 60, 1rem);
+    --base-min: 1.0625;                /* rem on phones  */
+    --base-max: 1.125;                 /* rem on desktop */
+    --scale-phone: calc(1 + (var(--scale) - 1) * 0.68);
+    --step--2: calc(0.75rem + 0.02 * var(--t));
+    --step--1: calc(0.875rem + 0.03 * var(--t));
+    --step-0: calc(var(--base-min) * 1rem + (var(--base-max) - var(--base-min)) * var(--t));
+    --step-1: calc(var(--base-min) * var(--scale-phone) * 1rem + (var(--base-max) * var(--scale) - var(--base-min) * var(--scale-phone)) * var(--t));
+    --step-2: calc(var(--base-min) * pow(var(--scale-phone), 2) * 1rem + (var(--base-max) * pow(var(--scale), 2) - var(--base-min) * pow(var(--scale-phone), 2)) * var(--t));
+    --step-3: calc(var(--base-min) * pow(var(--scale-phone), 3) * 1rem + (var(--base-max) * pow(var(--scale), 3) - var(--base-min) * pow(var(--scale-phone), 3)) * var(--t));
+    --step-4: calc(var(--base-min) * pow(var(--scale-phone), 4) * 1rem + (var(--base-max) * pow(var(--scale), 4) - var(--base-min) * pow(var(--scale-phone), 4)) * var(--t));
+    --step-5: calc(var(--base-min) * pow(var(--scale-phone), 5) * 1rem + (var(--base-max) * pow(var(--scale), 5) - var(--base-min) * pow(var(--scale-phone), 5)) * var(--t));
+    --step-hero: calc(var(--base-min) * pow(var(--scale-phone), 6) * 1rem + (var(--base-max) * pow(var(--scale), 7) - var(--base-min) * pow(var(--scale-phone), 6)) * var(--t));
+
+    /* ── SPACE: 4 8 12 16 24 32 48 64 96 128, the upper half shrinks on phones ────────────────────────── */
+    --space-1: calc(0.25rem * var(--density));
+    --space-2: calc(0.5rem * var(--density));
+    --space-3: calc(0.75rem * var(--density));
+    --space-4: calc(1rem * var(--density));
+    --space-5: calc(1.5rem * var(--density));
+    --space-6: calc((1.75rem + 0.25 * var(--t)) * var(--density));
+    --space-7: calc((2.25rem + 0.75 * var(--t)) * var(--density));
+    --space-8: calc((2.75rem + 1.25 * var(--t)) * var(--density));
+    --space-9: calc((4rem + 2 * var(--t)) * var(--density));
+    --space-10: calc((5rem + 3 * var(--t)) * var(--density));
+    --gutter: max(calc(1.125rem + 1.625 * var(--t)), env(safe-area-inset-left), env(safe-area-inset-right));
+
+    /* ── SHAPE ────────────────────────────────────────────────────────────────────────────────────────── */
+    --radius-s: calc(var(--radius) * 0.6);
+    --radius-m: var(--radius);
+    --radius-l: calc(var(--radius) * 1.75);
+    --radius-control: var(--radius);   /* buttons and fields; set 99em for pills */
+
+    /* ── STACK (dialogs and popovers live in the browser's top layer and need no number) ──────────────── */
+    --z-raised: 1; --z-sticky: 10; --z-header: 20; --z-toast: 40; --z-cursor: 50;
+
+    /* ── MOTION ───────────────────────────────────────────────────────────────────────────────────────── */
+    --travel: 1;                       /* multiplies every distance. Reduced motion sets 0: things fade, nothing moves */
+    --dur-1: calc(120ms * var(--tempo));   /* press, colour            */
+    --dur-2: calc(200ms * var(--tempo));   /* small things: tips, menus */
+    --dur-3: calc(340ms * var(--tempo));   /* panels, drawers, tabs    */
+    --dur-4: calc(620ms * var(--tempo));   /* reveals                  */
+    --dur-5: calc(1000ms * var(--tempo));  /* one-off, first screen    */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in: cubic-bezier(0.55, 0, 0.8, 0.3);
+    --ease-inout: cubic-bezier(0.72, 0, 0.18, 1);
+    /* Sampled damped springs, error under 0.4 %. soft: no overshoot. spring: 4 % over. bounce: 20 % over, toys only. */
+    --spring-soft: linear(0, 0.005 1.2%, 0.017 2.3%, 0.073 5.2%, 0.165 8.6%, 0.367 15.2%, 0.47 18.7%, 0.564 22.4%, 0.645 26%, 0.712 29.5%, 0.768 33%, 0.814 36.5%, 0.851 40%, 0.891 44.7%, 0.921 49.5%, 0.945 54.6%, 0.965 61%, 0.987 74.7%, 1);
+    --spring: linear(0, 0.007 1.6%, 0.025 3.2%, 0.06 5.1%, 0.106 7%, 0.215 10.7%, 0.472 18.4%, 0.576 21.7%, 0.667 24.9%, 0.747 28%, 0.813 31%, 0.868 34%, 0.914 37%, 0.951 40%, 0.989 44%, 1.013 48.1%, 1.03 52.6%, 1.038 58%, 1.035 66.4%, 1);
+    --spring-bounce: linear(0, 0.01 1.2%, 0.039 2.4%, 0.094 3.8%, 0.168 5.2%, 0.3 7.4%, 0.742 13.8%, 0.854 15.7%, 0.951 17.5%, 1.035 19.4%, 1.101 21.3%, 1.15 23.1%, 1.183 25%, 1.204 27.7%, 1.197 31%, 1.168 34.1%, 1.047 42.9%, 1.005 46.6%, 0.974 50.8%, 0.959 55%, 0.962 61.2%, 0.995 73.3%, 1.006 79.8%, 1.008 87.8%, 1);
+    --ease-move: var(--ease-out);      /* what panels and reveals use; a skin may swap in a spring */
+
+    /* ── LAYOUT ───────────────────────────────────────────────────────────────────────────────────────── */
+    --measure: 66ch;                   /* reading text */
+    --width: 74rem;                    /* page content */
+    --header-h: 4rem;
+  }
+
+  /* Colour roles. Declared on every element that can change the ground, so a dark or accent section re-derives them all. */
+  :root, [data-scheme], [data-surface] {
+    --color-bg: light-dark(var(--paper), var(--paper-dark));
+    --color-text: light-dark(var(--ink), var(--ink-dark));
+    --color-accent: light-dark(var(--accent), var(--accent-dark));
+    --color-danger: light-dark(oklch(0.5 0.18 27), oklch(0.78 0.13 25));
+    --color-ok: light-dark(oklch(0.46 0.11 155), oklch(0.82 0.13 155));
+  }
+  [data-scheme="dark"] { color-scheme: dark; }
+  [data-scheme="light"] { color-scheme: light; }
+  [data-surface="tint"] { --color-bg: light-dark(var(--tint), var(--tint-dark)); }
+  :root, [data-scheme], [data-surface] {
+    --color-raised: light-dark(color-mix(in oklab, var(--color-bg), white 65%), color-mix(in oklab, var(--color-bg), var(--color-text) 7%));
+    --color-sunken: color-mix(in oklab, var(--color-bg), var(--color-text) 5%);
+    --color-muted: color-mix(in oklab, var(--color-text) 70%, var(--color-bg));     /* ≥ 4.5:1 while ink on paper is ≥ 11:1 */
+    --color-rule: color-mix(in oklab, var(--color-text) 16%, var(--color-bg));      /* decoration only */
+    --color-outline: color-mix(in oklab, var(--color-text) 58%, var(--color-bg));   /* fields and controls, ≥ 3:1 */
+    --color-focus: var(--color-text);
+    /* black or white, whichever reads on the accent */
+    --accent-ink: oklch(from light-dark(var(--accent), var(--accent-dark)) clamp(0.12, (0.66 - l) * 1000, 0.99) 0 0);
+    --color-on-accent: var(--accent-ink);
+    --shade: light-dark(oklch(from var(--ink) 0.25 min(c, 0.06) h), black);
+    --shadow-1: 0 0 0 0.5px oklch(from var(--shade) l c h / calc(0.07 * var(--lift))), 0 1px 2px oklch(from var(--shade) l c h / calc(0.08 * var(--lift)));
+    --shadow-2: 0 1px 1px oklch(from var(--shade) l c h / calc(0.05 * var(--lift))), 0 3px 6px oklch(from var(--shade) l c h / calc(0.06 * var(--lift))), 0 10px 22px oklch(from var(--shade) l c h / calc(0.07 * var(--lift)));
+    --shadow-3: 0 1px 2px oklch(from var(--shade) l c h / calc(0.06 * var(--lift))), 0 6px 12px oklch(from var(--shade) l c h / calc(0.07 * var(--lift))), 0 18px 36px oklch(from var(--shade) l c h / calc(0.09 * var(--lift))), 0 48px 88px oklch(from var(--shade) l c h / calc(0.13 * var(--lift)));
+  }
+
+  /* On an accent ground the two trade places: buttons turn into the ground's opposite, text and marks follow. */
+  [data-surface="accent"] {
+    --color-bg: light-dark(var(--accent), var(--accent-dark));
+    --color-text: var(--accent-ink);
+    --color-accent: var(--accent-ink);
+    --color-on-accent: light-dark(var(--accent), var(--accent-dark));
+    --color-danger: var(--accent-ink);
+    --color-ok: var(--accent-ink);
+    --color-raised: color-mix(in oklab, var(--color-bg), var(--color-text) 9%);
+  }
+
+  /* Reduced motion, decided once. env.js mirrors the system setting (or the visitor's own switch) into data-motion. */
+  @media (prefers-reduced-motion: reduce) { :root:not([data-motion="full"]) { --travel: 0; --tempo: 0.6; } }
+  :root[data-motion="reduced"] { --travel: 0; --tempo: 0.6; }
+
+  @media (prefers-contrast: more) {
+    :root, [data-scheme], [data-surface] { --color-muted: var(--color-text); --color-rule: var(--color-outline); }
+  }
+}

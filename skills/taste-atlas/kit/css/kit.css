@@ -1,0 +1,19 @@
+/* The whole kit. Everything sits in one parent layer, `kit`, so any unlayered rule of yours wins without a fight,
+   and in a Tailwind project one line decides the order: @layer theme, base, kit, components, utilities;
+   A project does not need all parts: scripts/start.mjs joins only the ones a page type uses into one file. */
+@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;
+@import "tokens.css";
+@import "reset.css";
+@import "base.css";
+@import "layout.css";
+@import "buttons.css";
+@import "forms.css";
+@import "header.css";
+@import "overlays.css";
+@import "disclosure.css";
+@import "carousel.css";
+@import "tables.css";
+@import "states.css";
+@import "footer.css";
+@import "motion.css";
+@import "print.css";

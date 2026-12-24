@@ -1,0 +1,63 @@
+@layer kit.motion {
+  .still, .still *, .still ::before, .still ::after { transition: none !important; }
+
+  /* FIRST SCREEN: plain CSS, no script to wait for. Give the parts --i 0, 1, 2 … and they come in order. */
+  .enter { animation: kit-rise var(--dur-5) var(--ease-out) calc(var(--i, 0) * 80ms) backwards; }
+  @keyframes kit-rise { from { opacity: 0; translate: 0 calc(var(--rise, 1.75rem) * var(--travel)); } }
+  @keyframes kit-fade { from { opacity: 0; } }
+
+  /* REVEALS: reveal.js adds .is-waiting only to things still below the screen, and only once it is running.
+     So a failed script, a print-out, a crawler and "find in page" always see the text. */
+  .is-waiting { opacity: 0; translate: 0 calc(var(--rise, 1.75rem) * var(--travel)); }
+  .is-waiting[data-reveal="fade"] { translate: none; }
+  .is-waiting[data-reveal="clip"] { translate: none; clip-path: inset(0 0 calc(98% * var(--travel)) 0); }     /* 98: a fully clipped box never counts as on screen */
+  .is-waiting[data-reveal="scale"] { translate: none; scale: calc(1 - 0.06 * var(--travel)); }
+  .is-arriving { transition: opacity var(--dur-4) var(--ease-out), translate var(--dur-4) var(--ease-out), scale var(--dur-4) var(--ease-out), clip-path calc(var(--dur-4) * 1.4) var(--ease-inout); transition-delay: calc(min(var(--i, 0), 8) * 60ms); }
+
+  /* SPLIT TEXT: split.js wraps, plays and then puts the original markup back */
+  .split-word { display: inline-block; overflow: clip; overflow-clip-margin: 0.02em; padding-block: 0.16em; margin-block: -0.16em; vertical-align: top; }
+  .split-unit { display: inline-block; translate: 0 calc(115% * var(--travel)); opacity: var(--travel); transition: translate calc(var(--dur-4) * 1.3) var(--ease-out), opacity var(--dur-2); transition-delay: calc(var(--i, 0) * var(--step-delay, 60ms)); }
+  .is-played .split-unit { translate: 0 0; opacity: 1; }
+
+  /* PIN: sticky stage inside a taller section; progress.js writes --progress 0 → 1 while it is held */
+  .pin { block-size: calc(100svh + var(--hold, 200vh)); }
+  .pin-stage { position: sticky; inset-block-start: 0; block-size: 100svh; overflow: clip; display: grid; }
+  :root[data-motion="reduced"] .pin, html:not(.js) .pin { block-size: auto; }
+  :root[data-motion="reduced"] .pin-stage, html:not(.js) .pin-stage { position: static; block-size: auto; min-block-size: 0; }
+  /* sideways: pin.js switches it on for a mouse and enough width; everyone else swipes the same track */
+  .pin-x[data-on] { block-size: calc(100svh + var(--distance, 0px)); }
+  .pin-x[data-on] .pin-track { overflow: visible; translate: calc(var(--progress) * var(--distance, 0px) * -1) 0; will-change: translate; }
+  [dir="rtl"] .pin-x[data-on] .pin-track { translate: calc(var(--progress) * var(--distance, 0px)) 0; }
+
+  /* SCROLL-DRIVEN, no script. Old browsers and reduced motion get the finished state. */
+  .depth { position: relative; overflow: clip; }
+  .read-bar { position: fixed; inset: 0 0 auto; block-size: 3px; z-index: var(--z-toast); background: var(--color-accent); transform-origin: 0 50%; scale: 0 1; }
+  [dir="rtl"] .read-bar { transform-origin: 100% 50%; }
+  @supports (animation-timeline: view()) {
+    /* PARALLAX with a purpose: the picture is taller than its frame and drifts inside it, like a view from a window. --by 6–14 % */
+    .depth > * { position: absolute; inset: calc(-1 * var(--by, 9%)) 0 auto; block-size: calc(100% + 2 * var(--by, 9%)); animation: kit-drift linear both; animation-timeline: view(); }
+    @keyframes kit-drift { from { translate: 0 calc(-0.78 * var(--by, 9%) * var(--travel)); } to { translate: 0 calc(0.78 * var(--by, 9%) * var(--travel)); } }
+    .read-bar { animation: kit-read linear both; animation-timeline: scroll(root); }
+    @keyframes kit-read { from { scale: 0 1; } to { scale: 1 1; } }
+  }
+
+  /* CURSOR LABEL and MAGNET (pointer.js, mouse only) */
+  .cursor-label { position: fixed; inset: 0 auto auto 0; z-index: var(--z-cursor); pointer-events: none; padding: 0.4em 0.8em; border-radius: var(--radius-control); background: var(--color-text); color: var(--color-bg); font-size: var(--step--1); font-weight: 600; white-space: nowrap; opacity: 0; scale: 0.85; transition: opacity var(--dur-1), scale var(--dur-2) var(--spring); }
+  .cursor-label[data-on] { opacity: 1; scale: 1; }
+
+  /* ROLLING DIGITS (number.js) */
+  .roll { display: inline-flex; line-height: 1.1; }
+  .roll-digit { block-size: 1.1em; overflow: clip; }
+  .roll-digit > span { display: grid; translate: 0 calc(var(--d) * -1.1em); transition: translate calc(var(--dur-4) * 1.2) var(--ease-out); }
+  :root[data-motion="reduced"] .roll-digit > span { transition: none; }
+
+  /* PAGE TRANSITIONS: two pages of one site cross-fade; anything named the same on both flies. Links that carry a
+     picture over use transitions.js. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: var(--dur-3); animation-timing-function: var(--ease-inout); }
+  ::view-transition-old(root) { animation: kit-out var(--dur-1) both; }
+  ::view-transition-new(root) { animation: kit-in var(--dur-3) both; }
+  @keyframes kit-out { to { opacity: 0; } }
+  @keyframes kit-in { from { opacity: 0; } }
+  :root[data-motion="reduced"]::view-transition-group(*) { animation-duration: 1ms; }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "TODO Name",
+  "short_name": "TODO",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fafbfc",
+  "theme_color": "#fafbfc",
+  "icons": [{ "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" }, { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }]
+}

@@ -19,8 +19,16 @@
 //       scroll = scroll the page through the element in steps (scroll-driven effects); play = from page load, no input
 //       (auto-play-once effects).
 //
+//   node verify.mjs audit <page>
+//       Scrolls the whole page, then reads the rendered result at 390 and 1440: "broken" (invisible text, contrast, tap
+//       targets, line length, missing title/alt) and "generic" (patterns that make pages look alike). Exit 1 if broken.
+//   node verify.mjs story <page> [--frames 24] [--desktop | --phone]
+//       The whole scroll as one contact sheet per viewport, scrolled with a real wheel: judge pacing, contrast between
+//       neighbouring screens, dead stretches and where the peak falls. Look at this before single screenshots.
+//
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
 import { inspectMarkers } from "./markers.mjs";
+import { inspectLook } from "./look.mjs";
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
@@ -30,7 +38,7 @@ const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // healthy numbers
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
-if (!cmd || !target) { console.error("usage: verify.mjs shoot|ref|perf|strip <page> [options]  (see the header)"); process.exit(2); }
+if (!cmd || !target) { console.error("usage: verify.mjs shoot|audit|story|ref|perf|strip <page> [options]  (see the header)"); process.exit(2); }
 
 const from = process.env.PLAYWRIGHT_FROM || join(process.cwd(), "package.json");
 let chromium;
@@ -219,8 +227,65 @@ async function strip() {
   return 0;
 }
 
-let code = 0;
-try { code = cmd === "shoot" ? await shoot() : cmd === "ref" ? (await ref(), 0) : cmd === "perf" ? await perf() : cmd === "strip" ? await strip() : 2; }
+// scroll with the wheel, not scrollTo: smooth-scroll libraries and pinned scenes only react to real input
+async function wheelTo(page, y) {
+  for (let i = 0; i < 40; i++) {
+    const d = y - await page.evaluate(() => scrollY);
+    if (Math.abs(d) < 4) break;
+    await page.mouse.wheel(0, Math.max(-900, Math.min(900, d)));
+    await page.waitForTimeout(60);
+  }
+}
+
+async function audit() {
+  let failed = false;
+  for (const [name, base] of [["390", PHONE], ["1440", DESK]]) {
+    // a phone context has no wheel, so keep its size and touch flag but not isMobile
+    const { ctx, page, errors } = await open({ ...base, isMobile: false });
+    await page.waitForTimeout(2500);
+    await page.mouse.move(20, 200);
+    const h = await page.evaluate(() => innerHeight);
+    for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 60 * h; y += h * 0.7) await wheelTo(page, y);
+    await page.waitForTimeout(1200);
+    const { broken, generic, facts } = await page.evaluate(inspectLook, name === "390");
+    if (errors.length) broken.unshift(`${errors.length} browser errors`);
+    if (broken.length) failed = true;
+    console.log(`${name}: ${facts.screens} screens · ${facts.fonts.join(" + ")} · ${facts.sizes} sizes, body ${facts.bodyPx}, largest ${facts.largestHeadingPx} (${facts.ratio}×)`);
+    for (const x of broken) console.log("  broken  " + x);
+    for (const x of generic) console.log("  generic " + x);
+    await ctx.close();
+  }
+  return failed ? 1 : 0;
+}
+
+async function story() {
+  const n = Math.max(2, +opt("frames", 24));
+  const views = flag("desktop") ? [["1440", DESK]] : flag("phone") ? [["390", PHONE]] : [["1440", DESK], ["390", PHONE]];
+  for (const [name, base] of views) {
+    const { ctx, page } = await open({ ...base, isMobile: false, deviceScaleFactor: 1 });
+    await page.waitForTimeout(3500);
+    await page.mouse.move(base.viewport.width / 2, base.viewport.height / 2);
+    const shots = [];
+    for (let i = 0; i < n; i++) {
+      const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      const y = Math.round((max * i) / (n - 1));
+      await wheelTo(page, y);
+      await page.waitForTimeout(700);
+      shots.push({ vh: (y / base.viewport.height).toFixed(1), b: (await page.screenshot({ type: "jpeg", quality: 70 })).toString("base64") });
+    }
+    await ctx.close();
+    const c2 = await browser.newContext({ viewport: { width: 1600, height: 400 } }), p2 = await c2.newPage();
+    const w = name === "390" ? 190 : 390;
+    await p2.setContent(`<body style="margin:0;background:#777;font:12px system-ui"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px">${shots.map((s) => `<figure style="margin:0;background:#fff"><img src="data:image/jpeg;base64,${s.b}" style="width:${w}px;display:block"><figcaption style="padding:1px 4px">${s.vh} screens</figcaption></figure>`).join("")}</div></body>`);
+    await p2.screenshot({ path: join(OUT, `story-${name}.jpg`), type: "jpeg", quality: 82, fullPage: true });
+    await c2.close();
+    console.log(`story-${name}.jpg: ${shots.length} frames over ${shots.at(-1).vh} screens`);
+  }
+  return 0;
+}
+
+const run = { shoot, audit, story, perf, strip, ref: async () => (await ref(), 0) };
+let code = 2;
+try { if (Object.hasOwn(run, cmd)) code = await run[cmd](); else console.error(`unknown command ${cmd}`); }
 finally { await browser.close(); }
-if (code === 2 && !["shoot", "ref", "perf", "strip"].includes(cmd)) console.error(`unknown command ${cmd}`);
 process.exit(code);

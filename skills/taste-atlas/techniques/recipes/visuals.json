@@ -1,0 +1,794 @@
+[
+ {
+  "id": "colour-house",
+  "kind": "scene",
+  "name": "A walk through a coloured house",
+  "see": "You walk through a pink court, a yellow door, a striped blue passage and into a garden with an orange tree. The colour in the shadows is path traced.",
+  "fits": "Architecture, interiors, hotels, paint, exhibitions, any page told as rooms",
+  "avoid": "Dense product pages; brands whose colours the walls would fight",
+  "story": "0 pink court, 0.38 yellow door, 0.54 passage, 1 the tree",
+  "touch": "Scroll or drag the slider to walk",
+  "aliases": [
+   "room",
+   "interior",
+   "gallery",
+   "shop",
+   "walkthrough",
+   "baked",
+   "light",
+   "lightmap",
+   "architecture"
+  ],
+  "cost": {
+   "draws": 16,
+   "triangles": 48278,
+   "kb": 186,
+   "plus": "three.js 0.170.0, about 170 KB compressed"
+  },
+  "files": [
+   "scenes/colour-house.js",
+   "scenes/_stage.js",
+   "drive.js",
+   "scenes/colour-house.plan.js",
+   "scenes/colour-house.light.png"
+  ],
+  "note": "Bake again after any change of plan or colour: node colour-house.bake.mjs",
+  "poster": "posters/colour-house.webp",
+  "at": [
+   0,
+   2
+  ],
+  "opts": {
+   "idle": true
+  },
+  "ratio": "16/9",
+  "ground": "#4a86d8",
+  "verdict": "not judged"
+ },
+ {
+  "id": "product-turntable",
+  "kind": "scene",
+  "name": "A radio on a studio table",
+  "see": "A white radio with a drilled grille, a knurled dial and an aerial, shot in four chapters: portrait, macro, from above, the back.",
+  "fits": "One physical product with a story in its details; a launch page",
+  "avoid": "Catalogues with many products; software",
+  "story": "0 portrait, 0.33 dial, 0.66 aerial, 1 back",
+  "aliases": [
+   "product",
+   "3d",
+   "turntable",
+   "studio",
+   "lighting",
+   "packshot",
+   "hardware",
+   "launch"
+  ],
+  "cost": {
+   "draws": 59,
+   "triangles": 63262,
+   "kb": 39,
+   "plus": "three.js 0.170.0, about 170 KB compressed"
+  },
+  "files": [
+   "scenes/product-turntable.js",
+   "scenes/_stage.js",
+   "drive.js"
+  ],
+  "poster": "posters/product-turntable.webp",
+  "at": [
+   0,
+   0
+  ],
+  "opts": {},
+  "ratio": "16/9",
+  "ground": "#8fbdd2",
+  "verdict": "not judged"
+ },
+ {
+  "id": "lido",
+  "kind": "scene",
+  "name": "A pool from above",
+  "see": "Noon over an open-air pool. The headline and depth marks are painted on the floor and bend under real refraction and caustics.",
+  "fits": "Summer, travel, leisure, sport, drinks, a festival; long pages whose sections are depths",
+  "avoid": "Quiet or formal brands; pages with long text on top of it",
+  "story": "0 shallow end, 0.4 the ring, 1 the diving board",
+  "touch": "Move or tap to make rings",
+  "aliases": [
+   "water",
+   "caustics",
+   "swimming",
+   "pool",
+   "summer",
+   "refraction",
+   "shader",
+   "headline"
+  ],
+  "cost": {
+   "draws": 1,
+   "triangles": 1,
+   "kb": 18.1
+  },
+  "files": [
+   "scenes/lido.js",
+   "scenes/_shader.js",
+   "drive.js"
+  ],
+  "poster": "posters/lido.webp",
+  "at": [
+   0.06,
+   6
+  ],
+  "opts": {
+   "idle": true
+  },
+  "ratio": "16/9",
+  "ground": "#57d6d8",
+  "verdict": "not judged"
+ },
+ {
+  "id": "ridge-flight",
+  "kind": "scene",
+  "name": "A flight up a valley",
+  "see": "Over a lake, through forest and up to a snow summit in the last hour of sun, on land shaped by simulated rain.",
+  "fits": "Outdoor, travel, maps, energy, long-form stories with three beats of text",
+  "avoid": "Pages where the first paint must be light; more than one of these on a site",
+  "story": "0 the lake, 0.35 forest, 0.78 the wall, 1 summit",
+  "aliases": [
+   "terrain",
+   "mountain",
+   "landscape",
+   "flythrough",
+   "erosion",
+   "camera",
+   "path"
+  ],
+  "cost": {
+   "draws": 4,
+   "triangles": 670948,
+   "kb": 41.4,
+   "plus": "three.js 0.170.0, about 170 KB compressed"
+  },
+  "files": [
+   "scenes/ridge-flight.js",
+   "scenes/_stage.js",
+   "drive.js"
+  ],
+  "poster": "posters/ridge-flight.webp",
+  "at": [
+   0.72,
+   0
+  ],
+  "opts": {},
+  "ratio": "16/9",
+  "ground": "#5673b5",
+  "verdict": "not judged"
+ },
+ {
+  "id": "acorn-to-chair",
+  "kind": "scene",
+  "name": "Acorn, oak, chair",
+  "see": "84,000 lit grains form an acorn, grow into an oak and settle as a spindle-back chair.",
+  "fits": "Origin stories: material to product, seed to food, letter to book",
+  "avoid": "As a background; shapes that mean nothing to the brand",
+  "story": "0 acorn, 0.5 oak, 1 chair",
+  "aliases": [
+   "particles",
+   "morph",
+   "gpu",
+   "points",
+   "transformation"
+  ],
+  "cost": {
+   "draws": 2,
+   "triangles": 2,
+   "points": 84000,
+   "kb": 37.7,
+   "plus": "three.js 0.170.0, about 170 KB compressed"
+  },
+  "files": [
+   "scenes/acorn-to-chair.js",
+   "scenes/_stage.js",
+   "drive.js"
+  ],
+  "poster": "posters/acorn-to-chair.webp",
+  "at": [
+   0.5,
+   0
+  ],
+  "opts": {},
+  "ratio": "16/9",
+  "ground": "#ecd98f",
+  "verdict": "not judged"
+ },
+ {
+  "id": "plaster-relief",
+  "kind": "scene",
+  "name": "Type carved in plaster",
+  "see": "Your headline and a spray of leaves raised in white plaster. The sun crosses and every letter throws a shadow.",
+  "fits": "Studios, architecture, galleries, wine, weddings, a calm brand opening",
+  "avoid": "Small sizes; long headlines (over about 14 letters a line)",
+  "story": "0 low sun from the left, 0.5 noon, 1 low sun from the right",
+  "touch": "The pointer leans the sun a little",
+  "aliases": [
+   "type",
+   "relief",
+   "emboss",
+   "sunlight",
+   "shadow",
+   "headline",
+   "shader"
+  ],
+  "cost": {
+   "draws": 1,
+   "triangles": 1,
+   "kb": 15.7
+  },
+  "files": [
+   "scenes/plaster-relief.js",
+   "scenes/_shader.js",
+   "drive.js"
+  ],
+  "poster": "posters/plaster-relief.webp",
+  "at": [
+   0.08,
+   0
+  ],
+  "opts": {},
+  "ratio": "16/9",
+  "ground": "#d2cec9",
+  "verdict": "not judged"
+ },
+ {
+  "id": "paper-dive",
+  "kind": "svg",
+  "name": "A cut-paper sea",
+  "see": "Paper sheets with real shadows: a boat, a shoal, a whale, jellyfish, and a lamp on the sea floor, joined by one fishing line.",
+  "fits": "Stories with a depth or a descent, children's culture, ocean and research, an annual report",
+  "avoid": "Interfaces; fewer than three screens of scroll",
+  "story": "0 surface, 0.24 shoal, 0.48 whale, 0.72 jellyfish, 1 sea floor",
+  "aliases": [
+   "papercut",
+   "layers",
+   "parallax",
+   "ocean",
+   "whale",
+   "illustration",
+   "scroll"
+  ],
+  "cost": {
+   "frameMs": 0.8,
+   "scriptMs": 0.1,
+   "nodes": 430,
+   "kb": 26.9
+  },
+  "files": [
+   "svg/paper-dive.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/paper-dive.webp",
+  "at": [
+   0.48,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 16,
+   "idle": true
+  },
+  "ratio": "4/3",
+  "ground": "#f4dfa8",
+  "verdict": "not judged"
+ },
+ {
+  "id": "brew-cutaway",
+  "kind": "svg",
+  "name": "Inside a coffee pot",
+  "see": "A polished pot is wiped open into an engineering section, then works: water heats, rises through the grounds and fills the top.",
+  "fits": "How it works, one mechanism explained once, food and drink, heating, pumps",
+  "avoid": "Decoration; processes you can't draw truthfully",
+  "story": "0 outside, 0.2 cut open, 0.5 rising, 0.8 pouring, 1 done",
+  "aliases": [
+   "cutaway",
+   "cross",
+   "section",
+   "how",
+   "it",
+   "works",
+   "process",
+   "explainer"
+  ],
+  "cost": {
+   "frameMs": 1.2,
+   "scriptMs": 0.4,
+   "nodes": 220,
+   "kb": 25.4
+  },
+  "files": [
+   "svg/brew-cutaway.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/brew-cutaway.webp",
+  "at": [
+   0.8,
+   2
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 14,
+   "idle": true
+  },
+  "ratio": "8/9",
+  "ground": "#dfe5e6",
+  "verdict": "not judged"
+ },
+ {
+  "id": "day-lake",
+  "kind": "svg",
+  "name": "A valley through a day",
+  "see": "Mountains, a cabin and a lake through 24 hours: mist, a rowing boat, lamps, stars. Every colour comes from one table of hours.",
+  "fits": "Weather, travel, sleep, lodging, a page that follows the visitor's clock",
+  "avoid": "Brands without a place; as a texture behind copy",
+  "story": "p is the clock: 0 midnight, 0.26 dawn, 0.5 noon, 0.82 sunset, 1 midnight",
+  "aliases": [
+   "landscape",
+   "time",
+   "of",
+   "day",
+   "sunrise",
+   "sunset",
+   "night",
+   "mountains",
+   "illustration"
+  ],
+  "cost": {
+   "frameMs": 2.9,
+   "scriptMs": 0.6,
+   "nodes": 192,
+   "kb": 28.9
+  },
+  "files": [
+   "svg/day-lake.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/day-lake.webp",
+  "at": [
+   0.82,
+   3
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 24,
+   "loop": true,
+   "idle": true
+  },
+  "ratio": "3/2",
+  "ground": "#5fa0d6",
+  "verdict": "not judged"
+ },
+ {
+  "id": "heron",
+  "kind": "svg",
+  "name": "A heron in shallow water",
+  "see": "A rigged heron stands among reeds, looks round and blinks, then strikes at a fish and swallows it.",
+  "fits": "A brand with an animal or a place, a hero that rewards waiting, a 404",
+  "avoid": "Behind text; beside a form, where its movement would nag",
+  "story": "0 rest, 0.26 lean, 0.5 coil, 0.56 strike, 0.76 lift, 1 rest",
+  "touch": "Click, tap or press Enter to start the hunt; the bill follows the pointer",
+  "aliases": [
+   "character",
+   "animal",
+   "rig",
+   "idle",
+   "bird",
+   "mascot",
+   "illustration"
+  ],
+  "cost": {
+   "frameMs": 1.6,
+   "scriptMs": 0.6,
+   "nodes": 118,
+   "kb": 26.9
+  },
+  "files": [
+   "svg/heron.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/heron.webp",
+  "at": [
+   0,
+   1
+  ],
+  "opts": {
+   "by": "none",
+   "duration": 6,
+   "idle": true
+  },
+  "ratio": "4/3",
+  "ground": "#dfe6e2",
+  "verdict": "not judged"
+ },
+ {
+  "id": "exploded",
+  "kind": "svg",
+  "name": "A grinder taken apart",
+  "see": "A hand grinder opens along its axis into ten turned parts, each with a callout that stays on it.",
+  "fits": "Hardware, tools, watches, bikes, any product with a common axis; the layers of a system",
+  "avoid": "Products without parts; more than about twelve parts",
+  "story": "0 closed, 0.6 open, 1 every callout",
+  "aliases": [
+   "exploded",
+   "view",
+   "technical",
+   "drawing",
+   "callouts",
+   "product",
+   "anatomy"
+  ],
+  "cost": {
+   "frameMs": 1.2,
+   "scriptMs": 0.2,
+   "nodes": 358,
+   "kb": 25.3
+  },
+  "files": [
+   "svg/exploded.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/exploded.webp",
+  "at": [
+   1,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 5
+  },
+  "ratio": "3/2",
+  "ground": "#e9ebe9",
+  "verdict": "not judged"
+ },
+ {
+  "id": "route-map",
+  "kind": "svg",
+  "name": "A map that walks its route",
+  "see": "Relief from illuminated contours, a route found over the terrain by cost, and a height profile that fills as it walks.",
+  "fits": "Trips, races, deliveries, trails, the history of a journey",
+  "avoid": "Invented geography shown as real; replace the land with your own heights",
+  "story": "0.2 land raised, 0.22 to 0.98 the walk, 1 totals",
+  "aliases": [
+   "map",
+   "contour",
+   "topographic",
+   "route",
+   "path",
+   "drawing",
+   "elevation",
+   "profile",
+   "travel"
+  ],
+  "cost": {
+   "frameMs": 1.9,
+   "scriptMs": 0.1,
+   "nodes": 343,
+   "kb": 26.4
+  },
+  "files": [
+   "svg/route-map.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/route-map.webp",
+  "at": [
+   1,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 9
+  },
+  "ratio": "3/2",
+  "ground": "#c9cfc0",
+  "verdict": "not judged"
+ },
+ {
+  "id": "daylight-year",
+  "kind": "svg",
+  "name": "A year of daylight",
+  "see": "365 threads, one a day, coloured by where the sun really is at a latitude you choose.",
+  "fits": "Travel, energy, sleep, gardening, photography, a personal place",
+  "avoid": "Places without their latitude at hand; clock time (it shows solar time)",
+  "story": "0 to 1 weaves January to December",
+  "touch": "Move round the ring or use the arrow keys to read a day",
+  "aliases": [
+   "data",
+   "drawing",
+   "radial",
+   "chart",
+   "sun",
+   "year",
+   "calendar",
+   "visualisation"
+  ],
+  "cost": {
+   "frameMs": 3.6,
+   "scriptMs": 0.7,
+   "nodes": 9892,
+   "kb": 19.3
+  },
+  "files": [
+   "svg/daylight-year.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/daylight-year.webp",
+  "at": [
+   1,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 3.2
+  },
+  "ratio": "1/1",
+  "ground": "#0d1220",
+  "verdict": "not judged"
+ },
+ {
+  "id": "herbarium",
+  "kind": "svg",
+  "name": "Three plants that grow",
+  "see": "A fern uncoils, cow parsley branches and flowers, a poppy lifts its bud and opens, then all three lean in the wind.",
+  "fits": "Food, gardens, cosmetics, books, a slow about page, seasons",
+  "avoid": "Speed or tech stories",
+  "story": "0 bare ground, 0.35 shoots, 0.72 buds, 1 in flower",
+  "aliases": [
+   "botanical",
+   "plants",
+   "growth",
+   "generative",
+   "flowers",
+   "fern"
+  ],
+  "cost": {
+   "frameMs": 11.5,
+   "scriptMs": 7.8,
+   "nodes": 58,
+   "kb": 26.1
+  },
+  "files": [
+   "svg/herbarium.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/herbarium.webp",
+  "at": [
+   1,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 9,
+   "idle": true
+  },
+  "ratio": "5/4",
+  "ground": "#1e3831",
+  "verdict": "not judged"
+ },
+ {
+  "id": "three-colour-press",
+  "kind": "svg",
+  "name": "A three-colour press",
+  "see": "An isometric press feeds blank sheets through yellow, red and blue stations and stacks finished prints.",
+  "fits": "Print, making, logistics, pipelines: any process where each station adds one thing",
+  "avoid": "Processes that are not a line",
+  "story": "runs by itself; by scroll, p is six sheets",
+  "aliases": [
+   "isometric",
+   "machine",
+   "loop",
+   "process",
+   "pipeline",
+   "print"
+  ],
+  "cost": {
+   "frameMs": 1.1,
+   "scriptMs": 0.2,
+   "nodes": 391,
+   "kb": 21.9
+  },
+  "files": [
+   "svg/three-colour-press.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/three-colour-press.webp",
+  "at": [
+   0,
+   1.3
+  ],
+  "opts": {
+   "by": "none",
+   "idle": true
+  },
+  "scrub": false,
+  "ratio": "4/3",
+  "ground": "#cddde4",
+  "verdict": "not judged"
+ },
+ {
+  "id": "engraving",
+  "kind": "svg",
+  "name": "Two pears, engraved",
+  "see": "A still life in swelling lines like a banknote. The light moves and every line is cut again.",
+  "fits": "Food, drink, finance, books, packaging, editorial openers",
+  "avoid": "Small sizes: under about 480 px the lines close up, so raise the pitch",
+  "story": "0 to 0.4 the plate is cut, 0.3 to 1 the light crosses",
+  "touch": "The pointer or the arrow keys hold the light",
+  "aliases": [
+   "engraving",
+   "hatching",
+   "line",
+   "art",
+   "etching",
+   "still",
+   "life",
+   "generative"
+  ],
+  "cost": {
+   "frameMs": 18,
+   "scriptMs": 16.5,
+   "nodes": 60,
+   "kb": 25.8
+  },
+  "files": [
+   "svg/engraving.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/engraving.webp",
+  "at": [
+   0.52,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 5
+  },
+  "ratio": "10/7",
+  "ground": "#f3efe6",
+  "verdict": "not judged"
+ },
+ {
+  "id": "icon-morph",
+  "kind": "svg",
+  "name": "Icons that change into each other",
+  "see": "Twelve useful pairs, menu to close and play to pause among them, where strokes turn instead of collapsing.",
+  "fits": "Toggles, copy and save feedback, media controls, any same-button new-state change",
+  "avoid": "Unrelated icons: cross-fade those",
+  "story": "a wave of changes there and back",
+  "touch": "Hover, press or focus an icon",
+  "aliases": [
+   "icon",
+   "set",
+   "morph",
+   "toggle",
+   "menu",
+   "play",
+   "pause",
+   "microinteraction"
+  ],
+  "cost": {
+   "frameMs": 2.5,
+   "scriptMs": 1.2,
+   "nodes": 39,
+   "kb": 23
+  },
+  "files": [
+   "svg/icon-morph.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/icon-morph.webp",
+  "at": [
+   0.5,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 7,
+   "loop": true
+  },
+  "ratio": "4/3",
+  "ground": "#0f4a3c",
+  "verdict": "not judged"
+ },
+ {
+  "id": "sealed-letter",
+  "kind": "svg",
+  "name": "A letter closed with wax",
+  "see": "Paper, letterpress, a riso stamp and a wax seal that is poured and pressed, all made with SVG filters.",
+  "fits": "Invitations, confirmations, a signed-off moment, stationery and print brands",
+  "avoid": "Filters over large areas that keep moving",
+  "story": "0.3 wax poured, 0.55 pressed, 1 sealed",
+  "aliases": [
+   "svg",
+   "filter",
+   "material",
+   "wax",
+   "seal",
+   "letterpress",
+   "riso",
+   "paper",
+   "texture"
+  ],
+  "cost": {
+   "frameMs": 1.4,
+   "scriptMs": 0.2,
+   "nodes": 156,
+   "kb": 25.7
+  },
+  "files": [
+   "svg/sealed-letter.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/sealed-letter.webp",
+  "at": [
+   1,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 4.2
+  },
+  "ratio": "3/2",
+  "ground": "#3f5a52",
+  "verdict": "not judged"
+ },
+ {
+  "id": "mark-assembly",
+  "kind": "svg",
+  "name": "A mark drawn from its geometry",
+  "see": "Construction lines draw, the shapes they define fill, and a wordmark is written from the same circle and stem.",
+  "fits": "The first two seconds of a brand page, a loader that ends in the header",
+  "avoid": "Logos whose real construction you don't have",
+  "story": "0.3 guides, 0.5 mark, 1 lockup",
+  "aliases": [
+   "logo",
+   "animation",
+   "construction",
+   "brand",
+   "intro",
+   "loader",
+   "lettering"
+  ],
+  "cost": {
+   "frameMs": 1.1,
+   "scriptMs": 0.2,
+   "nodes": 51,
+   "kb": 17
+  },
+  "files": [
+   "svg/mark-assembly.js",
+   "svg/_kit.js",
+   "drive.js"
+  ],
+  "poster": "posters/mark-assembly.webp",
+  "at": [
+   1,
+   0
+  ],
+  "opts": {
+   "by": "time",
+   "duration": 3.6
+  },
+  "ratio": "12/7",
+  "ground": "#e9b84a",
+  "verdict": "not judged"
+ }
+]

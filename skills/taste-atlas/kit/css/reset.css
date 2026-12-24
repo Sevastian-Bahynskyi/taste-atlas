@@ -1,0 +1,24 @@
+@layer kit.reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  * { margin: 0; }
+  :where(ul, ol, menu)[role="list"], :where(ul, ol)[class] { list-style: none; padding: 0; }
+  html { -webkit-text-size-adjust: none; text-size-adjust: none; scrollbar-gutter: stable; }
+  body { min-height: 100svh; }
+  img, picture, svg, video, canvas, iframe { display: block; max-width: 100%; }
+  img, video { height: auto; }
+  svg:not([width]) { inline-size: 100%; }
+  input, button, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+  a { color: inherit; }
+  :where(a, button, label, summary, input, select, textarea) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  fieldset { border: 0; padding: 0; min-inline-size: 0; }
+  legend { padding: 0; }
+  table { border-collapse: collapse; }
+  th { text-align: start; font-weight: inherit; }
+  dialog, [popover] { border: 0; padding: 0; color: inherit; background: none; max-inline-size: none; max-block-size: none; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+  /* flex and grid children may shrink below their longest word instead of pushing the page sideways */
+  :where(main, header, footer, section, article, form, ul, ol, dl) > * { min-inline-size: 0; }
+}

@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inspectMarkers } from "../skills/taste-atlas/scripts/markers.mjs";
+import { inspectLook } from "../skills/taste-atlas/scripts/look.mjs";
 
 const script = name => fileURLToPath(new URL("../skills/taste-atlas/scripts/" + name + ".mjs", import.meta.url));
 function run(name, ...args) {
@@ -130,4 +131,35 @@ test("rendered CSS detects decoration while keeping data marks and ordinary cont
       assert.deepEqual(issues.map(s => s.split(" ").slice(0, 2).join(" ")), expected ? [expected] : [], html);
     }
   }
+});
+
+test("the look audit separates broken pages from generic ones and passes a sound page", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const look = async (html, head = '<title>T</title><meta name="description" content="d">') => {
+    await page.setContent(`<!doctype html><html lang="en"><head>${head}</head><body style="font-family:Georgia">${html}</body></html>`);
+    return page.evaluate(inspectLook, false);
+  };
+  const names = list => list.join(" | ");
+
+  const sound = await look('<h1 style="font-size:90px">Bread by seven</h1><p style="max-width:60ch">A plain sentence.</p>');
+  assert.deepEqual([sound.broken, sound.generic], [[], []]);
+
+  const hidden = await look('<h1>A</h1><h2 style="opacity:0">Never revealed</h2><p style="color:oklch(0.85 0 0)">Pale</p>');
+  assert.match(names(hidden.broken), /still invisible.*h2/);
+  assert.match(names(hidden.broken), /1 × low contrast text/);
+  assert.match(names((await look("<h1>A</h1>", "")).broken), /missing title \| missing description/);
+
+  // text over a picture can't be measured, so it isn't reported
+  const photo = await look('<h1>A</h1><div style="background:url(data:,)"><p style="color:#eee">On a photo</p></div>');
+  assert.doesNotMatch(names(photo.broken), /contrast/);
+
+  const card = '<div><svg width="24" height="24"></svg><h3>Fast</h3><p>Very fast</p></div>';
+  const generic = await look(`<h1 style="background:linear-gradient(90deg,#7c3aed,#6366f1);background-clip:text;color:transparent">Supercharge</h1>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr">${card.repeat(3)}</div>`);
+  assert.match(names(generic.generic), /gradient text/);
+  assert.match(names(generic.generic), /purple gradient/);
+  assert.match(names(generic.generic), /row of equal icon cards/);
 });
