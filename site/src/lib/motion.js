@@ -15,6 +15,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin, Sc
 CustomEase.create("out", "0.2, 0.8, 0.2, 1");
 CustomEase.create("inOut", "0.65, 0, 0.35, 1");
 CustomEase.create("snap", "0.3, 1.4, 0.5, 1");
+CustomEase.create("leave", "0.5, 0, 0.75, 0");
+/** The durations of base.css (--d-*), in seconds, for gsap. */
+export const D = { press: 0.12, hover: 0.2, ui: 0.35, move: 0.6, scene: 0.9, stagger: 0.06 };
 
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Wheel smoothing is a short exponential follow (lerp, frame-rate independent), not a 1.1 s tween per notch:
@@ -45,5 +48,16 @@ gsap.ticker.add((t) => {
   render(now);
 });
 gsap.ticker.lagSmoothing(0);
+
+/** Raise the lines of a section opening (.open in base.css) once, as it comes into view. */
+export function opening(el) {
+  if (reduced) return;
+  const lines = el.querySelectorAll(".open-l > span"), foot = el.querySelectorAll(".open-foot > *");
+  gsap.set(lines, { yPercent: 108 }); gsap.set(foot, { opacity: 0, y: 14 });
+  ScrollTrigger.create({ trigger: el, start: "top 80%", once: true, onEnter() {
+    gsap.to(lines, { yPercent: 0, duration: D.scene, ease: "out", stagger: 0.09 });
+    gsap.to(foot, { opacity: 1, y: 0, duration: D.move, ease: "out", stagger: D.stagger, delay: 0.3 });
+  } });
+}
 
 export { gsap, ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin, Observer };

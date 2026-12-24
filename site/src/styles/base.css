@@ -7,12 +7,41 @@
   --gutter: clamp(20px, 3.2vw, 56px);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 160px;
   color-scheme: dark;
+
+  /* ---- type. Five text sizes and three display sizes; nothing a person reads is under --fs-note. */
+  --fs-note: 12px;                             /* the floor: dense facts inside demos and tables */
+  --fs-label: 13px;                            /* labels, hints, captions, chrome */
+  --fs-body: 15px;                             /* mono paragraphs */
+  --fs-lede: clamp(16px, 1.25vw, 19px);        /* the paragraph under a section opening */
+  --fs-h3: clamp(24px, 2.4vw, 40px);           /* names of things: a card, a gallery, a row */
+  --fs-h2: clamp(44px, 6.4vw, 116px);          /* a chapter inside a section, or a title pinned over a scene */
+  --fs-open: clamp(52px, 10.4vw, 200px);       /* section openings, all of them */
+  --fs-shout: 21vw;                            /* one statement a page */
+  --lh-display: .84; --lh-body: 1.6; --ls-label: .04em;
+  --measure: 46ch;
+
+  /* ---- rhythm. Sections breathe the same: air above an opening, then the opening, then the thing. */
+  --sec-top: clamp(96px, 11vw, 184px); --sec-bottom: clamp(72px, 8vw, 128px);
+  --open-gap: clamp(32px, 4.4vw, 72px);        /* opening → the thing it opens */
+
+  /* ---- motion: heavy type, quick hands. It answers at once, arrives fast, settles without bouncing about.
+     Leaving takes about 60 % of arriving. gsap has the same curves as "out", "inOut", "snap", "leave" (lib/motion.js). */
+  --e-out: cubic-bezier(.2, .8, .2, 1);        /* arriving, hovering: the default */
+  --e-inout: cubic-bezier(.65, 0, .35, 1);     /* moving from one place to another; wipes */
+  --e-snap: cubic-bezier(.3, 1.4, .5, 1);      /* small things a finger let go of; never text or panels */
+  --e-leave: cubic-bezier(.5, 0, .75, 0);      /* leaving */
+  --d-press: .12s; --d-hover: .2s; --d-ui: .35s; --d-move: .6s; --d-scene: .9s;
+  --stagger: .06s;
+
+  /* ---- the space the fixed chrome takes. chrome.js keeps the widths true; keep controls out of it. */
+  --chrome-top: 80px;                          /* clear of the pill, from the top of the screen */
+  --chrome-left: 300px; --chrome-right: 0px;   /* from the screen's edge to the end of whatever is fixed in that corner, 0 if nothing is */
 }
 * { box-sizing: border-box; }
 html { background: var(--k); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { margin: 0; color: var(--b); background: transparent; font: 16px/1.5 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; color: var(--b); background: transparent; font: 400 16px/1.5 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 ::selection { background: var(--pop); color: var(--on-pop); }
 canvas.stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
 #app, main, header, footer, .layer { position: relative; z-index: 2; }
@@ -25,12 +54,37 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
 .kick { font-family: var(--display); font-variation-settings: "wdth" 100, "wght" 800; line-height: .86; letter-spacing: -0.01em; text-transform: uppercase; }
 .mono { font-family: var(--mono); }
-.label { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+/* One way to label: small mono, sentence case where it is a sentence, capitals only for one or two words. */
+.label { font: 500 var(--fs-label)/1.3 var(--mono); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--dim); }
+
+/* One way to say what a hand can do. <p class="hint"><span><b>Drag</b> to spin</span><span><b>Hold</b> to fall in</span></p>
+   The verb is the boxed word; what it does follows. .hint-fine is for a mouse and keyboard, .hint-touch for a finger. */
+.hint { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin: 0; font: 400 var(--fs-label)/1.3 var(--mono); color: var(--b2); }
+.hint > span { display: inline-flex; align-items: center; gap: var(--s2); }
+.hint b, .hint kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 9px; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 7px; font: 500 var(--fs-label)/1 var(--mono); color: var(--b); }
+.hint .hint-touch { display: none; }
+@media (pointer: coarse) { .hint .hint-touch { display: inline-flex; } .hint .hint-fine { display: none; } }
+
+/* One way to open a section: two lines of the widest type, the second pushed right, one word outlined; under it one
+   short paragraph on the left and the hint on the right. opening(el) in lib/motion.js raises the lines.
+   <header class="open wrapx"><h2 class="open-h"><span class="open-l"><span>Every way</span></span>
+   <span class="open-l open-r"><span><em>to show</em> work.</span></span></h2>
+   <div class="open-foot"><p class="open-lede">…</p><p class="hint">…</p></div></header> */
+.open { padding-bottom: var(--open-gap); }
+.open-h { margin: 0; font: 900 var(--fs-open)/var(--lh-display) var(--display); font-variation-settings: "wdth" 92, "wght" 900; letter-spacing: -.02em; text-transform: uppercase; color: var(--b); }
+.open-l { display: block; overflow: hidden; padding-block: .03em; white-space: nowrap; }
+.open-l > span { display: inline-block; }
+.open-r { text-align: right; }
+.open-h em { font-style: normal; color: transparent; -webkit-text-stroke: max(1.5px, .012em) var(--b); }
+.open-foot { display: flex; justify-content: space-between; align-items: end; gap: var(--s6) var(--s8); margin-top: var(--s6); }
+.open-lede { margin: 0; max-width: var(--measure); font: 400 var(--fs-lede)/1.5 var(--mono); color: var(--b2); text-wrap: pretty; }
+@media (max-width: 760px) { .open-foot { flex-direction: column; align-items: start; } .open-r { text-align: left; } }
 .pop { color: var(--pop); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 section[data-section] { position: relative; }
 .wrapx { padding-inline: var(--gutter); }
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b); font: 500 14px var(--mono); cursor: pointer; text-decoration: none; transition: transform .15s var(--ease, cubic-bezier(.2,.8,.2,1)), background-color .2s, color .2s; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--b); font: 500 14px var(--mono); cursor: pointer; text-decoration: none; transition: transform var(--d-press) var(--e-out), background-color var(--d-hover), color var(--d-hover), border-color var(--d-hover); }
+.btn:hover { border-color: var(--b2); }
 .btn:active { transform: scale(.97); }
 .btn.go { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
 /* Calm mode: no tweened transitions (0s, not .001s: a near-zero duration still makes every property change a
