@@ -16,14 +16,14 @@ export const DOUGHS = [
       { kind: "divide", bench: 3, each: 0.25 }, { kind: "rest", min: 20, max: 35, heat: 24 }, { kind: "shape", bench: 3, each: 0.6 }, { kind: "proof", min: 60, max: 80, heat: 24 }] },
   { id: "croissant", name: "Croissant", many: "croissants", size: "65 g, laminated yesterday", deck: 48, bake: 20, heat: 190, cool: 20, fresh: 5 * 60, max: 240,
     steps: [{ kind: "shape", bench: 5, each: 0.4 }, { kind: "proof", min: 120, max: 150, heat: 26 }] },
-  { id: "bun", name: "Cardamom bun", many: "cardamom buns", size: "80 g, knotted", deck: 48, bake: 15, heat: 210, cool: 20, fresh: 6 * 60, max: 240,
+  { id: "bun", name: "Cardamom bun", many: "cardamom buns", short: "buns", size: "80 g, knotted", deck: 48, bake: 15, heat: 210, cool: 20, fresh: 6 * 60, max: 240,
     steps: [{ kind: "mix", bench: 15 }, { kind: "bulk", min: 75, max: 105, heat: 25 }, { kind: "shape", bench: 5, each: 0.6 }, { kind: "proof", min: 60, max: 85, heat: 26 }] },
   { id: "rye", name: "Rye tin", many: "rye tins", size: "1 kg, sold the day after", deck: 18, bake: 60, heat: 220, cool: 0, fresh: 48 * 60, max: 72,
     steps: [{ kind: "mix", bench: 10 }, { kind: "bulk", min: 30, max: 50, heat: 28 }, { kind: "shape", bench: 5, each: 0.5 }, { kind: "proof", min: 55, max: 75, heat: 28 }] },
 ];
 export const BY_ID = Object.fromEntries(DOUGHS.map((d) => [d.id, d]));
 export const START = { open: 390, orders: { country: 24, baguette: 48, croissant: 96, bun: 48, rye: 18 }, ovens: 2, hands: 2 };
-export const LIMITS = { open: [240, 720], ovens: [1, 4], hands: [1, 4], shift: 10 * 60, load: 5, unload: 5, turn: 10, heatUp: 4, coolDown: 2 };
+export const LIMITS = { open: [240, 510], ovens: [1, 4], hands: [1, 4], shift: 10 * 60, load: 5, unload: 5, turn: 10, heatUp: 4, coolDown: 2 };
 
 /** Minutes an oven needs between two bakes: a wipe and new steam, or the time to reach the next temperature. */
 export const gap = (from, to) => Math.max(LIMITS.turn, up(to > from ? (to - from) / LIMITS.heatUp : (from - to) / LIMITS.coolDown));

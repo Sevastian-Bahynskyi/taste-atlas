@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Price by the oven, everybody who bakes included | Leaven</title>
+<meta name="description" content="€24 a month for the first oven, €12 for each one after. No price per person, 14 nights to try it, no card. What happens when you grow, pause or stop.">
+<meta name="theme-color" content="#a9d2ee">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;</style>
+<link rel="stylesheet" href="../../kit/css/tokens.css"><link rel="stylesheet" href="../../kit/css/reset.css"><link rel="stylesheet" href="../../kit/css/base.css"><link rel="stylesheet" href="../../kit/css/layout.css"><link rel="stylesheet" href="../../kit/css/buttons.css"><link rel="stylesheet" href="../../kit/css/forms.css"><link rel="stylesheet" href="../../kit/css/print.css">
+<link rel="stylesheet" href="leaven.css"><link rel="stylesheet" href="pages.css">
+<script type="module" src="price.js"></script>
+</head>
+<body>
+<a class="skip sr-only" href="#price">Skip to the price</a>
+<header class="top page"><div><a class="logo" href="index.html" aria-label="Leaven, home"><span>L</span><span>e</span><span>a</span><span>v</span><span>e</span><span>n</span></a><a class="maybe" href="index.html#night">Planner</a><a href="pricing.html" aria-current="page">Price</a><a class="btn" href="start.html"><span>Keep this plan</span></a></div></header>
+<main>
+<!-- The whole price in two sentences, then the visitor's own number, drawn on the thing that is counted. -->
+<section class="price-top page" id="price">
+  <h1>You pay for ovens. Not for people.</h1>
+  <div class="stack-price">
+    <div class="tower" data-tower aria-hidden="true"></div>
+    <div class="bill">
+      <div class="bill-ask"><span class="cond" id="ovens-label">Your ovens</span><div class="count" role="group" aria-labelledby="ovens-label"><button class="less" data-ovens="-1" aria-label="One oven fewer"></button><output data-n>2</output><button data-ovens="1" aria-label="One oven more"></button></div></div>
+      <div class="btn-group pay-how" role="group" aria-label="How you pay"><label><input class="sr-only" type="radio" name="pay" value="month" checked>By the month</label><label><input class="sr-only" type="radio" name="pay" value="year">By the year</label></div>
+      <p class="sum" aria-live="polite"><span data-time="crust" data-sum>€36</span></p>
+      <p class="lede" data-line>a month for two ovens. €24 for the first and €12 for the other. VAT comes on top.</p>
+      <p class="cond per" data-per>That is €1.38 a night if you bake 26 nights a month.</p>
+      <a class="btn" data-size="l" href="start.html"><span>Keep this plan</span></a>
+      <p>14 nights to try it. No card until then.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Free is a real thing here, so it gets a column. -->
+<section class="beat page ground is-butter" data-scheme="light" id="free">
+  <h2>Free stays free.</h2>
+  <p class="lede">The planner on this site is the whole planner. You pay when you want it to remember.</p>
+  <div><table class="yours" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">On this site, free</th><th scope="col" role="columnheader">With an account</th></tr></thead><tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Plan a night</th><td role="cell">Any night, as often as you like</td><td role="cell">Same planner</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Doughs</th><td role="cell">Our five, with our times</td><td role="cell">All of yours, with your times and deck loads</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Orders</th><td role="cell">Type the numbers</td><td role="cell">Type, paste, or repeat last Friday</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Nights kept</th><td role="cell">One, in this browser</td><td role="cell">All of them, every weekday apart</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Running late</th><td role="cell">See what it does to the dough</td><td role="cell">The rest of the night planned again</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">People</th><td role="cell">You</td><td role="cell">Everybody who bakes, each on their own phone</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">The sheet</th><td role="cell">Print it</td><td role="cell">Print it, or have it by mail at four</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- The careful person's questions, answered in days and euros. -->
+<section class="beat page ground is-sky" data-scheme="light" id="when">
+  <h2>What happens when</h2>
+  <dl class="when">
+    <div><dt>the 14 nights are over?</dt><dd>Nothing is charged. Your plans can be read and printed. You choose whether to go on.</dd></div>
+    <div><dt>you buy a third oven?</dt><dd>€12 more a month, from the day you add it, counted by the day. Take it away again and the €12 goes with it.</dd></div>
+    <div><dt>you hire two people?</dt><dd>Nothing. The price has no people in it.</dd></div>
+    <div><dt>you close for three weeks?</dt><dd>Pause it. Whole weeks on pause cost nothing, up to eight weeks a year.</dd></div>
+    <div><dt>you stop?</dt><dd>It ends with the month you have paid. On a year, we return the months you have not used. Your doughs, orders and nights come with you as a spreadsheet.</dd></div>
+    <div><dt>you run more than eight ovens?</dt><dd>Write to us. The sum stays the same, but a plan that size needs somebody to set it up with you for an afternoon.</dd></div>
+  </dl>
+</section>
+
+<section class="now page ground is-blue" data-scheme="light">
+  <h2>The first 14 nights are on us.</h2>
+  <div class="stack" style="--gap:var(--space-5)"><p class="lede">The plan you have made on this site comes with you. Your own times go in first, about ten minutes for five doughs.</p><a class="btn" data-size="l" href="start.html"><span>Keep this plan</span></a></div>
+</section>
+</main>
+<footer class="page ground is-blue"><div class="foot"><a href="index.html#night">Planner</a><a href="pricing.html">Price</a><a href="start.html">Keep this plan</a><p>Leaven is a made-up company for a real planner. The baking times come from published bakers’ formulas.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keep tonight's plan, 14 nights free, no card | Leaven</title>
+<meta name="description" content="An email address, the name of the bakery, and the plan you just made is yours to keep. 14 nights to try it, no card, about a minute.">
+<meta name="theme-color" content="#a9d2ee">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;</style>
+<link rel="stylesheet" href="../../kit/css/tokens.css"><link rel="stylesheet" href="../../kit/css/reset.css"><link rel="stylesheet" href="../../kit/css/base.css"><link rel="stylesheet" href="../../kit/css/layout.css"><link rel="stylesheet" href="../../kit/css/buttons.css"><link rel="stylesheet" href="../../kit/css/forms.css"><link rel="stylesheet" href="../../kit/css/print.css">
+<link rel="stylesheet" href="leaven.css"><link rel="stylesheet" href="pages.css">
+<meta name="robots" content="noindex">
+<script type="module" src="start.js"></script>
+</head>
+<body class="is-start">
+<a class="skip sr-only" href="#main">Skip to the form</a>
+<header class="top page"><div><a class="logo" href="index.html" aria-label="Leaven, home"><span>L</span><span>e</span><span>a</span><span>v</span><span>e</span><span>n</span></a><a href="index.html#night">Back to the plan</a></div></header>
+<main class="start page" id="main">
+  <div class="start-grid">
+  <div class="start-form">
+    <section data-step="email">
+      <h1>Keep this plan.</h1>
+      <p class="lede">Where should we send the code? No password, no card. 14 nights, then you decide.</p>
+      <form class="stack ask" id="form-email" novalidate>
+        <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required data-missing="We need an address to send the code to." data-wrong="That address is not complete. It looks like name@bakery.com."></div>
+        <button class="btn" data-size="l"><span>Send me a code</span></button>
+      </form>
+      <noscript><p>Signing up needs JavaScript in this browser. The planner's sheet on the front page works without an account.</p></noscript>
+    </section>
+    <section data-step="known" hidden>
+      <h1>You are already here.</h1>
+      <p class="lede"><b data-email></b> has a bakery with us. We have sent it a link that signs you in, and this plan will be waiting there.</p>
+      <div class="cluster"><button class="btn" data-variant="outline" data-go="email"><span>Use another address</span></button></div>
+    </section>
+    <section data-step="code" hidden>
+      <h1>Four digits.</h1>
+      <p class="lede">They are on their way to <b data-email></b>. <button class="link" type="button" data-go="email">Not your address?</button></p>
+      <form class="stack ask" id="form-code" novalidate>
+        <div class="field"><label for="code">Code</label><div class="digits"><input class="input" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" required data-missing="Type the four digits from the mail." data-wrong="A code has four digits."><div class="digits-show" aria-hidden="true"></div></div></div>
+        <button class="btn" data-size="l"><span>That is it</span></button>
+        <p class="again"><button class="link" type="button" data-again disabled>Send it again</button> <span data-again-in role="status"></span></p>
+      </form>
+    </section>
+    <section data-step="bakery" hidden>
+      <h1>Your bakery.</h1>
+      <p class="lede">Filled in from the plan you made. Change what is wrong.</p>
+      <form class="stack ask" id="form-bakery" novalidate>
+        <div class="field"><label for="bakery">What is it called?</label><input class="input" id="bakery" name="bakery" autocomplete="organization" required maxlength="60" data-missing="A name for the top of the sheet."></div>
+        <div class="field"><label for="doors">When do you open?</label><input class="input" id="doors" name="doors" type="time" step="300" min="04:00" max="08:30" required data-missing="The whole night hangs on this one." data-wrong="Leaven plans mornings: 04:00 to 08:30, in steps of five minutes."></div>
+        <fieldset class="field days"><legend>Which mornings?</legend><div class="days-row"></div><p class="field-error" id="days-error" role="alert"></p></fieldset>
+        <div class="two-counts"><div class="field"><span class="label" id="l-ovens">Ovens</span><div class="count" role="group" aria-labelledby="l-ovens"><button type="button" class="less" data-set="ovens" data-by="-1" aria-label="One oven fewer"></button><output data-of="ovens">2</output><button type="button" data-set="ovens" data-by="1" aria-label="One oven more"></button></div></div>
+        <div class="field"><span class="label" id="l-hands">Pairs of hands</span><div class="count" role="group" aria-labelledby="l-hands"><button type="button" class="less" data-set="hands" data-by="-1" aria-label="One pair fewer"></button><output data-of="hands">2</output><button type="button" data-set="hands" data-by="1" aria-label="One pair more"></button></div></div></div>
+        <button class="btn" data-size="l"><span>Open the bakery</span></button>
+      </form>
+    </section>
+    <section data-step="done" hidden>
+      <h1><span data-name>Your bakery</span> has a plan.</h1>
+      <p class="lede" data-next></p>
+      <div class="cluster"><button class="btn" data-size="l" data-calendar><span>Put the night in my calendar</span></button><button class="btn" data-size="l" data-variant="outline" data-print><span>Print the sheet</span></button></div>
+      <p>One mail comes at four each afternoon before you bake. Turn it off in the first one. <a href="index.html#night">Back to the planner</a></p>
+      <div class="sheet" data-sheet></div>
+    </section>
+    <details class="demo"><summary>This is a demonstration. Nothing is sent or stored by us.</summary><p>The code is 1625. To see the other answers, start the address with <b>taken@</b> (already a customer), <b>slow@</b> (four seconds), or <b>down@</b> (our server fails once). Unplug the network to see that one.</p></details>
+  </div>
+  <aside class="ticket" data-ticket aria-label="The plan you are keeping"></aside>
+  </div>
+</main>
+</body>
+</html>

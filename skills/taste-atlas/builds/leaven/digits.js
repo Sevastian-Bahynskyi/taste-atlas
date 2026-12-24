@@ -1,12 +1,12 @@
 // Numerals made of dough. Each digit is one or two measured centre lines; the bread is what is laid along them.
 // Pure: every function returns numbers or an SVG string, so the same file draws the page before any script has run.
-export const N = 44;                          // points per strand, equal for every digit, so any digit can turn into any other
+const N = 44;                          // points per strand, equal for every digit, so any digit can turn into any other
 const r1 = (n) => Math.round(n * 10) / 10, rad = Math.PI / 180;
 
 // The pieces a baker would roll: straight lengths, and arcs (centre, radii, from° to°; 0° is right, 90° is down).
 const L = (...p) => p;
-const arc = (cx, cy, rx, ry, from, to) => { const n = Math.max(3, Math.ceil(Math.abs(to - from) / 9)); return Array.from({ length: n + 1 }, (_, i) => { const a = (from + ((to - from) * i) / n) * rad; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; }); };
-// Box 160 high, centre lines run from 24 to 136. w = advance width. b = a second strand (only the 4 needs one).
+export const arc = (cx, cy, rx, ry, from, to) => { const n = Math.max(3, Math.ceil(Math.abs(to - from) / 9)); return Array.from({ length: n + 1 }, (_, i) => { const a = (from + ((to - from) * i) / n) * rad; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; }); };
+// Box 160 high, centre lines run from 24 to 136. w = advance width. b, c = further strands (the 4 and the € need them).
 const SHAPES = {
   0: { w: 122, a: [...arc(61, 80, 37, 56, -90, 270)] },
   1: { w: 82, a: [...L([24, 48], [36, 40], [48, 27]), ...L([50, 50], [50, 80], [50, 110], [50, 135])] },
@@ -17,6 +17,7 @@ const SHAPES = {
   6: { w: 120, a: [...L([82, 24], [58, 42], [36, 68]), ...arc(60, 101, 36, 34, -170, -540)] },
   7: { w: 110, a: [...L([24, 26], [54, 26], [88, 26]), ...L([74, 56], [58, 94], [48, 135])] },
   8: { w: 120, a: [...arc(60, 50, 30, 26, 70, -250), ...arc(60, 106, 37, 30, -110, 265)] },
+  "€": { w: 118, a: arc(72, 80, 40, 55, -52, -308), b: L([24, 68], [50, 68], [74, 67]), c: L([24, 95], [48, 95], [68, 94]) },
   9: { w: 120, a: [...arc(60, 59, 36, 34, -10, 368), ...L([92, 88], [80, 112], [62, 126], [40, 136])] },
 };
 
@@ -37,18 +38,19 @@ const soften = (p, times) => {                // dough has no corners
 const roll = (p) => even(soften(even(p, N * 2), 14), N);
 // a ring has no ends: go round once and a bit more, so the seam hides under the overlap
 const ring = (p) => even(p, N);
-export const STRANDS = Object.fromEntries(Object.entries(SHAPES).map(([d, { w, a, b }]) => [d, { w, closed: d === "0", a: d === "0" ? ring(a) : roll(a), b: b ? roll(b) : null }]));
+const STRANDS = Object.fromEntries(Object.entries(SHAPES).map(([d, { w, a, b, c }]) => [d, { w, closed: d === "0", a: d === "0" ? ring(a) : roll(a), b: b ? roll(b) : null, c: c ? roll(c) : null }]));
 
 const LOOK = {
   crust: { edge: "#7c330d", body: "#bf5f1b", light: "#e59a42", cut: "#ffe9b8", deep: "#93420f" },
   dough: { edge: "#d3b57e", body: "#f5e4bd", light: "#fffaf0" },
-  cast: "#79acce",
+  butter: { edge: "#8a4a10", body: "#d98a28", light: "#f6c063" },
+  cast: "var(--cast, #79acce)",
 };
 
 const norm = (p, i, closed) => { const n = p.length, a = i ? p[i - 1] : closed ? p[n - 2] : p[0], b = i < n - 1 ? p[i + 1] : closed ? p[1] : p[i], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
-/** The outline of a rolled strand: full in the middle, narrower at both ends. t = thickness, k = share of it, dx/dy = shifted by. */
-function outline(p, t, k = 1, dx = 0, dy = 0, closed = false) {
-  const n = p.length, left = [], right = [], half = (i) => { const u = i / (n - 1), e = Math.min(u, 1 - u); return (t / 2) * k * (closed ? 1 : 0.8 + 0.2 * Math.sin(Math.min(1, e / 0.3) * 90 * rad)); };
+/** The outline of a rolled strand: full in the middle, narrower at both ends. t = thickness, k = share of it, dx/dy = shifted by, tip = how thick the very end is. */
+export function outline(p, t, k = 1, dx = 0, dy = 0, closed = false, tip = 0.8) {
+  const n = p.length, left = [], right = [], half = (i) => { const u = i / (n - 1), e = Math.min(u, 1 - u); return (t / 2) * k * (closed ? 1 : tip + (1 - tip) * Math.sin(Math.min(1, e / (tip < 0.5 ? 0.5 : 0.3)) * 90 * rad)); };
   for (let i = 0; i < n; i++) { const [tx, ty] = norm(p, i, closed), h = half(i), x = p[i][0] + dx, y = p[i][1] + dy; left.push([x + ty * h, y - tx * h]); right.push([x - ty * h, y + tx * h]); }
   const cap = (i, way) => { const [tx, ty] = norm(p, i), a = Math.atan2(ty, tx), h = half(i); return [-64, -32, 0, 32, 64].map((d) => { const b = a + (way < 0 ? Math.PI : 0) + d * rad; return [p[i][0] + dx + Math.cos(b) * h * 1.04, p[i][1] + dy + Math.sin(b) * h * 1.04]; }); };
   if (closed) return smooth(left.slice(1)) + smooth(right.slice(1).reverse());
@@ -77,12 +79,12 @@ function cuts(p, t) {
 }
 
 /** One strand of bread along points, as SVG. look: "crust" | "dough". */
-export function strand(p, look, t = 42, closed = false) {
+export function strand(p, look, t = 42, closed = false, { tip = 0.8, scored = look === "crust" } = {}) {
   if (long(p) < 1) return "";
   if (p.length === 2) return bun(p[0], look, t);
   const c = LOOK[look], path = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
-  let out = path(outline(p, t, 1, 0, 0, closed), c.edge) + path(outline(p, t, 0.87, -t * 0.03, -t * 0.045, closed), c.body) + path(outline(p, t, 0.36, -t * 0.13, -t * 0.17, closed), c.light);
-  if (look === "crust") { const [deep, open] = cuts(p, t); out += path(deep, c.deep) + path(open, c.cut); }
+  let out = path(outline(p, t, 1, 0, 0, closed, tip), c.edge) + path(outline(p, t, 0.87, -t * 0.03, -t * 0.045, closed, tip), c.body) + path(outline(p, t, 0.36, -t * 0.13, -t * 0.17, closed, tip), c.light);
+  if (scored) { const [deep, open] = cuts(p, t); out += path(deep, c.deep) + path(open, c.cut); }
   return out;
 }
 function bun([x, y], look, t) {
@@ -98,15 +100,15 @@ export function layout(text) {
   [...text].forEach((ch, i) => {
     if (ch === ":") { list.push({ key: `${i}a`, p: BUN(x + 22, 57), dot: true }, { key: `${i}b`, p: BUN(x + 22, 110), dot: true }); x += 46; return; }
     const s = STRANDS[ch];
-    list.push({ key: `${i}a`, p: move(s.a, x), closed: s.closed }, { key: `${i}b`, p: s.b ? move(s.b, x) : null });
+    list.push({ key: `${i}a`, p: move(s.a, x), closed: s.closed }, ...["b", "c"].filter((k) => s[k]).map((k) => ({ key: i + k, p: move(s[k], x), thin: ch === "€" })));
     x += s.w - 2;
   });
-  return { width: x + 4, list: list.filter((s) => s.p) };
+  return { width: x + 4, list };
 }
 export function render(list, look, t = 42) {
-  const size = (s) => (s.dot ? t * 0.9 : t);
-  const under = list.map((s) => (s.dot ? smooth(Array.from({ length: 10 }, (_, i) => [s.p[0][0] + t * 0.1 + Math.cos(i * 36 * rad) * t * 0.47, s.p[0][1] + t * 0.17 + Math.sin(i * 36 * rad) * t * 0.47])) : outline(s.p, t, 1, t * 0.1, t * 0.17, s.closed))).join("");
-  return `<path d="${under}" fill="${LOOK.cast}"/>` + list.map((s) => strand(s.p, look, size(s), s.closed)).join("");
+  const size = (s) => (s.dot ? t * 0.9 : s.thin ? t * 0.62 : t);
+  const under = list.map((s) => (s.dot ? smooth(Array.from({ length: 10 }, (_, i) => [s.p[0][0] + t * 0.1 + Math.cos(i * 36 * rad) * t * 0.47, s.p[0][1] + t * 0.17 + Math.sin(i * 36 * rad) * t * 0.47])) : outline(s.p, size(s), 1, t * 0.1, t * 0.17, s.closed))).join("");
+  return `<path d="${under}" fill="${LOOK.cast}"/>` + list.map((s) => strand(s.p, look, size(s), s.closed, s.thin ? { scored: false } : {})).join("");
 }
 export function timeSvg(text, look, attrs = "") {
   const { width, list } = layout(text);
