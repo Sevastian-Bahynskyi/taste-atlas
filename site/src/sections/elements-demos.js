@@ -238,7 +238,7 @@ DEMOS.hold = (root, { big }) => {
       <svg class="@hold-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
       <svg class="@hold-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>
     </button>
-    <p class="@hold-hint" aria-live="polite">Hold for one second. Let go early to cancel.</p></div>`);
+    <p class="@hold-hint" aria-live="polite">Let go early to cancel</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const btn = q("@hold-btn"), fill = q("@hold-fill"), labels = [...root.querySelectorAll(C("@hold-label"))], label = labels, spin = q("@hold-spin"), tick = q("@hold-tick"), hint = q("@hold-hint");
   const setLabel = (t) => labels.forEach((l) => (l.textContent = t));
@@ -265,7 +265,7 @@ DEMOS.hold = (root, { big }) => {
   function confirm() {
     state = "busy"; hint.textContent = "Shipping…";
     btn.classList.add("is-done");
-    const tl = gsap.timeline({ onComplete: () => { state = "idle"; btn.classList.remove("is-done"); hint.textContent = "Hold for one second. Let go early to cancel."; } });
+    const tl = gsap.timeline({ onComplete: () => { state = "idle"; btn.classList.remove("is-done"); hint.textContent = "Let go early to cancel"; } });
     tl.to(btn, { scale: 1, duration: 0.35, ease: "snap" }, 0)
       .to(label, { yPercent: -120, opacity: 0, duration: 0.2, ease: "out" }, 0)
       .fromTo(spin, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "out" }, 0.08)
@@ -294,7 +294,7 @@ DEMOS.hold = (root, { big }) => {
 /* ---------------- Buttons (extra): Slide to confirm ★ ---------------- */
 DEMOS.slide = (root) => {
   const gsap = kit();
-  root.innerHTML = X(`<div class="@slide"><div class="@slide-track" data-rb-nodrag><span class="@slide-fill"></span><span class="@slide-text">Slide to delete 3 drafts</span><button type="button" class="@slide-thumb" aria-label="Slide to confirm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div><p class="@slide-hint" aria-live="polite">Drag the thumb to the end.</p></div>`);
+  root.innerHTML = X(`<div class="@slide"><div class="@slide-track" data-rb-nodrag><span class="@slide-fill"></span><span class="@slide-text">Slide to delete 3 drafts</span><button type="button" class="@slide-thumb" aria-label="Slide to confirm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div><p class="@slide-hint" aria-live="polite">Drag it to the end</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const track = q("@slide-track"), thumb = q("@slide-thumb"), fill = q("@slide-fill"), text = q("@slide-text"), hint = q("@slide-hint");
   let x = 0, drag = null, done = false;
@@ -305,7 +305,7 @@ DEMOS.slide = (root) => {
   thumb.addEventListener("pointermove", (e) => { if (!drag) return; x = clamp(drag.s + (e.clientX - drag.x0) / drag.sc, 0, max()); paint(); });
   const up = () => {
     if (!drag) return; drag = null; gsap.to(thumb, { scale: 1, duration: 0.2 });
-    if (x > max() * 0.92) { done = true; toX(max(), 0.2, "out"); track.classList.add("is-done"); hint.textContent = "Deleted. Undo for 5 s."; setTimeout(() => { done = false; track.classList.remove("is-done"); toX(0, 0.6, "inOut"); hint.textContent = "Drag the thumb to the end."; }, 2200); }
+    if (x > max() * 0.92) { done = true; toX(max(), 0.2, "out"); track.classList.add("is-done"); hint.textContent = "Deleted. Undo for 5 s."; setTimeout(() => { done = false; track.classList.remove("is-done"); toX(0, 0.6, "inOut"); hint.textContent = "Drag it to the end"; }, 2200); }
     else { toX(0); hint.textContent = "Not far enough. It springs back."; }
   };
   thumb.addEventListener("pointerup", up); thumb.addEventListener("pointercancel", up);
@@ -492,7 +492,7 @@ DEMOS.list = (root, { atlas }) => {
 DEMOS.deck = (root, { atlas }) => {
   const gsap = kit();
   const cards = atlas.elements.slice(0, 6);
-  root.innerHTML = X(`<div class="@deck" data-rb-nodrag>${cards.map((e, i) => `<div class="@deck-card ${i % 2 ? "is-dark" : ""}"><span>${String(i + 1).padStart(2, "0")} / ${atlas.stats.elements}</span><b>${e.title.split(" ")[0].replace(",", "")}</b><em>${e.ways.length} ways</em></div>`).join("")}<p class="@deck-hint">Throw the top card.</p></div>`);
+  root.innerHTML = X(`<div class="@deck" data-rb-nodrag>${cards.map((e, i) => `<div class="@deck-card ${i % 2 ? "is-dark" : ""}"><span>${String(i + 1).padStart(2, "0")} / ${atlas.stats.elements}</span><b>${e.title.split(" ")[0].replace(",", "")}</b><em>${e.ways.length} ways</em></div>`).join("")}<p class="@deck-hint">Drag the top card away</p></div>`);
   const deck = root.querySelector(C("@deck")), els = [...root.querySelectorAll(C("@deck-card"))];
   let order = els.slice(), drag = null, touched = false, busy = false;
   const att = ctl();
@@ -597,7 +597,7 @@ DEMOS.footer = (root) => {
   root.innerHTML = X(`<div class="@ft"><div class="@ft-cta"><span>Next step</span><b>Let's build it.</b></div>
     <div class="@ft-word" aria-hidden="true">TASTE</div>
     <div class="@ft-glass"><div class="@ft-cols"><span><i>Index</i>Elements<br>Styles<br>Shaders</span><span><i>Atlas</i>GitHub<br>Install<br>MIT</span><span><i>Made</i>by people<br>who pick</span></div></div>
-    <p class="@ft-hint">Move up and down</p></div>`);
+    <p class="@ft-hint">Move over it</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const ft = q("@ft"), glass = q("@ft-glass"), cta = q("@ft-cta"), word = q("@ft-word");
   const st = { p: 0, t: 0 }; let hover = false;
@@ -634,7 +634,7 @@ DEMOS.bg = (root) => {
   ];
   root.innerHTML = X(`<div class="@bg"><div class="@bg-hole"></div><canvas class="@bg-cv" aria-hidden="true"></canvas>
     <div class="@bg-label"><span class="@bg-name">${list[0][1]}</span><span class="@bg-n">01 / 0${list.length}</span></div>
-    <div class="@bg-ticks" aria-hidden="true">${list.map(() => "<i></i>").join("")}</div><p class="@bg-hint">Slide across</p></div>`);
+    <div class="@bg-ticks" aria-hidden="true">${list.map(() => "<i></i>").join("")}</div><p class="@bg-hint">Move across</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const bg = q("@bg"), hole = q("@bg-hole"), cv = q("@bg-cv"), g = cv.getContext("2d"), name = q("@bg-name"), num = q("@bg-n"), ticks = [...root.querySelectorAll(C("@bg-ticks i"))];
   let t = null, cur = 0, live = false, hover = false, rect = null, t0 = 0;
@@ -717,7 +717,7 @@ DEMOS.type = (root) => {
 DEMOS.reveal = (root) => {
   const gsap = kit();
   const txt = "<b>The one<br>signature<br>moment.</b>";
-  root.innerHTML = X(`<div class="@rv" data-rb-nodrag><div class="@rv-base" aria-hidden="true">${txt}</div><div class="@rv-top" aria-hidden="true">${txt}<span>it should explain something, not just move</span></div><p class="@rv-hint">Point. Click.</p></div>`);
+  root.innerHTML = X(`<div class="@rv" data-rb-nodrag><div class="@rv-base" aria-hidden="true">${txt}</div><div class="@rv-top" aria-hidden="true">${txt}<span>it should explain something, not just move</span></div><p class="@rv-hint">Move, then click</p></div>`);
   const rv = root.querySelector(C("@rv")), top = root.querySelector(C("@rv-top"));
   const s = { x: 0, y: 0, tx: 0, ty: 0, r: 44, vx: 0 }; let hover = false, t0 = 0;
   const run = ctl();
@@ -856,7 +856,7 @@ DEMOS.numbers = (root, { atlas }) => {
 /* ---------------- States and 404: the digits fall and stack ---------------- */
 DEMOS.fall = (root) => {
   const gsap = kit();
-  root.innerHTML = X(`<div class="@fall" data-rb-nodrag><span class="@fall-404" aria-hidden="true">404</span><canvas class="@fall-c" aria-hidden="true"></canvas><p class="@fall-t">Page not found. <span>The digits fell.</span></p><p class="@fall-hint">Stir them</p></div>`);
+  root.innerHTML = X(`<div class="@fall" data-rb-nodrag><span class="@fall-404" aria-hidden="true">404</span><canvas class="@fall-c" aria-hidden="true"></canvas><p class="@fall-t">Page not found. <span>The digits fell.</span></p><p class="@fall-hint">Move through them</p></div>`);
   const box = root.querySelector(C("@fall")), cv = root.querySelector("canvas"), g = cv.getContext("2d");
   let W = 0, H = 0, R = 16, dpr = 1, bodies = [], ptr = null, t0 = 0, drain = false, lastSpawn = 0, ink = "#f1eee6", acc = "#c8ff2e";
   const run = ctl();
@@ -923,7 +923,7 @@ DEMOS.fall = (root) => {
 DEMOS.draw = (root) => {
   const gsap = kit();
   root.innerHTML = X(`<div class="@draw" data-rb-nodrag><svg class="@draw-svg" aria-hidden="true"><circle class="@draw-guide"/><path class="@draw-path"/></svg>
-    <p class="@draw-q">Draw an O to begin.</p><p class="@draw-a"><b>That's the whole gesture.</b><span>You'll draw it again to start every project.</span></p></div>`);
+    <p class="@draw-q">Drag an O to begin</p><p class="@draw-a"><b>That's the whole gesture.</b><span>You'll draw it again to start every project.</span></p></div>`);
   const q = (s) => root.querySelector(C(s));
   const box = q("@draw"), svg = q("@draw-svg"), guide = q("@draw-guide"), path = q("@draw-path"), prompt = q("@draw-q"), ans = q("@draw-a");
   let pts = [], drawing = false, touched = false, busy = false;
@@ -979,7 +979,7 @@ DEMOS.draw = (root) => {
 // of a resting card is exact).
 DEMOS.logo = (root) => {
   const gsap = kit();
-  root.innerHTML = X(`<div class="@logo" data-rb-nodrag><canvas class="@logo-cv" role="img" aria-label="Taste Atlas mark in liquid chrome"></canvas><p class="@logo-hint">Move to pour</p></div>`);
+  root.innerHTML = X(`<div class="@logo" data-rb-nodrag><canvas class="@logo-cv" role="img" aria-label="Taste Atlas mark in liquid chrome"></canvas><p class="@logo-hint">Move over it</p></div>`);
   const box = root.querySelector(C("@logo")), cv = root.querySelector("canvas"), g = cv.getContext("2d");
   const band = document.createElement("canvas"), mask = document.createElement("canvas");
   const s = { a: 0.35, ta: 0.35, k: 0, tk: 0 }; let tt = 0.8, W = 0, H = 0, k = 1; // tt: running time, kept across pauses

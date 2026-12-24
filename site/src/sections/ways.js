@@ -8,7 +8,7 @@
 // still moment) and torn down when it is two away. Nothing exists while the section is far from the screen.
 // Near a boundary the scroll settles softly onto a gallery. Reduced motion: no scrubbed motion, plain cuts.
 import "./ways.css";
-import { gsap, onFrame, reduced, lenis, view } from "../lib/motion.js";
+import { gsap, onFrame, reduced, lenis, view, opening } from "../lib/motion.js";
 import { FAMS, WAYS, mountWay } from "../lib/align/ways.js";
 import { LAYOUTS } from "../lib/align/presets.js";
 import { createAlignStage } from "../lib/align/engine.js";
@@ -28,12 +28,15 @@ export default {
   id: "ways",
   mount(el) {
     el.innerHTML = `
-      <header class="ways-head wrapx">
-        <h2 class="ways-h" aria-label="Every way to show work.">
-          <span class="ways-h-line" aria-hidden="true"><span class="ways-h-in">Every way</span></span>
-          <span class="ways-h-line ways-h-line--r" aria-hidden="true"><span class="ways-h-in"><em>to show</em> work.</span></span>
+      <header class="open wrapx">
+        <h2 class="open-h" aria-label="Every way to show work.">
+          <span class="open-l" aria-hidden="true"><span>Every way</span></span>
+          <span class="open-l open-r" aria-hidden="true"><span><em>to show</em> work.</span></span>
         </h2>
-        <p class="ways-lede">A grid is the default. These are the rest: rings, globes, walls, streams, steps and lenses, every gallery the atlas keeps. Keep scrolling: each one moves with you, then hands over to the next.</p>
+        <div class="open-foot">
+          <p class="open-lede">Ask an agent for a gallery and you get a grid. Here are ${N} other answers: rings, globes, walls, streams, steps and lenses.</p>
+          <p class="hint"><span><b>Scroll</b> to turn each one</span></p>
+        </div>
       </header>
       <div class="ways-track">
         <div class="ways-stage" role="region" aria-roledescription="gallery" aria-label="Galleries, one at a time">
@@ -50,7 +53,7 @@ export default {
     const numB = el.querySelector(".ways-num b"), nameEl = el.querySelector(".ways-name"), lineEl = el.querySelector(".ways-line");
     const famBtns = [...el.querySelectorAll(".ways-fam")];
 
-    if (!reduced) gsap.from(el.querySelectorAll(".ways-h-in"), { yPercent: 105, duration: 1, ease: "out", stagger: 0.08, scrollTrigger: { trigger: el.querySelector(".ways-h"), start: "top 82%", once: true } });
+    opening(el.querySelector(".open"));
 
     // ---- geometry: each gallery owns `seg` px of the track; the stage is pinned for N * seg
     let seg = 600, top0 = 0, vh = innerHeight;
@@ -79,10 +82,16 @@ export default {
 
     // ---- the shared engine for the AlignCanvas layouts
     let eng = null, engOn = false;
+    // No WebGL: the same pictures as a plain row that moves with the scroll, a step to the left for each gallery.
+    function plainRow() {
+      glHost.innerHTML = `<div class="ways-still"></div>`;
+      const row = glHost.firstElementChild;
+      for (let k = 0; k < PICS * 2; k++) { const c = document.createElement("canvas"); c.width = 480; c.height = 600; c.getContext("2d").drawImage(picture(k % PICS, 480, 600), 0, 0); row.append(c); }
+    }
     const engine = () => {
-      if (!eng) {
+      if (eng === null) { // false once it has failed: ask once, not every frame
         try { eng = createAlignStage(glHost, { picture, pics: PICS, ground: GROUND, haze: HAZE, reduced }); }
-        catch (err) { console.warn("ways:", err.message); eng = false; }
+        catch (err) { console.warn("ways:", err.message); eng = false; plainRow(); }
       }
       return eng || null;
     };
@@ -168,7 +177,7 @@ export default {
       if (!jumping && i !== cur) show(i, i > cur ? 1 : -1);
       const w = WAYS[cur];
       const dq = x - lastX; lastX = x;
-      if (w.kind === "align") { if (eng && !reduced) eng.drive(x * w.span); }
+      if (w.kind === "align") { if (eng && !reduced) eng.drive(x * w.span); else if (eng === false) glHost.firstElementChild.style.transform = `translateX(${(-x / N * 50).toFixed(2)}%)`; }
       else { const s = slots.get(cur); s?.inst?.drive(clamp(x - cur), cur === i ? dq : 0, dt / 1000); }
       if (engOn && eng) eng.frame(now, dt);
       for (const s of slots.values()) if (s.inst && !s.el.hidden) s.inst.frame(now, dt);
@@ -234,7 +243,7 @@ export default {
       if (!live) return; live = false;
       off?.(); off = null; anim?.kill(); anim = null;
       for (const k of [...slots.keys()]) drop(k);
-      eng?.destroy(); eng = null; engOn = false; cur = -1; engWant = engShown = -1;
+      if (eng) { eng.destroy(); eng = null; } engOn = false; cur = -1; engWant = engShown = -1;
     }
     new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? wake() : sleep(); }, { rootMargin: "40% 0px" }).observe(track);
     addEventListener("pagehide", sleep);

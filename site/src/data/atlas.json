@@ -7,7 +7,15 @@
   "families": 10,
   "refs": 39,
   "shaders": 84,
-  "effects": 111
+  "effects": 111,
+  "steps": 10,
+  "studied": 25,
+  "starters": 6,
+  "appParts": 20,
+  "screens": 50,
+  "drawings": 13,
+  "scenes": 6,
+  "builds": 0
  },
  "elements": [
   {

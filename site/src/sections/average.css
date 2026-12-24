@@ -1,11 +1,37 @@
-/* The average: a grey generic page under a Kinetic torch, a velocity statement, and the cut list. */
-#average { padding-top: var(--s10); overflow-x: clip; }
+/* The average: six pages that are one page, the blob that opens it, and the verdict. */
+#average { padding-top: var(--sec-top); overflow-x: clip; }
+.average-w { display: inline-block; }
 
-.average-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s8); align-items: end; padding-bottom: var(--s8); }
-.average-title { margin: 0; font-size: clamp(64px, 8.4vw, 150px); font-variation-settings: "wdth" 72, "wght" 860; }
-.average-lede { justify-self: end; max-width: 400px; padding-bottom: 10px; }
-.average-lede p { margin: 0; font: 400 15px/1.6 var(--mono); color: var(--b); }
-.average-lede .average-hint { margin-top: var(--s3); color: var(--dim); font-size: 13px; }
+/* ---------- six briefs, one page: a pinned stage; average.js moves the pages. The last one ends exactly on the
+   exhibit, which waits underneath (it starts one screen before the track ends). */
+.average-six { position: relative; z-index: 6; height: 330vh; pointer-events: none; }
+.average-six-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--k); }
+.average-page { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; transform-origin: 0 0; background: #ececee; }
+.average-page::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #8c8c92; opacity: var(--edge, 1); }
+.average-pages { filter: grayscale(1) contrast(.6) brightness(1.04); position: absolute; inset: 0; }
+.average-page .average-slop { filter: none; min-height: 100%; }
+.average-asks p { position: absolute; left: 0; top: 0; width: var(--ask-w); margin: 0; padding-bottom: 10px; font: 500 var(--fs-body)/1.25 var(--mono); color: var(--b); text-wrap: balance; }
+.average-asks b { display: inline-block; font-weight: 500; }
+.average-six-a, .average-six-b { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font: 900 var(--fs-h2)/1 var(--display); font-variation-settings: "wdth" 84, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; opacity: 0; }
+.average-six-a { bottom: calc(75% + 0px); }
+.average-six-b { top: calc(75% + 44px); color: var(--pop); }
+.average-on { position: relative; margin-top: -100vh; margin-top: -100svh; }
+.average-six.is-still { height: auto; }
+.average-six.is-still .average-six-stage { position: relative; }
+.average-six.is-still + .average-on { margin-top: var(--s9); }
+
+/* the bar: whose website it is, and whether anyone names a style. It rides the foot of the screen over the exhibit. */
+.average-bar {
+  position: sticky; bottom: 16px; z-index: 5; width: fit-content; max-width: calc(100% - 2 * var(--gutter)); margin: 20px auto 0; display: flex; align-items: center; gap: 4px; padding: 6px;
+  border-radius: 999px; background: color-mix(in srgb, var(--k) 92%, transparent); box-shadow: inset 0 0 0 1px var(--line), 0 18px 50px -18px rgb(0 0 0 / .6);
+}
+.average-bar-ask { flex: none; padding: 0 6px 0 16px; font: 400 14px/1 var(--mono); color: var(--b2); white-space: nowrap; }
+.average-briefs { position: relative; display: flex; gap: 2px; min-width: 0; margin-right: 10px; }
+.average-briefs button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--b); font: 500 14px/1 var(--mono); cursor: pointer; white-space: nowrap; transition: background-color var(--d-hover), color var(--d-hover), transform var(--d-press); }
+.average-briefs button:hover { background: var(--k3); }
+.average-briefs button:active { transform: scale(.96); }
+.average-briefs button[aria-pressed="true"] { background: var(--b); color: var(--k); }
+.average-bar .btn { min-height: 44px; padding: 0 18px; white-space: nowrap; }
 
 /* ---------- the exhibit: one generic page, and a blob with a galaxy in it.
    The blob and the galaxy are a stage tile; its pixels are copied each frame onto .average-gl, a viewport-sized canvas
@@ -20,8 +46,8 @@
 .average-named { position: absolute; inset: 0; z-index: 4; overflow: hidden; visibility: hidden; pointer-events: none; }
 .average-tag { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; will-change: transform; }
 .average-tag span {
-  display: block; transform: translate(-8px, -8px); white-space: nowrap; padding: 5px 9px; border-radius: 999px;
-  background: var(--k); color: var(--b); font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  display: block; transform: translate(-8px, -8px); white-space: nowrap; padding: 8px 12px; border-radius: 999px;
+  background: var(--k); color: var(--b); font: 500 var(--fs-label)/1 var(--mono);
   box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
 }
 /* No WebGL: holding shows the named page plainly, on black. */
@@ -35,14 +61,11 @@
 .average-notes { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .average-note { position: absolute; left: 0; top: 0; white-space: nowrap; }
 .average-note span {
-  display: block; padding: 0 2px 6px; font: 500 13px/1.2 var(--mono); letter-spacing: .02em; color: var(--k);
-  clip-path: inset(0 100% 0 0); transition: clip-path .4s cubic-bezier(.2, .8, .2, 1);
+  display: block; padding: 0 2px 6px; font: 500 14px/1.2 var(--mono); color: var(--k);
+  clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--e-out);
 }
 .average-note.is-in span { clip-path: inset(0 0 0 0); }
 
-.average-under { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding-top: var(--s5); }
-.average-under p { margin: 0; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.average-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s3); }
 /* The fall: the galaxy above the whole page (under the nav) while you fall through it; average.js shows it. */
 .average-dive { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 39; pointer-events: none; visibility: hidden; }
 
@@ -150,10 +173,10 @@
 .average-n-foot b { font: 900 19vw/.76 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.03em; }
 .average-n-foot span { max-width: 30ch; padding-bottom: 1.2vw; font: 400 17px/1.5 var(--mono); }
 
-/* ---------- T04: A MENU IS NOT TASTE */
-.average-say { padding: var(--s10) 0 var(--s9); overflow: hidden; }
+/* ---------- the verdict */
+.average-say { padding: var(--sec-top) 0 var(--sec-bottom); overflow: hidden; }
 .average-say-line {
-  --sk: 0deg; margin: 0; padding-inline: var(--gutter); white-space: nowrap; font: 900 21vw/.8 var(--display);
+  --sk: 0deg; margin: 0; padding-inline: var(--gutter); white-space: nowrap; font: 900 var(--fs-shout)/.8 var(--display);
   text-transform: uppercase; letter-spacing: -.01em; color: var(--b); transform: skewX(var(--sk)); will-change: transform;
 }
 .average-say-l1 { display: flex; justify-content: flex-end; }
@@ -161,13 +184,19 @@
 .average-say-ch { display: inline-block; letter-spacing: 0; font-variation-settings: "wdth" 50, "wght" 900; transform-origin: 50% 100%; }
 .average-say-sp { width: .14em; }
 .average-say-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); margin-top: var(--s8); }
-.average-say-body p { margin: 0; max-width: 36ch; font: 400 15px/1.6 var(--mono); color: var(--b2); }
+.average-say-body p { margin: 0; max-width: 36ch; font: 400 var(--fs-lede)/1.55 var(--mono); color: var(--b2); }
 .average-say-body p:first-child { color: var(--b); }
 
 
 @media (max-width: 1100px) {
-  .average-head { grid-template-columns: 1fr; row-gap: var(--s5); }
-  .average-lede { justify-self: start; }
+  .average-bar { flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); border-radius: 28px; }
+  .average-bar-ask { display: none; }
+  .average-briefs { flex: 1 0 100%; margin: 0; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
+  .average-briefs::-webkit-scrollbar { display: none; }
+  .average-bar .btn { flex: 1; justify-content: center; }
+  .average-asks span { display: none; }
+  .average-asks p { padding-bottom: 7px; }
+  .average-asks b::first-letter { text-transform: uppercase; }
   .average-say-body { grid-template-columns: 1fr; }
 }
 
@@ -181,7 +210,7 @@
   .average-s-logo { font-size: 16px; }
   .average-s-hero { padding: 120px 0 64px; }
   .average-s-pill { font-size: 13px; }
-  .average-s-h1 { margin-top: 22px; font-size: clamp(36px, 11.2vw, 80px); line-height: 1.06; }
+  .average-s-h1 { margin-top: 22px; font-size: 10.4vw; line-height: 1.06; white-space: nowrap; }
   .average-s-sub { margin-top: 60px; font-size: 17px; }
   .average-s-ctas { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 60px; }
   .average-s-cards { grid-template-columns: 1fr; gap: 14px; }
@@ -202,7 +231,9 @@
   .average-n-logo { font-size: 24px; }
   .average-n-links span:not(.average-n-out) { display: none; }
   .average-n-out { padding: 10px 16px; }
-  .average-n-h1 { margin-top: 40px; font-size: 17vw; }
+  .average-n-h1 { margin-top: 40px; font-size: 17vw; white-space: nowrap; }
+  .average-n-h1 span:nth-child(2) { font-size: .74em; line-height: 1.02; padding-left: 4%; }
+  .average-n-ctas { flex-wrap: wrap; }
   .average-n-row { grid-template-columns: 1fr; gap: var(--s5); margin-top: 32px; padding-bottom: 32px; }
   .average-n-sub { font-size: 16px; }
   .average-n-go, .average-n-see { min-height: 48px; padding: 0 20px; white-space: nowrap; }
@@ -218,9 +249,15 @@
   .average-n-foot b { font-size: 40vw; }
   .average-n-foot span { padding-bottom: 0; }
 
-  .average-under { flex-direction: column; align-items: flex-start; }
-  .average-btns { justify-content: flex-start; }
+  .average-six { height: 300vh; }
+  .average-six-a { bottom: 80%; } .average-six-b { top: calc(80% + 34px); }
 
   .average-note { white-space: normal; width: max-content; max-width: calc(100vw - 32px); }
-  .average-note span { font-size: 12px; }
+  .average-note span { font-size: var(--fs-label); }
+}
+/* a phone on its side: the bar is one line and leaves the page its height */
+@media (max-height: 560px) {
+  .average-bar { flex-wrap: nowrap; bottom: 8px; border-radius: 999px; padding: 4px; }
+  .average-briefs { flex: 1 1 auto; justify-content: flex-start; }
+  .average-bar .btn { flex: none; }
 }

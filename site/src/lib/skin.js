@@ -126,10 +126,9 @@ function settle() {
 
 /* Display lines sized for Anybody at wdth 60-100 can overflow in a wide face (Michroma, Rubik Mono).
    Shrink only what overflows, and give it back when the skin comes off. */
-const FIT_SEL = "#app h1, #app h2, #app [class*='-h-line'], #app .kick"; // *= so the right-hand '-h-line--r' lines count too
+const FIT_SEL = "#app h1, #app h2, #app [class*='-h-line'], #app .open-l, #app .kick"; // *= so the right-hand '-h-line--r' lines count too
 function fitGuard() {
   for (const el of document.querySelectorAll("[data-skin-fit]")) { el.style.fontSize = el.dataset.skinFit; delete el.dataset.skinFit; }
-  fitLogo();
   if (!current) return;
   const hits = [];
   for (const el of document.querySelectorAll(FIT_SEL)) {
@@ -138,33 +137,6 @@ function fitGuard() {
     if (cw > 40 && sw > cw * 1.015) hits.push([el, cw / sw, parseFloat(getComputedStyle(el).fontSize)]);
   }
   for (const [el, r, fs] of hits) { el.dataset.skinFit = el.style.fontSize || ""; el.style.fontSize = (fs * r * 0.97).toFixed(1) + "px"; }
-}
-
-/* A skin with "logo": "base" docks the wordmark in Anybody (skin.css draws it). The pill opens a slot as wide as the
-   wordmark in the skin's display face; pick the Anybody width axis that fills that slot. W/fs is fixed per face, so
-   this is measured once per change, not per resize. */
-function fitLogo() {
-  root.style.removeProperty("--logo-wdth");
-  if (!current || SKINS[current].logo !== "base") return;
-  const mark = document.querySelector(".hero-mark");
-  const fs = mark && parseFloat(mark.style.getPropertyValue("--fs")), W = mark && parseFloat(mark.style.width);
-  if (!fs || !W) return;
-  const m = document.createElement("span");
-  m.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font:400 100px/1 Anybody;font-kerning:none;letter-spacing:0";
-  m.textContent = "TASTE ATLAS";
-  document.body.append(m);
-  // inline !important: the skin neutralises font-variation-settings on body * with !important
-  const at = (w) => { m.style.setProperty("font-variation-settings", `"wdth" ${w}, "wght" 800`, "important"); return m.getBoundingClientRect().width; };
-  const target = (W / fs) * 100;
-  let lo = 50, hi = 150, wlo = at(lo), whi = at(hi), w = 60;
-  for (let i = 0; i < 3 && whi > wlo; i++) { // secant steps inside the bracket; the axis is near linear
-    w = Math.max(lo, Math.min(hi, lo + ((target - wlo) / (whi - wlo)) * (hi - lo)));
-    const ww = at(w);
-    if (Math.abs(ww - target) < 1) break;
-    if (ww < target) { lo = w; wlo = ww; } else { hi = w; whi = ww; }
-  }
-  m.remove();
-  root.style.setProperty("--logo-wdth", w.toFixed(1));
 }
 
 /** A skin changes line lengths above the fold; keep the thing under the reader's eye where it was. */
@@ -317,7 +289,7 @@ const toast = (() => {
 const pill = (() => {
   const el = document.createElement("div");
   el.className = "skin-pill"; el.hidden = true;
-  el.innerHTML = `<span class="skin-pill-sw" aria-hidden="true"><i></i><i></i><i></i></span><p class="skin-pill-t">You are wearing <b></b>.</p><button type="button" class="skin-pill-off" data-cursor="Off">Take it off <kbd>Esc</kbd></button>`;
+  el.innerHTML = `<span class="skin-pill-sw" aria-hidden="true"><i></i><i></i><i></i></span><p class="skin-pill-t">You are wearing <b></b>.</p><button type="button" class="skin-pill-off" aria-label="Take it off" data-cursor="Off"><span>Take it off</span><span>Off</span> <kbd>Esc</kbd></button>`;
   const name = el.querySelector("b"), off = el.querySelector(".skin-pill-off");
   off.addEventListener("click", () => takeOff({ to: off }));
   let shown = false;

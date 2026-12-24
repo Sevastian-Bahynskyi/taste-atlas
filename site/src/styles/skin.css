@@ -44,62 +44,48 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 .skin-pill-t b { font-weight: 700; }
 .skin-pill-off {
   flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 14px; border: 0; border-radius: 999px;
-  background: var(--k); color: var(--b); font: 600 12px var(--mono); cursor: pointer; transition: transform .15s cubic-bezier(.2,.8,.2,1);
+  background: var(--k); color: var(--b); font: 600 13px var(--mono); cursor: pointer; transition: transform .15s var(--e-out);
+}
+/* a phone: no room for a sentence beside the nav pill. The pill gives up its section number, this keeps its colours and "Off". */
+.skin-pill-off span + span { display: none; }
+@media (max-width: 1023px) { .skin-pill-t { display: none; } .skin-pill { max-width: none; } }
+@media (max-width: 600px) {
+  html.skin-on .chrome-logo { font-size: 18px; line-height: 1.25; }
+  .skin-pill { padding: 5px; gap: 0; max-width: none; right: 16px; }
+  .skin-pill-t, .skin-pill-sw, .skin-pill-off kbd, .skin-pill-off span:first-child { display: none; }
+  .skin-pill-off { min-height: 38px; padding: 0 14px; }
+  .skin-pill-off span + span { display: inline; }
+  html.skin-on .chrome-nav.has-where .chrome-where { display: none; }
 }
 .skin-pill-off:active { transform: scale(.97); }
-.skin-pill-off kbd { font: 500 10px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
+.skin-pill-off kbd { font: 500 12px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
 .skin-pill-off:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
 
 /* ---------- the toast: one mono line, top centre */
 .skin-toast {
   position: fixed; top: 22px; left: 50%; z-index: 61; margin: 0; padding: 10px 16px; border-radius: 999px; pointer-events: none;
-  background: var(--k); color: var(--b); border: 1px solid var(--line); font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
-  opacity: 0; transform: translate(-50%, -8px); transition: opacity .25s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1);
+  background: var(--k); color: var(--b); border: 1px solid var(--line); font: 500 var(--fs-label)/1 var(--mono);
+  opacity: 0; transform: translate(-50%, -8px); transition: opacity .25s var(--e-out), transform .35s var(--e-out);
 }
 .skin-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .skin-toast { transition: none; } }
 
-/* ---------- numerals: the census odometers and the ribbon counter.
-   Each digit cell was sized for Anybody's narrow figures (.6em) and clipped wider ones ('0' read as 'C', '3' lost
-   its bowl). Under a skin the cell takes the face's own widest figure; a face whose figures are not fit for numbers
-   (drips, swashes) names a plainer --numerals face. */
-html.skin-on .hero-dig { width: auto; }
-html.skin-on :is(.hero-odo, .elements-count-n) {
+/* ---------- numerals: a face whose figures are not fit for numbers (drips, swashes) names a plainer --numerals face. */
+html.skin-on :is(.hero-row b, .elements-count-n) {
   font-family: var(--numerals, var(--display)); font-weight: var(--numerals-wght, 400); font-variant-numeric: tabular-nums lining-nums;
   text-shadow: none;
 }
 
-/* ---------- the docked logo: a skin with "logo": "base" (a swash face that will not read at 24px) docks the
-   wordmark into the nav in the site's own face; skin.js fits its width (--logo-wdth) to the slot the pill opens. */
-html.skin-logo-base .hero-mark::after {
-  content: "TASTE ATLAS"; position: absolute; left: 0; right: 0; top: calc(var(--fs, 200px) * .055);
-  font: 400 var(--fs, 200px)/.8 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" var(--logo-wdth, 60), "wght" 800;
-  white-space: pre; font-kerning: none; letter-spacing: 0; text-align: center; color: var(--b); text-shadow: none;
-  opacity: 0; transition: opacity .2s cubic-bezier(.2,.8,.2,1);
-}
-html.skin-logo-base .hero-mark-row { transition: opacity .2s cubic-bezier(.2,.8,.2,1); }
-html.skin-logo-base .hero-mark.is-docked::after { opacity: 1; }
-html.skin-logo-base .hero-mark.is-docked .hero-mark-row { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { html.skin-logo-base .hero-mark::after, html.skin-logo-base .hero-mark-row { transition: none; } }
+/* ---------- the name in the nav pill: in the skin's own face, or, for a skin with "logo": "base" (a swash or drip face
+   that will not read this small), in the site's. */
+html.skin-on .chrome-logo { font-weight: var(--display-wght, 700); font-size: 22px; line-height: 1; text-transform: none; }
+html.skin-logo-base body .chrome-nav .chrome-logo { font: 800 26px/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
 
 /* ---------- Blotch: the drips hang below the letters; the display lines' reveal mask gives them room to end */
-html.skin-is-blotch #app [class*='-h-line'] { padding-bottom: .34em; margin-bottom: -.31em; }
+html.skin-is-blotch #app :is([class*='-h-line'], .open-l) { padding-bottom: .34em; margin-bottom: -.31em; }
 
-/* ---------- Skeuomorphism: real materials on the hero. The wordmark is enamel-filled letters struck into the
-   brushed plate (a gloss horizon, a lit lower lip, a shade on the upper edge); buttons are a stitched leather tab
-   and a raised aluminium key that both press in. */
-html.skin-is-skeuomorphism :is(.hero-g, .hero-measure) { font-weight: 700; }
-html.skin-is-skeuomorphism .hero-g {
-  --ink: var(--b);
-  color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--ink) 62%, #fff) 0%, var(--ink) 46%, color-mix(in srgb, var(--ink) 70%, #000) 54%, color-mix(in srgb, var(--ink) 88%, #fff) 100%);
-  text-shadow: none;
-}
-/* the edges as filters on the row: a text-shadow would paint over the clipped fill */
-html.skin-is-skeuomorphism .hero-mark-row {
-  filter: drop-shadow(0 calc(var(--fs, 200px) * -.006) 0 rgb(0 0 0 / .4)) drop-shadow(0 calc(var(--fs, 200px) * .012) 0 rgb(255 255 255 / .92));
-}
-html.skin-is-skeuomorphism .hero-l.is-hot .hero-g { --ink: var(--pop); }
+/* ---------- Skeuomorphism: real materials on the controls. Buttons are a stitched leather tab and a raised
+   aluminium key that both press in. */
 html.skin-is-skeuomorphism .btn {
   border: 1px solid #9a9ca1;
   background: linear-gradient(180deg, #fbfbfc 0%, #e3e4e6 48%, #d3d5d8 52%, #c8cace 100%);
@@ -118,5 +104,5 @@ html.skin-is-skeuomorphism .btn:active { box-shadow: inset 0 2px 4px rgb(0 0 0 /
 html.skin-is-skeuomorphism .btn:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
 
 /* a wider face needs the whole line: ledes that sit beside a display line drop below it */
-html.skin-on :is(.elements-lede, .styles-lede) { position: static; margin-top: var(--s5); }
+html.skin-on :is(.styles-lede) { position: static; margin-top: var(--s5); }
 html.skin-on .styles-tape { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 25%, transparent); }

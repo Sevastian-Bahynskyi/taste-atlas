@@ -1,7 +1,7 @@
 // Elements: the 20 elements wrapped on a barrel (src/lib/barrel.js). The card that comes to rest in front turns into the
 // real thing and runs one of its ways live. Press it: it grows into its full sheet (X01 shared-element morph); Esc, Back
 // or the browser back reverses it.
-import { gsap, ScrollTrigger, lenis, reduced } from "../lib/motion.js";
+import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
 import { createBarrel } from "../lib/barrel.js";
 import { createDemo } from "./elements-demos.js";
 import { paintDom } from "../lib/barrel-raster.js";
@@ -45,15 +45,28 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
 function tones([bg, ink, acc], err) {
   return {
     "--k2": bg, "--k": mixHex(bg, ink, 0.07), "--k3": mixHex(bg, ink, 0.15),
-    "--b": ink, "--b2": mixHex(ink, bg, 0.2), "--dim": mixHex(ink, bg, 0.34), "--line": mixHex(bg, ink, 0.24),
+    "--b": ink, "--b2": mixHex(ink, bg, 0.12), "--dim": mixHex(ink, bg, 0.22), "--line": mixHex(bg, ink, 0.24),
     "--pop": acc, "--on-pop": contrast(acc, ink) >= contrast(acc, bg) ? ink : bg, ...(err ? { "--err": err } : {}),
   };
 }
 const toneStyle = (t) => Object.entries(t).map(([k, v]) => `${k}:${v}`).join(";");
+/* The atlas notes where each way was seen, in its own shorthand: demo ids, recipe files, reel timecodes, who said what
+   about it. A visitor gets the sentence or the credit, never the shorthand. */
+function credit(seen, element) {
+  const parts = String(seen ?? "").split(" · ").map((x) => x.replace(/^candidate:\s*/, "like ")).filter((x) => !/^(demos?|recipe)\s|presets?:/.test(x)).map((x) => x
+    .replace(/\s*\([^()]*(★|reference|"|“)[^()]*\)/g, "")      // (reference, ★ loved …)
+    .replace(/\s*\([^()]*\d:\d\d[^()]*\)/g, "")               // (0:15), (Kopp nav 0:24)
+    .replace(/^Dzianis effects [\d:]+ \(([^)]+)\)/, "$1")
+    .replace(/^[\d:–]+$/, "").trim()).filter(Boolean);
+  if (!parts.length) return "";
+  const t = parts.join(", ");
+  if (/^[a-z0-9-]+\.[a-z]+\//.test(t)) return "Live at " + t;
+  return element === "lists-sections" || (element === "cards-galleries" && !/^like /.test(t)) ? "As on " + t : t.replace(/^like /, "As on ");
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // phones get one card across with a sliver of each neighbour; desktops a quarter of the width
-const cardWidth = (W) => Math.round(W < 640 ? Math.min(360, W * 0.78) : Math.min(420, Math.max(320, W * 0.25)));
-const cardHeight = (W, H) => Math.round(W < 640 ? Math.min(560, Math.max(460, H * 0.66)) : Math.min(600, Math.max(500, H * 0.64)));
+const cardWidth = (W) => Math.round(W < 640 ? Math.min(360, W * 0.78) : Math.min(480, Math.max(340, W * 0.27)));
+const cardHeight = (W, H) => Math.round(W < 640 ? Math.min(560, Math.max(460, H * 0.66)) : Math.min(680, Math.max(500, H * 0.66)));
 const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 export default {
@@ -65,19 +78,21 @@ export default {
     const N = els.length;
 
     sec.innerHTML = `
-      <header class="elements-head wrapx">
-        <h2 class="elements-h" aria-label="${stats.elements} elements. ${stats.ways} ways.">
-          <span class="elements-h-line" aria-hidden="true"><span class="elements-h-in"><em>${stats.elements}</em> elements.</span></span>
-          <span class="elements-h-line elements-h-line--r" aria-hidden="true"><span class="elements-h-in"><em>${stats.ways}</em> ways.</span></span>
+      <header class="open wrapx elements-head">
+        <h2 class="open-h elements-h" aria-label="${stats.elements} elements. ${stats.ways} ways.">
+          <span class="open-l" aria-hidden="true"><span><em>${stats.elements}</em> elements.</span></span>
+          <span class="open-l open-r" aria-hidden="true"><span><em>${stats.ways}</em> ways.</span></span>
         </h2>
-        <p class="elements-lede">Every part of an interface, with every way the atlas knows to build it. ${stats.stars} of them starred. Each card below runs one of them, live. Drag it. Flick it. Press the one in the middle.</p>
+        <div class="open-foot">
+          <p class="open-lede">Every part of an interface, with every way the atlas knows to build it, ${stats.stars} of them starred. The card in front runs one of them. It is the real thing, so use it.</p>
+          <p class="hint"><span><b>Drag</b> to spin</span><span class="hint-fine"><b>Click</b> to open</span><span class="hint-touch"><b>Tap</b> to open</span></p>
+        </div>
       </header>
       <div class="elements-bar wrapx">
         <p class="elements-count" aria-live="polite"><b class="elements-count-n">01</b><span>/ ${pad2(N)}</span><span class="elements-count-t"></span></p>
-        <p class="elements-keys" aria-hidden="true">Drag · Rest near an edge · ← → · Enter opens</p>
       </div>
       <div class="elements-barrel" style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
-      <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" title="${esc(e.cfg.short)}"><i></i></button>`).join("")}</div>`;
+      <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" title="${esc(e.cfg.short)}" style="--c:${e.cfg.pal[0]}"><i></i></button>`).join("")}</div>`;
 
     const $ = (s) => sec.querySelector(s);
     const countN = $(".elements-count-n"), countT = $(".elements-count-t"), ticks = [...sec.querySelectorAll(".elements-tick")];
@@ -155,6 +170,15 @@ export default {
     const ribbon = barrel; // the sheet code below speaks to it by this name
     cards[0].classList.add("is-on"); countT.textContent = els[0].title; ticks[0].classList.add("is-on");
     ticks.forEach((t, i) => t.addEventListener("click", () => ribbon.focus(i)));
+    // dragging along the rail runs the barrel past, one card per chip
+    const rail = $(".elements-rail");
+    let scrub = -1;
+    rail.addEventListener("pointermove", (e) => {
+      if (!(e.buttons & 1)) return;
+      const i = ticks.findIndex((t) => { const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; });
+      if (i >= 0 && i !== scrub) { scrub = i; ribbon.focus(i); }
+    });
+    addEventListener("pointerup", () => { scrub = -1; });
 
     new IntersectionObserver(([en]) => {
       inView = en.isIntersecting;
@@ -170,7 +194,7 @@ export default {
       titles.forEach((t) => {
         probe.textContent = t.textContent;
         const w = probe.getBoundingClientRect().width || 1;
-        t.style.fontSize = Math.min(118, Math.floor((avail / w) * 100)) + "px";
+        t.style.fontSize = Math.min(136, Math.floor((avail / w) * 100)) + "px";
       });
       probe.remove();
     };
@@ -185,18 +209,11 @@ export default {
     addEventListener("atlas:skin", () => setTimeout(() => (document.fonts?.ready ?? Promise.resolve()).then(refit), 900));
     let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(refit, 150); });
 
-    // ---------- heading entrance ----------
-    const ins = sec.querySelectorAll(".elements-h-in");
+    // ---------- heading entrance: the lines rise like every opening, and these also widen ----------
+    opening($(".open"));
     if (!reduced) {
-      gsap.set(ins, { yPercent: 108 });
       gsap.set(sec, { "--hw": 50 });
-      ScrollTrigger.create({
-        trigger: sec, start: "top 78%", once: true,
-        onEnter: () => {
-          gsap.to(ins, { yPercent: 0, duration: 1.1, ease: "out", stagger: 0.12 });
-          gsap.to(sec, { "--hw": 100, duration: 1.6, ease: "out", delay: 0.1 });
-        },
-      });
+      ScrollTrigger.create({ trigger: sec, start: "top 78%", once: true, onEnter: () => gsap.to(sec, { "--hw": 100, duration: 1.6, ease: "out", delay: 0.1 }) });
     }
 
     // ================= X01: card → sheet =================
@@ -243,8 +260,8 @@ export default {
       const liveNames = (LIVE[e.id] || []).map((x) => x.toLowerCase());
       sWays.innerHTML = e.ways.map((w, k) => {
         const live = liveNames.some((x) => w.name.toLowerCase().startsWith(x));
-        const seen = /^\d+:\d+/.test(w.seen || "") ? `in the reel at ${w.seen}` : w.seen;
-        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running above</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
+        const seen = credit(w.seen, e.id);
+        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running here</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
       }).join("");
       sFrame.innerHTML = ""; sFrame.className = "elements-sheet-frame elements-stage"; sFrame.style.cssText = toneStyle(e.tones);
       sExtras.innerHTML = c.extras.length ? `<p class="elements-sheet-h">Also running</p>` : "";
