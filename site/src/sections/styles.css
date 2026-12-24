@@ -1,5 +1,5 @@
 /* Styles section: kinetic heading, family chips, 71 generated posters on an endless wall, the focused style's sheet. */
-#styles { padding-block: var(--s10) var(--s9); overflow-x: clip; --v: 0; --vs: 0; --hw: 100; }
+#styles { padding-block: var(--sec-top) var(--sec-bottom); overflow-x: clip; --v: 0; --vs: 0; --hw: 100; }
 
 /* ---------- heading: the last word is set in the focused style's own face ---------- */
 .styles-h-word { display: inline-block; text-transform: none; letter-spacing: -0.01em; transition: font-size var(--d-ui) var(--e-out); }
@@ -382,6 +382,8 @@
 /* phone: the heading scales to the width (and may break rather than clip), the sheet is one column, and the wall's
    caption sits on its own solid band at the foot of the wall instead of printing over the posters */
 @media (max-width: 700px) {
+  .styles-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .styles-chip { flex: none; }
+  .styles-hud-keys span:first-child { display: none; }
   .styles-panel { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .styles-hud { left: 0; right: 0; bottom: 0; flex-wrap: wrap; align-items: baseline; row-gap: 6px; column-gap: var(--s3); padding: 12px var(--gutter) 14px; background: var(--k); border-top: 1px solid var(--line); }
   .styles-hud-n { white-space: nowrap; }

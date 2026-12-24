@@ -50,7 +50,7 @@ export function mountFitting(host, { onWear }) {
       if (s === cur) return; cur = s;
       const old = A.firstElementChild;
       A.insertAdjacentHTML("beforeend", page(s)); const next = A.lastElementChild;
-      name($(".fit-name-a"), s, "In the middle of the wall");
+      name($(".fit-name-a"), s, "From the wall");
       hold.textContent = held === s ? "Let go" : "Hold this one";
       if (!old) return;
       if (reduced) { old.remove(); return; }

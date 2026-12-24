@@ -203,6 +203,7 @@ export default {
 
     // ---------------------------------------------------------------- ribbon, filters, panel
     let lazyT = 0;
+    let held = false; // while the page reflows into a new skin the wall slides under us: keep what is being shown
     let list = styles.slice(), ribbon = null, active = "", focusedIdx = 0, inView = false;
     const panel = {
       i: $(".styles-p-i"), of: $(".styles-p-of"), name: $(".styles-p-name"), fam: $(".styles-p-fam"), note: $(".styles-p-note"),
@@ -259,7 +260,7 @@ export default {
         },
         onFocus(k) {
           const s = list[k];
-          if (!s) return;
+          if (!s || held) return;
           focusedIdx = s.idx;
           douse();
           panel.i.textContent = pad2(k + 1);
@@ -271,7 +272,7 @@ export default {
         },
         onSettle(k, cardEl) {
           const s = list[k];
-          if (!s) return;
+          if (!s || held) return;
           clearTimeout(lazyT); showPanel(s, k); loadBatch(onScreen());
           typeWords(s);
           setHeadWord(s);
@@ -366,10 +367,11 @@ export default {
     }
     addEventListener("atlas:skin", () => {
       // the page reflows in the new type: hold the wall on the poster it shows until ScrollTrigger has caught up
-      const keep = ribbon.index;
+      const keep = list.findIndex((s) => s.idx === focusedIdx);
+      held = true;
       ribbon.lockScroll(true);
       let t = 0;
-      const done = () => { clearTimeout(t); ScrollTrigger.removeEventListener("refresh", done); requestAnimationFrame(() => { ribbon.lockScroll(false); if (keep >= 0) ribbon.focus(keep, false); }); };
+      const done = () => { clearTimeout(t); ScrollTrigger.removeEventListener("refresh", done); requestAnimationFrame(() => { ribbon.lockScroll(false); held = false; if (keep >= 0) ribbon.focus(keep, false); }); };
       ScrollTrigger.addEventListener("refresh", done);
       t = setTimeout(done, 3000);
       syncWear();
