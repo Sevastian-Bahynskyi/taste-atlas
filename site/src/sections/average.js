@@ -117,7 +117,7 @@ export default {
           <div class="average-pages" role="img" aria-label="Six landing pages for six different businesses. All six are the same page; only one noun changes.">
             ${BRIEFS.map((b) => `<div class="average-page" aria-hidden="true"><div class="average-slop">${slopPage(b)}</div></div>`).join("")}
           </div>
-          <div class="average-asks" aria-hidden="true">${BRIEFS.map((b) => `<p><span>“A website for a </span>${b.id}<span>.”</span></p>`).join("")}</div>
+          <div class="average-asks" aria-hidden="true">${BRIEFS.map((b) => `<p><span>“A website for a </span><b>${b.id}</b><span>.”</span></p>`).join("")}</div>
           <p class="average-six-b" aria-hidden="true">One page.</p>
         </div>
       </div>
@@ -172,7 +172,8 @@ function six(el, wake) {
   let W = 1, H = 1, cells = [], mid = {}, part = 1, lastP = -1; // part: how much of each page's height the grid shows
 
   function measure() {
-    W = stage.clientWidth; H = reduced ? Math.min(innerHeight, W * 0.75) : stage.clientHeight;
+    W = stage.clientWidth; H = reduced ? innerHeight : stage.clientHeight;
+    if (reduced) pages.forEach((el) => { el.style.height = H + "px"; }); // no pinned screen to be as tall as
     const cols = W < 760 ? 2 : 3, rowsN = N / cols, gut = parseFloat(getComputedStyle(el.querySelector(".open")).paddingLeft);
     const top = reduced ? 0 : 84, gap = W < 760 ? 14 : 28, cap = W < 760 ? 30 : 38;
     part = W < 760 ? 0.6 : 1;
@@ -317,7 +318,7 @@ function torch(el) {
   const vel = { x: 0, y: 0 };
   const open = { v: 0, dv: 0 };
   let held = false, pinned = false, wob = 0, U = null, box = null, tagA = -1;
-  let awake = false, born = 0; // the blob opens once the six pages have become this one
+  let tagW = 0, awake = false, born = 0; // the blob opens once the six pages have become this one
 
   const outDpr = () => Math.min(2, devicePixelRatio || 1);
   let typeCv = null, typeDpr = 1;
@@ -337,6 +338,7 @@ function torch(el) {
       for (const d of drops) { d.x = head.x; d.y = head.y; }
       seeded = true;
     }
+    tagW = tag.offsetWidth;
     placeNotes(r);
     buildType();
   }
@@ -597,7 +599,7 @@ function torch(el) {
     }
     // the style's name rides the blob's lower right edge and fades as it opens
     const ta = Math.max(0, 1 - e01 * 3) * born;
-    tag.style.transform = `translate3d(${(head.x + baseR * 0.7).toFixed(1)}px, ${(head.y + baseR * 0.72).toFixed(1)}px, 0)`;
+    tag.style.transform = `translate3d(${Math.min(geo.w - tagW - 4, head.x + baseR * 0.7).toFixed(1)}px, ${(head.y + baseR * 0.72).toFixed(1)}px, 0)`;
     if (Math.abs(ta - tagA) > 0.004) { tagA = ta; tag.style.opacity = ta.toFixed(3); }
   });
 

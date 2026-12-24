@@ -155,3 +155,4 @@
   .chrome-col-el { grid-row: auto; }
   .chrome-col-el ol { columns: 1; }
 }
+@media (max-width: 359px) { .chrome-nav.has-where .chrome-where { display: none; } }

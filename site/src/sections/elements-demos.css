@@ -13,7 +13,7 @@
 /* nav */
 .elements-nav-page { padding: 7cqh 7cqw; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
 .elements-nav-page span { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
-.elements-nav-page b { font: 900 15cqh/0.86 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; color: var(--b); opacity: .2; }
+.elements-nav-page b { font: 900 min(14.5cqw, 14cqh)/0.86 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; color: var(--b); opacity: .2; }
 .elements-nav-panel { inset: 8px; visibility: hidden; background: var(--b); color: var(--k); border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; padding: 64px 7cqw 7cqw; clip-path: inset(0 round 12px); }
 .elements-nav-links { display: flex; flex-direction: column; gap: 1cqh; }
 .elements-nav-links span { display: flex; align-items: baseline; gap: 10px; font: 800 9.5cqh/1 var(--display); font-variation-settings: "wdth" 110; text-transform: uppercase; }

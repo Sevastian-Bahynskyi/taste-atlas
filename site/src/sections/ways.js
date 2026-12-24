@@ -82,10 +82,16 @@ export default {
 
     // ---- the shared engine for the AlignCanvas layouts
     let eng = null, engOn = false;
+    // No WebGL: the same pictures as a plain row that moves with the scroll, a step to the left for each gallery.
+    function plainRow() {
+      glHost.innerHTML = `<div class="ways-still"></div>`;
+      const row = glHost.firstElementChild;
+      for (let k = 0; k < PICS * 2; k++) { const c = document.createElement("canvas"); c.width = 480; c.height = 600; c.getContext("2d").drawImage(picture(k % PICS, 480, 600), 0, 0); row.append(c); }
+    }
     const engine = () => {
       if (!eng) {
         try { eng = createAlignStage(glHost, { picture, pics: PICS, ground: GROUND, haze: HAZE, reduced }); }
-        catch (err) { console.warn("ways:", err.message); eng = false; }
+        catch (err) { console.warn("ways:", err.message); eng = false; plainRow(); }
       }
       return eng || null;
     };
@@ -171,7 +177,7 @@ export default {
       if (!jumping && i !== cur) show(i, i > cur ? 1 : -1);
       const w = WAYS[cur];
       const dq = x - lastX; lastX = x;
-      if (w.kind === "align") { if (eng && !reduced) eng.drive(x * w.span); }
+      if (w.kind === "align") { if (eng && !reduced) eng.drive(x * w.span); else if (eng === false) glHost.firstElementChild.style.transform = `translateX(${(-x / N * 50).toFixed(2)}%)`; }
       else { const s = slots.get(cur); s?.inst?.drive(clamp(x - cur), cur === i ? dq : 0, dt / 1000); }
       if (engOn && eng) eng.frame(now, dt);
       for (const s of slots.values()) if (s.inst && !s.el.hidden) s.inst.frame(now, dt);
@@ -237,7 +243,7 @@ export default {
       if (!live) return; live = false;
       off?.(); off = null; anim?.kill(); anim = null;
       for (const k of [...slots.keys()]) drop(k);
-      eng?.destroy(); eng = null; engOn = false; cur = -1; engWant = engShown = -1;
+      if (eng) { eng.destroy(); eng = null; } engOn = false; cur = -1; engWant = engShown = -1;
     }
     new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? wake() : sleep(); }, { rootMargin: "40% 0px" }).observe(track);
     addEventListener("pagehide", sleep);

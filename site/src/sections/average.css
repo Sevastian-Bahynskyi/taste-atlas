@@ -11,6 +11,7 @@
 .average-pages { filter: grayscale(1) contrast(.6) brightness(1.04); position: absolute; inset: 0; }
 .average-page .average-slop { filter: none; min-height: 100%; }
 .average-asks p { position: absolute; left: 0; top: 0; width: var(--ask-w); margin: 0; padding-bottom: 10px; font: 500 var(--fs-body)/1.25 var(--mono); color: var(--b); text-wrap: balance; }
+.average-asks b { display: inline-block; font-weight: 500; }
 .average-six-a, .average-six-b { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font: 900 var(--fs-h2)/1 var(--display); font-variation-settings: "wdth" 84, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; opacity: 0; }
 .average-six-a { bottom: calc(75% + 0px); }
 .average-six-b { top: calc(75% + 44px); color: var(--pop); }
@@ -188,6 +189,14 @@
 
 
 @media (max-width: 1100px) {
+  .average-bar { flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); border-radius: 28px; }
+  .average-bar-ask { display: none; }
+  .average-briefs { flex: 1 0 100%; margin: 0; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
+  .average-briefs::-webkit-scrollbar { display: none; }
+  .average-bar .btn { flex: 1; justify-content: center; }
+  .average-asks span { display: none; }
+  .average-asks p { padding-bottom: 7px; }
+  .average-asks b::first-letter { text-transform: uppercase; }
   .average-say-body { grid-template-columns: 1fr; }
 }
 
@@ -222,7 +231,9 @@
   .average-n-logo { font-size: 24px; }
   .average-n-links span:not(.average-n-out) { display: none; }
   .average-n-out { padding: 10px 16px; }
-  .average-n-h1 { margin-top: 40px; font-size: 17vw; }
+  .average-n-h1 { margin-top: 40px; font-size: 17vw; white-space: nowrap; }
+  .average-n-h1 span:nth-child(2) { font-size: .74em; line-height: 1.02; padding-left: 4%; }
+  .average-n-ctas { flex-wrap: wrap; }
   .average-n-row { grid-template-columns: 1fr; gap: var(--s5); margin-top: 32px; padding-bottom: 32px; }
   .average-n-sub { font-size: 16px; }
   .average-n-go, .average-n-see { min-height: 48px; padding: 0 20px; white-space: nowrap; }
@@ -238,16 +249,15 @@
   .average-n-foot b { font-size: 40vw; }
   .average-n-foot span { padding-bottom: 0; }
 
-  .average-bar { flex-wrap: wrap; justify-content: center; width: auto; max-width: none; margin-inline: 12px; border-radius: 24px; }
-  .average-bar-ask { display: none; }
-  .average-briefs { flex: 1 0 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
-  .average-briefs::-webkit-scrollbar { display: none; }
-  .average-bar .btn { flex: 1; justify-content: center; }
-  .average-asks span { display: none; }
-  .average-asks p { text-transform: capitalize; padding-bottom: 7px; }
   .average-six { height: 300vh; }
   .average-six-a { bottom: 80%; } .average-six-b { top: calc(80% + 34px); }
 
   .average-note { white-space: normal; width: max-content; max-width: calc(100vw - 32px); }
   .average-note span { font-size: var(--fs-label); }
+}
+/* a phone on its side: the bar is one line and leaves the page its height */
+@media (max-height: 560px) {
+  .average-bar { flex-wrap: nowrap; bottom: 8px; border-radius: 999px; padding: 4px; }
+  .average-briefs { flex: 1 1 auto; justify-content: flex-start; }
+  .average-bar .btn { flex: none; }
 }
