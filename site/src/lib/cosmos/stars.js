@@ -35,7 +35,7 @@ export function starData({ sky = 14000, field = 26000, knots, entries }) {
 }
 
 /* How far round the hole a ray sweeps on its way to infinity, for a camera at rc looking delta away from straight out.
-   The same steps as bend() in cosmos-scene.frag. Infinity once it falls in. */
+   The same steps as bend() in cosmos.frag. Infinity once it falls in. */
 function sweep(rc, delta) {
   const cd = Math.cos(delta), sd = Math.max(1e-6, Math.sin(delta)), k = Math.sqrt(1 - 1 / rc), b = (rc * sd) / k;
   if (b > 13 && rc > 13) { const q = 1 / b, f = clamp((b - 30) / -15), fall = f * f * (3 - 2 * f); return delta + (((10.6 * q + 5.33) * q + 2.945) * q + 2) * q * 0.5 * (1 - cd) * fall; }

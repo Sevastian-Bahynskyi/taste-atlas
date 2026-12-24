@@ -71,7 +71,7 @@ export function createCosmos(gl, world, quality) {
       T.scene = target(gl, fmt, w, h, T.scene);
       const common = { ...cam, ...letters, BH: s.bh, RS: s.rs, ROT: s.rot, T: s.t };
       const pieces = s.hole && s.pieces && s.piecesOn > 0;
-      if (!pass(gl, s.program ?? "cosmos-scene", T.scene, {
+      if (!pass(gl, "cosmos", T.scene, {
         ...common, HOLE: s.hole ? 1 : 0, BHN: s.bhn, E1: s.bhe, RING: T.ring ?? NX, GLOW: s.glow ?? 1, BLUE: Math.min(1.5, 1 / Math.sqrt(1 - 1 / Math.max(1.0001, len(sub(s.cam.pos, s.bh)) / s.rs))), GAL: s.galaxy ? 1 : 0, LAYERS: quality.layers, MAP: T.map, NX,
         WL: word ? [...word.lamp, word.fall] : [0, 0, 0, 1], PA: pieces ? s.piecesOn : 0, SHEET: s.sheet ?? NX, ...(pieces ? s.pieces : {}),
       })) return false;

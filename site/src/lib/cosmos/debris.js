@@ -3,7 +3,7 @@
 import { PIECES, SHEET } from "./pieces.js";
 import { add, sub, scl, cross, norm, mix, clamp, smooth, slerpFrame, turn } from "./vec.js";
 
-// Gas and pieces share one orbit law; cosmos-ring.frag and cosmos-scene.frag use the same numbers.
+// Gas and pieces share one orbit law; cosmos-ring.frag and cosmos.frag use the same numbers.
 export const SPIN = 5.5;                 // angular speed at radius r is SPIN r^-1.5
 export const SINK = 42;                  // a circle of radius r0 shrinks as r^3 = r0^3 - SINK * age
 export const SLOTS = 6;                  // pieces alive at once (array size in the shader)

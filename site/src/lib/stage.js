@@ -378,12 +378,12 @@ export function tile(el, name, opts = {}) {
 
 const texCache = new WeakMap();
 /** Upload a canvas or image as a texture once (cached per source). Call ahead in idle time to keep scrolling smooth. */
-export function upload(src, { mipmap = false } = {}) {
+export function upload(src, { mipmap = false, premultiply = false } = {}) {
   if (!init()) return null;
   let tex = texCache.get(src);
   if (tex) return tex;
   tex = gl.createTexture();
-  tex.mipmap = mipmap;
+  tex.mipmap = mipmap; tex.premultiply = premultiply;
   texCache.set(src, tex);
   refresh(src);
   return tex;
@@ -397,7 +397,9 @@ export function refresh(src) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!tex.premultiply);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   if (tex.mipmap) gl.generateMipmap(gl.TEXTURE_2D);
 }
 
