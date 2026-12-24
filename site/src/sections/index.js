@@ -11,6 +11,7 @@ import drawn from "./drawn.js";
 import thinks from "./thinks.js";
 import refs from "./refs.js";
 import works from "./works.js";
+import builds, { list as builtList } from "./builds.js";
 import universe from "./universe.js";
 import footer from "./footer.js";
-export const sections = [loader, hero, average, elements, ways, shaders, styles, gradients, drawn, thinks, refs, works, universe, footer];
+export const sections = [loader, hero, average, elements, ways, shaders, styles, gradients, drawn, thinks, refs, works, ...(builtList.length ? [builds] : []), universe, footer];
