@@ -370,7 +370,7 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
   const pointer = { x: 0, y: 0 }, hit = { x: 0, y: 0 };
   let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0, shown = false;
   const free = () => approach >= .97;
-  const says = () => { const t = free() ? (progress === 1 ? "Release to freeze" : "Hold to thaw") : "Hold or scroll to break out"; if (hint.textContent !== t) hint.textContent = t; };
+  const says = () => { const t = free() ? (progress < 1 ? "Hold to thaw" : latched ? "Press to freeze" : "Release to freeze") : "Hold or scroll to break out"; if (hint.textContent !== t) hint.textContent = t; };
   const release = () => { holding = false; };
   // A press (keyboard, switch, screen reader) does what a hold does, without holding: out of the ice, then thaw or freeze.
   let latched = false;

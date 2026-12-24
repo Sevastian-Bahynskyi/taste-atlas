@@ -9,7 +9,7 @@
 import "./universe.css";
 import { mountIce } from "../lib/ice/ice.js";
 import { gsap, onFrame, reduced, view, lenis } from "../lib/motion.js";
-import { tile, warm, upload } from "../lib/stage.js";
+import { tile, layer, warm, upload } from "../lib/stage.js";
 import { goTo } from "../lib/chrome.js";
 import { createCosmos } from "../lib/cosmos/render.js";
 import { layout, toWorld, crest } from "../lib/cosmos/world.js";
@@ -420,7 +420,9 @@ export default {
       if (S > 5.9) chap = -1;
     }
     onFrame(frame);
-    // Everything heavy is made ahead, in idle time, so arriving never waits.
+    // Everything heavy is made ahead: programs in idle time, the galaxy's map while the section is still two screens away.
+    const early = layer((gl) => { if (prepare(gl)) early.on = false; });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.on = !cosmos?.ready; io.disconnect(); } }, { rootMargin: "220% 0px" }); io.observe(el);
     const ahead = () => { warm(["cosmos", "cosmos-ring", "cosmos-map", "cosmos-down", "cosmos-up", "cosmos-out"]); };
     setTimeout(() => (window.requestIdleCallback ?? setTimeout)(ahead), 4500);
     paintGrey();
