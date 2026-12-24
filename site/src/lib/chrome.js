@@ -8,13 +8,13 @@ import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js"
 
 export const SECTIONS = [
   ["average", "The average"], ["elements", "Elements"], ["ways", "Show work"], ["shaders", "Materials"], ["styles", "Styles"], ["gradients", "Gradients"], ["drawn", "Drawn in code"],
-  ["thinks", "How it thinks"], ["refs", "Places to look"], ["works", "One job"], ["universe", "The universe"],
+  ["thinks", "How it thinks"], ["refs", "Places to look"], ["works", "One job"], ["builds", "Whole builds"], ["universe", "The universe"],
 ];
 
 // what people type when they mean a section
 const WORDS = {
   average: "slop generic AI look blob galaxy", elements: "components barrel", ways: "gallery carousel portfolio", shaders: "webgl glsl lens effects ribbon",
-  styles: "wear it posters look", gradients: "grain mesh light colour", thinks: "options pick flow", works: "skills references sources", universe: "stars galaxy black hole ice shard",
+  styles: "wear it posters look", gradients: "grain mesh light colour", thinks: "options pick flow", works: "skills references sources", builds: "examples sites apps doors leaven", universe: "stars galaxy black hole ice shard",
 };
 
 const FAMILY_NAMES = {

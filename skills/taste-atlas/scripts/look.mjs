@@ -59,7 +59,8 @@ export function inspectLook(phone = false) {
     return shown(el) && !inline && r.width && el.type !== "hidden" && !el.closest("label") && (r.width < 24 || r.height < 24);
   }));
   list(broken, "image without alt", [...document.images].filter((i) => !i.hasAttribute("alt")));
-  if (document.querySelectorAll("h1").length !== 1) broken.push(`${document.querySelectorAll("h1").length} h1 headings (want 1)`);
+  const h1s = [...document.querySelectorAll("h1")].filter(shown).length; // steps of one form may each have theirs, one at a time
+  if (h1s !== 1) broken.push(`${h1s} h1 headings showing (want 1)`);
   for (const [name, ok] of [["title", document.title.trim()], ["lang", document.documentElement.lang], ["description", document.querySelector('meta[name="description" i]')?.content]]) if (!ok) broken.push(`missing ${name}`);
 
   // --- generic ---

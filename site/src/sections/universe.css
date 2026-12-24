@@ -96,6 +96,7 @@
 /* Inside the hole the site's own chrome is average too: grey, Inter, sentence case. */
 html.uni-average .chrome-pill, html.uni-average .platform-switch { background: #98989a !important; border-color: #7c7c7f !important; box-shadow: none !important; }
 html.uni-average .chrome-nav, html.uni-average .chrome-nav *, html.uni-average .platform-switch, html.uni-average .platform-switch * { color: #4b4b4e !important; font-family: Inter, "Helvetica Neue", Arial, sans-serif !important; font-variation-settings: normal !important; text-transform: none !important; letter-spacing: 0 !important; }
+html.uni-average .chrome-logo { font-size: 18px !important; font-weight: 600 !important; line-height: 22px !important; } /* Inter is wider than the wordmark, and the pill keeps its width */
 html.uni-average .platform-switch [aria-current] { background: #7c7c7f !important; color: #98989a !important; }
 
 @media (max-width: 1023px) { .uni-rail { display: none; } }
