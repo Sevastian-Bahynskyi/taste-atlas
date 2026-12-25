@@ -16,8 +16,10 @@ if (argv.includes("--draw")) {
   process.exit(0);
 }
 
+const nativeIndex = JSON.parse(readFileSync(new URL("../native/index.json", import.meta.url), "utf8"));
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")).entries;
-const native = load("../native/index.json").map(e => ({
+const flows = nativeIndex.flows.map(f => ({ ...f, element: "flows", feel: f.job + ". " + f.feel, deps: [...f.deps, ...[...f.screens, ...f.states].map(s => s.name)] }));
+const native = [...flows, ...nativeIndex.entries].map(e => ({
   ...e, aliases: [], tech: e.deps.join(" ") + " " + e.when, live: [], app: true,
   status: { none: "not judged", unseen: "not judged" }[e.status] || e.status,
 }));
@@ -34,9 +36,10 @@ const appPages = new Map([
 ]);
 const alias = app && appPages.get(args.join(" "));
 if (alias) args.splice(0, args.length, alias);
-const element = elements.includes(args[0]) ? args.shift() : null;
+if (app && args[0] === "flow") args[0] = "flows";
+const element = elements.includes(args[0]) || (app && args[0] === "flows") ? args.shift() : null;
 const query = args.join(" ");
-const page = element ? "elements/" + element + ".md" : "elements/README.md";
+const page = element === "flows" ? "mobile/flows.md" : element ? "elements/" + element + ".md" : "elements/README.md";
 if (!query && !element) {
   console.error("node find.mjs [--app] [element] [English keywords, alias or id]\n" + elements.join(" "));
   process.exit(2);
@@ -82,6 +85,7 @@ for (const { e } of candidates) {
   if (selected.length === 3) break;
   if (!selected.includes(e)) selected.push(e);
 }
+if (element === "flows") selected.splice(0, 3, ...candidates.map(x => x.e)); // there are only a few: show every match
 for (const e of selected) {
   if (e.status === "rejected") {
     console.log(e.id + " — rejected. Exclude from suggestions.");
@@ -91,7 +95,7 @@ for (const e of selected) {
   const demo = e.app ? "native/" + e.file : e.demo ? "library/view.html?id=" + e.id : e.code ? "library/" + e.code : "";
   const detail = e.feel || e.tech || "";
   console.log([e.id + " (" + action + ")", e.name, detail.length > 150 ? detail.slice(0,147) + "…" : detail,
-    source(e), demo, "elements/" + e.element + ".md"].filter(Boolean).join(" · "));
+    source(e), demo, e.element === "flows" ? "mobile/flows.md" : "elements/" + e.element + ".md"].filter(Boolean).join(" · "));
 }
 const appCount = !app && element ? native.filter(e => e.element === element).length : 0;
 if (appCount) console.log(appCount + " React Native demo" + (appCount > 1 ? "s" : "") + " for " + element + ": node find.mjs --app " + element);

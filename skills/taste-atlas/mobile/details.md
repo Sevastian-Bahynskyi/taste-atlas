@@ -58,4 +58,4 @@ Use the rows that apply to the flow. Run [review.mjs](../scripts/README.md) firs
 | 33. Row actions | Pair [Link.Menu and Link.Preview](https://docs.expo.dev/router/reference/link-preview/) on supported rows. | Long press. Check the preview and destructive styling. |
 | 34. Sharing | Share a [universal link](https://docs.expo.dev/linking/overview/) with `Share`. Validate route parameters and check access on open. | Open the link on another device. Verify the same object and the denied state. |
 
-[Back paths](https://github.com/NerdBaba/Design-MCP/blob/main/skills/mobile-app-design/SKILL.md) need a separate pass. Replace the completed route and clear earlier steps after sign-in, onboarding, checkout or a finished session. Swipe back to prove the old state is gone. Keep separate stacks for peer tabs. A second tap returns to that tab’s root. Present a full-screen composer, player or checkout above the tabs.
+How back, interruptions and finished steps behave across a whole flow: [flows](flows.md#5-back-and-interruptions).

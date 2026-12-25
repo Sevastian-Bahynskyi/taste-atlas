@@ -1,13 +1,16 @@
 # Native library (React Native)
 
-Running React Native demos of the app ideas in the element pages, written for this skill. The web library is [`../library/`](../library/README.md); this is its app counterpart. The index is [INDEX.md](INDEX.md) (generated); the data is `index.json`.
+React Native demos of the app ideas in the element pages, and whole flows over several screens, written for this skill. The web library is [`../library/`](../library/README.md); this is its app counterpart. The index is [INDEX.md](INDEX.md) (generated); the data is `index.json`.
 
 ## Find one (cheaply)
 
 - `node scripts/find.mjs --app sheets` from the skill directory, or `grep -i "tray" native/INDEX.md`. One line per demo: what you see and feel, when it fits, the packages it needs.
-- Don't read `demos/` to browse. Open the one file you are about to build.
+- `node scripts/find.mjs --app flows` lists the flows; words such as `card refused` find them too.
+- Don't read `demos/` or `flows/` to browse. Open the one file you are about to build.
 
 ## Use one
+
+### A demo
 
 Each demo is **one self-contained screen**: `demos/<element>/<id>.tsx` exports `meta` and a default component, and imports only public packages (Reanimated 4, Gesture Handler 3, `expo-haptics`, `react-native-svg`, `expo-blur`, Skia). No shared kit, so one file is everything you need to port.
 
@@ -15,6 +18,14 @@ Each demo is **one self-contained screen**: `demos/<element>/<id>.tsx` exports `
 2. Replace everything else with the product: its content, palette, type and images. The demos use invented copy and Lorem Picsum photos (Unsplash licence) as stand-ins.
 3. Fit the project: its theme tokens instead of the demo's constants, its navigation instead of the demo's own safe-area padding, `expo-image` instead of `Image` where the project has it.
 4. Prefer the native control when it exists (see [mobile](../mobile.md)): a demo is for the brand moment, not for re-implementing a system sheet or tab bar.
+
+### A flow
+
+`flows/f-*.tsx` holds one task each: 3 to 5 full screens, shared state, and the states where it goes wrong. How to compose your own: [mobile/flows.md](../mobile/flows.md).
+
+- `flows/stack.tsx` stands in for the router so a flow runs from one component. In a project use expo-router; the top of that file says what each call becomes.
+- Every screen and state opens directly: `at` takes any id in `meta.screens` or `meta.states`.
+- Fonts are in `flows/fonts/` and `kit/fonts/` (all OFL, licences beside them).
 
 APIs used (check against the project's versions): Reanimated 4 (`withSpring(v, { dampingRatio, duration })`, `scheduleOnRN` from `react-native-worklets` instead of `runOnJS`), Gesture Handler 3 hooks (`usePanGesture({ onActivate, onUpdate, onDeactivate })` with `<GestureDetector>`). Older projects: map `onActivate` → `onStart`, `onDeactivate` → `onEnd`, and use `Gesture.Pan()`.
 
@@ -25,6 +36,7 @@ The lab app is `native-lab/` at the repository root (Expo SDK 58, runs in Expo G
 ```sh
 cd native-lab && bun install && bun run ios      # or: bun run web
 node scripts/open.mjs n-morph-tray               # the running lab jumps to that demo
+# in the browser: http://localhost:8081/?demo=f-night-berth&at=declined
 ```
 
 The lab loads the demos straight from this folder (Metro watches it), so an edit here reloads on the phone. `bun run export:web` builds a static web version.
@@ -32,6 +44,8 @@ The lab loads the demos straight from this folder (Metro watches it), so an edit
 ## Add one
 
 Write `demos/<element>/<id>.tsx` (id starts with `n-`, element is an element page slug) with `export const meta = { id, name, element, feel, when, deps, credit? }` as a plain object literal, then run `node scripts/build-native.mjs` from the repository root. Check it on the simulator at the default and the largest text size, light and dark if it follows the system, and with Reduce Motion on.
+
+A flow is `flows/f-<name>.tsx` with `meta = { id, name, job, feel, when, deps, screens: [{ id, name }], states: [{ id, name }] }`, the file named after the id. Walk it forwards and backwards. The website needs a picture of every screen and state: with the lab running, `node native-lab/scripts/posters.mjs http://localhost:8081 f-<name>`. They are taken in Chromium, not on a phone.
 
 ## Verdicts
 
