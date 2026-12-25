@@ -1,0 +1,78 @@
+/* Elements on a phone: one block of the element's own colour, edge to edge. elements-phone.js sets its tokens (--k … --pop). */
+#elements.eph { padding-block: 92px 0; }
+.eph .open { padding-bottom: var(--s5); } .eph .open-foot { margin-top: var(--s2); } .eph .open-lede { font-size: var(--fs-body); }
+.eph-block { --stage: clamp(220px, calc(100svh - 436px), 460px); padding: 12px 0 calc(var(--s5) + 4px); background: var(--k2); color: var(--b); transition: background-color var(--d-ui) var(--e-out), color var(--d-ui) var(--e-out); }
+.eph .eph-stage { height: var(--stage); margin-inline: 12px; border: 0; border-radius: 16px; transition: background-color var(--d-ui) var(--e-out); }
+.eph-stage > * { transition: opacity .12s linear; } .eph-stage.is-out > * { opacity: 0; }
+
+/* the wheel: the name at the left edge is the one you are using, the next ones wait outlined and run off the screen */
+.eph-wheel { display: flex; gap: 22px; margin-top: 14px; overflow-x: auto; overflow-y: hidden; padding-inline: var(--gutter); scroll-padding-left: var(--gutter); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.eph-wheel::-webkit-scrollbar { display: none; }
+.eph-wheel.is-held { scroll-snap-type: none; }
+.eph-wheel::after { content: ""; flex: 0 0 calc(100vw - 2 * var(--gutter) - 60px); } /* so the last name reaches the left edge too */
+.eph-wheel button { flex: none; height: 72px; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: normal; font: 900 min(17.2vw, 76px)/1 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.25px var(--b); -webkit-tap-highlight-color: transparent; transition: color .15s linear; }
+.eph-wheel button[aria-selected="true"] { color: var(--b); }
+.eph-line { min-height: 2.9em; margin: 6px var(--gutter) 0; font: 400 14px/1.45 var(--mono); color: var(--b2); text-wrap: pretty; }
+.eph-acts { display: flex; gap: var(--s2); margin: 14px var(--gutter) 0; }
+.eph-acts button { min-height: 54px; border-radius: 999px; font: 500 15px var(--mono); -webkit-tap-highlight-color: transparent; transition: transform var(--d-press) var(--e-out); }
+.eph-acts button:active { transform: scale(.97); }
+.eph-ways { flex: 1; border: 0; background: var(--b); color: var(--k2); }
+.eph-all { padding: 0 22px; border: 1.5px solid var(--b); background: none; color: var(--b); }
+
+/* ---------- demos in a hand: a vertical swipe on them scrolls the page, targets are 44 px, long presses select nothing ---------- */
+.eph-stage, .eph-live { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:is(.eph-stage, .eph-live) :is(.elements-tabs-screen, .elements-hold-btn, .elements-deck, .elements-sh-sheet, .elements-slide-thumb) { touch-action: pan-y; }
+:is(.eph-stage, .eph-live) .elements-sh-grab { width: 100%; height: 44px; margin: -10px 0 -4px; border-radius: 0; background: linear-gradient(var(--dim), var(--dim)) 50% 12px / 44px 5px no-repeat; touch-action: none; } /* the sheet is dragged by its handle, the rest lets the page go by */
+:is(.eph-stage, .eph-live) .elements-nav-pill { height: 46px; padding-inline: 20px 22px; font-size: 13px; }
+:is(.eph-stage, .eph-live) .elements-tabs-btn { width: 60px; height: 46px; } :is(.eph-stage, .eph-live) .elements-tabs-bar { bottom: 12px; }
+:is(.eph-stage, .eph-live) .elements-tog-opt, :is(.eph-stage, .eph-live) .elements-num-next { min-height: 46px; }
+:is(.eph-stage, .eph-live) .elements-hero-replay { min-height: 44px; padding-inline: 16px; }
+:is(.eph-stage, .eph-live) .elements-steps-row { min-height: 46px; align-items: center; }
+:is(.eph-stage, .eph-live) .elements-tabs-screen { cursor: auto; }
+
+:is(.eph-stage, .eph-live) .elements-sh-page { background: var(--k); } :is(.eph-stage, .eph-live) .elements-sh-sheet { background: var(--k3); }
+.eph-stage .elements-num { padding-block: 18px 14px; } @container (max-height: 300px) { .eph-stage .elements-num-spark { display: none; } .eph-stage .elements-num-next { margin-top: auto; } }
+
+:is(.eph-stage, .eph-live) .elements-list-fam { visibility: hidden; white-space: nowrap; width: 0; }
+
+/* ---------- the sheet ---------- */
+.eph-sheet { position: fixed; inset: 0; z-index: 1000; }
+.eph-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .72); opacity: 0; }
+.eph-scroll { position: absolute; inset: 0; overflow-y: scroll; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.eph-scroll::-webkit-scrollbar { display: none; }
+.eph-gap { height: 100%; scroll-snap-align: start; }
+.eph-panel { position: relative; min-height: 100%; scroll-snap-align: start; border-radius: 22px 22px 0 0; background: var(--k2); color: var(--b); box-shadow: 0 60vh 0 var(--k2); }
+.eph-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 12px 12px 0 var(--gutter); border-radius: 22px 22px 0 0; background: var(--k2); }
+.eph-bar i { position: absolute; left: 50%; top: 8px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: var(--dim); }
+.eph-list, .eph-x { min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--b); font: 500 15px var(--mono); }
+.eph-list { margin-left: -18px; padding: 0 18px; border: 1px solid var(--line); margin-left: -6px; } .eph-list[hidden] { display: block; visibility: hidden; }
+.eph-x { width: 48px; height: 48px; display: grid; place-items: center; background: var(--k3); } .eph-x svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.eph-body { padding: 0 var(--gutter) calc(var(--s7) + env(safe-area-inset-bottom)); }
+.eph-title { margin: var(--s2) 0 0; font: 900 min(104px, calc(158vw / var(--len)))/.84 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; outline: none; }
+.eph-job { margin: var(--s4) 0 var(--s5); font: 400 16px/1.5 var(--mono); color: var(--b2); }
+.eph-live.elements-stage { height: 320px; border: 0; }
+.eph-body h3 { margin: var(--s6) 0 var(--s2); font: 500 var(--fs-label) var(--mono); color: var(--dim); }
+.eph-live + h3 { margin-top: var(--s5); }
+.eph-list-ways { list-style: none; margin: 0; padding: 0; }
+.eph-list-ways li { padding: 14px 0; border-top: 1px solid var(--line); }
+.eph-list-ways b { font: 600 16px/1.4 var(--mono); } .eph-list-ways em { font-style: normal; }
+.eph-list-ways p { margin: 4px 0 0; font: 400 14px/1.5 var(--mono); color: var(--b2); }
+.eph-list-ways .eph-seen { font-size: 13px; color: var(--dim); }
+.eph-list-ways li.is-asked { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; background: var(--k3); }
+.eph-body summary { display: flex; align-items: center; min-height: 56px; border-block: 1px solid var(--line); font: 500 16px var(--mono); cursor: pointer; }
+.eph-next { width: 100%; min-height: 60px; margin-top: var(--s6); border: 0; border-radius: 999px; background: var(--b); color: var(--k2); font: 500 16px var(--mono); }
+/* all twenty: a strip of each element's own colour */
+.eph-index { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 0; }
+.eph-index button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 64px; padding: 0 var(--gutter); border: 0; text-align: left; }
+.eph-index b { font: 900 36px/1 var(--display); font-variation-settings: "wdth" 66, "wght" 900; text-transform: uppercase; }
+.eph-index span { font: 500 14px var(--mono); }
+
+/* on its side: demo left, names and words right */
+@media (min-aspect-ratio: 1/1) {
+  #elements.eph { padding-top: 84px; }
+  .eph .open { display: flex; align-items: baseline; gap: var(--s5); padding-bottom: var(--s4); } .eph .open-h { font-size: 40px; }
+  .eph-block { --stage: calc(100svh - 24px); display: grid; grid-template: 1fr auto auto 1fr / 52% minmax(0, 1fr); padding-block: 12px; }
+  .eph .eph-stage { grid-row: 1 / 5; } .eph-wheel { grid-area: 2 / 2; margin: 0; padding-left: var(--s2); scroll-padding-left: var(--s2); } .eph-wheel button { font-size: 64px; }
+  .eph-line { grid-area: 3 / 2; margin-left: var(--s2); } .eph-acts { grid-area: 4 / 2; margin-left: var(--s2); align-self: start; }
+  .eph-body:not(:has(.eph-index)) { max-width: 700px; margin-inline: auto; } .eph-title { font-size: min(104px, calc(100vw / var(--len))); }
+}

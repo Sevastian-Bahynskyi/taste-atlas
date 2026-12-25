@@ -1,10 +1,13 @@
 // Elements: the 20 elements wrapped on a barrel (src/lib/barrel.js). The card that comes to rest in front turns into the
 // real thing and runs one of its ways live. Press it: it grows into its full sheet (X01 shared-element morph); Esc, Back
 // or the browser back reverses it.
+// A phone gets none of that: see elements-phone.js.
 import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
 import { createBarrel } from "../lib/barrel.js";
 import { createDemo } from "./elements-demos.js";
 import { paintDom } from "../lib/barrel-raster.js";
+import { PHONE } from "../lib/page.js";
+import { mountPhone } from "./elements-phone.js";
 import "./elements.css";
 
 // Per element: the short poster name, the line on the card (two lines at most, never cut), the demo that runs, the
@@ -75,6 +78,7 @@ export default {
     const { stats } = atlas;
     const els = atlas.elements.map((e) => ({ ...e, cfg: CFG[e.id] || { short: e.title.split(" ")[0], demo: "steps", way: e.ways[0]?.name, pal: ["#f1eee6", "#0b0b0c", "#c8ff2e"], extras: [] } }));
     els.forEach((e) => { e.tones = tones(e.cfg.pal, e.cfg.err); });
+    if (PHONE) return mountPhone(sec, atlas, els, { toneStyle, credit, esc });
     const N = els.length;
 
     sec.innerHTML = `
@@ -208,6 +212,12 @@ export default {
     (document.fonts?.ready ?? Promise.resolve()).then(refit);
     addEventListener("atlas:skin", () => setTimeout(() => (document.fonts?.ready ?? Promise.resolve()).then(refit), 900));
     let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(refit, 150); });
+
+    // the menu and the search ask for a card by its number; a named way opens the sheet that lists it
+    addEventListener("atlas:focus", ({ detail: d }) => {
+      if (d.kind !== "element" || !els[d.index] || sheetOpen) return;
+      ribbon.focus(d.index, d.way == null); if (d.way != null) openSheet(d.index);
+    });
 
     // ---------- heading entrance: the lines rise like every opening, and these also widen ----------
     opening($(".open"));
