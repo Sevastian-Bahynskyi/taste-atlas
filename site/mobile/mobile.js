@@ -2,6 +2,7 @@ import "../src/styles/fonts.css";
 import "../src/styles/base.css";
 import "./mobile.css";
 import { platformSwitch } from "../src/lib/platform.js";
+import { INSTALL, copyFrom } from "../src/lib/copy.js";
 import { flows, demos, apps, total } from "../src/data/mobile.json";
 
 const $ = (selector) => document.querySelector(selector);
@@ -25,13 +26,21 @@ $("#flows").innerHTML = flows.map((flow) => `
       <p class="label">${flow.isNew ? "<b>New</b> " : ""}${escape(flow.job)}</p>
       <h2 id="${flow.id}">${escape(flow.name)}</h2>
       <p>${escape(flow.feel)}.</p>
-      <div class="act"><button class="btn go" data-open="${flow.id}"><svg aria-hidden="true" viewBox="0 0 12 14" width="12" height="14"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Play it<span class="sr">: ${escape(flow.name)}</span></button><a href="${skill}native/${flow.file}" target="_blank" rel="noopener">Code ↗</a></div>
+      <div class="act"><button class="btn go" data-open="${flow.id}"><svg aria-hidden="true" viewBox="0 0 12 14" width="12" height="14"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Play it<span class="sr">: ${escape(flow.name)}</span></button><a href="${skill}native/${flow.file}" target="_blank" rel="noopener">Code ↗</a><button type="button" class="btn ask" data-ask="${flow.id}">Copy the ask</button></div>
     </div>
     <div class="strip" role="group" aria-label="Screens of ${escape(flow.name)}">
       <ol>${flow.screens.map((s) => shot(flow, s)).join("")}</ol>
       <div class="states"><p>When it doesn’t go to plan</p><ul>${flow.states.map((s) => shot(flow, s)).join("")}</ul></div>
     </div>
   </article>`).join("");
+
+// ---- what you take with you: the skill in one line, or a sentence that builds a flow like this one.
+$(".take code").textContent = INSTALL;
+const ask = (flow) => `Build an app flow like "${flow.name}" (${flow.job.toLowerCase()}) for my product, with its own subject, look and type. Use the taste-atlas skill and read native/${flow.file} first.`;
+addEventListener("click", (e) => {
+  const button = e.target.closest?.("[data-install], [data-ask]");
+  if (button) copyFrom(button, button.dataset.ask ? ask(find(button.dataset.ask)) : INSTALL);
+});
 
 // ---- single screens: the picks, or all of them with a search.
 const picks = demos.filter((d) => d.star), all = [...picks, ...demos.filter((d) => !d.star)];

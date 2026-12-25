@@ -8,7 +8,7 @@ a { text-underline-offset: 4px; }
 
 .mast { display: flex; align-items: center; gap: 30px; height: 80px; }
 .wordmark { font-size: 26px; font-variation-settings: "wdth" 74, "wght" 850; text-decoration: none; }
-.install { margin-left: auto; color: var(--b2); font-size: var(--fs-label); text-decoration: none; }
+.install { margin-left: auto; min-height: 44px; font-size: var(--fs-label); }
 .mast .platform-switch { position: static; }
 
 .intro { padding-top: clamp(28px, 5vw, 88px); }
@@ -24,6 +24,7 @@ a { text-underline-offset: 4px; }
 .flow h2 { margin: 14px 0; font: 750 clamp(34px, 4.6vw, 84px)/.98 var(--display); letter-spacing: -.025em; text-wrap: balance; }
 .flow .head > p:not(.label) { max-width: 62ch; color: var(--b2); text-wrap: pretty; }
 .flow .act { grid-column: 2; grid-row: 1 / 4; display: flex; align-items: center; gap: var(--s5); }
+.act .ask { order: -1; }
 .act a { padding-block: 14px; font-size: 14px; color: var(--b2); }
 .strip, #shelf { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: #f1eee638 transparent; }
 .strip { display: flex; gap: clamp(28px, 4vw, 72px); padding: 52px var(--gutter) 20px; }
@@ -64,6 +65,8 @@ h2.kick { margin: 0; font-size: clamp(38px, 6.4vw, 116px); font-variation-settin
 #apps b { font: 650 20px/1.2 var(--display); color: var(--b); margin-right: 10px; }
 #apps li a:hover, #apps li a:hover b { color: var(--pop); }
 #rest { max-width: 60ch; color: var(--b2); }
+.take { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin: var(--s6) 0 0; }
+.take code { font: 400 clamp(15px, 1.4vw, 20px)/1.45 var(--mono); overflow-wrap: anywhere; }
 footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 24px; padding-block: 28px calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 14px; }
 footer a { padding-block: 12px; }
 
@@ -79,7 +82,7 @@ dialog::backdrop { background: var(--k); }
 .cover.gone { opacity: 0; pointer-events: none; }
 .cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: opacity .2s; }
 .cover p { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 48px); padding: 10px 18px; border-radius: 22px; background: var(--k); font-size: 14px; }
-.cover.failed img { opacity: .18; }
+.cover.failed img { opacity: .1; }
 .cover.failed p { bottom: auto; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 14px; padding: 0; background: none; text-align: center; font-size: 16px; }
 .cover.failed a { padding: 12px; font-size: 14px; }
 .bar button { display: grid; place-items: center; min-width: 48px; height: 48px; border-radius: 24px; }
@@ -113,7 +116,7 @@ dialog::backdrop { background: var(--k); }
 }
 /* ---- the player on a phone: the demo is the screen, and the controls sit under it, by the thumb, over nothing. */
 @media (max-width: 899px), (max-height: 519px) {
-  dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  dialog[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
   dialog { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   .phone { min-height: 0; }
   .notes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -126,7 +129,7 @@ dialog::backdrop { background: var(--k); }
   :root { --shot: min(62vw, 300px); }
   .mast { height: 76px; gap: 12px; justify-content: space-between; }
   .wordmark { font-size: 22px; }
-  .install { display: none; }
+  .install, .ask { display: none; }
   .intro { padding-top: 20px; }
   .intro h1 { font-size: 16.4vw; }
   .intro p { margin-top: 14px; font-size: 15px; }
@@ -145,7 +148,7 @@ dialog::backdrop { background: var(--k); }
   #shelf:not(.all) li { width: 42vw; }
   #shelf.all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 12px; }
   #shelf.all span { font-size: 12px; padding-inline: 2px; overflow-wrap: anywhere; }
-  .tools > * { flex: 1 1 0; }
+  .tools input, .tools select { flex: 1 1 0; }
   #apps ul { columns: 1; }
   #apps li a { font-size: 15px; }
   #apps b { display: block; }
