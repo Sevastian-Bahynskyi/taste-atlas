@@ -1,217 +1,76 @@
-// How it thinks (Builder E), one tight section: the ask box (pick an element; three running options build
-// themselves under their kind: adopt / adapt / invent, each naming what it grew from) and the problem picker
-// (before / after of the same screen).
+// How it thinks: the first test the skill puts an idea to (sites/concept.md, "Swap"). Three ideas for one brief stand side
+// by side as pages. You put a competitor's name on all three. Two still fit, so they belong to everybody and are crossed
+// out; the third falls apart, so it is the one to build, and it grows into the real site.
 import "./thinks.css";
-import { gsap, reduced, opening } from "../lib/motion.js";
-import thinks from "../data/thinks.json";
-import { make } from "./thinks-demos.js";
-import { mountProblems } from "./thinks-lab.js";
+import { gsap, Flip, lenis, reduced } from "../lib/motion.js";
+import { leaving } from "../lib/place.js";
+import { urlOf } from "./builds.js";
+import { briefs } from "./thinks-ideas.js";
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const WDTH = { adopt: 50, adapt: 100, invent: 150 };
-const KINDS = [
-  ["adopt", "A known way fits as it is. Reinventing a solved pattern is not creativity."],
-  ["adapt", "Take the mechanism from a reference and move it onto your content."],
-  ["invent", "Combine two references, or change one thing until it is new."],
-];
-
-/** "…text https://x.y/z more" → text with short live links (open in a new tab). */
-export function linkify(s) {
-  const parts = String(s).split(/(https?:\/\/[^\s),]+)/g);
-  return parts.map((p, i) => {
-    if (!/^https?:\/\//.test(p)) return esc(p);
-    const u = p.replace(/[.;]$/, "");
-    let label = u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-    const reel = /instagram\.com\/reel\/([^/]+)/.exec(u);
-    if (reel) label = (/reel\s*$/.test(parts[i - 1] ?? "") ? "" : "reel ") + reel[1];
-    else if (label.length > 34) label = label.split("/")[0];
-    return `<a href="${esc(u)}" target="_blank" rel="noopener" data-cursor="Open">${esc(label)}</a>`;
-  }).join("");
-}
-
-const askKey = (a) => (a.element === "Loader" ? a.elementId + "@loader" : a.elementId);
-const fileOf = (a) => `elements/${a.elementId}.md`;
+const photos = import.meta.glob("../assets/kit/texture-2.webp", { import: "default", eager: true });
+const kit = (id) => photos[`../assets/kit/${id}.webp`];
+const BRIEFS = briefs(kit);
+// two strokes of a pen, not quite straight
+const CROSS = '<svg class="tk-pen" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M12 10C48 34 96 60 149 92"/><path pathLength="1" d="M147 9C112 40 60 66 10 90"/></svg>';
 
 export default {
   id: "thinks",
-  mount(el, atlas) {
+  mount(el) {
     el.innerHTML = `
-      <header class="open wrapx">
-        <h2 class="open-h"><span class="open-l"><span>It thinks</span></span><span class="open-l open-r"><span><em>first.</em></span></span></h2>
-        <div class="open-foot"><p class="open-lede">Every ask comes back as three options of different kinds, running, each naming what it grew from. At least one is adapted or invented. You pick.</p></div>
-      </header>
-
-      <div class="thinks-ask wrapx" aria-label="The ask box">
-        <div class="thinks-ask-top">
-          <div class="thinks-chips" role="group" aria-label="Pick an element">
-            ${thinks.ask.map((a, i) => `<button type="button" class="thinks-chip" data-i="${i}" aria-pressed="false" data-cursor="Ask">${esc(a.element)}</button>`).join("")}
-          </div>
-          <p class="thinks-prompt" aria-live="polite"><span class="thinks-prompt-q">Pick an element. The atlas shows its options.</span><span class="thinks-prompt-r"></span></p>
+      <div class="wrapx">
+        <header class="tk-head"><h2 class="tk-h">It throws two away.</h2>
+          <p>Before it builds a site, the agent writes down ideas and tries to kill them. The first test: put a competitor's name on the page. If the page still works, the idea belongs to everybody.</p></header>
+        <div class="tk-briefs" role="group" aria-label="Which site was asked for">${BRIEFS.map((b, i) => `<button type="button" data-i="${i}" aria-pressed="false">${b.ask}</button>`).join("")}</div>
+        <div class="tk-table"><ol class="tk-ideas"></ol>
+          <div class="tk-act"><p class="tk-plate"><span>Name on the page</span> <b class="tk-name"></b></p><button type="button" class="tk-go"></button><p class="sr" aria-live="polite"></p></div>
+          <div class="tk-end"><p>These three are in the notes of a site you can walk into. The two losing pages are sketches.</p><p class="tk-links"><a class="tk-in">Walk into the site</a><button type="button" class="tk-next">Another one</button></p></div>
         </div>
-        <div class="thinks-opts">
-          ${KINDS.map(([k, def], i) => `
-            <article class="thinks-opt is-empty" data-kind="${k}">
-              <header class="thinks-opt-head">
-                <h3 class="thinks-opt-kind" aria-label="${k}" data-cursor="${k === "adopt" ? "As is" : k === "adapt" ? "Moved" : "Fused"}">${[...k.toUpperCase()].map((ch) => `<span aria-hidden="true">${ch}</span>`).join("")}</h3>
-              </header>
-              <p class="thinks-opt-def">${def}</p>
-              <div class="thinks-stage-wrap"><div class="thinks-stage"></div><i class="thinks-scan" aria-hidden="true"></i><i class="thinks-grid" aria-hidden="true"></i></div>
-              <h4 class="thinks-opt-name">&nbsp;</h4>
-              <p class="thinks-opt-what"></p>
-              <p class="thinks-opt-from"><span class="label">Grew from:</span> <span class="thinks-opt-src"></span></p>
-              <div class="thinks-acts"><button type="button" class="thinks-pick" aria-pressed="false">Pick this one</button><button type="button" class="thinks-rerun">Run it again</button></div>
-            </article>`).join("")}
-        </div>
-      </div>
+      </div>`;
+    const $ = (q) => el.querySelector(q);
+    const table = $(".tk-table"), list = $(".tk-ideas"), go = $(".tk-go"), say = $("[aria-live]"), enter = $(".tk-in"), chips = [...el.querySelectorAll(".tk-briefs button")];
+    let at = 0, step = 0, tl = null; // step: 0 its own name, 1 the other name, 2 built
 
-      <div class="thinks-problems wrapx"></div>`;
-
-    opening(el.querySelector(".open"));
-    mountAsk(el);
-    mountProblems(el.querySelector(".thinks-problems"), thinks.problems);
+    /** Every name on the table rolls over to another one. */
+    function name(text, roll) {
+      el.querySelectorAll(".tk-name").forEach((n, i) => {
+        const old = n.firstElementChild, next = document.createElement("span"); next.textContent = text; n.replaceChildren(next);
+        if (!roll || !old) return;
+        old.className = "is-old"; n.append(old);
+        tl.fromTo(next, { yPercent: 105 }, { yPercent: 0, duration: 0.5, ease: "out" }, i * 0.03).to(old, { yPercent: -105, duration: 0.5, ease: "out", onComplete: () => old.remove() }, i * 0.03);
+      });
+    }
+    function lay(i) {
+      tl?.progress(1).kill(); at = i; step = 0;
+      const b = BRIEFS[i]; chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
+      list.innerHTML = b.ideas.map((x) => `<li class="${x.won ? "is-won" : "is-out"}"><div class="tk-sheet" aria-hidden="true">${x.won ? `<img src="ideas/${b.slug}.webp" width="1440" height="900" alt=""><img class="tk-other" src="ideas/${b.slug}-x.webp" width="1440" height="900" alt="">` : x.page}${x.won ? "" : CROSS}</div>
+        <p class="tk-idea">${x.idea}</p><p class="tk-out">${x.out}</p></li>`).join("");
+      table.dataset.step = 0; name(b.name); go.textContent = "Put another name on it"; enter.href = urlOf(b); say.textContent = "";
+      if (!reduced) tl = gsap.timeline().fromTo(list.children, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "out", stagger: 0.08, clearProps: "transform,opacity" });
+    }
+    function swap() {
+      const b = BRIEFS[at]; tl?.progress(1).kill(); step = 1; tl = gsap.timeline();
+      table.dataset.step = 1; name(b.other, !reduced); go.textContent = "Build the one that is left";
+      say.textContent = `Now it says ${b.other}. ${b.ideas.map((x) => `${x.idea} ${x.out}`).join(" ")}`;
+      const other = $(".tk-other"), pens = list.querySelectorAll(".tk-pen path"), outs = list.querySelectorAll(".tk-out");
+      tl.fromTo(other, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "inOut" }, 0)
+        .fromTo(pens, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "inOut", stagger: 0.22 }, 1.1)
+        .fromTo(outs, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "out", stagger: 0.15 }, 1.1);
+      if (reduced) tl.progress(1);
+    }
+    function build() {
+      const b = BRIEFS[at]; tl?.progress(1).kill(); step = 2;
+      const was = Flip.getState(list.querySelectorAll(".tk-sheet"));
+      table.dataset.step = 2; tl = gsap.timeline(); name(b.name); say.textContent = "The idea that is left is the site that was built.";
+      const on = [".tk-idea", ".tk-out", ".tk-end"].flatMap((q) => [...table.querySelectorAll(q)]);
+      tl.add(Flip.from(was, { duration: 0.95, ease: "inOut", scale: true, simple: true }), 0).to(".tk-other", { opacity: 0, duration: 0.5 }, 0.25).fromTo(on, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.03 }, 0.5);
+      if (reduced) tl.progress(1);
+      enter.focus({ preventScroll: true });
+      if (table.getBoundingClientRect().top < 80) { lenis.resize(); lenis.scrollTo(table, { offset: -88, duration: 0.9, immediate: reduced }); } // on a phone the winner grew above the screen
+    }
+    go.addEventListener("click", () => (step ? build() : swap()));
+    $(".tk-next").addEventListener("click", () => { lay((at + 1) % BRIEFS.length); go.focus({ preventScroll: true }); });
+    chips.forEach((c, i) => c.addEventListener("click", () => { if (i !== at || step) lay(i); }));
+    enter.addEventListener("click", (e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey)) leaving(); });
+    lay(0);
   },
 };
-
-/* ------------------------------------------------------------ the kind words act out their kind on hover */
-function actOut(spans, kind, done) {
-  const L = spans.map((s) => ({ s, w: WDTH[kind], g: 800, y: 0 }));
-  const paint = () => L.forEach((l) => { l.s.style.fontVariationSettings = `"wdth" ${l.w.toFixed(1)}, "wght" ${l.g.toFixed(0)}`; l.s.style.transform = l.y ? `translateY(${l.y.toFixed(2)}px)` : ""; });
-  const tl = gsap.timeline({ onUpdate: paint, onComplete: () => { paint(); done(); } });
-  if (kind === "adopt") {
-    // kept as it is: the whole word moves as one block, nothing inside changes
-    tl.to(L, { y: -8, duration: 0.14, ease: "out" }).to(L, { y: 0, duration: 0.5, ease: "snap" });
-  } else if (kind === "adapt") {
-    // the mechanism travels across the letters
-    tl.to(L, { w: 150, duration: 0.22, ease: "out", stagger: 0.05 }).to(L, { w: 100, duration: 0.5, ease: "snap", stagger: 0.05 }, 0.18);
-  } else {
-    // two references fused: the letters split into two widths, then lock together
-    tl.to(L, { w: (i) => (i % 2 ? 50 : 150), g: (i) => (i % 2 ? 300 : 900), duration: 0.24, ease: "out" })
-      .to(L, { w: 150, g: 800, duration: 0.6, ease: "snap", stagger: { each: 0.03, from: "center" } }, "+=0.12");
-  }
-  return tl;
-}
-
-/* ------------------------------------------------------------ the ask box */
-function mountAsk(el) {
-  const chips = [...el.querySelectorAll(".thinks-chip")];
-  const opts = [...el.querySelectorAll(".thinks-opt")];
-  const q = el.querySelector(".thinks-prompt-q"), r = el.querySelector(".thinks-prompt-r");
-  const box = el.querySelector(".thinks-opts");
-  let cur = -1, demos = [], visible = false, touched = false, token = 0;
-
-  const kindSpans = opts.map((o) => [...o.querySelectorAll(".thinks-opt-kind span")]);
-  const setKind = (i, w, g = 800) => kindSpans[i].forEach((s) => { s.style.fontVariationSettings = `"wdth" ${w}, "wght" ${g}`; });
-  opts.forEach((o, i) => setKind(i, WDTH[o.dataset.kind]));
-
-  function stopAll() { demos.forEach((d) => d.stop()); }
-  function startAll() { if (visible) demos.forEach((d) => d.start()); }
-
-  function pick(i, { auto = false } = {}) {
-    if (i === cur) return;
-    if (!auto) touched = true;
-    cur = i;
-    choose(-1);
-    const my = ++token;
-    const ask = thinks.ask[i];
-    chips.forEach((c, j) => c.setAttribute("aria-pressed", String(i === j)));
-    const name = ask.element.toLowerCase();
-    // the prompt types like an ask to an agent, then names the file it opens
-    q.textContent = "";
-    r.textContent = "";
-    const line = `> options for ${/^(a|an) /.test(name) ? "" : /^[aeiou]/.test(name) ? "an " : "a "}${name}`;
-    if (reduced) { q.textContent = line; r.textContent = `  reading ${fileOf(ask)}`; }
-    else {
-      gsap.to(q, { duration: Math.min(0.5, line.length * 0.018), scrambleText: { text: line, chars: "lowercase", speed: 1, revealDelay: 0 }, ease: "none", overwrite: true });
-      gsap.delayedCall(0.35, () => { if (my === token) gsap.to(r, { duration: 0.4, scrambleText: { text: `  reading ${fileOf(ask)}`, chars: "./_-abcdefghij", speed: 1 }, overwrite: true }); });
-    }
-
-    // old options leave fast
-    stopAll();
-    const stages = opts.map((o) => o.querySelector(".thinks-stage"));
-    const outs = opts.map((o) => o.querySelectorAll(".thinks-opt-name, .thinks-opt-what, .thinks-opt-from"));
-    const enter = () => {
-      if (my !== token) return;
-      demos = ask.options.map((op, k) => make(`${askKey(ask)}/${op.kind}`, stages[k]));
-      ask.options.forEach((op, k) => {
-        const o = opts[k];
-        o.classList.remove("is-empty");
-        o.dataset.kind = op.kind;
-        o.querySelector(".thinks-opt-kind").setAttribute("aria-label", op.kind);
-        o.querySelector(".thinks-opt-name").textContent = op.name;
-        o.querySelector(".thinks-opt-what").textContent = op.what;
-        o.querySelector(".thinks-opt-src").innerHTML = linkify(op.from);
-        build(o, k, op, demos[k], my);
-      });
-    };
-    if (reduced || stages.every((s) => !s.childElementCount)) enter();
-    else {
-      gsap.to(opts.map((o) => o.querySelector(".thinks-stage-wrap")), { clipPath: "inset(0 0 100% 0)", duration: 0.2, ease: "inOut", overwrite: true });
-      gsap.to(outs.flatMap((n) => [...n]), { opacity: 0, y: -6, duration: 0.16, overwrite: true });
-      gsap.delayedCall(0.22, enter);
-    }
-  }
-
-  // The build: kind word grows into its width, a lime scan line draws the stage, the demo boots mid-sweep.
-  function build(o, k, op, demo, my) {
-    const wrap = o.querySelector(".thinks-stage-wrap"), scan = o.querySelector(".thinks-scan"), grid = o.querySelector(".thinks-grid");
-    const name = o.querySelector(".thinks-opt-name");
-    const rest = o.querySelectorAll(".thinks-opt-what, .thinks-opt-from");
-    const delay = k * 0.16;
-    if (reduced) {
-      gsap.set(wrap, { clipPath: "inset(0 0 0% 0)" }); gsap.set([name, ...rest], { opacity: 1, y: 0 });
-      if (visible) demo.start();
-      return;
-    }
-    const kw = { w: 50, g: 200 };
-    const tl = gsap.timeline({ delay });
-    tl.fromTo(kw, { w: 50, g: 200 }, { w: WDTH[op.kind], g: 800, duration: 0.7, ease: "snap", onUpdate: () => setKind(k, kw.w.toFixed(1), kw.g.toFixed(0)) }, 0)
-      .fromTo(kindSpans[k], { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "out", stagger: 0.03 }, 0)
-      .set(grid, { opacity: 1 }, 0.05)
-      .fromTo(wrap, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.75, ease: "inOut" }, 0.05)
-      .fromTo(scan, { yPercent: 0, opacity: 1 }, { yPercent: 100, duration: 0.75, ease: "inOut" }, 0.05)
-      .add(() => { if (my === token && visible) demo.start(); }, 0.4)
-      .to(grid, { opacity: 0, duration: 0.5 }, 0.7)
-      .to(scan, { opacity: 0, duration: 0.2 }, 0.8)
-      .fromTo(name, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: "out" }, 0.35)
-      .fromTo(rest, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: "out", stagger: 0.06 }, 0.45);
-    name.dataset.text = op.name;
-    tl.to(name, { duration: 0.6, scrambleText: { text: op.name, chars: "upperCase", speed: 1 } }, 0.35);
-  }
-
-  // Your pick: the others step back and the prompt says what happens next.
-  function choose(k) {
-    box.classList.toggle("is-picked", k >= 0);
-    opts.forEach((o, j) => { o.classList.toggle("is-pick", j === k); const b = o.querySelector(".thinks-pick"); b.setAttribute("aria-pressed", String(j === k)); b.textContent = j === k ? "Picked" : "Pick this one"; });
-    if (k >= 0) { gsap.killTweensOf([q, r]); q.textContent = `> ${opts[k].querySelector(".thinks-opt-name").dataset.text ?? opts[k].querySelector(".thinks-opt-name").textContent}`; r.textContent = "  building it, with every state"; }
-  }
-  opts.forEach((o, k) => o.querySelector(".thinks-pick").addEventListener("click", () => { touched = true; choose(o.classList.contains("is-pick") ? -1 : k); }));
-
-  chips.forEach((c, i) => c.addEventListener("click", () => pick(i)));
-  opts.forEach((o, k) => o.querySelector(".thinks-rerun").addEventListener("click", () => {
-    const d = demos[k]; if (!d) return;
-    d.stop();
-    const wrap = o.querySelector(".thinks-stage-wrap");
-    if (!reduced) gsap.fromTo(wrap, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.5, ease: "inOut" });
-    d.start();
-  }));
-
-  // Hovering a kind word acts out its kind (once the build has settled).
-  opts.forEach((o, k) => {
-    const word = o.querySelector(".thinks-opt-kind");
-    let busy = false;
-    word.addEventListener("pointerenter", () => {
-      if (reduced || busy || o.classList.contains("is-empty")) return;
-      busy = true;
-      actOut(kindSpans[k], o.dataset.kind, () => { busy = false; });
-    });
-  });
-
-  // Live only on screen; the first visit picks for you as the box arrives (the build plays while it scrolls in), never empty.
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && cur < 0 && !touched) pick(3, { auto: true });
-  }, { rootMargin: "0px 0px 10% 0px" }).observe(box);
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible) startAll(); else stopAll();
-  }, { threshold: 0.12 }).observe(box);
-}

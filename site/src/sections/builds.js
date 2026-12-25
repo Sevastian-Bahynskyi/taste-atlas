@@ -30,7 +30,7 @@ const walk = list.filter((b) => b.walk).slice(0, 5), N = walk.length;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const NUM = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-const urlOf = (b) => new URL(`gallery/skills/taste-atlas/builds/${b.slug}/${b.page ?? ""}`, document.baseURI).href;
+export const urlOf = (b) => new URL(`gallery/skills/taste-atlas/builds/${b.slug}/${b.page ?? ""}`, document.baseURI).href;
 const codeOf = (b) => `https://github.com/sevastian-bahynskyi/taste-atlas/tree/main/skills/taste-atlas/builds/${b.slug}`;
 const linear = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
 const lightOf = (b) => b.light ?? b.ground;
