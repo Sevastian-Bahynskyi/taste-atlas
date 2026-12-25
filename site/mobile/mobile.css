@@ -125,6 +125,10 @@ dialog::backdrop { background: var(--k); }
   #now { padding-inline: 6px; }
 }
 
+/* These apps are drawn for an upright phone. On its side one says so; the demo keeps its place underneath. */
+@media (max-height: 519px) and (min-width: 560px) {
+  .screen::after { content: "Turn the phone upright to play."; position: absolute; inset: 0; display: grid; place-items: center; background: var(--k2); font: 500 var(--fs-body)/1.45 var(--mono); }
+}
 @media (max-width: 760px) {
   :root { --shot: min(62vw, 300px); }
   .mast { height: 76px; gap: 12px; justify-content: space-between; }

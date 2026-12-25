@@ -80,7 +80,7 @@ function Front(): ReactElement {
   const nav = useNav();
   const card = useCard();
   const started = !!card.text.trim() || !!card.to.name;
-  const w = Math.min(width - 84, (height - top - bottom - (height < 720 ? 392 : 352)) * 0.75);
+  const w = Math.max(120, Math.min(width - 84, (height - top - bottom - (height < 720 ? 392 : 352)) * 0.75)); // in a low window it scrolls
   return (
     <View style={{ flex: 1 }}>
       <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ flexGrow: 1, paddingTop: top + 50, justifyContent: "space-between", gap: 14 }}>
