@@ -101,6 +101,16 @@ vv.addEventListener("resize", lift); vv.addEventListener("scroll", lift);   // b
 - **Haptics:** `navigator.vibrate(8)` works on Android only. The hidden-switch trick for iPhone stopped in iOS 26.5 (https://unpkg.com/ios-haptics@3.1.1/README.md). A real `<input type="checkbox" switch>` still gives the system's own tick. Let snap and movement carry the feel.
 - **Install:** manifest, 512 px icon, `display: standalone`, your own back button inside. iOS has no install prompt; explain Share, Add to Home Screen only to people who came back.
 
+## Memory: the page iOS closes
+
+iPhone Safari and Chrome (same engine) end a page that takes too much memory, and all the visitor sees is "Can't open this page". A desktop browser at phone size never shows it. The Atlas's own site failed this way on its first evening.
+
+- **Layers.** Each element with `will-change: transform` or a 3D transform is a picture in memory: width × height × 9 (at 3x) × 4 bytes. One 1500 × 1200 px drawing is 65 MB, even scaled down or off screen. Draw it at the size it is seen, crop it to the view, `display: none` when it is out, and keep SVG filter regions just as tight.
+- **Shaders.** Compile when first shown and one at a time. Ninety compiled ahead cost over 100 MB before the first scroll.
+- **One 3D scene.** Never a second WebGL page in an iframe: show a still and open the page.
+- **A way back.** Set a `sessionStorage` flag on load and clear it on `pagehide` and when hidden. Still set at the next load means the page was killed: start without WebGL. `site/index.html` in the Atlas repository does this in ten lines.
+- **Measure in WebKit**: `npx playwright install webkit`, an iPhone profile, and watch the web process grow section by section. Compare versions with it. The real limit only shows on a phone.
+
 ## Check on a real phone
 
 Safari on an iPhone and Chrome on a mid-range Android: scroll slowly and hard with the address bar showing and hidden · swipe back from every overlay · focus the last field · rotate · 200% text · Reduce Motion · Low Power Mode · in sunlight · in an app's built-in browser. Emulators miss toolbars, keyboard, throw and heat. Then run [verify](../scripts/README.md#browser-verification).

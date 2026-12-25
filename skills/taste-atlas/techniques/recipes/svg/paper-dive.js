@@ -22,12 +22,21 @@ export function mount(el, opts = {}) {
   /** One sheet. at: how deep the eye is when the sheet sits as drawn; near: speed (1 = the plane of the line). */
   const sheet = (at, near, h, draw, { shadow = 10, w = 1500, y = 0, drift = 0, under } = {}) => {
     const box = document.createElement("div"), pad = 50; box.style.cssText = `position:absolute;left:50%;top:0;will-change:transform;transform-origin:0 0`;
-    const svg = s("svg", { viewBox: `${-w / 2} ${-pad} ${w} ${h + pad * 2}`, width: w, height: h + pad * 2, "aria-hidden": "true" }, null); svg.style.cssText = `display:block;position:absolute;left:${-w / 2}px;top:${-pad}px;overflow:visible`;
-    const defs = s("defs", {}, svg), id = uid("sh"), flt = s("filter", { id, x: "-5%", y: "-20%", width: "110%", height: "140%", "color-interpolation-filters": "sRGB" }, defs);
+    const svg = s("svg", { viewBox: `${-w / 2} ${-pad} ${w} ${h + pad * 2}`, "aria-hidden": "true" }, null); svg.style.cssText = "display:block;position:absolute;overflow:visible";
+    const defs = s("defs", {}, svg), id = uid("sh"), flt = s("filter", { id, filterUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" }, defs);
     s("feDropShadow", { dx: 0, dy: f(-shadow * 0.25), stdDeviation: f(shadow), "flood-color": c.ink, "flood-opacity": 0.42 }, flt); // light comes from the front and below the cut, as in a light box
     const g = s("g", shadow ? { filter: `url(#${id})` } : {}, svg); draw(g, defs); box.append(svg);
-    if (under) { const fill = document.createElement("div"); fill.style.cssText = `position:absolute;left:${-w / 2}px;top:${h - 1}px;width:${w}px;height:2600px;background:${under}`; box.append(fill); }
-    host.append(box); sheets.push({ box, at, near, y, drift }); return svg;
+    const fill = under && document.createElement("div"); if (fill) { fill.style.cssText = `position:absolute;background:${under}`; box.append(fill); }
+    host.append(box); sheets.push({ box, svg, flt, fill, w, h, pad, at, near, y, drift }); return svg;
+  };
+  // Each sheet is a layer of its own in memory, so it is drawn at the size it is seen and no wider than the view, and
+  // render() takes it out when it is off screen. At full size and all at once they held 900 MB on a phone, and iOS closed the page.
+  const fit = (q, k, W) => {
+    const w = Math.min(q.w, W / k + Math.abs(q.drift) * 5 + 40), css = (o, v) => { for (const n in v) o.style[n] = v[n] * k + "px"; };
+    q.svg.setAttribute("viewBox", `${f(-w / 2)} ${-q.pad} ${f(w)} ${q.h + q.pad * 2}`); q.svg.style.overflow = w < q.w ? "hidden" : "visible";
+    css(q.svg, { left: -w / 2, top: -q.pad, width: w, height: q.h + q.pad * 2 });
+    for (const [n, v] of [["x", -w / 2 - 20], ["y", -q.pad], ["width", w + 40], ["height", q.h + q.pad * 2]]) q.flt.setAttribute(n, f(v)); // the shadow too: its buffers are as big as its region
+    if (q.fill) css(q.fill, { left: -w / 2, top: q.h - 1, width: w, height: 700 }); // down to the next sheet, which hides the rest
   };
   const P = (d, attrs, g) => s("path", { d, ...attrs }, g);
   const cutEdge = (d, col, g, k = 0.3) => { P(d, { fill: col }, g); P(d, { fill: "none", stroke: mix(col, "#ffffff", k), "stroke-width": 1.6 }, g); }; // the pale core of the paper, seen at the cut
@@ -100,7 +109,10 @@ export function mount(el, opts = {}) {
     for (const q of sheets) {
       const slim = W < 700 && q.near > 0.88 && q.near < 0.95 ? 0.52 : 1, pivot = 410; // on a phone the whale has to fit between the edges
       const y = (pivot + (q.y - pivot) * slim - (eye - q.at) * q.near) * k + off, pass = (eye - q.at) / 900, x = q.drift * (pass * 1.6 + 0.18 * Math.sin(t * 0.5 + q.at + q.near * 9));
-      q.box.style.transform = `translate3d(${f(x * k)}px,${f(y)}px,0) scale(${f(k * slim * 1000) / 1000})`;
+      const ks = k * slim, seen = y + (q.h + q.pad + (q.fill ? 700 : 0)) * ks > 0 && y - q.pad * ks < H;
+      if (seen && q.sized !== ks + W * 1e3) { q.sized = ks + W * 1e3; fit(q, ks, W); }
+      if (seen !== q.seen) { q.seen = seen; q.box.style.display = seen ? "" : "none"; }
+      if (seen) q.box.style.transform = `translate3d(${f(x * k)}px,${f(y)}px,0)`;
     }
     opts.onDepth?.(Math.round(clamp((p - 0.08) / 0.92) * metres));
   };

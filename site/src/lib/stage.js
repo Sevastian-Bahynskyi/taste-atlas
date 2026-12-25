@@ -40,8 +40,13 @@ function source(name) {
 // Shaders compile off the main thread where the driver allows it (KHR_parallel_shader_compile): a program is only
 // used once the GPU says it is linked, so a first draw never stalls the page. Idle time warms the rest ahead.
 let parallel = null;
+// On a phone one shader starts at a time, 80 ms apart: forty at once is a spike iOS answers by closing the page.
+// Until its turn comes a shader is simply not ready, which every caller already handles.
+const gently = matchMedia("(pointer: coarse)").matches, WAIT = { wait: true };
+let compiledAt = -1e9;
 function program(name) {
   if (programs.has(name)) return programs.get(name);
+  if (gently) { if (performance.now() - compiledAt < 80) return WAIT; compiledAt = performance.now(); }
   const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const p = gl.createProgram();
   const vs = compile(gl.VERTEX_SHADER, VERT), fs = compile(gl.FRAGMENT_SHADER, source(name));
@@ -54,6 +59,7 @@ function program(name) {
 }
 /** True once the program can draw; reads uniforms on the first ready call. Throws on a compile error. */
 function ready(entry) {
+  if (entry.wait) return false;
   if (entry.u) return true;
   if (parallel && !gl.getProgramParameter(entry.p, parallel.COMPLETION_STATUS_KHR)) return false;
   if (!gl.getProgramParameter(entry.p, gl.LINK_STATUS)) {
@@ -63,10 +69,13 @@ function ready(entry) {
   const u = {};
   for (const k of ["R", "T", "M", "K", "TX", "TX2", "C0", "C1", "C2", "C3", "C4", "SHAPE", "OFF", "GREY", "GCON"]) u[k] = gl.getUniformLocation(entry.p, k);
   entry.u = u;
+  gl.deleteShader(entry.vs); gl.deleteShader(entry.fs); // linked: the driver can let the sources go
   return true;
 }
 /** Compile the given recipes ahead, one per idle slice, so they are linked before anyone scrolls to them. */
 export function warm(names) {
+  // A phone compiles a shader when it first shows it. Making all ninety ahead cost Safari over 100 MB, and iOS closed the page.
+  if (matchMedia("(pointer: coarse)").matches) return;
   if (!init()) return;
   const queue = names.filter((n) => !programs.has(n));
   const idle = window.requestIdleCallback ?? ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 60));

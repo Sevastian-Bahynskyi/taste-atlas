@@ -100,7 +100,7 @@ export default {
     function setMast() {
       if (!art) return;
       mastTall = view.w / H < TALL;
-      for (const [k, w, gap] of [["universe", "THE UNIVERSE", 0.06], ["average", "THE AVERAGE", 0.52]]) { const c = document.createElement("canvas"); c.width = 2048; c.height = mastTall ? 2048 : 512; drawMast(c.getContext("2d"), c.width, c.height, w, mastTall, gap); art.words[k] = { tex: upload(c, { mipmap: true }) }; }
+      for (const [k, w, gap] of [["universe", "THE UNIVERSE", 0.06], ["average", "THE AVERAGE", 0.52]]) { const c = document.createElement("canvas"); c.width = phone() ? 1024 : 2048; c.height = c.width / (mastTall ? 1 : 4); drawMast(c.getContext("2d"), c.width, c.height, w, mastTall, gap); art.words[k] = { tex: upload(c, { mipmap: true }) }; }
     }
     const sheetArt = () => { const c = document.createElement("canvas"), k = phone() ? 0.5 : 1; c.width = c.height = SHEET * k; const x = c.getContext("2d"); x.scale(k, k); drawPieces(x); return { tex: upload(c, { mipmap: true, premultiply: true }) }; };
     const paintGrey = () => drawGrey(greyCv, pin.offsetWidth || view.w, H, Math.min(2, devicePixelRatio || 1));

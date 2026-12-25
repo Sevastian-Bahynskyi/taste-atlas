@@ -103,6 +103,7 @@ Learned while making [four builds](builds/README.md) and the Atlas's own site. E
 - **Neighbouring sections need different silhouettes**, not just different content. Four 3D walls of tiles in a row read as one long section.
 - **If the copy promises an action, show it.** "It swallows every default" needs something being swallowed.
 - **Words over a moving picture** leave before the light arrives, or stand on a plate.
+- **Emulating a phone is not testing on one.** This site passed every phone-sized check and was then closed by a real iPhone for using too much memory: [what to measure](mobile/mobile-web.md#memory-the-page-ios-closes).
 - **Cut hard from spectacle to the ordinary task.** Booking, basket and price are plain pages in the same type and colour.
 
 ## 7. Pages behind this one

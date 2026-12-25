@@ -11,6 +11,7 @@
 .bd-site { position: absolute; inset: 0; cursor: pointer; background: var(--ground); }
 .bd-room { position: absolute; inset: 0; transform-origin: 50% 50%; background: var(--ground); display: grid; place-items: center; }
 .bd-room iframe { width: 100%; height: 100%; border: 0; pointer-events: none; background: var(--ground); }
+.bd-room img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .bd-room iframe.is-app { width: min(100%, 430px); }
 .is-inside .bd-room iframe { pointer-events: auto; } .is-inside .bd-site { cursor: auto; }
 /* the leaf swings towards you, hinged on the left */

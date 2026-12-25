@@ -5940,7 +5940,7 @@
    "see": "Paper sheets with real shadows: a boat, a shoal, a whale, jellyfish, and a lamp on the sea floor, joined by one fishing line.",
    "story": "0 surface, 0.24 shoal, 0.48 whale, 0.72 jellyfish, 1 sea floor",
    "file": "svg/paper-dive.js",
-   "bytes": 16128,
+   "bytes": 17248,
    "poster": "posters/paper-dive.webp",
    "opts": {
     "by": "time",

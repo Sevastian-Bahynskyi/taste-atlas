@@ -23,6 +23,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const NUM = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const urlOf = (b) => new URL(`gallery/skills/taste-atlas/builds/${b.slug}/${b.page ?? ""}`, document.baseURI).href;
 
+// A phone can't hold a second 3D site inside this one: it shows a still behind the door, and walking in opens the build itself.
+const small = matchMedia("(pointer: coarse)").matches || !!window.__lite;
+
 export default {
   id: "builds",
   mount(el) {
@@ -70,7 +73,9 @@ export default {
     }
     function load() {
       room.replaceChildren(); if (!S.near || S.i < 0) return;
-      const b = list[S.i], f = document.createElement("iframe");
+      const b = list[S.i];
+      if (small && !asked) { const still = new Image(); still.src = `doors/${b.slug}.webp`; still.alt = ""; still.decoding = "async"; room.append(still); return; }
+      const f = document.createElement("iframe");
       f.title = b.name; f.src = urlOf(b); f.tabIndex = -1; f.inert = true; f.className = b.kind === "app" ? "is-app" : "";
       room.append(f);
     }
@@ -98,6 +103,7 @@ export default {
       else { out.hidden = true; if (f) { f.inert = true; f.tabIndex = -1; } }
       gsap.to(S, { e: inside ? 1 : 0, side: 0, duration: reduced ? 0 : inside ? 1.3 : 0.8, ease: "inOut", overwrite: true, onUpdate: walk, onComplete: () => {
         walk();
+        if (inside && small && !asked) { S.inside = false; S.e = 0; root.classList.remove("is-inside"); lenis.start(); location.href = urlOf(list[S.i]); return; }
         if (inside) { if (f) { f.inert = false; f.tabIndex = 0; } out.hidden = false; out.focus({ preventScroll: true }); }
         else { S.inside = false; root.classList.remove("is-inside"); lenis.start(); enter.focus({ preventScroll: true }); }
       } });
