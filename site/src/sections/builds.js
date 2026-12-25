@@ -137,7 +137,7 @@ export default {
       if (d.t < 1) { const gr = g.createLinearGradient(0, t, 0, t + h); gr.addColorStop(0, rgba(b.rgb, 0.35 * (1 - d.t))); gr.addColorStop(1, rgba(b.rgb, 0.85 * (1 - d.t))); g.fillStyle = gr; g.fillRect(l, t, w, h); } // from far away it is light first, a page second
       g.restore();
       // two leaves, hinged at the sides, swinging towards you
-      const a = lerp(0.32, 1.98, d.open), lw = w / 2, P = Math.max(h * 2.6, lw * 5.4), ex = S.W / 2, ey = y + h * 0.05, c = Math.cos(a), z = Math.sin(a) * lw, f = P / (P - z);
+      const a = lerp(0.32, 1.86, d.open), lw = w / 2, P = Math.max(h * 2.6, lw * 5.4), ex = S.W / 2, ey = y + h * 0.05, c = Math.cos(a), z = Math.sin(a) * lw, f = P / (P - z);
       const lit = clamp((a - 1.45) / 0.3); // past a right angle you see the side the light falls on
       for (const s of [-1, 1]) {
         const hx = x + s * lw, fx = ex + (hx - s * lw * c - ex) * f, tp = ey + (t - ey) * f, bt = ey + (t + h - ey) * f, gr = g.createLinearGradient(hx, 0, fx === hx ? fx + 1 : fx, 0);
