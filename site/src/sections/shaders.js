@@ -8,6 +8,7 @@
 // WebGL2 canvas.
 import "./shaders.css";
 import { onFrame, lenis, reduced, view, ScrollTrigger } from "../lib/motion.js";
+import { SHORT } from "../lib/page.js";
 import { recipeNames, warm, upload, layer, target, drawRecipe, variant } from "../lib/stage.js";
 import kit from "../assets/kit/kit.json";
 
@@ -55,6 +56,10 @@ const PAIRNAME = { portrait: "two portraits", product: "two product shots", arch
 const CHIP = { portrait: "Portrait", product: "Product", architecture: "Building", night: "Night", landscape: "Landscape", flowers: "Flowers", water: "Water" };
 const BROAD = new Set(["photo", "poster", "type", "number", "shape", "photo pair"]);
 
+// Touch devices get these: every one is a program, a cell and often a photo in memory.
+const PICKS = new Set(["aura", "paper-liquid-metal", "anamorphic-flare", "iridescent-film", "sc-marble", "paper-god-rays", "topographic",
+  "paper-fluted-glass", "paper-halftone-cmyk", "sc-wave-distortion", "crt-screen", "tr-ink-bleed", "tr-viscous-fingers", "tr-paper-tear", "tr-book-flip", "heat-number"]);
+
 export default {
   id: "shaders",
   mount(el, atlas) {
@@ -66,7 +71,7 @@ export default {
     const byId = Object.fromEntries(photos.map((p) => [p.id, p]));
     const pairs = kit.pairs.map(([a, b]) => ({ a: byId[a], b: byId[b], tag: byId[a].tag }));
     const s = atlas.stats;
-    const names = [...first.keys()].filter((n) => recipeNames.includes(n) && inputs[n] && !/^grain-/.test(n));
+    const names = [...first.keys()].filter((n) => recipeNames.includes(n) && inputs[n] && !/^grain-/.test(n) && (!SHORT || PICKS.has(n)));
     const N = names.length;
     const NUMS = [[String(N), "lenses"], [String(s.styles), "styles"], [String(s.ways), "ways"], [String(s.refs), "references"], [String(s.elements), "elements"]];
 
@@ -96,7 +101,7 @@ export default {
 
     /* ---------- DOM */
     el.innerHTML = `
-      <div class="lenses-pin">
+      <div class="lenses-pin" style="--leaves:${N}">
         <div class="lenses-stage">
           <div class="lenses-hit" data-cursor=""></div>
           <header class="lenses-head">
@@ -442,7 +447,7 @@ export default {
       if (atlas_) return true;
       const max = glc.getParameter(glc.MAX_TEXTURE_SIZE);
       CW = G.phone ? 192 : 256; CH = Math.round(CW * 1.25);
-      const AW = Math.min(4096, max); acols = Math.floor(AW / CW);
+      const AW = Math.min(4096, max, N * CW); acols = Math.floor(AW / CW);
       atlas_ = target(AW, Math.ceil(N / acols) * CH);
       for (const t of tiles) { t.cx = (t.l.i % acols) * CW; t.cy = Math.floor(t.l.i / acols) * CH; t.has = false; }
       hi = target(CW * 3, CH * 3, hi); hi.tile = null;

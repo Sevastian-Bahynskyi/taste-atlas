@@ -40,12 +40,11 @@
 .footer-gh:hover { text-decoration-color: currentColor; }
 #footer :focus-visible { outline-color: var(--k); } #footer .footer-act :focus-visible { outline-color: var(--pop); } #footer .is-copied :focus-visible { outline-color: var(--on-pop); }
 
-/* Fo03 sitemap as index */
-.footer-index { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); column-gap: 48px; padding-bottom: 64px; }
+/* the page's index */
+.footer-index { padding-bottom: 64px; }
 .footer-h { margin: 0 0 12px; font: 500 var(--fs-body)/1.3 var(--mono); color: color-mix(in srgb, var(--k) 70%, var(--b)); }
 .footer-index ol { list-style: none; margin: 0; padding: 0; }
-.footer-col-el ol { columns: 2; column-gap: 32px; }
-.footer-col-el li { break-inside: avoid; }
+@media (min-width: 601px) { .footer-index ol { columns: 3; column-gap: 48px; } .footer-index li { break-inside: avoid; } }
 .footer-row {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--k) 14%, transparent); color: var(--k); text-decoration: none;
@@ -79,12 +78,7 @@
 .footer-glass kbd { padding: 2px 6px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--k) 30%, transparent); font: inherit; text-transform: none; }
 .footer-panel::after { content: ""; display: block; height: 0; }
 
-@media (max-width: 1023px) {
-  .footer-index { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
-}
-/* a phone: the elements list is one column, so every name and its count shows in full */
 @media (max-width: 600px) {
-  .footer-col-el ol { columns: 1; }
   .footer-act { padding: var(--s4) var(--s4) var(--s5); margin-top: var(--s6); }
   .footer-tabs { gap: var(--s4); } .footer-tab { font-size: min(17px, 4.3vw); white-space: nowrap; }
   .footer-row { padding: 11px 0; } .footer-gh { min-height: 44px; display: inline-flex; align-items: center; }

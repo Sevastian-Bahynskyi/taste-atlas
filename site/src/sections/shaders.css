@@ -1,6 +1,7 @@
 /* The materials: a tall pin holds a sticky full-screen stage; the swatch book itself is drawn on the page canvas behind it. */
 #shaders { position: relative; }
-.lenses-pin { position: relative; height: 480vh; }
+.lenses-pin { position: relative; height: calc(100vh + var(--leaves) * 4.7vh); }
+@media (pointer: coarse), (max-width: 700px) { .lenses-pin { height: calc(100vh + var(--leaves) * 9vh); } }
 .lenses-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .lenses-hit { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
 .lenses-hit.is-held { cursor: grabbing; }

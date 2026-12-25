@@ -105,11 +105,13 @@ vv.addEventListener("resize", lift); vv.addEventListener("scroll", lift);   // b
 
 iPhone Safari and Chrome (same engine) end a page that takes too much memory, and all the visitor sees is "Can't open this page". A desktop browser at phone size never shows it. The Atlas's own site failed this way on its first evening.
 
+- **Show less first.** A section a phone never builds costs nothing. The Atlas's site has one list that says what phones get (`site/src/lib/page.js`): 6 of 11 sections, 16 of 81 materials, 6 of 12 ways. The page went from 57,000 px to about 21,000, and what scrolling through it added halved. Leave a section out in code, not with `display: none` on something already built.
+- **No filter over a whole page.** One `filter: grayscale(1) contrast(.6)` on a page-tall block cost 100 to 180 MB. Greys and contrast are plain sums on each colour, so work them out once and write the result: same picture, no filter. SVG shadow filters on many moving parts cost as much.
 - **Layers.** Each element with `will-change: transform` or a 3D transform is a picture in memory: width × height × 9 (at 3x) × 4 bytes. One 1500 × 1200 px drawing is 65 MB, even scaled down or off screen. Draw it at the size it is seen, crop it to the view, `display: none` when it is out, and keep SVG filter regions just as tight.
 - **Shaders.** Compile when first shown and one at a time. Ninety compiled ahead cost over 100 MB before the first scroll.
 - **One 3D scene.** Never a second WebGL page in an iframe: show a still and open the page.
 - **A way back.** Set a `sessionStorage` flag on load and clear it on `pagehide` and when hidden. Still set at the next load means the page was killed: start without WebGL. `site/index.html` in the Atlas repository does this in ten lines.
-- **Measure in WebKit**: `npx playwright install webkit`, an iPhone profile, and watch the web process grow section by section. Compare versions with it. The real limit only shows on a phone.
+- **Measure in WebKit**: `npx playwright install webkit`, an iPhone profile, and watch the web process grow section by section. Compare versions with it, and run a control first (stay at the top, or hide the one part you blame): two runs of the same page differ by 50 to 100 MB, so a smaller gain is not a gain. No Playwright WebKit? Ubuntu's `webkit2gtk-driver` drives the same engine. The real limit only shows on a phone.
 
 ## Check on a real phone
 

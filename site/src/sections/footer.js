@@ -4,7 +4,7 @@
 import "./footer.css";
 import { gsap, ScrollTrigger, lenis, onFrame, reduced } from "../lib/motion.js";
 import { tile } from "../lib/stage.js";
-import { SECTIONS, families, scramble, goTo, shortTitle, scrollToTarget } from "../lib/chrome.js";
+import { SECTIONS, scramble, goTo, scrollToTarget } from "../lib/chrome.js";
 
 const REPO = "https://github.com/Sevastian-Bahynskyi/taste-atlas";
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -22,7 +22,6 @@ const DRIP = [0.55, 1.35, 0.3, 0, 0.95, 1.7, 0.8, 1.9, 0.45, 1.2, 0.65];
 export default {
   id: "footer",
   mount(el, atlas) {
-    const fams = families(atlas);
     const row = (href, label, meta, data = "") =>
       `<li><a class="footer-row" href="${href}" ${data} data-cursor="Go"><span class="footer-row-t">${esc(label)}</span><span class="footer-row-m">${esc(meta)}</span></a></li>`;
     el.innerHTML = `
@@ -47,8 +46,6 @@ export default {
           </div>
           <nav class="footer-index wrapx" aria-label="Site index">
             <div class="footer-col"><h3 class="footer-h">Page</h3><ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}</ol></div>
-            <div class="footer-col footer-col-el"><h3 class="footer-h">${atlas.elements.length} elements</h3><ol>${atlas.elements.map((e, i) => row("#elements", shortTitle(e), e.ways.length + " ways", `data-kind="element" data-index="${i}"`)).join("")}</ol></div>
-            <div class="footer-col"><h3 class="footer-h">${fams.length} style families</h3><ol>${fams.map((f) => row("#styles", f.name, String(f.count), `data-kind="style" data-index="${f.first}"`)).join("")}</ol></div>
           </nav>
           <p class="footer-credits wrapx">Taste Atlas is MIT. Reels by Kevin Kopp, Dzianis Kravchu, Arshan Adili, Diego Aranda and others taught it.</p>
           <div class="footer-markwrap" aria-hidden="true">

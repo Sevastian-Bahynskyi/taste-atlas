@@ -3,6 +3,7 @@
 // re-skins the whole page (S02, src/lib/skin.js), and posters that ignite with their own shader when the wall rests (S03).
 import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
 import { createWall } from "../lib/wall.js";
+import { SHORT } from "../lib/page.js";
 import { tile, textCanvas } from "../lib/stage.js";
 import { familyName, families } from "../lib/chrome.js";
 import { SKINS, HOME, skinFonts, fullFamilies, preloadSkin, wearStyle, takeOff, worn } from "../lib/skin.js";
@@ -43,6 +44,8 @@ const FIG = {
   "Japandi / Quiet Minimal": "enso", "Organic / Biophilic": "leaf", "Folk / Elemental Folk": "folk", "Cut-paper": "torn", "Scrapbook / Collage": "tape",
   "Brutalism": "raw", "Neo-brutalism": "neo", "Anti-design": "anti", "Acid Graphics": "acid", "Maximalism": "max", "Tropical / Y2K Bubble": "bubble",
 };
+const PICKS = new Set(["Swiss Style", "Bauhaus", "Art Deco", "Memphis", "Psychedelic", "Y2K", "Vaporwave", "Pixel Art", "ASCII / Terminal", "Liquid Glass", "Grainy Gradients", "Blueprint / Technical",
+  "Kinetic Typography", "Future Medieval", "Risograph", "Halftone Print", "Editorial Serif", "Dark Luxury", "Hand-drawn Doodle", "Kawaii", "Cut-paper", "Japandi / Quiet Minimal", "Neo-brutalism", "Acid Graphics"]);
 // child nodes each figure needs (most motifs are gradients on the figure and its pseudo-elements)
 const FIG_KIDS = { shapes: 3, confetti: 5, orbs: 3, collage: 4, bubble: 4, aero: 3, anti: 4, max: 4, tape: 3, glass: 2, clay: 3, bars: 9, material: 3, bento: 5, kawaii: 3, folk: 3, torn: 2, naive: 3, neo: 2, wedge: 2 };
 const DOODLE = `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 132c8-30 30-52 58-56s52 14 54 40-22 46-50 44-42-24-30-44 40-18 46 2"/><path d="M150 46l8-16M164 60l16-6M136 38l-2-18"/><path d="M30 64c10-6 20 4 12 12s-18-2-12-12z"/></svg>`;
@@ -75,7 +78,7 @@ export default {
         <div class="open-foot"><p class="open-lede">“Historic and colourful” gets you the average. Swiss Style gets you Swiss Style. Wear one: this whole page changes clothes.</p><p class="styles-h-set" aria-hidden="true">set in Anybody</p></div>
       </header>
       <div class="styles-chips wrapx" role="toolbar" aria-label="Filter by family">
-        <button type="button" class="styles-chip is-on" aria-pressed="true" data-fam="" data-cursor="Pick">All <small>${N}</small></button>
+        <button type="button" class="styles-chip is-on" aria-pressed="true" data-fam="" data-cursor="Pick">${SHORT ? `Picks <small>${PICKS.size}</small>` : `All <small>${N}</small>`}</button>
         ${fams.map((f) => `<button type="button" class="styles-chip" aria-pressed="false" data-fam="${f.family}" data-cursor="Pick">${esc(f.name)} <small>${f.count}</small></button>`).join("")}
       </div>
       <div class="styles-wall">
@@ -204,7 +207,9 @@ export default {
     // ---------------------------------------------------------------- ribbon, filters, panel
     let lazyT = 0;
     let held = false; // while the page reflows into a new skin the wall slides under us: keep what is being shown
-    let list = styles.slice(), ribbon = null, active = "", focusedIdx = 0, inView = false;
+    // Touch devices start with a wall of picks; a family chip still brings all of that family.
+    const picks = SHORT ? styles.filter((s) => PICKS.has(s.name)) : styles;
+    let list = picks.slice(), ribbon = null, active = "", focusedIdx = 0, inView = false;
     const panel = {
       i: $(".styles-p-i"), of: $(".styles-p-of"), name: $(".styles-p-name"), fam: $(".styles-p-fam"), note: $(".styles-p-note"),
       tape: [...sec.querySelectorAll(".styles-tape i")], hex: $(".styles-p-hex"), words: $(".styles-p-words"), fits: $(".styles-p-fits"),
@@ -287,7 +292,7 @@ export default {
     // S04: chips swap the wall's posters
     const chips = [...sec.querySelectorAll(".styles-chip")];
     function filter(fam, { focusIdx = null } = {}) {
-      const next = fam ? styles.filter((s) => s.family === fam) : styles.slice();
+      const next = fam ? styles.filter((s) => s.family === fam) : picks.slice();
       active = fam;
       chips.forEach((c) => { const on = c.dataset.fam === fam; c.classList.toggle("is-on", on); c.setAttribute("aria-pressed", String(on)); });
       douse();
@@ -310,7 +315,7 @@ export default {
       const r = ribbonEl.getBoundingClientRect();
       const bring = () => {
         let k = list.findIndex((x) => x.idx === s.idx);
-        if (k < 0) { filter("", { focusIdx: s.idx }); k = s.idx; }
+        if (k < 0) { filter(picks.includes(s) ? "" : s.family, { focusIdx: s.idx }); k = list.indexOf(s); }
         ribbon.focus(k);
       };
       if (r.bottom < 0 || r.top > innerHeight) lenis.scrollTo(ribbonEl, { offset: -Math.max(0, (innerHeight - r.height) / 2), duration: 1.2, onComplete: bring });
@@ -386,7 +391,7 @@ export default {
     function ignite(s, cardEl = litCard) {
       settledStyle = s; litCard = cardEl;
       const recipe = RECIPE[s.name];
-      if (!recipe || !inView || !cardEl || lit?.card === cardEl || document.documentElement.classList.contains("skin-vt")) return;
+      if (SHORT || !recipe || !inView || !cardEl || lit?.card === cardEl || document.documentElement.classList.contains("skin-vt")) return;
       douse();
       const card = cardEl, host = card.querySelector(".styles-shader");
       const opts = { speed: 0.8 };

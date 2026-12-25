@@ -384,6 +384,8 @@
 @media (max-width: 700px) {
   .styles-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .styles-chip { flex: none; }
   .styles-hud-keys span:first-child { display: none; }
+  /* the sheet keeps what you need to use the style; its page in the skill has the rest */
+  .styles-p-marks, .styles-foot { display: none; }
   .styles-panel { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .styles-hud { left: 0; right: 0; bottom: 0; flex-wrap: wrap; align-items: baseline; row-gap: 6px; column-gap: var(--s3); padding: 12px var(--gutter) 14px; background: var(--k); border-top: 1px solid var(--line); }
   .styles-hud-n { white-space: nowrap; }

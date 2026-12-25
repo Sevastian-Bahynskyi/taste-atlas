@@ -73,15 +73,14 @@ html.skin-on .hero-claim { font-size: clamp(26px, 2.9vw, 56px); font-weight: 700
 .hero-side, .hero-hint { transition: opacity var(--d-move) var(--e-out), transform var(--d-move) var(--e-out); }
 #hero.is-opening :is(.hero-side, .hero-hint) { opacity: 0; transform: translateY(14px); }
 
-/* ---------- what is in it: a table of contents that counts itself */
-.hero-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7) var(--s8); padding-block: var(--sec-top) 0; }
-.hero-in h2 { margin: 0 0 var(--s4); font: 800 var(--fs-h3)/1 var(--display); font-variation-settings: "wdth" 84, "wght" 800; text-transform: uppercase; letter-spacing: -.005em; }
-.hero-in ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.hero-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: baseline; min-height: 58px; padding: 11px 0 10px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--b); }
-.hero-row b { font: 800 34px/1 var(--display); font-variation-settings: "wdth" 72, "wght" 780; font-variant-numeric: tabular-nums; transition: font-variation-settings var(--d-ui) var(--e-out); }
-.hero-row span { font: 400 var(--fs-body)/1.4 var(--mono); color: var(--b2); text-wrap: pretty; }
-a.hero-row:hover b { font-variation-settings: "wdth" 120, "wght" 860; }
-a.hero-row:hover span { color: var(--b); }
+/* ---------- what is in it: one line that is also a way down (desktop only) */
+.hero-in { padding-block: var(--sec-top) 0; }
+.hero-in ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.hero-row { display: block; padding: 18px 12px 18px 0; text-decoration: none; color: var(--b); }
+.hero-row b { display: block; font: 800 clamp(34px, 4vw, 64px)/1 var(--display); font-variation-settings: "wdth" 72, "wght" 780; font-variant-numeric: tabular-nums; transition: font-variation-settings var(--d-ui) var(--e-out); }
+.hero-row span { display: block; margin-top: 8px; font: 400 14px/1.4 var(--mono); color: var(--b2); }
+.hero-row:hover b { font-variation-settings: "wdth" 120, "wght" 860; }
+.hero-row:hover span { color: var(--b); }
 
 @media (max-width: 1250px) { .hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: var(--s6); } .hero-claim { font-size: 3.7vw; } }
 @media (max-width: 1100px) { .hero-n { font-size: var(--fs-note); padding: 5px 7px 6px; } }
@@ -93,7 +92,7 @@ a.hero-row:hover span { color: var(--b); }
   .hero-hint { margin-top: 0; }
   .hero-n { display: none; }
   .hero-claim, .hero-claim.is-average { margin-top: 0; }
-  .hero-in { grid-template-columns: 1fr 1fr; column-gap: var(--s6); }
+  .hero-in ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   #hero { --foot: min(410px, 60svh); }
@@ -105,9 +104,6 @@ a.hero-row:hover span { color: var(--b); }
   .hero-claim.is-average { font-size: clamp(28px, 8.6vw, 44px); }
   .hero-sub { margin-bottom: 16px; }
   .hero-ctas .btn { flex: 1; justify-content: center; }
-  .hero-long { display: none; }
-  .hero-in { grid-template-columns: 1fr; }
-  .hero-row { min-height: 50px; padding-block: 8px 7px; }
 }
 /* a phone on its side: the wall is the first screen, the words follow */
 @media (max-height: 560px) and (min-width: 601px) { #hero { --foot: auto; } .hero-first { height: auto; } .hero-wall { flex: none; height: calc(100svh - var(--chrome-top)); min-height: 220px; } .hero-foot { height: auto; } }

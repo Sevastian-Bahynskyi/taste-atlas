@@ -10,6 +10,7 @@
 // the drawn pixels are copied onto a canvas above the grey page, and the type (drawn once from the hidden named page's
 // layout) is laid over them with source-atop, so it is cut to the blob's exact shape. No DOM mask, clip or filter changes.
 import "./average.css";
+import { SECTIONS, SHORT } from "../lib/page.js";
 import { gsap, ScrollTrigger, onFrame, lenis, reduced, view, opening, D } from "../lib/motion.js";
 import { BRIEFS } from "./average-briefs.js";
 import { tile, warm, drewAt } from "../lib/stage.js";
@@ -97,6 +98,9 @@ function namedPage({ n }) {
     <div class="average-n-foot"><b>${n.foot}</b><span>${n.footText}</span></div>`;
 }
 
+// The fall ends in the universe, which the short version leaves out.
+const CAN_FALL = SECTIONS.some(([id]) => id === "universe");
+
 export default {
   id: "average",
   mount(el, atlas) {
@@ -137,7 +141,7 @@ export default {
           <span class="average-bar-ask" id="average-ask">A website for a</span>
           <div class="average-briefs" role="group" aria-labelledby="average-ask">${BRIEFS.map((b) => `<button type="button" aria-pressed="${b === first}" data-id="${b.id}">${b.id}</button>`).join("")}</div>
           <button class="btn go average-all" type="button" aria-pressed="false">Name a style</button>
-          <button class="btn average-fall" type="button">Fall in</button>
+          ${CAN_FALL ? `<button class="btn average-fall" type="button">Fall in</button>` : ""}
         </div>
       </div>
 
@@ -324,7 +328,7 @@ function torch(el) {
   let typeCv = null, typeDpr = 1;
   function buildType() {
     // ~12 M px at most (a tall exhibit at 2x); the overlay copies it 1:1 when the ratios match
-    typeDpr = Math.min(outDpr(), Math.sqrt(12e6 / Math.max(1, geo.w * geo.h)));
+    typeDpr = Math.min(outDpr(), Math.sqrt((SHORT ? 4e6 : 12e6) / Math.max(1, geo.w * geo.h)));
     typeCv = typeCv || document.createElement("canvas");
     drawNamed(typeCv, named, typeDpr);
   }
@@ -640,7 +644,7 @@ function torch(el) {
     if (kb) uni?.pin.querySelector(".uni-rail button")?.focus({ preventScroll: true });
   }
 
-  fallBtn.addEventListener("click", (e) => {
+  fallBtn?.addEventListener("click", (e) => {
     if (fall.mode >= 2) return;
     if (!gl) { const uni = document.getElementById("universe"); if (uni) lenis.scrollTo(uni, { duration: 1.2 }); return; }
     fall.auto = true; fall.kb = e.detail === 0; // a keyboard press: focus follows to the universe
@@ -656,7 +660,7 @@ function torch(el) {
       // The charge: only once the blob holds the whole exhibit, and only while held (or asked for by the button).
       const holding = (held || F.auto) && on;
       if (!holding) F.heldAt = 0; else if (!F.heldAt) F.heldAt = now;
-      const go = holding && now - F.heldAt > (F.auto ? 450 : 650) && (reduced || open.v > 0.85);
+      const go = CAN_FALL && holding && now - F.heldAt > (F.auto ? 450 : 650) && (reduced || open.v > 0.85);
       F.c = go ? Math.min(1, F.c + dt / (F.auto ? 1.0 : CHARGE)) : Math.max(0, F.c - dt / 0.4);
       if (!holding) F.auto = false;
       if (F.c >= 1) commit();
