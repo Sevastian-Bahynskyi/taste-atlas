@@ -11,6 +11,7 @@ Editing it:
 - **Whole-site pages** (`sites.md`, `sites/`), the **web kit** (`kit/`) and the **native kit** (`native/kit/`) are hand-written. A measured claim about a real site carries its URL and says whether it was seen or read. The kit stays neutral: a look belongs in a skin or a build.
 - **Drawn recipes** (`techniques/recipes/svg/`, `scenes/`) are listed in `techniques/recipes/visuals.json` with a poster; each frame is a pure function of story progress and time.
 - **Builds** (`builds/<slug>/`) are finished examples with a README that explains the path. Never copy one's look into the kit or another build.
+- **Plans** (`plans/`): `plan.md` is the order of work, `audit.md` the list of findings (tick a line when it is fixed and tried again in a browser), `catalogue.md` the ideas for new builds. The skill doesn't load them.
 - After any edit: `node scripts/build.mjs`, `node scripts/build-library.mjs` and `node scripts/build-native.mjs`, then `node scripts/check-structure.mjs`, which must pass before a commit.
 - Don't restate what Impeccable, Emil or the Expo skills already say; link the skill.
 - Techniques are this repo's own sketches, not references. Keep `techniques/recipes/gallery.json` in sync when you add a recipe, and check the root `index.html` (served over HTTP) shows it without console errors.
