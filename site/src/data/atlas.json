@@ -1,7 +1,7 @@
 {
  "stats": {
   "elements": 20,
-  "ways": 209,
+  "ways": 210,
   "stars": 62,
   "styles": 71,
   "families": 10,
@@ -20,7 +20,7 @@
    "id": "navigation-web",
    "title": "Navigation",
    "job": "show where you are and get you anywhere in one or two moves, then get out of the way of the content.",
-   "twoPlusOne": "the third colour on the one call to action inside the open menu (Contact, Book, Start), never on every link.",
+   "twoPlusOne": "The third colour on the one call to action inside the open menu (Contact, Book, Start), never on every link.",
    "reels": [
     "https://www.instagram.com/reel/DgbTe9aIbU8/"
    ],
@@ -29,73 +29,73 @@
      "name": "Morphing menu",
      "desc": "The menu button grows into the panel; images change as you hover or click links.",
      "star": true,
-     "seen": "The menu button grows into the panel; images change as you hover or click links"
+     "seen": ""
     },
     {
      "name": "Top morph",
      "desc": "A bar pinned at the top stretches into the menu with a small bounce.",
      "star": true,
-     "seen": "A bar pinned at the top stretches into the menu with a small bounce"
+     "seen": ""
     },
     {
      "name": "Pill grows",
      "desc": "A small pill stretches into the full menu.",
      "star": true,
-     "seen": "A small pill stretches into the full menu"
+     "seen": ""
     },
     {
      "name": "Bottom morph",
      "desc": "A bar at the bottom of the page grows up into the menu; thumb-friendly on phones.",
      "star": true,
-     "seen": "A bar at the bottom of the page grows up into the menu; thumb-friendly on phones"
+     "seen": ""
     },
     {
      "name": "Layered drawer",
      "desc": "Coloured layers fall one after another, then the links.",
      "star": false,
-     "seen": "Coloured layers fall one after another, then the links"
+     "seen": ""
     },
     {
      "name": "Push drawer",
      "desc": "The menu slides in from the side and pushes the page over, as if it lived underneath.",
      "star": false,
-     "seen": "The menu slides in from the side and pushes the page over, as if it lived underneath"
+     "seen": ""
     },
     {
      "name": "Push-down drawer",
      "desc": "The whole page slides down and reveals the links under it.",
      "star": true,
-     "seen": "The whole page slides down and reveals the links under it"
+     "seen": ""
     },
     {
      "name": "Diagonal full screen",
      "desc": "The page moves away diagonally; the menu comes in on the diagonal.",
      "star": true,
-     "seen": "The page moves away diagonally; the menu comes in on the diagonal"
+     "seen": ""
     },
     {
      "name": "Page drop",
      "desc": "The page drops and the other pages appear stacked above it, like cards.",
      "star": false,
-     "seen": "The page drops and the other pages appear stacked above it, like cards"
+     "seen": ""
     },
     {
      "name": "Serif side drawer",
      "desc": "A drawer grows from the button; links set in a large serif.",
      "star": false,
-     "seen": "A drawer grows from the button; links set in a large serif"
+     "seen": ""
     },
     {
      "name": "Hide on scroll down, show on scroll up",
      "desc": "The bar leaves while you read on and returns when you turn back; a good default for long pages.",
      "star": false,
-     "seen": "The bar leaves while you read on and returns when you turn back; a good default for long pages"
+     "seen": ""
     },
     {
      "name": "Index as navigation",
      "desc": "The home page is the list of pages/projects (rows, hover previews).",
      "star": false,
-     "seen": "The home page is the list of pages/projects (rows, hover previews)"
+     "seen": ""
     }
    ]
   },
@@ -103,7 +103,7 @@
    "id": "tab-bar",
    "title": "Tab bar and app navigation",
    "job": "move between the app's 3–5 main places with one thumb, and always show where you are.",
-   "twoPlusOne": "keep the system tint on the selected tab; the third colour belongs to the screen's main action, not the bar.",
+   "twoPlusOne": "Keep the system tint on the selected tab; the third colour belongs to the screen's main action, not the bar.",
    "reels": [
     "https://www.instagram.com/reel/Dgtu1cRyLXi/"
    ],
@@ -112,79 +112,79 @@
      "name": "Native tabs",
      "desc": "IOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab).",
      "star": false,
-     "seen": "iOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab)"
+     "seen": ""
     },
     {
      "name": "Shrinks on scroll",
      "desc": "Bar collapses to icons or a pill while reading, comes back on scroll up.",
      "star": true,
-     "seen": "Bar collapses to icons or a pill while reading, comes back on scroll up"
+     "seen": ""
     },
     {
      "name": "Floating pill",
      "desc": "A detached rounded bar above the content.",
      "star": true,
-     "seen": "A detached rounded bar above the content"
+     "seen": ""
     },
     {
      "name": "Grows into a menu",
      "desc": "The bar expands upward into a sheet of more destinations.",
      "star": true,
-     "seen": "The bar expands upward into a sheet of more destinations"
+     "seen": ""
     },
     {
      "name": "Swipe between tabs",
      "desc": "Pager: tabs follow the finger, indicator slides.",
      "star": true,
-     "seen": "Pager: tabs follow the finger, indicator slides"
+     "seen": ""
     },
     {
      "name": "Animated tab icons",
      "desc": "Icon plays a short state change when selected.",
      "star": false,
-     "seen": "Icon plays a short state change when selected"
+     "seen": ""
     },
     {
      "name": "Search at the bottom",
      "desc": "Search field sits by the thumb, rises with the keyboard.",
      "star": true,
-     "seen": "Search field sits by the thumb, rises with the keyboard"
+     "seen": ""
     },
     {
      "name": "Side drawer pushes screen",
      "desc": "Drawer slides the whole screen over.",
      "star": false,
-     "seen": "Drawer slides the whole screen over"
+     "seen": ""
     },
     {
      "name": "Hold a tab for shortcuts",
      "desc": "Long-press opens quick actions (like a context menu).",
      "star": true,
-     "seen": "Long-press opens quick actions (like a context menu)"
+     "seen": ""
     },
     {
      "name": "Big title collapses",
      "desc": "Large title shrinks into the nav bar on scroll.",
      "star": true,
-     "seen": "Large title shrinks into the nav bar on scroll"
+     "seen": ""
     },
     {
      "name": "Swipe back anywhere",
      "desc": "Full-screen back gesture, not only the edge.",
      "star": true,
-     "seen": "Full-screen back gesture, not only the edge"
+     "seen": ""
     },
     {
      "name": "Slides the way you tapped",
      "desc": "The new tab enters from the side of the tab you tapped.",
      "star": false,
-     "seen": "The new tab enters from the side of the tab you tapped"
+     "seen": ""
     },
     {
      "name": "Glass bar over a rich picture",
      "desc": "The system glass bar floats over full-bleed content.",
      "star": false,
-     "seen": "The system glass bar floats over full-bleed content"
+     "seen": ""
     }
    ]
   },
@@ -192,7 +192,7 @@
    "id": "buttons-controls",
    "title": "Buttons and controls",
    "job": "say what will happen, react the instant you touch it, and show what it is doing, did, or why it can't.",
-   "twoPlusOne": "the third colour on the primary action only; secondary buttons stay in the two main colours.",
+   "twoPlusOne": "The third colour on the primary action only; secondary buttons stay in the two main colours.",
    "reels": [
     "https://www.instagram.com/reel/Dgp_nxgSOdu/",
     "https://www.instagram.com/reel/Dgi0rGOIn31/"
@@ -202,67 +202,67 @@
      "name": "Spinner, then check",
      "desc": "The label becomes a spinner, then a drawn tick, then the label returns.",
      "star": true,
-     "seen": "The label becomes a spinner, then a drawn tick, then the label returns"
+     "seen": ""
     },
     {
      "name": "Hold to confirm",
      "desc": "Fills while held; release early cancels (destructive or paid actions).",
      "star": true,
-     "seen": "Fills while held; release early cancels (destructive or paid actions)"
+     "seen": ""
     },
     {
      "name": "Slide to confirm",
      "desc": "A thumb you drag to the end.",
      "star": true,
-     "seen": "A thumb you drag to the end"
+     "seen": ""
     },
     {
      "name": "Shake on wrong input",
      "desc": "A short horizontal shake + haptic.",
      "star": true,
-     "seen": "A short horizontal shake + haptic"
+     "seen": ""
     },
     {
      "name": "Heart pops with a buzz",
      "desc": "Scale pop + particles + light haptic.",
      "star": false,
-     "seen": "Scale pop + particles + light haptic"
+     "seen": ""
     },
     {
      "name": "Grows into the next screen",
      "desc": "The button expands into the screen it opens (shared element).",
      "star": true,
-     "seen": "The button expands into the screen it opens (shared element)"
+     "seen": ""
     },
     {
      "name": "\"Copied\" for a second",
      "desc": "Label swaps, then returns.",
      "star": true,
-     "seen": "Label swaps, then returns"
+     "seen": ""
     },
     {
      "name": "Disabled says why",
      "desc": "Tapping a grey button explains what's missing.",
      "star": true,
-     "seen": "Tapping a grey button explains what's missing"
+     "seen": ""
     },
     {
      "name": "Plus opens three actions",
      "desc": "FAB fans out into actions.",
      "star": true,
-     "seen": "FAB fans out into actions"
+     "seen": ""
     },
     {
      "name": "Switch with a bounce",
      "desc": "Thumb overshoots slightly.",
      "star": false,
-     "seen": "Thumb overshoots slightly"
+     "seen": ""
     },
     {
      "name": "System glass",
      "desc": "The button is made of iOS 26 glass and picks up what is behind it.",
      "star": true,
-     "seen": "The button is made of iOS 26 glass and picks up what is behind it"
+     "seen": ""
     },
     {
      "name": "Liquid arrow",
@@ -336,7 +336,7 @@
    "id": "toggles-segmented",
    "title": "Toggles, segmented controls and pickers",
    "job": "switch between a few options and show the current one at a glance (monthly/yearly, list/grid, a colourway).",
-   "twoPlusOne": "the third colour on the recommended plan's button, not on the toggle.",
+   "twoPlusOne": "The third colour on the recommended plan's button, not on the toggle.",
    "reels": [
     "https://www.instagram.com/reel/Dgp_nxgSOdu/"
    ],
@@ -345,37 +345,37 @@
      "name": "Sliding pill",
      "desc": "One highlight slides under the active option.",
      "star": false,
-     "seen": "One highlight slides under the active option"
+     "seen": ""
     },
     {
      "name": "Rolling value",
      "desc": "The price or number rolls to the new value when you switch.",
      "star": false,
-     "seen": "The price or number rolls to the new value when you switch"
+     "seen": ""
     },
     {
      "name": "Morphing card",
      "desc": "The whole card retints or resizes with the choice.",
      "star": false,
-     "seen": "The whole card retints or resizes with the choice"
+     "seen": ""
     },
     {
      "name": "Colourway picker",
      "desc": "Each swatch restages the product in its own world.",
      "star": false,
-     "seen": "Each swatch restages the product in its own world"
+     "seen": ""
     },
     {
      "name": "Native segmented / switch",
      "desc": "System control, free accessibility and haptics.",
      "star": false,
-     "seen": "System control, free accessibility and haptics"
+     "seen": ""
     },
     {
      "name": "Switch with a bounce",
      "desc": "The thumb overshoots slightly.",
      "star": false,
-     "seen": "The thumb overshoots slightly"
+     "seen": ""
     }
    ]
   },
@@ -383,7 +383,7 @@
    "id": "forms-inputs",
    "title": "Forms and inputs",
    "job": "get correct input with the least effort and no surprises; checkout, sign-up, settings.",
-   "twoPlusOne": "the third colour goes on the submit or pay button only.",
+   "twoPlusOne": "The third colour goes on the submit or pay button only.",
    "reels": [
     "https://www.instagram.com/reel/Dgp_nxgSOdu/"
    ],
@@ -392,43 +392,43 @@
      "name": "One-page checkout with wallet first",
      "desc": "Apple Pay / Google Pay on top, the card form below, address autocomplete.",
      "star": false,
-     "seen": "Apple Pay / Google Pay on top, the card form below, address autocomplete"
+     "seen": ""
     },
     {
      "name": "Steps as trays",
      "desc": "Each step slides up as its own small sheet; \"Continue\" morphs into \"Confirm\".",
      "star": false,
-     "seen": "Each step slides up as its own small sheet; \"Continue\" morphs into \"Confirm\""
+     "seen": ""
     },
     {
      "name": "Pay button that explains its state",
      "desc": "Spinner, then a drawn tick; disabled says what's missing.",
      "star": true,
-     "seen": "Spinner, then a drawn tick; disabled says what's missing"
+     "seen": ""
     },
     {
      "name": "Hold or slide to confirm",
      "desc": "For payment or delete only.",
      "star": true,
-     "seen": "For payment or delete only"
+     "seen": ""
     },
     {
      "name": "Shake on a wrong code",
      "desc": "Short shake + error haptic, the field keeps its value.",
      "star": true,
-     "seen": "Short shake + error haptic, the field keeps its value"
+     "seen": ""
     },
     {
      "name": "One question per screen",
      "desc": "Typeform-style, progress always visible.",
      "star": false,
-     "seen": "Typeform-style, progress always visible"
+     "seen": ""
     },
     {
      "name": "Inline validation after blur",
      "desc": "Errors in place with the fix, never on every key.",
      "star": false,
-     "seen": "Errors in place with the fix, never on every key"
+     "seen": ""
     }
    ]
   },
@@ -436,7 +436,7 @@
    "id": "hero",
    "title": "Hero (first screen)",
    "job": "say what this is and why it matters in one look, and set the page's one signature.",
-   "twoPlusOne": "the third colour on the hero's one button or one highlighted word, nowhere else on the first screen.",
+   "twoPlusOne": "The third colour on the hero's one button or one highlighted word, nowhere else on the first screen.",
    "reels": [
     "https://www.instagram.com/reel/DggL9gwqxbW/",
     "https://www.instagram.com/reel/DgqhvlxoEa1/"
@@ -490,7 +490,7 @@
    "id": "steps-how-it-works",
    "title": "Steps and \"how it works\"",
    "job": "explain a process in 3–5 steps so people understand it before they try it.",
-   "twoPlusOne": "the third colour marks the current step, or the step's one action.",
+   "twoPlusOne": "The third colour marks the current step, or the step's one action.",
    "reels": [
     "https://www.instagram.com/reel/DgdzEbsIdqC/"
    ],
@@ -499,43 +499,43 @@
      "name": "Taken apart by the scroll",
      "desc": "The product (or the UI) separates into its parts as you scroll; each part gets one line.",
      "star": false,
-     "seen": "The product (or the UI) separates into its parts as you scroll; each part gets one line"
+     "seen": ""
     },
     {
      "name": "Numbered rows that expand",
      "desc": "Oversized numbers; each row widens or unfolds as it enters.",
      "star": true,
-     "seen": "Oversized numbers; each row widens or unfolds as it enters"
+     "seen": ""
     },
     {
      "name": "A pinned demo that plays as you read",
      "desc": "The product UI stays pinned; each step changes what it shows.",
      "star": false,
-     "seen": "The product UI stays pinned; each step changes what it shows"
+     "seen": ""
     },
     {
      "name": "Stacking cards with depth",
      "desc": "Each step slides over the last.",
      "star": false,
-     "seen": "Each step slides over the last"
+     "seen": ""
     },
     {
      "name": "Sticky grid assemble",
      "desc": "The steps assemble into one picture.",
      "star": false,
-     "seen": "The steps assemble into one picture"
+     "seen": ""
     },
     {
      "name": "A gesture that teaches it",
      "desc": "Do the first step yourself (draw, drag, tap).",
      "star": false,
-     "seen": "Do the first step yourself (draw, drag, tap)"
+     "seen": ""
     },
     {
      "name": "A timeline",
      "desc": "Steps on a line with real times or dates.",
      "star": false,
-     "seen": "Steps on a line with real times or dates"
+     "seen": ""
     }
    ]
   },
@@ -543,7 +543,7 @@
    "id": "lists-sections",
    "title": "Lists of services, projects, features",
    "job": "let people scan many items quickly and open the one they want; it's where most templates look identical.",
-   "twoPlusOne": "the third colour on the hovered or open row, or on its arrow.",
+   "twoPlusOne": "The third colour on the hovered or open row, or on its arrow.",
    "reels": [
     "https://www.instagram.com/reel/DgdzEbsIdqC/"
    ],
@@ -614,7 +614,7 @@
    "id": "cards-galleries",
    "title": "Cards, galleries and carousels",
    "job": "browse a set of things (work, products, photos) and pick one, quickly, on a phone too.",
-   "twoPlusOne": "the third colour on the active card's indicator or its action.",
+   "twoPlusOne": "The third colour on the active card's indicator or its action.",
    "reels": [],
    "ways": [
     {
@@ -707,56 +707,56 @@
    "id": "sheets-modals",
    "title": "Sheets, drawers and modals",
    "job": "show a focused task on top of the context, and let people leave the way they expect (swipe down, tap outside, Esc).",
-   "twoPlusOne": "the third colour on the sheet's confirm action.",
+   "twoPlusOne": "The third colour on the sheet's confirm action.",
    "reels": [],
    "ways": [
     {
      "name": "Bottom sheet with detents",
      "desc": "Drag between heights; release speed decides.",
      "star": false,
-     "seen": "Drag between heights; release speed decides"
+     "seen": ""
     },
     {
      "name": "Tray, one height per step",
      "desc": "Each step of a short flow resizes the tray; the first closes, later ones go back.",
      "star": false,
-     "seen": "Each step of a short flow resizes the tray; the first closes, later ones go back (Family, https://benji.org/family-values)"
+     "seen": ""
     },
     {
      "name": "Sheet that stays over a map",
      "desc": "A persistent sheet on the same route, detents over live content (Apple Maps style).",
      "star": false,
-     "seen": "A persistent sheet on the same route, detents over live content (Apple Maps style)"
+     "seen": ""
     },
     {
      "name": "Sheet push",
      "desc": "The page behind scales back slightly.",
      "star": false,
-     "seen": "The page behind scales back slightly"
+     "seen": ""
     },
     {
      "name": "Side drawer that pushes",
      "desc": "The page slides over.",
      "star": false,
-     "seen": "The page slides over (Kopp nav 0:24)"
+     "seen": ""
     },
     {
      "name": "Grows from its trigger",
      "desc": "The modal opens out of the button.",
      "star": false,
-     "seen": "The modal opens out of the button"
+     "seen": ""
     },
     {
      "name": "Glass window",
      "desc": "A floating translucent panel over content.",
      "star": false,
-     "seen": "A floating translucent panel over content"
+     "seen": ""
     },
     {
      "name": "Context menu",
      "desc": "Long-press shows actions with a preview.",
      "star": false,
-     "seen": "Long-press shows actions with a preview"
+     "seen": ""
     }
    ]
   },
@@ -764,7 +764,7 @@
    "id": "footer",
    "title": "Footer",
    "job": "a last chance to act (contact, sign up, the next step) and a calm end to the page.",
-   "twoPlusOne": "the third colour on the footer's one action (sign up, contact).",
+   "twoPlusOne": "The third colour on the footer's one action (sign up, contact).",
    "reels": [
     "https://www.instagram.com/reel/DgtEFA2ItQ-/"
    ],
@@ -817,7 +817,7 @@
    "id": "backgrounds",
    "title": "Backgrounds and surfaces",
    "job": "give a section depth and mood without fighting the content; colour and texture, not decoration.",
-   "twoPlusOne": "a background is one of the two main colours (or a texture of it); the third colour never fills a background.",
+   "twoPlusOne": "A background is one of the two main colours (or a texture of it); the third colour never fills a background.",
    "reels": [
     "https://www.instagram.com/reel/DffEWqKhKWo/",
     "https://www.instagram.com/reel/DdrK2xeJY15/"
@@ -961,7 +961,7 @@
    "id": "type-motion",
    "title": "Text and type in motion",
    "job": "make words arrive, change or respond in a way that helps reading or carries the brand; never slow the reader.",
-   "twoPlusOne": "the third colour on one highlighted word at most.",
+   "twoPlusOne": "The third colour on one highlighted word at most.",
    "reels": [
     "https://www.instagram.com/reel/DguzRP6OJqi/",
     "https://www.instagram.com/reel/DguwH7xo61O/"
@@ -971,61 +971,67 @@
      "name": "Text scramble",
      "desc": "Letters run through others before the right ones settle.",
      "star": false,
-     "seen": "Letters run through others before the right ones settle"
+     "seen": ""
     },
     {
      "name": "Line mask reveal",
      "desc": "Each line rises from behind an edge, one after another.",
      "star": false,
-     "seen": "Each line rises from behind an edge, one after another"
+     "seen": ""
     },
     {
      "name": "Reading line",
      "desc": "Words light up one by one as you scroll past them.",
      "star": false,
-     "seen": "Words light up one by one as you scroll past them"
+     "seen": ""
     },
     {
      "name": "Type drum",
      "desc": "Lines turn on a drum, and the one facing you is the largest.",
      "star": false,
-     "seen": "Lines turn on a drum, and the one facing you is the largest"
+     "seen": ""
     },
     {
      "name": "Stretch with speed",
      "desc": "Letters get wider the faster you scroll, and settle when you stop.",
      "star": false,
-     "seen": "Letters get wider the faster you scroll, and settle when you stop"
+     "seen": ""
     },
     {
      "name": "Words on a path",
      "desc": "A sentence travels along a drawn curve.",
      "star": false,
-     "seen": "A sentence travels along a drawn curve"
+     "seen": ""
     },
     {
      "name": "Rolling digits",
      "desc": "Each figure turns on its own wheel.",
      "star": false,
-     "seen": "Each figure turns on its own wheel"
+     "seen": ""
     },
     {
      "name": "Anagram",
      "desc": "The same letters change places and make another word.",
      "star": false,
-     "seen": "The same letters change places and make another word"
+     "seen": ""
     },
     {
      "name": "Dust to letters",
      "desc": "Hold, and a word gathers out of particles.",
      "star": false,
-     "seen": "Hold, and a word gathers out of particles"
+     "seen": ""
+    },
+    {
+     "name": "Letters make room",
+     "desc": "The letter under the pointer widens and its neighbours give up the space, so the line keeps its length.",
+     "star": false,
+     "seen": ""
     },
     {
      "name": "Overprint",
      "desc": "Two inks slide over each other and mix where they meet.",
      "star": false,
-     "seen": "Two inks slide over each other and mix where they meet"
+     "seen": ""
     }
    ]
   },
@@ -1033,7 +1039,7 @@
    "id": "scroll-and-pointer-effects",
    "title": "Scroll, 3D and pointer effects",
    "job": "the page's one signature moment: it should explain or reveal something, not just move.",
-   "twoPlusOne": "the effect carries the two main colours; the third marks what the effect points at.",
+   "twoPlusOne": "The effect carries the two main colours; the third marks what the effect points at.",
    "reels": [
     "https://www.instagram.com/reel/DguzRP6OJqi/"
    ],
@@ -1098,62 +1104,62 @@
    "id": "cursor-pointer",
    "title": "Cursor and pointer",
    "job": "make pointing feel alive only where it reveals or explains something; desktop only.",
-   "twoPlusOne": "the cursor label or ring can take the third colour over clickable things only.",
+   "twoPlusOne": "The cursor label or ring can take the third colour over clickable things only.",
    "reels": [],
    "ways": [
     {
      "name": "Image follows the cursor",
      "desc": "A picture of the row under your pointer travels with it.",
      "star": false,
-     "seen": "A picture of the row under your pointer travels with it"
+     "seen": ""
     },
     {
      "name": "Image trail",
      "desc": "Pictures drop behind the pointer and fade.",
      "star": false,
-     "seen": "Pictures drop behind the pointer and fade"
+     "seen": ""
     },
     {
      "name": "Fluid under the cursor",
      "desc": "Colour swirls behind the pointer.",
      "star": false,
-     "seen": "Colour swirls behind the pointer"
+     "seen": ""
     },
     {
      "name": "Ripple",
      "desc": "The picture bends in rings where you touch it.",
      "star": false,
-     "seen": "The picture bends in rings where you touch it"
+     "seen": ""
     },
     {
      "name": "Scrub a film",
      "desc": "The pointer moves a film forward and back, drawn in dots.",
      "star": false,
-     "seen": "The pointer moves a film forward and back, drawn in dots"
+     "seen": ""
     },
     {
      "name": "Magnetic button",
      "desc": "The button leans towards a pointer that comes near.",
      "star": false,
-     "seen": "The button leans towards a pointer that comes near"
+     "seen": ""
     },
     {
      "name": "Spotlight",
      "desc": "A circle of light shows a second layer under the first.",
      "star": false,
-     "seen": "A circle of light shows a second layer under the first"
+     "seen": ""
     },
     {
      "name": "Cursor with a word",
      "desc": "The cursor says what a press will do: View, Drag, Play.",
      "star": false,
-     "seen": "The cursor says what a press will do: View, Drag, Play"
+     "seen": ""
     },
     {
      "name": "Something real to touch",
      "desc": "The pointer moves dust, water or a lens.",
      "star": false,
-     "seen": "The pointer moves dust, water or a lens"
+     "seen": ""
     }
    ]
   },
@@ -1161,56 +1167,56 @@
    "id": "transitions",
    "title": "Page, section and state transitions",
    "job": "show where something came from and where it went, so nothing teleports.",
-   "twoPlusOne": "no third colour in transitions; they carry the surfaces they move.",
+   "twoPlusOne": "No third colour in transitions; they carry the surfaces they move.",
    "reels": [],
    "ways": [
     {
      "name": "Shared element",
      "desc": "A card grows into its page, a button into its screen.",
      "star": false,
-     "seen": "A card grows into its page, a button into its screen"
+     "seen": ""
     },
     {
      "name": "Sheet push and pop",
      "desc": "The old page steps back a little while the new one slides over it.",
      "star": false,
-     "seen": "The old page steps back a little while the new one slides over it"
+     "seen": ""
     },
     {
      "name": "Curtain wipe",
      "desc": "An edge crosses the screen and the next page is behind it.",
      "star": false,
-     "seen": "An edge crosses the screen and the next page is behind it"
+     "seen": ""
     },
     {
      "name": "Page drop",
      "desc": "The page falls away and the other pages stand stacked above it.",
      "star": false,
-     "seen": "The page falls away and the other pages stand stacked above it"
+     "seen": ""
     },
     {
      "name": "Diagonal move",
      "desc": "The page leaves towards one corner, the next comes from the other.",
      "star": false,
-     "seen": "The page leaves towards one corner, the next comes from the other"
+     "seen": ""
     },
     {
      "name": "Zoom through",
      "desc": "You fly into a detail of this page and it is the next page.",
      "star": false,
-     "seen": "You fly into a detail of this page and it is the next page"
+     "seen": ""
     },
     {
      "name": "Paper",
      "desc": "Pages tear, peel or turn like sheets.",
      "star": false,
-     "seen": "Pages tear, peel or turn like sheets"
+     "seen": ""
     },
     {
      "name": "Section change",
      "desc": "The end of one section becomes the start of the next.",
      "star": false,
-     "seen": "The end of one section becomes the start of the next"
+     "seen": ""
     }
    ]
   },
@@ -1218,80 +1224,80 @@
    "id": "numbers-data",
    "title": "Numbers, stats and data",
    "job": "make a number legible and believable, and show how it changed.",
-   "twoPlusOne": "the third colour on the one number or delta that matters.",
+   "twoPlusOne": "The third colour on the one number or delta that matters.",
    "reels": [],
    "ways": [
     {
      "name": "Rolling digits",
      "desc": "Digits roll to the new value, never jump.",
      "star": false,
-     "seen": "Digits roll to the new value, never jump"
+     "seen": ""
     },
     {
      "name": "Count up once",
      "desc": "The number runs up when it comes into view, then stays.",
      "star": false,
-     "seen": "The number runs up when it comes into view, then stays"
+     "seen": ""
     },
     {
      "name": "Against a baseline",
      "desc": "\"+12 min vs scheduled\" instead of a bare number.",
      "star": false,
-     "seen": "\"+12 min vs scheduled\" instead of a bare number"
+     "seen": ""
     },
     {
      "name": "State in words and colour",
      "desc": "A plain word for each state, with colour as the second sign.",
      "star": false,
-     "seen": "A plain word for each state, with colour as the second sign"
+     "seen": ""
     },
     {
      "name": "Sparkline beside the figure",
      "desc": "A small chart with one point marked.",
      "star": false,
-     "seen": "A small chart with one point marked"
+     "seen": ""
     },
     {
      "name": "Big numbers you scroll through",
      "desc": "A figure fills the screen and changes as you scroll.",
      "star": false,
-     "seen": "A figure fills the screen and changes as you scroll"
+     "seen": ""
     },
     {
      "name": "Real terrain as data",
      "desc": "A landscape drawn from measured heights.",
      "star": false,
-     "seen": "A landscape drawn from measured heights"
+     "seen": ""
     },
     {
      "name": "Scrub the chart with a thumb",
      "desc": "A hairline follows the finger and the big number becomes that day's value.",
      "star": false,
-     "seen": "A hairline follows the finger and the big number becomes that day's value"
+     "seen": ""
     },
     {
      "name": "Separators slide as you type",
      "desc": "Commas move over while you enter an amount.",
      "star": false,
-     "seen": "Commas move over while you enter an amount"
+     "seen": ""
     },
     {
      "name": "One score, open for detail",
      "desc": "One number for the night, the reasons one tap away.",
      "star": false,
-     "seen": "One number for the night, the reasons one tap away"
+     "seen": ""
     },
     {
      "name": "Full-screen chart",
      "desc": "One tap changes what it shows.",
      "star": false,
-     "seen": "One tap changes what it shows"
+     "seen": ""
     },
     {
      "name": "Progress without guilt",
      "desc": "Counts towards 60 times, with no streak to break.",
      "star": false,
-     "seen": "Counts towards 60 times, with no streak to break"
+     "seen": ""
     }
    ]
   },
@@ -1299,7 +1305,7 @@
    "id": "states-empty-404-loaders",
    "title": "Empty states, errors, 404 and loaders",
    "job": "turn a dead end into a next step; show progress honestly.",
-   "twoPlusOne": "the third colour on the action that gets people out of the state.",
+   "twoPlusOne": "The third colour on the action that gets people out of the state.",
    "reels": [
     "https://www.instagram.com/reel/DgvuZ99RW1Z/",
     "https://www.instagram.com/reel/Dgp_nxgSOdu/"
@@ -1309,67 +1315,67 @@
      "name": "A game made of the 404",
      "desc": "Space Invaders, brick breaker made of the page, Tetris of 4s and 0s, warp speed, tilt maze that spells 404.",
      "star": false,
-     "seen": "Space Invaders (0:04), brick breaker made of the page (0:10), Tetris of 4s and 0s (0:15), warp speed (0:20), tilt maze that spells 404 (0:27)"
+     "seen": ""
     },
     {
      "name": "Falling numbers",
      "desc": "4s and 0s tumble down the screen forever; no game.",
      "star": false,
-     "seen": "4s and 0s tumble down the screen forever; no game"
+     "seen": ""
     },
     {
      "name": "Find the hidden character",
      "desc": "A search game in a wall of stickers.",
      "star": false,
-     "seen": "A search game in a wall of stickers"
+     "seen": ""
     },
     {
      "name": "Skeletons over spinners",
      "desc": "The loading state already has the final layout.",
      "star": false,
-     "seen": "The loading state already has the final layout"
+     "seen": ""
     },
     {
      "name": "Short first-visit preloader",
      "desc": "≤ 1.2 s, skipped on revisit, then the text reveals.",
      "star": false,
-     "seen": "≤ 1.2 s, skipped on revisit, then the text reveals"
+     "seen": ""
     },
     {
      "name": "Rolling numbers, honest progress",
      "desc": "Digits roll; progress never goes backwards.",
      "star": false,
-     "seen": "Digits roll; progress never goes backwards"
+     "seen": ""
     },
     {
      "name": "Error in place, with the fix",
      "desc": "Says what happened and how to fix it; shake + haptic for a wrong code.",
      "star": false,
-     "seen": "Says what happened and how to fix it; shake + haptic for a wrong code"
+     "seen": ""
     },
     {
      "name": "Empty with one action",
      "desc": "One sentence of why it's empty and the button that fills it.",
      "star": false,
-     "seen": "One sentence of why it's empty and the button that fills it"
+     "seen": ""
     },
     {
      "name": "Live state at a glance",
      "desc": "The state lives on the item itself (Dynamic Island, Flighty).",
      "star": false,
-     "seen": "The state lives on the item itself (Dynamic Island, Flighty)"
+     "seen": ""
     },
     {
      "name": "A miss is not a failure",
      "desc": "Rest days keep the streak alive; the empty day is framed as recovery.",
      "star": false,
-     "seen": "Rest days keep the streak alive; the empty day is framed as recovery"
+     "seen": ""
     },
     {
      "name": "Something to play with while waiting",
      "desc": "The logo is a fidget spinner.",
      "star": false,
-     "seen": "The logo is a fidget spinner"
+     "seen": ""
     }
    ]
   },
@@ -1377,62 +1383,62 @@
    "id": "onboarding",
    "title": "Onboarding and first run",
    "job": "get someone to the first moment of value fast, and teach the one gesture or idea that matters.",
-   "twoPlusOne": "the third colour on the continue button; progress in a main colour.",
+   "twoPlusOne": "The third colour on the continue button; progress in a main colour.",
    "reels": [],
    "ways": [
     {
      "name": "A gesture that teaches the product",
      "desc": "You draw a zero, and that is how you begin.",
      "star": false,
-     "seen": "You draw a zero, and that is how you begin"
+     "seen": ""
     },
     {
      "name": "Time of day as state",
      "desc": "The first screen looks like the hour it is.",
      "star": false,
-     "seen": "The first screen looks like the hour it is"
+     "seen": ""
     },
     {
      "name": "Value first, account later",
      "desc": "You use the thing before it asks who you are.",
      "star": false,
-     "seen": "You use the thing before it asks who you are"
+     "seen": ""
     },
     {
      "name": "One question per screen",
      "desc": "One large question, and a line of progress that never goes back.",
      "star": false,
-     "seen": "One large question, and a line of progress that never goes back"
+     "seen": ""
     },
     {
      "name": "Live preview",
      "desc": "The result changes with every answer.",
      "star": false,
-     "seen": "The result changes with every answer"
+     "seen": ""
     },
     {
      "name": "Ask when it is needed",
      "desc": "The permission comes with its reason, right before the feature.",
      "star": false,
-     "seen": "The permission comes with its reason, right before the feature"
+     "seen": ""
     },
     {
      "name": "Start from what they already have",
      "desc": "Your own photos fill the first weeks, so it is never empty.",
      "star": false,
-     "seen": "Your own photos fill the first weeks, so it is never empty"
+     "seen": ""
     },
     {
      "name": "A guide with a voice",
      "desc": "Somebody with a character shows you round.",
      "star": false,
-     "seen": "Somebody with a character shows you round"
+     "seen": ""
     },
     {
      "name": "Help them name it",
      "desc": "It helps you find the right word for what you feel.",
      "star": false,
-     "seen": "It helps you find the right word for what you feel"
+     "seen": ""
     }
    ]
   },
@@ -1440,7 +1446,7 @@
    "id": "logos-brand-marks",
    "title": "Logos and brand marks in motion",
    "job": "the mark appears once with character, then stays still.",
-   "twoPlusOne": "the mark keeps the brand's own colours.",
+   "twoPlusOne": "The mark keeps the brand's own colours.",
    "reels": [
     "https://www.instagram.com/reel/DdrK2xeJY15/"
    ],
@@ -1449,37 +1455,37 @@
      "name": "Liquid metal logo",
      "desc": "The mark is poured in moving chrome.",
      "star": true,
-     "seen": "The mark is poured in moving chrome"
+     "seen": ""
     },
     {
      "name": "Logo opens the page",
      "desc": "Letters slide in, then the mark lifts and the page is behind it.",
      "star": false,
-     "seen": "Letters slide in, then the mark lifts and the page is behind it"
+     "seen": ""
     },
     {
      "name": "Logo fills up",
      "desc": "The mark fills like a glass while the page loads.",
      "star": false,
-     "seen": "The mark fills like a glass while the page loads"
+     "seen": ""
     },
     {
      "name": "Half hidden under the footer",
      "desc": "A huge name, sharp above the glass and soft behind it.",
      "star": false,
-     "seen": "A huge name, sharp above the glass and soft behind it"
+     "seen": ""
     },
     {
      "name": "Stretching letters",
      "desc": "The letters of the name run down to different lengths.",
      "star": false,
-     "seen": "The letters of the name run down to different lengths"
+     "seen": ""
     },
     {
      "name": "Construction lines",
      "desc": "The mark is drawn with the lines and circles it was built from.",
      "star": false,
-     "seen": "The mark is drawn with the lines and circles it was built from"
+     "seen": ""
     }
    ]
   }

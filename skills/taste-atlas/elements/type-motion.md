@@ -16,6 +16,7 @@
 | Rolling digits | Each figure turns on its own wheel | demo `r4-odometer` |
 | Anagram | The same letters change places and make another word | demo `r4-anagram-shuffle` |
 | Dust to letters | Hold, and a word gathers out of particles | demo `r4-particle-hold` |
+| Letters make room | The letter under the pointer widens and its neighbours give up the space, so the line keeps its length | https://morphiq.prathampatel.design/ (Pressure Text, read) |
 | Overprint | Two inks slide over each other and mix where they meet | demo `r4-overprint-letters` |
 
 **A hundred more to copy:** KAWAI DESIGN, free code: https://kawai-text-animation.pages.dev/ (shown in Cindy's reel at 0:13, https://www.instagram.com/reel/DguwH7xo61O/).

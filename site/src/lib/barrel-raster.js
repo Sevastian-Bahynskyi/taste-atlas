@@ -2,7 +2,7 @@
 // and lays the real DOM card over the front one once it rests; for that swap to be invisible, both must show the same
 // pixels, including whatever state the card's live demo was left in. This walks an element's subtree and paints what
 // the cards use: boxes (background colour, per-side borders, radii, box shadows, backdrop blur), text (word by word,
-// placed where the browser placed it), input values, inline SVG shapes, <canvas>, opacity, any 2D transform, and
+// placed where the browser placed it), pictures, input values, inline SVG shapes, <canvas>, opacity, any 2D transform, and
 // clips (overflow, clip-path inset, a radial-gradient circle mask). It is synchronous and never writes to the DOM.
 //
 //   paintDom(ctx, root, base)   base: DOMMatrix from root's border box (CSS px, origin top-left) to ctx's pixels
@@ -133,6 +133,7 @@ export function paintDom(ctx, root, base = new DOMMatrix()) {
     if (cs.visibility === "visible") {
       box(el, cs, M, w, h, r, a);
       if (el instanceof HTMLCanvasElement) { if (el.width && el.height) ctx.drawImage(el, 0, 0, w, h); }
+      else if (el instanceof HTMLImageElement) picture(el, cs, w, h, r);
       else if (el instanceof HTMLInputElement) input(el, cs, w, h);
       else if (svg) { svgPaint(el, M, w, h, a); ctx.restore(); return; }
     }
@@ -156,6 +157,16 @@ export function paintDom(ctx, root, base = new DOMMatrix()) {
     for (const [n, z] of pos) if (z < 0) walk(n, M, a);
     for (const [n] of flow) { if (n.nodeType === 3) { if (cs.visibility === "visible") text(n, cs, M, a); } else walk(n, M, a); }
     for (const [n, z] of pos) if (z >= 0) walk(n, M, a);
+    ctx.restore();
+  }
+
+  /** An <img>, placed the way object-fit and object-position place it. */
+  function picture(el, cs, w, h, r) {
+    if (!el.complete || !el.naturalWidth) return;
+    const k = (cs.objectFit === "contain" ? Math.min : Math.max)(w / el.naturalWidth, h / el.naturalHeight), iw = el.naturalWidth * k, ih = el.naturalHeight * k;
+    const [px = "50%", py = "50%"] = cs.objectPosition.split(" ");
+    ctx.save(); shape(ctx, 0, 0, w, h, r); ctx.clip();
+    ctx.drawImage(el, len(px, w - iw), len(py, h - ih), iw, ih);
     ctx.restore();
   }
 

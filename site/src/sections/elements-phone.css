@@ -11,6 +11,7 @@
 .eph-wheel.is-held { scroll-snap-type: none; }
 .eph-wheel::after { content: ""; flex: 0 0 calc(100vw - 2 * var(--gutter) - 60px); } /* so the last name reaches the left edge too */
 .eph-wheel button { flex: none; height: 72px; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: normal; font: 900 min(17.2vw, 76px)/1 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.25px var(--b); -webkit-tap-highlight-color: transparent; transition: color .15s linear; }
+.eph-wheel .eph-more { font-variation-settings: "wdth" 66, "wght" 500; }
 .eph-wheel button[aria-selected="true"] { color: var(--b); }
 .eph-line { min-height: 2.9em; margin: 6px var(--gutter) 0; font: 400 14px/1.45 var(--mono); color: var(--b2); text-wrap: pretty; }
 .eph-acts { display: flex; gap: var(--s2); margin: 14px var(--gutter) 0; }
@@ -22,18 +23,14 @@
 /* ---------- demos in a hand: a vertical swipe on them scrolls the page, targets are 44 px, long presses select nothing ---------- */
 .eph-stage, .eph-live { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 :is(.eph-stage, .eph-live) :is(.elements-tabs-screen, .elements-hold-btn, .elements-deck, .elements-sh-sheet, .elements-slide-thumb) { touch-action: pan-y; }
-:is(.eph-stage, .eph-live) .elements-sh-grab { width: 100%; height: 44px; margin: -10px 0 -4px; border-radius: 0; background: linear-gradient(var(--dim), var(--dim)) 50% 12px / 44px 5px no-repeat; touch-action: none; } /* the sheet is dragged by its handle, the rest lets the page go by */
+:is(.eph-stage, .eph-live) .elements-sh-grab { height: 26px; touch-action: none; } /* the sheet is dragged by its handle, the rest lets the page go by */
 :is(.eph-stage, .eph-live) .elements-nav-pill { height: 46px; padding-inline: 20px 22px; font-size: 13px; }
 :is(.eph-stage, .eph-live) .elements-tabs-btn { width: 60px; height: 46px; } :is(.eph-stage, .eph-live) .elements-tabs-bar { bottom: 12px; }
-:is(.eph-stage, .eph-live) .elements-tog-opt, :is(.eph-stage, .eph-live) .elements-num-next { min-height: 46px; }
-:is(.eph-stage, .eph-live) .elements-hero-replay { min-height: 44px; padding-inline: 16px; }
+:is(.eph-stage, .eph-live) .elements-tog-opt { min-height: 46px; }
 :is(.eph-stage, .eph-live) .elements-steps-row { min-height: 46px; align-items: center; }
 :is(.eph-stage, .eph-live) .elements-tabs-screen { cursor: auto; }
 
-:is(.eph-stage, .eph-live) .elements-sh-page { background: var(--k); } :is(.eph-stage, .eph-live) .elements-sh-sheet { background: var(--k3); }
-.eph-stage .elements-num { padding-block: 18px 14px; } @container (max-height: 300px) { .eph-stage .elements-num-spark { display: none; } .eph-stage .elements-num-next { margin-top: auto; } }
 
-:is(.eph-stage, .eph-live) .elements-list-fam { visibility: hidden; white-space: nowrap; width: 0; }
 
 /* ---------- the sheet ---------- */
 .eph-sheet { position: fixed; inset: 0; z-index: 1000; }
@@ -56,6 +53,7 @@
 .eph-list-ways { list-style: none; margin: 0; padding: 0; }
 .eph-list-ways li { padding: 14px 0; border-top: 1px solid var(--line); }
 .eph-list-ways b { font: 600 16px/1.4 var(--mono); } .eph-list-ways em { font-style: normal; }
+.eph-list-ways small { margin-left: 6px; font: 400 13px var(--mono); color: var(--dim); }
 .eph-list-ways p { margin: 4px 0 0; font: 400 14px/1.5 var(--mono); color: var(--b2); }
 .eph-list-ways .eph-seen { font-size: 13px; color: var(--dim); }
 .eph-list-ways li.is-asked { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; background: var(--k3); }

@@ -13,7 +13,7 @@ const read = (p) => readFileSync(join(skill, p), "utf8");
 
 /** The line under a way, for a visitor: no sources, capital first, full stop last. */
 const plain = (s) => { const t = strip(s).replace(/\s*\([^)]*(?:Kopp|Dzianis|Arshan|reel|https?:)[^)]*\)/g, "").replace(/ \(\d:\d\d\)/g, ""); return t && t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : "."); };
-const strip = (s) => s.replace(/\*\*/g, "").replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+const strip = (s) => s.replace(/\*\*/g, "").replace(/\*([^*\s][^*]*)\*/g, "$1").replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
 
 // Elements: order from the index, ways from each page's tables (or bullets).
 const index = read("elements/README.md");
@@ -24,7 +24,7 @@ const elements = files.filter(f => !mobilePages.has(f.slice(0, -3))).map((f) => 
   const lines = src.split(/^## Native$|^- \*\*App specifics/m)[0].split("\n");
   const title = lines[0].replace(/^#\s*/, "").replace(/\s*\((web|mobile)\)/, "").trim();
   const job = strip((src.match(/\*\*Job:\*\*\s*(.+)/) ?? [, ""])[1]);
-  const twoPlusOne = strip((src.match(/\*\*2 \+ 1 here:\*\*\s*(.+)/) ?? [, ""])[1]);
+  const twoPlusOne = plain((src.match(/\*\*2 \+ 1 here:\*\*\s*(.+)/) ?? [, ""])[1]);
   const reels = [...src.matchAll(/https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/?/g)].map((m) => m[0]);
   const ways = [];
   let says = false; // does the second column of this table tell what you see?
@@ -35,7 +35,7 @@ const elements = files.filter(f => !mobilePages.has(f.slice(0, -3))).map((f) => 
     const name = strip(cells[0]);
     if (!name) continue;
     const [head, ...rest] = name.replace(/\s*★/, "").split(/:\s/);
-    ways.push({ name: head.replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: plain(rest.join(": ") || (says ? cells[1] : "")), star: name.includes("★"), seen: strip(cells[1] ?? "") });
+    ways.push({ name: head.replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: plain(rest.join(": ") || (says ? cells[1] : "")), star: name.includes("★"), seen: strip((says ? "" : cells[1]) ?? "") });
   }
   if (!ways.length) {
     for (const l of lines) if (/^- /.test(l)) {

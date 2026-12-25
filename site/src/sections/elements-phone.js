@@ -2,7 +2,7 @@
 // giant type, a row the browser scrolls and snaps. The name that lands on the left edge picks the demo and the colour of the
 // whole block. So a sideways swipe never fights a demo that is itself dragged sideways, a vertical swipe always scrolls the
 // page, and only one demo exists at a time. No canvas barrel, no textures, no cards.
-// Nine elements are on the wheel, the ones worth holding in a hand. All twenty are in the sheet: it is built when opened and
+// Nine elements are on the wheel, the ones worth holding in a hand. All twenty are in the sheet, each with its demo on top: it is built when opened and
 // emptied when closed, and it closes by its button, a swipe down, Back or Escape.
 import { lenis, reduced, opening } from "../lib/motion.js";
 import { createDemo } from "./elements-demos.js";
@@ -18,17 +18,17 @@ export function mountPhone(sec, atlas, els, { toneStyle, credit, esc }) {
   sec.innerHTML = `
     <header class="open wrapx">
       <h2 class="open-h"><span class="open-l"><span>${N} elements.</span></span></h2>
-      <div class="open-foot"><p class="open-lede">Live, so press it. Swipe the names.</p></div>
+      <div class="open-foot"><p class="open-lede">Swipe the names. Each one really runs, so press it. A star ★ marks the ways we would pick first.</p></div>
     </header>
     <div class="eph-block" data-land>
       <div class="eph-stage elements-stage" role="tabpanel" id="eph-stage"></div>
-      <div class="eph-wheel" role="tablist" aria-label="Elements">${picks.map((i, k) => `<button type="button" role="tab" id="eph-tab-${k}" aria-controls="eph-stage" aria-selected="false" tabindex="-1">${esc(els[i].cfg.short)}</button>`).join("")}</div>
+      <div class="eph-wheel" role="tablist" aria-label="Elements">${picks.map((i, k) => `<button type="button" role="tab" id="eph-tab-${k}" aria-controls="eph-stage" aria-selected="false" tabindex="-1">${esc(els[i].cfg.short)}</button>`).join("")}<button type="button" class="eph-more" tabindex="-1">${N - picks.length} more</button></div>
       <p class="eph-line"></p>
       <div class="eph-acts"><button type="button" class="eph-ways"></button><button type="button" class="eph-all">All ${N}</button></div>
     </div>`;
   const $ = (s) => sec.querySelector(s);
   opening($(".open"));
-  const block = $(".eph-block"), stage = $(".eph-stage"), wheel = $(".eph-wheel"), names = [...wheel.children], line = $(".eph-line"), ways = $(".eph-ways");
+  const block = $(".eph-block"), stage = $(".eph-stage"), wheel = $(".eph-wheel"), names = [...wheel.querySelectorAll("[role=tab]")], line = $(".eph-line"), ways = $(".eph-ways");
   let cur = -1, demo = null, shown = -1, near = false, seen = false, rest = 0;
 
   // ---------- the one demo ----------
@@ -94,7 +94,7 @@ export function mountPhone(sec, atlas, els, { toneStyle, credit, esc }) {
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     });
   }
-  const way = (e) => (w) => `<li${w.star ? ' class="is-star"' : ""} data-way="${e.ways.indexOf(w)}"><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${credit(w.seen, e.id) ? `<p class="eph-seen">${esc(credit(w.seen, e.id))}</p>` : ""}</li>`;
+  const way = (e) => (w) => `<li${w.star ? ' class="is-star"' : ""} data-way="${e.ways.indexOf(w)}"><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${e.cfg.shows.includes(w.name) ? " <small>running here</small>" : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${credit(w.seen, e.id) ? `<p class="eph-seen">${esc(credit(w.seen, e.id))}</p>` : ""}</li>`;
   function render(v, at) { // v: "all" or an element's number
     view = v; sheetDemo?.stop(); sheetDemo?.dispose?.(); sheetDemo = null;
     const panel = q(".eph-panel"), body = q(".eph-body");
@@ -104,15 +104,15 @@ export function mountPhone(sec, atlas, els, { toneStyle, credit, esc }) {
       body.innerHTML = `<h2 class="sr" id="eph-title" tabindex="-1">All ${N} elements</h2><ol class="eph-index">${els.map((e, i) => `<li><button type="button" data-i="${i}" style="background:${e.cfg.pal[0]};color:${e.cfg.pal[1]}"><b>${esc(e.cfg.short)}</b><span>${e.ways.length} ways</span></button></li>`).join("")}</ol>`;
       body.querySelectorAll("[data-i]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.i)));
     } else {
-      const e = els[v], best = e.ways.filter((w) => w.star), top = best.length ? best : e.ways.slice(0, 4), more = e.ways.filter((w) => !top.includes(w)), next = (v + 1) % N;
+      const e = els[v], runs = (w) => e.cfg.shows.includes(w.name), best = e.ways.filter((w) => w.star), pick = best.length ? best : e.ways.slice(0, 4), top = [...e.ways.filter(runs), ...pick.filter((w) => !runs(w))], more = e.ways.filter((w) => !top.includes(w)), next = (v + 1) % N;
       panel.style.cssText = toneStyle(e.tones);
       body.innerHTML = `<h2 class="eph-title" id="eph-title" tabindex="-1" style="--len:${e.cfg.short.length}">${esc(e.cfg.short)}</h2><p class="eph-job">${esc(e.cfg.line || e.job)}</p>
-        ${picks.includes(v) ? "" : `<div class="eph-live elements-stage"></div>`}
-        <h3>${best.length ? `${best.length} starred ${best.length === 1 ? "way" : "ways"}` : "Ways to build it"}</h3><ol class="eph-list-ways">${top.map(way(e)).join("")}</ol>
+        <div class="eph-live elements-stage"></div>
+        <h3>Ways to build it</h3><ol class="eph-list-ways">${top.map(way(e)).join("")}</ol>
         ${more.length ? `<details><summary>${more.length} more</summary><ol class="eph-list-ways">${more.map(way(e)).join("")}</ol></details>` : ""}
         <button type="button" class="eph-next">Next: ${esc(els[next].cfg.short)}</button>`;
       q(".eph-next").addEventListener("click", () => open(next));
-      const live = q(".eph-live"); if (live) { sheetDemo = createDemo(e.cfg.demo, live, { atlas, big: false }); requestAnimationFrame(() => sheetDemo?.start()); }
+      sheetDemo = createDemo(e.cfg.demo, q(".eph-live"), { atlas, big: false }); requestAnimationFrame(() => sheetDemo?.start());
       const li = at != null && q(`[data-way="${at}"]`); if (li) { const d = li.closest("details"); if (d) d.open = true; li.classList.add("is-asked"); }
     }
   }
@@ -140,7 +140,7 @@ export function mountPhone(sec, atlas, els, { toneStyle, credit, esc }) {
     const st = e.state; if (!isOpen) return;
     if (st?.elementsSheet == null) { depth = 0; shut(); } else { depth = st.depth; open(st.elementsSheet, { push: false }); }
   });
-  ways.addEventListener("click", () => open(picks[cur])); $(".eph-all").addEventListener("click", () => open("all"));
+  ways.addEventListener("click", () => open(picks[cur])); for (const b of [$(".eph-all"), $(".eph-more")]) b.addEventListener("click", () => open("all"));
 
   // The menu and the search ask for an element by its number: one on the wheel turns up on the stage, the others (and any
   // single way) open the sheet.

@@ -12,33 +12,34 @@ import { mountPhone } from "./elements-phone.js";
 import "./elements.css";
 
 // Per element: the short poster name, the line on the card (two lines at most, never cut), the demo that runs, the
-// way it shows, extra demos for the sheet, and its palette [paper, ink, accent]: each card wears its own 2 + 1, picked
+// ways it really shows (exact names from the atlas: the first is on the card, all get the "running here" tag), extra
+// demos for the sheet as [demo, way], and its palette [paper, ink, accent]: each card wears its own 2 + 1, picked
 // for what the element is (navigation editorial and warm, buttons candy, forms a clean blue, backgrounds a deep
 // gradient). The page around them stays black, bone and lime.
 const CFG = {
-  "navigation-web": { short: "Navigation", line: "Say where you are, get anywhere in two moves, then step aside.", demo: "nav", way: "Minimal top morph", star: true, pal: ["#f1e6d2", "#2b1d14", "#e4572e"], extras: [["tabs", "Hide on scroll down, show on scroll up"]] },
-  "tab-bar": { short: "Tab bar", line: "Three to five places, one thumb, and always where you are.", demo: "tabs", way: "Pill that shrinks on scroll", star: true, pal: ["#5b3df5", "#f6f3ff", "#ffd23f"], extras: [["nav", "Grows into a menu"]] },
-  "buttons-controls": { short: "Buttons", line: "Say what happens, react on touch, then show it worked.", demo: "hold", way: "Hold to confirm, drawn tick", star: true, pal: ["#ffa6d5", "#3b0a2e", "#5bf0c0"], extras: [["slide", "Slide to confirm"], ["otp", "Shake on wrong input"]] },
-  "toggles-segmented": { short: "Toggles", line: "A few options, one picked, readable at a glance.", demo: "toggle", way: "Sliding pill, rolling value", pal: ["#2349ff", "#f1f4ff", "#ffb800"], extras: [["numbers", "Rolling value, as a figure"]] },
-  "forms-inputs": { short: "Forms", line: "Correct input, no surprises. Errors stay put, with the fix.", demo: "otp", way: "Shake on a wrong code", star: true, pal: ["#e6efff", "#0b1e4a", "#2f6bff"], err: "#d93a3f", extras: [["slide", "Hold or slide to confirm"], ["hold", "Pay button that explains its state"]] },
-  "hero": { short: "Hero", line: "One screen: what this is, and why it is worth a scroll.", demo: "hero", way: "Minimal hero reveal", star: true, pal: ["#ff5a36", "#fff3e6", "#1c0b33"], extras: [["reveal", "Circular reveal + subtle text animation"]] },
-  "steps-how-it-works": { short: "Steps", line: "How it works in a few numbered moves, one idea each.", demo: "steps", way: "Numbered rows that expand", star: true, pal: ["#cff3df", "#0e3b2c", "#ff6b4a"], extras: [["draw", "A gesture that teaches it"]] },
-  "lists-sections": { short: "Lists", line: "Rows you scan fast, with a preview that follows you.", demo: "list", way: "Row turns, preview follows", star: true, pal: ["#2a1747", "#f5eeff", "#ff7ad9"], extras: [["steps", "Rows expand sideways, oversized numbers"]] },
-  "cards-galleries": { short: "Cards", line: "Self-contained things to browse, compare and throw away.", demo: "deck", way: "A card deck you throw", pal: ["#ffd2b5", "#3a1a0c", "#2e4bff"], extras: [["morph", "Expand to full bleed"]] },
-  "sheets-modals": { short: "Sheets", line: "Layers over the page that keep where you came from in view.", demo: "sheet", way: "A sheet with three detents", pal: ["#dcd2ff", "#22104f", "#7448ff"], extras: [["morph", "Grows from its trigger"]] },
-  "footer": { short: "Footer", line: "The last screen: where to go next, and a mark that stays.", demo: "footer", way: "Logo under frosted glass", star: true, pal: ["#0f3550", "#e8f5ff", "#ffb547"], extras: [["logo", "A mark that stays put"]] },
-  "backgrounds": { short: "Backgrounds", line: "The surface under everything: depth and mood, never noise.", demo: "bg", way: "Eight starred surfaces, live", star: true, pal: ["#140b2e", "#f1ebff", "#ff6fb1"], extras: [] },
-  "type-motion": { short: "Type", line: "Letters that move with intent. Body text stays still.", demo: "type", way: "Variable axes, breathing", pal: ["#ffe53b", "#121212", "#ff2e4d"], extras: [["hero", "Line mask reveal after a preloader"]] },
-  "scroll-and-pointer-effects": { short: "Scroll FX", line: "Scroll and pointer motion that explains, not decorates.", demo: "reveal", way: "Mask reveal, ring on click", star: true, pal: ["#0e1a3c", "#eaf2ff", "#33e1ff"], extras: [["cursor", "Hover preview with a label"]] },
-  "cursor-pointer": { short: "Cursor", line: "A pointer that says what a click will do, before it.", demo: "cursor", way: "Label cursor, magnetic button", pal: ["#ff4f79", "#fff4f6", "#1d0b2e"], extras: [["reveal", "Spotlight that reveals a hidden layer"], ["list", "Image follows the cursor over a list"]] },
-  "transitions": { short: "Transitions", line: "Move between views without losing your place.", demo: "morph", way: "The card becomes the page", pal: ["#00a896", "#022824", "#ffe066"], extras: [["sheet", "Sheet push and pop"]] },
-  "numbers-data": { short: "Numbers", line: "Figures that roll to their value and show the change.", demo: "numbers", way: "Odometer, delta, sparkline", pal: ["#0f2a1d", "#e2ffee", "#39ff95"], extras: [["toggle", "Odometer on a switch"]] },
-  "states-empty-404-loaders": { short: "404", line: "Empty, lost or loading: say what happened and what to do.", demo: "fall", way: "Falling numbers", pal: ["#ff7a00", "#1a0a00", "#fff0dd"], extras: [["otp", "Error in place, with the fix"]] },
-  "onboarding": { short: "Onboarding", line: "Teach the product by doing it once, not by reading.", demo: "draw", way: "Draw it to learn it", pal: ["#fff2b8", "#2b2200", "#ff5e3a"], extras: [["steps", "One idea per step"]] },
-  "logos-brand-marks": { short: "Logos", line: "A mark that shows up with character, then holds still.", demo: "logo", way: "Liquid chrome mark", star: true, pal: ["#d8dce4", "#111318", "#3846ff"], extras: [["footer", "Huge logo half hidden under the footer blur"]] },
+  "navigation-web": { short: "Navigation", line: "Say where you are, get anywhere in two moves, then step aside.", demo: "nav", shows: ["Top morph"], pal: ["#f1e6d2", "#2b1d14", "#e4572e"] },
+  "tab-bar": { short: "Tab bar", line: "Three to five places, one thumb, and always where you are.", demo: "tabs", shows: ["Shrinks on scroll", "Floating pill", "Slides the way you tapped"], pal: ["#5b3df5", "#f6f3ff", "#ffd23f"] },
+  "buttons-controls": { short: "Buttons", line: "Say what happens, react on touch, then show it worked.", demo: "hold", shows: ["Hold to confirm", "Spinner, then check"], pal: ["#ffa6d5", "#3b0a2e", "#5bf0c0"], extras: [["slide", "Slide to confirm"], ["otp", "Shake on wrong input"]] },
+  "toggles-segmented": { short: "Toggles", line: "A few options, one picked, readable at a glance.", demo: "toggle", shows: ["Sliding pill", "Rolling value"], pal: ["#2349ff", "#f1f4ff", "#ffb800"] },
+  "forms-inputs": { short: "Forms", line: "Correct input, no surprises. Errors stay put, with the fix.", demo: "otp", shows: ["Shake on a wrong code"], pal: ["#e6efff", "#0b1e4a", "#2f6bff"], err: "#d93a3f", extras: [["slide", "Hold or slide to confirm"]] },
+  "hero": { short: "Hero", line: "One screen: what this is, and why it is worth a scroll.", demo: "hero", shows: ["Minimal hero reveal"], pal: ["#ff5a36", "#fff3e6", "#1c0b33"] },
+  "steps-how-it-works": { short: "Steps", line: "How it works in a few numbered moves, one idea each.", demo: "steps", shows: ["Numbered rows that expand"], pal: ["#cff3df", "#0e3b2c", "#ff6b4a"], extras: [["draw", "A gesture that teaches it"]] },
+  "lists-sections": { short: "Lists", line: "Rows you scan fast, with a preview that follows you.", demo: "list", shows: ["Hover turns the row dark and shows an image", "Image follows the cursor"], pal: ["#cfe58a", "#1c2608", "#ff5a36"] },
+  "cards-galleries": { short: "Cards", line: "Things to browse, compare and throw away.", demo: "deck", shows: ["Card deck you throw"], pal: ["#ffd2b5", "#3a1a0c", "#2e4bff"], extras: [["reveal", "Image mask reveal"]] },
+  "sheets-modals": { short: "Sheets", line: "Layers over the page that keep where you came from in view.", demo: "sheet", shows: ["Bottom sheet with detents"], pal: ["#dcd2ff", "#22104f", "#7448ff"] },
+  "footer": { short: "Footer", line: "The last screen: where to go next, and a mark that stays.", demo: "footer", shows: ["Huge logo, half blurred by the footer", "Frosted glass"], pal: ["#0f3550", "#e8f5ff", "#ffb547"] },
+  "backgrounds": { short: "Backgrounds", line: "The surface under everything: depth and mood, never noise.", demo: "bg", shows: ["Fluted glass", "Dithered images", "Contour lines", "Square-dot grids", "Iridescent shapes", "Cloud sky"], pal: ["#140b2e", "#f1ebff", "#ff6fb1"] },
+  "type-motion": { short: "Type", line: "Letters that move with intent. Body text stays still.", demo: "type", shows: ["Letters make room"], pal: ["#ffe53b", "#121212", "#ff2e4d"], extras: [["hero", "Line mask reveal"]] },
+  "scroll-and-pointer-effects": { short: "Scroll FX", line: "Motion that explains, not decorates: here it looks inside.", demo: "reveal", shows: ["Image mask reveal"], pal: ["#a9d8f2", "#0d2340", "#ff4d2e"], extras: [["list", "Hover image preview"]] },
+  "cursor-pointer": { short: "Cursor", line: "A pointer that says what a click will do, before it.", demo: "cursor", shows: ["Cursor with a word", "Spotlight"], pal: ["#ff4f79", "#fff4f6", "#1d0b2e"], extras: [["list", "Image follows the cursor"]] },
+  "transitions": { short: "Transitions", line: "Move between views without losing your place.", demo: "morph", shows: ["Shared element"], pal: ["#00a896", "#022824", "#ffe066"], extras: [["sheet", "Sheet push and pop"]] },
+  "numbers-data": { short: "Numbers", line: "Figures that roll to their value and show the change.", demo: "numbers", shows: ["Scrub the chart with a thumb", "Rolling digits", "Against a baseline"], pal: ["#0f2a1d", "#e2ffee", "#39ff95"], extras: [["toggle", "Rolling digits"]] },
+  "states-empty-404-loaders": { short: "States", line: "Empty, loading or lost: say what happened and what to do.", demo: "states", shows: ["Falling numbers", "Empty with one action", "Rolling numbers, honest progress"], pal: ["#ff7a00", "#1a0a00", "#fff0dd"], extras: [["otp", "Error in place, with the fix"]] },
+  "onboarding": { short: "Onboarding", line: "Teach the product by doing it once, not by reading.", demo: "draw", shows: ["A gesture that teaches the product"], pal: ["#fff2b8", "#2b2200", "#ff5e3a"] },
+  "logos-brand-marks": { short: "Logos", line: "A mark that shows up with character, then holds still.", demo: "logo", shows: ["Liquid metal logo"], pal: ["#d8dce4", "#111318", "#3846ff"], extras: [["footer", "Half hidden under the footer"]] },
 };
-// exact atlas way names (prefix match) that the live demo shows; they get the LIVE tag in the sheet
-const LIVE = {"navigation-web": ["Minimal top morph"], "tab-bar": ["Shrinks on scroll", "Floating pill"], "buttons-controls": ["Hold to confirm", "Spinner, then check"], "toggles-segmented": ["Sliding pill", "Rolling value"], "forms-inputs": ["Shake on a wrong code"], "hero": ["Minimal hero reveal"], "steps-how-it-works": ["Numbered rows that expand"], "lists-sections": ["Hover turns the row dark", "Image follows the cursor"], "cards-galleries": ["Card deck you throw"], "sheets-modals": ["Bottom sheet with detents", "Sheet push"], "footer": ["Huge logo, half blurred", "Frosted glass"], "backgrounds": ["Fluted glass", "Dithered images", "Contour lines", "Square-dot grids", "Iridescent shapes", "Cloud sky"], "type-motion": ["Approved earlier"], "scroll-and-pointer-effects": ["Image mask reveal", "Ripple distortion"], "cursor-pointer": ["Magnetic button"], "transitions": ["Shared element"], "numbers-data": ["Odometer", "Delta against a baseline", "Sparkline"], "states-empty-404-loaders": ["Falling numbers"], "onboarding": ["A gesture that teaches the product"], "logos-brand-marks": ["Liquid metal logo"]};
+/** The names of every way an element's demos really show. */
+const shownBy = (c) => new Set([...c.shows, ...(c.extras ?? []).map(([, way]) => way)]);
 const pad2 = (n) => String(n).padStart(2, "0");
 // A card's tokens from its 2 + 1: the demos are written against the page tokens (--k paper ... --b ink, --pop the one
 // accent), so setting them on the card re-colours the card and its live demo together.
@@ -47,9 +48,12 @@ const mixHex = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i]
 const lum = (h) => { const [r, g, b] = hex(h).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 function tones([bg, ink, acc], err) {
+  // small print is a softer ink, but never below 4.5 : 1 on the darkest or lightest panel it sits on
+  let q = 0.22; while (q > 0 && contrast(mixHex(ink, bg, q), mixHex(bg, ink, 0.15)) < 4.5) q -= 0.02;
+  const dim = mixHex(ink, bg, Math.max(0, q));
   return {
     "--k2": bg, "--k": mixHex(bg, ink, 0.07), "--k3": mixHex(bg, ink, 0.15),
-    "--b": ink, "--b2": mixHex(ink, bg, 0.12), "--dim": mixHex(ink, bg, 0.22), "--line": mixHex(bg, ink, 0.24),
+    "--b": ink, "--b2": mixHex(ink, bg, 0.12), "--dim": dim, "--line": mixHex(bg, ink, 0.24),
     "--pop": acc, "--on-pop": contrast(acc, ink) >= contrast(acc, bg) ? ink : bg, ...(err ? { "--err": err } : {}),
   };
 }
@@ -77,8 +81,8 @@ export default {
   id: "elements",
   mount(sec, atlas) {
     const { stats } = atlas;
-    const els = atlas.elements.map((e) => ({ ...e, cfg: CFG[e.id] || { short: e.title.split(" ")[0], demo: "steps", way: e.ways[0]?.name, pal: ["#f1eee6", "#0b0b0c", "#c8ff2e"], extras: [] } }));
-    els.forEach((e) => { e.tones = tones(e.cfg.pal, e.cfg.err); });
+    const els = atlas.elements.map((e) => ({ ...e, cfg: CFG[e.id] || { short: e.title.split(" ")[0], demo: "steps", shows: [], pal: ["#f1eee6", "#0b0b0c", "#c8ff2e"] } }));
+    els.forEach((e) => { e.tones = tones(e.cfg.pal, e.cfg.err); e.main = e.ways.find((w) => w.name === e.cfg.shows[0]) ?? { name: e.cfg.shows[0] ?? e.title }; });
     if (PHONE) return mountPhone(sec, atlas, els, { toneStyle, credit, esc });
     const N = els.length;
 
@@ -89,7 +93,7 @@ export default {
           <span class="open-l open-r" aria-hidden="true"><span><em>${stats.ways}</em> ways.</span></span>
         </h2>
         <div class="open-foot">
-          <p class="open-lede">Every part of an interface, with every way the atlas knows to build it, ${stats.stars} of them starred. The card in front runs one of them. It is the real thing, so use it.</p>
+          <p class="open-lede">The parts a website is made of, and the ways to build each one. A star ★ marks the ${stats.stars} we would pick first. The card in front really runs, so use it.</p>
           <p class="hint"><span><b>Drag</b> to spin</span><span class="hint-fine"><b>Click</b> to open</span><span class="hint-touch"><b>Tap</b> to open</span></p>
         </div>
       </header>
@@ -97,7 +101,7 @@ export default {
         <p class="elements-count" aria-live="polite"><b class="elements-count-n">01</b><span>/ ${pad2(N)}</span><span class="elements-count-t"></span></p>
       </div>
       <div class="elements-barrel" data-land style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
-      <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" title="${esc(e.cfg.short)}" style="--c:${e.cfg.pal[0]}"><i></i></button>`).join("")}</div>`;
+      <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" style="--c:${e.cfg.pal[0]}"><i></i><span aria-hidden="true">${esc(e.cfg.short)}</span></button>`).join("")}</div>`;
 
     const $ = (s) => sec.querySelector(s);
     const countN = $(".elements-count-n"), countT = $(".elements-count-t"), ticks = [...sec.querySelectorAll(".elements-tick")];
@@ -119,7 +123,7 @@ export default {
         <footer class="elements-card-foot">
           <h3 class="elements-card-title rb-split"><span>${esc(e.cfg.short)}</span></h3>
           <p class="elements-card-job">${esc(e.cfg.line || e.job)}</p>
-          <p class="elements-card-live"><span>${esc(e.cfg.way)}${e.cfg.star ? " ★" : ""}</span><span class="elements-card-open" aria-hidden="true">Open ↗</span></p>
+          <p class="elements-card-live"><span>${esc(e.main.name)}${e.main.star ? "&nbsp;★" : ""}</span><span class="elements-card-open" aria-hidden="true">Open</span></p>
         </footer>`;
       stages[i] = card.querySelector(".elements-stage");
       titles[i] = card.querySelector(".elements-card-title");
@@ -128,6 +132,8 @@ export default {
       return card;
     };
     els.forEach(render);
+    // a picture that arrives late has to be painted into the canvas copy as well
+    stages.forEach((st, i) => st.addEventListener("load", () => requestAnimationFrame(() => { if (ready) barrel.redrawCard(i); }), true));
 
     // ---------- demos: one runs at a time, only on the settled centre card ----------
     // A demo is never reset while its card is hidden: on departure it is paused where it is and the barrel's canvas
@@ -238,7 +244,7 @@ export default {
       <div class="elements-sheet-bg"></div>
       <div class="elements-sheet-in">
         <div class="elements-sheet-top">
-          <button type="button" class="elements-sheet-close"><span aria-hidden="true">←</span> Back <kbd>Esc</kbd></button>
+          <button type="button" class="elements-sheet-close">Close <kbd>Esc</kbd></button>
           <span class="elements-sheet-crumb"></span>
           <span class="elements-sheet-nav"><button type="button" class="elements-sheet-prev" aria-label="Previous element">←</button><button type="button" class="elements-sheet-next" aria-label="Next element">→</button></span>
         </div>
@@ -269,20 +275,22 @@ export default {
       sCrumb.textContent = `${pad2(i + 1)} / ${pad2(N)} · ${e.title}`;
       sTitle.innerHTML = `<span>${esc(c.short)}</span>`;
       sJob.textContent = e.job.charAt(0).toUpperCase() + e.job.slice(1);
-      sCap.innerHTML = `Running here: ${esc(c.way)}${c.star ? " ★" : ""}`;
-      sRule.innerHTML = `<span class="elements-sw">${c.pal.map((h) => `<i style="background:${h}"></i>`).join("")}</span><p><b>2 + 1.</b> ${esc(e.twoPlusOne || "two colours do the work; the third on one thing.")} <span class="elements-sw-hex">This card: ${c.pal.join(" · ").toUpperCase()}.</span></p>`;
-      const liveNames = (LIVE[e.id] || []).map((x) => x.toLowerCase());
-      sWays.innerHTML = e.ways.map((w, k) => {
-        const live = liveNames.some((x) => w.name.toLowerCase().startsWith(x));
+      sCap.textContent = `Running here: ${e.main.name}${e.main.star ? " ★" : ""}`;
+      sRule.innerHTML = `<span class="elements-sw">${c.pal.map((h) => `<i style="background:${h}"></i>`).join("")}</span><p><b>Two colours and one accent.</b> ${esc(e.twoPlusOne || "Two colours do the work, the accent goes on one thing.")}</p>`;
+      const live = shownBy(c);
+      const order = [...[...live].map((n) => e.ways.find((w) => w.name === n)).filter(Boolean), ...e.ways.filter((w) => !live.has(w.name))]; // what you see running comes first
+      sWays.innerHTML = order.map((w, n) => {
+        const k = e.ways.indexOf(w);
         const seen = credit(w.seen, e.id);
-        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running here</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div><button type="button" class="elements-way-copy" data-k="${k}" aria-label="Copy the ask for ${esc(w.name)}">Copy</button></li>`;
+        return `<li class="elements-way${w.star ? " is-star" : ""}${live.has(w.name) ? " is-live" : ""}"><span class="elements-way-n">${pad2(n + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live.has(w.name) ? ' <small>running here</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div><button type="button" class="elements-way-copy" data-k="${k}" aria-label="Copy the ask for ${esc(w.name)}">Copy</button></li>`;
       }).join("");
       sFrame.innerHTML = ""; sFrame.className = "elements-sheet-frame elements-stage"; sFrame.style.cssText = toneStyle(e.tones);
-      sExtras.innerHTML = c.extras.length ? `<p class="elements-sheet-h">Also running</p>` : "";
+      const extras = c.extras ?? [];
+      sExtras.innerHTML = extras.length ? `<p class="elements-sheet-h">Also running</p>` : "";
       sheetDemos.forEach((d) => { d?.stop(); d?.dispose?.(); });
       sheetDemos = [];
       sheetDemos.push(createDemo(c.demo, sFrame, { atlas, big: true }));
-      for (const [k, label] of c.extras) {
+      for (const [k, label] of extras) {
         const fig = document.createElement("figure");
         fig.className = "elements-extra";
         fig.innerHTML = `<div class="elements-extra-stage elements-stage"></div><figcaption>${esc(label)}</figcaption>`;
