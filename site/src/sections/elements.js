@@ -2,6 +2,7 @@
 // real thing and runs one of its ways live. Press it: it grows into its full sheet (X01 shared-element morph); Esc, Back
 // or the browser back reverses it.
 // A phone gets none of that: see elements-phone.js.
+import { copyFrom } from "../lib/copy.js";
 import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
 import { createBarrel } from "../lib/barrel.js";
 import { createDemo } from "./elements-demos.js";
@@ -260,6 +261,9 @@ export default {
     const chrome = () => [S(".elements-sheet-top"), sJob, sCap, S(".elements-sheet-right")];
     let cur = -1, sheetDemos = [], busy = false, pushed = false, lastFocus = null;
 
+    /** What to paste to an agent to get this one way built. */
+    const askFor = (e, w) => `Build this in my project: ${w.name} (${e.title.toLowerCase()})${w.desc ? ", " + w.desc : ""}. Use the taste-atlas skill and read elements/${e.id}.md first.`;
+    sWays.addEventListener("click", (ev) => { const b = ev.target.closest(".elements-way-copy"); if (b) copyFrom(b, askFor(els[cur], els[cur].ways[+b.dataset.k])); });
     function fill(i) {
       const e = els[i], c = e.cfg;
       sCrumb.textContent = `${pad2(i + 1)} / ${pad2(N)} · ${e.title}`;
@@ -271,7 +275,7 @@ export default {
       sWays.innerHTML = e.ways.map((w, k) => {
         const live = liveNames.some((x) => w.name.toLowerCase().startsWith(x));
         const seen = credit(w.seen, e.id);
-        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running here</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div></li>`;
+        return `<li class="elements-way${w.star ? " is-star" : ""}${live ? " is-live" : ""}"><span class="elements-way-n">${pad2(k + 1)}</span><div><b>${esc(w.name)}${w.star ? ' <em aria-label="starred">★</em>' : ""}${live ? ' <small>running here</small>' : ""}</b>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}${seen ? `<p class="elements-way-seen">${esc(seen)}</p>` : ""}</div><button type="button" class="elements-way-copy" data-k="${k}" aria-label="Copy the ask for ${esc(w.name)}">Copy</button></li>`;
       }).join("");
       sFrame.innerHTML = ""; sFrame.className = "elements-sheet-frame elements-stage"; sFrame.style.cssText = toneStyle(e.tones);
       sExtras.innerHTML = c.extras.length ? `<p class="elements-sheet-h">Also running</p>` : "";

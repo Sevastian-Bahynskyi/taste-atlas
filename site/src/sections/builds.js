@@ -10,14 +10,15 @@
 // it shows the still, and walking in opens the build itself.
 //
 // Everything comes from src/data/builds.json (index.js leaves the section out while the file is empty):
-//   { "slug": "leaven", "name": "Leaven", "for": "Software that plans a bakery's night", "idea": "One sentence.", "ground": "#a9d2ee", "light": "#86ccff", "kind": "site" }
+//   { "slug": "leaven", "name": "Leaven", "for": "Software that plans a bakery's night", "idea": "One sentence.", "ground": "#a9d2ee", "light": "#86ccff", "kind": "site", "brief": "Build …" }
 //   ground is the build's own page colour, light what falls through its door; kind "app" puts the page in a phone-wide window;
-//   `page` replaces index.html when the way in is another file. Stills: public/doors/<slug>.webp (640 x 1210) and <slug>-wide.webp.
+//   brief is what the agent was asked, ready to copy; `page` replaces index.html when the way in is another file. Stills: public/doors/<slug>.webp (640 x 1210) and <slug>-wide.webp.
 // ?build=<slug> shows any one folder of skills/taste-atlas/builds/ without an entry, for looking at a build while it is made.
 // #door-<slug> stands you in front of that door: it is also how Back from a build finds its way home (see leave()).
 import "./builds.css";
 import { gsap, onFrame, view, reduced, opening, lenis } from "../lib/motion.js";
 import entries from "../data/builds.json";
+import { copyFrom } from "../lib/copy.js";
 
 const asked = new URLSearchParams(location.search).get("build");
 export const list = asked && /^[a-z0-9-]+$/.test(asked)
@@ -52,7 +53,7 @@ export default {
         </header>
         ${list.map((b, i) => `<a class="bd-hit" href="${esc(urlOf(b))}" data-i="${i}" draggable="false"><b>${esc(b.name)}</b><span class="sr">. ${esc(b.for)}</span></a>`).join("")}
         <div class="bd-say"><div><h3 class="bd-name"></h3><p class="bd-for"></p><p class="bd-idea"></p></div>
-          <p class="bd-acts"><a class="btn bd-in">Walk in</a><a class="bd-tab" target="_blank" rel="noopener">Open in a tab</a></p></div>
+          <p class="bd-acts"><a class="btn bd-in">Walk in</a><span class="bd-more"><button type="button" class="bd-brief">Copy the brief</button><a class="bd-tab" target="_blank" rel="noopener">Open in a tab</a></span></p></div>
         <i class="bd-svh"></i>
         <button type="button" class="btn go bd-out" hidden>Back to the atlas</button>
       </div></div>`;
@@ -171,7 +172,7 @@ export default {
       if (i === S.i) return; S.i = i; const b = list[i];
       el.style.setProperty("--ground", b.ground); el.style.setProperty("--light", b.light ?? b.ground);
       const name = $(".bd-name"); name.textContent = b.name; name.style.setProperty("--len", b.name.length);
-      $(".bd-for").textContent = b.for; $(".bd-idea").textContent = b.idea; enter.href = tab.href = urlOf(b); enter.setAttribute("aria-label", `Walk into ${b.name}`);
+      $(".bd-for").textContent = b.for; $(".bd-idea").textContent = b.idea; enter.href = tab.href = urlOf(b); $(".bd-brief").hidden = !b.brief; enter.setAttribute("aria-label", `Walk into ${b.name}`);
       load();
     }
     function load() { // the running site behind the door you face; nothing while the section is away
@@ -246,6 +247,7 @@ export default {
 
     const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button);
     enter.addEventListener("click", (e) => { if (plain(e)) { e.preventDefault(); go(true); } }); out.addEventListener("click", () => go(false));
+    const brief = $(".bd-brief"); brief.addEventListener("click", () => copyFrom(brief, list[S.i].brief));
     site.addEventListener("click", () => go(true));
     hits.forEach((a, i) => a.addEventListener("click", (e) => { if (!plain(e)) return; e.preventDefault(); if (S.u > 0.8 && i === S.i) go(true); else stand(i); }));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && S.inside && !out.hidden) go(false); });

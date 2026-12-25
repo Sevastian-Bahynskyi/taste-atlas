@@ -4,15 +4,11 @@
 import "./footer.css";
 import { gsap, ScrollTrigger, lenis, onFrame, reduced } from "../lib/motion.js";
 import { tile } from "../lib/stage.js";
+import { INSTALL, copyText } from "../lib/copy.js";
 import { SECTIONS, scramble, goTo, scrollToTarget } from "../lib/chrome.js";
 
 const REPO = "https://github.com/Sevastian-Bahynskyi/taste-atlas";
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const CLONE = "git clone https://github.com/Sevastian-Bahynskyi/taste-atlas.git ~/.taste-atlas";
-const TARGETS = [
-  { id: "claude", label: "Claude Code", link: "mkdir -p ~/.claude/skills && ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas" },
-  { id: "codex", label: "Codex", link: "mkdir -p ~/.codex/skills && ln -s ~/.taste-atlas/skills/taste-atlas ~/.codex/skills/taste-atlas" },
-];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // What to ask first, one per copy.
 const ASKS = ["options for a pricing toggle", "a one-page site for a night ferry", "why does this page look generic?", "wear Swiss Style on the settings screen", "a 404 people will send to a friend"];
@@ -31,18 +27,12 @@ export default {
             <h2 class="open-h footer-say"><span class="open-l"><span>Stop shipping</span></span><span class="open-l open-r"><span>the <em>average.</em></span></span></h2>
             <div class="footer-act" id="install" aria-label="Install">
               <div class="footer-bar">
-                <div class="footer-tabs" role="tablist" aria-label="Where to install">
-                  ${TARGETS.map((t, i) => `<button type="button" role="tab" class="footer-tab" id="footer-tab-${t.id}" aria-controls="footer-p-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.label}</button>`).join("")}
-                </div>
+                <pre class="footer-cmd"><code>${INSTALL.replace("add ", "add <wbr>")}</code></pre>
                 <button type="button" class="btn go footer-copy"><span class="footer-copy-k">${TICK}</span><span class="footer-copy-t">Copy</span></button>
               </div>
-              ${TARGETS.map((t, i) => `
-                <div class="footer-pane" role="tabpanel" id="footer-p-${t.id}" aria-labelledby="footer-tab-${t.id}"${i ? " hidden" : ""}>
-                  <pre class="footer-cmd"><code><span class="footer-ln">${esc(CLONE)}</span><span class="footer-ln">${esc(t.link).replace(" &amp;&amp; ", " &amp;&amp; <wbr>")}</span></code></pre>
-                </div>`).join("")}
               <p class="footer-then" aria-live="polite"><span>Then ask:</span> <b>${ASKS[0]}</b></p>
             </div>
-            <p class="footer-also"><span>One folder, nothing else to install. To update it: <code>git -C ~/.taste-atlas pull</code></span><a class="footer-gh" href="${REPO}" target="_blank" rel="noopener">Read the source on GitHub</a></p>
+            <p class="footer-also"><span>Free and MIT. No account, no limits. Works in Claude Code, Codex, Cursor and more than 40 other agents. To update it: <code>npx skills update taste-atlas -g</code></span><a class="footer-gh" href="${REPO}" target="_blank" rel="noopener">Read the source on GitHub</a></p>
           </div>
           <nav class="footer-index wrapx" aria-label="Site index">
             <div class="footer-col"><h3 class="footer-h">Page</h3><ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}</ol></div>
@@ -145,37 +135,17 @@ export default {
   },
 };
 
-/* ------------------------------------------------------------------ install: tabs + copy */
-
-async function write(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch {
-    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0;left:-9999px";
-    document.body.append(ta); ta.select();
-    let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
-    ta.remove(); return ok;
-  }
-}
+/* ------------------------------------------------------------------ install */
 
 function mountInstall(el) {
-  const tabs = [...el.querySelectorAll(".footer-tab")], panes = [...el.querySelectorAll(".footer-pane")], slab = el.querySelector(".footer-act");
-  let cur = 0, timer = 0, times = 0;
-  const set = (i, focus) => {
-    cur = i;
-    tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
-    panes.forEach((p, j) => { p.hidden = i !== j; });
-    if (focus) tabs[i].focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => set(i));
-    t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); set((i + 1) % tabs.length, true); } });
-  });
-
+  const slab = el.querySelector(".footer-act");
+  let timer = 0, times = 0;
   // The button is the control; the slab is a bigger target for the same thing, and stays selectable text.
   const b = el.querySelector(".footer-copy"), t = b.querySelector(".footer-copy-t"), tick = b.querySelector("path"), ask = el.querySelector(".footer-then b"), then = el.querySelector(".footer-then span");
   async function copy() {
-    const ok = await write(CLONE + "\n" + TARGETS[cur].link);
+    const ok = await copyText(INSTALL);
     clearTimeout(timer);
-    t.textContent = ok ? "Copied" : "Select the lines";
+    t.textContent = ok ? "Copied" : "Select the line";
     if (!ok) return;
     slab.classList.add("is-copied"); then.textContent = "Paste it in a terminal, then ask:";
     const say = ASKS[times++ % ASKS.length];

@@ -6,6 +6,7 @@
 import "./hero.css";
 import { gsap, onFrame, reduced, D } from "../lib/motion.js";
 import { SHORT } from "../lib/page.js";
+import { INSTALL, copyFrom } from "../lib/copy.js";
 import { initChrome, goTo } from "../lib/chrome.js";
 import { POSTERS, poster } from "../lib/letters.js";
 import { wearStyle, takeOff, isSkinnable, worn } from "../lib/skin.js";
@@ -41,9 +42,9 @@ export default {
           </div>
           <div class="hero-side">
             <p class="hero-ask">“Make it <a href="#styles">Bauhaus</a>.”</p>
-            <p class="hero-sub">A skill for Claude Code and Codex. Name a style and it knows the type, the grid, the colours and what to leave out.</p>
+            <p class="hero-sub">A free skill for Claude Code, Codex, Cursor and other agents. Name a style and it knows the type, the grid, the colours and what to leave out.</p>
             <div class="hero-ctas">
-              <a class="btn go hero-install" href="#install">Install</a>
+              ${SHORT ? `<a class="btn go hero-install" href="#install">Install</a>` : `<button type="button" class="btn go hero-install" title="${INSTALL}">Copy install command</button>`}
               <a class="btn" href="#builds">See builds</a>
             </div>
           </div>
@@ -77,6 +78,9 @@ export default {
       t.el.setAttribute("aria-label", real ? `${t.L}, ${name}. Wear it.` : t.L);
     }
     const speak = (name) => { ask.textContent = say(name); ask.dataset.i = styleAt.get(name); };
+    // With a terminal at hand the command is one press away; on a phone the button goes to the install block.
+    const install = el.querySelector("button.hero-install");
+    install?.addEventListener("click", () => copyFrom(install, INSTALL, "Paste it in a terminal"));
     ask.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); goTo("style", +ask.dataset.i); });
 
     /** The tile's shape decides the drawing: letters are fitted to it, not cropped. */

@@ -1,6 +1,7 @@
 // Styles: the 71 named styles as generated posters on an endless wall you drag (S01, src/lib/wall.js), family chips
 // that swap the wall's posters (S04), the focused style's sheet with copyable prompt words (S05), "Wear it" that
 // re-skins the whole page (S02, src/lib/skin.js), and posters that ignite with their own shader when the wall rests (S03).
+import { copyText } from "../lib/copy.js";
 import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
 import { createWall } from "../lib/wall.js";
 import { SHORT } from "../lib/page.js";
@@ -326,10 +327,7 @@ export default {
     let copyT = 0;
     panel.copy.addEventListener("click", async () => {
       const s = styles[focusedIdx];
-      try { await navigator.clipboard.writeText(s.words); } catch {
-        const ta = document.createElement("textarea"); ta.value = s.words; ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
-        try { document.execCommand("copy"); } catch {} ta.remove();
-      }
+      if (!await copyText(s.words)) return;
       clearTimeout(copyT);
       panel.copy.classList.add("is-done");
       if (reduced) panel.copyT.textContent = "Copied";

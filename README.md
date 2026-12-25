@@ -1,6 +1,6 @@
 # Taste Atlas
 
-A standalone skill for **Claude Code** and **Codex** for web and mobile UI. Build a whole site, from a quiet product page to an award-level showpiece, or an Expo app. Create a screen, improve an existing design, audit a flow, explore references or fix one component. It keeps the product's brand, asks before changing direction and checks for decorative status dots and side stripes.
+A standalone, free skill for **Claude Code**, **Codex**, **Cursor** and other coding agents, for web and mobile UI. Build a whole site, from a quiet product page to an award-level showpiece, or an Expo app. Create a screen, improve an existing design, audit a flow, explore references or fix one component. It keeps the product's brand, asks before changing direction and checks for decorative status dots and side stripes.
 
 Try “Show me three mobile gallery ideas for a ceramicist” or “Проверь, почему форма выглядит шаблонно. Пока без правок.” The [library index](skills/taste-atlas/library/INDEX.md) lists current demo counts.
 
@@ -57,19 +57,20 @@ index.html        a live page of the technique sketches (open over HTTP)
 
 ## Install
 
-**Claude Code** (user-wide):
+One line, for Claude Code, Codex, Cursor and [more than 40 other agents](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add sevastian-bahynskyi/taste-atlas -g
+```
+
+To update it: `npx skills update taste-atlas -g`. The installer sends anonymous usage counts to its makers; `DISABLE_TELEMETRY=1` in front turns that off.
+
+Without the installer, clone the repository and link the folder into your agent's skills (`~/.claude/skills`, or `~/.codex/skills` for Codex):
 
 ```sh
 git clone https://github.com/Sevastian-Bahynskyi/taste-atlas.git ~/.taste-atlas
 mkdir -p ~/.claude/skills
 ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas
-```
-
-**Codex** uses the same checkout.
-
-```sh
-mkdir -p ~/.codex/skills
-ln -s ~/.taste-atlas/skills/taste-atlas ~/.codex/skills/taste-atlas
 ```
 
 Other design skills are optional. [Search and source review](skills/taste-atlas/scripts/README.md) run with Node 18+. Browser checks also need Playwright and Chromium.

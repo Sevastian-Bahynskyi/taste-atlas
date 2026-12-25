@@ -6,7 +6,8 @@
     "idea": "The hall has no light of its own. Every visitor carries a lamp down, and the wall glows with the audience.",
     "ground": "#e9d3c4",
     "kind": "site",
-    "light": "#ffb06b"
+    "light": "#ffb06b",
+    "brief": "Build the site of Nordschacht, a 480-seat concert hall in a worked-out salt mine, 312 metres down, reached by the miners' lift. People must understand the place, feel it, choose a concert and book a lift time. Make it a showpiece with real-time 3D. Use the taste-atlas skill."
   },
   {
     "slug": "lomme",
@@ -15,7 +16,8 @@
     "idea": "The lantern throws its own parts on the wall as drawings, so you can find the one you broke.",
     "ground": "#f0a9ae",
     "kind": "site",
-    "light": "#ff6f61"
+    "light": "#ff6f61",
+    "brief": "Build the shop of Lomme, a small lantern with nine replaceable parts, each sold as a spare for ten years. Visitors must want it, trust that it can be repaired, choose a colour, and buy the lantern or one part. Use the taste-atlas skill."
   },
   {
     "slug": "leaven",
@@ -24,7 +26,8 @@
     "idea": "One night read backwards: set the opening time and every dough falls into place behind it.",
     "ground": "#a9d2ee",
     "kind": "site",
-    "light": "#86ccff"
+    "light": "#86ccff",
+    "brief": "Build the site of Leaven, software that plans a bakery's night: from the opening time and tomorrow's orders back to when each dough is mixed, shaped and baked in the ovens there are. A bakery owner on a phone at four in the afternoon must get it in ten seconds, try it without an account, see the price and start. No WebGL. Use the taste-atlas skill."
   },
   {
     "slug": "havelod",
@@ -33,6 +36,7 @@
     "idea": "The garden from above, printed like oilcloth. Pick up the can and pour over the dry beds.",
     "ground": "#74cc5c",
     "kind": "site",
-    "light": "#74dc58"
+    "light": "#74dc58",
+    "brief": "Build Havelod, the app a shared allotment garden uses to decide who waters, what is ripe and what is free to take, and its one-page site. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others. Use the taste-atlas skill."
   }
 ]

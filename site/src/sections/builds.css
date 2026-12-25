@@ -34,7 +34,8 @@
 .bd-acts { display: grid; justify-items: center; gap: var(--s3); flex: none; }
 .bd-in { min-height: 72px; padding: 0 40px; border-color: var(--k); background: var(--k); color: var(--pop); font-size: 20px; }
 .bd-in:hover { border-color: var(--k); background: #26262a; }
-.bd-tab { padding: 6px; color: var(--k); font-size: var(--fs-label); text-underline-offset: 4px; }
+.bd-more { display: flex; gap: 14px; }
+:is(.bd-tab, .bd-brief) { padding: 6px; border: 0; background: none; color: var(--k); font: 500 var(--fs-label)/1.45 var(--mono); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
 .bd-out { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 4; box-shadow: 0 0 0 4px #0b0b0c; }
 .bd-out[hidden] { display: none; }
 @media (min-height: 860px) and (min-width: 1100px) { .bd-idea { display: block; max-width: 56ch; } }
@@ -49,7 +50,7 @@
   .bd-hit b { font-size: clamp(12px, 3.3vw, 20px); font-variation-settings: "wdth" 60, "wght" 850; bottom: calc(100% + 12px); }
   .bd-say { width: auto; left: max(var(--gutter), var(--dx) - 14px); right: max(var(--gutter), var(--dx) - 14px); translate: none; top: calc(var(--floor) + 18px); display: block; }
   .bd-name { font-size: min(64px, calc(128vw / var(--len))); margin-bottom: var(--s2); }
-  .bd-acts { margin-top: var(--s4) !important; display: block; } .bd-in { width: 100%; justify-content: center; min-height: 60px; } .bd-tab { display: none; }
+  .bd-acts { margin-top: var(--s4) !important; display: block; } .bd-in { width: 100%; justify-content: center; min-height: 60px; } .bd-more { display: none; }
 }
 /* a phone on its side: the floor is a strip, so the words go on the wall next to the door, in its light */
 @media (max-height: 519px) and (min-aspect-ratio: 95/100) {
@@ -57,5 +58,5 @@
   #builds .open { top: 74px; } #builds .open-h { font-size: 5.6vw; } #builds .open-l { display: inline-block; } #builds .open-foot { display: none; }
   .bd-say { top: auto; bottom: 14svh; left: var(--gutter); width: calc(var(--dx) - var(--gutter) - 11vw); translate: none; display: block; color: var(--b); }
   .bd-name { color: var(--light); font-size: min(56px, calc(46vw / var(--len))); }
-  .bd-acts { margin-top: var(--s4) !important; display: block; } .bd-in { min-height: 52px; padding: 0 28px; font-size: 16px; background: var(--light); border-color: var(--light); color: var(--k); } .bd-tab { display: none; }
+  .bd-acts { margin-top: var(--s4) !important; display: block; } .bd-in { min-height: 52px; padding: 0 28px; font-size: 16px; background: var(--light); border-color: var(--light); color: var(--k); } .bd-more { display: none; }
 }
