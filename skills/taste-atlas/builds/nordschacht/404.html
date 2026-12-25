@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This block is dark | Nordschacht</title>
+<meta name="description" content="There is no page here. The programme, your visit and the lift are one step away.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0c0b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alike+Angular&display=swap">
+<style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;</style>
+<link rel="stylesheet" href="../../kit/css/tokens.css">
+<link rel="stylesheet" href="../../kit/css/reset.css">
+<link rel="stylesheet" href="../../kit/css/base.css">
+<link rel="stylesheet" href="../../kit/css/buttons.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/visit.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-row">
+    <a class="brand" href="index.html" aria-label="Nordschacht, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" opacity=".38" d="M2 2h28v28H2z"/><path fill="currentColor" opacity=".45" d="m2 2 8 8v12l-8 8zM30 2l-8 8v12l8 8z"/><path fill="currentColor" d="M10 10h12v12H10z"/></svg><span>Nordschacht</span></a>
+    <a class="nav" href="index.html#season">Season</a>
+    <a class="nav" href="index.html#ride">The lift</a>
+    <a class="nav" href="visit.html">Your visit</a>
+    <button class="btn phone-nav" data-variant="quiet" type="button" commandfor="menu" command="show-modal">Menu</button>
+    <a class="btn" href="index.html#season"><span>Book</span></a>
+  </div>
+</header>
+<dialog class="sheet" id="menu" data-scheme="dark" aria-label="Menu">
+  <div class="top-row"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" opacity=".38" d="M2 2h28v28H2z"/><path fill="currentColor" opacity=".45" d="m2 2 8 8v12l-8 8zM30 2l-8 8v12l8 8z"/><path fill="currentColor" d="M10 10h12v12H10z"/></svg><span>Nordschacht</span></span><button class="btn" data-variant="quiet" type="button" commandfor="menu" command="close">Close</button></div>
+  <ul><li><a href="index.html#season">Season</a></li><li><a href="index.html#ride">The lift</a></li><li><a href="visit.html">Your visit</a></li><li><a href="index.html#wall">Play the wall</a></li></ul>
+  <p>Box office +49 30 23125 312<br>Tuesday to Saturday, 12:00 to 17:00</p>
+</dialog>
+<main class="visit lost" id="main">
+  <h1>This block is dark</h1>
+  <p>Nobody has hung a lamp behind this address. Try the <a href="index.html#season">programme</a>, <a href="visit.html">your visit</a>, or start again at <a href="index.html">the top of the shaft</a>.</p>
+  <canvas id="wall" width="24" height="20" role="img" aria-label="The wall of salt with one block dark"></canvas>
+</main>
+<footer class="foot" data-scheme="dark">
+  <address>Nordschacht, Schachtweg 1, Ebbenrode</address>
+  <a href="visit.html">Your visit</a>
+  <a href="tel:+493023125312">+49 30 23125 312</a>
+  <a href="mailto:hello@nordschacht.example">hello@nordschacht.example</a>
+  <span>An invented hall, made as a design study.</span>
+</footer>
+<script type="module">
+import { start } from "../../kit/js/kit.js"; import { paintWall } from "./js/wall.js"; start();
+const lit = new Set(Array.from({ length: 480 }, (_, i) => i + 1)); lit.delete(214); paintWall(document.getElementById("wall"), lit);
+</script>
+</body>
+</html>

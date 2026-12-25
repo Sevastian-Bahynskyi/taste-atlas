@@ -90,12 +90,13 @@ export const PARTS = [
 export const byId = (id) => PARTS.find((p) => p.id === id);
 
 // a = body and cap, b = dial and base. wall and table are the room it is photographed in, and the page's own colours.
+// warm = the lantern's light as the eye sees it in that room: we adapt to a blue room more than to a pink one.
 export const COLOURS = {
-  tomato: { name: "Tomato", a: "#e23d1f", b: "#f7b3c2", wall: "#f5a9b8", table: "#2a49b0", word: "#e23d1f", ink: "#2b0d12", stock: "In stock" },
-  yolk: { name: "Yolk", a: "#f6b10c", b: "#e8502a", wall: "#8cc6ea", table: "#e8502a", word: "#fbe9a8", ink: "#0c2433", stock: "In stock" },
-  kelp: { name: "Kelp", a: "#1d6a4c", b: "#f4c23b", wall: "#f4c23b", table: "#e8643c", word: "#1d6a4c", ink: "#12281d", stock: "In stock" },
-  harbour: { name: "Harbour", a: "#234fb8", b: "#ff8a5c", wall: "#f79a72", table: "#1f6a5c", word: "#234fb8", ink: "#1c1233", stock: "In stock" },
-  chalk: { name: "Chalk", a: "#f2efe6", b: "#33363b", wall: "#6fbfa3", table: "#f0b429", word: "#f2efe6", ink: "#0d2a21", stock: "In stock" },
+  tomato: { name: "Tomato", a: "#e23d1f", b: "#f7b3c2", wall: "#f5a9b8", table: "#2a49b0", word: "#e23d1f", ink: "#2b0d12", warm: "#ffc58c", onTable: "#fff1ea" },
+  yolk: { name: "Yolk", a: "#f6b10c", b: "#e8502a", wall: "#8cc6ea", table: "#e8502a", word: "#fbe9a8", ink: "#0c2433", warm: "#ffe0bd", onTable: "#0c2433" },
+  kelp: { name: "Kelp", a: "#1d6a4c", b: "#f4c23b", wall: "#f4c23b", table: "#e8643c", word: "#1d6a4c", ink: "#12281d", warm: "#ffcf95", onTable: "#12281d" },
+  harbour: { name: "Harbour", a: "#234fb8", b: "#ff8a5c", wall: "#f79a72", table: "#1f6a5c", word: "#234fb8", ink: "#1c1233", warm: "#ffc894", onTable: "#fff1e6" },
+  chalk: { name: "Chalk", a: "#f2efe6", b: "#33363b", wall: "#6fbfa3", table: "#f0b429", word: "#f2efe6", ink: "#0d2a21", warm: "#ffdcae", onTable: "#0d2a21" },
 };
 
 // ---- light and hours -------------------------------------------------------------------------------------------------

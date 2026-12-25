@@ -1,0 +1,188 @@
+/* Nordschacht. The kit gives the floor (tokens, reset, grid, buttons, forms); this file is the look.
+   Every colour is lamp light after some distance of salt: milky white, honey, coral, umber. Blue is the salt that potassium coloured,
+   and on this site it only ever means YOU: your action, your choice, your lamp. */
+:root {
+  color-scheme: light;
+  --salt: oklch(0.948 0.006 40);      /* a hand's width of salt, held up to a lamp */
+  --salt-2: oklch(0.905 0.016 48);
+  --coral: oklch(0.855 0.056 50);
+  --ember: oklch(0.63 0.105 40);
+  --umber: oklch(0.225 0.014 35);
+  --dark: oklch(0.155 0.007 40);
+  --blue: oklch(0.46 0.17 264);
+  --blue-lit: oklch(0.74 0.12 262);
+
+  --paper: var(--salt); --ink: var(--umber); --accent: var(--blue);
+  --paper-dark: var(--dark); --ink-dark: oklch(0.93 0.018 30); --accent-dark: var(--blue-lit);
+  --tint: var(--salt-2);
+  --font-display: "Alike Angular", "Iowan Old Style", Georgia, serif;
+  --font-text: "Alegreya Sans", "Gill Sans", Optima, Candara, "Segoe UI", sans-serif;
+  --display-weight: 400; --display-tracking: -0.025em; --display-leading: 0.98;
+  --radius: 2px; --scale: 1.3; --lift: 0; --tempo: 1.1;
+  --base-min: 1.1875; --base-max: 1.3125;          /* Alegreya Sans is small for its size */
+  --step--2: calc(0.9375rem + 0.04 * var(--t)); --step--1: calc(1.0625rem + 0.05 * var(--t));
+  --text-leading: 1.42; --width: 80rem; --header-h: 4.25rem;
+  --ease-weight: cubic-bezier(.62, -.04, .1, 1);
+}
+html { background: var(--dark); scrollbar-gutter: auto; }
+body { background: var(--salt); }
+body.home { background: transparent; }                 /* the canvas lies behind this page */
+[data-scheme="dark"] { --color-accent: var(--blue-lit); }
+h1, h2, h3 { font-synthesis: none; }
+strong, b { font-weight: 700; }
+.num { font-family: var(--font-display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+[data-scheme="dark"] :focus-visible { outline-color: var(--blue-lit); }
+
+/* ── header ─────────────────────────────────────────────────────────────── */
+.top { position: fixed; inset: 0 0 auto; z-index: var(--z-header); color: var(--ink); transition: translate 380ms var(--ease-out), background-color 240ms, color 240ms; background: var(--salt); }
+.top[data-over="hall"] { background: transparent; color: var(--ink-dark); }
+.top[data-over="light"] { background: transparent; color: var(--umber); }
+.top[data-away] { translate: 0 -100%; transition-timing-function: ease-out, ease, ease; }
+.top:focus-within { translate: 0 0; }
+.top-row { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.25rem); min-block-size: var(--header-h); padding-inline: var(--gutter); }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; min-block-size: 2.75rem; font: 400 1.5rem/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; margin-inline-end: auto; }
+.brand svg { inline-size: 1.7rem; block-size: 1.7rem; }
+.top a.nav { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-weight: 500; text-decoration: none; font-size: 1.1875rem; }
+@media (hover: hover) { .top a.nav:hover { text-decoration: underline; text-underline-offset: 0.35em; } }
+.top a.nav[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+@media (width < 52rem) { .top a.nav { display: none; } .top .phone-nav { display: inline-flex; } .top-row { gap: 1rem; } }
+@media (width >= 52rem) { .top .phone-nav { display: none !important; } }
+.btn { --btn-weight: 700; --btn-size: 1.1875rem; }
+.top .btn { --btn-h: 2.75rem; }
+.top[data-over="hall"] .btn[data-variant] { --btn-ink: currentColor; }
+.top[data-over="hall"] .btn:not([data-variant]), [data-scheme="dark"] .btn:not([data-variant]) { --btn-bg: var(--blue-lit); --btn-ink: var(--dark); }
+
+/* ── the hall ───────────────────────────────────────────────────────────── */
+.hall { position: relative; background: none; }
+/* one canvas for the whole page: it lies behind everything, and shows where a section is transparent (the hall, and the way up) */
+.stage { position: fixed; inset: 0 0 auto; block-size: 100lvh; overflow: clip; background: var(--dark); }
+main, .end { position: relative; }
+.stage > picture, .stage > picture > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.beats { pointer-events: none; }
+.beats :is(a, button, input, label) { pointer-events: auto; }
+.beat { position: relative; min-block-size: var(--h, 100svh); padding-inline: var(--gutter); }
+.beat > .say { position: sticky; inset-block-start: calc(100svh - var(--drop, 19rem)); max-inline-size: 31rem; padding-block-end: clamp(1.25rem, 4svh, 2.75rem); display: flex; flex-direction: column; justify-content: flex-end; block-size: var(--drop, 19rem); }
+.beat h2 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+.beat p { font-size: var(--step-1); line-height: 1.34; margin-block-start: 0.7em; max-inline-size: 30ch; text-wrap: pretty; }
+.beat[data-side="end"] > .say { margin-inline-start: auto; }
+.beat[data-beat="block"] > .say { color: var(--umber); background: var(--salt); block-size: auto; inset-block-start: calc(100svh - 17rem); padding: 1.25rem 1.5rem 1.4rem; max-inline-size: 27rem; }   /* inside the light, words need a plate */
+.beat[data-beat="block"] h2 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
+html:not(.js) .beat:not(.beat-open) { background: var(--dark); color: var(--ink-dark); min-block-size: 0; padding-block: 3rem; }
+
+.beat-open { display: grid; align-content: end; padding-block-end: clamp(1.25rem, 3.4svh, 2.5rem); block-size: 100svh; }
+.beat-open h1 { font-size: 15vw; font-size: min(calc((100vw - 2 * var(--gutter)) / 5.42), 46svh); line-height: 0.8; margin-inline-start: -0.035em; letter-spacing: -0.035em; }
+.beat-open .under { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; margin-block-start: clamp(1rem, 2.6svh, 1.75rem); }
+.beat-open .under p { margin: 0; font-size: var(--step-1); max-inline-size: 40ch; }
+
+/* playing the wall */
+.play { display: grid; align-content: end; block-size: 100svh; position: sticky; inset-block-start: 0; padding-block-end: clamp(1.25rem, 4svh, 2.75rem); }
+.play .say { max-inline-size: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.play p { max-inline-size: 38ch; font-size: var(--step-0); }
+.play .cluster { margin-block-start: 1.1rem; }
+.dial { display: grid; gap: 0.15rem; }
+.dial output { font: 400 clamp(4rem, 9vw, 8.5rem)/0.82 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
+.dial output small { font-size: 0.34em; letter-spacing: -0.01em; }
+.dial label { font-weight: 500; }
+.coats { appearance: none; inline-size: 100%; block-size: 2.75rem; background: linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat; cursor: grab; touch-action: pan-y; }
+.coats::-webkit-slider-thumb { appearance: none; inline-size: 1.75rem; block-size: 1.75rem; background: var(--blue-lit); border-radius: 2px; }
+.coats::-moz-range-thumb { inline-size: 1.75rem; block-size: 1.75rem; border: 0; border-radius: 2px; background: var(--blue-lit); }
+
+/* ── the season ─────────────────────────────────────────────────────────── */
+.part { background: var(--color-bg); padding-block: clamp(4.5rem, 11vw, 9rem); padding-inline: var(--gutter); }
+.part > * { max-inline-size: var(--width); margin-inline: auto; }
+.part > header { margin-block-end: clamp(2rem, 4vw, 3.5rem); }
+.part h2 { font-size: clamp(2.75rem, 6.6vw, 6rem); max-inline-size: 15ch; }
+.season-head { display: grid; gap: 1.5rem 4rem; }
+@media (width >= 60rem) { .season-head { grid-template-columns: 1.5fr 1fr; align-items: end; } }
+.season-head p { font-size: var(--step-1); line-height: 1.34; }
+.sort { display: inline-flex; gap: 1.5rem; margin-block-start: 1.25rem; border: 0; }
+.sort label { display: inline-flex; align-items: center; min-block-size: 2.75rem; cursor: pointer; font-weight: 500; }
+.sort input { position: absolute; opacity: 0; }
+.sort span { border-block-end: 2px solid transparent; padding-block: 0.1em; }
+.sort :checked + span { border-color: currentColor; font-weight: 700; }
+.sort :focus-visible + span { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+.season { list-style: none; padding: 0; }
+.show { position: relative; display: grid; gap: 0.3rem 1rem; grid-template-columns: 4.6rem minmax(0, 1fr) 5.25rem; grid-template-areas: "date who wall" "date works works" "date facts facts"; padding-block: 1.35rem 1.5rem; border-block-start: 1px solid color-mix(in oklab, var(--ink) 26%, transparent); }
+.show:last-child { border-block-end: 1px solid color-mix(in oklab, var(--ink) 26%, transparent); }
+.show time { grid-area: date; font-variant-numeric: lining-nums; line-height: 1.2; }
+.show time b { display: block; font: 400 3.6rem/0.82 var(--font-display); letter-spacing: -0.05em; margin-block-end: 0.35rem; }
+.show time span { display: block; font-weight: 500; }
+.show .who { grid-area: who; }
+.show h3 { font-size: clamp(1.75rem, 2.5vw, 2.375rem); line-height: 1.04; }
+.show h3 a { text-decoration: none; }
+.show h3 a::after { content: ""; position: absolute; inset: 0; }
+.show .with { color: var(--color-muted); }
+.show .works { grid-area: works; list-style: none; padding: 0; line-height: 1.36; }
+.show .wall { grid-area: wall; inline-size: 5.25rem; aspect-ratio: 24 / 20; justify-self: end; }
+.show .facts { grid-area: facts; display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 1.75rem; margin-block-start: 0.6rem; }
+.show .rings { inline-size: 11.5rem; font-weight: 500; }
+.rings i { display: block; block-size: 0.7rem; margin-block-end: 0.35rem; background: var(--ember); clip-path: polygon(0 0, 100% 100%, 0 100%); inline-size: calc(var(--echo) / 11.2 * 100%); }
+.show .price { font-weight: 500; }
+.show .pick { font-weight: 700; color: var(--blue); min-block-size: 1.6rem; }
+.show .pick svg { inline-size: 0.8em; display: inline-block; margin-inline-start: 0.35em; transition: translate 240ms var(--ease-out); }
+.show[data-full] .pick { color: var(--color-muted); }
+@media (hover: hover) {
+  .show { transition: background-color 700ms; }
+  .show:hover { background: var(--salt-2); transition-duration: 80ms; }        /* what you touch glows, then takes its time to fade */
+  .show:hover .pick svg { translate: 0.3em 0; }
+}
+@media (width < 60rem) {
+  .show .why { display: none; }
+  .show .facts { align-items: center; gap: 0.25rem 1.1rem; }
+  .show .rings { inline-size: auto; display: flex; align-items: center; gap: 0.5rem; } .rings i { inline-size: calc(var(--echo) / 11.2 * 5.5rem); margin: 0; }
+}
+@media (width >= 60rem) {
+  .show { grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1.12fr) 10.5rem 8.5rem; grid-template-areas: "date who works facts wall"; gap: 1rem 2rem; padding-block: 1.5rem; align-items: start; }
+  .show time b { font-size: 4.75rem; }
+  .show .wall { inline-size: 8.5rem; }
+  .show .facts { display: grid; gap: 0.55rem; margin: 0; align-content: space-between; block-size: 100%; }
+  .show .rings { inline-size: 100%; }
+}
+
+/* ── ninety seconds ─────────────────────────────────────────────────────── */
+.ride { background: var(--coral); }
+.ride .text { font: 400 clamp(1.5rem, 2.75vw, 2.55rem)/1.27 var(--font-display); letter-spacing: -0.012em; text-wrap: pretty; }
+.ride .text span span { transition: opacity 500ms; }
+.ride[data-riding] .text span span { opacity: 0.42; }
+.ride[data-riding] .text span span.lit { opacity: 1; transition-duration: 120ms; }
+.ride .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block-end: 2.25rem; }
+.ride .controls output { font: 400 2.5rem/1 var(--font-display); min-inline-size: 4ch; font-variant-numeric: lining-nums; }
+
+/* ── before you come ────────────────────────────────────────────────────── */
+.facts-list { display: grid; gap: 2.25rem clamp(2rem, 5vw, 5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.facts-list h3 { font-size: clamp(1.75rem, 2.4vw, 2.25rem); margin-block-end: 0.5rem; line-height: 1.05; }
+.facts-list p + p { margin-block-start: 0.6em; }
+.after { margin-block-start: 3rem !important; }
+
+/* ── the mine ───────────────────────────────────────────────────────────── */
+.mine { background: var(--umber); color: var(--ink-dark); }
+.mine h2 { max-inline-size: 19ch; font-size: clamp(2.75rem, 7.6vw, 7.25rem); }
+.mine .cols2 { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-block-start: clamp(2.5rem, 6vw, 5rem); font-size: var(--step-1); line-height: 1.36; }
+@media (width >= 60rem) { .mine .cols2 { grid-template-columns: 1fr 1fr; } }
+
+/* ── going up ───────────────────────────────────────────────────────────── */
+.end { color: var(--ink-dark); background: none; }
+.end .foot { background: var(--dark); }
+.end .last { position: relative; min-block-size: 190svh; padding: 6rem var(--gutter) clamp(1.5rem, 5svh, 3rem); display: grid; align-content: end; }
+.end h2 { font-size: min(calc((100vw - 2 * var(--gutter)) / 4.2), 40svh); line-height: 0.86; letter-spacing: -0.04em; }
+.end .under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-block-start: 1.5rem; }
+.end .under p { max-inline-size: 42ch; font-size: var(--step-1); line-height: 1.34; }
+.foot { padding: 2rem var(--gutter) max(2rem, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; align-items: baseline; }
+.foot a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.foot address { font-style: normal; margin-inline-end: auto; }
+
+/* phone menu */
+.sheet { inset: 0; inline-size: 100%; block-size: 100dvh; background: var(--dark); color: var(--ink-dark); padding: 0 var(--gutter) 2rem; }
+.sheet[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.sheet ul { list-style: none; padding: 0; align-self: center; }
+.sheet li a { display: block; font: 400 clamp(2.5rem, 12vw, 4rem)/1.16 var(--font-display); letter-spacing: -0.03em; text-decoration: none; padding-block: 0.12em; }
+.sheet .top-row { padding-inline: 0; }
+
+@media (width < 60rem) {
+  .play .say { grid-template-columns: minmax(0, 1fr); }
+  .beat-open .under .btn { inline-size: 100%; }
+}
+@media print { .stage, .top, .play { display: none; } }
+html:not(.js) .js-only { display: none; }

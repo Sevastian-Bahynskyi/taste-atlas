@@ -1,0 +1,17 @@
+/* The plain page: no scene, no motion, prints on two sheets. */
+.visit { padding: calc(var(--header-h) + clamp(2rem, 6vw, 5rem)) var(--gutter) 6rem; max-inline-size: calc(76rem + 2 * var(--gutter)); margin-inline: auto; }
+.visit h1 { font-size: clamp(3.25rem, 10vw, 8.5rem); }
+.visit nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-block: 1.5rem clamp(2.5rem, 6vw, 5rem); }
+.visit nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-weight: 500; }
+.visit section { border-block-start: 1px solid color-mix(in oklab, var(--ink) 26%, transparent); padding-block: 2rem 3rem; display: grid; gap: 1rem 4rem; scroll-margin-block-start: var(--header-h); }
+@media (width >= 56rem) { .visit section { grid-template-columns: 1fr 2fr; } }
+.visit h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+.visit h3 { font: 700 var(--step-0)/1.35 var(--font-text); letter-spacing: 0; }
+.visit h3:not(:first-child) { margin-block-start: 1.6rem; }
+.visit p + p { margin-block-start: 0.6em; }
+.visit table { inline-size: 100%; margin-block: 0.25rem 0.9rem; }
+.visit th, .visit td { padding: 0.35rem 1.5rem 0.35rem 0; vertical-align: top; font-variant-numeric: lining-nums tabular-nums; }
+.visit th { inline-size: 9.5rem; font-weight: 700; }
+@media print { .foot, .top { display: none; } .visit { padding: 0; } }
+.lost p { font-size: var(--step-1); margin-block: 1.25rem 2.5rem; max-inline-size: 44ch; }
+.lost canvas { inline-size: min(100%, 44rem); aspect-ratio: 24 / 20; }

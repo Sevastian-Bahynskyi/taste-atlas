@@ -48,6 +48,7 @@ function Catalogue(): ReactElement {
           {demos.length} React Native demos from Taste Atlas. Tap one to try it with your thumb.
         </Text>
         <Link href="/kit" style={{ color: c.text, fontSize: 17, fontWeight: "600", marginHorizontal: 20, paddingVertical: 12 }}>Starter kit in three themes</Link>
+        <Link href="/havelod" style={{ color: c.text, fontSize: 17, fontWeight: "600", marginHorizontal: 20, paddingVertical: 12 }}>Havelod, a whole app on the kit</Link>
         {groups.map(([element, items]) => (
           <View key={element} style={{ marginTop: 24 }}>
             <Text style={{ color: c.group, fontSize: 13, textTransform: "uppercase", marginHorizontal: 36, marginBottom: 6 }}>{element.replace(/-/g, " ")}</Text>

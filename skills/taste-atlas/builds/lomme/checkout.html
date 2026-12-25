@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-colour="tomato">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout, demo: Lomme</title><meta name="description" content="A demo checkout. Nothing is charged and nothing is sent."><meta name="robots" content="noindex"><meta name="theme-color" content="#fce6ea">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="preload" href="css/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top over"><a class="mark" href="index.html" aria-label="Lomme, back to the lantern">Lomme</a><nav aria-label="Page"><a href="index.html#parts">Back to the parts</a></nav></header>
+<main class="counter" id="counter">
+  <h1>Checkout</h1>
+  <form id="order" novalidate data-done="Placed">
+    <p class="notice"><b>This is a demo.</b> No payment is taken, nothing is sent, and what you type stays in this browser tab. An invented name is fine.</p>
+    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required data-missing="We need an address for the receipt." data-wrong="That address looks incomplete. It needs an @ and a domain, like mia@example.dk."></div>
+    <div class="field"><label for="name">Name</label><input class="input" id="name" name="name" autocomplete="name" required data-missing="Who is the parcel for?"></div>
+    <div class="field"><label for="country">Country</label><select class="input" id="country" name="country"><option value="DK">Denmark</option><option value="EU">Another EU country</option><option value="NO">Norway, Switzerland or the UK</option></select></div>
+    <div class="field"><label for="street">Street and number</label><input class="input" id="street" name="street" autocomplete="street-address" required data-missing="Where should it go?"></div>
+    <div class="two"><div class="field"><label for="zip">Postcode</label><input class="input" id="zip" name="zip" autocomplete="postal-code" required data-missing="Postcode is missing."></div><div class="field"><label for="city">Town</label><input class="input" id="city" name="city" autocomplete="address-level2" required data-missing="Town is missing."></div></div>
+    <button class="btn" data-size="l" type="submit"><span id="pay">Place demo order</span></button>
+  </form>
+  <aside aria-labelledby="h-sum"><h2 id="h-sum">Your basket</h2><ul class="lines" id="lines"></ul><dl class="totals" id="totals"></dl><p class="demo" id="when"></p></aside>
+</main>
+<footer class="foot"><p><b>This is a demo shop.</b> Lomme is an invented product. Nothing is charged and nothing is sent.</p><nav aria-label="Footer"><a href="index.html">The lantern</a><a href="repairs.html">Repairs to print</a></nav></footer>
+<script type="module" src="js/checkout.js"></script>
+</body>
+</html>

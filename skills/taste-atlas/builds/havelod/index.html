@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who waters tonight? An app for shared gardens. Havelod</title>
+<meta name="description" content="Havelod tells everyone in a shared garden whose evening it is, what is ripe and what is free to take. Try it in this page, then send it to the others.">
+<meta property="og:title" content="Who waters tonight?">
+<meta property="og:description" content="The app for a garden that several households share. Try it, then send it to the others.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.jpg"><!-- make this address absolute when the page has a home -->
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A vegetable garden from above with a red watering can">
+<meta name="theme-color" content="#74cc5c">
+<link rel="icon" href="art/dahlia-pink.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion;</style>
+<link rel="stylesheet" href="../../kit/css/tokens.css">
+<link rel="stylesheet" href="../../kit/css/reset.css">
+<link rel="stylesheet" href="../../kit/css/base.css">
+<link rel="stylesheet" href="../../kit/css/buttons.css">
+<link rel="stylesheet" href="../../kit/css/forms.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip sr-only" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="name" href="#top" aria-label="Havelod, to the top">Havelod</a>
+  <nav aria-label="Page"><a href="#try">Try it</a><a href="#ask">Questions</a><a href="#send">Send it</a></nav>
+</header>
+
+<main id="main">
+
+<!-- Say what it is; show that it pours. -->
+<section class="hero" id="top">
+  <div class="hero-words">
+    <h1><span>Who</span> <span>waters</span> <span>tonight?</span></h1>
+    <p>One garden, six households, and an app that knows whose evening it is, what is ripe and what is free to take.</p>
+    <p class="actions"><a class="btn" href="#send">Send it to the others</a><a class="btn" data-variant="quiet" href="#try">Try it first</a></p>
+  </div>
+  <svg class="hero-map" viewBox="0 0 390 548" role="img" aria-label="A shared garden seen from above: seven beds, a shed and a table with a checked cloth. A red watering can turns the pale, dry soil dark.">
+    <defs><mask id="wet"><g fill="#fff" class="pools">
+      <circle cx="330" cy="400" r="105"/><circle cx="215" cy="400" r="110"/><circle cx="80" cy="390" r="115"/><circle cx="70" cy="270" r="120"/><circle cx="215" cy="190" r="120"/><circle cx="335" cy="165" r="115"/><circle cx="215" cy="50" r="115"/><circle cx="60" cy="90" r="130"/>
+    </g></mask></defs>
+    <image href="art/map-dry.svg" width="390" height="548"/>
+    <image class="wet-map" href="art/map-wet.svg" width="390" height="548" mask="url(#wet)"/>
+    <g class="can"><g class="can-body">
+      <path fill="#0f3b2b" opacity=".2" transform="translate(12 18)" d="M-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0ZM-7-26L-4-78h8L7-26ZM-14-88h28v13h-28ZM-9 26v20a9 9 0 0 0 18 0V26Z"/>
+      <path fill="#e2231a" d="M-7-26L-4-78h8L7-26Z"/><path fill="#ff9db4" d="M-1.6-26v-52h3.2v52Z"/>
+      <rect x="-22" y="-89" width="44" height="14" rx="7" fill="#ffb81f"/>
+      <path fill="#0f3b2b" d="M-11-84h2.5v2.5h-2.5ZM-6-84h2.5v2.5h-2.5ZM-1-84h2.5v2.5h-2.5ZM4-84h2.5v2.5H4ZM9-84h2.5v2.5H9Z"/>
+      <circle r="30" fill="#e2231a"/><path d="M-23-8A24.5 24.5 0 0 1-4-24" stroke="#ff9db4" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle r="19" fill="#0f3b2b"/><path fill="#2f7de1" d="M-17 5a17.5 17.5 0 0 0 34 0q-8.5-7-17 0t-17 0Z"/>
+      <path d="M-9 27v19a9 9 0 0 0 18 0V27M-27 0h54" stroke="#ffb81f" stroke-width="8" stroke-linecap="round" fill="none"/>
+    </g></g>
+  </svg>
+</section>
+
+<!-- The proof: the app itself, twice, on one garden. -->
+<section class="try" id="try">
+  <div class="try-words">
+    <h2>Two phones, one garden</h2>
+    <p>This is the app, running here. You are Emre, and tonight is yours. Pick up the can, drag it over the pale beds, and keep an eye on Aase’s phone.</p>
+  </div>
+  <figure class="aase">
+    <div class="screen"><img src="shots/home-aase.jpg" width="390" height="720" alt="Aase’s phone: five dry beds, Emre waters tonight." loading="lazy" decoding="async"><iframe title="The app on Aase’s phone" data-src="app/index.html?me=aase&amp;appearance=light"></iframe></div>
+    <figcaption><img src="art/aase.svg" width="44" height="44" alt=""><span><b>Aase, plot 3</b><span id="heard" role="status">At home, wondering.</span></span></figcaption>
+  </figure>
+  <figure class="emre">
+    <div class="screen"><img src="shots/home-emre.jpg" width="390" height="720" alt="Emre’s phone: five dry beds, tonight is yours, and a red button that says Pick up the can." loading="lazy" decoding="async"><iframe title="The app on Emre’s phone. Try it" data-src="app/index.html?me=emre&amp;appearance=light"></iframe></div>
+    <figcaption><img src="art/emre.svg" width="44" height="44" alt=""><span><b>Emre, plot 7</b><span>In the garden, one hand free. This one is you.</span></span></figcaption>
+  </figure>
+  <noscript><p>The app needs JavaScript. The pictures show its first screen.</p></noscript>
+</section>
+
+<!-- Whose turn: plain facts, set like the board on the shed door. -->
+<section class="turns">
+  <h2>Everyone gets an evening. Rain gets one too.</h2>
+  <ol>
+    <li class="now"><b>13</b><span>Tonight<strong>Emre</strong>with Leyla and Can</span><img src="art/emre.svg" width="96" height="96" alt=""></li>
+    <li><b>14</b><span>Friday<strong>Aase</strong>plot 3</span><img src="art/aase.svg" width="96" height="96" alt=""></li>
+    <li class="rain"><b>15</b><span>Saturday<strong>Rain does it</strong>9 mm, stay at home</span></li>
+    <li><b>16</b><span>Sunday<strong>Ruth</strong>plot 1</span><img src="art/ruth.svg" width="96" height="96" alt=""></li>
+    <li><b>17</b><span>Monday<strong>Oksana</strong>with Danylo</span><img src="art/oksana.svg" width="96" height="96" alt=""></li>
+    <li class="open"><b>19</b><span>Wednesday<strong>Nobody yet</strong>one press takes it</span></li>
+  </ol>
+  <p>Can’t come? Press the evening and it opens up for the others. Nobody has to write to the whole group, and nobody has to answer.</p>
+</section>
+
+<!-- Free to take: a cloth you can take things from. -->
+<section class="table">
+  <h2>Too many courgettes?</h2>
+  <p class="slip">Put them on the table by the gate. Everyone sees what is there, how much is left and until when. Go on, take something.</p>
+  <ul class="plates">
+    <li data-left="4" data-one="courgette" data-many="courgettes"><button type="button"><span class="plate"></span><strong>Courgettes</strong><span class="left">4 left, from Ruth</span></button></li>
+    <li data-left="3" data-one="jar" data-many="jars"><button type="button"><span class="plate"></span><strong>Redcurrant jelly</strong><span class="left">3 left, from Thilde</span></button></li>
+    <li data-left="7" data-one="apple" data-many="apples"><button type="button"><span class="plate"></span><strong>Early apples</strong><span class="left">7 left, from Bent</span></button></li>
+    <li data-left="5" data-one="beetroot" data-many="beetroots"><button type="button"><span class="plate"></span><strong>Beetroot</strong><span class="left">5 left, from Aase</span></button></li>
+  </ul>
+  <p class="taken" role="status"></p>
+</section>
+
+<!-- Ripe: one thing at a time, large. -->
+<section class="ripe">
+  <h2>Ripe is a matter of days</h2>
+  <p>The number on a bed is how many are ready. Whoever picks, counts it down for everyone.</p>
+  <ul tabindex="0" aria-label="What is ripe this week">
+    <li><img src="art/tomato.svg" width="320" height="320" alt="" loading="lazy"><h3>14 tomatoes</h3><p>Ripe when they come off with half a turn.</p></li>
+    <li><img src="art/courgette.svg" width="320" height="320" alt="" loading="lazy"><h3>5 courgettes</h3><p>Pick them short. Overnight they turn into marrows.</p></li>
+    <li><img src="art/beetroot.svg" width="320" height="320" alt="" loading="lazy"><h3>8 beetroots</h3><p>Best the size of a tennis ball. The leaves are good too.</p></li>
+    <li><img src="art/dahlia-pink.svg" width="320" height="320" alt="" loading="lazy"><h3>9 dahlias</h3><p>Cut above a pair of leaves and two more will come.</p></li>
+    <li class="wait"><img src="art/cabbage.svg" width="320" height="320" alt="" loading="lazy"><h3>Red cabbage</h3><p>Not before October, after the first cold night.</p></li>
+  </ul>
+</section>
+
+<!-- What the others will say when the link arrives. -->
+<section class="ask" id="ask">
+  <h2>What the others will ask</h2>
+  <div class="answers">
+    <article>
+      <img src="shots/large.jpg" width="390" height="560" alt="The app with the largest letters: the garden, and under it big buttons one below another." loading="lazy" decoding="async">
+      <h3>“I am 71 and I don’t do apps.”</h3>
+      <p>It opens on your garden, with one red button. The letters grow as large as your phone allows. And there is a paper version for the shed door, further down.</p>
+    </article>
+    <article>
+      <img src="shots/offline.jpg" width="390" height="560" alt="The app without a signal: all beds watered, and a note that one thing waits on this phone." loading="lazy" decoding="async">
+      <h3>“There is no signal behind the shed.”</h3>
+      <p>Water anyway. The phone keeps it, says so, and tells the others when you are back at the gate.</p>
+    </article>
+    <dl>
+      <div><dt>“Do I need an account?”</dt><dd>No. The link knows the garden. You press your own name once.</dd></div>
+      <div><dt>“Who pays?”</dt><dd>Nobody, up to twelve households. Larger gardens pay 90 kr. a year out of the common kitty.</dd></div>
+      <div><dt>“Who sees what I do?”</dt><dd>The households in your garden. It shows who came with the can, never who didn’t.</dd></div>
+      <div><dt>“What if I press the wrong thing?”</dt><dd>Press Undo. Everything can be undone.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- The action. The message is already written. -->
+<section class="send" id="send">
+  <h2>Send it to the others</h2>
+  <form>
+    <label for="message">The message is written. Change what you like.</label>
+    <textarea id="message" rows="6">Hi all. I found this for our garden. It says who waters tonight, what is ripe and what is free to take. You press your name, and that is all there is to it. Have a look:</textarea>
+    <p class="link" id="address"></p>
+    <div class="actions">
+      <button class="btn" type="submit" id="share">Send it</button>
+      <a class="btn" data-variant="quiet" id="mail" href="mailto:?subject=For%20the%20garden">By e-mail</a>
+      <button class="btn js-only" data-variant="quiet" type="button" id="copy">Copy</button>
+    </div>
+    <p role="status" id="sent"></p>
+  </form>
+  <div class="paper">
+    <svg class="code" role="img" aria-label="QR code for this page"></svg>
+    <p><strong>For the shed door</strong>A page with the code, a week to fill in by hand, and room for drawing pins.</p>
+    <button class="btn js-only" data-variant="quiet" type="button" id="print">Print the page</button>
+  </div>
+  <img class="end" src="art/map-wet.svg" width="390" height="548" alt="" loading="lazy">
+</section>
+</main>
+
+<footer>
+  <p class="big">See you at the tap.</p>
+  <p>Havelod is Danish for the patch of garden you look after. The app, Svaleager and its six households are made up: a finished exercise from Taste Atlas, not a shop.</p>
+  <p><a href="app/index.html">Open the app on its own</a><a href="#top">Back to the top</a></p>
+</footer>
+
+<a class="btn sticky" href="#send">Send it to the others</a>
+
+<!-- Only on paper. -->
+<section class="note" aria-hidden="true">
+  <h2>Who waters this week?</h2>
+  <table><tbody><tr><th>Monday</th><td></td></tr><tr><th>Tuesday</th><td></td></tr><tr><th>Wednesday</th><td></td></tr><tr><th>Thursday</th><td></td></tr><tr><th>Friday</th><td></td></tr><tr><th>Saturday</th><td></td></tr><tr><th>Sunday</th><td></td></tr></tbody></table>
+  <div><svg class="code"></svg><p><strong>Or on your phone.</strong>Point the camera at the square. No account, no password. Press your name.</p></div>
+</section>
+</body>
+</html>

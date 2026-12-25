@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nordschacht: concerts in a salt mine, 312 metres down</title>
+<meta name="description" content="A 480-seat concert hall in a worked-out salt mine. You ride the miners' lift for ninety seconds and carry your own lamp. A note lasts eleven seconds.">
+<meta name="theme-color" content="#0f0c0b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alike+Angular&display=swap">
+<style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;</style>
+<link rel="stylesheet" href="../../kit/css/tokens.css">
+<link rel="stylesheet" href="../../kit/css/reset.css">
+<link rel="stylesheet" href="../../kit/css/base.css">
+<link rel="stylesheet" href="../../kit/css/buttons.css">
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:title" content="Nordschacht: concerts in a salt mine, 312 metres down"><meta property="og:type" content="website">
+<meta property="og:description" content="480 seats, one lift, and no light except the lamps the audience carries in."><meta property="og:image" content="img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A wall of salt blocks lit from behind, seen over the heads of an audience">
+</head>
+<body class="home">
+<div class="stage" id="stage"><picture><source media="(orientation: portrait)" srcset="img/hall-0-tall.webp"><img src="img/hall-0-wide.webp" width="1600" height="1000" alt="A long hall cut in salt. At its end a wall of 480 blocks glows, one lamp behind each, over the heads of the audience." fetchpriority="high"></picture></div>
+<a class="skip sr-only" href="#season">Skip to the programme</a>
+<header class="top" data-over="hall" id="top">
+  <div class="top-row">
+    <a class="brand" href="#main" aria-label="Nordschacht, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" opacity=".38" d="M2 2h28v28H2z"/><path fill="currentColor" opacity=".45" d="m2 2 8 8v12l-8 8zM30 2l-8 8v12l8 8z"/><path fill="currentColor" d="M10 10h12v12H10z"/></svg><span>Nordschacht</span></a>
+    <a class="nav" href="#season">Season</a>
+    <a class="nav" href="#ride">The lift</a>
+    <a class="nav" href="visit.html">Your visit</a>
+    <button class="btn phone-nav" data-variant="quiet" type="button" commandfor="menu" command="show-modal">Menu</button>
+    <a class="btn" href="#season"><span>Book</span></a>
+  </div>
+</header>
+<dialog class="sheet" id="menu" data-scheme="dark" aria-label="Menu">
+  <div class="top-row"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" opacity=".38" d="M2 2h28v28H2z"/><path fill="currentColor" opacity=".45" d="m2 2 8 8v12l-8 8zM30 2l-8 8v12l8 8z"/><path fill="currentColor" d="M10 10h12v12H10z"/></svg><span>Nordschacht</span></span><button class="btn" data-variant="quiet" type="button" commandfor="menu" command="close">Close</button></div>
+  <ul><li><a href="#season">Season</a></li><li><a href="#ride">The lift</a></li><li><a href="visit.html">Your visit</a></li><li><a href="#wall">Play the wall</a></li></ul>
+  <p>Box office +49 30 23125 312<br>Tuesday to Saturday, 12:00 to 17:00</p>
+</dialog>
+
+<main id="main">
+<!-- The hall: say what it is, show how it works, let people play it. The stage stays; the words scroll over it. -->
+<section class="hall" data-scheme="dark" aria-label="The hall">
+  <div class="beats">
+    <div class="beat beat-open" data-beat="full">
+      <h1>Nordschacht</h1>
+      <div class="under">
+        <p>A concert hall in a worked-out salt mine, 312 metres down. It has 480 seats and no light of its own. You bring that.</p>
+        <a class="btn" data-size="l" href="#season"><span>Choose a concert</span></a>
+      </div>
+    </div>
+    <div class="beat" data-beat="near" style="--h:150svh">
+      <div class="say"><h2>Everyone carries a lamp down</h2>
+      <p>You get it at the gate, with a number on it. Below, you hang it behind the wall of salt at the end of the hall. 480 people, 480 lamps, 480 blocks.</p></div>
+    </div>
+    <div class="beat" data-beat="block" data-side="end" style="--h:130svh">
+      <div class="say"><h2>This one could be yours</h2>
+      <p>Lamp 214, behind seventy centimetres of a sea that dried up 255 million years ago. The grey lines are its worst summers.</p></div>
+    </div>
+    <div class="beat" data-beat="dark" style="--h:110svh">
+      <div class="say"><h2>At 19:29 we close a shutter</h2>
+      <p>One minute with no light at all. Then one note.</p></div>
+    </div>
+    <div class="beat" data-beat="note" data-side="end" style="--h:210svh">
+      <div class="say"><h2>It reaches the back wall and turns round</h2>
+      <p>Sixty-two metres, 0.18 seconds. Then again, and again. After eleven seconds you can only just hear it. It has travelled 3.8 kilometres and never left the room.</p></div>
+    </div>
+    <div class="beat" data-beat="play" id="wall" style="--h:150svh">
+      <div class="play"><div class="say">
+        <div>
+          <h2>Every coat shortens the note</h2>
+          <p>Touch any block: its light fades exactly as fast as its note. Then fill the seats and touch it again. There is room for 900 chairs, but the echo would drop to 3.9 seconds. We stopped at 480.</p>
+          <div class="cluster"><button class="btn" type="button" id="strike"><span>Strike a note</span></button><button class="btn" data-variant="outline" type="button" id="sound" aria-pressed="false"><span>Turn sound on</span></button></div>
+        </div>
+        <div class="dial"><output for="coats" id="dial">11.2<small> s</small></output><label for="coats" id="coats-label">An empty hall</label><input class="coats" id="coats" type="range" min="0" max="480" step="1" value="0"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- The programme: find a concert, see what is left, go and book. -->
+<section class="part" id="season" aria-labelledby="season-h">
+  <header class="season-head">
+    <h2 id="season-h">Sixteen concerts, January to June 2027</h2>
+    <div><p>The fewer people come, the longer the hall rings. If you want the echo, come on a Tuesday.</p>
+    <fieldset class="sort js-only"><legend class="sr-only">Order</legend><label><input type="radio" name="sort" value="date" checked><span>By date</span></label><label><input type="radio" name="sort" value="echo"><span>Longest echo first</span></label></fieldset></div>
+  </header>
+  <ol class="season" id="list">
+      <!--season-->
+      <li class="show" id="c-spem" data-id="spem">
+        <time datetime="2027-01-22T19:30"><b>22</b><span>January</span><span>Fri 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=spem">Kantorei Ebbenrode</a></h3><p class="with">Marta Lindqvist-Boe, conductor</p></div>
+        <div class="works"><p>Thomas Tallis: Spem in alium, for forty voices, sung twice<br>Johannes Ockeghem: Deo gratias</p><p class="with why">Forty parts, forty singers. The choir fills exactly one lift.</p></div>
+        <div class="facts"><p class="rings" style="--echo:5.90"><i></i>rings 5.9 s</p><p class="price">€42, 49 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="spem" width="24" height="20" role="img" aria-label="431 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-chaconne" data-id="chaconne">
+        <time datetime="2027-01-26T19:30"><b>26</b><span>January</span><span>Tue 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=chaconne">Jorun Aske, violin</a></h3></div>
+        <div class="works"><p>Heinrich Ignaz Franz Biber: Passacaglia in G minor<br>Johann Sebastian Bach: Partita no. 2 in D minor</p><p class="with why">One violin. The hall plays the other parts.</p></div>
+        <div class="facts"><p class="rings" style="--echo:9.70"><i></i>rings 9.7 s</p><p class="price">€28, 406 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="chaconne" width="24" height="20" role="img" aria-label="74 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-organum" data-id="organum">
+        <time datetime="2027-02-06T19:30"><b>6</b><span>February</span><span>Sat 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=organum">Trio Halvard</a></h3><p class="with">three voices</p></div>
+        <div class="works"><p>Pérotin: Viderunt omnes<br>Anonymous, Notre-Dame school: two conductus<br>Guillaume de Machaut: Rose, liz, printemps</p><p class="with why">Written around 1200 for a stone church with the same long echo.</p></div>
+        <div class="facts"><p class="rings" style="--echo:7.00"><i></i>rings 7.0 s</p><p class="price">€34, 192 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="organum" width="24" height="20" role="img" aria-label="288 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-cathedral" data-id="cathedral" data-full>
+        <time datetime="2027-02-13T19:30"><b>13</b><span>February</span><span>Sat 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=cathedral">Ida Morgenroth, piano</a></h3></div>
+        <div class="works"><p>Claude Debussy: La cathédrale engloutie<br>Franz Liszt: Nuages gris<br>Franz Schubert: Sonata in B flat, D 960</p><p class="with why">Our piano came down slung under the cage in 2009. It has not been up since.</p></div>
+        <div class="facts"><p class="rings" style="--echo:5.60"><i></i>rings 5.6 s</p><p class="price">€44, sold out</p><p class="pick">Ask for returns<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="cathedral" width="24" height="20" role="img" aria-label="All 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-drone" data-id="drone">
+        <time datetime="2027-02-24T19:30"><b>24</b><span>February</span><span>Wed 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=drone">Tove Maan, hurdy-gurdy</a></h3></div>
+        <div class="works"><p>Hildegard von Bingen: three antiphons<br>Tove Maan: Standing Water</p><p class="with why">A wheel that never stops, in a hall that never quite does either.</p></div>
+        <div class="facts"><p class="rings" style="--echo:9.99"><i></i>rings 10.0 s</p><p class="price">€24, 422 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="drone" width="24" height="20" role="img" aria-label="58 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-trombones" data-id="trombones">
+        <time datetime="2027-03-05T19:30"><b>5</b><span>March</span><span>Fri 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=trombones">Posaunen­quartett Grube Acht</a></h3></div>
+        <div class="works"><p>Ludwig van Beethoven: Drei Equale<br>Anton Bruckner: two Aequali<br>Giovanni Gabrieli: Canzon seconda</p><p class="with why">Four trombones, one in each corner of the hall.</p></div>
+        <div class="facts"><p class="rings" style="--echo:7.94"><i></i>rings 7.9 s</p><p class="price">€30, 283 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="trombones" width="24" height="20" role="img" aria-label="197 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-family" data-id="family">
+        <time datetime="2027-03-14T16:00"><b>14</b><span>March</span><span>Sun 16:00</span></time>
+        <div class="who"><h3><a href="book.html?c=family">How long is a note?</a></h3><p class="with">Nora Quist, voice and singing saw, with lift attendant Emil Dorn</p></div>
+        <div class="works"><p>A concert for people from six years up, with stopwatches</p><p class="with why">Everyone gets to clap once. You will see why once is enough.</p></div>
+        <div class="facts"><p class="rings" style="--echo:6.54"><i></i>rings 6.5 s</p><p class="price">€12, 138 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="family" width="24" height="20" role="img" aria-label="342 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-tenebrae" data-id="tenebrae" data-full>
+        <time datetime="2027-03-26T19:30"><b>26</b><span>March</span><span>Fri 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=tenebrae">Consort Nachtigall</a></h3></div>
+        <div class="works"><p>Carlo Gesualdo: Tenebrae Responsories for Good Friday<br>Gregorio Allegri: Miserere</p><p class="with why">The old service puts out one candle after each psalm. We put out one lift.</p></div>
+        <div class="facts"><p class="rings" style="--echo:5.60"><i></i>rings 5.6 s</p><p class="price">€46, sold out</p><p class="pick">Ask for returns<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="tenebrae" width="24" height="20" role="img" aria-label="All 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-creep" data-id="creep">
+        <time datetime="2027-04-10T19:30"><b>10</b><span>April</span><span>Sat 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=creep">Duo Sandvik and Paal, cellos</a></h3></div>
+        <div class="works"><p>Hanna Wieck-Olsen: Kriechen (first performance)<br>Jean-Baptiste Barrière: Sonata for two cellos in G</p><p class="with why">Salt flows. The new piece moves at the speed the hall is closing, times a million.</p></div>
+        <div class="facts"><p class="rings" style="--echo:8.36"><i></i>rings 8.4 s</p><p class="price">€30, 317 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="creep" width="24" height="20" role="img" aria-label="163 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-clarinet" data-id="clarinet">
+        <time datetime="2027-04-20T19:30"><b>20</b><span>April</span><span>Tue 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=clarinet">Imre Hallasz, bass clarinet</a></h3></div>
+        <div class="works"><p>Johann Sebastian Bach: Cello Suite no. 2, transcribed<br>Imre Hallasz: Below the Break</p><p class="with why">A Tuesday in April. The longest echo you will get all season.</p></div>
+        <div class="facts"><p class="rings" style="--echo:10.32"><i></i>rings 10.3 s</p><p class="price">€24, 439 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="clarinet" width="24" height="20" role="img" aria-label="41 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-worksChoir" data-id="worksChoir">
+        <time datetime="2027-05-01T19:30"><b>1</b><span>May</span><span>Sat 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=worksChoir">Werkschor Nordschacht</a></h3><p class="with">the works choir, average age 71</p></div>
+        <div class="works"><p>Miners' songs, and the one they sang on the last shift</p><p class="with why">They sang here before there were chairs.</p></div>
+        <div class="facts"><p class="rings" style="--echo:6.10"><i></i>rings 6.1 s</p><p class="price">€14, 78 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="worksChoir" width="24" height="20" role="img" aria-label="402 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-sevenwords" data-id="sevenwords">
+        <time datetime="2027-05-09T16:00"><b>9</b><span>May</span><span>Sun 16:00</span></time>
+        <div class="who"><h3><a href="book.html?c=sevenwords">Quartett Aldenrath</a></h3></div>
+        <div class="works"><p>Joseph Haydn: The Seven Last Words</p><p class="with why">Seven slow movements in a row. Most halls dread that. Ours was made for it.</p></div>
+        <div class="facts"><p class="rings" style="--echo:7.35"><i></i>rings 7.4 s</p><p class="price">€36, 229 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="sevenwords" width="24" height="20" role="img" aria-label="251 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-alone" data-id="alone">
+        <time datetime="2027-05-21T19:30"><b>21</b><span>May</span><span>Fri 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=alone">Sabeth Orlo, soprano, alone</a></h3></div>
+        <div class="works"><p>Hildegard von Bingen: O vis aeternitatis<br>Barbara Strozzi: L'eraclito amoroso<br>Improvisation in four parts</p><p class="with why">She sings a chord by herself: the first note is still there when the third arrives.</p></div>
+        <div class="facts"><p class="rings" style="--echo:7.69"><i></i>rings 7.7 s</p><p class="price">€32, 261 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="alone" width="24" height="20" role="img" aria-label="219 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-glass" data-id="glass">
+        <time datetime="2027-06-02T19:30"><b>2</b><span>June</span><span>Wed 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=glass">Ensemble Zechstein</a></h3><p class="with">six players, 48 glasses</p></div>
+        <div class="works"><p>Arvid Selle: Two Hundred and Fifty-Five Million Years, in sixty minutes</p><p class="with why">The glasses are filled with brine from the mine.</p></div>
+        <div class="facts"><p class="rings" style="--echo:9.13"><i></i>rings 9.1 s</p><p class="price">€28, 371 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="glass" width="24" height="20" role="img" aria-label="109 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-tears" data-id="tears">
+        <time datetime="2027-06-12T19:30"><b>12</b><span>June</span><span>Sat 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=tears">Grauwacke Consort</a></h3><p class="with">five viols and a lute</p></div>
+        <div class="works"><p>John Dowland: Lachrimae, or Seaven Teares<br>Henry Purcell: Fantasias in four parts</p><p class="with why">Salt water, set for five viols.</p></div>
+        <div class="facts"><p class="rings" style="--echo:7.11"><i></i>rings 7.1 s</p><p class="price">€36, 204 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="tears" width="24" height="20" role="img" aria-label="276 of 480 lamps taken"></canvas>
+      </li>
+      <li class="show" id="c-last" data-id="last">
+        <time datetime="2027-06-25T19:30"><b>25</b><span>June</span><span>Fri 19:30</span></time>
+        <div class="who"><h3><a href="book.html?c=last">Kantorei Ebbenrode</a></h3><p class="with">Marta Lindqvist-Boe, conductor</p></div>
+        <div class="works"><p>Alessandro Striggio: Ecce beatam lucem, for forty voices<br>Anton Bruckner: Locus iste, Christus factus est</p><p class="with why">Last night of the season. The first piece is about light; bring yours.</p></div>
+        <div class="facts"><p class="rings" style="--echo:6.74"><i></i>rings 6.7 s</p><p class="price">€42, 162 left</p><p class="pick">Choose a lift<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2 10.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p></div>
+        <canvas class="wall" data-wall="last" width="24" height="20" role="img" aria-label="318 of 480 lamps taken"></canvas>
+      </li>
+      <!--/season-->
+  </ol>
+</section>
+
+<!-- The ride: remove the fear by letting people feel how long ninety seconds are. -->
+<section class="part ride" id="ride" aria-labelledby="ride-h">
+  <header><h2 id="ride-h">The lift takes ninety seconds. So does this paragraph.</h2></header>
+  <div class="controls"><button class="btn" type="button" id="ride-go"><span>Read it at lift speed</span></button><output id="ride-clock" aria-hidden="true"></output><p>Not sure about lifts? There is a free test ride every Saturday at 11:00.</p></div>
+  <p class="text" id="ride-text">The gate closes and Emil, who runs the cage, strikes the bell three times. Three means down. There are forty of you on two decks, standing, each with a lamp. The floor gives a little, the way a boat does, and then the daylight goes: not slowly, but like a drawer being shut. For the next twenty metres it is clay, and you can smell it. After that it is dry. You are moving at three and a half metres a second, but with nothing to look at you will not feel it. What you will feel, somewhere near the middle, is your ears. Swallow. It happens once. Below a hundred and forty metres the wall behind the mesh turns from brown to grey to white, and begins to glitter as your lamps go past. That is the salt. It was a sea once, and you are on your way to the bottom of it. The air is fourteen degrees now, and there it stays. Your phone gave up a while ago. Nobody talks much; most people look at their lamp. Then the cage slows, which feels like being gently picked up. It settles, moves a hand’s width, settles again. One stroke of the bell. One means stop. Emil opens the gate, and you walk out into a street with a ceiling, a hundred and forty metres, level all the way, towards the sound of other people being quiet.</p>
+</section>
+
+<!-- Before you come: the six things people ring up about. -->
+<section class="part" id="before" aria-labelledby="before-h">
+  <header><h2 id="before-h">Before you come down</h2></header>
+  <div class="facts-list">
+    <div><h3>Keep your coat</h3><p>It is 14 °C, in July as in January. There is a cloakroom at the top for bags. Please don’t leave your coat in it: we tuned the hall for coats.</p></div>
+    <div><h3>If you dislike small spaces</h3><p>The lift is the small part: ninety seconds, twenty people to a deck, a mesh door and light. The hall is 14 metres high, more than most churches. A cage waits at the bottom all evening, so you can leave whenever you want.</p></div>
+    <div><h3>With a wheelchair</h3><p>Step-free from the car to your seat. The lift door is 1.1 metres wide. Four places in lifts 6 and 7, and whoever comes with you comes free.</p></div>
+    <div><h3>Getting here</h3><p>Schachtweg 1, Ebbenrode. Bus 14 from the station takes eleven minutes and waits for the last lift. 180 free parking spaces, six of them for blue badges, 40 metres from the lift house.</p></div>
+    <div><h3>Your lift, and the last one up</h3><p>Lifts go down every four minutes from 18:30 to 19:14. Nobody goes down after that. The first lift up leaves ten minutes after the last note, the last at 22:10.</p></div>
+    <div><h3>No interval</h3><p>Getting 480 people up and down again would take 96 minutes. There are toilets at both ends of the shaft. Leave wet umbrellas at the top, because water dissolves the hall.</p></div>
+  </div>
+  <p class="after"><a class="link" href="visit.html">Everything about your visit on one plain page</a></p>
+</section>
+
+<section class="part mine" data-scheme="dark" aria-labelledby="mine-h">
+  <h2 id="mine-h">31,900 tonnes of salt were taken out to make this room. Most of it was eaten.</h2>
+  <div class="cols2">
+    <p>Chamber 14 was cut between 1934 and 1937 and then forgotten, because the better salt lay to the east. The mine closed on 30 September 1994. The works choir went down with the last shift, sang one song in the biggest room they could find, and waited for it to stop. Someone had a wristwatch. Eleven seconds.</p>
+    <p>It took fifteen years, one piano slung under the cage and a good deal of arguing with the mining office before anybody could buy a ticket. The rule about lamps is older than the hall. Every miner took one with a number, and as long as a hook was empty, somebody was still below.</p>
+    <p>Look for number 333. That block is blue all the way through. Potassium in the next bed shone on it for 250 million years, and salt remembers.</p>
+  </div>
+</section>
+</main>
+
+<section class="end" data-scheme="dark" aria-labelledby="end-h">
+  <div class="last" id="last">
+    <div>
+    <h2 id="end-h" lang="de">Glück auf</h2>
+    <div class="under"><p id="end-say">What miners say for hello and for goodbye. It means: come back up. After the concert you take your lamp off its hook and ride up with the forty you came down with. When the wall is dark, everyone is home.</p>
+    <a class="btn" data-size="l" href="#season"><span>Choose a concert</span></a></div></div>
+  </div>
+  <footer class="foot" data-scheme="dark">
+  <address>Nordschacht, Schachtweg 1, Ebbenrode</address>
+  <a href="visit.html">Your visit</a>
+  <a href="tel:+493023125312">+49 30 23125 312</a>
+  <a href="mailto:hello@nordschacht.example">hello@nordschacht.example</a>
+  <span>An invented hall, made as a design study.</span>
+</footer>
+</section>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

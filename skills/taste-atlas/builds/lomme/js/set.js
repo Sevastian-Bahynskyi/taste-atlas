@@ -33,11 +33,11 @@ export function createSet(el, opts = {}) {
     ], { room: "#55575c" });
     const sun = new THREE.DirectionalLight("#fff1dc", 3.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun, sun.target);
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 11, bottom: -3, near: 1, far: 40 });
-    const lampLight = new THREE.PointLight("#ffb46a", 0, 0, 2); scene.add(lampLight);
+    const lampLight = new THREE.PointLight("#ffc07c", 0, 0, 2); scene.add(lampLight);
 
     // ---- wall and table: ordinary painted surfaces, plus the lantern's own light worked out per pixel ----
     const wallMask = new THREE.WebGLRenderTarget(opts.small ? 1152 : 2048, opts.small ? 640 : 1138, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, depthBuffer: true });
-    const uni = { uLamp: { value: new THREE.Vector3() }, uPower: { value: 0 }, uWarm: { value: new THREE.Color("#ffae62") }, uMask: { value: wallMask.texture }, uRect: { value: new THREE.Vector4(MASK.x, MASK.y, MASK.w, MASK.h) }, uBlur: { value: 3 }, uMaskOn: { value: 0 }, uCap: { value: 1 }, uSoft: { value: 1 }, uWord: { value: null }, uWordRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uWordColour: { value: new THREE.Color() }, uWordOn: { value: 1 } };
+    const uni = { uLamp: { value: new THREE.Vector3() }, uPower: { value: 0 }, uWarm: { value: new THREE.Color("#ffc58c") }, uMask: { value: wallMask.texture }, uRect: { value: new THREE.Vector4(MASK.x, MASK.y, MASK.w, MASK.h) }, uBlur: { value: 3 }, uMaskOn: { value: 0 }, uCap: { value: 1 }, uSoft: { value: 1 }, uWord: { value: null }, uWordRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uWordColour: { value: new THREE.Color() }, uWordOn: { value: 1 } };
     const lit = (mat, isWall) => {
       mat.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, uni);
@@ -54,7 +54,7 @@ export function createSet(el, opts = {}) {
           float up = -toLamp.y / flatD;                                                    // slope of the ray leaving the lamp
           float belt = mix(1., 1. - smoothstep(.68 - .5 * uSoft, .68 + .5 * uSoft, up), uCap);      // the cap cuts the light above 34 degrees
           belt *= smoothstep(-.60 - .02 - .25 * uSoft, -.60 + .02 + .1 * uSoft, up);                // the body cuts it below 31 degrees: a dark ring at the foot
-          float e = uPower * 1e5 / d2 * max(dot(l, ${isWall ? "vec3(0., 0., 1.)" : "vec3(0., 1., 0.)"}), ${isWall ? "0." : ".02"}) * belt;
+          float e = ${isWall ? "1." : ".42"} * uPower * 1e5 / d2 * max(dot(l, ${isWall ? "vec3(0., 0., 1.)" : "vec3(0., 1., 0.)"}), ${isWall ? "0." : ".02"}) * belt;
           ${isWall ? "e *= 1. - shade(vMm.xy) * uMaskOn;" : ""}
           reflectedLight.directDiffuse += diffuseColor.rgb * uWarm * e;`);
       };
@@ -91,15 +91,15 @@ export function createSet(el, opts = {}) {
 
     // ---- state: the page writes it, render() reads it and keeps nothing else ----
     const S = { day: 1, lumens: 120, on: 1, apart: 0, bare: 0, rail: 0, railIn: 0, swing: 0, turn: 0, spin: 0.35, tilt: 0, word: 1, shot: null, target: [0, 0, 0], shadowAt: [-70, 345], step: 980 };
-    const recolour = (c) => { Object.assign(col, c); M.paint(col); wallMat.color.set(col.wall); tableMat.color.set(col.table); uni.uWordColour.value.set(col.word).convertSRGBToLinear; uni.uWordColour.value.set(col.word); };
+    const recolour = (c) => { Object.assign(col, c); M.paint(col); wallMat.color.set(col.wall); tableMat.color.set(col.table); uni.uWordColour.value.set(col.word); uni.uWarm.value.set(col.warm); };
     recolour(col);
     let pooled = "";
     const v = new THREE.Vector3();
     function render() {
       const { day } = S, night = 1 - day, bare = S.bare, power = S.on * S.lumens / 240, a = S.apart;
       // room light. At night a little blue stays, or the room would be a hole
-      sun.intensity = 3.1 * day; sun.position.set((LAMP[0] - 260) * U, 620 * U, (LAMP[2] + 420) * U); sun.target.position.set(LAMP[0] * U, 0, LAMP[2] * U);
-      scene.environmentIntensity = lerp(0.045, 0.72, day); M.steel.envMapIntensity = M.alu.envMapIntensity = lerp(3, 1, day);
+      sun.intensity = 3.3 * day; sun.position.set((LAMP[0] - 260) * U, 620 * U, (LAMP[2] + 420) * U); sun.target.position.set(LAMP[0] * U, 0, LAMP[2] * U);
+      scene.environmentIntensity = lerp(0.09, 0.72, day); M.steel.envMapIntensity = M.alu.envMapIntensity = lerp(3, 1, day);
       // the lantern: closed, taken apart, or open with globe and cap set aside
       lantern.position.set(LAMP[0] * U, 0, LAMP[2] * U); lantern.rotation.set(S.tilt, 0, 0);
       const open = (id, k) => (APART[id] * k) * U, e = a;
@@ -115,12 +115,12 @@ export function createSet(el, opts = {}) {
         own.seals.rotation.y = 0;
       } else { upper.position.x = upper.position.z = 0; }
       const lampUp = LED_Y + open("light", e) / U; v.set(LAMP[0], lampUp, LAMP[2]);
-      uni.uLamp.value.copy(v); uni.uPower.value = power * lerp(0.05, 2.5, night) * (1 - smooth(clamp(a * 4))); uni.uCap.value = 1 - lift; uni.uSoft.value = 1 - lift * 0.96;
+      uni.uLamp.value.copy(v); uni.uPower.value = power * lerp(0.05, 4.8 + 3.4 * lift, night) * (1 - smooth(clamp(a * 4))); uni.uCap.value = 1 - lift; uni.uSoft.value = 1 - lift * 0.96;
       lampLight.position.copy(v).multiplyScalar(U); lampLight.position.y += 3 * U * lift; lampLight.intensity = power * lerp(0.4, 13, night) * (1 - smooth(clamp(a * 4)));
       const glow = power * (1 - smooth(clamp(a * 4)));
       M.opal.emissiveIntensity = glow * (1 - lift) * lerp(0.75, 3.4, night) + glow * lift * 0.12 * night; M.chip.emissiveIntensity = glow * 20; M.bead.emissiveIntensity = glow * lerp(3, 26, night) * lerp(0.1, 1, lift);
-      film.look.bloom.value = lerp(0.04, 0.16, night * power); film.look.halation.value = lerp(0.04, 0.14, night * power); film.look.vignette.value = lerp(0.1, 0.3, night); film.look.exposure.value = lerp(1.42, 1.62, night);
-      uni.uWordOn.value = S.word;
+      film.look.bloom.value = lerp(0.04, 0.16, night * power); film.look.halation.value = lerp(0.04, 0.14, night * power); film.look.vignette.value = lerp(0.1, 0.3, night); film.look.exposure.value = lerp(1.78, 1.62, night);
+      film.look.saturation.value = lerp(1.06, 1.24, day); uni.uWordOn.value = S.word;
 
       // spares on the rail
       const inn = S.railIn; rail.visible = inn > 0.001; uni.uMaskOn.value = clamp(inn * 3);
@@ -143,7 +143,7 @@ export function createSet(el, opts = {}) {
       pool.position.set(LAMP[0] * U, 0.002, LAMP[2] * U); pool.material.uniforms.k.value = lerp(0.3, 0.62, day);
 
       const c = S.shot; camera.position.set(c.eye[0] * U, c.eye[1] * U, c.eye[2] * U); camera.rotation.set(0, 0, 0);
-      const hT = c.w / camera.aspect; camera.fov = (2 * Math.atan(hT / 2) * 180) / Math.PI; camera.setViewOffset(1, 1, c.cx / c.w, -c.cy / hT, 1, 1); film.look.aperture.value = 0;
+      const hT = c.w / camera.aspect; camera.fov = (2 * Math.atan(hT / 2) * 180) / Math.PI; camera.setViewOffset(el.clientWidth, el.clientHeight, (c.cx / c.w) * el.clientWidth, (-c.cy / hT) * el.clientHeight, el.clientWidth, el.clientHeight); // three resets aspect from the first two film.look.aperture.value = 0;
     }
     api = {
       S, colour: recolour, wordAt(x, y, w) { const h = (w * WORD.h) / WORD.w; uni.uWordRect.value.set(x - w / 2, y, w, h); }, renderer, scene, own,
