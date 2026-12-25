@@ -67,10 +67,11 @@ export default {
     // ---------- the plan of the room, in stage px. H is the height that is always visible; the canvas runs on below it ----------
     function plan() {
       const { W, H } = S, tall = W < H * 0.95, low = !tall && H < 520, top = 84;
-      const far = head.offsetTop + head.offsetHeight + (low ? 30 : 40), F0 = H * (low ? 0.8 : tall ? 0.72 : 0.76), gap = (W - 2 * (tall ? 14 : 40)) / Math.max(N, tall ? 1 : 3);
+      const far = head.offsetTop + head.offsetHeight + (low ? 30 : tall ? 40 : 78), F0 = H * (low ? 0.8 : tall ? 0.72 : 0.76), gap = (W - 2 * (tall ? 14 : 40)) / Math.max(N, tall ? 1 : 3);
       const h0 = Math.max(90, F0 - far), w0 = Math.min(gap * 0.7, h0 * 0.62);
       const F1 = low ? H * 0.9 : H - Math.max(tall ? 204 : 190, H * (tall ? 0.265 : 0.24)), h1 = low ? F1 - 18 : Math.min(F1 - top, W * 1.35);
-      const w1 = tall ? Math.min(W * 0.8, h1 * 0.76) : low ? Math.min(h1 * 1.2, W * 0.42) : Math.min(h1 * 1.6, W * 0.6), cx = low ? W * 0.72 : W / 2;
+      const w1 = tall ? Math.min(W * 0.8, h1 * 0.76) : low ? Math.min(h1 * 1.2, W * 0.42) : h1 * (W / H), cx = low ? W * 0.72 : W / 2;
+      // on a desktop the opening has the shape of the screen, so the site behind it shows whole
       G = { tall, low, F0, F1, h0, w0, h1, w1, cx, step: tall || low ? W * 1.1 : W / 2 + w1 / 2 - 36, x0: (i) => W / 2 + (i - (N - 1) / 2) * gap };
       stage.classList.toggle("is-low", low); stage.classList.toggle("is-tall", tall);
       stage.style.setProperty("--dw", w1.toFixed(0) + "px"); stage.style.setProperty("--floor", F1.toFixed(0) + "px"); stage.style.setProperty("--dx", (cx - w1 / 2).toFixed(0) + "px");
