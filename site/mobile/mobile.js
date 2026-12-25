@@ -2,190 +2,202 @@ import "../src/styles/fonts.css";
 import "../src/styles/base.css";
 import "./mobile.css";
 import { platformSwitch } from "../src/lib/platform.js";
-import { demos, apps, styles } from "../src/data/mobile.json";
+import { flows, demos, apps, total } from "../src/data/mobile.json";
 
-const $ = selector => document.querySelector(selector);
-const escape = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const repo = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/native/";
-const first = (a, b) => Number(b.star) - Number(a.star);
-const collections = { Demos: demos.sort(first), Apps: apps.sort(first), Styles: styles.sort(first) };
+const $ = (selector) => document.querySelector(selector);
+const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const skill = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/";
 const titles = {
   "states-empty-404-loaders": "States and loaders", "live-activities-widgets": "Live Activities and widgets",
   "ai-chat": "AI and chat", "type-motion": "Type in motion", "toggles-segmented": "Toggles and pickers",
   "tab-bar": "Tab bar", "feedback-toasts": "Feedback and toasts",
 };
-const title = id => titles[id] || id.replaceAll("-", " and ").replace(/^./, c => c.toUpperCase());
-const fit = { strong: "Strong fit", works: "Works", careful: "Use with care", avoid: "Avoid", mobile: "Mobile first" };
-const image = demo => "../previews/" + demo.id + ".webp";
-const dialog = $("dialog");
-const input = $("input");
-const select = $("select");
-const stars = $("#stars");
-const results = $("#results");
-const nav = $(".toolbar nav");
+const title = (id) => titles[id] || id.replaceAll("-", " and ").replace(/^./, (c) => c.toUpperCase());
+const poster = (item, at) => (item.screens ? `../flows/${item.id}-${at || item.screens[0].id}.webp` : `../previews/${item.id}.webp`);
+const picture = (src) => `<img loading="lazy" decoding="async" width="504" height="1096" alt="" src="${src}">`;
 $(".mast").append(platformSwitch("mobile"));
 
-const feature = ["grain-coast", "aura-poster", "dust-print", "tidal-glass", "windup", "foil-century", "first-flight", "flower-focus"]
-  .map(key => demos.find(d => d.id === "n-" + key)).filter(Boolean);
-const deck = $("#deck");
-const cards = feature.map(d => {
-  const button = document.createElement("button");
-  button.innerHTML = '<img width="504" height="1096" alt="" draggable="false" src="' + image(d) + '">';
-  deck.append(button);
-  return button;
-});
-let featured = 0;
-function turn(step) {
-  featured = (featured + step + cards.length) % cards.length;
-  cards.forEach((card, i) => {
-    const delta = (i - featured + cards.length) % cards.length;
-    const pos = delta > cards.length / 2 ? delta - cards.length : delta;
-    card.dataset.slot = Math.abs(pos) > 1 ? "away" : String(pos);
-    card.inert = Math.abs(pos) > 1;
-    card.setAttribute("aria-label", (pos === 0 ? "Play " : "Show ") + feature[i].name);
-  });
-  $(".caption").textContent = feature[featured].name;
-}
-turn(0);
-$("#prev").onclick = () => turn(-1);
-$("#next").onclick = () => turn(1);
-$("#play").onclick = () => openDemo(feature[featured], feature);
-let origin;
-deck.onpointerdown = e => { origin = e.clientX; };
-deck.onpointercancel = () => { origin = undefined; };
-deck.onpointerup = e => {
-  if (Math.abs(origin - e.clientX) > 35) {
-    turn(Math.sign(origin - e.clientX));
-    origin = null;
-  }
-};
-deck.onclick = e => {
-  const card = e.target.closest("button");
-  if (!card || (origin === null && e.detail)) return;
-  const step = Number(card.dataset.slot);
-  if (!step) $("#play").click();
-  else turn(step);
-};
+// ---- the flows: every screen in order, then what happens when it goes wrong.
+const shot = (flow, { id, name }) => `<li><button data-open="${flow.id}" data-at="${id}" aria-label="${escape(`${flow.name}: ${name}. Play from here`)}">${picture(poster(flow, id))}<span>${escape(name)}</span></button></li>`;
+$("#flows").innerHTML = flows.map((flow) => `
+  <article class="flow" aria-labelledby="${flow.id}">
+    <div class="head wrapx">
+      <p class="label">${flow.isNew ? "<b>New</b> " : ""}${escape(flow.job)}</p>
+      <h2 id="${flow.id}">${escape(flow.name)}</h2>
+      <p>${escape(flow.feel)}.</p>
+      <div class="act"><button class="btn go" data-open="${flow.id}"><svg aria-hidden="true" viewBox="0 0 12 14" width="12" height="14"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Play it<span class="sr">: ${escape(flow.name)}</span></button><a href="${skill}native/${flow.file}" target="_blank" rel="noopener">Code ↗</a></div>
+    </div>
+    <div class="strip" role="group" aria-label="Screens of ${escape(flow.name)}">
+      <ol>${flow.screens.map((s) => shot(flow, s)).join("")}</ol>
+      <div class="states"><p>When it doesn’t go to plan</p><ul>${flow.states.map((s) => shot(flow, s)).join("")}</ul></div>
+    </div>
+  </article>`).join("");
 
-let collection, matches;
-function demoCard(d) {
-  return '<button class="demo" data-demo="' + d.id + '"><span class="poster"><img loading="lazy" decoding="async" width="504" height="1096" alt="" src="' + image(d) +
-    '"><span aria-hidden="true">Play ↗</span></span><span class="label">' + (d.star ? '★ ' : '') + title(d.element) + '</span><strong>' + escape(d.name) + '</strong></button>';
-}
-function link(label, url) {
-  return '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + escape(label) + ' ↗</a>';
-}
-function entry(d) {
-  const app = collection === "Apps";
-  const group = app ? title(d.elements[0]) : fit[d.fit || "mobile"];
-  const description = app ? d.description : d.marks.join(". ") + ".";
-  const links = app ? link("Open app", d.url) : d.examples.map(e => link(/^Source/.test(e.title) ? new URL(e.url).hostname.replace(/^www\./, "") : e.title, e.url)).join("");
-  return '<details><summary><span class="label">' + (d.star ? '★ ' : '') + group + '</span><strong>' + escape(d.name) +
-    '</strong></summary><div><p>' + escape(description) + '</p><p><b>React Native</b> ' +
-    (d.layer ? '(' + escape(d.layer.replaceAll("-", " ")) + ') ' : '') + escape(d.build) + '</p><div class="links">' + links + '</div></div></details>';
-}
+// ---- single screens: the picks, or all of them with a search.
+const picks = demos.filter((d) => d.star), all = [...picks, ...demos.filter((d) => !d.star)];
+const tools = $(".tools"), input = $(".tools input"), select = $(".tools select"), more = $("#more"), shelf = $("#shelf");
+let shown = picks;
+select.append(new Option("Every part", ""), ...[...new Set(demos.map((d) => d.element))].sort().map((k) => new Option(title(k), k)));
 function render() {
-  const words = input.value.toLowerCase().trim().split(/\s+/);
-  const picks = stars.getAttribute("aria-pressed") === "true";
-  matches = collections[collection].filter(d => {
-    if (picks && !d.star) return false;
-    if (select.value && !(d.elements || [d.element || d.fit || "mobile"]).includes(select.value)) return false;
-    const text = [d.name, d.id, d.element, d.feel, d.description, d.build, d.marks, d.elements, d.layer].join(" ").replaceAll("-", " ").toLowerCase();
-    return words.every(w => text.includes(w.replaceAll("-", " ")));
-  });
-  $("#total").textContent = matches.length + " / " + collections[collection].length;
-  results.classList.toggle("grid", collection === "Demos");
-  results.innerHTML = matches.length ? matches.map(collection === "Demos" ? demoCard : entry).join("") :
-    '<div class="empty">No matches. <button class="btn">Clear filters</button></div>';
+  const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const open = !tools.hidden;
+  shown = !open ? picks : all.filter((d) => (!select.value || d.element === select.value) && words.every((w) => `${d.name} ${title(d.element)} ${d.feel}`.toLowerCase().includes(w)));
+  shelf.classList.toggle("all", open);
+  shelf.innerHTML = shown.map((d) => `<li><button data-open="${d.id}">${picture(poster(d))}<span>${escape(d.name)}</span></button></li>`).join("")
+    || `<li class="none">Nothing by that name. <button class="btn" type="button" id="clear">Show all ${all.length}</button></li>`;
+  more.textContent = open ? "Only the picks" : `All ${all.length} screens`;
+  more.setAttribute("aria-expanded", open);
+  $("#screens .head p").textContent = open ? "Everything worth keeping, the picks first." : "One interaction each, done properly. These are the picks.";
 }
-function browse(name) {
-  collection = name;
-  input.value = "";
-  input.placeholder = "Search " + name.toLowerCase();
-  stars.setAttribute("aria-pressed", "false");
-  for (const button of nav.children) button.setAttribute("aria-pressed", String(button.dataset.name === name));
-  const style = name === "Styles";
-  const options = style ? Object.keys(fit) : [...new Set(collections[name].flatMap(d => d.elements || [d.element]))].sort();
-  select.replaceChildren(new Option(style ? "All fits" : "All elements", ""), ...options.map(k => new Option(style ? fit[k] : title(k), k)));
-  render();
-}
-for (const [name, list] of Object.entries(collections)) {
-  const button = document.createElement("button");
-  button.dataset.name = name;
-  button.innerHTML = name + " <sup>" + list.length + "</sup>";
-  button.onclick = () => browse(name);
-  nav.append(button);
-}
-select.onchange = input.oninput = render;
-stars.onclick = () => {
-  stars.setAttribute("aria-pressed", String(stars.getAttribute("aria-pressed") !== "true"));
-  render();
+const search = () => { render(); $("#count").textContent = `${shown.length} screens`; };
+input.oninput = select.onchange = search;
+tools.onsubmit = (e) => { e.preventDefault(); input.blur(); };
+more.onclick = () => {
+  tools.hidden = !tools.hidden; input.value = select.value = "";
+  search();
+  $("#screens").scrollIntoView();
 };
-results.onclick = e => {
-  if (e.target.closest(".empty button")) return browse(collection);
-  const button = e.target.closest(".demo");
-  if (button) openDemo(matches.find(d => d.id === button.dataset.demo), matches);
-};
-browse("Demos");
+render();
 
-let playlist, current;
-function openDemo(demo, list) {
-  playlist = list;
-  current = list.indexOf(demo);
-  $("#element").textContent = title(demo.element);
-  $("#name").textContent = demo.name;
-  $("#feel").textContent = demo.feel;
-  $("#source").href = repo + demo.file;
+// ---- apps: a list to read, not to browse. The rest is in the skill.
+$("#apps ul").innerHTML = apps.map((a) => {
+  const [name, what = ""] = a.name.split(" · ");
+  return `<li><a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer"><b>${escape(name)}</b> <span>${escape(what)}</span></a></li>`;
+}).join("");
+$("#rest").innerHTML = `The skill keeps notes on <a href="${skill}mobile/apps.md" target="_blank" rel="noopener">${total.apps} apps</a> and <a href="${skill}styles.md" target="_blank" rel="noopener">${total.styles} styles</a>, each with a way to build it.`;
+
+// ---- the player. One live demo at a time, in an iframe that exists only while it is open.
+const dialog = $("dialog"), screen = $(".screen"), safe = $("#safe");
+const wide = matchMedia("(min-width: 900px) and (min-height: 520px)");
+const find = (id) => flows.find((f) => f.id === id) || demos.find((d) => d.id === id);
+let list = [], item, at, depth = 0, pushed = false, opener, stop = () => {};
+
+function url(id, screenId) {
+  const u = new URL(location.href);
+  for (const [k, v] of [["demo", id], ["at", screenId]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+  return u;
+}
+/** Opens a demo, or swaps the one that is open. Opening adds one step to the history, so Back closes it; swapping adds none. */
+function open(next, screenId, from) {
+  if (from) list = from;
+  const fresh = !dialog.open;
+  if (fresh) { opener = document.activeElement; history.pushState({ demo: next.id }, "", url(next.id, screenId)); pushed = true; }
+  else history.replaceState({ demo: next.id }, "", url(next.id, screenId));
+  play(next, screenId);
+}
+function play(next, screenId) {
+  item = next; at = screenId; depth = 0;
+  document.title = `${item.name} · Mobile Atlas`;
+  $("#kind").textContent = item.job || title(item.element);
+  $("#name").textContent = $("#now").textContent = item.name;
+  $("#feel").textContent = item.feel.replace(/\.?$/, ".");
+  $("#source").href = skill + "native/" + item.file;
   $("#back").disabled = $("#forward").disabled = list.length < 2;
-  const screen = $(".screen");
-  const frame = document.createElement("iframe");
-  frame.title = demo.name;
-  frame.src = "../native/?demo=" + encodeURIComponent(demo.id);
-  const cover = document.createElement("img");
-  cover.alt = "";
-  cover.src = image(demo);
-  const status = document.createElement("span");
+  const jump = (s) => `<button data-jump="${s.id}" ${s.id === (at || item.screens[0].id) ? 'aria-current="true"' : ""}>${escape(s.name)}</button>`;
+  $("#jump").innerHTML = item.screens ? `<h3 class="label">Start from</h3><div>${item.screens.map(jump).join("")}</div><h3 class="label">Or when</h3><div>${item.states.map(jump).join("")}</div>` : "";
+  if (!dialog.open) { dialog.showModal(); document.documentElement.classList.add("playing"); fit(); }
+  load();
+}
+
+function load() {
+  stop();
+  const frame = document.createElement("iframe"), cover = document.createElement("div"), status = document.createElement("p");
+  // On a phone the frame is the whole screen above the bar, so it only needs the space the phone's own top takes.
+  const inset = getComputedStyle(safe), top = wide.matches ? 59 : parseInt(inset.paddingTop) || 0;
+  const query = new URLSearchParams({ demo: item.id, ...(at && { at }), top, bottom: wide.matches ? 34 : 0 });
+  frame.title = item.name;
+  cover.className = "cover";
+  cover.innerHTML = `<img alt="" src="${poster(item, at)}">`;
   status.setAttribute("role", "status");
-  status.textContent = "Loading demo…";
-  const timer = setTimeout(() => { status.textContent = "Demo unavailable. Try Restart."; }, 20000);
-  frame.onload = () => {
-    const doc = frame.contentDocument;
-    const check = () => {
-      // Entrance animations can hide all mounted text until the next frame.
-      if (!doc?.getElementById("root")?.textContent?.trim()) return;
-      clearTimeout(timer);
-      cover.remove();
-      status.remove();
-      observer.disconnect();
-    };
-    const observer = new MutationObserver(check);
-    if (doc) {
-      doc.addEventListener("keydown", shortcuts);
-      observer.observe(doc.body, { childList: true, characterData: true, subtree: true });
-      check();
-    }
+  status.textContent = "Loading";
+  cover.append(status);
+  let empty;
+  const slow = setTimeout(() => { status.textContent = "Still loading. The first one takes the longest."; }, 7000);
+  const late = setTimeout(() => fail(), 40000);
+  const settle = () => { clearTimeout(slow); clearTimeout(late); clearTimeout(empty); };
+  const ready = () => { settle(); cover.classList.add("gone"); setTimeout(() => cover.remove(), 250); };
+  const fail = () => {
+    settle();
+    frame.remove();
+    cover.classList.add("failed");
+    status.innerHTML = `<b>${navigator.onLine ? "This one didn’t load." : "You are offline."}</b> <button class="btn go" data-retry>Try again</button> <a href="${$("#source").href}" target="_blank" rel="noopener">Read the code ↗</a>`;
   };
-  screen.replaceChildren(frame, cover, status);
-  if (!dialog.open) dialog.showModal();
+  const hear = (e) => {
+    if (e.source !== frame.contentWindow || e.origin !== location.origin) return;
+    if (e.data?.type === "lab:ready") ready();
+    if (e.data?.type === "lab:failed") fail();
+    if (e.data?.type === "lab:depth") depth = e.data.depth;
+  };
+  frame.onload = () => {
+    let doc = null;
+    try { doc = frame.contentDocument; } catch { /* the browser's own error page */ }
+    if (!doc?.getElementById("root")) return fail(); // no lab at that address
+    empty = setTimeout(() => { if (!doc.getElementById("root").childElementCount) fail(); }, 8000);
+    doc.addEventListener("keydown", (e) => { if (e.key === "Escape" && !depth) close(); });
+  };
+  stop = () => { settle(); removeEventListener("message", hear); };
+  addEventListener("message", hear);
+  frame.src = "../native/?" + query;
+  screen.replaceChildren(frame, cover);
 }
-function move(step) {
-  openDemo(playlist[(current + step + playlist.length) % playlist.length], playlist);
+
+function close() { pushed ? history.back() : shut(url()); }
+function shut(clean) {
+  if (clean) history.replaceState(null, "", clean);
+  if (!dialog.open) return;
+  stop();
+  screen.replaceChildren(); // the demo's memory goes with it
+  document.documentElement.classList.remove("playing");
+  document.title = "Mobile Atlas · Taste Atlas";
+  dialog.close();
+  pushed = false;
+  // Back to the card of what was playing last, which is the one that was pressed unless Next was used.
+  const card = opener?.dataset?.open === item.id && opener.isConnected ? opener : document.querySelector(`[data-open="${item.id}"]`);
+  card?.focus({ preventScroll: true });
+  const box = card?.getBoundingClientRect();
+  if (box && (box.bottom < 0 || box.top > innerHeight)) card.scrollIntoView({ block: "center" });
 }
-function shortcuts(e) {
-  if (dialog.open && e.key === "Escape") dialog.close();
-  if (e.target.closest("input,textarea,select,[contenteditable]") || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.target.ownerDocument !== document) return;
-  if (e.key === "/" && !dialog.open) { e.preventDefault(); input.focus(); }
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-    const step = e.key === "ArrowRight" ? 1 : -1;
-    if (dialog.open) move(step);
-    else if (deck.getBoundingClientRect().bottom > 0) turn(step);
+addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("demo");
+  if (dialog.open && !id && depth > 0) { // inside a flow Back goes one screen back, like in an app
+    screen.querySelector("iframe")?.contentWindow.postMessage({ type: "lab:back" }, location.origin);
+    return history.forward();
   }
+  if (!id) return shut();
+  if (!dialog.open) fromLink(true);
+});
+/** ?demo=<id>&at=<screen> opens straight away. Closing then just clears the address, there is nothing to go back to. */
+function fromLink(back) {
+  const query = new URLSearchParams(location.search), found = find(query.get("demo"));
+  if (!found) return query.has("demo") && history.replaceState(null, "", url());
+  const screens = found.screens ? [...found.screens, ...found.states] : [];
+  list = found.screens ? flows : found.star ? picks : all;
+  pushed = back === true;
+  play(found, screens.some((s) => s.id === query.get("at")) ? query.get("at") : undefined);
 }
-document.addEventListener("keydown", shortcuts);
-$("#back").onclick = () => move(-1);
-$("#forward").onclick = () => move(1);
-$("#reset").onclick = () => move(0);
-$("#close").onclick = () => dialog.close();
-dialog.onclose = () => $(".screen").replaceChildren();
-dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+const step = (by) => open(list[(list.findIndex((d) => d.id === item.id) + by + list.length) % list.length]);
+
+addEventListener("click", (e) => {
+  const button = e.target.closest?.("button");
+  if (e.target === dialog && wide.matches) close();
+  if (!button) return;
+  const { open: id, at: screenId, jump } = button.dataset;
+  if (id) open(find(id), screenId, id.startsWith("f-") ? flows : shown);
+  if (jump) open(item, jump);
+  if ("retry" in button.dataset) load();
+  if (button.id === "clear") { input.value = select.value = ""; search(); }
+});
+$("#close").onclick = close;
+$("#reset").onclick = load;
+$("#back").onclick = () => step(-1);
+$("#forward").onclick = () => step(1);
+dialog.oncancel = (e) => { e.preventDefault(); close(); };
+addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || !dialog.open || list.length < 2) return;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
+});
+/** On a computer the demo runs at the size of a phone and is scaled to the window. */
+function fit() { dialog.style.setProperty("--s", Math.min(1, (innerHeight - 56) / 898)); }
+addEventListener("resize", fit);
+fromLink();

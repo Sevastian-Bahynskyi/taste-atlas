@@ -1,4 +1,162 @@
 {
+ "flows": [
+  {
+   "id": "f-night-berth",
+   "name": "A bed on the night train",
+   "job": "Browse, choose, pay, keep the ticket",
+   "feel": "Light a berth in a drawn sleeping car, pay while it is held for you, and watch every other lamp go out",
+   "file": "flows/f-night-berth.tsx",
+   "isNew": true,
+   "screens": [
+    {
+     "id": "nights",
+     "name": "Pick a night"
+    },
+    {
+     "id": "berth",
+     "name": "Light a berth"
+    },
+    {
+     "id": "pay",
+     "name": "Pay while it is held"
+    },
+    {
+     "id": "ticket",
+     "name": "One lamp left on"
+    }
+   ],
+   "states": [
+    {
+     "id": "taken",
+     "name": "Someone was faster"
+    },
+    {
+     "id": "declined",
+     "name": "Card refused"
+    },
+    {
+     "id": "expired",
+     "name": "The hold ran out"
+    }
+   ]
+  },
+  {
+   "id": "f-post-a-card",
+   "name": "A postcard, on paper",
+   "job": "Make something and send it",
+   "feel": "Pick a two-ink print, turn it over to write, post it with no signal and watch it wait in your bag until it goes",
+   "file": "flows/f-post-a-card.tsx",
+   "isNew": true,
+   "screens": [
+    {
+     "id": "front",
+     "name": "Choose a front"
+    },
+    {
+     "id": "write",
+     "name": "Turn it over and write"
+    },
+    {
+     "id": "send",
+     "name": "Drop it in the box"
+    },
+    {
+     "id": "posted",
+     "name": "Postmarked"
+    }
+   ],
+   "states": [
+    {
+     "id": "address",
+     "name": "An address that won't arrive"
+    },
+    {
+     "id": "bag",
+     "name": "No signal, kept in the bag"
+    }
+   ]
+  },
+  {
+   "id": "f-dawn-list",
+   "name": "The first bird on your list",
+   "job": "First run to first result",
+   "feel": "Open at dawn, hold the phone to the window, watch the song draw itself and put your first bird on the wire",
+   "file": "flows/f-dawn-list.tsx",
+   "isNew": true,
+   "screens": [
+    {
+     "id": "now",
+     "name": "Who sings at this hour"
+    },
+    {
+     "id": "listen",
+     "name": "Ten seconds of song"
+    },
+    {
+     "id": "match",
+     "name": "Yours above, its below"
+    },
+    {
+     "id": "list",
+     "name": "One bird on the wire"
+    }
+   ],
+   "states": [
+    {
+     "id": "ask",
+     "name": "Asked when needed"
+    },
+    {
+     "id": "looks",
+     "name": "No microphone"
+    },
+    {
+     "id": "short",
+     "name": "Too little to tell"
+    }
+   ]
+  },
+  {
+   "id": "f-off-the-wall",
+   "name": "Leaving the climbing hall",
+   "job": "Change, pause or cancel a subscription",
+   "feel": "Your visits hang on the wall as holds. Freeze and they frost over, cancel and they drop off, change your mind and they bolt back on",
+   "file": "flows/f-off-the-wall.tsx",
+   "isNew": true,
+   "screens": [
+    {
+     "id": "plan",
+     "name": "What you have"
+    },
+    {
+     "id": "swap",
+     "name": "What would cost less"
+    },
+    {
+     "id": "freeze",
+     "name": "Pause from a sheet"
+    },
+    {
+     "id": "leave",
+     "name": "What stops, and when"
+    },
+    {
+     "id": "left",
+     "name": "Done, with a way back"
+    }
+   ],
+   "states": [
+    {
+     "id": "failed",
+     "name": "The hall didn't answer"
+    },
+    {
+     "id": "frozen",
+     "name": "Frozen until spring"
+    }
+   ]
+  }
+ ],
  "demos": [
   {
    "id": "n-pending-flight",
@@ -403,1778 +561,48 @@
  ],
  "apps": [
   {
-   "name": "Family (iOS wallet): fly, don't teleport",
-   "url": "https://benji.org/family-values",
-   "description": "The clearest public write-up of controls that explain themselves, with video of every moment: 'Continue' morphs letter by letter into 'Confirm', a pending spinner travels into the tab bar to show where the transaction lives, wallet addresses animate into their groups so sorting makes sense, and dynamic trays of different heights show each step of a flow. Delight is rationed: loud for rare moments (backup, setup), quiet for daily ones (a comma shifting as you type an amount).",
-   "build": "Shared-element transitions between states; text morph that keeps shared glyphs in place; sheets/trays with height animated per step; directional slide matching tab order; springs everywhere; motion ranked by frequency of use.",
-   "elements": [
-    "transitions",
-    "buttons-controls",
-    "forms-inputs",
-    "sheets-modals",
-    "tab-bar",
-    "numbers-data"
-   ],
-   "star": false
-  },
-  {
-   "name": "Flighty: flight state you read at a glance",
-   "url": "https://flighty.com/",
-   "description": "Every card says what is happening now in the trip's language: 'Departed gate', 'Delayed 45m' with the new time next to the old, 'Gate changed' with the new gate, '22m early', the baggage belt. The status lives on the Lock Screen and Dynamic Island as a progress line, so you never open the app to know your state. Apple Design Award winner 2023.",
-   "build": "A state machine per item mapped to plain-language labels and colour; deltas shown against the original; ActivityKit Live Activity for lock screen and Dynamic Island; push updates drive state changes.",
-   "elements": [
-    "numbers-data",
-    "states-empty-404-loaders",
-    "forms-inputs",
-    "feedback-toasts",
-    "live-activities-widgets"
-   ],
-   "star": false
-  },
-  {
-   "name": "Apple Music: time-synced lyrics",
-   "url": "https://www.apple.com/apple-music/",
-   "description": "Lyrics scroll on their own beat: the current line is large and bright, past lines dim, upcoming lines blur slightly, and words light up as they are sung.",
-   "build": "Timed lines and words; active line scales and gains opacity; distance-based blur and opacity for others; auto-scroll that pauses when the user scrolls; gradient fill per word on its timestamp.",
-   "elements": [
-    "type-motion"
-   ],
-   "star": false
-  },
-  {
-   "name": "Things 3: the Magic Plus button",
-   "url": "https://culturedcode.com/things/",
-   "description": "The floating + button is a control you can drag: pull it into the list and a gap opens exactly where the new to-do will land, inside a project, drop it on the left margin to make a heading, or on the Inbox target to file it there, so the control previews its own result before you let go. To-dos open in place into a card rather than navigating away, and checkboxes fill with a small, exact animation. Apple Design Award winner.",
-   "build": "Floating button becomes a drag proxy; list items spring apart to open an insertion gap at the predicted index; drop zones change the item type; new item expands in place (shared-element), with haptics on iOS.",
-   "elements": [
-    "buttons-controls",
-    "lists-sections"
-   ],
-   "star": false
-  },
-  {
    "name": "Duolingo · a mouth that follows the words",
-   "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128",
-   "description": "During a lesson, watch the mouth line up with the sounds in each word. After an answer the face, sound and Continue button react together.",
-   "build": "Map the playback position in expo-audio to a table of mouth poses. Set a Rive input for the current pose, including after a seek. Keep the written answer visible.",
-   "elements": [
-    "type-motion",
-    "feedback-toasts"
-   ],
-   "star": true
+   "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128"
   },
   {
    "name": "Shop · a save that lands in the tab",
-   "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316",
-   "description": "In the published save sequence, the product jumps up and drops behind the bar. The Favourites heart dips and bounces back in its place. The handoff shows where to find the item.",
-   "build": "Drive an overlay and the tab icon from one Reanimated timeline. Scale the thumbnail from 0 to 1.2 to 1, pause 50 ms, then drop it. Start the heart dip as it disappears.",
-   "elements": [
-    "transitions",
-    "tab-bar",
-    "buttons-controls"
-   ],
-   "star": true
+   "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316"
   },
   {
    "name": "Callie · a letter that curls under your finger",
-   "url": "https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953",
-   "description": "The pet writes a journal entry about you. Drag the corner and the paper folds back, casting a shadow. In the task list, rows simply make room as you reorder them.",
-   "build": "Render the outgoing page to a texture. Feed a pan position to a Skia RuntimeEffect for the crease and its shadow. Keep a plain next-page action. Use sortable rows for tasks.",
-   "elements": [
-    "transitions",
-    "lists-sections"
-   ],
-   "star": true
-  },
-  {
-   "name": "CARROT Weather · a setting for the forecast’s voice",
-   "url": "https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574",
-   "description": "Choose one of five personalities in Settings. The same weather report can read like a bulletin or a joke. The forecast remains useful at the quietest setting.",
-   "build": "Keep the weather facts separate from the lines. Use a picker for the voice level, then select copy by condition and level. Keep a neutral fallback for every condition.",
-   "elements": [
-    "toggles-segmented"
-   ],
-   "star": false
-  },
-  {
-   "name": "Rainbow · a line that bends to the new range",
-   "url": "https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021",
-   "description": "Change the range on a token chart and the old line bends into the new one. Hold to scrub a point along the curve and feel the selection move.",
-   "build": "Resample both lines to the same point count. Interpolate the Skia paths with Reanimated. Map x to the nearest real sample for the readout and tick only on a change of sample.",
-   "elements": [
-    "numbers-data",
-    "haptics-sound"
-   ],
-   "star": false
-  },
-  {
-   "name": "Mela · the recipe stays with the timer",
-   "url": "https://apps.apple.com/us/app/mela-recipe-manager/id1548466041",
-   "description": "Swipe from a recipe blog into the reader. Cook mode enlarges the steps. On the Lock Screen, a large countdown sits above the recipe name, so you know which dish to check.",
-   "build": "Page between the article and the parsed recipe. In a development build, pass the end date and dish name to a Live Activity. Let the system count down.",
-   "elements": [
-    "live-activities-widgets",
-    "type-motion",
-    "transitions"
-   ],
-   "star": false
+   "url": "https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953"
   },
   {
    "name": "Lumy · the short window around sunset",
-   "url": "https://apps.apple.com/us/app/lumy/id908905093",
-   "description": "Switch to Photography to plan for light. The sunset Live Activity preview pairs time remaining with the start, end and time zone. You can see how little time you will have.",
-   "build": "Select the layout by mode. Give the app and widget the same two dates and zone. Format a compact countdown and an expanded interval from those values in a development build.",
-   "elements": [
-    "live-activities-widgets",
-    "toggles-segmented",
-    "numbers-data"
-   ],
-   "star": true
+   "url": "https://apps.apple.com/us/app/lumy/id908905093"
   },
   {
    "name": "Sunlitt · a time picker set in the sky",
-   "url": "https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457",
-   "description": "Set an alarm by dragging a puck between rise and set. The sky changes colour beneath a precise time label. The widget names the location and counts down to golden hour.",
-   "build": "Map a pan to minutes between the two events. Interpolate the sky from the same value. Offer step actions and a numeric picker. Send the next event and location to a widget in a development build.",
-   "elements": [
-    "forms-inputs",
-    "backgrounds",
-    "live-activities-widgets"
-   ],
-   "star": true
-  },
-  {
-   "name": "Slopes · one press to start in gloves",
-   "url": "https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983",
-   "description": "Start recording on the phone or watch with one press. The watch then locks against gloved taps and snow. It takes less care to keep a run going than to stop it.",
-   "build": "Use explicit idle, recording and locked states. While locked, leave an accessible unlock action. Give the watch its own native target and share the recording state.",
-   "elements": [
-    "buttons-controls",
-    "live-activities-widgets"
-   ],
-   "star": false
-  },
-  {
-   "name": "Any Distance · turn a run into a share card",
-   "url": "https://apps.apple.com/us/app/any-distance-running-tracker/id1545233932",
-   "description": "The route rises from the activity detail as a line you can spin. Pick an angle and the line becomes the image on the card you share.",
-   "build": "Project route points onto a Skia path. Rotate from a pan value and capture the chosen frame with its stats. Let people hide the start and end before sharing.",
-   "elements": [
-    "cards-galleries",
-    "numbers-data"
-   ],
-   "star": false
-  },
-  {
-   "name": "Copilot Money · spending as an inbox",
-   "url": "https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651",
-   "description": "Only unreviewed transactions need attention today. Mark one reviewed and the queue shrinks. Open Cash Flow to compare income and spending over longer periods.",
-   "build": "Filter the list by review state. Keep the ledger intact. Derive the remaining count from that same list and restore a row if its update fails. Share one date cursor across the charts.",
-   "elements": [
-    "lists-sections",
-    "numbers-data"
-   ],
-   "star": false
+   "url": "https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457"
   },
   {
    "name": "Tiimo · a plan you can watch shrink",
-   "url": "https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328",
-   "description": "Put a jumble of tasks into the planner and it groups them into a schedule. Start a focus block and the remaining time becomes a shrinking shape in the app and widget.",
-   "build": "Validate the proposed tasks before inserting them. Derive the arc from the block’s start and end dates. Give the widget those same dates in a development build.",
-   "elements": [
-    "numbers-data",
-    "live-activities-widgets",
-    "ai-chat"
-   ],
-   "star": true
+   "url": "https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328"
   },
   {
    "name": "The Outsiders · trace a readiness score to its inputs",
-   "url": "https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800",
-   "description": "Today leads with one score. Open a factor such as sleep, scrub its chart and change the range from seven days to four weeks or six months.",
-   "build": "Key each series by factor. Use a segmented range control and nearest-date selection. Keep the unit beside the value and leave a gap for missing days.",
-   "elements": [
-    "numbers-data",
-    "toggles-segmented"
-   ],
-   "star": true
-  },
-  {
-   "name": "BeReal · a notification that opens the camera",
-   "url": "https://apps.apple.com/us/app/bereal-photos-friends-daily/id1459645446",
-   "description": "The daily alert starts a two-minute window. Open it and the countdown runs while you take front and rear photos. The alert and the capture are one task.",
-   "build": "Validate the event and end time on open. Derive the countdown from that deadline. Offer sequential captures when simultaneous cameras are unavailable. Use a development build for VisionCamera.",
-   "elements": [
-    "notifications",
-    "camera-media"
-   ],
-   "star": false
+   "url": "https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800"
   },
   {
    "name": "Headspace · a short list for this hour",
-   "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008",
-   "description": "Open Today to find a few sessions for this part of the day. A single tap starts one. The choice is small enough to make while you are still waking up.",
-   "build": "Group sessions by local time and present one short list. Recheck the time on foregrounding. Keep the full library reachable and preserve a session in progress.",
-   "elements": [
-    "lists-sections",
-    "tab-bar"
-   ],
-   "star": true
-  },
-  {
-   "name": "Calm · a scene you can listen to",
-   "url": "https://apps.apple.com/us/app/calm/id571800810",
-   "description": "Choose a lake, rain or mountains. A looping scene fills the space behind the controls and its soundscape continues the same setting.",
-   "build": "Loop a muted video behind the controls. Fade in a separate ambient track on request. Pause the video offscreen and use the still for Reduce Motion.",
-   "elements": [
-    "backgrounds",
-    "haptics-sound"
-   ],
-   "star": false
+   "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008"
   },
   {
    "name": "Granola · one tap into a meeting note",
-   "url": "https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409",
-   "description": "Start and stop notes from the Lock Screen. After the meeting, open the note to find decisions and actions. The useful object is the note itself.",
-   "build": "Use a native control target and App Intent in a development build. Check permissions before starting audio. Reflect the actual recorder state and keep Stop reachable.",
-   "elements": [
-    "live-activities-widgets",
-    "ai-chat"
-   ],
-   "star": true
+   "url": "https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409"
   },
   {
    "name": "Sky Guide · point at a star and move through time",
-   "url": "https://apps.apple.com/us/app/sky-guide/id576588894",
-   "description": "Raise the phone to match the star map to the sky. Point at a light to identify it. Scrub time to see where it goes later tonight.",
-   "build": "Project star positions using heading and device rotation. Use one time offset for the sky and scrubber label. Keep a manual pan when sensors are off.",
-   "elements": [
-    "camera-media",
-    "toggles-segmented"
-   ],
-   "star": true
-  },
-  {
-   "name": "Bears Gratitude · the first screen is a writing prompt",
-   "url": "https://apps.apple.com/us/app/bears-gratitude/id6443609622",
-   "description": "Open the app and start writing without creating an account. Tap either side of the illustrated prompt deck until a question feels right.",
-   "build": "Keep prompts in a stack. Animate just the outgoing card and expose Previous and Next actions. Save the first entry locally before offering sync.",
-   "elements": [
-    "onboarding",
-    "cards-galleries"
-   ],
-   "star": false
-  },
-  {
-   "name": "Rooms · a tiny world inside native tabs",
-   "url": "https://apps.apple.com/us/app/rooms/id6443548715",
-   "description": "Explore a full-screen voxel room. The tabs and editor sliders stay familiar while the room itself changes. You can spend your attention on the build.",
-   "build": "Embed a 3D view inside native navigation. Keep tabs and sliders outside the render surface. Suspend the scene when its tab loses focus.",
-   "elements": [
-    "tab-bar",
-    "backgrounds"
-   ],
-   "star": false
-  },
-  {
-   "name": "How We Feel · find the word for a feeling",
-   "url": "https://apps.apple.com/us/app/how-we-feel/id1562706384",
-   "description": "Choose a coloured quadrant by energy and pleasantness. Pan through the feeling words in that region to find a closer match.",
-   "build": "Lay out labelled words in a pannable view. Carry the chosen quadrant into the next screen. Offer a searchable list with the same selection state.",
-   "elements": [
-    "forms-inputs",
-    "buttons-controls"
-   ],
-   "star": false
-  },
-  {
-   "name": "Darkroom · the image stays put while tools change",
-   "url": "https://apps.apple.com/us/app/darkroom-photo-video-editor/id953286746",
-   "description": "Pick a tool from the strip below the photo. A precise slider takes its place under the same large preview, so a change in the image is easy to spot.",
-   "build": "Keep one mounted image preview. Select a parameter from a horizontal strip and bind the slider to it. Preview colour changes with a Skia matrix and tick on crossing zero.",
-   "elements": [
-    "camera-media",
-    "toggles-segmented"
-   ],
-   "star": false
-  },
-  {
-   "name": "Bear · file a note while writing",
-   "url": "https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447",
-   "description": "Type #tag/subtag in the editor and the sidebar gains a nested tag. The words in the note also tell you where to find it later.",
-   "build": "Parse tag tokens after edits. Derive a sidebar tree from the index. Style tokens without changing the editable string or moving the caret.",
-   "elements": [
-    "forms-inputs",
-    "type-motion"
-   ],
-   "star": false
-  },
-  {
-   "name": "Craft · open a page from inside its parent",
-   "url": "https://apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127",
-   "description": "A child page sits in the document as a card. Tap it and the sheet grows out of that card. The parent stays visible behind it.",
-   "build": "Measure the card on press and interpolate the sheet from that frame. Fall back to a plain presentation when the card scrolls away or motion is reduced.",
-   "elements": [
-    "cards-galleries",
-    "sheets-modals",
-    "transitions"
-   ],
-   "star": false
-  },
-  {
-   "name": "Transit · read the next departure by row",
-   "url": "https://apps.apple.com/us/app/transit-subway-bus-times/id498151501",
-   "description": "Nearby lines appear in their own colours with large departure countdowns. The display distinguishes a live estimate from a scheduled time.",
-   "build": "Render one row per line with a name and tabular digits. Use a shared clock for the countdowns. Label live and scheduled times in words and stop presenting stale values as live.",
-   "elements": [
-    "lists-sections",
-    "numbers-data"
-   ],
-   "star": false
-  },
-  {
-   "name": "Waterllama · a drink fills the character",
-   "url": "https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585",
-   "description": "Log a drink and the waterline rises inside the chosen character. The surface wobbles, then the new level shows progress for the day.",
-   "build": "Clip a Skia fill to the character. Drive the level from logged amount divided by the goal and settle the wave after each add. Show the amount in text too.",
-   "elements": [
-    "numbers-data",
-    "feedback-toasts"
-   ],
-   "star": false
-  },
-  {
-   "name": "Pok Pok · each toy has its own sound",
-   "url": "https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730",
-   "description": "Touch a toy and its movement, sound and light impact agree. The response tells you what your hand did to that particular object.",
-   "build": "Send one touch event to a toy’s animation, a preloaded sample and a haptic. Keep sound muted until enabled and give each toy a named action.",
-   "elements": [
-    "haptics-sound",
-    "buttons-controls"
-   ],
-   "star": false
-  },
-  {
-   "name": "Loóna · one dial for both ends of sleep",
-   "url": "https://apps.apple.com/us/app/lo%C3%B3na-sleep-reduce-anxiety/id1465238901",
-   "description": "The moon handle sets bedtime and the sun sets wake time. A purple arc crosses midnight. The duration stays inside the clock between the two times.",
-   "build": "Map the two handles to minutes. Resolve the overnight interval before drawing the arc. Keep an accessible time picker for each endpoint and announce the duration.",
-   "elements": [
-    "forms-inputs",
-    "numbers-data"
-   ],
-   "star": false
-  },
-  {
-   "name": "raum. · the price on a receipt",
-   "url": "https://apps.apple.com/us/app/raum/id6770083227",
-   "description": "A tilted paper receipt itemises the features of raum+. The orange purchase button repeats the full price. The line below says it is a one-time purchase with no subscription.",
-   "build": "Set the rows in a monospaced face. Read the localised amount once from the store product and reuse it for the receipt and button. Straighten the paper at large text sizes.",
-   "elements": [
-    "paywalls",
-    "type-motion"
-   ],
-   "star": false
+   "url": "https://apps.apple.com/us/app/sky-guide/id576588894"
   }
  ],
- "styles": [
-  {
-   "name": "Swiss Style",
-   "marks": [
-    "Neo-grotesk type (Helvetica, Akzidenz; free: Inter Tight, Schibsted Grotesk), flush-left ragged-right",
-    "Strict modular grid, lots of white space, asymmetric balance",
-    "Few flat colours: black, white, one signal red (#E30613)",
-    "Objective photography or pure geometric shapes, no ornament",
-    "No texture; motion, if any, is crisp grid-snapped slides"
-   ],
-   "build": "8 pt spacing scale, SF Pro or Inter Tight via expo-font, left-aligned large titles, hairline separators (StyleSheet.hairlineWidth), one signal colour. No shadows, no blur.",
-   "examples": [
-    {
-     "title": "SBB Mobile",
-     "url": "https://apps.apple.com/us/app/sbb-mobile/id294855237"
-    },
-    {
-     "title": "Are.na",
-     "url": "https://apps.apple.com/us/app/are-na/id1299153149"
-    }
-   ],
-   "fit": "strong",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Bauhaus",
-   "marks": [
-    "Geometric sans (Futura; free: Jost, League Spartan), lowercase-only headings",
-    "Primary palette: red #D02B2B, yellow #F2C200, blue #1F4E9C, black, off-white",
-    "Circle, square, triangle as building blocks; strong diagonals",
-    "Flat colour blocks, no gradients; occasional paper texture",
-    "Motion: shapes slide or rotate into place on a grid"
-   ],
-   "build": "Shapes as react-native-svg or Skia paths. Animate shape morphs with Skia path interpolation. Futura-like geometric display face for titles only.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Constructivism",
-   "marks": [
-    "Heavy condensed sans set on diagonals (free: Anton, Oswald, Rubik Mono One)",
-    "Red #C8102E, black, cream #EFE6D2 only",
-    "Photomontage with cut-out figures, megaphone or arrow shapes",
-    "Bold diagonal bars, circles, overlapping planes",
-    "Paper and print grain; motion: hard diagonal wipes"
-   ],
-   "build": "Rotate a header block with transform. Cut-out photos (PNG with alpha) and red/black type. Keep content screens orthogonal.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Art Deco",
-   "marks": [
-    "Tall geometric display caps (free: Poiret One, Limelight, Federo, Italiana)",
-    "Black #0B0B0B, gold #C9A227, emerald #0F5C4D, ivory",
-    "Sunbursts, stepped ziggurats, fan shapes, thin parallel lines",
-    "Symmetric centred layouts with framed borders",
-    "Metallic foil feel; motion: slow line draws and fan reveals"
-   ],
-   "build": "Hairline gold rules (min 1 pt), Skia linear gradient for metal, a Deco display face for titles, symmetric layouts on cards.",
-   "examples": [],
-   "fit": "works",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Art Nouveau",
-   "marks": [
-    "Organic hand-drawn display letters (Arnold Böcklin; free: Federant, Almendra Display)",
-    "Muted olive #7A8450, ochre #C99A3B, dusty rose #C98C84, cream",
-    "Whiplash curves, flowers, vines, flowing hair framing a figure",
-    "Ornate frames and arches around a central portrait",
-    "Lithograph texture; motion: vines growing along paths"
-   ],
-   "build": "SVG frames as images. Skia path drawing animation (trim) for a reveal.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Memphis",
-   "marks": [
-    "Bold blocky or geometric sans (free: Bungee, Righteous)",
-    "Clashing brights: pink #FF6FAE, teal #00B3A4, yellow #FFD23F, black",
-    "Squiggles, confetti, zig-zags, terrazzo chips, thick black outlines",
-    "Off-kilter scattered layout, objects as characters",
-    "Motion: wobble and bounce"
-   ],
-   "build": "Shapes as SVG/Skia, Reanimated entering on celebration only. Controls stay plain.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Psychedelic",
-   "marks": [
-    "Melting, space-filling lettering (Wes Wilson; free: Shrikhand, Climate Crisis)",
-    "Vibrating complementaries: orange #FF6A00 on violet #6B2FBF, green on magenta",
-    "Swirls, paisley, op-art rings, liquid light-show blobs",
-    "Text warped to fill shapes; dense full-bleed composition",
-    "Motion: slow hue cycling and warping (shader warp)"
-   ],
-   "build": "Skia RuntimeEffect domain-warp shader, slowed to 0.1 to 0.2 speed. Static frame fallback.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Mid-century Modern",
-   "marks": [
-    "Geometric sans plus loose brush script (free: Jost, Josefin Sans; Pacifico for script)",
-    "Mustard #E1A730, teal #2A7F7A, burnt orange #D35F2E, olive, cream",
-    "Cut-paper shapes, boomerangs, starbursts (Saul Bass style)",
-    "Simple flat illustrations with offset print misregistration",
-    "Motion: Saul Bass-style title cuts and paper slides"
-   ],
-   "build": "Illustrations as SVG. Paper grain overlay as a static PNG at low opacity. Warm off-white background.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Swiss Punk",
-   "marks": [
-    "Grotesk type broken up: mixed weights, letterspacing, stepped lines (free: Inter Tight + Space Mono)",
-    "Black and white plus one or two overprint colours",
-    "Layered film halftones, collage, rules and dots",
-    "Grid kept but deliberately violated; text blocks at angles",
-    "Motion: layers sliding on different axes"
-   ],
-   "build": "Pre-rendered layered artwork. Skia blend modes for live layering.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Grunge Typography",
-   "marks": [
-    "Distressed, mixed, overlapping type (free: Special Elite, Rubik Distressed)",
-    "Dirty neutrals: black, newsprint #E9E4D8, rust #8B3A1E",
-    "Torn edges, ink smears, photocopied photos",
-    "Text over images, broken columns, cropped letters",
-    "Texture heavy; motion: jittery frame-by-frame"
-   ],
-   "build": "Textured type as images or a distressed font for display. Mask with Skia image shader.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "70s Retro",
-   "marks": [
-    "Soft heavy serifs (Cooper Black; free: Caprasimo, Fraunces Black)",
-    "Brown #5A3A22, orange #E86A1C, mustard #E8B22B, cream",
-    "Rounded rainbow stripes, arches, wavy lines",
-    "Chunky rounded layouts, pill buttons",
-    "Motion: bouncy, soft overshoot"
-   ],
-   "build": "Rounded display face (Cooper-like) for titles, SF Rounded (fontFamily ui-rounded) for UI, stripe bands as Views, warm palette.",
-   "examples": [],
-   "fit": "works",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Y2K",
-   "marks": [
-    "Wide techno type (free: Michroma, Syncopate) and bubble logos",
-    "Silver #C0C4CC, icy blue #8FD3FF, bubblegum pink #FF7AC8, lime",
-    "Chrome blobs, translucent jelly plastic, orbits and stars",
-    "Glossy buttons, lens flares, blobby frames",
-    "Motion: spinning 3D logos, shine sweeps"
-   ],
-   "build": "Pre-rendered 3D assets or a Skia chrome shader (env map approximation). Stickers draggable with Gesture Handler 3.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Frutiger Aero",
-   "marks": [
-    "Humanist sans (Frutiger, Segoe; free: Source Sans 3)",
-    "Sky blue #4FC3F7, grass green #7CCB3A, white, aqua",
-    "Bubbles, water drops, glossy orbs, aurora swooshes, fish and leaves",
-    "Glass panels with reflections, rounded glossy buttons",
-    "Motion: floating bubbles, gentle light sweeps"
-   ],
-   "build": "Gradient + specular highlight layers, expo-linear-gradient, bubbles as Skia circles with radial gradients.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "game",
-   "star": false
-  },
-  {
-   "name": "Vaporwave",
-   "marks": [
-    "Times New Roman italic, katakana, VT323 pixel type",
-    "Pink #FF71CE, cyan #01CDFE, violet #B967FF, mint #05FFA1",
-    "Greek busts, palm trees, Windows 95 windows, sunset grids",
-    "Collaged low-res 3D and stock imagery",
-    "VHS scan lines, chromatic aberration; slow looping motion"
-   ],
-   "build": "Pre-rendered grids and statues, Skia scanline shader.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "game",
-   "star": false
-  },
-  {
-   "name": "Skeuomorphism",
-   "marks": [
-    "System type (SF Pro, Lucida Grande; free: Inter)",
-    "Natural material colours: leather, brushed metal, felt, wood",
-    "Real-world objects: dials, knobs, stitched leather, paper",
-    "Inner and drop shadows, bevels, specular highlights",
-    "Motion: physical switches, dial rotation with haptics"
-   ],
-   "build": "Skia for metal and shadows, Gesture Handler 3 rotation gestures with detent haptics (selectionAsync per notch), expo-audio clicks, high-res textures.",
-   "examples": [
-    {
-     "title": "Halide Mark III - Pro Camera",
-     "url": "https://apps.apple.com/us/app/halide-mark-iii-pro-camera/id885697368"
-    },
-    {
-     "title": "(Not Boring) Camera",
-     "url": "https://apps.apple.com/us/app/not-boring-camera/id6737783441"
-    },
-    {
-     "title": "Kino - Pro Video Camera",
-     "url": "https://apps.apple.com/us/app/kino-pro-video-camera/id6472380172"
-    }
-   ],
-   "fit": "strong",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Flat Design",
-   "marks": [
-    "Rounded or geometric sans (free: Nunito, DM Sans)",
-    "Saturated solid colours: green #58CC02, blue #1CB0F6, red #FF4B4B",
-    "Simple vector icons and characters, no gradients",
-    "Card and list layouts, large tap targets",
-    "Motion: simple pops and slides"
-   ],
-   "build": "System colours, no shadows. Give it one distinctive element (type or colour) or it reads as default.",
-   "examples": [],
-   "fit": "works",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Material Design",
-   "marks": [
-    "Roboto Flex or Google Sans",
-    "Dynamic tonal palettes from a seed colour (tonal 10-99)",
-    "Rounded containers, FABs, chips, shape morphing",
-    "Elevation via tonal surface, not heavy shadows",
-    "Motion: spring-based container transforms"
-   ],
-   "build": "react-native-paper (M3) or platform-split components. Expo UI Jetpack Compose components on Android.",
-   "examples": [
-    {
-     "title": "Google Keep - Notes and lists",
-     "url": "https://apps.apple.com/us/app/google-keep-notes-and-lists/id1029207872"
-    }
-   ],
-   "fit": "works",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Lo-fi Web 1.0",
-   "marks": [
-    "Times New Roman, Comic Sans, Arial, blue underlined links",
-    "Tiled backgrounds, web-safe colours (#0000FF, #FF00FF, #00FF00)",
-    "Animated GIFs, under-construction signs, hit counters",
-    "Tables, marquees, centred text, hr rules",
-    "Motion: blinking text, marquees"
-   ],
-   "build": "System serif, blue underlined links, tiled GIF background as an image.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Pixel Art",
-   "marks": [
-    "Bitmap type (free: Press Start 2P, Silkscreen, Pixelify Sans, Jersey 10)",
-    "Limited palettes (PICO-8 16 colours, NES palette)",
-    "Hard-edged sprites, tiles, no anti-aliasing",
-    "Grid-snapped layout at integer scales",
-    "Motion: frame-by-frame sprite loops, stepped easing"
-   ],
-   "build": "Skia FilterMode.Nearest for pixel art, pixel font for display only.",
-   "examples": [],
-   "fit": "works",
-   "layer": "game",
-   "star": false
-  },
-  {
-   "name": "Dither / 1-bit",
-   "marks": [
-    "Bitmap or mono type (free: Departure Mono, Silkscreen)",
-    "Two colours only: ink #111 and paper #F2F0E8, or Mac black/white",
-    "Ordered Bayer or error-diffusion dither on photos",
-    "Grid-aligned panels with 1px rules",
-    "Motion: dither threshold animation"
-   ],
-   "build": "Skia RuntimeEffect ordered (Bayer) dither on images. Pre-dithered assets for lists.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "ASCII / Terminal",
-   "marks": [
-    "Monospace only (free: JetBrains Mono, IBM Plex Mono, Departure Mono)",
-    "Black #0C0C0C with green #33FF66 or amber #FFB000, or light paper theme",
-    "ASCII art, box-drawing characters, cursors, prompts",
-    "Character-grid layout, keyboard hints",
-    "Motion: typing, text scramble, blinking cursor"
-   ],
-   "build": "Mono font (JetBrains Mono, SF Mono via ui-monospace), tabular figures, block cursor blink respecting Reduce Motion.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Glitch Art",
-   "marks": [
-    "Mono or grotesk type with RGB-split duplicates",
-    "RGB primaries #FF0040, #00FFFF on black",
-    "Pixel sorting, scan lines, block corruption, datamosh smears",
-    "Sliced and offset image strips",
-    "Motion: short bursts of corruption, not constant"
-   ],
-   "build": "Skia RGB-split shader for 200 ms on a transition. Off under Reduce Motion.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Cyberpunk",
-   "marks": [
-    "Condensed tech sans (free: Rajdhani, Orbitron, Share Tech Mono), Japanese kana",
-    "Yellow #FCEE0A, cyan #00F0FF, magenta #FF003C on black",
-    "Angled corners, HUD frames, warning stripes, glitch",
-    "Dense HUD overlays on night city imagery",
-    "Motion: scan lines, flicker, glitch cuts"
-   ],
-   "build": "Skia glow (blur + additive), mono numerals.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "game",
-   "star": false
-  },
-  {
-   "name": "Retro-futurism",
-   "marks": [
-    "Wide extended sans (Eurostile; free: Michroma, Audiowide)",
-    "Cream #F1E6CF, orange #E65C2E, teal #2F8F8B, CRT green",
-    "Rockets, ring planets, CRT monitors, chunky dials",
-    "Rounded TV-frame panels, mid-century illustration",
-    "Motion: CRT power-on, analog dial sweeps"
-   ],
-   "build": "Skia gauges, a 70s technical face, amber or green phosphor palette, subtle scanlines.",
-   "examples": [
-    {
-     "title": "CARROT Weather: Alerts & Radar",
-     "url": "https://apps.apple.com/us/app/carrot-weather-alerts-radar/id961390574"
-    }
-   ],
-   "fit": "works",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Neumorphism",
-   "marks": [
-    "Rounded geometric sans (free: Manrope, Poppins)",
-    "Single mid-light base colour #E0E5EC with same-hue shadows",
-    "Extruded and pressed-in controls from paired light/dark shadows",
-    "Minimal flat layout, large round knobs",
-    "Motion: press-in state changes"
-   ],
-   "build": "Two shadows (iOS shadow props, Android needs Skia shadows). Avoid on text controls.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Glassmorphism",
-   "marks": [
-    "Clean sans (free: Inter)",
-    "Translucent white rgba(255,255,255,0.15) over vivid blobs",
-    "Frosted cards with 1px light borders",
-    "Floating card stacks over colourful background",
-    "Motion: parallax blobs behind glass"
-   ],
-   "build": "expo-blur BlurView on bars and sheets only. Never inside list rows. Check Android blur support.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Liquid Glass",
-   "marks": [
-    "SF Pro (system); web stand-in: Inter",
-    "Content colour shows through; tint follows content",
-    "Lens-like refraction and specular rim highlights",
-    "Floating controls and tab bars that morph and shrink on scroll",
-    "Motion: gooey morphing between control states"
-   ],
-   "build": "NativeTabs (expo-router), expo-glass-effect GlassView with isLiquidGlassAvailable() fallback, native toolbars and sheets. Glass only on controls, never on content.",
-   "examples": [
-    {
-     "title": "Weather",
-     "url": "https://apps.apple.com/us/app/weather/id1069513131"
-    }
-   ],
-   "fit": "strong",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Claymorphism",
-   "marks": [
-    "Rounded friendly sans (free: Nunito, Fredoka)",
-    "Pastels: lilac #C9B6FF, peach #FFC9A9, mint #B5EAD7",
-    "Puffy rounded cards with outer + double inner shadows",
-    "Soft 3D clay illustrations",
-    "Motion: squishy press, springy bounce"
-   ],
-   "build": "Rendered clay images or Rive. Squish with Reanimated scale springs on press.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Chrome / Liquid Metal",
-   "marks": [
-    "Heavy wide display (free: Unbounded, Syne ExtraBold) rendered as chrome",
-    "Silver gradient #F5F5F5-#8A8F98-#2B2E33 with sky reflections",
-    "Mercury blobs, melted metal letterforms",
-    "Single hero object on black or white",
-    "Motion: flowing reflections, morphing blobs"
-   ],
-   "build": "Skia RuntimeEffect with a fake environment map, tilt from expo-sensors DeviceMotion.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "3D Clay / Toy",
-   "marks": [
-    "Rounded sans (free: Nunito, Fredoka)",
-    "Bright toy palette with soft studio lighting",
-    "Chunky rounded 3D objects with matte plastic or clay finish",
-    "Isolated objects as icons or dioramas",
-    "Motion: wobble and spin on hover"
-   ],
-   "build": "Pre-rendered frames, Rive, or react-three-fiber / Filament for real 3D. Haptics on every physical event.",
-   "examples": [
-    {
-     "title": "(Not Boring) Habits",
-     "url": "https://apps.apple.com/us/app/not-boring-habits/id1593891243"
-    }
-   ],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Grainy Gradients",
-   "marks": [
-    "Clean sans or serif on top (free: Instrument Sans, Instrument Serif)",
-    "A light ramp in OKLCH: tinted near-black ground, chroma peaking mid-ramp, a near-white core (gradients.md)",
-    "Visible luminance film grain over the gradient, strongest in the midtones",
-    "Large soft shapes as backgrounds only",
-    "Motion: slow drift"
-   ],
-   "build": "Skia gradient with hash noise. Or static PNG. Keep grain opacity 4 to 8%.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Gradient Mesh / Aura",
-   "marks": [
-    "Neo-grotesk (free: Inter, Geist)",
-    "Four-colour mesh over a pale or dark ground, neighbouring hues under 90 degrees apart, mixed in OKLab",
-    "Soft blended colour fields, glowing edges",
-    "Gradient behind clean white or dark UI",
-    "Motion: slow flowing mesh"
-   ],
-   "build": "Skia mesh gradient shader (sum of radial blobs), animate slowly with the listening state.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Bento Grid",
-   "marks": [
-    "Neo-grotesk (free: Inter, Geist)",
-    "Neutral base with one accent per tile",
-    "Rounded tiles of mixed sizes in a tight grid",
-    "Each tile one feature: stat, image, mini-demo",
-    "Motion: tiles animate on hover"
-   ],
-   "build": "Flex wrap grid with 2 columns, tiles of 1x1 / 2x1. Widgets for the real thing (expo-widgets / WidgetKit).",
-   "examples": [],
-   "fit": "careful",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Dark SaaS",
-   "marks": [
-    "Inter Display or Geist, tight tracking",
-    "Near-black #08090A, grey text #8A8F98, one accent glow",
-    "Hairline borders, gradient-stroke cards, soft glows behind product shots",
-    "Centred hero with product screenshot, logo wall, feature grid",
-    "Motion: subtle reveals, border beams"
-   ],
-   "build": "PlatformColor('systemBackground'), elevated surfaces by lightness not shadow. No indigo glow.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Neo-grotesk Minimal",
-   "marks": [
-    "One neo-grotesk family (free: Inter, Geist, Hanken Grotesk, Instrument Sans)",
-    "Black, white, one grey; occasional single accent",
-    "Large type, thin rules, generous whitespace",
-    "Text-first layouts, small images",
-    "Motion: almost none"
-   ],
-   "build": "Inter / Geist / SF Pro Display at extreme scale contrast, tabular numbers, two weights only.",
-   "examples": [
-    {
-     "title": "Mercury | Bank Differently",
-     "url": "https://apps.apple.com/us/app/mercury-bank-differently/id1491984028"
-    }
-   ],
-   "fit": "strong",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Blueprint / Technical",
-   "marks": [
-    "Mono and technical sans (free: IBM Plex Mono, Martian Mono, Space Grotesk)",
-    "Blueprint blue #1E3A8A with white lines, or white with blue #2563EB lines",
-    "Dimension lines, callouts, exploded views, crosshairs",
-    "Grid paper background, numbered annotations",
-    "Motion: lines drawing in"
-   ],
-   "build": "react-native-svg lines at 1 pt, mono labels, blue paper background, Skia grid shader.",
-   "examples": [],
-   "fit": "works",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Industrial Minimal",
-   "marks": [
-    "Grotesk plus dot-matrix display (free: Doto, Space Mono)",
-    "Off-white #F2F2F0, black, one signal orange #FF5000 or red",
-    "Product-photo-led, labels and numbers like hardware markings",
-    "Strict grid, modular cards like device panels",
-    "Motion: mechanical, stepped"
-   ],
-   "build": "Mono or dot-matrix numerals, Gesture Handler 3 rotary controls with selectionAsync detents, grey and one signal orange.",
-   "examples": [
-    {
-     "title": "Nothing X",
-     "url": "https://apps.apple.com/us/app/nothing-x/id1568033706"
-    }
-   ],
-   "fit": "strong",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Tech-noir",
-   "marks": [
-    "Condensed or technical sans plus mono (free: Inter Tight, IBM Plex Mono)",
-    "Black, graphite #1A1A1A, bone white, muted signal orange or green",
-    "Cinematic dark photography of hardware, fog and night light",
-    "Sparse, serious layouts with mission-like copy",
-    "Motion: slow cinematic video, scan lines"
-   ],
-   "build": "True black OLED backgrounds, one cold accent, mono for data.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Soft UI Pastel",
-   "marks": [
-    "Rounded friendly sans (free: Nunito, Quicksand, DM Sans)",
-    "Pastels: butter #FFE9A8, peach #FFD3B6, sky #BDE0FE, lavender #CDB4DB",
-    "Rounded cards, soft shadows, cute characters",
-    "Spacious layouts, big friendly buttons",
-    "Motion: gentle springs and breathing"
-   ],
-   "build": "Use tinted system backgrounds, check 4.5:1 contrast, a distinct type voice.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Data-art",
-   "marks": [
-    "Neutral sans plus mono labels (free: IBM Plex Sans/Mono)",
-    "Palette encodes data; often light paper or deep ink",
-    "Hand-drawn or generative marks, glyph legends",
-    "Dense, explorable compositions with annotations",
-    "Motion: data morphing and scrollytelling"
-   ],
-   "build": "Skia paths with victory-native or hand-rolled, Gesture Handler 3 scrub with selection haptics per point, tabular numbers.",
-   "examples": [
-    {
-     "title": "Gentler Streak Workout Tracker",
-     "url": "https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102"
-    },
-    {
-     "title": "Flighty – Live Flight Tracker",
-     "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008"
-    },
-    {
-     "title": "Sky Guide",
-     "url": "https://apps.apple.com/us/app/sky-guide/id576588894"
-    }
-   ],
-   "fit": "strong",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Kinetic Typography",
-   "marks": [
-    "Variable fonts (free: Anybody, Big Shoulders Display, Roboto Flex, Climate Crisis)",
-    "Usually high contrast: black/white plus one accent",
-    "Type is the image: stretching, splitting, looping",
-    "Full-bleed type, minimal other content",
-    "Motion is the point: scroll-linked width, weight, position"
-   ],
-   "build": "Reanimated per-letter transforms, Skia text paths. Short sequences. Static under Reduce Motion.",
-   "examples": [
-    {
-     "title": "Spotify: Music and Podcasts",
-     "url": "https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580"
-    }
-   ],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Future Medieval",
-   "marks": [
-    "Blackletter (free: UnifrakturCook, Pirata One, Grenze Gotisch, Jacquard 24)",
-    "Bold contrasting colours: blood red #B3001B, gold #D4A017, ultramarine #1F3FBF, black",
-    "Medieval iconography: knights, heraldry, illuminated initials, woodcuts",
-    "Manuscript layouts mixed with digital effects (chrome, pixel, glitch)",
-    "Texture of vellum or woodcut; motion: rare"
-   ],
-   "build": "Blackletter display face for titles only, iconography as SVG.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Micrographics",
-   "marks": [
-    "Tiny mono and technical type (free: Geist Mono, Martian Mono, Space Mono)",
-    "Mostly black/white, one signal colour like safety orange #FF5F1F",
-    "Barcodes (Libre Barcode 128), registration marks, timestamps, part numbers",
-    "Dense label clusters around a big hero element",
-    "Motion: ticking numbers, scanning"
-   ],
-   "build": "Tracked caps at 11 pt minimum, mono codes, rules. Never for real information under 11 pt.",
-   "examples": [
-    {
-     "title": "Flighty – Live Flight Tracker",
-     "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008"
-    }
-   ],
-   "fit": "works",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Blotch",
-   "marks": [
-    "Swollen, melting or leaking letterforms with ink-pooled joints",
-    "Often one flat colour on a contrasting ground: black on #F4F1EA, or bright on black",
-    "Blurred or dripping edges, fluid counters",
-    "Single wordmark as the main graphic",
-    "Motion: letters morph and pour"
-   ],
-   "build": "Lottie or SVG.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Type Collage",
-   "marks": [
-    "Mixed letters from many sources (free: Rubik Dirt, Abril Fatface, Bowlby One)",
-    "Paper colours with black ink and one bright",
-    "Cut-out letters, scanned found type",
-    "Words built from mismatched glyphs",
-    "Motion: letters swap and shuffle"
-   ],
-   "build": "Composed in Skia offscreen and exported as an image to share.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Risograph",
-   "marks": [
-    "Chunky grotesk or hand type (free: Archivo Black, Space Grotesk)",
-    "Riso inks: fluo pink #FF48B0, blue #0078BF, yellow #FFE800, teal #00838A",
-    "Overprinting with multiply, misregistration, grain",
-    "Two-to-three colour illustrations",
-    "Texture is key; motion: slight registration shifts"
-   ],
-   "build": "Skia blend mode multiply with two ink layers and a grain texture. Pre-render for lists.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Halftone Print",
-   "marks": [
-    "Comic or bold sans (free: Bangers, Archivo Black)",
-    "CMYK or limited spot colours: cyan #00AEEF, magenta #EC008C, yellow #FFF200",
-    "Visible dot screens on photos and fills",
-    "Bold outlines, speech bubbles (pop art) or newsprint photos",
-    "Motion: dot size scaling"
-   ],
-   "build": "Skia RuntimeEffect halftone on images. Pre-render for lists.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Photocopy / Xerox",
-   "marks": [
-    "Typewriter or grotesk (free: Courier Prime, Archivo)",
-    "Greyscale with toner black, occasional one spot colour",
-    "Faded ink, toner streaks, scanner debris, crumpled pages",
-    "Collaged pages, skewed scans",
-    "Motion: scan bar passing"
-   ],
-   "build": "Pre-processed images only.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Sticker / Badge",
-   "marks": [
-    "Fat display type (free: Bowlby One, Dela Gothic One)",
-    "Bright solids with white die-cut borders",
-    "Stickers with drop shadows and peeled corners, patches, stamps",
-    "Scattered overlapping sticker layouts",
-    "Motion: drag, peel and slap-down"
-   ],
-   "build": "Gesture Handler 3 pan + pinch + rotate, Skia drop shadow and peel curl, haptic on drop.",
-   "examples": [
-    {
-     "title": "Partiful: Party Invite Maker",
-     "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
-    },
-    {
-     "title": "Journal",
-     "url": "https://apps.apple.com/us/app/journal/id6447391597"
-    }
-   ],
-   "fit": "strong",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Editorial Serif",
-   "marks": [
-    "High-contrast serif headlines (free: Instrument Serif, Fraunces, Newsreader, EB Garamond)",
-    "Paper white or warm off-white with black ink",
-    "Big photography, pull quotes, drop caps",
-    "Column-based layouts, generous margins",
-    "Motion: almost none"
-   ],
-   "build": "New York via fontFamily ui-serif or a licensed serif, cream paper background, rules and small caps, one ink accent.",
-   "examples": [
-    {
-     "title": "Apple News",
-     "url": "https://apps.apple.com/us/app/apple-news/id1066498020"
-    }
-   ],
-   "fit": "strong",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Grid-heavy Swiss Revival",
-   "marks": [
-    "Grotesk in many sizes (free: Inter Tight, Schibsted Grotesk; paid: Neue Montreal)",
-    "Black/white plus bold one-colour fields",
-    "Visible grids, index numbers, thin rules",
-    "Dense index-like lists, oversized type blocks",
-    "Motion: hover reveals of images in lists"
-   ],
-   "build": "Tabular numbers, hairline rules, columns via flex. Dotted leaders as react-native-svg.",
-   "examples": [],
-   "fit": "works",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Newspaper / Broadsheet",
-   "marks": [
-    "Blackletter masthead plus serif body (free: UnifrakturMaguntia, Old Standard TT, Libre Caslon)",
-    "Newsprint #F4F1EA with black, maybe one red",
-    "Columns, rules, datelines, small halftone photos",
-    "Multi-column dense layout, headline hierarchy",
-    "Motion: none or page-flip"
-   ],
-   "build": "Masthead serif, rules, drop caps via nested Text. Single column.",
-   "examples": [
-    {
-     "title": "NYTimes: US and World News",
-     "url": "https://apps.apple.com/us/app/nytimes-us-and-world-news/id284862083"
-    }
-   ],
-   "fit": "works",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Dark Luxury",
-   "marks": [
-    "Thin high-contrast serif or wide caps (free: Bodoni Moda, Cormorant, Italiana)",
-    "Black #0A0A0A, warm grey, bronze or champagne #C8A96B",
-    "Large product photography in low light",
-    "Huge margins, few words, slow pacing",
-    "Motion: slow fades and video"
-   ],
-   "build": "Full-bleed expo-image, thin serif, gold or cream accent, slow cross-fades.",
-   "examples": [],
-   "fit": "works",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Corporate Memphis",
-   "marks": [
-    "Rounded geometric sans (Poppins and friends)",
-    "Flat pastels: purple #6C63FF, coral #FF6584, teal",
-    "Faceless flat people with huge limbs and tiny heads",
-    "Scenes of collaboration on laptops, floating plants",
-    "Motion: simple loops"
-   ],
-   "build": "Do not use. Commission or use photography.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Hand-drawn Doodle",
-   "marks": [
-    "Handwriting (free: Caveat, Kalam, Excalifont/Virgil)",
-    "Mostly black ink on white with one or two marker colours",
-    "Wobbly lines, arrows, scribbles, underlines",
-    "Loose layouts with annotations on top of UI",
-    "Motion: line boil, draw-on strokes"
-   ],
-   "build": "Skia paths with slight jitter per frame (boil at 8 to 12 fps), Rive for characters.",
-   "examples": [],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Naive Design",
-   "marks": [
-    "Hand-lettered or wobbly type (free: Gaegu, Patrick Hand), drawn by a real hand",
-    "Crayon-like primaries on off-white",
-    "Wobbly drawings, uneven lines, naive figures",
-    "Loose, imperfect composition",
-    "Motion: stop-motion jitter"
-   ],
-   "build": "Pre-drawn assets, Lottie jitter.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Kawaii",
-   "marks": [
-    "Rounded Japanese-style sans (free: M PLUS Rounded 1c, Zen Maru Gothic, Mochiy Pop One)",
-    "Pastel pink #FFB7C5, cream, mint, baby blue",
-    "Chubby characters with dot eyes and blush cheeks",
-    "Rounded badges, speech bubbles, sparkles",
-    "Motion: bounce, squish, blink"
-   ],
-   "build": "Rive state machine character reacting to input. Haptics on wins.",
-   "examples": [
-    {
-     "title": "Duolingo: Learn Languages",
-     "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128"
-    },
-    {
-     "title": "Finch: Self-Care Pet",
-     "url": "https://apps.apple.com/us/app/finch-self-care-pet/id1528595748"
-    }
-   ],
-   "fit": "works",
-   "layer": "game",
-   "star": false
-  },
-  {
-   "name": "Isometric",
-   "marks": [
-    "Clean sans (free: Inter, Manrope)",
-    "Soft flat colours with three shade levels per surface",
-    "30-degree isometric objects, rooms, cities",
-    "Diorama scenes, modular tiles",
-    "Motion: small objects moving in the scene"
-   ],
-   "build": "Pre-rendered or Rive.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Western / Americana",
-   "marks": [
-    "Wood-type slab and Tuscan faces (free: Rye, Sancreek, Ewert, Holtwood One SC)",
-    "Leather brown #6B4226, denim #2E4A6B, rust #A0522D, cream",
-    "Wanted-poster layouts, stars, rope, horseshoes, badges",
-    "Centred poster layouts with ornaments",
-    "Texture: paper, leather, letterpress"
-   ],
-   "build": "Slab and Western display faces for headings, badges as SVG.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Gothic / Occult",
-   "marks": [
-    "Blackletter and spiky metal faces (free: Pirata One, New Rocker, Metal Mania)",
-    "Black, bone #E8E1D3, blood red #8B0000, chrome or pewter",
-    "Skulls, moons, sigils, engravings, candles",
-    "Symmetric altar-like compositions",
-    "Texture: engraving and grain; motion: smoke or flicker"
-   ],
-   "build": "Dark theme, blackletter or display serif titles, line ornaments.",
-   "examples": [
-    {
-     "title": "Co–Star Personalized Astrology",
-     "url": "https://apps.apple.com/us/app/co-star-personalized-astrology/id1264782561"
-    }
-   ],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Japandi / Quiet Minimal",
-   "marks": [
-    "Light sans or mincho serif (free: Zen Kaku Gothic New, Shippori Mincho)",
-    "Warm neutrals: oat #E9E3D9, clay #B9A58E, charcoal #2B2B2B, ink",
-    "Natural materials: linen, wood, stone, ceramics",
-    "Calm asymmetric layouts, much empty space",
-    "Motion: slow fades only"
-   ],
-   "build": "Warm neutrals, one serif or rounded face, fades of 300 to 500 ms, no bounce.",
-   "examples": [
-    {
-     "title": "Day One: Daily Journal & Diary",
-     "url": "https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788"
-    },
-    {
-     "title": "Structured: Daily Planner Todo",
-     "url": "https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946"
-    }
-   ],
-   "fit": "strong",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Organic / Biophilic",
-   "marks": [
-    "Soft serif or humanist sans (free: Fraunces, Young Serif, Figtree)",
-    "Forest #2F4F3A, moss #7C8B4A, sand #E6D8B8, sky",
-    "Blobs, leaf shapes, topographic lines, natural photography",
-    "Flowing curved sections, rounded corners",
-    "Motion: growing, swaying, flowing"
-   ],
-   "build": "Photo textures, organic blob shapes in Skia, earthy palette.",
-   "examples": [],
-   "fit": "works",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Folk / Elemental Folk",
-   "marks": [
-    "Chunky serifs or hand-cut letters (free: Fraunces, Alegreya)",
-    "Bright folk palette: red #D7263D, green #2E8B57, ochre #E3A72F, black",
-    "Floral repeats, birds, hearts, symmetry, linocut texture",
-    "Pattern-heavy surfaces, centred motifs",
-    "Texture: linocut, block print"
-   ],
-   "build": "Pattern images, SVG motifs.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Cut-paper",
-   "marks": [
-    "Bold rounded or hand-cut type (free: Bagel Fat One)",
-    "Paper colours with real shadows between layers",
-    "Torn and cut edges, layered depth, folds",
-    "Scenes built in stacked paper planes",
-    "Motion: stop-motion or parallax layers"
-   ],
-   "build": "Layered images with gyro parallax (expo-sensors), Lottie stop-motion at 12 fps.",
-   "examples": [
-    {
-     "title": "Pok Pok | Montessori Preschool",
-     "url": "https://apps.apple.com/us/app/pok-pok-montessori-preschool/id1550204730"
-    }
-   ],
-   "fit": "works",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Scrapbook / Collage",
-   "marks": [
-    "Typewriter plus handwriting (free: Special Elite, Caveat)",
-    "Paper, kraft and photo colours with tape and stamps",
-    "Taped photos, torn paper, notes, receipts",
-    "Overlapping, rotated elements on a canvas",
-    "Motion: drag, drop, pin"
-   ],
-   "build": "Gesture Handler 3 multi-gesture items, Skia shadows, haptic on drop, rotation snap.",
-   "examples": [
-    {
-     "title": "Partiful: Party Invite Maker",
-     "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
-    }
-   ],
-   "fit": "strong",
-   "layer": "content",
-   "star": false
-  },
-  {
-   "name": "Brutalism",
-   "marks": [
-    "Default system type (Times, Arial, Courier) or free Terminal Grotesque (Velvetyne)",
-    "Browser defaults: white, black, blue links, raw colours",
-    "Exposed HTML structure, no decoration",
-    "Dense, unpolished, text-first layouts",
-    "Motion: none"
-   ],
-   "build": "System mono, black borders, no radius, default colours used deliberately.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Neo-brutalism",
-   "marks": [
-    "Bold grotesk (free: Space Grotesk, Archivo Black, Lexend Mega)",
-    "Flat brights: yellow #FFDC58, pink #FF90E8, mint #A3E635 with black",
-    "Thick black outlines, hard offset shadows (4px 4px 0 #000)",
-    "Chunky blocky cards and buttons",
-    "Motion: buttons press down into their shadow"
-   ],
-   "build": "borderWidth 2 to 3, hard shadow as an offset View, press translates into the shadow with a spring. Bright flat colours.",
-   "examples": [],
-   "fit": "works",
-   "layer": "whole-app",
-   "star": false
-  },
-  {
-   "name": "Anti-design",
-   "marks": [
-    "Clashing faces, default fonts, distorted type",
-    "Deliberately jarring colours",
-    "Broken hierarchy, overlapping elements, odd cursors",
-    "Unconventional navigation",
-    "Motion: unexpected, erratic"
-   ],
-   "build": "Do not use on phone.",
-   "examples": [],
-   "fit": "avoid",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Acid Graphics",
-   "marks": [
-    "Wide or warped display (free: Unbounded, Syne) and gothic accents",
-    "Black with acid green #B6FF00, chrome, UV purple",
-    "Chrome 3D shapes, wireframes, rave flyers, distorted type",
-    "Dense poster layouts, rotated text",
-    "Motion: warp, glitch, strobe"
-   ],
-   "build": "Pre-rendered.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Maximalism",
-   "marks": [
-    "Mixed expressive faces (free: Bricolage Grotesque, Abril Fatface)",
-    "Saturated clashing colours, many at once",
-    "Patterns on patterns, big imagery, layered ornament",
-    "Dense full-bleed composition",
-    "Motion: lots, layered"
-   ],
-   "build": "Layered images and kinetic type in a story player (tap to advance, hold to pause).",
-   "examples": [
-    {
-     "title": "Spotify: Music and Podcasts",
-     "url": "https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580"
-    }
-   ],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Tropical / Y2K Bubble",
-   "marks": [
-    "Inflated bubble letters (free: Rubik Bubbles, Titan One, Chewy)",
-    "Juicy brights: mango #FFB300, coral #FF6B6B, lagoon #00C2C7, hot pink",
-    "Jelly gloss, fruit, palm leaves, sparkles",
-    "Rounded fun layouts, curvy section dividers",
-    "Motion: bouncy, jiggly"
-   ],
-   "build": "Pre-rendered assets, bouncy springs on stickers.",
-   "examples": [],
-   "fit": "careful",
-   "layer": "brand-layer",
-   "star": false
-  },
-  {
-   "name": "Poster Screen",
-   "marks": [
-    "Huge condensed display type set behind a cut-out subject",
-    "Subject overlaps the type (three planes: type, subject, controls)",
-    "Only two sizes: huge and tiny tracked caps",
-    "One signal colour for the action, ink and paper elsewhere"
-   ],
-   "build": "Layer Text with maxFontSizeMultiplier 1 and adjustsFontSizeToFit at the back, expo-image transparent PNG in the middle, a bar CTA on top. Background removal at upload (iOS Vision lift-subject via a native module, or a server).",
-   "examples": [
-    {
-     "title": "Source 1",
-     "url": "https://www.instagram.com/reel/Dd-o8qwRHYh/"
-    }
-   ],
-   "star": true
-  },
-  {
-   "name": "Instrument / Gadget UI",
-   "marks": [
-    "Hardware metaphors: dials, LCD numerals, switches",
-    "Mono or dot-matrix numerals, grey body, one orange signal",
-    "Every control has a detent haptic and a click sound"
-   ],
-   "build": "Gesture Handler 3 rotation and pan with selectionAsync per notch, expo-audio click samples preloaded, Skia LCD segments, tabular mono numerals.",
-   "examples": [
-    {
-     "title": "Nothing X",
-     "url": "https://apps.apple.com/us/app/nothing-x/id1568033706"
-    },
-    {
-     "title": "(Not Boring) Calculator",
-     "url": "https://apps.apple.com/us/app/not-boring-calculator/id1533591596"
-    },
-    {
-     "title": "Source 1",
-     "url": "https://teenage.engineering"
-    }
-   ],
-   "star": false
-  },
-  {
-   "name": "Dot Matrix",
-   "marks": [
-    "Dot-grid display type (Ndot-like)",
-    "Black and white with red accent",
-    "Glyph-light animations"
-   ],
-   "build": "Dot-matrix font for display, Skia dot grid shader for animated glyphs.",
-   "examples": [
-    {
-     "title": "Nothing X",
-     "url": "https://apps.apple.com/us/app/nothing-x/id1568033706"
-    },
-    {
-     "title": "Source 1",
-     "url": "https://www.digitaltrends.com/phones/nothing-os-5-0-wants-you-to-stop-switching-apps-and-start-living-in-your-phone/"
-    }
-   ],
-   "star": false
-  },
-  {
-   "name": "Tactile Toy",
-   "marks": [
-    "One physical 3D object per screen that reacts to touch",
-    "Custom haptics and sound on every interaction",
-    "Game feel ('juice') in utility software"
-   ],
-   "build": "Rive or pre-rendered frames scrubbed by gesture, expo-haptics patterns, expo-audio.",
-   "examples": [
-    {
-     "title": "(Not Boring) Habits",
-     "url": "https://apps.apple.com/us/app/not-boring-habits/id1593891243"
-    },
-    {
-     "title": "(Not Boring) Weather",
-     "url": "https://apps.apple.com/us/app/not-boring-weather/id1531063436"
-    },
-    {
-     "title": "Source 1",
-     "url": "https://notbor.ing/words/the-most-satisfying-checkbox"
-    }
-   ],
-   "star": true
-  },
-  {
-   "name": "Boarding Pass / Ticket",
-   "marks": [
-    "Ticket stub shapes with perforation",
-    "Micro labels, codes and big times",
-    "Live status changes on the object"
-   ],
-   "build": "SVG mask for notches, tabular numerals, Live Activity for the live state.",
-   "examples": [
-    {
-     "title": "Flighty – Live Flight Tracker",
-     "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008"
-    },
-    {
-     "title": "Apple Wallet",
-     "url": "https://apps.apple.com/us/app/apple-wallet/id1160481993"
-    }
-   ],
-   "star": true
-  },
-  {
-   "name": "Paper and Ink",
-   "marks": [
-    "Cream paper background, black ink, one red accent",
-    "Serif headlines, tracked small caps labels",
-    "Rules and boxed captions"
-   ],
-   "build": "Background #F2EDE4-like, ui-serif, hairline rules, red reserved for actions.",
-   "examples": [
-    {
-     "title": "Day One: Daily Journal & Diary",
-     "url": "https://apps.apple.com/us/app/day-one-daily-journal-diary/id1044867788"
-    },
-    {
-     "title": "Source 1",
-     "url": "https://www.instagram.com/reel/DfQczY4FE9Z/"
-    },
-    {
-     "title": "Source 2",
-     "url": "https://www.instagram.com/reel/Dd-o8qwRHYh/"
-    }
-   ],
-   "star": true
-  },
-  {
-   "name": "Material 3 Expressive",
-   "marks": [
-    "Shape-morphing containers and buttons",
-    "Spring motion scheme",
-    "Bold colour roles and large type for the key action"
-   ],
-   "build": "Borrow the responsive motion. Keep the product’s own shapes, colour and type. Expo UI Jetpack Compose components on Android, platform-split styling.",
-   "examples": [
-    {
-     "title": "Source 1",
-     "url": "https://m3.material.io/blog/building-with-m3-expressive"
-    }
-   ],
-   "star": false
-  },
-  {
-   "name": "Ambient Calm Gradient",
-   "marks": [
-    "Slow full-screen colour field",
-    "Single centred action or timer",
-    "Soft sound and breath-paced motion"
-   ],
-   "build": "Skia shader field at low speed, Reanimated breath loop (4 s in, 6 s out), expo-audio.",
-   "examples": [
-    {
-     "title": "Headspace: Sleep & Meditation",
-     "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008"
-    },
-    {
-     "title": "Calm",
-     "url": "https://apps.apple.com/us/app/calm/id571800810"
-    }
-   ],
-   "star": true
-  },
-  {
-   "name": "Chaotic Social",
-   "marks": [
-    "Stickers, emojis, user-made covers",
-    "Mixed fonts per item chosen by users",
-    "Playful motion on RSVP and reactions"
-   ],
-   "build": "User-chosen themes as data, Skia effects on covers, confetti on commit.",
-   "examples": [
-    {
-     "title": "Partiful: Party Invite Maker",
-     "url": "https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304"
-    }
-   ],
-   "star": false
-  },
-  {
-   "name": "Premium Fintech Dark",
-   "marks": [
-    "Black or deep neutral, large numerals",
-    "Cards as physical objects (metal, glass)",
-    "Haptic-rich money movement"
-   ],
-   "build": "Tabular numerals with number-flow, Skia card material with gyro sheen, hold-to-confirm.",
-   "examples": [
-    {
-     "title": "Revolut: send, spend, and save",
-     "url": "https://apps.apple.com/us/app/revolut-send-spend-and-save/id932493382"
-    },
-    {
-     "title": "Robinhood: Trading & Investing",
-     "url": "https://apps.apple.com/us/app/robinhood-trading-investing/id938003185"
-    }
-   ],
-   "star": false
-  }
- ]
+ "total": {
+  "apps": 33,
+  "styles": 81
+ }
 }

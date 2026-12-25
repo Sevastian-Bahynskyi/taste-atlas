@@ -135,7 +135,7 @@ function Listen(): ReactElement {
   const { height } = useWindowDimensions();
   const nav = useNav();
   const find = useFind();
-  const [secs, setSecs] = useState(at === "listen" || at === "match" ? 6 : at === "short" ? 2 : 0);
+  const [secs, setSecs] = useState(at === "listen" || at === "match" ? 4 : at === "short" ? 2 : 0);
   const [on, setOn] = useState(at !== "short" && at !== "match");
   const short = !on && secs < ENOUGH;
   const live = useSharedValue(secs / SECONDS);
@@ -173,7 +173,7 @@ function Listen(): ReactElement {
         <Paper song={bird(find.singing).song} live={live} height={height * 0.44} />
       </ScrollView>
       <View style={{ paddingHorizontal: 24, paddingTop: 14, paddingBottom: Math.max(bottom, 14) + 4, gap: 4 }}>
-        {on ? <><Text style={[s.body, { textAlign: "center", fontVariant: ["tabular-nums"], marginBottom: 10 }]}>{Math.max(0, SECONDS - secs)} seconds left</Text><Button dark label={secs >= ENOUGH ? "That's enough, name it" : "Stop"} onPress={stop} /></>
+        {on ? <><Text style={[s.body, { textAlign: "center", fontVariant: ["tabular-nums"], marginBottom: 10 }]}>{SECONDS - secs === 1 ? "1 second left" : `${Math.max(0, SECONDS - secs)} seconds left`}</Text><Button dark label={secs >= ENOUGH ? "That's enough, name it" : "Stop"} onPress={stop} /></>
           : <><Button label="Listen again" onPress={again} /><Quiet label="Go by looks instead" onPress={() => nav.push("looks")} /></>}
       </View>
     </View>
