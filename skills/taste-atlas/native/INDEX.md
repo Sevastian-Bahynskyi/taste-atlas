@@ -2,11 +2,20 @@
 
 # Native library index
 
-50 React Native demos: 19 loved, 31 good, 0 not judged, 0 rejected. How to run and port them: [README.md](README.md).
+4 flows and 50 React Native demos. Demos: 19 loved, 31 good, 0 not judged, 0 rejected. How to run and port them: [README.md](README.md).
 
 **Find:** `grep -i "<word>" INDEX.md`, or `node scripts/find.mjs --app <element or words>` from the skill. Open one demo file when you build that thing.
 **Line:** mark id · name · what you see and feel · when it fits · packages · file.
 **Marks:** ★ loved · ✓ good · · not judged · ✗ rejected.
+
+## flows
+
+Whole tasks over several screens. How to compose one: [../mobile/flows.md](../mobile/flows.md).
+
+- · f-dawn-list · The first bird on your list · Open at dawn, hold the phone to the window, watch the song draw itself and put your first bird on the wire · when: a first run where one real input gives a real result in under a minute, and a permission stands in between · screens: now → listen → match → list · states: ask, looks, short · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics, expo-font · [flows/f-dawn-list.tsx](flows/f-dawn-list.tsx)
+- · f-night-berth · A bed on the night train · Light a berth in a drawn sleeping car, pay while it is held for you, and watch every other lamp go out · when: booking something scarce with a place in space: a seat, a table, a cabin, a slot · screens: nights → berth → pay → ticket · states: taken, declined, expired · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics, expo-font · [flows/f-night-berth.tsx](flows/f-night-berth.tsx)
+- · f-off-the-wall · Leaving the climbing hall · Your visits hang on the wall as holds. Freeze and they frost over, cancel and they drop off, change your mind and they bolt back on · when: managing anything that renews. The honest version: what stops, on which day, for how much, and how to undo it · screens: plan → swap → freeze → leave → left · states: failed, frozen · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics, expo-font · [flows/f-off-the-wall.tsx](flows/f-off-the-wall.tsx)
+- · f-post-a-card · A postcard, on paper · Pick a two-ink print, turn it over to write, post it with no signal and watch it wait in your bag until it goes · when: composing anything that is sent: a message, a listing, a report. It shows drafts, field errors and a send that fails safely · screens: front → write → send → posted · states: address, bag · react-native-reanimated, react-native-gesture-handler, react-native-svg, expo-haptics, expo-font · [flows/f-post-a-card.tsx](flows/f-post-a-card.tsx)
 
 ## tab-bar
 

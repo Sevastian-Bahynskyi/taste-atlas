@@ -1,2 +1,2 @@
-// iOS and Android: the plain expo-router entry. The web build starts from index.web.ts.
+// expo-router, on every platform. Skia for the web is loaded by src/skia.web.ts, only when a demo draws with it.
 import "expo-router/entry";
