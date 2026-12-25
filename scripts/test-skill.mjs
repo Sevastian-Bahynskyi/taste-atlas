@@ -45,6 +45,12 @@ test("app lookup returns React Native demos with their file", () => {
   assert.doesNotMatch(find("--app", "buttons-controls"), /library\/view\.html/);
 });
 
+test("app lookup returns whole flows, unjudged until someone judges them", () => {
+  const flows = find("--app", "flows").trim().split("\n");
+  assert.ok(flows.length >= 4 && flows.every(line => /^f-.*native\/flows\/f-[a-z-]+\.tsx · mobile\/flows\.md$/.test(line)));
+  assert.match(find("--app", "card refused"), /f-night-berth/);
+});
+
 test("app queries reach mobile pages even without a demo", () => {
   for (const [query, slug] of Object.entries({
     "live activity": "live-activities-widgets", camera: "camera-media", chat: "ai-chat",

@@ -35,7 +35,7 @@ For a new screen or direction, propose in plain text and wait for a choice, unle
 
 ## App
 
-Choose the [primary object](mobile/structure.md) and the [app type](mobile/app-types.md). Keep navigation native. Give one moment to the product. Start from the [native kit](native/kit/README.md) when the app has no theme or primitives. Check [mobile details](mobile/details.md) before shipping.
+Choose the [primary object](mobile/structure.md) and the [app type](mobile/app-types.md). Keep navigation native. Compose a multi-step task as a [flow](mobile/flows.md). Give one moment to the product. Start from the [native kit](native/kit/README.md) when the app has no theme or primitives. Check [mobile details](mobile/details.md) before shipping.
 
 ## Retrieve only what helps
 

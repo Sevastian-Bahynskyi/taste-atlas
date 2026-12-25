@@ -18,6 +18,7 @@ Try a first visit, a return from a notification and a return with no network. If
 - **Stay put** when one tool fills the screen. [Tot](https://apps.apple.com/us/app/tot-pocket/id1498235191) switches between seven notes in place. Put occasional adjustments in a sheet.
 - **Use [tabs](../elements/tab-bar.md)** for places people switch between repeatedly. Preserve each stack and scroll position. [Family](https://benji.org/family-values) moves towards the tab you chose. Leave a single task in its own tab until it ends.
 - **Push a place** when a user could share a link to it or return to it later. Open the same detail from search and from a list. Keep the system back gesture.
+- **Several steps** are a [flow](flows.md): one object, one state, drawn wrong turns.
 - **Put steps in a [sheet](../elements/sheets-modals.md)** when the job ends back where it started. [Family](https://benji.org/family-values) changes the height per step. Close on the first step, back on the next. Keep edits on back. Let long content scroll.
 - **Create in context.** [Things](https://culturedcode.com/things/support/articles/2803582/) lets you drop a new task where it belongs. Offer a tap path to the same insertion point.
 

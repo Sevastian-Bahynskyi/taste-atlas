@@ -29,14 +29,15 @@ Native chrome is the floor, not the design. On top of it:
 | Starting an app: theme, primitives, states | [native/kit/README.md](native/kit/README.md) |
 | What kind of app it is, its screens in order | [mobile/app-types.md](mobile/app-types.md) |
 | A website on a phone | [mobile/mobile-web.md](mobile/mobile-web.md) |
-| First screen, places, steps and AI actions | [mobile/structure.md](mobile/structure.md) |
+| A task over several screens: steps, states, back | [mobile/flows.md](mobile/flows.md) |
+| First screen, places and AI actions | [mobile/structure.md](mobile/structure.md) |
 | Keyboard, type, persistence and recovery | [mobile/details.md](mobile/details.md) |
 | Springs, gestures, continuity, haptic vocabulary | [mobile/motion.md](mobile/motion.md) |
 | Real apps to study, by element | [mobile/apps.md](mobile/apps.md) |
 | Which library for sheets, menus, toasts, lists, numbers | [mobile/libraries.md](mobile/libraries.md) |
 | Tells, greps and craft markers | [mobile/slop.md](mobile/slop.md) |
 | Looking at real app screens (free MCP, App Store API) | [mobile/references.md](mobile/references.md) |
-| Running React Native demos in the lab app | [native/README.md](native/README.md) |
+| React Native flows and demos to run and port | [native/README.md](native/README.md) |
 
 ## Which skill for what
 | Need | Skill |
@@ -53,7 +54,7 @@ Native chrome is the floor, not the design. On top of it:
 **Variants:** keep them behind a development switch, compare on the same content on the target device, keep only the chosen one.
 
 ## Before shipping a flow
-- Run the [34 detail checks](mobile/details.md). Check safe areas, accessible names, 44 pt targets, keyboard avoidance, focus return, interrupted gestures.
+- Run the [flow checklist](mobile/flows.md#before-you-call-it-done) and the [34 detail checks](mobile/details.md). Check safe areas, accessible names, 44 pt targets, keyboard avoidance, focus return, interrupted gestures.
 - No decorative status dots or side bars, including absolute views and coloured borders ([slop](mobile/slop.md)).
 - The [back-gesture list](checks.md#back-gesture-bugs-mobile-arshan-adili), at the largest text size, in both themes, on one Android device too.
 - Simulator: `node scripts/verify-native.mjs shoot` captures light, dark and the largest text and lists targets under 44 pt ([tools](scripts/README.md#app-verification-ios-simulator)). By hand: `xcrun simctl ui <device> appearance dark`, `content_size accessibility-extra-extra-extra-large` (reset with `large`), `xcrun simctl io <device> screenshot shot.png`.

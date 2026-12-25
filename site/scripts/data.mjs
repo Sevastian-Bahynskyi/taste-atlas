@@ -113,14 +113,16 @@ writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, element
 console.log("atlas.json:", JSON.stringify(stats));
 if (!existsSync(join(root, "src/shaders/_common.glsl"))) throw new Error("missing _common.glsl");
 
-const demos = JSON.parse(read("native/index.json")).entries
-  .filter(d => ["loved", "good"].includes(d.status))
+// ---- the Mobile tab: the flows, the screens that were judged worth keeping, and the picked apps. The rest stays in the skill.
+const nativeIndex = JSON.parse(read("native/index.json"));
+const poster = (path) => { if (!existsSync(join(root, "public", path))) throw new Error("Missing poster: " + path); };
+const flowOrder = ["f-night-berth", "f-post-a-card", "f-dawn-list", "f-off-the-wall"], place = (id) => (flowOrder.indexOf(id) + 1 || 99);
+const flows = nativeIndex.flows.filter((f) => f.status !== "bad").sort((a, b) => place(a.id) - place(b.id))
+  .map(({ id, name, job, feel, file, status, screens, states }) => ({ id, name, job, feel, file, isNew: status === "none", screens, states }));
+for (const f of flows) for (const s of [...f.screens, ...f.states]) poster(`flows/${f.id}-${s.id}.webp`);
+const demos = nativeIndex.entries.filter((d) => ["loved", "good"].includes(d.status))
   .map(({ id, name, element, feel, file, status }) => ({ id, name, element, feel, file, star: status === "loved" }));
-for (const demo of demos) {
-  if (!existsSync(join(root, "public/previews", demo.id + ".webp"))) throw new Error("Missing demo preview: " + demo.id);
-}
-const apps = allRefs.filter(r => r.kind === "app" && (!r.status || ["loved", "good"].includes(r.status)))
-  .map(r => ({ name: r.title, url: r.url, description: r.why_good.replace(/[^.]*\bthe owner\b[^.]*\./gi, "").trim(), build: r.technique, elements: r.elements, star: !!r.owner_mark }));
-const mobileStyles = allStyles.filter(s => s.rn_build && (!s.mobile_only || ["loved", "good"].includes(s.status)))
-  .map(s => ({ name: s.name, marks: s.marks, build: s.rn_build, examples: s.apps, fit: s.on_mobile, layer: s.layer, star: s.status === "loved" }));
-writeFileSync(join(root, "src/data/mobile.json"), JSON.stringify({ demos, apps, styles: mobileStyles }, null, 1) + "\n");
+for (const d of demos) poster(`previews/${d.id}.webp`);
+const appRefs = allRefs.filter((r) => r.kind === "app" && (!r.status || ["loved", "good"].includes(r.status)));
+const apps = appRefs.filter((r) => r.owner_mark).map((r) => ({ name: r.title, url: r.url }));
+writeFileSync(join(root, "src/data/mobile.json"), JSON.stringify({ flows, demos, apps, total: { apps: appRefs.length, styles: allStyles.filter((s) => s.rn_build).length } }, null, 1) + "\n");
