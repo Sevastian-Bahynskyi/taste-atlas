@@ -54,7 +54,7 @@ export function skinFonts(name) {
 }
 
 const fullLoaded = new Map(); // style name -> Promise (full families, used when the page wears it)
-export const fullFamilies = new Set(); // families loaded in full; poster subsets must not shadow them
+export const fullFamilies = new Set(); // families loaded in full
 
 function addLink(href) {
   return new Promise((res) => {
@@ -126,13 +126,13 @@ function settle() {
 
 /* Display lines sized for Anybody at wdth 60-100 can overflow in a wide face (Michroma, Rubik Mono).
    Shrink only what overflows, and give it back when the skin comes off. */
-const FIT_SEL = "#app h1, #app h2, #app [class*='-h-line'], #app .open-l, #app .kick"; // *= so the right-hand '-h-line--r' lines count too
+const FIT_SEL = "#app h1, #app h2, #app [class*='-h-line'], #app .open-l, #app .kick, #app .elements-card h3"; // *= so the right-hand '-h-line--r' lines count too
 function fitGuard() {
   for (const el of document.querySelectorAll("[data-skin-fit]")) { el.style.fontSize = el.dataset.skinFit; delete el.dataset.skinFit; }
   if (!current) return;
   const hits = [];
   for (const el of document.querySelectorAll(FIT_SEL)) {
-    if (el.closest(".styles-card")) continue;
+    if (el.closest(".sp")) continue;
     const cw = el.clientWidth, sw = el.scrollWidth;
     if (cw > 40 && sw > cw * 1.015) hits.push([el, cw / sw, parseFloat(getComputedStyle(el).fontSize)]);
   }
@@ -315,6 +315,8 @@ addEventListener("keydown", (e) => {
 }, { capture: true });
 
 function boot() {
+  // a face that arrives late is wider or narrower than its stand-in: measure again
+  let late = 0; document.fonts?.addEventListener("loadingdone", () => { if (!current) return; clearTimeout(late); late = setTimeout(fitGuard, 120); });
   document.body.prepend(motif);
   document.body.append(pill.el, toast.el);
   let saved = null;

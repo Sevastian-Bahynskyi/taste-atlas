@@ -1,425 +1,166 @@
-// Styles: the 71 named styles as generated posters on an endless wall you drag (S01, src/lib/wall.js), family chips
-// that swap the wall's posters (S04), the focused style's sheet with copyable prompt words (S05), "Wear it" that
-// re-skins the whole page (S02, src/lib/skin.js), and posters that ignite with their own shader when the wall rests (S03).
+// Styles: one shop, twelve styles (styles-pages.js), told by its own clock. Everything on the stage follows one number,
+// the time t in hours: the hour hand points at a style, and as the minute hand goes round once it wipes the next style
+// in behind it. Turn a hand, pick a name, or leave it and it ticks by itself until you touch it.
+// Under it: one sheet with the words to say, and all named styles to open in that sheet or to wear on the whole page.
 import { copyText } from "../lib/copy.js";
-import { gsap, ScrollTrigger, lenis, reduced, opening } from "../lib/motion.js";
-import { createWall } from "../lib/wall.js";
-import { SHORT } from "../lib/page.js";
-import { tile, textCanvas } from "../lib/stage.js";
+import { gsap, reduced } from "../lib/motion.js";
 import { familyName, families } from "../lib/chrome.js";
-import { SKINS, HOME, skinFonts, fullFamilies, preloadSkin, wearStyle, takeOff, worn } from "../lib/skin.js";
-import { mountFitting } from "./styles-fit.js";
+import { SKINS, HOME, preloadSkin, skinFonts, wearStyle, takeOff, worn } from "../lib/skin.js";
+import { PAGES } from "./styles-pages.js";
 import "./styles.css";
-import "./styles-fit.css";
+import "./styles-pages.css";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const pad2 = (n) => String(n).padStart(2, "0");
-const cardWidth = (W) => Math.round(Math.min(300, Math.max(236, W * 0.185)));
-const cardHeight = (W) => Math.round(cardWidth(W) * 4.1 / 3);
-const PAD = 22;
-const EMBEDDED = new Set(["Anybody", "Geist Mono"]); // already self-hosted; a Google subset would shadow the variable face
-const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("");
-
-// S03: styles that have a recipe of their own in the atlas
-const RECIPE = {
-  "Risograph": "risograph", "Halftone Print": "halftone", "Dither / 1-bit": "ordered-dither", "Glitch Art": "glitch",
-  "Vaporwave": "vhs-tape", "Cyberpunk": "chromatic-edge", "Pixel Art": "pixel-mosaic", "Liquid Glass": "liquid-glass-lens",
-  "Gradient Mesh / Aura": "aura", "Organic / Biophilic": "topographic", "Psychedelic": "ink-in-water",
-  "Grainy Gradients": "aura", "Retro-futurism": "star-warp", "Y2K": "iridescent-film",
-};
-
-// The poster's figure: one CSS motif primitive per style, so each poster reads as its style at a glance.
-const FIG = {
-  "Swiss Style": "grid", "Bauhaus": "shapes", "Constructivism": "wedge", "Art Deco": "burst", "Art Nouveau": "arch",
-  "Memphis": "confetti", "Psychedelic": "rings", "Mid-century Modern": "orbs", "Swiss Punk": "punk", "Grunge Typography": "grunge", "70s Retro": "arcs",
-  "Y2K": "gloss", "Frutiger Aero": "aero", "Vaporwave": "horizon", "Skeuomorphism": "knob", "Flat Design": "flat", "Material Design": "material",
-  "Lo-fi Web 1.0": "web1", "Pixel Art": "pixel", "Dither / 1-bit": "dither", "ASCII / Terminal": "term", "Glitch Art": "glitch", "Cyberpunk": "neon", "Retro-futurism": "orbit",
-  "Neumorphism": "emboss", "Glassmorphism": "glass", "Liquid Glass": "lens", "Claymorphism": "clay", "Chrome / Liquid Metal": "chrome", "3D Clay / Toy": "clay",
-  "Grainy Gradients": "aura", "Gradient Mesh / Aura": "aura",
-  "Bento Grid": "bento", "Dark SaaS": "beam", "Blueprint / Technical": "blueprint", "Industrial Minimal": "hazard", "Tech-noir": "scan", "Soft UI Pastel": "emboss",
-  "Neo-grotesk Minimal": "hair", "Kinetic Typography": "echo", "Future Medieval": "frame", "Micrographics": "micro", "Blotch": "blot", "Type Collage": "collage",
-  "Data-art": "bars", "Corporate Memphis": "blob", "Hand-drawn Doodle": "doodle", "Naive Design": "naive", "Kawaii": "kawaii", "Isometric": "iso",
-  "Western / Americana": "badge", "Gothic / Occult": "sigil",
-  "Risograph": "riso", "Halftone Print": "halftone", "Photocopy / Xerox": "xerox", "Sticker / Badge": "badge",
-  "Editorial Serif": "masthead", "Grid-heavy Swiss Revival": "grid", "Newspaper / Broadsheet": "columns", "Dark Luxury": "lux",
-  "Japandi / Quiet Minimal": "enso", "Organic / Biophilic": "leaf", "Folk / Elemental Folk": "folk", "Cut-paper": "torn", "Scrapbook / Collage": "tape",
-  "Brutalism": "raw", "Neo-brutalism": "neo", "Anti-design": "anti", "Acid Graphics": "acid", "Maximalism": "max", "Tropical / Y2K Bubble": "bubble",
-};
-const PICKS = new Set(["Swiss Style", "Bauhaus", "Art Deco", "Memphis", "Psychedelic", "Y2K", "Vaporwave", "Pixel Art", "ASCII / Terminal", "Liquid Glass", "Grainy Gradients", "Blueprint / Technical",
-  "Kinetic Typography", "Future Medieval", "Risograph", "Halftone Print", "Editorial Serif", "Dark Luxury", "Hand-drawn Doodle", "Kawaii", "Cut-paper", "Japandi / Quiet Minimal", "Neo-brutalism", "Acid Graphics"]);
-// child nodes each figure needs (most motifs are gradients on the figure and its pseudo-elements)
-const FIG_KIDS = { shapes: 3, confetti: 5, orbs: 3, collage: 4, bubble: 4, aero: 3, anti: 4, max: 4, tape: 3, glass: 2, clay: 3, bars: 9, material: 3, bento: 5, kawaii: 3, folk: 3, torn: 2, naive: 3, neo: 2, wedge: 2 };
-const DOODLE = `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 132c8-30 30-52 58-56s52 14 54 40-22 46-50 44-42-24-30-44 40-18 46 2"/><path d="M150 46l8-16M164 60l16-6M136 38l-2-18"/><path d="M30 64c10-6 20 4 12 12s-18-2-12-12z"/></svg>`;
-
-const SPRITE = ["..X.....X..", "...X...X...", "..XXXXXXX..", ".XX.XXX.XX.", "XXXXXXXXXXX", "X.XXXXXXX.X", "X.X.....X.X", "...XX.XX..."];
-const SPRITE_SHADOW = SPRITE.flatMap((row, y) => [...row].map((c, x) => (c === "X" ? `${x * 14}px ${y * 14}px 0 var(--pp)` : null))).filter(Boolean).join(",");
-const hexes = (s) => (String(s).match(/#[0-9a-f]{6}\b/gi) || []);
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const short = (name) => name.split(" / ")[0];
+const mod = (v, n) => ((v % n) + n) % n;
+const N = PAGES.length, REST = 3.4, TURN = 1.15; // seconds a style stays, and seconds the hand takes to bring the next
+const SLOP = { low: "Low slop risk: agents rarely pick it by themselves.", med: "Some slop risk: agents reach for it often, so be exact.", high: "High slop risk: agents fall into it by themselves. Its page says how to do it well." };
 
 export default {
   id: "styles",
   mount(sec, atlas) {
-    const { stats } = atlas;
-    const N = atlas.styles.length;
-    const fams = families(atlas);
-    const styles = atlas.styles.map((s, idx) => {
-      const sk = SKINS[s.name] || SKINS[HOME];
-      const t = sk.tokens, f = skinFonts(s.name) || skinFonts(HOME);
-      const accent = hexes(t["--title-shadow"])[0] || t["--pop"];
-      return { ...s, idx, sk, t, f, accent, fig: FIG[s.name] || "grid" };
-    });
-    const byName = new Map(styles.map((s) => [s.name, s]));
-
+    const styles = atlas.styles, byName = new Map(styles.map((s, i) => [s.name, i]));
     sec.innerHTML = `
-      <header class="open styles-head wrapx">
-        <h2 class="open-h" aria-label="${stats.styles} named styles.">
-          <span class="open-l" aria-hidden="true"><span>${stats.styles} <em>named</em></span></span>
-          <span class="open-l open-r" aria-hidden="true"><span><span class="styles-h-word">styles.</span></span></span>
-        </h2>
-        <div class="open-foot"><p class="open-lede">“Historic and colourful” gets you the average. Swiss Style gets you Swiss Style. Wear one: this whole page changes clothes.</p><p class="styles-h-set" aria-hidden="true">set in Anybody</p></div>
+      <header class="st-top wrapx">
+        <h2 class="st-h">One shop, twelve styles.</h2>
+        <p class="open-lede">The words and the prices stay the same. “Historic and colourful” would get you the average; one of these names gets you this.</p>
       </header>
-      <div class="styles-chips wrapx" role="toolbar" aria-label="Filter by family">
-        <button type="button" class="styles-chip is-on" aria-pressed="true" data-fam="" data-cursor="Pick">${SHORT ? `Picks <small>${PICKS.size}</small>` : `All <small>${N}</small>`}</button>
-        ${fams.map((f) => `<button type="button" class="styles-chip" aria-pressed="false" data-fam="${f.family}" data-cursor="Pick">${esc(f.name)} <small>${f.count}</small></button>`).join("")}
-      </div>
-      <div class="styles-wall" data-land>
-        <div class="styles-hud" aria-hidden="true">
-          <p class="styles-hud-n"><b class="styles-hud-i">01</b> / <span class="styles-hud-of">${N}</span></p>
-          <p class="styles-hud-name"></p>
-          <p class="hint styles-hud-keys"><span><b>Drag</b> the wall</span><span class="hint-fine"><b>Click</b> the middle one to wear it</span><span class="hint-touch"><b>Tap</b> the middle one to wear it</span></p>
+      <div class="st-room">
+        <div class="st-stage" aria-hidden="true"></div>
+        <div class="st-bar wrapx">
+          <div class="st-names" role="toolbar" aria-label="Twelve styles">${PAGES.map((p, i) => `<button type="button" tabindex="${i ? -1 : 0}" aria-pressed="${!i}"><small>${i || 12}</small>${esc(short(p.name))}</button>`).join("")}<i class="st-at" aria-hidden="true"></i></div>
+          <button type="button" class="st-play" aria-label="Pause the clock"><i></i></button>
         </div>
       </div>
-      <div class="styles-fit wrapx"></div>
-      <div class="styles-panel wrapx" aria-live="polite">
-        <div class="styles-p-id">
-          <p class="styles-p-n"><b class="styles-p-i">01</b><span class="styles-p-of">/ ${N}</span></p>
-          <h3 class="styles-p-name"></h3>
-          <p class="styles-p-fam"></p>
-          <p class="styles-p-note"></p>
-          <div class="styles-tape" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p class="styles-p-hex"></p>
-        </div>
-        <div class="styles-p-say">
-          <p class="styles-p-k">Say it:</p>
-          <p class="styles-p-words"></p>
-          <button type="button" class="styles-copy" data-cursor="Copy" data-rb-keys><span class="styles-copy-t">Copy</span></button>
-          <dl class="styles-p-fit">
-            <div><dt>Fits:</dt><dd class="styles-p-fits"></dd></div>
-            <div><dt>Avoid:</dt><dd class="styles-p-avoid"></dd></div>
-          </dl>
-        </div>
-        <div class="styles-p-marks">
-          <p class="styles-p-k">Marks</p>
-          <ol class="styles-p-ml"></ol>
-          <p class="styles-p-k styles-p-k--live">See it live</p>
-          <ul class="styles-p-ex"></ul>
-        </div>
-      </div>
-      <p class="styles-foot wrapx">High slop risk means agents fall into this style by themselves. Its page says how to do it well.</p>`;
+      <div class="st-low wrapx">
+        <article class="st-sheet" data-land aria-live="polite">
+          <header class="st-card"><h3></h3><p></p></header>
+          <div class="st-say"><p class="st-words"></p><button type="button" class="btn go st-copy">Copy the words</button><button type="button" class="btn st-wear"></button></div>
+          <dl class="st-facts"></dl>
+          <p class="st-live"></p>
+        </article>
+        <details class="st-all" open>
+          <summary>All ${styles.length} styles</summary>
+          <p class="st-all-h">All ${styles.length}. Pick one to read its words, or wear it: this whole page changes clothes.</p>
+          ${families(atlas).map((f) => `<div class="st-fam"><h4>${esc(f.name)}</h4><p>${styles.map((s, i) => s.family === f.family ? `<button type="button" data-i="${i}">${esc(short(s.name))}</button>` : "").join("")}</p></div>`).join("")}
+        </details>
+      </div>`;
+    const $ = (s) => sec.querySelector(s), all = (s) => [...sec.querySelectorAll(s)];
+    const stage = $(".st-stage"), names = all(".st-names button"), strip = $(".st-names"), at = $(".st-at"), play = $(".st-play");
 
-    const $ = (s) => sec.querySelector(s);
-    const ribbonEl = $(".styles-wall");
-    const hud = { i: $(".styles-hud-i"), of: $(".styles-hud-of"), name: $(".styles-hud-name") };
+    /* ---------- the clock */
+    const pages = PAGES.map(() => null), stops = PAGES.map(() => null), asked = new Set();
+    const time = { t: 0 };
+    let shown = -1, tween = null, rest = 0, running = !reduced, inView = false;
 
-    // ---------------------------------------------------------------- posters
-    const cards = [], titles = [];
-    const splitName = (name) => {
-      if (name.includes(" / ")) { const [a, b] = name.split(" / "); return [a + " /", b]; }
-      const w = name.split(" ");
-      if (name.length <= 11 || w.length === 1) return [name];
-      let best = 1, bestD = 1e9;
-      for (let k = 1; k < w.length; k++) { const d = Math.abs(w.slice(0, k).join(" ").length - w.slice(k).join(" ").length); if (d < bestD) { bestD = d; best = k; } }
-      return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
-    };
-    function poster(s) {
-      const { t, f } = s;
-      const card = document.createElement("article");
-      card.className = `styles-card styles-L-${s.family} styles-is-${s.fig}`;
-      card.dataset.style = s.name;
-      card.style.cssText = [
-        `--pk:${t["--k"]}`, `--pk2:${t["--k2"]}`, `--pb:${t["--b"]}`, `--pb2:${t["--b2"]}`, `--pp:${t["--pop"]}`, `--pon:${t["--on-pop"]}`, `--pa:${s.accent}`,
-        `--pf:${t["--display"]}`, `--pm:${t["--mono"]}`, `--pw:${f.displayWeight}`, `--pt:${t["--display-transform"]}`,
-        `--psh:${t["--title-shadow"]}`, `--ptex:${t["--motif"]}`, `--pr:${t["--radius"]}`,
-      ].join(";");
-      const kids = FIG_KIDS[s.fig] || 0;
-      const lines = splitName(s.name);
-      card.innerHTML = `
-        <div class="styles-bg" aria-hidden="true"></div>
-        <div class="styles-shader" aria-hidden="true"></div>
-        <div class="styles-fig" aria-hidden="true">${s.fig === "doodle" ? DOODLE : ""}${s.fig === "term" ? `<pre>&gt; taste --style ascii\n&gt; loading ${N} styles\n[##########] ok\n&gt; _</pre>` : ""}${s.fig === "echo" ? `<b>${"TYPE ".repeat(3)}</b><b>${"TYPE ".repeat(3)}</b><b>${"TYPE ".repeat(3)}</b>` : ""}${s.fig === "collage" ? "<i>T</i><i>Y</i><i>P</i><i>E</i>" : s.fig === "pixel" ? `<i style="box-shadow:${SPRITE_SHADOW}"></i>` : "<i></i>".repeat(kids)}</div>
-        <header class="styles-meta"><span>${pad2(s.idx + 1)}/${N}</span><span>${esc(familyName(s.family))}</span></header>
-        <h3 class="styles-name rb-split">${lines.map((l) => `<span class="styles-name-l">${esc(l)}</span>`).join("")}</h3>
-        <p class="styles-say">${esc(s.words)}</p>
-        <footer class="styles-pfoot">
-          <span class="styles-sw" aria-label="Palette ${esc(t["--k"])}, ${esc(t["--b"])}, ${esc(t["--pop"])}"><i></i><i></i><i></i></span>
-          <span class="styles-slop" data-risk="${s.slop}">slop ${s.slop}</span>
-          <button type="button" class="styles-wear" data-wall-nodrag data-cursor="Wear" title="Tokens, type and corners. Nothing else changes."><span>Wear it</span></button>
-        </footer>`;
-      cards[s.idx] = card;
-      titles[s.idx] = card.querySelector(".styles-name");
-      return card;
-    }
-    styles.forEach(poster);
-
-    // ---------------------------------------------------------------- lazy fonts per batch, then fit the titles
-    const asked = new Set();
-    const fitted = new Map();
-    // titles are measured on a canvas: no layout reads, so it is safe while the ribbon moves
-    const ctx = document.createElement("canvas").getContext("2d");
-    const caseOf = (s, txt) => { const t = s.t["--display-transform"]; return t === "uppercase" ? txt.toUpperCase() : t === "lowercase" ? txt.toLowerCase() : txt; };
-    function fit(list) {
-      const avail = cardWidth(innerWidth) - PAD * 2;
-      for (const s of list) {
-        ctx.font = `${s.name === HOME ? 860 : s.f.displayWeight} 100px ${s.t["--display"]}`;
-        let w = 1;
-        const ls = titles[s.idx].querySelectorAll(".styles-name-l");
-        for (const l of ls) w = Math.max(w, ctx.measureText(caseOf(s, l.textContent)).width);
-        if (s.name === HOME) w *= 0.62; // Anybody at wdth 62 on the poster; the canvas only knows wdth 100
-        const px = Math.min(ls.length > 1 ? 74 : 112, Math.floor((avail / w) * 100 * 0.97));
-        if (fitted.get(s.idx) !== px) { copiesOf(s).forEach((c) => { c.querySelector(".styles-name").style.fontSize = px + "px"; }); fitted.set(s.idx, px); }
-      }
-    }
-    function loadBatch(list) {
-      const fresh = list.filter((s) => !asked.has(s.idx));
-      if (!fresh.length) return;
-      fresh.forEach((s) => asked.add(s.idx));
-      const fam = new Map();
-      for (const s of fresh) {
-        const f = s.f;
-        for (const [name, w, spec] of [[f.display, f.displayWeight, f.displaySpec], [f.body, f.bodyWeight, f.bodySpec]]) {
-          if (!spec || EMBEDDED.has(name) || fullFamilies.has(name)) continue;
-          const key = name + "|" + w;
-          if (!fam.has(key)) fam.set(key, { name, w, q: spec.includes("@") ? `${name.replace(/ /g, "+")}:wght@${w}` : name.replace(/ /g, "+") });
-        }
-      }
-      fit(fresh);
-      if (!fam.size) return;
-      const l = document.createElement("link");
-      l.rel = "stylesheet";
-      l.href = `https://fonts.googleapis.com/css2?${[...fam.values()].map((x) => "family=" + x.q).join("&")}&text=${encodeURIComponent(ASCII)}&display=swap`;
-      l.onload = () => Promise.allSettled([...fam.values()].map((x) => document.fonts.load(`${x.w} 40px "${x.name}"`, "Aa"))).then(() => fit(fresh));
+    function fonts(i) {
+      i = mod(i, N); if (asked.has(i)) return; asked.add(i);
+      const l = document.createElement("link"); l.rel = "stylesheet";
+      l.href = `https://fonts.googleapis.com/css2?${PAGES[i].fonts.split("|").map((f) => "family=" + f).join("&")}&display=swap`;
       document.head.append(l);
     }
-    // a poster can be on the wall several times (the wall repeats to stay endless)
-    const copiesOf = (s) => [...sec.querySelectorAll(`.styles-card[data-style="${CSS.escape(s.name)}"]`)];
-    const onScreen = () => (ribbon ? ribbon.visible().map((k) => list[k]).filter(Boolean) : list.slice(0, 12));
-    const near = (i, r = 5) => { const out = []; for (let k = -r; k <= r; k++) out.push(list[(i + k + list.length * 3) % list.length]); return [...new Set(out)]; };
+    function page(i) {
+      if (pages[i]) return pages[i];
+      const el = document.createElement("div"); el.className = `sp sp-${PAGES[i].key}`; el.innerHTML = PAGES[i].html();
+      el.querySelectorAll("button").forEach((b) => { b.tabIndex = -1; }); el.querySelectorAll("[data-clock]").forEach((c) => { c.dataset.cursor = "Turn"; });
+      return pages[i] = el;
+    }
+    /** The middle of a page's clock, in stage pixels. */
+    function centre(el) { const a = el.querySelector("[data-clock]").getBoundingClientRect(), b = stage.getBoundingClientRect(); return [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; }
 
-    // ---------------------------------------------------------------- ribbon, filters, panel
-    let lazyT = 0;
-    let held = false; // while the page reflows into a new skin the wall slides under us: keep what is being shown
-    // Touch devices start with a wall of picks; a family chip still brings all of that family.
-    const picks = SHORT ? styles.filter((s) => PICKS.has(s.name)) : styles;
-    let list = picks.slice(), ribbon = null, active = "", focusedIdx = 0, inView = false;
-    const panel = {
-      i: $(".styles-p-i"), of: $(".styles-p-of"), name: $(".styles-p-name"), fam: $(".styles-p-fam"), note: $(".styles-p-note"),
-      tape: [...sec.querySelectorAll(".styles-tape i")], hex: $(".styles-p-hex"), words: $(".styles-p-words"), fits: $(".styles-p-fits"),
-      avoid: $(".styles-p-avoid"), marks: $(".styles-p-ml"), ex: $(".styles-p-ex"), copy: $(".styles-copy"), copyT: $(".styles-copy-t"),
+    /** Draw the time: the page of this hour, and over it the next one, as far as the minute hand has come. */
+    function draw() {
+      const hour = Math.floor(time.t + 1e-4), k = Math.max(0, time.t - hour), a = mod(hour, N), b = mod(hour + 1, N);
+      const want = k > 1e-3 ? [page(a), page(b)] : [page(a)];
+      for (let i = 0; i < N; i++) { const on = want.includes(pages[i]); if (!on && pages[i]?.isConnected) { stops[i]?.(); stops[i] = null; pages[i].remove(); } }
+      want.forEach((el, z) => { if (stage.children[z] !== el) stage.insertBefore(el, stage.children[z] ?? null); const i = pages.indexOf(el); if (PAGES[i].live && !stops[i]) stops[i] = PAGES[i].live(el); });
+      stage.style.setProperty("--h", (time.t * 30).toFixed(2)); stage.style.setProperty("--m", (time.t * 360).toFixed(2));
+      want[0].style.maskImage = want[0].style.webkitMaskImage = "none";
+      if (want[1]) {
+        // the wipe turns around the clock on show, and hands over to the next page's clock on the way
+        const [x0, y0] = centre(want[0]), [x1, y1] = centre(want[1]), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, deg = k * 360;
+        want[1].style.maskImage = want[1].style.webkitMaskImage = `conic-gradient(at ${x.toFixed(1)}px ${y.toFixed(1)}px, #000 ${deg.toFixed(2)}deg, transparent ${(deg + 0.2).toFixed(2)}deg)`;
+      }
+      const na = names[a], nb = names[b]; at.style.transform = `translateX(${na.offsetLeft + (nb.offsetLeft - na.offsetLeft) * k}px) scaleX(${na.offsetWidth + (nb.offsetWidth - na.offsetWidth) * k})`;
+      const near = mod(Math.round(time.t), N);
+      if (near !== shown) {
+        shown = near; [near - 1, near, near + 1, near + 2].forEach(fonts);
+        names.forEach((n, i) => { n.setAttribute("aria-pressed", String(i === near)); n.tabIndex = i === near ? 0 : -1; });
+        const n = names[near]; strip.scrollTo({ left: n.offsetLeft - (strip.clientWidth - n.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+        sheet(byName.get(PAGES[near].name));
+      }
+    }
+    function turnTo(t, seconds = TURN, ease = "power2.inOut") {
+      tween?.kill(); rest = 0;
+      tween = gsap.to(time, { t, duration: reduced ? 0 : seconds, ease, onUpdate: draw, onComplete: draw });
+    }
+    /** To a style, the short way round. */
+    function go(i) { const d = mod(i - Math.round(time.t) + N / 2, N) - N / 2; if (d) turnTo(Math.round(time.t) + d, TURN + Math.abs(d) * 0.12); }
+    function run(on) { running = on; rest = 0; play.classList.toggle("is-paused", !on); play.setAttribute("aria-label", on ? "Pause the clock" : "Let the clock run"); }
+    gsap.ticker.add((_, dt) => { if (!running || !inView || tween?.isActive() || document.hidden) return; rest += dt / 1000; if (rest > REST) turnTo(Math.round(time.t) + 1); });
+    play.addEventListener("click", () => { run(!running); if (running) turnTo(Math.round(time.t) + 1); });
+
+    names.forEach((n, i) => n.addEventListener("click", () => { run(false); go(i); }));
+    strip.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); run(false); const i = mod(shown + d, N); go(i); names[i].focus({ preventScroll: true });
+    });
+
+    /* ---------- a hand on the clock: the nearer hand is the one you turn. Anywhere else, a sideways drag. */
+    let drag = null;
+    const angle = (e, [x, y]) => { const r = stage.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - x, -(e.clientY - r.top - y)) * 180 / Math.PI; };
+    const gap = (a, b) => Math.abs(mod(a - b + 180, 360) - 180);
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button || !e.isPrimary) return;
+      const clock = e.target.closest?.("[data-clock]");
+      if (!clock && e.pointerType === "mouse") return;
+      const c = clock && centre(clock.closest(".sp")), a = c && angle(e, c);
+      const perHour = c && gap(a, time.t * 360) < gap(a, time.t * 30) ? 360 : 30;
+      drag = { id: e.pointerId, c, a, perHour, x: e.clientX, y: e.clientY, moved: false }; tween?.kill();
+      if (clock) stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (drag?.id !== e.pointerId) return;
+      if (!drag.moved) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return; drag.moved = true; drag.x = e.clientX; run(false); stage.setPointerCapture(e.pointerId); }
+      if (drag.c) { const a = angle(e, drag.c); time.t += (mod(a - drag.a + 180, 360) - 180) / drag.perHour; drag.a = a; }
+      else { time.t -= (e.clientX - drag.x) / stage.clientWidth * 1.3; drag.x = e.clientX; }
+      draw();
+    });
+    const drop = (e) => {
+      if (drag?.id !== e.pointerId) return;
+      const { moved, c } = drag; drag = null;
+      if (moved || e.type === "pointercancel") turnTo(Math.round(time.t), 0.5, "power3.out");
+      else if (c || e.target.closest?.(".sp-go")) { run(false); turnTo(Math.round(time.t) + 1); }
     };
-    const hWord = $(".styles-h-word"), hSet = $(".styles-h-set");
+    stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
+    stage.addEventListener("click", (e) => { if (e.target.closest(".sp-go") && !tween?.isActive()) { run(false); turnTo(Math.round(time.t) + 1); } });
 
-    // what the fitting room needs to dress a page: the poster's variables and its figure
-    const dressed = new Map();
-    const dress = (s) => { if (!dressed.has(s)) { const c = cards[s.idx]; dressed.set(s, { name: s.name, fig: s.fig, vars: c.style.cssText, kids: c.querySelector(".styles-fig").innerHTML }); } return dressed.get(s); };
-    const fitting = mountFitting($(".styles-fit"), { onWear: (n, btn) => toggleWear(byName.get(n), btn) });
-    function showPanel(s, k) {
-      fitting.show(dress(s));
-      panel.i.textContent = pad2(k + 1);
-      panel.of.textContent = `/ ${pad2(list.length)}`;
-      panel.name.textContent = s.name;
-      panel.fam.innerHTML = `${esc(familyName(s.family))} <span class="styles-p-risk" data-risk="${s.slop}">slop risk ${s.slop}</span>`;
-      panel.note.textContent = s.sk.note || "";
-      [s.t["--k"], s.t["--b"], s.t["--pop"]].forEach((c, n) => { panel.tape[n].style.background = c; });
-      panel.hex.textContent = `${s.t["--k"]} · ${s.t["--b"]} · ${s.t["--pop"]}`.toUpperCase();
-      panel.fits.textContent = s.fits.join(", ");
-      panel.avoid.textContent = s.avoid;
-      panel.marks.innerHTML = s.marks.map((m) => `<li>${esc(m)}</li>`).join("");
-      panel.ex.innerHTML = (s.examples || []).slice(0, 3).map((e) => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener" data-cursor="Open"><span>${esc(e.title)}</span><small>${esc(e.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</small><i aria-hidden="true">↗</i></a></li>`).join("");
+    /* ---------- the sheet */
+    let open = -1;
+    const card = $(".st-card"), wear = $(".st-wear"), copy = $(".st-copy"), picks = all(".st-fam button");
+    function sheet(i) {
+      if (i === open || i == null) return; open = i;
+      const s = styles[i], k = (SKINS[s.name] || SKINS[HOME]).tokens, f = skinFonts(s.name);
+      if (inView || running === false) preloadSkin(s.name);
+      card.style.cssText = `background: ${k["--motif"] && k["--motif"] !== "none" ? k["--motif"] + ", " : ""}${k["--k"]}; color: ${k["--b"]}; --pp: ${k["--pop"]}; --pf: ${k["--display"]}; --pw: ${f?.displayWeight ?? 800}; text-transform: ${k["--display-transform"] || "none"};`;
+      card.firstElementChild.textContent = short(s.name); card.lastElementChild.textContent = familyName(s.family);
+      $(".st-words").textContent = s.words;
+      $(".st-facts").innerHTML = `<div><dt>You see</dt><dd>${esc(s.marks.join(". "))}.</dd></div><div><dt>Fits</dt><dd>${esc(s.fits.join(", "))}</dd></div><div><dt>Avoid</dt><dd>${esc(s.avoid)}</dd></div><div><dt>Slop</dt><dd>${SLOP[s.slop] ?? esc(s.slop)}</dd></div>`;
+      $(".st-live").innerHTML = (s.examples || []).slice(0, 3).map((e) => `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)} ↗</a>`).join("");
+      picks.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+      copy.textContent = "Copy the words"; dress();
     }
-    let wordsTw = null;
-    function typeWords(s) {
-      wordsTw?.kill();
-      if (reduced) { panel.words.textContent = s.words; return; }
-      wordsTw = gsap.to(panel.words, { duration: Math.min(0.9, 0.25 + s.words.length / 220), scrambleText: { text: s.words, chars: "lowerCase", speed: 1.2, revealDelay: 0.1 }, ease: "none" });
-    }
-    function setHeadWord(s) {
-      hWord.style.fontFamily = `${s.t["--display"]}`;
-      hWord.style.fontWeight = s.f.displayWeight;
-      hWord.style.fontVariationSettings = s.name === HOME ? "" : "normal";
-      hWord.style.textTransform = s.t["--display-transform"] === "none" ? "none" : s.t["--display-transform"];
-      hSet.textContent = `Set in ${s.f.display}, from ${s.name}`;
-      // keep the word on one line whatever the face is
-      hWord.style.fontSize = "";
-      const line = hWord.closest(".open-l");
-      requestAnimationFrame(() => { const r = line.clientWidth / Math.max(1, hWord.scrollWidth); if (r < 1) hWord.style.fontSize = (r * 0.98).toFixed(3) + "em"; });
-    }
+    function dress() { const w = worn(), name = styles[open]?.name; wear.textContent = name === (w ?? HOME) ? (w ? "Take it off" : "You are home") : "Wear it"; wear.disabled = !w && name === HOME; }
+    picks.forEach((b) => b.addEventListener("click", () => { run(false); sheet(+b.dataset.i); const p = PAGES.findIndex((x) => x.name === styles[open].name); if (p >= 0) go(p); if (innerWidth < 900) $(".st-sheet").scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); }));
+    copy.addEventListener("click", async () => { if (await copyText(styles[open].words)) copy.textContent = "Copied"; });
+    wear.addEventListener("click", () => { const name = styles[open].name; name === worn() || name === HOME ? takeOff({ to: wear }) : wearStyle(name, { from: wear }); });
+    addEventListener("atlas:skin", dress);
+    // search and the index send { kind: "style", index }
+    addEventListener("atlas:focus", ({ detail: d }) => { if (d?.kind !== "style" || d.index == null) return; run(false); const p = PAGES.findIndex((x) => x.name === styles[d.index]?.name); if (p >= 0) go(p); sheet(d.index); });
 
-    function build() {
-      ribbon = createWall(ribbonEl, {
-        items: list, label: `${list.length} styles`,
-        size: () => ({ w: cardWidth(innerWidth), h: cardHeight(innerWidth), gap: 26 }),
-        render: (s, k, copy) => {
-          if (!copy) return cards[s.idx];
-          const c = cards[s.idx].cloneNode(true);
-          c.classList.remove("is-lit", "is-worn");
-          return c;
-        },
-        onFocus(k) {
-          const s = list[k];
-          if (!s || held) return;
-          focusedIdx = s.idx;
-          douse();
-          panel.i.textContent = pad2(k + 1);
-          panel.name.textContent = s.name;
-          hud.i.textContent = pad2(k + 1); hud.name.textContent = s.name;
-          // the rest waits until the wall slows down: fonts, fitting and the sheet
-          clearTimeout(lazyT);
-          lazyT = setTimeout(() => { showPanel(s, k); loadBatch(onScreen()); }, 160);
-        },
-        onSettle(k, cardEl) {
-          const s = list[k];
-          if (!s || held) return;
-          clearTimeout(lazyT); showPanel(s, k); loadBatch(onScreen());
-          typeWords(s);
-          setHeadWord(s);
-          preloadSoon(s);
-          ignite(s, cardEl);
-        },
-        onSelect(k, cardEl) { const s = list[k]; if (s) toggleWear(s, cardEl.querySelector(".styles-wear")); },
-      });
-      hud.of.textContent = list.length;
-    }
-
-    // S04: chips swap the wall's posters
-    const chips = [...sec.querySelectorAll(".styles-chip")];
-    function filter(fam, { focusIdx = null } = {}) {
-      const next = fam ? styles.filter((s) => s.family === fam) : picks.slice();
-      active = fam;
-      chips.forEach((c) => { const on = c.dataset.fam === fam; c.classList.toggle("is-on", on); c.setAttribute("aria-pressed", String(on)); });
-      douse();
-      list = next;
-      ribbon.setItems(next);
-      hud.of.textContent = next.length;
-      const k = focusIdx == null ? 0 : Math.max(0, next.findIndex((s) => s.idx === focusIdx));
-      ribbon.focus(k, false);
-      loadBatch(onScreen());
-      syncWear();
-    }
-    chips.forEach((c) => c.addEventListener("click", () => { if (c.dataset.fam !== active) filter(c.dataset.fam); }));
-
-    // search and the index menu send { kind: "style", index } with an index into atlas.styles
-    addEventListener("atlas:focus", (e) => {
-      const d = e.detail || {};
-      if (d.kind !== "style" || d.index == null) return;
-      const s = styles[d.index];
-      if (!s) return;
-      let k = list.findIndex((x) => x.idx === s.idx);
-      if (k < 0) { filter(picks.includes(s) ? "" : s.family, { focusIdx: s.idx }); k = list.indexOf(s); }
-      ribbon.focus(k);
-    });
-
-    // ---------------------------------------------------------------- S05 copy
-    let copyT = 0;
-    panel.copy.addEventListener("click", async () => {
-      const s = styles[focusedIdx];
-      if (!await copyText(s.words)) return;
-      clearTimeout(copyT);
-      panel.copy.classList.add("is-done");
-      if (reduced) panel.copyT.textContent = "Copied";
-      else gsap.to(panel.copyT, { duration: 0.35, scrambleText: { text: "Copied", chars: "upperCase", speed: 1 } });
-      copyT = setTimeout(() => {
-        panel.copy.classList.remove("is-done");
-        if (reduced) panel.copyT.textContent = "Copy";
-        else gsap.to(panel.copyT, { duration: 0.3, scrambleText: { text: "Copy", chars: "lowerCase", speed: 1 } });
-      }, 1000);
-    });
-
-    // ---------------------------------------------------------------- S02 wear it
-    let preT = 0;
-    function preloadSoon(s) { clearTimeout(preT); preT = setTimeout(() => preloadSkin(s.name), 500); }
-    function syncWear() {
-      const w = worn();
-      sec.classList.toggle("is-wearing", !!w);
-      for (const s of styles) {
-        const on = s.name === w || (!w && s.name === HOME);
-        const label = on ? (w ? "Take it off" : "Home") : w && s.name === HOME ? "Take it off" : "Wear it";
-        for (const c of [cards[s.idx], ...copiesOf(s)]) {
-          const b = c.querySelector(".styles-wear span");
-          if (b.textContent !== label) b.textContent = label;
-          c.classList.toggle("is-worn", on);
-        }
-      }
-    }
-    sec.addEventListener("click", (e) => {
-      const b = e.target.closest(".styles-wear");
-      if (!b) return;
-      e.stopPropagation();
-      const s = byName.get(b.closest("[data-style]")?.dataset.style);
-      if (s) toggleWear(s, b);
-    });
-    function toggleWear(s, btn) {
-      const w = worn();
-      douse();
-      if (s.name === HOME || s.name === w) { if (w) takeOff({ to: btn }); return; }
-      wearStyle(s.name, { from: btn });
-    }
-    addEventListener("atlas:skin", () => {
-      // the page reflows in the new type: hold the wall on the poster it shows until ScrollTrigger has caught up
-      const keep = list.findIndex((s) => s.idx === focusedIdx);
-      held = true;
-      ribbon.lockScroll(true);
-      let t = 0;
-      const done = () => { clearTimeout(t); ScrollTrigger.removeEventListener("refresh", done); requestAnimationFrame(() => { ribbon.lockScroll(false); held = false; if (keep >= 0) ribbon.focus(keep, false); }); };
-      ScrollTrigger.addEventListener("refresh", done);
-      t = setTimeout(done, 3000);
-      syncWear();
-      requestAnimationFrame(() => fit(list.filter((s) => asked.has(s.idx))));
-      // the poster under the reader lights up again once the page has changed clothes
-      setTimeout(() => { if (settledStyle && styles[focusedIdx] === settledStyle) ignite(settledStyle); }, 1100);
-    });
-
-    // ---------------------------------------------------------------- S03 ignite
-    let lit = null, settledStyle = null;
-    let litCard = null;
-    function ignite(s, cardEl = litCard) {
-      settledStyle = s; litCard = cardEl;
-      const recipe = RECIPE[s.name];
-      if (SHORT || !recipe || !inView || !cardEl || lit?.card === cardEl || document.documentElement.classList.contains("skin-vt")) return;
-      douse();
-      const card = cardEl, host = card.querySelector(".styles-shader");
-      const opts = { speed: 0.8 };
-      if (recipe === "glitch") opts.texture = textCanvas(s.name.split(" ")[0].toUpperCase(), { w: 1024, h: 1024, font: `900 260px ${s.t["--display"]}` });
-      if (recipe === "aura") {
-        const pal = [...hexes(s.marks.join(" ")), s.t["--pop"], s.t["--b"], s.t["--k"]];
-        const c = [pal[0], pal[1], pal[2] ?? pal[0], s.name === "Grainy Gradients" ? pal[2] : pal[3] ?? pal[1], pal[1]].map(rgb);
-        opts.uniforms = { C0: c[3], C1: c[1], C2: c[2], C3: c[0], C4: c[4], SHAPE: s.name === "Grainy Gradients" ? 0 : 1 };
-      }
-      const t = tile(host, recipe, opts);
-      card.classList.add("is-lit");
-      lit = { s, t, card };
-    }
-    function douse() {
-      if (!lit) return;
-      const { t, card } = lit;
-      lit = null;
-      card.classList.remove("is-lit");
-      setTimeout(() => t.dispose(), 160);
-    }
-
-    // ---------------------------------------------------------------- mount
-    build();
-    new IntersectionObserver(([en]) => {
-      inView = en.isIntersecting;
-      if (inView) { loadBatch(onScreen()); if (settledStyle && styles[focusedIdx] === settledStyle) ignite(settledStyle); }
-      else douse();
-    }, { rootMargin: "-8% 0px" }).observe(ribbonEl);
-    // the first posters' fonts as the section approaches
-    new IntersectionObserver(([en], io) => { if (en.isIntersecting) { loadBatch(near(0, 6)); io.disconnect(); } }, { rootMargin: "120% 0px" }).observe(sec);
-    document.fonts?.ready.then(() => fit(list.filter((s) => asked.has(s.idx))));
-    let rt = 0;
-    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => fit(list.filter((s) => asked.has(s.idx))), 150); });
-    syncWear();
-
-    opening(sec.querySelector(".open"));
+    if (innerWidth < 900) $(".st-all").open = false;
+    draw(); if (reduced) run(false);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; rest = 0; }, { threshold: 0.55 }).observe(stage);
+    new ResizeObserver(draw).observe(stage);
   },
 };

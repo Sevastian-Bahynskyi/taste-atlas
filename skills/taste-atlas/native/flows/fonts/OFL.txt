@@ -1,11 +1,12 @@
 Fonts in this folder, all under the SIL Open Font License 1.1 (full text below).
 
 Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type)
+Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)
 Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
 Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names "Bowlby" "Bowlby One" and "Bowlby One SC"
 
 Bowlby One is the unmodified Google Fonts file (its name is reserved, so do not subset it under that name).
-Jost is the 700 weight of the variable font; Jost and Patrick Hand are subset to Latin.
+Jost is the 700 weight of the variable font, Besley the 500 and 800 weights; Jost, Besley and Patrick Hand are subset to Latin.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

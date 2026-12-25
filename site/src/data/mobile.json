@@ -2,9 +2,9 @@
  "flows": [
   {
    "id": "f-night-berth",
-   "name": "A bed on the night train",
+   "name": "From your pillow",
    "job": "Browse, choose, pay, keep the ticket",
-   "feel": "Light a berth in a drawn sleeping car, pay while it is held for you, and watch every other lamp go out",
+   "feel": "Lie down and look out: swipe the night's weather past your window, move your eye from bunk to bunk, and drag the paid ticket from Copenhagen's lamps to pink Alps",
    "file": "flows/f-night-berth.tsx",
    "isNew": true,
    "screens": [
@@ -14,21 +14,29 @@
     },
     {
      "id": "berth",
-     "name": "Light a berth"
+     "name": "Pick a bed"
     },
     {
      "id": "pay",
-     "name": "Pay while it is held"
+     "name": "Pay while the blind sinks"
     },
     {
      "id": "ticket",
-     "name": "One lamp left on"
+     "name": "The whole night, to drag"
+    },
+    {
+     "id": "morning",
+     "name": "07:15, the Alps"
     }
    ],
    "states": [
     {
+     "id": "full",
+     "name": "No bed that night"
+    },
+    {
      "id": "taken",
-     "name": "Someone was faster"
+     "name": "Somebody was faster"
     },
     {
      "id": "declined",
@@ -44,7 +52,7 @@
    "id": "f-post-a-card",
    "name": "A postcard, on paper",
    "job": "Make something and send it",
-   "feel": "Pick a two-ink print, turn it over to write, post it with no signal and watch it wait in your bag until it goes",
+   "feel": "Pick a two-ink print, turn it over to write, push it through the slot, and if there is no signal watch it wait in your bag until it goes",
    "file": "flows/f-post-a-card.tsx",
    "isNew": true,
    "screens": [
@@ -58,7 +66,7 @@
     },
     {
      "id": "send",
-     "name": "Drop it in the box"
+     "name": "Through the slot"
     },
     {
      "id": "posted",
@@ -73,6 +81,10 @@
     {
      "id": "bag",
      "name": "No signal, kept in the bag"
+    },
+    {
+     "id": "box",
+     "name": "In the box, you can still stop it"
     }
    ]
   },

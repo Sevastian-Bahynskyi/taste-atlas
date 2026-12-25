@@ -4,10 +4,10 @@ A flow is one job from the first tap to the proof that it worked. Design it as o
 
 | Job | Read | What to learn from it |
 |---|---|---|
-| Browse, choose, pay, keep | [f-night-berth.tsx](../native/flows/f-night-berth.tsx) | One picture (the sleeping car) picks, confirms and becomes the ticket. A hold with a clock. A refused card that keeps everything. |
+| Browse, choose, pay, keep | [f-night-berth.tsx](../native/flows/f-night-berth.tsx) | One train window, seen from bed, picks, holds, pays and becomes the ticket. A hold with a clock. A refused card that keeps everything. |
 | First run to first result | [f-dawn-list.tsx](../native/flows/f-dawn-list.tsx) | No tour and no sign-up. The microphone is asked for at the tap that needs it, and "no" has its own way through. |
 | Change, pause, cancel | [f-off-the-wall.tsx](../native/flows/f-off-the-wall.tsx) | Every way out states the day, the amount and the undo. Cancelling is as easy to find as staying. |
-| Make and send | [f-post-a-card.tsx](../native/flows/f-post-a-card.tsx) | A draft that saves itself. An error on the field it belongs to. A send with no signal that waits safely. |
+| Make and send | [f-post-a-card.tsx](../native/flows/f-post-a-card.tsx) | A draft that saves itself. An error on the field it belongs to. A send with no signal that waits safely. A sent card you can still take back (`box`). |
 
 ## 1. Write it before you draw it
 

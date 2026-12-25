@@ -1,12 +1,12 @@
 // One job, start to finish. The skill's own method, used once on an invented client (nine cabins on a mountain lake), with the
 // thing each step leaves behind shown at full size: the average answer, the facts, the ideas and why two were refused, the
 // score, the hard part alone, the quiet rest, the marked-up screenshots, and then the page itself, which opens to fill the
-// screen and runs from dawn to night under the scroll. It ends under stars, which is where the next section begins.
+// screen and runs from dawn to night under the scroll. It ends under stars and simply scrolls away.
 //
 // The page being made (.job-page) is always laid out at the size of the screen and only scaled, so every word on it is real
 // text and growing it costs one transform. The lake is the skill's own drawing (recipes/svg/day-lake.js), untouched.
 import "./works.css";
-import { onFrame, view, reduced, opening, lenis } from "../lib/motion.js";
+import { onFrame, view, reduced, lenis } from "../lib/motion.js";
 import { recipe, recipeUrl, recipeFonts } from "../lib/recipes.js";
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -14,36 +14,35 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const FILES = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skills/taste-atlas/";
 
+// name, what happens, the page of the skill it comes from as [title, path], and the hour the lake shows meanwhile
 const STEPS = [
   { name: "The ask", say: "“A site for nine cabins on a mountain lake.” This is what usually comes back. It could belong to any lodge.", hour: 13 },
-  { name: "Ten facts", say: "First it collects what only this place has: hours, temperatures, one boat. Four of them turn out to be the site.", file: "sites.md", hour: 13 },
-  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", file: "sites/concept.md", hour: 13 },
-  { name: "The score", say: "The page is planned as time, before any layout: where it is loud, where it rests, what colour the ground is.", file: "sites/storyboard.md", hour: 13 },
-  { name: "The hard part, alone", say: "What people will remember is built first, on an empty page. Here it is a lake that knows the hour.", file: "techniques/recipes/svg/day-lake.js", hour: 13 },
-  { name: "The rest, quieter", say: "Then the words, the times and one button. Nothing else on the page moves.", file: "sites/page-types.md", hour: 5.35 },
-  { name: "Look, mark, fix", say: "It takes its own screenshots and marks them up. Three faults at noon, three fixes.", file: "checks.md", hour: 12.6 },
+  { name: "Ten facts", say: "First it collects what only this place has: hours, temperatures, one boat. Four of them turn out to be the site.", read: ["Building a whole site", "sites.md"], hour: 13 },
+  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", read: ["Finding the idea", "sites/concept.md"], hour: 13 },
+  { name: "The score", say: "The page is planned as time, before any layout: where it is loud, where it rests, what colour the ground is.", read: ["Planning a page as time", "sites/storyboard.md"], hour: 13 },
+  { name: "The hard part first", say: "What people will remember is built alone, on an empty page: a lake that knows the hour. Then the words and one button, and nothing else moves.", read: ["The code of the lake", "techniques/recipes/svg/day-lake.js"], hour: 13 },
+  { name: "Look, mark, fix", say: "It takes its own screenshots and marks them up. Three faults at noon, three fixes.", read: ["What it checks", "checks.md"], hour: 12.6 },
 ];
-const FACTS = [["9", "cabins, no two facing the same way"], ["08:10", "the boat arrives", 1], ["17:40", "the boat leaves", 1], ["82°", "in the sauna"], ["6°", "in the lake, in May"], ["23:00", "lamps out, all of them", 1], ["1", "rowing boat, shared"], ["October", "the road closes"], ["0", "bars of signal past the jetty"], ["05:20", "mist, most mornings", 1]];
+const FACTS = [["9", "cabins, each facing its own way"], ["08:10", "the boat arrives", 1], ["17:40", "the boat leaves", 1], ["82°", "in the sauna"], ["6°", "in the lake, in May"], ["23:00", "lamps out, all of them", 1], ["1", "rowing boat, shared"], ["October", "the road closes"], ["0", "bars of signal past the jetty"], ["05:20", "mist, most mornings", 1]];
 const IDEAS = [["A catalogue of cabins with prices.", "Any lodge could run it."], ["A guest book in many hands.", "There are no real guests to quote yet, and inventing them would be a lie."], ["One day at the lake. The scroll is the clock.", ""]];
 // the score: hour, beat, words, length in screens, sky at that hour (from the drawing's own table)
 const SCORE = [["05:20", "Opening", "The lake is still asleep.", 1.2, "#e8a99b", "#ffd39a"], ["08:10", "Arrival", "The first boat.", 1, "#a5cfe4", "#eaf0dd"], ["12:00", "Rest", "", 0.5, "#8cc4e6", "#d8ecee"], ["15:00", "Plain facts", "Sauna, boat, prices.", 1, "#a3cbdc", "#efe9d0"], ["17:40", "The turn", "The boat leaves. You don’t.", 0.8, "#bcd0cf", "#ffe2ac"], ["20:20", "Peak", "Nine lamps come on.", 1.6, "#d0708a", "#ff9d5c"], ["23:00", "Ending", "Lights out.", 0.8, "#14224a", "#2a3b68"]];
 const DAY = [[0, "05:20", "The lake is still asleep."], [8, "08:10", "The first boat ties up."], [11.5, "12:00", "Lunch is what the lake gave."], [14.5, "15:00", "Sauna at 82°. Water at 6°."], [17.3, "17:40", "The last boat leaves. You don’t."], [19.6, "20:20", "Nine lamps, nine cabins."], [22.4, "23:00", "Lights out."]];
 const FAULTS = [["White on a pale sky. Nobody can read this at noon.", "Ink follows the hour."], ["The button sits on the cabin.", "Moved under the thumb."], ["Boat times at 11 px.", "Set at 20 px."]];
 
-const STEP = 0.55, GROW = 0.55, HOLD = 0.15, RUN = 1.7; // in screens of scroll
+const STEP = 0.45, GROW = 0.5, HOLD = 0.1, RUN = 1.6; // in screens of scroll
 
 export default {
   id: "works",
   mount(el) {
     el.style.setProperty("--len", (STEP * STEPS.length + GROW + HOLD + RUN + 1).toFixed(2));
     el.innerHTML = `
-      <header class="open wrapx">
-        <h2 class="open-h"><span class="open-l"><span>One job,</span></span><span class="open-l open-r"><span>start to <em>finish.</em></span></span></h2>
-        <div class="open-foot"><p class="open-lede">The whole method, used once on a client we made up. Every step leaves something you can look at.</p></div>
-      </header>
       <div class="job-track"><div class="job-stage">
-        <ol class="job-steps">${STEPS.map((s, i) => `<li><button type="button" data-i="${i}"><span class="job-name">${s.name}</span></button><div class="job-more"><div><p>${s.say}</p>${s.file ? `<a href="${FILES + s.file}" target="_blank" rel="noopener">${s.file}</a>` : ""}</div></div></li>`).join("")}</ol>
-        <p class="job-count" aria-hidden="true"></p>
+        <div class="job-side">
+        <h2 class="job-h">One job, start to finish</h2>
+        <p class="job-lede">The whole method, used once on a client we made up.</p>
+        <ol class="job-steps">${STEPS.map((s, i) => `<li><button type="button" data-i="${i}"><span class="job-name">${s.name}</span></button><div class="job-more"><div><p>${s.say}</p>${s.read ? `<a href="${FILES + s.read[1]}" target="_blank" rel="noopener">${s.read[0]}</a>` : ""}</div></div></li>`).join("")}</ol>
+        <p class="job-count" aria-hidden="true"></p></div>
         <div class="job-frame"></div>
         <div class="job-page" data-step="0">
           <div class="jl jl-avg is-on" data-l="0"><p class="avg-nav"><b>Vesletarn</b><span>Home&ensp; About&ensp; Contact</span></p><h3>Welcome to Your Perfect Getaway</h3><p>Experience the ultimate escape in nature with our luxury cabins.</p><span class="avg-btn">Book Now</span>
@@ -61,7 +60,6 @@ export default {
         </div>
       </div></div>`;
     const $ = (q) => el.querySelector(q);
-    opening(el.querySelector(".open"));
     const track = $(".job-track"), stage = $(".job-stage"), frame = $(".job-frame"), page = $(".job-page"), night = $(".job-night"), stepsEl = $(".job-steps"), count = $(".job-count");
     const items = [...stepsEl.children], layers = [...el.querySelectorAll(".jl")], hourEl = $(".ui-hour"), lineEl = $(".ui-line"), ask = $(".ui-ask");
     ask.addEventListener("click", () => { ask.textContent = ask.textContent === "Ask for a cabin" ? "Asked. Reply by the next boat." : "Ask for a cabin"; });
@@ -99,19 +97,21 @@ export default {
         layers.forEach((l) => l.classList.toggle("is-on", +l.dataset.l <= at));
         count.textContent = at < last ? `${at + 1} of ${last}` : "";
       }
-      const inner = clamp(x / STEP - 6), marks = at < 6 ? 0 : at > 6 ? 4 : 1 + Math.min(3, Math.floor(inner * 4)); // the marks land first, then each fix in turn
+      page.dataset.words = at > 4 || (at === 4 && x / STEP - 4 > 0.5) ? 1 : 0; // the lake is alone first, then the words come
+      const inner = clamp(x / STEP - 5), marks = at < 5 ? 0 : at > 5 ? 4 : 1 + Math.min(3, Math.floor(inner * 4)); // the marks land first, then each fix in turn
       if (marks !== sub || force) { sub = marks; page.dataset.fixed = Math.max(0, marks - 1); }
       const sc = lerp(box.s, 1, grown);
       page.style.transform = `translate3d(${lerp(box.x, 0, grown).toFixed(2)}px,${lerp(box.y, 0, grown).toFixed(2)}px,0) scale(${sc.toFixed(5)})`;
       page.style.borderRadius = `${((1 - grown) * 14 / sc).toFixed(1)}px`;
       const run = clamp((x - STEP * last - GROW - HOLD) / RUN);
       // which hour it is: each step has its own; alone on the page the lake runs a day; at the end the scroll is the clock
-      const h = at === last ? (grown < 1 && run === 0 ? lerp(12.6, 5.35, grown) : lerp(5.35, 23.6, run)) : at === 4 ? lerp(6, 21.4, clamp(x / STEP - 4)) : STEPS[at].hour;
+      const h = at === last ? (grown < 1 && run === 0 ? lerp(12.6, 5, grown) : lerp(5, 23.4, run)) : at === 4 ? lerp(6, 21.4, clamp((x / STEP - 4) * 2)) + (x / STEP > 4.5 ? 8 * clamp((x / STEP - 4.5) * 2) : 0) : STEPS[at].hour;
       if (h !== hour) { hour = h; lake?.seek(h / 24); }
       const covered = at < 4; if (covered !== asleep || force) { asleep = covered; if (covered) lake?.pause(); else lake?.seek(h / 24); }
-      const b = DAY.findLastIndex((d) => h >= d[0]);
-      if (b !== beat || force) { beat = b; hourEl.textContent = DAY[b][1]; lineEl.textContent = DAY[b][2]; page.dataset.sky = h > 7.6 && h < 18.6 ? "day" : "low"; }
-      night.style.opacity = clamp((run - 0.9) / 0.1).toFixed(3); // the button and the words go with the lake
+      const b = DAY.findLastIndex((d) => h % 24 >= d[0]);
+      if (b !== beat || force) { beat = b; hourEl.textContent = DAY[b][1]; lineEl.textContent = DAY[b][2]; }
+      const pale = h % 24 > 5.9 && h % 24 < 19.3 ? "day" : "low"; if (page.dataset.sky !== pale) page.dataset.sky = pale; // the ink follows the sky that is drawn
+      night.style.opacity = clamp((run - 0.8) / 0.2).toFixed(3);
     }
     onFrame(() => { if (on) paint(); });
     stepsEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) lenis.scrollTo(top + (+b.dataset.i * STEP + STEP * 0.4) * view.h, { duration: reduced ? 0 : 0.7, immediate: reduced }); });

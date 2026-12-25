@@ -15,14 +15,14 @@ html.skin-loading, html.skin-loading * { cursor: progress !important; }
 html.skin-on .skin-motif { opacity: 1; }
 
 /* ---------- the type a skin brings: neutral axes, its case and its title treatment */
-html.skin-on body *:not(.styles-card, .styles-card *) { font-variation-settings: normal !important; }
-html.skin-on :is(#app h1, #app h2, #app h3, #app .kick):not(.styles-card *) { text-transform: var(--display-transform, none); text-shadow: var(--title-shadow, none); }
+html.skin-on body *:not(.sp, .sp *) { font-variation-settings: normal !important; }
+html.skin-on :is(#app h1, #app h2, #app h3, #app .kick):not(.sp *, .st-card *, .label) { text-transform: var(--display-transform, none); text-shadow: var(--title-shadow, none); }
 html.skin-on body { font-family: var(--mono); }
 
 /* ---------- corners and rules: the skin's radius and border weight on the shared chrome.
    Controls (buttons, chips, the nav pill) take --radius-ctl when a skin has one (Y2K, 70s Retro: pills);
    cards, panels and demo frames read --radius, which such a skin keeps at a surface size. */
-html.skin-on :is(.btn, .chrome-btn, .chrome-pill, .chrome-home, .skin-pill, .skin-pill-off, .styles-chip, .thinks-chip) { border-radius: var(--radius-ctl, var(--radius)) !important; }
+html.skin-on :is(.btn, .chrome-btn, .chrome-pill, .chrome-home, .skin-pill, .skin-pill-off, .thinks-chip) { border-radius: var(--radius-ctl, var(--radius)) !important; }
 html.skin-on :is(.elements-card) { border-radius: min(var(--radius), 22px) !important; border-width: var(--border-w, 1px); }
 html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !important; }
 
@@ -48,8 +48,12 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 }
 .skin-pill-off span + span { display: none; }
 @media (max-width: 760px) {
-  html.skin-on .chrome-logo { font-size: 18px; line-height: 1.25; }
-  .skin-pill-t, .skin-pill-off kbd { display: none; } .skin-pill-off { min-height: 44px; }
+  html.skin-on .eph-wheel button { font-size: min(11.5vw, 52px); } /* most faces are wider than the home face */
+  /* the pill is as wide as the phone: the name stays in the site's narrow face */
+  html.skin-on body .chrome-nav .chrome-logo { font: 800 24px/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
+  /* a thumb's width in the corner, so it covers no button */
+  .skin-pill { right: 10px; translate: none; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 2px; }
+  .skin-pill-t, .skin-pill-sw, .skin-pill-off kbd { display: none; } .skin-pill-off { min-height: 44px; min-width: 44px; padding: 0 8px; justify-content: center; } .skin-pill-off span:first-child { display: none; } .skin-pill-off span + span { display: inline; }
 }
 .skin-pill-off:active { transform: scale(.97); }
 .skin-pill-off kbd { font: 500 12px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
@@ -97,6 +101,9 @@ html.skin-is-skeuomorphism .btn.go {
 html.skin-is-skeuomorphism .btn:active { box-shadow: inset 0 2px 4px rgb(0 0 0 / .3), 0 1px 0 rgb(255 255 255 / .7); }
 html.skin-is-skeuomorphism .btn:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
 
-/* a wider face needs the whole line: ledes that sit beside a display line drop below it */
-html.skin-on :is(.styles-lede) { position: static; margin-top: var(--s5); }
-html.skin-on .styles-tape { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 25%, transparent); }
+html.skin-on #app :is(h1, h2) { line-height: 1.04; } /* tall faces: two lines must not print on each other */
+
+/* ---------- buttons made of what the style is made of */
+html.skin-is-neo-brutalism .btn { border: 3px solid var(--b); box-shadow: 5px 5px 0 var(--b); } html.skin-is-neo-brutalism .btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--b); }
+html.skin-is-neumorphism .btn { border-color: transparent; box-shadow: -5px -5px 12px rgb(255 255 255 / .8), 6px 6px 14px rgb(0 0 0 / .18); } html.skin-is-neumorphism .btn:active { box-shadow: inset -3px -3px 8px rgb(255 255 255 / .8), inset 4px 4px 9px rgb(0 0 0 / .18); }
+html:is(.skin-is-glassmorphism, .skin-is-liquid-glass) .btn:not(.go) { background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }

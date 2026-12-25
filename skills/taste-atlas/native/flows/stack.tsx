@@ -36,10 +36,14 @@ type Props = {
   /** Screens that rise from the bottom and are dragged down by their grabber. */
   sheets?: string[];
   background: string;
+  /** Screens change in place: one fades out, the next fades in. For a flow whose picture stays behind them all. */
+  fade?: boolean;
+  /** The name of the screen in front, each time it changes. */
+  onScreen?: (name: string) => void;
 };
 const ease = { duration: 380, easing: Easing.bezier(0.22, 0.8, 0.2, 1) };
 
-export function FlowStack({ screens, trail, sheets = [], background }: Props): ReactElement {
+export function FlowStack({ screens, trail, sheets = [], background, fade = false, onScreen }: Props): ReactElement {
   const host = useContext(FlowHost);
   const [names, setNames] = useState(trail);
   const [floor, setFloor] = useState(0); // screens under it are finished with and gone
@@ -81,6 +85,7 @@ export function FlowStack({ screens, trail, sheets = [], background }: Props): R
   const nav = useRef<Nav>({ push: (name) => forward(name, land), back, home, finish: (name) => forward(name, setFloor), lock: (on) => { locked.current = on; } }).current;
 
   useEffect(() => { host.onDepth?.(top - floor); }, [top, floor]);
+  useEffect(() => { onScreen?.(live.current.names[top] ?? ""); }, [top]);
   useEffect(() => {
     if (host.back) host.back.current = back;
     const hardware = BackHandler.addEventListener("hardwareBackPress", () => locked.current || back());
@@ -99,7 +104,7 @@ export function FlowStack({ screens, trail, sheets = [], background }: Props): R
           const Screen = screens[name];
           return i < floor || !Screen ? null : (
             <Card key={`${i}-${name}`} index={i} top={top} pos={pos} sheet={sheets.includes(name)} under={sheets.includes(names[i + 1] ?? "")}
-              first={i === floor} background={background} locked={locked} onBack={back}>
+              first={i === floor} background={background} fade={fade} locked={locked} onBack={back}>
               <Screen />
             </Card>
           );
@@ -110,10 +115,10 @@ export function FlowStack({ screens, trail, sheets = [], background }: Props): R
 }
 
 type CardProps = {
-  index: number; top: number; pos: SharedValue<number>; sheet: boolean; under: boolean; first: boolean; background: string;
+  index: number; top: number; pos: SharedValue<number>; sheet: boolean; under: boolean; first: boolean; background: string; fade: boolean;
   locked: { current: boolean }; onBack: () => boolean; children: ReactElement;
 };
-function Card({ index, top, pos, sheet, under, first, background, locked, onBack, children }: CardProps): ReactElement {
+function Card({ index, top, pos, sheet, under, first, background, fade, locked, onBack, children }: CardProps): ReactElement {
   const { width, height } = useWindowDimensions();
   const reduced = useReducedMotion();
   const box = useRef<ComponentRef<typeof View>>(null);
@@ -130,6 +135,7 @@ function Card({ index, top, pos, sheet, under, first, background, locked, onBack
 
   const place = useAnimatedStyle(() => {
     const ahead = Math.min(1, Math.max(0, index - pos.value)), behind = Math.min(1, Math.max(0, pos.value - index));
+    if (fade) return { opacity: Math.max(0, 1 - Math.max(ahead, behind) * 2), transform: [] };
     if (reduced) return { opacity: 1 - ahead, transform: [] };
     if (sheet) return { opacity: 1, transform: [{ translateY: ahead * height }] };
     return { opacity: 1, transform: [{ translateX: ahead * width - (under ? 0 : behind * width * 0.28) }, { scale: under ? 1 - behind * 0.05 : 1 }] };
@@ -157,7 +163,7 @@ function Card({ index, top, pos, sheet, under, first, background, locked, onBack
     <Animated.View ref={box} testID="screen" tabIndex={-1} accessibilityElementsHidden={!active} importantForAccessibility={active ? "auto" : "no-hide-descendants"}
       style={[StyleSheet.absoluteFill, { backgroundColor: background }, sheet && s.sheet, index < top - 1 && { display: "none" }, place]}>
       {children}
-      {active ? null : <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: "#000" }, shade]} />}
+      {active || fade ? null : <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: "#000" }, shade]} />}
       {first ? null : (
         <GestureDetector gesture={pan}>
           <View style={sheet ? s.grabArea : s.edge}>{sheet ? <View style={s.grabber} /> : null}</View>
