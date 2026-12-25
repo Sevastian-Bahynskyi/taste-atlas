@@ -1,11 +1,11 @@
 // How it thinks (Builder E), one tight section: the ask box (pick an element; three running options build
-// themselves under their kind: adopt / adapt / invent, each naming what it grew from), the A08 problem picker
-// (before / after of the same screen) and the T06 craft lab.
+// themselves under their kind: adopt / adapt / invent, each naming what it grew from) and the problem picker
+// (before / after of the same screen).
 import "./thinks.css";
 import { gsap, reduced, opening } from "../lib/motion.js";
 import thinks from "../data/thinks.json";
 import { make } from "./thinks-demos.js";
-import { mountProblems, mountLab } from "./thinks-lab.js";
+import { mountProblems } from "./thinks-lab.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const WDTH = { adopt: 50, adapt: 100, invent: 150 };
@@ -64,13 +64,11 @@ export default {
         </div>
       </div>
 
-      <div class="thinks-problems wrapx"></div>
-      <div class="thinks-lab wrapx"></div>`;
+      <div class="thinks-problems wrapx"></div>`;
 
     opening(el.querySelector(".open"));
     mountAsk(el);
     mountProblems(el.querySelector(".thinks-problems"), thinks.problems);
-    mountLab(el.querySelector(".thinks-lab"), thinks.craft);
   },
 };
 

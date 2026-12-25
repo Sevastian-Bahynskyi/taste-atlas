@@ -29,7 +29,7 @@ The point of these sources is to know **what exists and what can be built**. A p
 
 **Breakdowns of award sites, found 24 Dec 2026, not yet approved by the owner:** [Animorio journal](https://animorio.com/en/journal) and [Rick Xi](https://rickcreates.com/design) describe how recent winners move, with timings. Our own measurements are in [sites/teardowns](sites/teardowns/README.md).
 
-Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat.
+Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat, uberdesigner (its [licence](https://uberdesigner.ai/license), read 25 Dec 2026, forbids using its templates for a tool that generates designs or prompts; open it only when the user asks and has their own account).
 
 ## App screens and motion
 Use the [app index](mobile/apps.md), [structure](mobile/structure.md) and [mobile styles](styles/mobile.md) first. The [element pages](elements/README.md) pair specific screens with ordinary examples. Treat motion inferred from stills as a suggestion.

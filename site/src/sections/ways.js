@@ -34,7 +34,7 @@ export default {
           <span class="open-l open-r" aria-hidden="true"><span><em>to show</em> work.</span></span>
         </h2>
         <div class="open-foot">
-          <p class="open-lede">Ask an agent for a gallery and you get a grid. Here are ${N} other answers: rings, globes, walls, streams, steps and lenses.</p>
+          <p class="open-lede">Ask an agent for a gallery and you get a grid. Here are ${N} other answers: a ring, a globe, a wall, a stream, steps and lenses. The skill has 23.</p>
           <p class="hint"><span><b>Scroll</b> to turn each one</span></p>
         </div>
       </header>

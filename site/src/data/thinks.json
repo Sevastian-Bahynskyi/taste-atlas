@@ -368,38 +368,6 @@
       ]
     }
   ],
-  "craft": [
-    {
-      "name": "2 + 1",
-      "rule": "Two colours do 90 %; one surprising colour gets 10 %, only on what you want pressed.",
-      "toy": "Two palette swatches fill a mock screen. Drag the third swatch onto one element (a button, a number or a link) and it takes the colour; dropping it on a second element springs it back with a small shake. A meter reads 90 / 10."
-    },
-    {
-      "name": "Nested corners",
-      "rule": "Inner radius = outer radius minus the gap; near zero, keep 2 to 4.",
-      "toy": "A slider sets the gap between an outer card and an inner card while a live formula (inner = outer - gap) updates and the inner radius follows. A toggle shows the wrong version (same radius on both) so the visitor sees the pinch. Floors at a 2 to 4 radius."
-    },
-    {
-      "name": "Spacing ruler",
-      "rule": "One scale: 4, 8, 12, 16, 24, 32 (48, 64 for sections); at most three gap sizes per screen; snap to 8.",
-      "toy": "A ruler beside a small card stack. Drag a gap handle; it snaps to 4, 8, 12, 16, 24 or 32 and the value prints. A counter turns red when a screen uses more than three distinct gap sizes."
-    },
-    {
-      "name": "Press",
-      "rule": "Plain button: start at 95 % with a fade. When one thing grows into another (pill → panel), morph it from the trigger, even from zero.",
-      "toy": "Two right answers side by side. Left: a plain button; pressing it shrinks to .97 and its confirmation enters from 95 % with a fade. Right: a Filters pill grows into its panel from zero, pinned to the trigger, and becomes its header. A replay button runs both again."
-    },
-    {
-      "name": "Shake",
-      "rule": "Shake on error; draw the check on success.",
-      "toy": "A code field. Type a wrong code and it shakes horizontally with a short haptic-style bounce and an in-place message with the fix; type the right code and an SVG tick draws itself with stroke-dashoffset."
-    },
-    {
-      "name": "Tick",
-      "rule": "Roll numbers; digits never jump.",
-      "toy": "A counter with plus and minus. Each digit is a vertical strip that rolls to its new value with tabular figures; holding plus runs a steady count, and a toggle swaps to the jumping (wrong) version for comparison."
-    }
-  ],
   "skills": [
     {
       "id": "taste-atlas",

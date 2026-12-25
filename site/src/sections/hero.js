@@ -5,6 +5,8 @@
 // makes the whole page wear its style.
 import "./hero.css";
 import { gsap, onFrame, reduced, D } from "../lib/motion.js";
+import { SHORT } from "../lib/page.js";
+import { INSTALL, copyFrom } from "../lib/copy.js";
 import { initChrome, goTo } from "../lib/chrome.js";
 import { POSTERS, poster } from "../lib/letters.js";
 import { wearStyle, takeOff, isSkinnable, worn } from "../lib/skin.js";
@@ -26,8 +28,7 @@ export default {
     initChrome(atlas);
     const s = atlas.stats, styleAt = new Map(atlas.styles.map((x, i) => [x.name, i]));
     const names = Object.keys(POSTERS).filter((n) => styleAt.has(n) && isSkinnable(n));
-    const row = ([count, what, href]) => (count ? `<li>${href ? `<a class="hero-row" href="${href}">` : `<div class="hero-row">`}<b>${count}</b><span>${what}</span>${href ? "</a>" : "</div>"}</li>` : "");
-    const group = (title, rows) => `<div><h2>${title}</h2><ul>${rows.map(row).join("")}</ul></div>`;
+    const row = ([count, what, href]) => `<li><a class="hero-row" href="${href}"><b>${count}</b><span>${what}</span></a></li>`;
 
     el.innerHTML = `
       <h1 class="sr">Taste Atlas</h1>
@@ -41,20 +42,16 @@ export default {
           </div>
           <div class="hero-side">
             <p class="hero-ask">“Make it <a href="#styles">Bauhaus</a>.”</p>
-            <p class="hero-sub">A skill for Claude Code and Codex. Name a style and it knows the type, the grid, the colours and what to leave out.</p>
+            <p class="hero-sub">A free skill for Claude Code, Codex, Cursor and other agents. Name a style and it knows the type, the grid, the colours and what to leave out.</p>
             <div class="hero-ctas">
-              <a class="btn go hero-install" href="#install">Install</a>
-              <a class="btn" href="#elements">Browse<span class="hero-long">&nbsp;the atlas</span></a>
+              ${SHORT ? `<a class="btn go hero-install" href="#install">Install</a>` : `<button type="button" class="btn go hero-install" title="${INSTALL}">Copy install command</button>`}
+              <a class="btn" href="#builds">See builds</a>
             </div>
           </div>
           <p class="hint hero-hint"><span><b class="hint-fine">Click</b><b class="hint-touch">Tap</b> a letter and this page wears its style</span></p>
         </div>
       </div>
-      <div class="hero-in wrapx" aria-label="What is in it">
-        ${group("Look it up", [[s.elements, "interface elements", "#elements"], [s.ways, "ways to build them", "#elements"], [s.styles, "named styles", "#styles"], [s.refs, "sites worth stealing from", "#works"]])}
-        ${group("Build with it", [[s.steps, "steps from brief to finished site"], [s.starters, "page types to start from"], [s.appParts, "parts for Expo apps"], [s.screens, "phone screens to play with", "./mobile/"], [s.builds, "complete sites and apps, start to finish"]])}
-        ${group("Draw with it", [[s.shaders, "shaders", "#shaders"], [s.drawings, "SVG drawings that move"], [s.scenes, "3D scenes"], [s.studied, "award sites taken apart"]])}
-      </div>`;
+      ${SHORT ? "" : `<div class="hero-in wrapx" aria-label="What is in it"><ul>${[[s.builds, "complete builds", "#builds"], [s.elements, "interface elements", "#elements"], [s.styles, "named styles", "#styles"], [s.shaders, "shaders", "#shaders"], [s.refs, "places to look", "#refs"], [s.screens, "phone screens", "./mobile/"]].map(row).join("")}</ul></div>`}`;
 
     const wall = el.querySelector(".hero-wall"), claim = el.querySelector(".hero-claim"), ask = el.querySelector(".hero-ask a");
     const tiles = [...wall.querySelectorAll(".hero-t")].map((t, i) => ({ el: t, L: WORD[i], name: null, label: t.querySelector(".hero-n") }));
@@ -81,6 +78,9 @@ export default {
       t.el.setAttribute("aria-label", real ? `${t.L}, ${name}. Wear it.` : t.L);
     }
     const speak = (name) => { ask.textContent = say(name); ask.dataset.i = styleAt.get(name); };
+    // With a terminal at hand the command is one press away; on a phone the button goes to the install block.
+    const install = el.querySelector("button.hero-install");
+    install?.addEventListener("click", () => copyFrom(install, INSTALL, "Paste it in a terminal"));
     ask.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); goTo("style", +ask.dataset.i); });
 
     /** The tile's shape decides the drawing: letters are fitted to it, not cropped. */

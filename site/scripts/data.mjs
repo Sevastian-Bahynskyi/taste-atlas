@@ -77,7 +77,7 @@ for (const f of shaders) copyFileSync(join(shaderSrc, f), join(shaderOut, f));
 // What each shader takes as input (generator, filter, transition, type) and the pictures that suit it.
 const inputs = Object.fromEntries(Object.entries(JSON.parse(read("techniques/recipes/inputs.json")).shaders).map(([k, v]) => [k, { kind: v.kind, suits: v.suits ?? [] }]));
 
-// The parts that are not lookups: the whole-site method, the kits, the drawing recipes, the finished builds.
+// The parts that are not lookups: the whole-site method, the kits, the finished builds.
 // Counted from the skill's folders and tables, so the site never states a number nobody keeps; a missing part is 0.
 const list = (dir, re) => (existsSync(join(skill, dir)) ? readdirSync(join(skill, dir)).filter((f) => re.test(f)) : []);
 const rows = (page, re) => (existsSync(join(skill, page)) ? [...read(page).matchAll(re)].length : 0);

@@ -7,6 +7,7 @@ import "./elements-demos.css";
 
 const X = (s) => s.replace(/@/g, "elements-");
 const C = (s) => s.replace(/@/g, ".elements-"); // selector form
+const hint = (mouse, finger) => (matchMedia("(pointer: coarse)").matches ? finger : mouse);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -597,7 +598,7 @@ DEMOS.footer = (root) => {
   root.innerHTML = X(`<div class="@ft"><div class="@ft-cta"><span>Next step</span><b>Let's build it.</b></div>
     <div class="@ft-word" aria-hidden="true">TASTE</div>
     <div class="@ft-glass"><div class="@ft-cols"><span><i>Index</i>Elements<br>Styles<br>Shaders</span><span><i>Atlas</i>GitHub<br>Install<br>MIT</span><span><i>Made</i>by people<br>who pick</span></div></div>
-    <p class="@ft-hint">Move over it</p></div>`);
+    <p class="@ft-hint">${hint("Move over it", "Drag over it")}</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const ft = q("@ft"), glass = q("@ft-glass"), cta = q("@ft-cta"), word = q("@ft-word");
   const st = { p: 0, t: 0 }; let hover = false;
@@ -634,7 +635,7 @@ DEMOS.bg = (root) => {
   ];
   root.innerHTML = X(`<div class="@bg"><div class="@bg-hole"></div><canvas class="@bg-cv" aria-hidden="true"></canvas>
     <div class="@bg-label"><span class="@bg-name">${list[0][1]}</span><span class="@bg-n">01 / 0${list.length}</span></div>
-    <div class="@bg-ticks" aria-hidden="true">${list.map(() => "<i></i>").join("")}</div><p class="@bg-hint">Move across</p></div>`);
+    <div class="@bg-ticks" aria-hidden="true">${list.map(() => "<i></i>").join("")}</div><p class="@bg-hint">${hint("Move across", "Drag across")}</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const bg = q("@bg"), hole = q("@bg-hole"), cv = q("@bg-cv"), g = cv.getContext("2d"), name = q("@bg-name"), num = q("@bg-n"), ticks = [...root.querySelectorAll(C("@bg-ticks i"))];
   let t = null, cur = 0, live = false, hover = false, rect = null, t0 = 0;
@@ -717,7 +718,7 @@ DEMOS.type = (root) => {
 DEMOS.reveal = (root) => {
   const gsap = kit();
   const txt = "<b>The one<br>signature<br>moment.</b>";
-  root.innerHTML = X(`<div class="@rv" data-rb-nodrag><div class="@rv-base" aria-hidden="true">${txt}</div><div class="@rv-top" aria-hidden="true">${txt}<span>it should explain something, not just move</span></div><p class="@rv-hint">Move, then click</p></div>`);
+  root.innerHTML = X(`<div class="@rv" data-rb-nodrag><div class="@rv-base" aria-hidden="true">${txt}</div><div class="@rv-top" aria-hidden="true">${txt}<span>it should explain something, not just move</span></div><p class="@rv-hint">${hint("Move, then click", "Drag, then tap")}</p></div>`);
   const rv = root.querySelector(C("@rv")), top = root.querySelector(C("@rv-top"));
   const s = { x: 0, y: 0, tx: 0, ty: 0, r: 44, vx: 0 }; let hover = false, t0 = 0;
   const run = ctl();
@@ -856,7 +857,7 @@ DEMOS.numbers = (root, { atlas }) => {
 /* ---------------- States and 404: the digits fall and stack ---------------- */
 DEMOS.fall = (root) => {
   const gsap = kit();
-  root.innerHTML = X(`<div class="@fall" data-rb-nodrag><span class="@fall-404" aria-hidden="true">404</span><canvas class="@fall-c" aria-hidden="true"></canvas><p class="@fall-t">Page not found. <span>The digits fell.</span></p><p class="@fall-hint">Move through them</p></div>`);
+  root.innerHTML = X(`<div class="@fall" data-rb-nodrag><span class="@fall-404" aria-hidden="true">404</span><canvas class="@fall-c" aria-hidden="true"></canvas><p class="@fall-t">Page not found. <span>The digits fell.</span></p><p class="@fall-hint">${hint("Move through them", "Drag through them")}</p></div>`);
   const box = root.querySelector(C("@fall")), cv = root.querySelector("canvas"), g = cv.getContext("2d");
   let W = 0, H = 0, R = 16, dpr = 1, bodies = [], ptr = null, t0 = 0, drain = false, lastSpawn = 0, ink = "#f1eee6", acc = "#c8ff2e";
   const run = ctl();
@@ -979,7 +980,7 @@ DEMOS.draw = (root) => {
 // of a resting card is exact).
 DEMOS.logo = (root) => {
   const gsap = kit();
-  root.innerHTML = X(`<div class="@logo" data-rb-nodrag><canvas class="@logo-cv" role="img" aria-label="Taste Atlas mark in liquid chrome"></canvas><p class="@logo-hint">Move over it</p></div>`);
+  root.innerHTML = X(`<div class="@logo" data-rb-nodrag><canvas class="@logo-cv" role="img" aria-label="Taste Atlas mark in liquid chrome"></canvas><p class="@logo-hint">${hint("Move over it", "Drag over it")}</p></div>`);
   const box = root.querySelector(C("@logo")), cv = root.querySelector("canvas"), g = cv.getContext("2d");
   const band = document.createElement("canvas"), mask = document.createElement("canvas");
   const s = { a: 0.35, ta: 0.35, k: 0, tk: 0 }; let tt = 0.8, W = 0, H = 0, k = 1; // tt: running time, kept across pauses

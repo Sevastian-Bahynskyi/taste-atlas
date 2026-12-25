@@ -6,6 +6,7 @@
 //   lib    the Bent arc demo from the atlas library, mounted at full size
 //   own    built here: the accordion (kit photos) and the spiral slot (lib/spiral/spiral.js, built in its own worktree)
 // A mounted way is { frame(now, dt), drive(q, dq, dt), destroy() }: q is 0..1 through the way's stretch of the page.
+import { SHORT } from "../page.js";
 import { mount as bendArc } from "./lib/r10-bend-arc.js";
 import { mountSpiral } from "../spiral/spiral.js";
 import arch1 from "../../assets/kit/arch-1.webp";
@@ -28,6 +29,9 @@ export const FAMS = [
 ];
 
 // [id, name, family, line, tone, how]. how: { align: preset id, span: cards a stretch } | { lib, mount } | { own }
+// Two of each family on a desktop, the first of them on touch devices. The skill's cards page keeps every one.
+const SHOWN = SHORT ? ["glass-carousel", "sphere-index", "twist-band", "bent-marquee", "glass-gallery", "accordion"]
+  : ["glass-carousel", "cover-flow", "sphere-index", "spiral", "tilt-grid", "twist-band", "bent-marquee", "orb-marquee", "glass-gallery", "flip-trio", "spline-walk", "accordion"];
 const L = (align, span = 2.4) => ({ kind: "align", align, span });
 export const WAYS = [
   ["glass-carousel", "Glass carousel", "ring", "A ring of curved cards turns around you; the side cards swing close and melt.", "light", L("glass-carousel", 2)],
@@ -53,7 +57,7 @@ export const WAYS = [
   ["flare-duo", "Flare duo", "step", "One wide plate on a quiet page; the next wipes in on a flaring edge.", "light", L("flare-duo", 3)],
   ["spline-walk", "Spline walk", "depth", "A camera walks a looping path between pictures, leaning into the bends.", "light", L("spline-walk", 3)],
   ["accordion", "Accordion", "depth", "One panel takes the room, the others thin to slats, and its name turns upright.", "light", { kind: "own", own: "accordion", bg: "#ecebe6" }],
-].map(([id, name, fam, line, tone, how], i) => ({ id, name, fam, line, tone, i, ...how }));
+].filter(([id]) => SHOWN.includes(id)).map(([id, name, fam, line, tone, how], i) => ({ id, name, fam, line, tone, i, ...how }));
 
 /* ---------------- mounting ---------------- */
 

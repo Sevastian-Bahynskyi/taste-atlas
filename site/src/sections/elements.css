@@ -79,7 +79,7 @@ html.elements-locked { overflow: hidden; }
 .elements-sw-hex { display: block; margin-top: 4px; color: var(--dim); }
 .elements-sheet-h { margin: var(--s7) 0 var(--s3); font: 500 var(--fs-label) var(--mono); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--dim); }
 .elements-sheet-ways { list-style: none; margin: var(--s5) 0 0; padding: 0; counter-reset: none; }
-.elements-way { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s3); padding: 14px 0; border-top: 1px solid var(--line); }
+.elements-way { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; gap: var(--s3); padding: 14px 0; border-top: 1px solid var(--line); }
 .elements-way:last-child { border-bottom: 1px solid var(--line); }
 .elements-way-n { font: 500 12px/22px var(--mono); color: var(--dim); }
 .elements-way b { display: block; font: 500 15px/1.45 var(--mono); color: var(--b2); }
@@ -87,6 +87,8 @@ html.elements-locked { overflow: hidden; }
 .elements-way em { font-style: normal; }
 .elements-way small { margin-left: 8px; font: 400 12px var(--mono); color: var(--b2); }
 .elements-way p { margin: 4px 0 0; font: 400 13px/1.5 var(--mono); color: var(--b2); }
+.elements-way-copy { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--b2); font: 500 12px var(--mono); cursor: pointer; }
+.elements-way-copy:hover { border-color: var(--pop); color: var(--b); }
 .elements-way p.elements-way-seen { color: var(--dim); font-size: 12px; }
 .elements-extra { margin: 0 0 var(--s5); }
 .elements-extra-stage { height: 300px; }
