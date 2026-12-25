@@ -81,9 +81,11 @@ export default {
     new IntersectionObserver(([e]) => { S.on = e.isIntersecting; if (S.on) measure(); }).observe(track);
     onFrame(() => {
       if (!S.on || S.inside) return;
-      const x = clamp((view.y - S.top) / view.h / 1.2, 0, N - 1), i = Math.min(N - 1, Math.round(x)), off = x - i; // one door per 1.2 screens; the middle of the way is bare wall
+      const x = clamp((view.y - S.top) / view.h / 1.2, 0, N - 1), i = Math.min(N - 1, Math.round(x)), off = x - i; // one door per 1.2 screens
       if (i !== S.i) put(i);
-      const slide = Math.sign(off) * ease(clamp((Math.abs(off) - 0.2) / 0.3)), side = -slide * S.W * 0.9;
+      // stop between two doors and the nearer one comes to you, so nobody is left in front of a bare wall
+      S.rest = reduced ? 1 : clamp((S.rest ?? 0) + (view.y === S.y ? 0.04 : -0.12)); S.y = view.y;
+      const slide = Math.sign(off) * ease(clamp((Math.abs(off) - 0.3) / 0.2)) * (1 - ease(S.rest)), side = -slide * S.W * 0.9;
       const open = (view.y - S.top) / view.h > -0.35 && Math.abs(slide) < 0.6; leaf.classList.toggle("is-open", open);
       if (side !== S.side) { S.side = side; walk(); }
     });

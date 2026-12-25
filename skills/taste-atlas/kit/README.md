@@ -32,7 +32,7 @@ Next: `--paper-dark`, `--ink-dark`, `--accent-dark` when dark is designed; `--di
 |---|---|
 | `tokens` | the above, roles `--color-bg text muted accent on-accent raised sunken rule outline danger ok`, `--step--2…5`, `--step-hero`, `--space-1…10`, shadows, easings, `--spring` `--spring-soft` `--spring-bounce` |
 | | `data-scheme="dark"`, `data-surface="accent"` or `"tint"` on any section re-derive every role inside it |
-| `reset` `base` | type, links, tabular digits, selection, focus ring, `.prose`, `.lede`, `.hero-size`, `.bare`, `.skip`, `.sr-only` |
+| `reset` `base` | type, links, tabular digits, selection, focus ring, `.prose`, `.lede`, `.hero-size`, `.bare`, `.skip` (write `class="skip sr-only"`, alone it stays visible), `.sr-only` |
 | `layout` | `.page` (children in the content column; `.wide`, `.full`, `.start`, `.end` step out), `.section`, `.stack`, `.cluster`, `.cols` (`--from`, `--span` of 12), `.split`, `.tiles`, `.frame` (`--shape`), `.nest` (inner corner = outer minus gap) |
 | `buttons` | `.btn` + `data-variant="outline quiet danger"`, `data-size="s l"`, `data-icon`; `aria-busy`, `data-done`, `aria-disabled`; `.btn-group`, `.go` |
 | `forms` | `.field`, `.input`, `.check` (checkbox, radio, `role="switch"`), `.range`, `.stepper`, `.field-error`, `.form-summary` |

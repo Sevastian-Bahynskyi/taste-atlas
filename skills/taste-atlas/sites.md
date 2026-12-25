@@ -91,6 +91,20 @@ node "<skill>/scripts/verify.mjs" audit page.html      # invisible text, contras
 
 Stop when a full round changes nothing at thumbnail size. Then compare against the bar in [awards](sites/awards.md#what-separates-a-7-from-a-9).
 
-## 6. Pages behind this one
+## 6. What the finished builds taught
+
+Learned while making [four builds](builds/README.md) and the Atlas's own site. Each one cost a round of work.
+
+- **Write one measured data file first** and draw the model, the diagram, the chart and the price list from it. They can then never disagree.
+- **Ask what else it looks like** at 300 px wide. Backlit salt with branching red veins was raw meat. The cure was in the material, not in the brightness.
+- **The product demonstrates itself before the first claim**: a planner already holding a plan, a lantern that switches the daylight off.
+- **Paint the first frame before the script** and make it the opening's first beat. First paint fell from 1.4 s to 0.1 s on slow 4G, and the wait became the idea.
+- **Film the opening.** Stills hid a flash and a two second stall.
+- **Neighbouring sections need different silhouettes**, not just different content. Four 3D walls of tiles in a row read as one long section.
+- **If the copy promises an action, show it.** "It swallows every default" needs something being swallowed.
+- **Words over a moving picture** leave before the light arrives, or stand on a plate.
+- **Cut hard from spectacle to the ordinary task.** Booking, basket and price are plain pages in the same type and colour.
+
+## 7. Pages behind this one
 
 [Concept](sites/concept.md) · [Storyboard](sites/storyboard.md) · [What winners do, measured](sites/awards.md) · [Teardowns](sites/teardowns/README.md) · [Page types](sites/page-types.md) · [Finish](sites/finish.md) · [Kit](kit/README.md) · [SVG](techniques/svg.md) · [Scenes](techniques/scenes.md) · [Choreography](techniques/choreography.md) · [Mobile web](mobile/mobile-web.md) · [References](references/index.md)

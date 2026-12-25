@@ -5,5 +5,8 @@ Complete pieces made with this skill by an agent that had only the brief and the
 | Build | Brief | Idea | Worth learning |
 |---|---|---|---|
 | [Leaven](leaven/README.md) | SaaS that plans a bakery's night; quiet business, distinctive page, no WebGL | the site is one night read backwards from opening time | a product that demonstrates itself; numerals as material; a tested planner behind the drawing |
+| [Nordschacht](nordschacht/README.md) | a concert hall in a salt mine; showpiece, real-time 3D | the hall is lit only by the lamps its visitors carry down | one picture that is hero, chart, seat plan and ending; physics as content; a hard cut from spectacle to plain booking |
+| [Lomme](lomme/README.md) | a repairable lantern and its spare parts; shop | the lantern throws its own parts on the wall as drawings | one data file behind model, drawing and shop; colour choice that changes the page |
+| [Havelod](havelod/README.md) | an Expo app for a shared garden, and its page ([source](../native/apps/havelod/README.md)) | the garden from above, printed like oilcloth; you pour over dry beds | a fourth theme on the native kit; the real app running inside its own landing page |
 
 Serve the repository over HTTP to open them, or walk through their doors on [the Atlas site](https://sevastian-bahynskyi.github.io/taste-atlas/#builds).

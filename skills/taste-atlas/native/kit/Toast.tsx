@@ -14,7 +14,8 @@ type Message = { text: string; undo?: () => void; onGone?: () => void };
 const Context = createContext<(m: Message) => void>(() => {});
 export const useToast = () => useContext(Context);
 
-export function ToastProvider({ children }: { children: ReactNode }) {
+/** `lift` is the height of whatever is fixed to the bottom of the screen (a tab bar, a main button), so the message sits above it. */
+export function ToastProvider({ children, lift = 0 }: { children: ReactNode; lift?: number }) {
   const [now, setNow] = useState<(Message & { id: number }) | null>(null);
   const live = useRef<Message | null>(null);
   const close = useCallback((undone: boolean) => {
@@ -33,12 +34,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Context.Provider value={value}>
       {children}
-      {now && <Bar key={now.id} text={now.text} canUndo={!!now.undo} close={close} />}
+      {now && <Bar key={now.id} text={now.text} canUndo={!!now.undo} close={close} lift={lift} />}
     </Context.Provider>
   );
 }
 
-function Bar({ text, canUndo, close }: { text: string; canUndo: boolean; close: (undone: boolean) => void }) {
+function Bar({ text, canUndo, close, lift }: { text: string; canUndo: boolean; close: (undone: boolean) => void; lift: number }) {
   const t = useTheme();
   const { bottom } = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -62,7 +63,7 @@ function Bar({ text, canUndo, close }: { text: string; canUndo: boolean; close: 
     <Animated.View
       entering={reduced ? FadeIn : SlideInDown.duration(t.motion.move.duration)}
       exiting={reduced ? FadeOut : SlideOutDown.duration(220)}
-      style={{ position: "absolute", left: 12, right: 12, bottom: bottom + 12, zIndex: 10 }}
+      style={{ position: "absolute", left: 12, right: 12, bottom: bottom + 12 + lift, zIndex: 10 }}
     >
       <GestureDetector gesture={pan}>
         <Animated.View style={[{ flexDirection: "row", alignItems: "center", minHeight: 56, paddingLeft: 18, paddingRight: 6, borderRadius: t.radius.control, borderCurve: "continuous", backgroundColor: t.colour.ink }, floating, drag]}>

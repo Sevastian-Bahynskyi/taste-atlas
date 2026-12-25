@@ -14,7 +14,7 @@ function summary() {
 }
 summary();
 country.addEventListener("change", () => { try { localStorage.setItem("lomme-to", country.value); } catch {} summary(); });
-form($("#order"), {
+if (cart.count) form($("#order"), { // an empty basket has no form
   async send(data) {
     await new Promise((r) => setTimeout(r, 500));
     const [a, b] = arrives(country.value), lines = $("#lines").outerHTML.replace('id="lines"', ""), sum = euro(total()), no = String(Date.now()).slice(-5);

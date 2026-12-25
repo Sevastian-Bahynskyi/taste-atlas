@@ -72,4 +72,5 @@ Compare rounded step indices in a worklet, skip the initial sample and use [sche
 
 - With [Reduce Motion](https://docs.swmansion.com/react-native-reanimated/docs/guides/accessibility/) on, springs can snap and repeats may never start. Give loaders a static state. Replace travel with a short fade or an immediate change. Keep every gesture usable and expose an alternate action.
 - [Record a test flow](https://github.com/NerdBaba/Design-MCP/blob/main/skills/mobile-app-design/SKILL.md) with safe sample content. Scrub frame by frame through all back paths, fast taps, a sheet caught mid-dismissal, a short flick, a long drag and both keyboard directions. Fix even a single wrong-theme frame. Delete the recording after review.
+- Pass numbers, not shared values, into a helper worklet. A style does not notice a shared value that is read only inside the helper, so the thing stands still.
 - Check [largest text](details.md), both themes, a long list on Android and a minute of haptic use on a real phone. More [libraries](libraries.md).

@@ -35,7 +35,8 @@ export function play() {
     if (hall.ok && s > 4.93 && !shown && !calm) { shown = true; [214, 298, 265].forEach((n, i) => setTimeout(() => hall.state > 4.6 && hall.state < 5.4 && hit(n), 500 + i * 900)); } // it shows you how, once
     if (s > 3.05 && !rung) { rung = true; sound.strike(3, 0, 1.2); } if (s < 2.8) rung = false;
     beats[0].style.opacity = Math.max(0, 1 - Math.max(0, s - 0.18) / 0.4);
-    says.forEach((w, k) => { if (!w || k === 5) return; const b = w.getBoundingClientRect(), rise = 1 - (vh - b.bottom) / (vh * 0.14); const o = Math.max(0, Math.min(1, (s - k + 0.32) / 0.22, rise)); w.style.opacity = calm ? Math.ceil(o - 0.05) : o; });
+    says.forEach((w, k) => { if (!w || k === 5) return; const b = w.getBoundingClientRect(), rise = 1 - (vh - b.bottom) / (vh * 0.14); // two captions keep out of the light: the first leaves before the wall fills the frame, the note's waits until its light has passed
+      const arrive = k === 4 ? s - k : s - k + 0.32, leave = k === 1 ? (1.27 - s) / 0.12 : 1, o = Math.max(0, Math.min(1, arrive / 0.22, leave, rise)); w.style.opacity = calm ? Math.ceil(o - 0.05) : o; });
     hall.crowd(s > 4.3 ? +coats.value : SEATS); hall.go(calm ? STILL[Math.min(5, Math.round(s))] : Math.min(5, s));
   };
   addEventListener("scroll", read, { passive: true }); addEventListener("resize", read);
