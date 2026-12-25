@@ -11,6 +11,8 @@ const atlasRepo = process.env.ATLAS ?? join(homedir(), "Developer/personal/taste
 const skill = join(atlasRepo, "skills/taste-atlas");
 const read = (p) => readFileSync(join(skill, p), "utf8");
 
+/** The line under a way, for a visitor: no sources, capital first, full stop last. */
+const plain = (s) => { const t = strip(s).replace(/\s*\([^)]*(?:Kopp|Dzianis|Arshan|reel|https?:)[^)]*\)/g, "").replace(/ \(\d:\d\d\)/g, ""); return t && t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : "."); };
 const strip = (s) => s.replace(/\*\*/g, "").replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
 
 // Elements: order from the index, ways from each page's tables (or bullets).
@@ -25,13 +27,15 @@ const elements = files.filter(f => !mobilePages.has(f.slice(0, -3))).map((f) => 
   const twoPlusOne = strip((src.match(/\*\*2 \+ 1 here:\*\*\s*(.+)/) ?? [, ""])[1]);
   const reels = [...src.matchAll(/https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/?/g)].map((m) => m[0]);
   const ways = [];
+  let says = false; // does the second column of this table tell what you see?
   for (const l of lines) {
     const cells = l.match(/^\|(.+)\|\s*$/)?.[1].split("|").map((c) => c.trim());
+    if (cells && /^(Way|Element|Problem)$/i.test(cells[0])) says = /^What (happens|you see)$/i.test(cells[1] ?? "");
     if (!cells || /^[-: ]+$/.test(cells[0]) || /^(Way|Element|Problem)$/i.test(cells[0])) continue;
     const name = strip(cells[0]);
     if (!name) continue;
     const [head, ...rest] = name.replace(/\s*★/, "").split(/:\s/);
-    ways.push({ name: head.replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: rest.join(": "), star: name.includes("★"), seen: strip(cells[1] ?? "") });
+    ways.push({ name: head.replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: plain(rest.join(": ") || (says ? cells[1] : "")), star: name.includes("★"), seen: strip(cells[1] ?? "") });
   }
   if (!ways.length) {
     for (const l of lines) if (/^- /.test(l)) {
@@ -103,7 +107,8 @@ const stats = {
 // when it is needed, so it does not weigh on the first load.
 const recipeSrc = join(skill, "techniques/recipes"), recipeOut = join(root, "public/recipes");
 rmSync(recipeOut, { recursive: true, force: true });
-for (const f of JSON.parse(read("techniques/recipes/visuals.json")).find((v) => v.id === "day-lake").files) {
+const lake = JSON.parse(read("techniques/recipes/visuals.json")).find((v) => v.id === "day-lake");
+for (const f of [...lake.files, lake.poster]) {
   mkdirSync(dirname(join(recipeOut, f)), { recursive: true });
   copyFileSync(join(recipeSrc, f), join(recipeOut, f));
 }

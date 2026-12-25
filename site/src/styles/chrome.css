@@ -6,11 +6,13 @@
 .chrome-pill {
   pointer-events: auto; display: flex; align-items: center; gap: 2px; height: 48px; padding: 4px;
   border-radius: 999px; border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--k) 70%, transparent);
+  background: color-mix(in srgb, var(--k) 86%, transparent); /* dense enough to stay black over the light sections */
   -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
 }
-.chrome-home { display: block; width: 0; height: 38px; overflow: hidden; border-radius: 999px; outline-offset: 2px; text-decoration: none; }
-.chrome-logo { display: inline-block; padding: 8px 12px 0 14px; white-space: nowrap; font: 800 26px/.88 var(--display); font-variation-settings: "wdth" 62, "wght" 820; text-transform: uppercase; color: var(--b); }
+.chrome-home { display: block; width: 0; height: 38px; overflow: hidden; border-radius: 999px; outline-offset: 2px; text-decoration: none; transition: width var(--d-ui) var(--e-out); }
+.chrome-nav.is-docked .chrome-home { width: var(--w, auto); }
+.chrome-logo { display: inline-block; padding: 8px 12px 0 14px; white-space: nowrap; font: 800 26px/.88 var(--display); font-variation-settings: "wdth" 62, "wght" 820; text-transform: uppercase; color: var(--b); transform: translateY(110%); transition: transform var(--d-ui) var(--e-out); }
+.chrome-nav.is-docked .chrome-logo { transform: none; }
 .chrome-btn {
   display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border: 0; border-radius: 999px;
   background: transparent; color: var(--b); font: 500 var(--fs-label)/1 var(--mono); letter-spacing: 0; cursor: pointer;
@@ -22,6 +24,7 @@
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px;
   border: 1px solid var(--line); color: var(--b2); font: 500 12px/1 var(--mono); text-transform: none;
 }
+.chrome-find svg { display: none; width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .chrome-open { width: 108px; justify-content: space-between; }
 /* where you are: section number + name, folded away in the hero; the page's progress runs along the pill's foot */
 .chrome-pill { position: relative; }
@@ -50,7 +53,7 @@
 }
 .chrome-menu::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(to top, color-mix(in srgb, var(--k) 70%, transparent), transparent); pointer-events: none; }
 /* The page list sizes its type to the menu's height (min(680px, 78vh), the same as height() in chrome.js) so all
-   eleven rows and the foot fit; on a short or narrow screen the index scrolls under the bottom fade
+   rows (--rows, set by chrome.js) and the foot fit; on a short or narrow screen the index scrolls under the bottom fade
    (data-lenis-prevent lets the wheel and touch reach it while Lenis is stopped). */
 .chrome-menu { --menu-h: min(680px, 78vh); }
 .chrome-menu-in {
@@ -69,7 +72,7 @@
 .chrome-row:hover, .chrome-row:focus-visible { color: var(--pop); outline: none; }
 .chrome-row:hover .chrome-row-m, .chrome-row:focus-visible .chrome-row-m { color: var(--pop); }
 .chrome-col-sec .chrome-row { padding: 2px 0 4px; border-bottom-color: transparent; }
-.chrome-col-sec .chrome-row-t { font: 400 clamp(24px, min(3.2vw, (var(--menu-h) - 250px) / 10.4), 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
+.chrome-col-sec .chrome-row-t { font: 400 clamp(24px, min(3.2vw, (var(--menu-h) - 230px) / var(--rows) - 6px), 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
 .chrome-col-sec .chrome-row:hover .chrome-row-t { font-variation-settings: "wdth" 120, "wght" 800; }
 .chrome-col-sec .chrome-row-t { transition: font-variation-settings .35s var(--chrome-ease); }
 .chrome-col-el ol { columns: 2; column-gap: 32px; }
@@ -137,7 +140,7 @@
 /* a phone: the pill carries the docked wordmark, search, Index and the section number only (the name would push
    it past the screen edge), with tighter buttons, so it ends well inside the right gutter */
 @media (max-width: 480px) {
-  .chrome-btn { padding: 0 12px; }
+  .chrome-btn { padding: 0 12px; height: 44px; } .chrome-home { height: 44px; } .chrome-pill { padding: 1px 4px; } .chrome-logo { padding-top: 11px; }
   .chrome-open { width: auto; }
   .chrome-nav.has-where .chrome-where { width: 46px; padding: 0 12px; justify-content: center; }
   .chrome-where-t { display: none; }
@@ -156,3 +159,10 @@
   .chrome-col-el ol { columns: 1; }
 }
 @media (max-width: 359px) { .chrome-nav.has-where .chrome-where { display: none; } }
+
+/* a finger has no slash key: it gets a lens to press, and a way out it can see */
+@media (pointer: coarse) { .chrome-find svg { display: block; } .chrome-find kbd { display: none; } }
+/* the page moves focus to the section it scrolled to; a frame round a whole section would say nothing */
+[data-section]:focus { outline: none; }
+.chrome-skip { position: fixed; left: var(--gutter); top: 76px; z-index: 60; padding: 12px 18px; border-radius: 999px; background: var(--b); color: var(--k); font: 500 var(--fs-label)/1 var(--mono); }
+.chrome-skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }

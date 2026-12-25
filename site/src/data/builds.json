@@ -5,9 +5,23 @@
     "for": "A concert hall in a salt mine",
     "idea": "The hall has no light of its own. Every visitor carries a lamp down, and the wall glows with the audience.",
     "ground": "#e9d3c4",
-    "kind": "site",
     "light": "#ffb06b",
-    "brief": "Build the site of Nordschacht, a 480-seat concert hall in a worked-out salt mine, 312 metres down, reached by the miners' lift. People must understand the place, feel it, choose a concert and book a lift time. Make it a showpiece with real-time 3D. Use the taste-atlas skill."
+    "brief": "Build the site of Nordschacht, a 480-seat concert hall in a worked-out salt mine, 312 metres down, reached by the miners' lift. People must understand the place, feel it, choose a concert and book a lift time. Make it a showpiece with real-time 3D. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "One number carries the site: 12 lifts of 40 people make 480 seats, so the wall has 480 blocks of salt. The same wall is the first picture, the seat plan and the booking."
+      ],
+      [
+        "Turned down",
+        "A depth counter you scroll down, because every mine and ocean site has one. A forced ride in the lift, because it makes people wait."
+      ],
+      [
+        "What was hard",
+        "The salt first looked like marble, then like meat. Straight grey beds, square edges and light that reaches near white in the thin places made it salt."
+      ]
+    ]
   },
   {
     "slug": "lomme",
@@ -15,9 +29,23 @@
     "for": "A lantern and its nine spare parts",
     "idea": "The lantern throws its own parts on the wall as drawings, so you can find the one you broke.",
     "ground": "#f0a9ae",
-    "kind": "site",
     "light": "#ff6f61",
-    "brief": "Build the shop of Lomme, a small lantern with nine replaceable parts, each sold as a spare for ten years. Visitors must want it, trust that it can be repaired, choose a colour, and buy the lantern or one part. Use the taste-atlas skill."
+    "brief": "Build the shop of Lomme, a small lantern with nine replaceable parts, each sold as a spare for ten years. Visitors must want it, trust that it can be repaired, choose a colour, and buy the lantern or one part. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "Take the globe off and the lantern is a point of light. Hang a part in front of it and the wall shows its drawing, so you can find the one you broke."
+      ],
+      [
+        "Turned down",
+        "A torch that follows the cursor, because any torch could have it. A night of camping, because it is a mood without a job."
+      ],
+      [
+        "What was hard",
+        "The model, the shadow, the drawing and the price had to agree. One file holds every millimetre, and everything is drawn from it."
+      ]
+    ]
   },
   {
     "slug": "leaven",
@@ -25,9 +53,23 @@
     "for": "Software that plans a bakery’s night",
     "idea": "One night read backwards: set the opening time and every dough falls into place behind it.",
     "ground": "#a9d2ee",
-    "kind": "site",
     "light": "#86ccff",
-    "brief": "Build the site of Leaven, software that plans a bakery's night: from the opening time and tomorrow's orders back to when each dough is mixed, shaped and baked in the ovens there are. A bakery owner on a phone at four in the afternoon must get it in ten seconds, try it without an account, see the price and start. No WebGL. Use the taste-atlas skill."
+    "brief": "Build the site of Leaven, software that plans a bakery's night: from the opening time and tomorrow's orders back to when each dough is mixed, shaped and baked in the ovens there are. A bakery owner on a phone at four in the afternoon must get it in ten seconds, try it without an account, see the price and start. No WebGL. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "The site is one bakery night read backwards. You set the opening time, and every dough falls into place behind it, drawn as high as it has risen."
+      ],
+      [
+        "Turned down",
+        "Order slips on a rail, because any kitchen app could have them."
+      ],
+      [
+        "What was hard",
+        "A chart of thin bars said nothing. Drawn with volume, the dough shows mixing, rising and baking without a legend."
+      ]
+    ]
   },
   {
     "slug": "havelod",
@@ -35,8 +77,22 @@
     "for": "An app for a shared garden",
     "idea": "The garden from above, printed like oilcloth. Pick up the can and pour over the dry beds.",
     "ground": "#74cc5c",
-    "kind": "site",
     "light": "#74dc58",
-    "brief": "Build Havelod, the app a shared allotment garden uses to decide who waters, what is ripe and what is free to take, and its one-page site. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others. Use the taste-atlas skill."
+    "brief": "Build Havelod, the app a shared allotment garden uses to decide who waters, what is ripe and what is free to take, and its one-page site. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "The garden from above, printed like the oilcloth on the shed table. You pick up the can and pour over the pale beds."
+      ],
+      [
+        "Turned down",
+        "Seed packets as cards, because a list has no place in it. A chat with the garden, because nobody types with wet hands."
+      ],
+      [
+        "What was hard",
+        "Your hand covered the bed you were watering. The water now falls ahead of the thumb, so you see it land."
+      ]
+    ]
   }
 ]

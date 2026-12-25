@@ -5,11 +5,14 @@
 **Owner's verdicts first:** [library block](../library/INDEX.md#logos-brand-marks) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
 
 ## Ways to do it
-- **Liquid metal logo** ★: any SVG logo as moving chrome liquid. Live tool: liquid.paper.design (repo `paper-design/liquid-logo`, PolyForm Shield: free to use, not to build a rival tool); the same `LiquidMetal` shader is in Paper Shaders (Apache-2.0). Seen in Cindy's repos reel 0:45–0:50, https://www.instagram.com/reel/DdrK2xeJY15/.
-- **Animated logo reveal:** letters slide in, the mark lifts to reveal the page (Kopp heroes 0:05).
-- **Logo fills up** as the loader (Kopp heroes 0:22).
-- **Huge logo half hidden** under the footer blur (Kopp footers 0:38); **stretching letters** (0:22).
-- **Vector wordmark** with construction lines (Originkit "Vector Wordmark").
+| Way | What happens | Live |
+|---|---|---|
+| Liquid metal logo ★ | The mark is poured in moving chrome | Any SVG, live tool: liquid.paper.design (repo `paper-design/liquid-logo`, PolyForm Shield: free to use, not to build a rival tool); the same `LiquidMetal` shader is in Paper Shaders (Apache-2.0). Cindy's repos reel 0:45–0:50, https://www.instagram.com/reel/DdrK2xeJY15/ |
+| Logo opens the page | Letters slide in, then the mark lifts and the page is behind it | Kopp heroes 0:05 |
+| Logo fills up | The mark fills like a glass while the page loads | Kopp heroes 0:22 |
+| Half hidden under the footer | A huge name, sharp above the glass and soft behind it | Kopp footers 0:38 |
+| Stretching letters | The letters of the name run down to different lengths | Kopp footers 0:22 |
+| Construction lines | The mark is drawn with the lines and circles it was built from | Originkit "Vector Wordmark" |
 
 ★ = the owner picked it.
 

@@ -302,7 +302,7 @@ const pill = (() => {
       if (on === shown) return;
       shown = on;
       el.hidden = !on;
-      if (on && !reduced) gsap.fromTo(el, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "out", delay: 0.5 });
+      if (on && !reduced) gsap.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "out", delay: 0.5 });
     },
   };
 })();

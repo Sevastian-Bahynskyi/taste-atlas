@@ -5,6 +5,7 @@ import { ScrollTrigger } from "./lib/motion.js";
 import { warm, recipeNames } from "./lib/stage.js";
 import atlas from "./data/atlas.json";
 import { sections } from "./sections/index.js";
+import { place, returnTo, watch } from "./lib/place.js";
 
 // Effects the atlas turned down never reach the page: not listed, not counted, never compiled.
 const keptShaders = new Set(atlas.effects.filter((e) => !e.rejected && e.shader).map((e) => e.shader));
@@ -16,8 +17,8 @@ atlas.stats.shaders -= droppedShaders.size;
 const app = document.getElementById("app");
 // Each section builds its own DOM into a <section> and wires its own motion; order is the page order.
 // The hero mounts now; the rest mount one per frame once its opening has played (or as soon as someone touches the
-// page), so the opening never waits on sections far down the page. A deep link mounts everything at once.
-const EAGER = location.hash.length > 1 ? Infinity : 1; // the hero
+// page), so the opening never waits on sections far down the page. A deep link or a return mounts everything at once.
+const EAGER = location.hash.length > 1 || place ? Infinity : 1; // the hero
 const mount = (s, el) => { try { s.mount(el, atlas); } catch (err) { console.error(`section ${s.id}:`, err); } };
 const later = [];
 sections.forEach((s, i) => {
@@ -44,6 +45,7 @@ if (later.length) {
   for (const ev of ["pointerdown", "keydown"]) addEventListener(ev, all, { once: true, capture: true });
 }
 document.fonts?.ready.then(() => { fontsIn = true; settle(); });
+if (place) returnTo(place); else watch();
 
 // Compile every recipe that can run while the page is idle after the intro.
 setTimeout(() => warm(recipeNames.filter((n) => !droppedShaders.has(n))), 3500);

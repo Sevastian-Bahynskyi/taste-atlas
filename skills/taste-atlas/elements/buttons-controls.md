@@ -18,15 +18,22 @@
 | Disabled says why ★ | Tapping a grey button explains what's missing | 0:12 |
 | Plus opens three actions ★ | FAB fans out into actions | 0:14 |
 | Switch with a bounce | Thumb overshoots slightly | 0:16 |
-| Liquid glass ★ | System glass button (iOS 26) | 0:18 |
+| System glass ★ | The button is made of iOS 26 glass and picks up what is behind it | 0:18 |
 
 **Hover craft (web)**: reel https://www.instagram.com/reel/Dgi0rGOIn31/ (Kopp)
 | Way | At |
 |---|---|
-| Liquid arrow ★ (arrow stretches like liquid toward the click) | 0:06 |
-| Bouncy · Fast forward · Side swap · Arrow shift | 0:07–0:12 |
-| Pixel dissolve · Arrow reveal ★ · Viewfinder (corner brackets) · Duck · Rollover (text rolls to a copy) | 0:14–0:21 |
-| Liquid glass ★ | 0:22 |
+| Liquid arrow ★: the arrow stretches like a drop towards the pointer | 0:06 |
+| Bouncy: the button gives and springs back when the pointer lands | 0:07 |
+| Fast forward: the arrow runs out on the right and comes in again on the left | 0:08 |
+| Side swap: arrow and label trade places | 0:10 |
+| Arrow shift: the arrow moves over and the label follows | 0:12 |
+| Pixel dissolve: the fill breaks into squares and builds up again | 0:14 |
+| Arrow reveal ★: a dot at the edge opens into an arrow | 0:16 |
+| Viewfinder: corner brackets close in on the label | 0:18 |
+| Duck: the label dips out of the way of the pointer | 0:20 |
+| Rollover: the text rolls up and a copy rolls in | 0:21 |
+| Liquid glass on the web ★: the page bends in the button's rim | 0:22 |
 
 ★ = the owner picked it.
 

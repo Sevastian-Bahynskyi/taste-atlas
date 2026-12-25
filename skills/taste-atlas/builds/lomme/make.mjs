@@ -30,6 +30,7 @@ writeFileSync(new URL("repairs.html", here), `<!doctype html>
 <header class="top over"><a class="mark" href="index.html">Lomme</a><nav aria-label="Page"><a href="index.html#parts">Buy a part</a></nav></header>
 <main><h1>Nine repairs</h1><p class="lede">You need your hands, and for four of them a coin. Dimensions are in millimetres. The battery comes out first whenever you touch the light.</p>
 ${PARTS.map((p) => `<section id="${p.id}"><div>${plate(p)}</div><div><h2>${p.name}</h2><p class="need">${mins(p.job.minutes)}. ${p.job.tool}. New part €${p.price}.</p>${list(p.job.steps)}</div></section>`).join("\n")}
-</main><footer class="foot"><p><b>This is a demo shop.</b> Lomme is an invented product.</p><nav aria-label="Footer"><a href="index.html">Back to the lantern</a></nav></footer></body></html>
+</main><footer class="foot"><p><b>This is a demo shop.</b> Lomme is an invented product.</p><nav aria-label="Footer"><a href="index.html">Back to the lantern</a></nav></footer><script src="../way-back.js" defer></script>
+</body></html>
 `);
 console.log("index.html and repairs.html written from parts.js");

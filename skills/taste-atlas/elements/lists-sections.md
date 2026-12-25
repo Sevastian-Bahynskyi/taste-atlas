@@ -8,16 +8,16 @@
 Reel https://www.instagram.com/reel/DgdzEbsIdqC/ (Kopp)
 | Way | Example site | At |
 |---|---|---|
-| Rows unfold on scroll ★ | Graphic Hunters | 0:06 |
-| Diagonal entry, rows scale in, images react to cursor ★ | Graal | 0:13 |
-| Rows expand sideways, oversized numbers ★ | Vuban | 0:21 |
-| Rows stack over each other | OH Architecture | 0:28 |
-| Rows expand with parallax images | DHK Architect | 0:33 |
-| Hover turns the row dark and shows an image | United Careers | 0:41 |
-| Small shift + a button appears on hover | Calada | 0:47 |
-| Image follows the cursor | Paris by Emily | 0:54 |
-| Collapsed rows open on hover | Estrella Studio | 1:00 |
-| Hover enlarges the images | Grifflan | 1:06 |
+| Rows unfold on scroll ★: each row opens to full height as it reaches the middle, and closes behind you | Graphic Hunters | 0:06 |
+| Diagonal entry, rows scale in, images react to cursor ★: rows arrive on a slant and grow, their pictures lean towards the pointer | Graal | 0:13 |
+| Rows expand sideways, oversized numbers ★: the row you point at stretches across the screen beside a huge numeral | Vuban | 0:21 |
+| Rows stack over each other: every row slides over the last one and leaves a strip of it showing | OH Architecture | 0:28 |
+| Rows expand with parallax images: an opened row shows a picture that moves slower than the page | DHK Architect | 0:33 |
+| Hover turns the row dark and shows an image: the row flips to the dark colour and its picture appears in it | United Careers | 0:41 |
+| Small shift + a button appears on hover: the name steps aside and makes room for one button | Calada | 0:47 |
+| Image follows the cursor: a picture of the row under your pointer travels with it | Paris by Emily | 0:54 |
+| Collapsed rows open on hover: thin rows, and the one you touch opens | Estrella Studio | 1:00 |
+| Hover enlarges the images: small pictures at the edge of each row grow when you point at them | Grifflan | 1:06 |
 
 **Also:** bento grid (only when sizes mean something), sticky-stacking cards, horizontal pinned ribbon, accordion with real content, comparison table, a timeline. Approved gallery recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/galleries/README.md).
 

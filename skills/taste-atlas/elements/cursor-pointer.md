@@ -5,12 +5,17 @@
 **Owner's verdicts first:** [library block](../library/INDEX.md#cursor-pointer) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
 
 ## Ways to do it
-- **Image follows the cursor** over a list (Kopp lists 0:54, Paris by Emily).
-- **Image trail** (Dzianis 0:05, getlayers.ai/layer/dantora).
-- **Fluid under the cursor** (Dzianis 0:00, getlayers.ai/layer/altitude).
-- **Ripple** (Dzianis 0:36) and **halftone scrubbed by the cursor** (Dzianis 0:26).
-- **Magnetic button**, **spotlight that reveals a hidden layer**, **custom cursor that changes label** ("View", "Drag").
-- **The pointer touches something real** (reference quality): dust, water, a lens.
+| Way | What happens | Live |
+|---|---|---|
+| Image follows the cursor | A picture of the row under your pointer travels with it | Kopp lists 0:54, Paris by Emily |
+| Image trail | Pictures drop behind the pointer and fade | Dzianis 0:05, getlayers.ai/layer/dantora |
+| Fluid under the cursor | Colour swirls behind the pointer | Dzianis 0:00, getlayers.ai/layer/altitude |
+| Ripple | The picture bends in rings where you touch it | Dzianis 0:36 |
+| Scrub a film | The pointer moves a film forward and back, drawn in dots | Dzianis 0:26 |
+| Magnetic button | The button leans towards a pointer that comes near | build: a small spring, 8 px at most |
+| Spotlight | A circle of light shows a second layer under the first | build: a radial mask that follows the pointer |
+| Cursor with a word | The cursor says what a press will do: View, Drag, Play | build: one label, only over things you can press |
+| Something real to touch | The pointer moves dust, water or a lens | reference quality |
 
 The owner's note on toys with no job ("Things with weight"): "Most of them are useless". Give the effect a job.
 

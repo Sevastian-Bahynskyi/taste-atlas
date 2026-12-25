@@ -6,6 +6,7 @@
 import "./hero.css";
 import { gsap, onFrame, reduced, D } from "../lib/motion.js";
 import { SHORT } from "../lib/page.js";
+import { place } from "../lib/place.js";
 import { INSTALL, copyFrom } from "../lib/copy.js";
 import { initChrome, goTo } from "../lib/chrome.js";
 import { POSTERS, poster } from "../lib/letters.js";
@@ -24,7 +25,7 @@ const say = (name) => name.split(" / ")[0];
 export default {
   id: "hero",
   mount(el, atlas) {
-    const away = scrollY > innerHeight || location.hash.length > 1; // read before anything is built: it forces a layout
+    const away = !!place || location.hash.length > 1;
     initChrome(atlas);
     const s = atlas.stats, styleAt = new Map(atlas.styles.map((x, i) => [x.name, i]));
     const names = Object.keys(POSTERS).filter((n) => styleAt.has(n) && isSkinnable(n));

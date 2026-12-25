@@ -13,8 +13,8 @@
 | Bold typography reveal: logo fills, loader slides up, huge type | 0:22 |
 | Shrinking hero: the whole hero scales down as you scroll | 0:28 |
 | Expanding frame: a small frame grows into the full hero | 0:33 |
-| Video inside an abstract shape | 0:40 |
-| Circular reveal + subtle text animation | 0:46 |
+| Video inside an abstract shape: a film plays inside a cut-out form instead of a rectangle | 0:40 |
+| Circular reveal + subtle text animation: the first picture opens as a circle, then the words rise a little | 0:46 |
 
 **Unslop a hero (Kopp, 10 steps)**: reel https://www.instagram.com/reel/DgqhvlxoEa1/
 No eyebrow label · cut text that does nothing · a real typeface · 3–4 font sizes max · full-screen imagery · spread the layout · a simple header · a short preloader · text reveal after it · media switch (the background changes).

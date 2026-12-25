@@ -1,7 +1,7 @@
 {
  "stats": {
   "elements": 20,
-  "ways": 189,
+  "ways": 209,
   "stars": 62,
   "styles": 71,
   "families": 10,
@@ -13,7 +13,7 @@
   "starters": 6,
   "appParts": 20,
   "screens": 50,
-  "builds": 4
+  "builds": 5
  },
  "elements": [
   {
@@ -27,75 +27,75 @@
    "ways": [
     {
      "name": "Morphing menu",
-     "desc": "",
+     "desc": "The menu button grows into the panel; images change as you hover or click links.",
      "star": true,
      "seen": "The menu button grows into the panel; images change as you hover or click links"
     },
     {
      "name": "Top morph",
-     "desc": "",
+     "desc": "A bar pinned at the top stretches into the menu with a small bounce.",
      "star": true,
      "seen": "A bar pinned at the top stretches into the menu with a small bounce"
     },
     {
-     "name": "Minimal top morph",
-     "desc": "",
+     "name": "Pill grows",
+     "desc": "A small pill stretches into the full menu.",
      "star": true,
      "seen": "A small pill stretches into the full menu"
     },
     {
      "name": "Bottom morph",
-     "desc": "",
+     "desc": "A bar at the bottom of the page grows up into the menu; thumb-friendly on phones.",
      "star": true,
      "seen": "A bar at the bottom of the page grows up into the menu; thumb-friendly on phones"
     },
     {
      "name": "Layered drawer",
-     "desc": "",
+     "desc": "Coloured layers fall one after another, then the links.",
      "star": false,
      "seen": "Coloured layers fall one after another, then the links"
     },
     {
      "name": "Push drawer",
-     "desc": "",
+     "desc": "The menu slides in from the side and pushes the page over, as if it lived underneath.",
      "star": false,
      "seen": "The menu slides in from the side and pushes the page over, as if it lived underneath"
     },
     {
      "name": "Push-down drawer",
-     "desc": "",
+     "desc": "The whole page slides down and reveals the links under it.",
      "star": true,
      "seen": "The whole page slides down and reveals the links under it"
     },
     {
      "name": "Diagonal full screen",
-     "desc": "",
+     "desc": "The page moves away diagonally; the menu comes in on the diagonal.",
      "star": true,
      "seen": "The page moves away diagonally; the menu comes in on the diagonal"
     },
     {
      "name": "Page drop",
-     "desc": "",
+     "desc": "The page drops and the other pages appear stacked above it, like cards.",
      "star": false,
      "seen": "The page drops and the other pages appear stacked above it, like cards"
     },
     {
      "name": "Serif side drawer",
-     "desc": "",
+     "desc": "A drawer grows from the button; links set in a large serif.",
      "star": false,
      "seen": "A drawer grows from the button; links set in a large serif"
     },
     {
      "name": "Hide on scroll down, show on scroll up",
-     "desc": "",
+     "desc": "The bar leaves while you read on and returns when you turn back; a good default for long pages.",
      "star": false,
-     "seen": "Classic, quiet; good default for long reading pages"
+     "seen": "The bar leaves while you read on and returns when you turn back; a good default for long pages"
     },
     {
      "name": "Index as navigation",
-     "desc": "",
+     "desc": "The home page is the list of pages/projects (rows, hover previews).",
      "star": false,
-     "seen": "The home page *is* the list of pages/projects (rows, hover previews)"
+     "seen": "The home page is the list of pages/projects (rows, hover previews)"
     }
    ]
   },
@@ -110,79 +110,79 @@
    "ways": [
     {
      "name": "Native tabs",
-     "desc": "",
+     "desc": "IOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab).",
      "star": false,
      "seen": "iOS 26 floating Liquid Glass tab bar / Material bottom navigation; free behaviours (minimise on scroll, search tab)"
     },
     {
      "name": "Shrinks on scroll",
-     "desc": "",
+     "desc": "Bar collapses to icons or a pill while reading, comes back on scroll up.",
      "star": true,
      "seen": "Bar collapses to icons or a pill while reading, comes back on scroll up"
     },
     {
      "name": "Floating pill",
-     "desc": "",
+     "desc": "A detached rounded bar above the content.",
      "star": true,
      "seen": "A detached rounded bar above the content"
     },
     {
      "name": "Grows into a menu",
-     "desc": "",
+     "desc": "The bar expands upward into a sheet of more destinations.",
      "star": true,
      "seen": "The bar expands upward into a sheet of more destinations"
     },
     {
      "name": "Swipe between tabs",
-     "desc": "",
+     "desc": "Pager: tabs follow the finger, indicator slides.",
      "star": true,
      "seen": "Pager: tabs follow the finger, indicator slides"
     },
     {
      "name": "Animated tab icons",
-     "desc": "",
+     "desc": "Icon plays a short state change when selected.",
      "star": false,
      "seen": "Icon plays a short state change when selected"
     },
     {
      "name": "Search at the bottom",
-     "desc": "",
+     "desc": "Search field sits by the thumb, rises with the keyboard.",
      "star": true,
      "seen": "Search field sits by the thumb, rises with the keyboard"
     },
     {
      "name": "Side drawer pushes screen",
-     "desc": "",
+     "desc": "Drawer slides the whole screen over.",
      "star": false,
      "seen": "Drawer slides the whole screen over"
     },
     {
      "name": "Hold a tab for shortcuts",
-     "desc": "",
+     "desc": "Long-press opens quick actions (like a context menu).",
      "star": true,
      "seen": "Long-press opens quick actions (like a context menu)"
     },
     {
      "name": "Big title collapses",
-     "desc": "",
+     "desc": "Large title shrinks into the nav bar on scroll.",
      "star": true,
      "seen": "Large title shrinks into the nav bar on scroll"
     },
     {
      "name": "Swipe back anywhere",
-     "desc": "",
+     "desc": "Full-screen back gesture, not only the edge.",
      "star": true,
      "seen": "Full-screen back gesture, not only the edge"
     },
     {
      "name": "Slides the way you tapped",
-     "desc": "",
+     "desc": "The new tab enters from the side of the tab you tapped.",
      "star": false,
      "seen": "The new tab enters from the side of the tab you tapped"
     },
     {
      "name": "Glass bar over a rich picture",
-     "desc": "",
+     "desc": "The system glass bar floats over full-bleed content.",
      "star": false,
      "seen": "The system glass bar floats over full-bleed content"
     }
@@ -200,91 +200,133 @@
    "ways": [
     {
      "name": "Spinner, then check",
-     "desc": "",
+     "desc": "The label becomes a spinner, then a drawn tick, then the label returns.",
      "star": true,
      "seen": "The label becomes a spinner, then a drawn tick, then the label returns"
     },
     {
      "name": "Hold to confirm",
-     "desc": "",
+     "desc": "Fills while held; release early cancels (destructive or paid actions).",
      "star": true,
      "seen": "Fills while held; release early cancels (destructive or paid actions)"
     },
     {
      "name": "Slide to confirm",
-     "desc": "",
+     "desc": "A thumb you drag to the end.",
      "star": true,
      "seen": "A thumb you drag to the end"
     },
     {
      "name": "Shake on wrong input",
-     "desc": "",
+     "desc": "A short horizontal shake + haptic.",
      "star": true,
      "seen": "A short horizontal shake + haptic"
     },
     {
      "name": "Heart pops with a buzz",
-     "desc": "",
+     "desc": "Scale pop + particles + light haptic.",
      "star": false,
      "seen": "Scale pop + particles + light haptic"
     },
     {
      "name": "Grows into the next screen",
-     "desc": "",
+     "desc": "The button expands into the screen it opens (shared element).",
      "star": true,
      "seen": "The button expands into the screen it opens (shared element)"
     },
     {
      "name": "\"Copied\" for a second",
-     "desc": "",
+     "desc": "Label swaps, then returns.",
      "star": true,
      "seen": "Label swaps, then returns"
     },
     {
      "name": "Disabled says why",
-     "desc": "",
+     "desc": "Tapping a grey button explains what's missing.",
      "star": true,
      "seen": "Tapping a grey button explains what's missing"
     },
     {
      "name": "Plus opens three actions",
-     "desc": "",
+     "desc": "FAB fans out into actions.",
      "star": true,
      "seen": "FAB fans out into actions"
     },
     {
      "name": "Switch with a bounce",
-     "desc": "",
+     "desc": "Thumb overshoots slightly.",
      "star": false,
      "seen": "Thumb overshoots slightly"
     },
     {
-     "name": "Liquid glass",
-     "desc": "",
+     "name": "System glass",
+     "desc": "The button is made of iOS 26 glass and picks up what is behind it.",
      "star": true,
-     "seen": "System glass button (iOS 26)"
+     "seen": "The button is made of iOS 26 glass and picks up what is behind it"
     },
     {
      "name": "Liquid arrow",
-     "desc": "",
+     "desc": "The arrow stretches like a drop towards the pointer.",
      "star": true,
      "seen": "0:06"
     },
     {
-     "name": "Bouncy · Fast forward · Side swap · Arrow shift",
-     "desc": "",
+     "name": "Bouncy",
+     "desc": "The button gives and springs back when the pointer lands.",
      "star": false,
-     "seen": "0:07–0:12"
+     "seen": "0:07"
     },
     {
-     "name": "Pixel dissolve · Arrow reveal · Viewfinder (corner brackets) · Duck · Rollover",
-     "desc": "",
+     "name": "Fast forward",
+     "desc": "The arrow runs out on the right and comes in again on the left.",
+     "star": false,
+     "seen": "0:08"
+    },
+    {
+     "name": "Side swap",
+     "desc": "Arrow and label trade places.",
+     "star": false,
+     "seen": "0:10"
+    },
+    {
+     "name": "Arrow shift",
+     "desc": "The arrow moves over and the label follows.",
+     "star": false,
+     "seen": "0:12"
+    },
+    {
+     "name": "Pixel dissolve",
+     "desc": "The fill breaks into squares and builds up again.",
+     "star": false,
+     "seen": "0:14"
+    },
+    {
+     "name": "Arrow reveal",
+     "desc": "A dot at the edge opens into an arrow.",
      "star": true,
-     "seen": "0:14–0:21"
+     "seen": "0:16"
     },
     {
-     "name": "Liquid glass",
-     "desc": "",
+     "name": "Viewfinder",
+     "desc": "Corner brackets close in on the label.",
+     "star": false,
+     "seen": "0:18"
+    },
+    {
+     "name": "Duck",
+     "desc": "The label dips out of the way of the pointer.",
+     "star": false,
+     "seen": "0:20"
+    },
+    {
+     "name": "Rollover",
+     "desc": "The text rolls up and a copy rolls in.",
+     "star": false,
+     "seen": "0:21"
+    },
+    {
+     "name": "Liquid glass on the web",
+     "desc": "The page bends in the button's rim.",
      "star": true,
      "seen": "0:22"
     }
@@ -301,37 +343,37 @@
    "ways": [
     {
      "name": "Sliding pill",
-     "desc": "",
+     "desc": "One highlight slides under the active option.",
      "star": false,
      "seen": "One highlight slides under the active option"
     },
     {
      "name": "Rolling value",
-     "desc": "",
+     "desc": "The price or number rolls to the new value when you switch.",
      "star": false,
      "seen": "The price or number rolls to the new value when you switch"
     },
     {
      "name": "Morphing card",
-     "desc": "",
+     "desc": "The whole card retints or resizes with the choice.",
      "star": false,
      "seen": "The whole card retints or resizes with the choice"
     },
     {
      "name": "Colourway picker",
-     "desc": "",
+     "desc": "Each swatch restages the product in its own world.",
      "star": false,
      "seen": "Each swatch restages the product in its own world"
     },
     {
      "name": "Native segmented / switch",
-     "desc": "",
+     "desc": "System control, free accessibility and haptics.",
      "star": false,
      "seen": "System control, free accessibility and haptics"
     },
     {
      "name": "Switch with a bounce",
-     "desc": "",
+     "desc": "The thumb overshoots slightly.",
      "star": false,
      "seen": "The thumb overshoots slightly"
     }
@@ -348,43 +390,43 @@
    "ways": [
     {
      "name": "One-page checkout with wallet first",
-     "desc": "",
+     "desc": "Apple Pay / Google Pay on top, the card form below, address autocomplete.",
      "star": false,
      "seen": "Apple Pay / Google Pay on top, the card form below, address autocomplete"
     },
     {
      "name": "Steps as trays",
-     "desc": "",
+     "desc": "Each step slides up as its own small sheet; \"Continue\" morphs into \"Confirm\".",
      "star": false,
      "seen": "Each step slides up as its own small sheet; \"Continue\" morphs into \"Confirm\""
     },
     {
      "name": "Pay button that explains its state",
-     "desc": "",
+     "desc": "Spinner, then a drawn tick; disabled says what's missing.",
      "star": true,
      "seen": "Spinner, then a drawn tick; disabled says what's missing"
     },
     {
      "name": "Hold or slide to confirm",
-     "desc": "",
+     "desc": "For payment or delete only.",
      "star": true,
      "seen": "For payment or delete only"
     },
     {
      "name": "Shake on a wrong code",
-     "desc": "",
+     "desc": "Short shake + error haptic, the field keeps its value.",
      "star": true,
      "seen": "Short shake + error haptic, the field keeps its value"
     },
     {
      "name": "One question per screen",
-     "desc": "",
+     "desc": "Typeform-style, progress always visible.",
      "star": false,
      "seen": "Typeform-style, progress always visible"
     },
     {
      "name": "Inline validation after blur",
-     "desc": "",
+     "desc": "Errors in place with the fix, never on every key.",
      "star": false,
      "seen": "Errors in place with the fix, never on every key"
     }
@@ -402,43 +444,43 @@
    "ways": [
     {
      "name": "Animated logo reveal",
-     "desc": "letters slide in, the logo lifts to reveal the site",
+     "desc": "Letters slide in, the logo lifts to reveal the site.",
      "star": false,
      "seen": "0:05"
     },
     {
      "name": "Minimal hero reveal",
-     "desc": "quick logo beat, a swipe, the hero fades in",
+     "desc": "Quick logo beat, a swipe, the hero fades in.",
      "star": true,
      "seen": "0:15"
     },
     {
      "name": "Bold typography reveal",
-     "desc": "logo fills, loader slides up, huge type",
+     "desc": "Logo fills, loader slides up, huge type.",
      "star": false,
      "seen": "0:22"
     },
     {
      "name": "Shrinking hero",
-     "desc": "the whole hero scales down as you scroll",
+     "desc": "The whole hero scales down as you scroll.",
      "star": false,
      "seen": "0:28"
     },
     {
      "name": "Expanding frame",
-     "desc": "a small frame grows into the full hero",
+     "desc": "A small frame grows into the full hero.",
      "star": false,
      "seen": "0:33"
     },
     {
      "name": "Video inside an abstract shape",
-     "desc": "",
+     "desc": "A film plays inside a cut-out form instead of a rectangle.",
      "star": false,
      "seen": "0:40"
     },
     {
      "name": "Circular reveal + subtle text animation",
-     "desc": "",
+     "desc": "The first picture opens as a circle, then the words rise a little.",
      "star": false,
      "seen": "0:46"
     }
@@ -455,43 +497,43 @@
    "ways": [
     {
      "name": "Taken apart by the scroll",
-     "desc": "",
+     "desc": "The product (or the UI) separates into its parts as you scroll; each part gets one line.",
      "star": false,
      "seen": "The product (or the UI) separates into its parts as you scroll; each part gets one line"
     },
     {
      "name": "Numbered rows that expand",
-     "desc": "",
+     "desc": "Oversized numbers; each row widens or unfolds as it enters.",
      "star": true,
      "seen": "Oversized numbers; each row widens or unfolds as it enters"
     },
     {
      "name": "A pinned demo that plays as you read",
-     "desc": "",
+     "desc": "The product UI stays pinned; each step changes what it shows.",
      "star": false,
      "seen": "The product UI stays pinned; each step changes what it shows"
     },
     {
      "name": "Stacking cards with depth",
-     "desc": "",
+     "desc": "Each step slides over the last.",
      "star": false,
      "seen": "Each step slides over the last"
     },
     {
      "name": "Sticky grid assemble",
-     "desc": "",
+     "desc": "The steps assemble into one picture.",
      "star": false,
      "seen": "The steps assemble into one picture"
     },
     {
      "name": "A gesture that teaches it",
-     "desc": "",
+     "desc": "Do the first step yourself (draw, drag, tap).",
      "star": false,
      "seen": "Do the first step yourself (draw, drag, tap)"
     },
     {
      "name": "A timeline",
-     "desc": "",
+     "desc": "Steps on a line with real times or dates.",
      "star": false,
      "seen": "Steps on a line with real times or dates"
     }
@@ -508,61 +550,61 @@
    "ways": [
     {
      "name": "Rows unfold on scroll",
-     "desc": "",
+     "desc": "Each row opens to full height as it reaches the middle, and closes behind you.",
      "star": true,
      "seen": "Graphic Hunters"
     },
     {
      "name": "Diagonal entry, rows scale in, images react to cursor",
-     "desc": "",
+     "desc": "Rows arrive on a slant and grow, their pictures lean towards the pointer.",
      "star": true,
      "seen": "Graal"
     },
     {
      "name": "Rows expand sideways, oversized numbers",
-     "desc": "",
+     "desc": "The row you point at stretches across the screen beside a huge numeral.",
      "star": true,
      "seen": "Vuban"
     },
     {
      "name": "Rows stack over each other",
-     "desc": "",
+     "desc": "Every row slides over the last one and leaves a strip of it showing.",
      "star": false,
      "seen": "OH Architecture"
     },
     {
      "name": "Rows expand with parallax images",
-     "desc": "",
+     "desc": "An opened row shows a picture that moves slower than the page.",
      "star": false,
      "seen": "DHK Architect"
     },
     {
      "name": "Hover turns the row dark and shows an image",
-     "desc": "",
+     "desc": "The row flips to the dark colour and its picture appears in it.",
      "star": false,
      "seen": "United Careers"
     },
     {
      "name": "Small shift + a button appears on hover",
-     "desc": "",
+     "desc": "The name steps aside and makes room for one button.",
      "star": false,
      "seen": "Calada"
     },
     {
      "name": "Image follows the cursor",
-     "desc": "",
+     "desc": "A picture of the row under your pointer travels with it.",
      "star": false,
      "seen": "Paris by Emily"
     },
     {
      "name": "Collapsed rows open on hover",
-     "desc": "",
+     "desc": "Thin rows, and the one you touch opens.",
      "star": false,
      "seen": "Estrella Studio"
     },
     {
      "name": "Hover enlarges the images",
-     "desc": "",
+     "desc": "Small pictures at the edge of each row grow when you point at them.",
      "star": false,
      "seen": "Grifflan"
     }
@@ -577,85 +619,85 @@
    "ways": [
     {
      "name": "3D carousel on a cylinder",
-     "desc": "",
+     "desc": "Cards stand on a drum you spin.",
      "star": true,
      "seen": "Dzianis effects 0:16 (getlayers.ai/layer/stride) · demo r4-tilted-drum (★)"
     },
     {
      "name": "Curved wall of cards",
-     "desc": "",
+     "desc": "A wall bent round you, near at the sides and far in the middle.",
      "star": true,
      "seen": "Outpace Studios (reference, ★ loved 11 Dec) · demo r4-curved-shop-wall · recipe curved-wall.js"
     },
     {
      "name": "Infinite drag wall",
-     "desc": "",
+     "desc": "A floor of pictures that never ends; drag it any way.",
      "star": true,
      "seen": "Phantom (reference, ★ loved 11 Dec) · candidate: Juan Mora Romero's Lab (juanmoraromero.com)"
     },
     {
      "name": "Globe / sphere of items",
-     "desc": "",
+     "desc": "Every item sits on a globe you can turn.",
      "star": true,
      "seen": "demo r4-sphere-index (★ \"this is what I was looking for\") · candidate: goodgrowth.com"
     },
     {
      "name": "Helix of work",
-     "desc": "",
+     "desc": "Projects climb a spiral as you scroll.",
      "star": true,
      "seen": "6G Studio (reference, ★ loved 11 Dec)"
     },
     {
      "name": "Projects on a bent arc",
-     "desc": "",
+     "desc": "Cards pass along a wide arc, tilting as they go.",
      "star": false,
      "seen": "candidate: mathiasadolfsson.dev"
     },
     {
      "name": "Velocity ribbon",
-     "desc": "",
+     "desc": "A band of cards that leans with your speed.",
      "star": true,
      "seen": "demo r4-velocity-gallery (\"Love it\") · recipe velocity-ribbon.js"
     },
     {
      "name": "Card deck you throw",
-     "desc": "",
+     "desc": "Flick the top card away and the next is there.",
      "star": false,
      "seen": "demo r4-throw-stack · recipe card-deck.js"
     },
     {
      "name": "Before / after slider",
-     "desc": "",
+     "desc": "One line you drag between two states.",
      "star": false,
      "seen": "recipe before-after.js"
     },
     {
      "name": "Demo carousel with a stage",
-     "desc": "",
+     "desc": "The chosen card plays large, the others wait in a row.",
      "star": false,
      "seen": "recipe demo-carousel.js"
     },
     {
      "name": "Reorder by drag",
-     "desc": "",
+     "desc": "Lift a card and the others make room.",
      "star": false,
      "seen": "recipe reorder-list.js"
     },
     {
      "name": "Cover flow, stacking cards with depth, expand to full bleed",
-     "desc": "",
+     "desc": "One card faces you, the rest turn away behind it.",
      "star": true,
      "seen": "demos r4-cover-flow, r4-stacking-cards-depth, r4-expand-to-full-bleed"
     },
     {
      "name": "Image mask reveal",
-     "desc": "",
+     "desc": "The card opens like a shutter while its photo zooms out.",
      "star": true,
      "seen": "Dzianis effects 0:21 (getlayers.ai/layer/northwall)"
     },
     {
      "name": "Glass-edged layouts",
-     "desc": "the frame's rims bend the cards like liquid glass",
+     "desc": "The frame's rims bend the cards like liquid glass.",
      "star": true,
      "seen": "AlignCanvas (reference, ★ loved 11 Dec, \"I want you to be able to build all of it\") · one engine, 15 presets: demos r11-align-flip-trio, -glass-gallery, -amphitheater, -twist-band, -flare-duo, -side-push, -glass-carousel, -orb-marquee, -marquee, -glass-feed, -glass-stream, -melt-row, -crossfire, -masonry, -tilt-grid (engine library/demos/showpieces/_align.js; a new layout is one layout(i, E) function)"
     }
@@ -670,49 +712,49 @@
    "ways": [
     {
      "name": "Bottom sheet with detents",
-     "desc": "",
+     "desc": "Drag between heights; release speed decides.",
      "star": false,
      "seen": "Drag between heights; release speed decides"
     },
     {
      "name": "Tray, one height per step",
-     "desc": "",
+     "desc": "Each step of a short flow resizes the tray; the first closes, later ones go back.",
      "star": false,
      "seen": "Each step of a short flow resizes the tray; the first closes, later ones go back (Family, https://benji.org/family-values)"
     },
     {
      "name": "Sheet that stays over a map",
-     "desc": "",
+     "desc": "A persistent sheet on the same route, detents over live content (Apple Maps style).",
      "star": false,
      "seen": "A persistent sheet on the same route, detents over live content (Apple Maps style)"
     },
     {
      "name": "Sheet push",
-     "desc": "",
+     "desc": "The page behind scales back slightly.",
      "star": false,
      "seen": "The page behind scales back slightly"
     },
     {
      "name": "Side drawer that pushes",
-     "desc": "",
+     "desc": "The page slides over.",
      "star": false,
      "seen": "The page slides over (Kopp nav 0:24)"
     },
     {
      "name": "Grows from its trigger",
-     "desc": "",
+     "desc": "The modal opens out of the button.",
      "star": false,
      "seen": "The modal opens out of the button"
     },
     {
      "name": "Glass window",
-     "desc": "",
+     "desc": "A floating translucent panel over content.",
      "star": false,
      "seen": "A floating translucent panel over content"
     },
     {
      "name": "Context menu",
-     "desc": "",
+     "desc": "Long-press shows actions with a preview.",
      "star": false,
      "seen": "Long-press shows actions with a preview"
     }
@@ -729,43 +771,43 @@
    "ways": [
     {
      "name": "Frosted glass",
-     "desc": "the CTA shrinks on scroll, the footer slides over it with a blur",
+     "desc": "The CTA shrinks on scroll, the footer slides over it with a blur.",
      "star": true,
      "seen": "0:06"
     },
     {
      "name": "Photo reveal",
-     "desc": "a photo fades in behind, text turns white, the footer rises over it",
+     "desc": "A photo fades in behind, text turns white, the footer rises over it.",
      "star": true,
      "seen": "0:14"
     },
     {
      "name": "Stretching letters",
-     "desc": "the wordmark's letters stretch down to different lengths",
+     "desc": "The wordmark's letters stretch down to different lengths.",
      "star": false,
      "seen": "0:22"
     },
     {
      "name": "Parallax from under an object",
-     "desc": "",
+     "desc": "The page lifts off like a lid and the footer was lying under it.",
      "star": false,
      "seen": "0:30"
     },
     {
      "name": "Huge logo, half blurred by the footer",
-     "desc": "",
+     "desc": "The name stands behind frosted glass, sharp above and soft below.",
      "star": true,
      "seen": "0:38"
     },
     {
      "name": "Staircase",
-     "desc": "steps slide in from both sides",
+     "desc": "Steps slide in from both sides.",
      "star": false,
      "seen": "0:49"
     },
     {
      "name": "Letters turn into photos on hover",
-     "desc": "",
+     "desc": "Point at a letter of the name and it becomes a window onto a picture.",
      "star": false,
      "seen": "0:58"
     }
@@ -783,133 +825,133 @@
    "ways": [
     {
      "name": "Felt texture",
-     "desc": "",
+     "desc": "Short soft fibres, no shine.",
      "star": false,
      "seen": "0:00"
     },
     {
      "name": "Fluted glass",
-     "desc": "",
+     "desc": "The picture behind breaks into upright ribs.",
      "star": true,
      "seen": "0:01"
     },
     {
      "name": "Thermal gradients",
-     "desc": "",
+     "desc": "The colours of a heat camera, red to blue.",
      "star": true,
      "seen": "0:02"
     },
     {
      "name": "Water ripples",
-     "desc": "",
+     "desc": "Light rings crossing a flat colour.",
      "star": false,
      "seen": "0:03"
     },
     {
      "name": "Speckled graphite",
-     "desc": "",
+     "desc": "Dark grey with fine bright specks.",
      "star": true,
      "seen": "0:04"
     },
     {
      "name": "Single-hue landscapes",
-     "desc": "",
+     "desc": "A photograph printed in one colour.",
      "star": false,
      "seen": "0:05"
     },
     {
      "name": "Blueprint grids",
-     "desc": "",
+     "desc": "Fine lines, measures and labels on blue.",
      "star": false,
      "seen": "0:07"
     },
     {
      "name": "Halftone",
-     "desc": "",
+     "desc": "Shade made of dots, as in old newspapers.",
      "star": false,
      "seen": "0:08"
     },
     {
      "name": "Grainy gradients",
-     "desc": "",
+     "desc": "A light with a soft edge and fine noise.",
      "star": true,
      "seen": "0:09"
     },
     {
      "name": "Grass texture",
-     "desc": "",
+     "desc": "A lawn seen from straight above.",
      "star": false,
      "seen": "0:10"
     },
     {
      "name": "Dithered images",
-     "desc": "",
+     "desc": "A photo reduced to two or three colours of pixel.",
      "star": true,
      "seen": "0:11"
     },
     {
      "name": "Paper texture",
-     "desc": "",
+     "desc": "Fibres and faint shade, as if printed.",
      "star": true,
      "seen": "0:12"
     },
     {
      "name": "Contour lines",
-     "desc": "",
+     "desc": "Map lines that follow invisible hills.",
      "star": true,
      "seen": "0:13"
     },
     {
      "name": "Cloud sky",
-     "desc": "",
+     "desc": "Slow, real clouds.",
      "star": true,
      "seen": "0:14"
     },
     {
      "name": "Pixel mosaics",
-     "desc": "",
+     "desc": "The picture in large squares.",
      "star": false,
      "seen": "0:15"
     },
     {
      "name": "Lens distortion",
-     "desc": "",
+     "desc": "The middle of the picture swells as under a glass.",
      "star": false,
      "seen": "0:16"
     },
     {
      "name": "Stippled gradients",
-     "desc": "",
+     "desc": "Light built from thousands of points.",
      "star": true,
      "seen": "0:18"
     },
     {
      "name": "Square-dot grids",
-     "desc": "",
+     "desc": "Small squares on a strict grid.",
      "star": true,
      "seen": "0:19"
     },
     {
      "name": "Blurred photos",
-     "desc": "",
+     "desc": "A photo so soft that only its colours are left.",
      "star": true,
      "seen": "0:20"
     },
     {
      "name": "Iridescent shapes",
-     "desc": "",
+     "desc": "Forms that change colour like a soap film.",
      "star": true,
      "seen": "0:20"
     },
     {
      "name": "Impressionist paintings",
-     "desc": "",
+     "desc": "A detail of an old painting, very large.",
      "star": true,
      "seen": "0:22"
     },
     {
      "name": "ASCII and pixels",
-     "desc": "",
+     "desc": "A picture made of letters and signs.",
      "star": false,
      "seen": "0:24"
     }
@@ -921,33 +963,69 @@
    "job": "make words arrive, change or respond in a way that helps reading or carries the brand; never slow the reader.",
    "twoPlusOne": "the third colour on one highlighted word at most.",
    "reels": [
-    "https://www.instagram.com/reel/DguwH7xo61O/",
-    "https://www.instagram.com/reel/DguzRP6OJqi/"
+    "https://www.instagram.com/reel/DguzRP6OJqi/",
+    "https://www.instagram.com/reel/DguwH7xo61O/"
    ],
    "ways": [
     {
-     "name": "KAWAI DESIGN, 100 text animations",
-     "desc": "",
-     "star": false,
-     "seen": ""
-    },
-    {
      "name": "Text scramble",
-     "desc": "",
+     "desc": "Letters run through others before the right ones settle.",
      "star": false,
-     "seen": ""
+     "seen": "Letters run through others before the right ones settle"
     },
     {
-     "name": "Line mask reveal after a preloader",
-     "desc": "",
+     "name": "Line mask reveal",
+     "desc": "Each line rises from behind an edge, one after another.",
      "star": false,
-     "seen": ""
+     "seen": "Each line rises from behind an edge, one after another"
     },
     {
-     "name": "Owner-approved",
-     "desc": "",
+     "name": "Reading line",
+     "desc": "Words light up one by one as you scroll past them.",
      "star": false,
-     "seen": ""
+     "seen": "Words light up one by one as you scroll past them"
+    },
+    {
+     "name": "Type drum",
+     "desc": "Lines turn on a drum, and the one facing you is the largest.",
+     "star": false,
+     "seen": "Lines turn on a drum, and the one facing you is the largest"
+    },
+    {
+     "name": "Stretch with speed",
+     "desc": "Letters get wider the faster you scroll, and settle when you stop.",
+     "star": false,
+     "seen": "Letters get wider the faster you scroll, and settle when you stop"
+    },
+    {
+     "name": "Words on a path",
+     "desc": "A sentence travels along a drawn curve.",
+     "star": false,
+     "seen": "A sentence travels along a drawn curve"
+    },
+    {
+     "name": "Rolling digits",
+     "desc": "Each figure turns on its own wheel.",
+     "star": false,
+     "seen": "Each figure turns on its own wheel"
+    },
+    {
+     "name": "Anagram",
+     "desc": "The same letters change places and make another word.",
+     "star": false,
+     "seen": "The same letters change places and make another word"
+    },
+    {
+     "name": "Dust to letters",
+     "desc": "Hold, and a word gathers out of particles.",
+     "star": false,
+     "seen": "Hold, and a word gathers out of particles"
+    },
+    {
+     "name": "Overprint",
+     "desc": "Two inks slide over each other and mix where they meet.",
+     "star": false,
+     "seen": "Two inks slide over each other and mix where they meet"
     }
    ]
   },
@@ -962,55 +1040,55 @@
    "ways": [
     {
      "name": "Fluid simulation under the cursor",
-     "desc": "",
+     "desc": "Colour swirls behind the pointer like ink in water.",
      "star": false,
      "seen": "getlayers.ai/layer/altitude"
     },
     {
      "name": "Image trail",
-     "desc": "",
+     "desc": "A photo drops every 90 px or so of pointer travel.",
      "star": false,
      "seen": "getlayers.ai/layer/dantora"
     },
     {
      "name": "Scroll-driven 3D particles along a path",
-     "desc": "",
+     "desc": "Thousands of points fly along a line as you scroll.",
      "star": false,
      "seen": "getlayers.ai/layer/relay"
     },
     {
      "name": "3D carousel on a cylinder",
-     "desc": "",
+     "desc": "Pictures stand on a drum that turns with the scroll.",
      "star": true,
      "seen": "getlayers.ai/layer/stride"
     },
     {
      "name": "Image mask reveal",
-     "desc": "",
+     "desc": "The card opens like a shutter while its photo zooms out.",
      "star": true,
      "seen": "getlayers.ai/layer/northwall"
     },
     {
      "name": "Halftone video scrubbed by the cursor",
-     "desc": "",
+     "desc": "A film made of dots, and your pointer moves its time.",
      "star": false,
      "seen": "getlayers.ai/layer/stackside"
     },
     {
      "name": "Text scramble",
-     "desc": "",
+     "desc": "Letters run through others before the right ones settle.",
      "star": false,
      "seen": "getlayers.ai/layer/creative-director"
     },
     {
      "name": "Ripple distortion",
-     "desc": "",
+     "desc": "The picture bends in rings where you touch it.",
      "star": false,
      "seen": "getlayers.ai/layer/herbier-blanc"
     },
     {
      "name": "Hover image preview",
-     "desc": "",
+     "desc": "Point at a name and its picture appears beside it.",
      "star": false,
      "seen": "getlayers.ai/layer/halden"
     }
@@ -1024,40 +1102,58 @@
    "reels": [],
    "ways": [
     {
-     "name": "Image follows the cursor over a list",
-     "desc": "",
+     "name": "Image follows the cursor",
+     "desc": "A picture of the row under your pointer travels with it.",
      "star": false,
-     "seen": ""
+     "seen": "A picture of the row under your pointer travels with it"
     },
     {
      "name": "Image trail",
-     "desc": "",
+     "desc": "Pictures drop behind the pointer and fade.",
      "star": false,
-     "seen": ""
+     "seen": "Pictures drop behind the pointer and fade"
     },
     {
      "name": "Fluid under the cursor",
-     "desc": "",
+     "desc": "Colour swirls behind the pointer.",
      "star": false,
-     "seen": ""
+     "seen": "Colour swirls behind the pointer"
     },
     {
-     "name": "Ripple (Dzianis 0:36) and halftone scrubbed by the cursor",
-     "desc": "",
+     "name": "Ripple",
+     "desc": "The picture bends in rings where you touch it.",
      "star": false,
-     "seen": ""
+     "seen": "The picture bends in rings where you touch it"
     },
     {
-     "name": "Magnetic button, spotlight that reveals a hidden layer, custom cursor that changes label",
-     "desc": "",
+     "name": "Scrub a film",
+     "desc": "The pointer moves a film forward and back, drawn in dots.",
      "star": false,
-     "seen": ""
+     "seen": "The pointer moves a film forward and back, drawn in dots"
     },
     {
-     "name": "The pointer touches something real",
-     "desc": "",
+     "name": "Magnetic button",
+     "desc": "The button leans towards a pointer that comes near.",
      "star": false,
-     "seen": ""
+     "seen": "The button leans towards a pointer that comes near"
+    },
+    {
+     "name": "Spotlight",
+     "desc": "A circle of light shows a second layer under the first.",
+     "star": false,
+     "seen": "A circle of light shows a second layer under the first"
+    },
+    {
+     "name": "Cursor with a word",
+     "desc": "The cursor says what a press will do: View, Drag, Play.",
+     "star": false,
+     "seen": "The cursor says what a press will do: View, Drag, Play"
+    },
+    {
+     "name": "Something real to touch",
+     "desc": "The pointer moves dust, water or a lens.",
+     "star": false,
+     "seen": "The pointer moves dust, water or a lens"
     }
    ]
   },
@@ -1069,28 +1165,52 @@
    "reels": [],
    "ways": [
     {
-     "name": "Shared element / morph",
-     "desc": "",
+     "name": "Shared element",
+     "desc": "A card grows into its page, a button into its screen.",
      "star": false,
-     "seen": ""
+     "seen": "A card grows into its page, a button into its screen"
     },
     {
-     "name": "Sheet push / pop, curtain wipe (clip-path), page drop (Kopp nav 0:58), diagonal page move (Kopp nav 0:44), zoom-through",
-     "desc": "",
+     "name": "Sheet push and pop",
+     "desc": "The old page steps back a little while the new one slides over it.",
      "star": false,
-     "seen": ""
+     "seen": "The old page steps back a little while the new one slides over it"
     },
     {
-     "name": "Paper and sheet material (reference quality \"Transitions made of paper and sheets\"",
-     "desc": "",
+     "name": "Curtain wipe",
+     "desc": "An edge crosses the screen and the next page is behind it.",
      "star": false,
-     "seen": ""
+     "seen": "An edge crosses the screen and the next page is behind it"
     },
     {
-     "name": "Section transitions",
-     "desc": "",
+     "name": "Page drop",
+     "desc": "The page falls away and the other pages stand stacked above it.",
      "star": false,
-     "seen": ""
+     "seen": "The page falls away and the other pages stand stacked above it"
+    },
+    {
+     "name": "Diagonal move",
+     "desc": "The page leaves towards one corner, the next comes from the other.",
+     "star": false,
+     "seen": "The page leaves towards one corner, the next comes from the other"
+    },
+    {
+     "name": "Zoom through",
+     "desc": "You fly into a detail of this page and it is the next page.",
+     "star": false,
+     "seen": "You fly into a detail of this page and it is the next page"
+    },
+    {
+     "name": "Paper",
+     "desc": "Pages tear, peel or turn like sheets.",
+     "star": false,
+     "seen": "Pages tear, peel or turn like sheets"
+    },
+    {
+     "name": "Section change",
+     "desc": "The end of one section becomes the start of the next.",
+     "star": false,
+     "seen": "The end of one section becomes the start of the next"
     }
    ]
   },
@@ -1102,76 +1222,76 @@
    "reels": [],
    "ways": [
     {
-     "name": "Odometer / rolling digits",
-     "desc": "",
+     "name": "Rolling digits",
+     "desc": "Digits roll to the new value, never jump.",
      "star": false,
-     "seen": ""
+     "seen": "Digits roll to the new value, never jump"
     },
     {
-     "name": "Count up once when the number enters view; never loop",
-     "desc": "",
+     "name": "Count up once",
+     "desc": "The number runs up when it comes into view, then stays.",
      "star": false,
-     "seen": ""
+     "seen": "The number runs up when it comes into view, then stays"
     },
     {
-     "name": "Delta against a baseline",
-     "desc": "",
+     "name": "Against a baseline",
+     "desc": "\"+12 min vs scheduled\" instead of a bare number.",
      "star": false,
-     "seen": ""
+     "seen": "\"+12 min vs scheduled\" instead of a bare number"
     },
     {
      "name": "State in words and colour",
-     "desc": "",
+     "desc": "A plain word for each state, with colour as the second sign.",
      "star": false,
-     "seen": ""
+     "seen": "A plain word for each state, with colour as the second sign"
     },
     {
-     "name": "Sparkline beside the figure, a small chart with one highlighted point",
-     "desc": "",
+     "name": "Sparkline beside the figure",
+     "desc": "A small chart with one point marked.",
      "star": false,
-     "seen": ""
+     "seen": "A small chart with one point marked"
     },
     {
-     "name": "Scroll-scrubbed big numbers for a story",
-     "desc": "",
+     "name": "Big numbers you scroll through",
+     "desc": "A figure fills the screen and changes as you scroll.",
      "star": false,
-     "seen": ""
+     "seen": "A figure fills the screen and changes as you scroll"
     },
     {
-     "name": "Real terrain / map as data (Ridgeline reference",
-     "desc": "",
+     "name": "Real terrain as data",
+     "desc": "A landscape drawn from measured heights.",
      "star": false,
-     "seen": ""
+     "seen": "A landscape drawn from measured heights"
     },
     {
      "name": "Scrub the chart with a thumb",
-     "desc": "",
+     "desc": "A hairline follows the finger and the big number becomes that day's value.",
      "star": false,
-     "seen": ""
+     "seen": "A hairline follows the finger and the big number becomes that day's value"
     },
     {
-     "name": "Separators slide as you type an amount",
-     "desc": "",
+     "name": "Separators slide as you type",
+     "desc": "Commas move over while you enter an amount.",
      "star": false,
-     "seen": ""
+     "seen": "Commas move over while you enter an amount"
     },
     {
      "name": "One score, open for detail",
-     "desc": "",
+     "desc": "One number for the night, the reasons one tap away.",
      "star": false,
-     "seen": ""
+     "seen": "One number for the night, the reasons one tap away"
     },
     {
-     "name": "Full-screen chart, one tap to switch what it shows",
-     "desc": "",
+     "name": "Full-screen chart",
+     "desc": "One tap changes what it shows.",
      "star": false,
-     "seen": ""
+     "seen": "One tap changes what it shows"
     },
     {
      "name": "Progress without guilt",
-     "desc": "",
+     "desc": "Counts towards 60 times, with no streak to break.",
      "star": false,
-     "seen": ""
+     "seen": "Counts towards 60 times, with no streak to break"
     }
    ]
   },
@@ -1187,67 +1307,67 @@
    "ways": [
     {
      "name": "A game made of the 404",
-     "desc": "",
+     "desc": "Space Invaders, brick breaker made of the page, Tetris of 4s and 0s, warp speed, tilt maze that spells 404.",
      "star": false,
      "seen": "Space Invaders (0:04), brick breaker made of the page (0:10), Tetris of 4s and 0s (0:15), warp speed (0:20), tilt maze that spells 404 (0:27)"
     },
     {
      "name": "Falling numbers",
-     "desc": "",
+     "desc": "4s and 0s tumble down the screen forever; no game.",
      "star": false,
      "seen": "4s and 0s tumble down the screen forever; no game"
     },
     {
      "name": "Find the hidden character",
-     "desc": "",
+     "desc": "A search game in a wall of stickers.",
      "star": false,
      "seen": "A search game in a wall of stickers"
     },
     {
      "name": "Skeletons over spinners",
-     "desc": "",
+     "desc": "The loading state already has the final layout.",
      "star": false,
      "seen": "The loading state already has the final layout"
     },
     {
      "name": "Short first-visit preloader",
-     "desc": "",
+     "desc": "≤ 1.2 s, skipped on revisit, then the text reveals.",
      "star": false,
      "seen": "≤ 1.2 s, skipped on revisit, then the text reveals"
     },
     {
      "name": "Rolling numbers, honest progress",
-     "desc": "",
+     "desc": "Digits roll; progress never goes backwards.",
      "star": false,
      "seen": "Digits roll; progress never goes backwards"
     },
     {
      "name": "Error in place, with the fix",
-     "desc": "",
+     "desc": "Says what happened and how to fix it; shake + haptic for a wrong code.",
      "star": false,
      "seen": "Says what happened and how to fix it; shake + haptic for a wrong code"
     },
     {
      "name": "Empty with one action",
-     "desc": "",
+     "desc": "One sentence of why it's empty and the button that fills it.",
      "star": false,
      "seen": "One sentence of why it's empty and the button that fills it"
     },
     {
      "name": "Live state at a glance",
-     "desc": "",
+     "desc": "The state lives on the item itself (Dynamic Island, Flighty).",
      "star": false,
      "seen": "The state lives on the item itself (Dynamic Island, Flighty)"
     },
     {
      "name": "A miss is not a failure",
-     "desc": "",
+     "desc": "Rest days keep the streak alive; the empty day is framed as recovery.",
      "star": false,
      "seen": "Rest days keep the streak alive; the empty day is framed as recovery"
     },
     {
      "name": "Something to play with while waiting",
-     "desc": "",
+     "desc": "The logo is a fidget spinner.",
      "star": false,
      "seen": "The logo is a fidget spinner"
     }
@@ -1262,63 +1382,57 @@
    "ways": [
     {
      "name": "A gesture that teaches the product",
-     "desc": "",
+     "desc": "You draw a zero, and that is how you begin.",
      "star": false,
-     "seen": ""
+     "seen": "You draw a zero, and that is how you begin"
     },
     {
      "name": "Time of day as state",
-     "desc": "",
+     "desc": "The first screen looks like the hour it is.",
      "star": false,
-     "seen": ""
+     "seen": "The first screen looks like the hour it is"
     },
     {
      "name": "Value first, account later",
-     "desc": "",
+     "desc": "You use the thing before it asks who you are.",
      "star": false,
-     "seen": ""
+     "seen": "You use the thing before it asks who you are"
     },
     {
-     "name": "One question per screen with a visible progress line that never goes back",
-     "desc": "",
+     "name": "One question per screen",
+     "desc": "One large question, and a line of progress that never goes back.",
      "star": false,
-     "seen": ""
+     "seen": "One large question, and a line of progress that never goes back"
     },
     {
      "name": "Live preview",
-     "desc": "",
+     "desc": "The result changes with every answer.",
      "star": false,
-     "seen": ""
+     "seen": "The result changes with every answer"
     },
     {
-     "name": "Permission asks in context, right before the feature needs them, with a sentence of why",
-     "desc": "",
+     "name": "Ask when it is needed",
+     "desc": "The permission comes with its reason, right before the feature.",
      "star": false,
-     "seen": ""
+     "seen": "The permission comes with its reason, right before the feature"
     },
     {
      "name": "Start from what they already have",
-     "desc": "",
+     "desc": "Your own photos fill the first weeks, so it is never empty.",
      "star": false,
-     "seen": ""
+     "seen": "Your own photos fill the first weeks, so it is never empty"
     },
     {
-     "name": "A voice or a guide character",
-     "desc": "",
+     "name": "A guide with a voice",
+     "desc": "Somebody with a character shows you round.",
      "star": false,
-     "seen": ""
+     "seen": "Somebody with a character shows you round"
     },
     {
      "name": "Help them name it",
-     "desc": "",
+     "desc": "It helps you find the right word for what you feel.",
      "star": false,
-     "seen": ""
-    },
-    {
-     "name": "No three-slide carousel of illustration, headline, dots and Skip; a paywall comes after the first value moment",
-     "desc": "",
-     "star": false,
-     "seen": ""
+     "seen": "It helps you find the right word for what you feel"
     }
    ]
   },
@@ -1333,33 +1447,39 @@
    "ways": [
     {
      "name": "Liquid metal logo",
-     "desc": "",
+     "desc": "The mark is poured in moving chrome.",
      "star": true,
-     "seen": ""
+     "seen": "The mark is poured in moving chrome"
     },
     {
-     "name": "Animated logo reveal",
-     "desc": "",
+     "name": "Logo opens the page",
+     "desc": "Letters slide in, then the mark lifts and the page is behind it.",
      "star": false,
-     "seen": ""
+     "seen": "Letters slide in, then the mark lifts and the page is behind it"
     },
     {
-     "name": "Logo fills up as the loader",
-     "desc": "",
+     "name": "Logo fills up",
+     "desc": "The mark fills like a glass while the page loads.",
      "star": false,
-     "seen": ""
+     "seen": "The mark fills like a glass while the page loads"
     },
     {
-     "name": "Huge logo half hidden under the footer blur (Kopp footers 0:38); stretching letters",
-     "desc": "",
+     "name": "Half hidden under the footer",
+     "desc": "A huge name, sharp above the glass and soft behind it.",
      "star": false,
-     "seen": ""
+     "seen": "A huge name, sharp above the glass and soft behind it"
     },
     {
-     "name": "Vector wordmark with construction lines",
-     "desc": "",
+     "name": "Stretching letters",
+     "desc": "The letters of the name run down to different lengths.",
      "star": false,
-     "seen": ""
+     "seen": "The letters of the name run down to different lengths"
+    },
+    {
+     "name": "Construction lines",
+     "desc": "The mark is drawn with the lines and circles it was built from.",
+     "star": false,
+     "seen": "The mark is drawn with the lines and circles it was built from"
     }
    ]
   }

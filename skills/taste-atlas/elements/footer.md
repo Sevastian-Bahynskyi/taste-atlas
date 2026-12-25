@@ -11,10 +11,10 @@ Reel https://www.instagram.com/reel/DgtEFA2ItQ-/ (Kopp; all from Details' 400 fo
 | Frosted glass ★: the CTA shrinks on scroll, the footer slides over it with a blur | 0:06 |
 | Photo reveal ★: a photo fades in behind, text turns white, the footer rises over it | 0:14 |
 | Stretching letters: the wordmark's letters stretch down to different lengths | 0:22 |
-| Parallax from under an object | 0:30 |
-| Huge logo, half blurred by the footer ★ | 0:38 |
+| Parallax from under an object: the page lifts off like a lid and the footer was lying under it | 0:30 |
+| Huge logo, half blurred by the footer ★: the name stands behind frosted glass, sharp above and soft below | 0:38 |
 | Staircase: steps slide in from both sides | 0:49 |
-| Letters turn into photos on hover | 0:58 |
+| Letters turn into photos on hover: point at a letter of the name and it becomes a window onto a picture | 0:58 |
 
 **Also:** the curtain reveal (footer fixed under the page, the page lifts away), a giant wordmark cropped by the viewport, a sitemap set as an index.
 

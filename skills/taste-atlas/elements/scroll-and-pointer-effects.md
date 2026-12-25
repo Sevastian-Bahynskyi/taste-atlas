@@ -8,15 +8,15 @@
 **Dzianis, 9 effects** (all are getlayers.ai layers; open them live): https://www.instagram.com/reel/DguzRP6OJqi/
 | Way | Live reference | At |
 |---|---|---|
-| Fluid simulation under the cursor | getlayers.ai/layer/altitude | 0:00 |
-| Image trail (a photo every ~90 px of cursor travel) | getlayers.ai/layer/dantora | 0:05 |
-| Scroll-driven 3D particles along a path | getlayers.ai/layer/relay | 0:10 |
-| 3D carousel on a cylinder ★ | getlayers.ai/layer/stride | 0:16 |
-| Image mask reveal (card unmasks as the photo zooms out) ★ | getlayers.ai/layer/northwall | 0:21 |
-| Halftone video scrubbed by the cursor | getlayers.ai/layer/stackside | 0:26 |
-| Text scramble | getlayers.ai/layer/creative-director | 0:31 |
-| Ripple distortion | getlayers.ai/layer/herbier-blanc | 0:36 |
-| Hover image preview | getlayers.ai/layer/halden | 0:41 |
+| Fluid simulation under the cursor: colour swirls behind the pointer like ink in water | getlayers.ai/layer/altitude | 0:00 |
+| Image trail: a photo drops every 90 px or so of pointer travel | getlayers.ai/layer/dantora | 0:05 |
+| Scroll-driven 3D particles along a path: thousands of points fly along a line as you scroll | getlayers.ai/layer/relay | 0:10 |
+| 3D carousel on a cylinder ★: pictures stand on a drum that turns with the scroll | getlayers.ai/layer/stride | 0:16 |
+| Image mask reveal ★: the card opens like a shutter while its photo zooms out | getlayers.ai/layer/northwall | 0:21 |
+| Halftone video scrubbed by the cursor: a film made of dots, and your pointer moves its time | getlayers.ai/layer/stackside | 0:26 |
+| Text scramble: letters run through others before the right ones settle | getlayers.ai/layer/creative-director | 0:31 |
+| Ripple distortion: the picture bends in rings where you touch it | getlayers.ai/layer/herbier-blanc | 0:36 |
+| Hover image preview: point at a name and its picture appears beside it | getlayers.ai/layer/halden | 0:41 |
 
 **Owner-approved ("Scroll in depth", every one ★ loved on 11 Dec, seen live):** `r4-page-tilt-plane` (the page leans back into a plane: the 3D fly-through), `r4-hyperspace-poster-tunnel`, `r4-tilted-drum`, `r4-genie-pinch-list`, `r4-cursor-swarm-build`, `r4-can-label-swap`, `r4-layered-zoom-through`, `r4-block-tunnel-glide`, `r4-spline-gallery-walk`, `r4-diorama-dolly`, `r4-inside-image-tube`, `r4-sticky-grid-assemble`, `r4-scrubbed-bento`, `r4-elastic-lag-wall`, `r4-velocity-skew-stack`, `r4-waypoint-traveller`, `r4-layout-formations`, `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed`, `r4-tilted-route-map`, `r4-ghost-trails-type`, `r4-pinned-horizontal-ribbon`, `r4-page-turn-book`. Rejected live: `r4-tea-box-turn`, `r4-contour-map-camera`, `r4-frame-sequence-vase`. All in the [library](../library/INDEX.md#scroll-and-pointer-effects), running code included.
 **Owner's note on physics toys** ("Things with weight"): "Most of them are useless": a toy without a job fails.

@@ -58,7 +58,7 @@
 .thinks-d-row b { font: 500 12px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .thinks-d-row em { font: 400 12px var(--mono); font-style: normal; color: var(--dim); }
 .thinks-d-phone-bar { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; pointer-events: none; }
-.thinks-d-bar { pointer-events: auto; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--k3) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); overflow: hidden; transition: padding .2s var(--e); }
+.thinks-d-bar { pointer-events: auto; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--k3) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); overflow: hidden; transition: padding .2s var(--e); }
 .thinks-d-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 48px; height: 44px; border-radius: 999px; color: var(--dim); transition: color .2s, height .2s var(--e), width .28s var(--e), opacity .2s; }
 .thinks-d-tab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .thinks-d-tab span { font: 500 12px var(--mono); transition: opacity .2s, max-height .2s; max-height: 12px; overflow: hidden; }
@@ -157,13 +157,13 @@
 .thinks-d-fg-cta span { font: 400 12px var(--mono); color: var(--dim); }
 .thinks-d-fg-foot {
   position: absolute; left: 0; right: 0; bottom: 0; height: 46%; padding: 18px 7cqw; display: flex; justify-content: space-between; align-items: flex-end;
-  background: color-mix(in srgb, var(--b) 10%, transparent); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  background: color-mix(in srgb, var(--b) 10%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
   border-top: 1px solid color-mix(in srgb, var(--b) 24%, transparent); font: 500 12px var(--mono); will-change: transform;
 }
 .thinks-d-hb-word { position: absolute; left: 50%; bottom: -14cqh; translate: -50% 0; font: 900 60cqh/.8 var(--display); font-variation-settings: "wdth" 140; white-space: nowrap; }
 .thinks-d-hb-glass {
   position: absolute; left: 0; right: 0; bottom: 0; height: 38%; padding: 0 7cqw; display: flex; align-items: center; gap: 16px; font: 500 12px var(--mono);
-  background: color-mix(in srgb, var(--k) 40%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--k) 40%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line);
 }
 .thinks-d-hb-glass .thinks-d-go { margin-left: auto; }
 .thinks-d-cu-foot { position: absolute; inset: 0; padding: 7cqh 7cqw; display: flex; flex-direction: column; justify-content: space-between; }

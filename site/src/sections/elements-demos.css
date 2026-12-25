@@ -173,7 +173,7 @@ html.skin-on .elements-hold-label { font-size: min(13cqh, 9.6cqw); }
 .elements-ft-cta span { font: 400 12px var(--mono); color: var(--dim); }
 .elements-ft-cta b { max-width: 62cqw; font: 900 min(10cqh, 9cqw)/.9 var(--display); font-variation-settings: "wdth" 115; text-transform: uppercase; color: var(--pop); }
 .elements-ft-word { position: absolute; left: 0; right: 0; bottom: 9cqh; text-align: center; font: 900 25cqw/.78 var(--display); font-variation-settings: "wdth" 118, "wght" 900; letter-spacing: -.02em; color: var(--b); white-space: nowrap; }
-.elements-ft-glass { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: color-mix(in srgb, var(--b) 8%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 4cqh 7cqw; }
+.elements-ft-glass { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: color-mix(in srgb, var(--b) 8%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px) saturate(1.2); border-top: 1px solid var(--line); padding: 4cqh 7cqw; }
 .elements-ft-cols { display: flex; gap: 8cqw; font: 400 12px/1.5 var(--mono); color: var(--b2); }
 .elements-ft-cols i { display: block; font-style: normal; color: var(--dim); margin-bottom: 4px; }
 .elements-ft-hint { position: absolute; right: 5cqw; top: 8cqh; white-space: nowrap; margin: 0; font: 400 12px var(--mono); color: var(--dim); }

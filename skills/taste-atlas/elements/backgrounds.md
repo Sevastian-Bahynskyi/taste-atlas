@@ -8,28 +8,28 @@
 Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.com/reel/DffEWqKhKWo/ (times from his on-screen timer)
 | Way | At | Build |
 |---|---|---|
-| Felt texture | 0:00 | photo texture or noise + normal-ish shading |
-| Fluted glass ★ | 0:01 | Paper Shaders `FlutedGlass`, or repeating gradient + `backdrop-filter` |
-| Thermal gradients ★ | 0:02 | Paper Shaders heatmap-style gradient / gradient map |
-| Water ripples | 0:03 | Paper Shaders `Water`, or a displacement shader |
-| Speckled graphite ★ | 0:04 | noise + specks shader, or a texture |
-| Single-hue landscapes | 0:05 | duotone photograph |
-| Blueprint grids | 0:07 | CSS grid lines + labels |
-| Halftone | 0:08 | Paper Shaders `Halftone` |
-| Grainy gradients ★ | 0:09 | [premium gradients](#premium-gradients): `grain-light/mesh/silk.frag`, or `grain-gradient.css`; Paper Shaders `GrainGradient` |
-| Grass texture | 0:10 | photo texture |
-| Dithered images ★ | 0:11 | Paper Shaders `Dithering` / `ImageDithering` |
-| Paper texture ★ | 0:12 | Paper Shaders `PaperTexture` |
-| Contour lines ★ | 0:13 | marching squares on noise, or SVG |
-| Cloud sky ★ | 0:14 | photo, or a cloud shader (Originkit has one) |
-| Pixel mosaics | 0:15 | pixelate shader / CSS `image-rendering` |
-| Lens distortion | 0:16 | refraction shader |
-| Stippled gradients ★ | 0:18 | stipple/dot shader |
-| Square-dot grids ★ | 0:19 | `radial-gradient` dot grid |
-| Blurred photos ★ | 0:20 | photo + heavy blur, colour from the brand |
-| Iridescent shapes ★ | 0:20 | thin-film shader / Paper `LiquidMetal` tinted |
-| Impressionist paintings ★ | 0:22 | public-domain paintings (Met, Rijksmuseum open access) |
-| ASCII and pixels | 0:24 | ASCII shader (getlayers has a free tool) |
+| Felt texture: short soft fibres, no shine | 0:00 | photo texture or noise + normal-ish shading |
+| Fluted glass ★: the picture behind breaks into upright ribs | 0:01 | Paper Shaders `FlutedGlass`, or repeating gradient + `backdrop-filter` |
+| Thermal gradients ★: the colours of a heat camera, red to blue | 0:02 | Paper Shaders heatmap-style gradient / gradient map |
+| Water ripples: light rings crossing a flat colour | 0:03 | Paper Shaders `Water`, or a displacement shader |
+| Speckled graphite ★: dark grey with fine bright specks | 0:04 | noise + specks shader, or a texture |
+| Single-hue landscapes: a photograph printed in one colour | 0:05 | duotone photograph |
+| Blueprint grids: fine lines, measures and labels on blue | 0:07 | CSS grid lines + labels |
+| Halftone: shade made of dots, as in old newspapers | 0:08 | Paper Shaders `Halftone` |
+| Grainy gradients ★: a light with a soft edge and fine noise | 0:09 | [premium gradients](#premium-gradients): `grain-light/mesh/silk.frag`, or `grain-gradient.css`; Paper Shaders `GrainGradient` |
+| Grass texture: a lawn seen from straight above | 0:10 | photo texture |
+| Dithered images ★: a photo reduced to two or three colours of pixel | 0:11 | Paper Shaders `Dithering` / `ImageDithering` |
+| Paper texture ★: fibres and faint shade, as if printed | 0:12 | Paper Shaders `PaperTexture` |
+| Contour lines ★: map lines that follow invisible hills | 0:13 | marching squares on noise, or SVG |
+| Cloud sky ★: slow, real clouds | 0:14 | photo, or a cloud shader (Originkit has one) |
+| Pixel mosaics: the picture in large squares | 0:15 | pixelate shader / CSS `image-rendering` |
+| Lens distortion: the middle of the picture swells as under a glass | 0:16 | refraction shader |
+| Stippled gradients ★: light built from thousands of points | 0:18 | stipple/dot shader |
+| Square-dot grids ★: small squares on a strict grid | 0:19 | `radial-gradient` dot grid |
+| Blurred photos ★: a photo so soft that only its colours are left | 0:20 | photo + heavy blur, colour from the brand |
+| Iridescent shapes ★: forms that change colour like a soap film | 0:20 | thin-film shader / Paper `LiquidMetal` tinted |
+| Impressionist paintings ★: a detail of an old painting, very large | 0:22 | public-domain paintings (Met, Rijksmuseum open access) |
+| ASCII and pixels: a picture made of letters and signs | 0:24 | ASCII shader (getlayers has a free tool) |
 
 **From the repos reel** (Cindy, https://www.instagram.com/reel/DdrK2xeJY15/): moving gradients ★ (0:41), liquid metal logo ★ (0:48, Paper `LiquidMetal` / liquid.paper.design), 3D scenes ★ (0:27, React Three Fiber).
 

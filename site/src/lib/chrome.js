@@ -96,11 +96,18 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const typing = (t) => t && t.closest && t.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']");
 const expoInOut = (t) => (t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2);
 
+/** Focus goes where the page went, or the next Tab would take the page back to the link that was pressed. */
+function arrive(el) {
+  if (!(el instanceof HTMLElement) || el.contains(document.activeElement)) return;
+  if (!el.matches("a[href], button, input, [tabindex]")) el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+}
+
 /** Smooth jump to an element / id / y. */
 export function scrollToTarget(target, onDone) {
   const el = typeof target === "string" ? (target === "top" ? 0 : document.getElementById(target)) : target;
   if (el == null) return false;
-  lenis.scrollTo(el, { duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: onDone });
+  lenis.scrollTo(el, { duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } });
   return true;
 }
 
@@ -158,7 +165,7 @@ function buildNav(atlas) {
   nav.innerHTML = `
     <div class="chrome-pill">
       <a class="chrome-home" href="#top" aria-label="Taste Atlas, back to top" data-cursor="Top"><span class="chrome-logo" aria-hidden="true">Taste Atlas</span></a>
-      <button class="chrome-btn chrome-find" type="button" data-cursor="Search" aria-label="Search the atlas (press /)"><span>Search</span><kbd>/</kbd></button>
+      <button class="chrome-btn chrome-find" type="button" data-cursor="Search" aria-label="Search the atlas"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="m13 13 4.4 4.4"/></svg><span>Search</span><kbd>/</kbd></button>
       <button class="chrome-btn chrome-open" type="button" aria-expanded="false" aria-controls="chrome-menu" data-cursor="Open">
         <span class="chrome-open-label">Index</span><span class="chrome-burger" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -166,7 +173,6 @@ function buildNav(atlas) {
       <i class="chrome-prog" aria-hidden="true"></i>
     </div>`;
   const platform = platformSwitch("web");
-  document.body.append(nav, platform);
   chrome.nav = nav;
 
   const fams = families(atlas);
@@ -192,17 +198,18 @@ function buildNav(atlas) {
       </nav>
       <p class="chrome-menu-foot label"><span>Press <kbd>/</kbd> to search ${atlas.stats.ways} ways and ${atlas.stats.styles} styles</span><span>Esc closes</span></p>
     </div>`;
-  document.body.append(menu);
   const shade = h("button", "chrome-shade");
   shade.type = "button"; shade.setAttribute("aria-label", "Close index"); shade.tabIndex = -1;
-  document.body.append(shade);
-
+  // first in the document, so the first Tab is the way around
   const page = document.getElementById("app");
+  page.before(nav, menu, platform, shade);
+
   const openBtn = nav.querySelector(".chrome-open");
   const openLabel = nav.querySelector(".chrome-open-label");
   const inner = menu.querySelector(".chrome-menu-in");
   const rows = [...menu.querySelectorAll(".chrome-row")];
   const height = () => Math.min(680, Math.round(innerHeight * 0.78));
+  menu.style.setProperty("--rows", SECTIONS.length + 1);
   let H = height();
 
   function apply() {
@@ -266,19 +273,19 @@ function buildNav(atlas) {
 function initDock(nav, platform) {
   const home = nav.querySelector(".chrome-home"), logo = nav.querySelector(".chrome-logo"), pill = nav.querySelector(".chrome-pill");
   const root = document.documentElement;
-  let w = 0, lastP = -1;
+  let docked = null;
   const place = () => {
-    // the hero says the name in letters a third of a screen high; the pill says it once those have gone
-    const p = gsap.utils.clamp(0, 1, (view.y - view.h * 0.3) / (view.h * 0.3));
-    if (p === lastP) return;
-    lastP = p;
-    home.style.width = (p * w).toFixed(1) + "px";
-    logo.style.transform = p === 1 ? "" : `translateY(${((1 - p) * 110).toFixed(1)}%)`;
-    home.tabIndex = p > 0.5 ? 0 : -1;
+    // The hero says the name in letters a third of a screen high; once those have gone the pill says it. One timed move
+    // past a line, not a scrub: wherever you stop, the name is either there or not.
+    const now = view.y > view.h * 0.55;
+    if (now === docked) return;
+    docked = now;
+    nav.classList.toggle("is-docked", now);
+    home.tabIndex = now ? 0 : -1;
     // Web or Mobile is a choice for the door and for the index; past the hero that corner belongs to the page
-    platform.classList.toggle("is-away", p > 0);
+    platform.classList.toggle("is-away", now);
   };
-  const measure = () => { w = Math.ceil(logo.getBoundingClientRect().width); lastP = -1; place(); };
+  const measure = () => { home.style.setProperty("--w", Math.ceil(logo.offsetWidth) + "px"); place(); };
   onFrame(place);
   document.fonts?.ready.then(measure);
   addEventListener("resize", measure);

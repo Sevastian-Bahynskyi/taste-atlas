@@ -5,18 +5,20 @@
 **Owner's verdicts first:** [library block](../library/INDEX.md#numbers-data) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
 
 ## Ways to do it
-- **Odometer / rolling digits:** digits roll, never jump (owner-approved in "Type that moves": demo `r4-odometer`). Tabular figures always.
-- **Count up once** when the number enters view; never loop.
-- **Delta against a baseline:** "+12 min vs scheduled" (Flighty reference) beats a bare number.
-- **State in words and colour:** a plain-language label per state, colour as a second channel.
-- **Sparkline beside the figure**, a small chart with one highlighted point.
-- **Scroll-scrubbed big numbers** for a story (Apple AirPods reference).
-- **Real terrain / map as data** (Ridgeline reference: contour lines from elevation data).
-- **Scrub the chart with a thumb:** a hairline follows the finger, ticks at each point, the big number becomes that day's value (Robinhood, Apple Stocks; app demo `n-chart-scrub`, [native block](../native/INDEX.md#numbers-data)).
-- **Separators slide as you type** an amount (Family, https://benji.org/family-values).
-- **One score, open for detail:** one number for recovery or sleep, the breakdown one tap away (Bevel, https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249).
-- **Full-screen chart, one tap to switch** what it shows (Tide Guide, ADA 2026 Visuals, https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071).
-- **Progress without guilt:** count towards 60 repetitions, no streak to break ((Not Boring) Habits, https://apps.apple.com/us/app/not-boring-habits/id1593891243).
+| Way | What happens | Live and build |
+|---|---|---|
+| Rolling digits | Digits roll to the new value, never jump | demo `r4-odometer`, owner-approved in "Type that moves"; tabular figures always |
+| Count up once | The number runs up when it comes into view, then stays | never loop |
+| Against a baseline | "+12 min vs scheduled" instead of a bare number | Flighty reference |
+| State in words and colour | A plain word for each state, with colour as the second sign | label first |
+| Sparkline beside the figure | A small chart with one point marked | one highlighted point |
+| Big numbers you scroll through | A figure fills the screen and changes as you scroll | Apple AirPods reference |
+| Real terrain as data | A landscape drawn from measured heights | Ridgeline reference: contour lines from elevation data |
+| Scrub the chart with a thumb | A hairline follows the finger and the big number becomes that day's value | Robinhood, Apple Stocks; app demo `n-chart-scrub`, [native block](../native/INDEX.md#numbers-data) |
+| Separators slide as you type | Commas move over while you enter an amount | Family, https://benji.org/family-values |
+| One score, open for detail | One number for the night, the reasons one tap away | Bevel, https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249 |
+| Full-screen chart | One tap changes what it shows | Tide Guide, ADA 2026 Visuals, https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071 |
+| Progress without guilt | Counts towards 60 times, with no streak to break | (Not Boring) Habits, https://apps.apple.com/us/app/not-boring-habits/id1593891243 |
 
 **2 + 1 here:** the third colour on the one number or delta that matters.
 

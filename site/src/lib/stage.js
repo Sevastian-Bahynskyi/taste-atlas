@@ -210,6 +210,9 @@ export function render(now = performance.now()) {
       else if (v.length === 4) gl.uniform4fv(loc, v);
       else if (v.length % 4 === 0) gl.uniform4fv(loc, v); // a vec4 array uniform
     }
+    if (t.textures) Object.entries(t.textures()).forEach(([k, tex], i) => { // more pictures, by uniform name
+      gl.activeTexture(gl.TEXTURE1 + i); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(k in u ? u[k] : (u[k] = gl.getUniformLocation(prog.p, k)), 1 + i);
+    });
     if (t.texture) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.texture); gl.uniform1i(u.TX, 0); }
     // Optional crossfade: a tile with alpha < 1 blends over whatever was drawn before it this frame.
     const fade = t.alpha != null && t.alpha < 1;
@@ -350,6 +353,7 @@ function offscreen(t, w, h) {
  * opts: { uniforms, speed, clip: Element (scissor to this element's box too), texture: TexImageSource,
  *         grey: 0..1 desaturate in the shader, contrast: multiplier applied after grey,
  *         scale: 0..1 render resolution for heavy full-screen tiles (no alpha crossfade when scaled),
+ *         textures(): { UNIFORM: texture from upload() } for recipes that read more than one picture,
  *         box(rect): a viewport box in CSS px to narrow the scissor to this frame (null for all of it),
  *         fps: redraw at most this often while nothing moves (slow tiles: gradients); scroll, pointer and changes still draw,
  *         after(drawn): called right after the tile draws with { canvas, x, y, w, h, dpr } (GL space, device px), or
@@ -397,6 +401,8 @@ export function upload(src, { mipmap = false, premultiply = false } = {}) {
   refresh(src);
   return tex;
 }
+/** Give an uploaded picture's memory back. */
+export function release(src) { const tex = gl && src && texCache.get(src); if (tex) { gl.deleteTexture(tex); texCache.delete(src); } }
 /** Re-upload a source already uploaded (its canvas was redrawn, e.g. once a font arrived). */
 export function refresh(src) {
   const tex = gl && texCache.get(src);

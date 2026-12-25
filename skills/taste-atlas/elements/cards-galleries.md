@@ -7,19 +7,19 @@
 ## Ways to do it
 | Way | Seen in / recipe |
 |---|---|
-| 3D carousel on a cylinder ★ | Dzianis effects 0:16 (getlayers.ai/layer/stride) · demo `r4-tilted-drum` (★) |
-| Curved wall of cards ★ | Outpace Studios (reference, ★ loved 11 Dec) · demo `r4-curved-shop-wall` · recipe `curved-wall.js` |
-| Infinite drag wall ★ | Phantom (reference, ★ loved 11 Dec) · candidate: Juan Mora Romero's Lab (juanmoraromero.com) |
-| Globe / sphere of items ★ | demo `r4-sphere-index` (★ "this is what I was looking for") · candidate: goodgrowth.com |
-| Helix of work ★ | 6G Studio (reference, ★ loved 11 Dec) |
-| Projects on a bent arc | candidate: mathiasadolfsson.dev |
-| Velocity ribbon (cards lean with speed) ★ | demo `r4-velocity-gallery` ("Love it") · recipe `velocity-ribbon.js` |
-| Card deck you throw | demo `r4-throw-stack` · recipe `card-deck.js` |
-| Before / after slider | recipe `before-after.js` |
-| Demo carousel with a stage | recipe `demo-carousel.js` |
-| Reorder by drag | recipe `reorder-list.js` |
-| Cover flow, stacking cards with depth, expand to full bleed ★ | demos `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed` |
-| Image mask reveal ★ | Dzianis effects 0:21 (getlayers.ai/layer/northwall) |
+| 3D carousel on a cylinder ★: cards stand on a drum you spin | Dzianis effects 0:16 (getlayers.ai/layer/stride) · demo `r4-tilted-drum` (★) |
+| Curved wall of cards ★: a wall bent round you, near at the sides and far in the middle | Outpace Studios (reference, ★ loved 11 Dec) · demo `r4-curved-shop-wall` · recipe `curved-wall.js` |
+| Infinite drag wall ★: a floor of pictures that never ends; drag it any way | Phantom (reference, ★ loved 11 Dec) · candidate: Juan Mora Romero's Lab (juanmoraromero.com) |
+| Globe / sphere of items ★: every item sits on a globe you can turn | demo `r4-sphere-index` (★ "this is what I was looking for") · candidate: goodgrowth.com |
+| Helix of work ★: projects climb a spiral as you scroll | 6G Studio (reference, ★ loved 11 Dec) |
+| Projects on a bent arc: cards pass along a wide arc, tilting as they go | candidate: mathiasadolfsson.dev |
+| Velocity ribbon ★: a band of cards that leans with your speed | demo `r4-velocity-gallery` ("Love it") · recipe `velocity-ribbon.js` |
+| Card deck you throw: flick the top card away and the next is there | demo `r4-throw-stack` · recipe `card-deck.js` |
+| Before / after slider: one line you drag between two states | recipe `before-after.js` |
+| Demo carousel with a stage: the chosen card plays large, the others wait in a row | recipe `demo-carousel.js` |
+| Reorder by drag: lift a card and the others make room | recipe `reorder-list.js` |
+| Cover flow, stacking cards with depth, expand to full bleed ★: one card faces you, the rest turn away behind it | demos `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed` |
+| Image mask reveal ★: the card opens like a shutter while its photo zooms out | Dzianis effects 0:21 (getlayers.ai/layer/northwall) |
 | Glass-edged layouts: the frame's rims bend the cards like liquid glass ★ | AlignCanvas (reference, ★ loved 11 Dec, "I want you to be able to build all of it") · one engine, 15 presets: demos `r11-align-flip-trio`, `-glass-gallery`, `-amphitheater`, `-twist-band`, `-flare-duo`, `-side-push`, `-glass-carousel`, `-orb-marquee`, `-marquee`, `-glass-feed`, `-glass-stream`, `-melt-row`, `-crossfire`, `-masonry`, `-tilt-grid` (engine `library/demos/showpieces/_align.js`; a new layout is one `layout(i, E)` function) |
 
 All recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/galleries/README.md) (phone-first, no dependencies, release velocity measured in an 80 ms window).

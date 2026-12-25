@@ -33,7 +33,7 @@
 .lenses-look > * { z-index: 1; }
 .lenses-x {
   position: absolute; right: calc(var(--gutter) + 8px); top: 84px; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
-  background: color-mix(in srgb, var(--k) 72%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--k) 72%, transparent); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   font: 500 var(--fs-label)/1 var(--mono); color: var(--b); transition: transform .16s, background-color .16s;
 }
 .lenses-x:active, .lenses-nav button:active, .lenses-chip:active { transform: scale(.96); }
@@ -46,14 +46,14 @@
 .lenses-chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .lenses-chip {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; cursor: pointer;
-  background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   font: 500 var(--fs-label)/1 var(--mono); color: var(--b2); white-space: nowrap; transition: transform .16s, background-color .16s, color .16s;
 }
 .lenses-chip:not(:has(img)) { padding-left: 12px; }
 .lenses-chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
 .lenses-chip[aria-pressed="true"] { background: var(--b); color: var(--k); border-color: var(--b); }
 .lenses-nav { display: flex; gap: 6px; flex: none; }
-.lenses-nav button { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 16px; color: var(--b); transition: transform .16s; }
+.lenses-nav button { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: color-mix(in srgb, var(--k) 66%, transparent); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 16px; color: var(--b); transition: transform .16s; }
 
 @media (max-aspect-ratio: 9/10) { .lenses-say { display: none; } }
 @media (max-width: 640px) {

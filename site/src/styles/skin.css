@@ -28,9 +28,9 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 
 /* ---------- the pill: always visible while a skin is worn (bone on black, i.e. ink on ground, inverted) */
 .skin-pill {
-  /* top right, level with the nav pill: chrome lives on one line and the pill never sits on content you read */
-  position: fixed; right: var(--gutter); top: 16px; height: 48px; z-index: 60; display: flex; align-items: center; gap: 12px;
-  max-width: max(280px, calc(100vw - 2 * var(--gutter) - 520px)); padding: 6px 6px 6px 14px; border-radius: 999px;
+  /* at the foot, in the middle: the top is taken by the nav and the Web/Mobile switch */
+  position: fixed; right: 50%; translate: 50% 0; bottom: calc(14px + env(safe-area-inset-bottom)); height: 48px; z-index: 60; display: flex; align-items: center; gap: 12px;
+  max-width: calc(100vw - 2 * var(--gutter)); padding: 6px 6px 6px 14px; border-radius: 999px;
   background: var(--b); color: var(--k); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .45);
   font: 500 13px/1.2 var(--mono);
 }
@@ -46,16 +46,10 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
   flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 14px; border: 0; border-radius: 999px;
   background: var(--k); color: var(--b); font: 600 13px var(--mono); cursor: pointer; transition: transform .15s var(--e-out);
 }
-/* a phone: no room for a sentence beside the nav pill. The pill gives up its section number, this keeps its colours and "Off". */
 .skin-pill-off span + span { display: none; }
-@media (max-width: 1023px) { .skin-pill-t { display: none; } .skin-pill { max-width: none; } }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   html.skin-on .chrome-logo { font-size: 18px; line-height: 1.25; }
-  .skin-pill { padding: 5px; gap: 0; max-width: none; right: 16px; }
-  .skin-pill-t, .skin-pill-sw, .skin-pill-off kbd, .skin-pill-off span:first-child { display: none; }
-  .skin-pill-off { min-height: 38px; padding: 0 14px; }
-  .skin-pill-off span + span { display: inline; }
-  html.skin-on .chrome-nav.has-where .chrome-where { display: none; }
+  .skin-pill-t, .skin-pill-off kbd { display: none; } .skin-pill-off { min-height: 44px; }
 }
 .skin-pill-off:active { transform: scale(.97); }
 .skin-pill-off kbd { font: 500 12px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }

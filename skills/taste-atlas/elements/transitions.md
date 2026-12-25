@@ -5,10 +5,16 @@
 **Owner's verdicts first:** [library block](../library/INDEX.md#transitions) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
 
 ## Ways to do it
-- **Shared element / morph:** a card grows into its page; a button grows into its screen (Arshan button 0:09). Web: View Transitions API (`document.startViewTransition`, cross-document `@view-transition`), Motion `layoutId`. Native: expo-router shared transitions / Reanimated layout animations.
-- **Sheet push / pop**, **curtain wipe** (`clip-path`), **page drop** (Kopp nav 0:58), **diagonal page move** (Kopp nav 0:44), **zoom-through**.
-- **Paper and sheet material** (reference quality "Transitions made of paper and sheets": push, tear, peel, turn).
-- **Section transitions:** Details has a filter for them (Page Transitions, Section Transitions).
+| Way | What happens | Build |
+|---|---|---|
+| Shared element | A card grows into its page, a button into its screen | Web: View Transitions API (`document.startViewTransition`, cross-document `@view-transition`), Motion `layoutId`. Native: expo-router shared transitions / Reanimated layout animations. Seen: Arshan button 0:09 |
+| Sheet push and pop | The old page steps back a little while the new one slides over it | `transform` on both |
+| Curtain wipe | An edge crosses the screen and the next page is behind it | `clip-path` |
+| Page drop | The page falls away and the other pages stand stacked above it | Kopp nav 0:58 |
+| Diagonal move | The page leaves towards one corner, the next comes from the other | Kopp nav 0:44 |
+| Zoom through | You fly into a detail of this page and it is the next page | scale from the detail's centre |
+| Paper | Pages tear, peel or turn like sheets | reference quality "Transitions made of paper and sheets" |
+| Section change | The end of one section becomes the start of the next | Details has a filter for them (Page Transitions, Section Transitions) |
 
 **2 + 1 here:** no third colour in transitions; they carry the surfaces they move.
 
