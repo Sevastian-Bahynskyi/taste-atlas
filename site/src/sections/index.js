@@ -1,16 +1,17 @@
-// Page order (owned by the lead). Builders edit their own section files, not this one.
+// The page: the hero, the sections of lib/page.js in its order, the footer.
+import { SECTIONS } from "../lib/page.js";
 import hero from "./hero.js";
 import average from "./average.js";
+import builds from "./builds.js";
 import elements from "./elements.js";
 import ways from "./ways.js";
 import shaders from "./shaders.js";
 import styles from "./styles.js";
 import gradients from "./gradients.js";
-import drawn from "./drawn.js";
 import thinks from "./thinks.js";
 import refs from "./refs.js";
 import works from "./works.js";
-import builds, { list as builtList } from "./builds.js";
 import universe from "./universe.js";
 import footer from "./footer.js";
-export const sections = [hero, average, elements, ways, shaders, styles, gradients, drawn, thinks, refs, works, ...(builtList.length ? [builds] : []), universe, footer];
+const all = { average, builds, elements, ways, shaders, styles, gradients, thinks, refs, works, universe };
+export const sections = [hero, ...SECTIONS.map(([id]) => all[id]), footer];

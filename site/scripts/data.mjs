@@ -1,6 +1,6 @@
 // Pulls the atlas content into src/data/atlas.json and copies the shader recipes into src/shaders/.
 // The site shows the atlas as it is; edit the atlas, then run `npm run data`.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync, rmSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
@@ -88,8 +88,6 @@ const parts = {
   starters: list("kit/starter/types", /\.html$/).length,            // page types to start from
   appParts: list("native/kit", /\.tsx$/).length,                    // React Native kit components
   screens: native.filter((d) => ["loved", "good"].includes(d.status)).length,
-  drawings: list("techniques/recipes/svg", /^[a-z][a-z0-9-]*\.js$/).length,
-  scenes: list("techniques/recipes/scenes", /^[a-z][a-z0-9-]*\.js$/).length,
   builds: list("builds", /^[a-z0-9-]+$/).filter((d) => existsSync(join(skill, "builds", d, "index.html"))).length,
 };
 
@@ -101,21 +99,17 @@ const stats = {
   ...parts,
 };
 
-// Drawings and scenes: the files go to public/recipes/ untouched and the page imports them from there when it needs them,
-// so none of it weighs on the first load. The list that describes them travels with the rest of the data.
+// The one drawing the page shows (the lake of "One job"): copied untouched to public/recipes/ and imported from there
+// when it is needed, so it does not weigh on the first load.
 const recipeSrc = join(skill, "techniques/recipes"), recipeOut = join(root, "public/recipes");
-const visuals = JSON.parse(read("techniques/recipes/visuals.json"));
 rmSync(recipeOut, { recursive: true, force: true });
-for (const f of new Set(visuals.flatMap((v) => [...v.files, v.poster]))) {
+for (const f of JSON.parse(read("techniques/recipes/visuals.json")).find((v) => v.id === "day-lake").files) {
   mkdirSync(dirname(join(recipeOut, f)), { recursive: true });
   copyFileSync(join(recipeSrc, f), join(recipeOut, f));
 }
-const drawn = visuals.map(({ id, kind, name, see, story, touch, files, poster, opts, at, ground, scrub }) => ({
-  id, kind, name, see, story, touch, file: files[0], bytes: statSync(join(recipeSrc, files[0])).size, poster, opts, at, ground, scrub: scrub !== false,
-}));
 
 mkdirSync(join(root, "src/data"), { recursive: true });
-writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, elements, styles, refs, effects, inputs, drawn }, null, 1));
+writeFileSync(join(root, "src/data/atlas.json"), JSON.stringify({ stats, elements, styles, refs, effects, inputs }, null, 1));
 console.log("atlas.json:", JSON.stringify(stats));
 if (!existsSync(join(root, "src/shaders/_common.glsl"))) throw new Error("missing _common.glsl");
 

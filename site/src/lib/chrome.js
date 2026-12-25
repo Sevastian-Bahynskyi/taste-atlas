@@ -2,14 +2,12 @@
 // "/" quick search, smooth anchor jumps, and the shared style-font list. Imported by hero.js.
 import "../styles/chrome.css";
 import { platformSwitch } from "./platform.js";
+import { SECTIONS } from "./page.js";
 import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js";
 
 /* ------------------------------------------------------------------ shared data */
 
-export const SECTIONS = [
-  ["average", "The average"], ["elements", "Elements"], ["ways", "Show work"], ["shaders", "Materials"], ["styles", "Styles"], ["gradients", "Gradients"], ["drawn", "Drawn in code"],
-  ["thinks", "How it thinks"], ["refs", "Places to look"], ["works", "One job"], ["builds", "Whole builds"], ["universe", "The universe"],
-];
+export { SECTIONS } from "./page.js";
 
 // what people type when they mean a section
 const WORDS = {
@@ -477,7 +475,7 @@ function initSearch(atlas) {
   });
   atlas.styles.forEach((s, si) => index.push({ kind: "style", index: si, name: s.name, sub: `Style · ${fams[s.family]}`, desc: s.words ?? "", star: false, rank: 0.5 }));
   const st = atlas.stats;
-  for (const [id, name, desc] of [["top", "What is in it", `${st.steps} steps from brief to site, web kit, page types, SVG drawings, 3D scenes, Expo app parts, builds`], ["install", "Install", "skill Claude Code Codex command setup"], ...SECTIONS.map(([id, name]) => [id, name, WORDS[id] ?? ""])]) {
+  for (const [id, name, desc] of [["top", "What is in it", `${st.steps} steps from brief to site, web kit, page types, Expo app parts, builds`], ["install", "Install", "skill Claude Code Codex command setup"], ...SECTIONS.map(([id, name]) => [id, name, WORDS[id] ?? ""])]) {
     index.push({ kind: "page", index: null, id, name, sub: "On this page", desc, star: false, rank: 0.8 });
   }
   for (const it of index) it.hay = (it.name + " " + it.sub + " " + (it.desc || "")).toLowerCase();
