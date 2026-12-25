@@ -11,8 +11,8 @@ export { SECTIONS } from "./page.js";
 
 // what people type when they mean a section
 const WORDS = {
-  average: "slop generic AI look blob galaxy", elements: "components barrel", ways: "gallery carousel portfolio", shaders: "webgl glsl lens effects ribbon",
-  styles: "wear it posters look", gradients: "grain mesh light colour", thinks: "options pick flow", works: "skills references sources", builds: "examples sites apps doors leaven", universe: "stars galaxy black hole ice shard",
+  average: "slop generic AI look blob galaxy", elements: "components barrel", ways: "gallery carousel portfolio", shaders: "materials webgl glsl lens effects gradients grain mesh light transitions",
+  styles: "wear it posters look", thinks: "options pick flow", works: "skills references sources", builds: "examples sites apps doors leaven", universe: "stars galaxy black hole ice shard",
 };
 
 const FAMILY_NAMES = {

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An inn on a tidal island, booked by the tide | Low Water</title>
+<meta name="description" content="Low Water stands on Varrow, an island twice a day. Drag the hour, watch the sea come over the road, and book the crossing that suits you.">
+<meta name="theme-color" content="#d9d2c9">
+<meta property="og:title" content="Low Water, an inn on a tidal island">
+<meta property="og:description" content="The sea comes in over the page. You can book the hours when the road is dry.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Low Water dug into wet sand beside a pale road, half filled by the sea.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/low-water.css">
+<script>document.documentElement.className = "js";</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<div id="page">
+<div id="sea" aria-hidden="true"><canvas></canvas></div>
+
+<header class="top" data-high="6.4" data-sand="6.6">
+  <a class="mark" href="#top">Low Water, Varrow</a>
+  <nav aria-label="Main" data-ui>
+    <button type="button" class="link" data-open="heights">Contents, by height</button>
+    <button type="button" class="link" id="plain" aria-pressed="false">No water</button>
+  </nav>
+</header>
+
+<main id="top" tabindex="-1">
+
+<section class="shore" data-sand="4.2 1.5" aria-label="Low Water">
+  <i data-road=".885 6.2" data-road-small=".90 6.2" style="top:-3%"></i>
+  <i data-road=".885 4.6" data-road-small=".935 4.4" style="top:26%"></i>
+  <i data-road=".93 3.3" data-road-small=".905 3.2" style="top:70%"></i>
+  <div id="opening">
+    <h1 data-dig><span class="low" data-high="2.9" data-high-small="2.9" data-rough>Low</span> <span class="water" data-high="2.2" data-high-small="2.3" data-rough>Water</span></h1>
+    <div class="say" data-high="4.3" data-high-small="3.7">
+      <p class="lead">An inn on Varrow, which is an island twice a day. Here you book a crossing, and the sea sets the hours.</p>
+      <p id="today" class="live">The sea covers the road twice a day and gives it back twice a day.</p>
+      <p data-ui><a class="btn" href="#book">Choose a crossing</a></p>
+    </div>
+  </div>
+  <div id="yours" hidden>
+    <h2 data-dig data-high="2.5" data-rough tabindex="-1"><span id="your-name">You</span></h2>
+    <div class="say" data-high="4.3" data-high-small="3.7">
+      <p class="lead" id="your-over"></p>
+      <p class="live" id="your-back"></p>
+      <p data-ui class="acts"><button type="button" class="btn" id="play">Watch the sea close the road</button> <button type="button" class="btn quiet" id="ics">Save to my calendar</button> <button type="button" class="link" id="again">Change it</button></p>
+      <p class="small">This is an example, so nothing was sent and no room is held.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cross" id="cross" data-sand="1.4 1.1">
+  <i data-gully="0.35 60" style="top:3%"></i>
+  <i data-road=".62 2.6" data-road-small=".92 2.7" style="top:20%"></i>
+  <i data-road=".47 2.3" data-road-small=".925 2.3" style="top:50%"></i>
+  <i data-road=".40 2.1" data-road-small=".90 2.12" style="top:88%"></i>
+  <div class="how" data-high="3.4" data-high-small="3.2">
+    <h2>The way over</h2>
+    <p>The road is 2.1 kilometres of pale stone. By car it takes ten minutes. Go slowly where the stones are wet, because weed grows on them.</p>
+  </div>
+  <div class="walk" data-high="2.6" data-high-small="2.6">
+    <h3>On foot</h3>
+    <p>Walk in daylight, and follow the red poles. Allow 45 minutes. We drive over for your bags, so you carry nothing.</p>
+  </div>
+  <div class="lowest" data-high="2.06" data-high-small="2.06">
+    <p class="big">If you can read this, the road is dry.</p>
+    <p id="lowline">These words lie as high as the lowest stone. The sea reaches both at the same minute.</p>
+  </div>
+</section>
+
+<section class="late" id="late" data-sand="1.0 0.5">
+  <i data-gully="-0.1 120" data-gully-small="-0.1 150" style="top:26%"></i>
+  <i data-road=".33 2.05" data-road-small=".50 2.05" style="top:12%"></i>
+  <i data-road=".27 2.04" data-road-small=".09 2.0" style="top:30%"></i>
+  <i data-road=".21 2.0" data-road-small=".08 2.0" style="top:62%"></i>
+  <div class="hut" id="hut" data-paint>
+    <h2>If you are late</h2>
+    <p>Do not drive into the water. Halfway over stands this hut, seven metres up on oak legs. There is a bench, a stove, blankets and a telephone to the inn. The road usually comes back in about eight hours, and we keep your dinner.</p>
+    <div data-ui class="lateness" role="group" aria-label="How late are you?">
+      <span>We closed the road and you come</span>
+      <button type="button" data-late="0">on time</button>
+      <button type="button" data-late="60">1 hour late</button>
+      <button type="button" data-late="120">2 hours late</button>
+    </div>
+    <p id="late-out" class="out" role="status">Choose one, and look at the road beside you.</p>
+  </div>
+</section>
+
+<section class="table" id="table" data-sand="0.1 4.9" data-sand-small="0.1 4.9">
+  <i data-road=".24 2.4" data-road-small=".08 2.2" style="top:12%"></i>
+  <i data-road=".20 3.6" data-road-small=".07 3.4" style="top:48%"></i>
+  <i data-road=".25 5.3" data-road-small=".10 5.2" style="top:92%"></i>
+  <div class="kitchen" data-high="2.9" data-high-small="2.7">
+    <h2>The kitchen follows the sea out</h2>
+    <p>We pick dinner at low water, so the menu depends on how far the sea goes. Each dish lies here as high as it grows.</p>
+  </div>
+  <ol class="catch" id="catch">
+    <li data-high="0.9" data-at="0.4" data-thing="razor"><h3>Razor clams</h3><p>Only on the few days when the sea goes furthest. Grilled, with green sauce.</p><p class="when"></p></li>
+    <li data-high="1.55" data-at="1.35" data-thing="mussel"><h3>Mussels</h3><p>From the lowest poles of the road. In cider, with a loaf.</p><p class="when"></p></li>
+    <li data-high="2.3" data-at="2.2" data-thing="cockle"><h3>Cockles</h3><p>Raked out of the flats on any day of the year. On toast with bacon.</p><p class="when"></p></li>
+    <li data-high="4.3" data-at="4.2" data-thing="beet"><h3>Sea beet</h3><p>The sea only reaches it now and then. Wilted in butter, under everything.</p><p class="when"></p></li>
+  </ol>
+</section>
+
+<section class="rooms" id="rooms" data-sand="5.4 5.6">
+  <i data-road=".36 5.6" data-road-small=".12 5.6" style="top:2%"></i>
+  <div class="roomhead" data-high="5.75">
+    <h2>Five rooms, and the sea at the wall</h2>
+    <p>This is the inn with its roof off. Choose a room.</p>
+  </div>
+  <div class="planside"><i class="cove" data-cove="2.6"></i><div class="plan" id="plan" data-high="5.9"></div></div>
+  <div class="room" id="room" data-high="5.8" aria-live="polite"><noscript>
+    <p>The Step, £164 a night, sleeps 2. Its door opens onto the sea wall.</p>
+    <p>The Net Room, £138, sleeps 2.</p>
+    <p>The Long Room, £212, sleeps 4.</p>
+    <p>The Lamp Room, £176, sleeps 2.</p>
+    <p>The Dry Room, £98, sleeps 1.</p>
+    <p>Dinner and breakfast are in the price.</p></noscript></div>
+</section>
+
+<section class="book" id="book" data-sand="6.2 6.2" tabindex="-1">
+  <div class="bookhead" data-high="6.2">
+    <h2>Choose a crossing</h2>
+    <p>Every pale strip is a stretch of hours when the road is dry. Pick one to come over and a later one to go home.</p>
+  </div>
+  <form id="form" novalidate data-ui data-lawn="6.2">
+    <noscript><p class="note">The table of crossings needs scripts. Ring us and we read it to you: 01632 960418.</p></noscript>
+    <div class="legs" id="legs"></div>
+    <div class="days" id="days"></div>
+    <div class="fields" id="fields"></div>
+  </form>
+</section>
+
+<section class="roof" id="roof" data-sand="5.9 -1.2">
+  <div class="slates" id="slates" data-paint>
+    <h2>The highest thing on Varrow is this roof, so the telephone number is on it.</h2>
+    <p class="number"><a href="tel:+441632960418"><span>01632</span> <span>960418</span></a></p>
+  </div>
+  <div class="last" data-high="4.75">
+    <p class="lead">Ring at any state of the tide.</p>
+    <p class="small">Low Water and Varrow are invented, and so are the tide times: the arithmetic is real, the place is not. Never plan a real crossing with them. The number is one kept for films. All hours are island time, which is Greenwich time all year.</p>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="tide" data-ui role="region" aria-label="The hour"></div>
+
+<dialog id="heights" aria-labelledby="heights-title">
+  <h2 id="heights-title">Contents, by height</h2>
+  <p>What you need most lies highest, so it is dry the longest.</p>
+  <ol></ol>
+  <button type="button" class="btn quiet" data-close>Close</button>
+</dialog>
+<script src="../way-back.js" defer></script>
+</body>
+</html>

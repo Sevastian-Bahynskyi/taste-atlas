@@ -1,6 +1,7 @@
-// The materials: every shader the atlas keeps, as one swatch book. The leaves turn round a hub at the foot of the screen,
-// as a paint fan does; the scroll (or a sideways drag) riffles them, and the leaf that reaches the top comes out of the
-// book into your hand: large, live, tilting to the pointer. Click it to fill the screen.
+// The shaders, as one swatch book. The leaves turn round a hub at the foot of the screen, as a paint fan does; a sideways
+// drag, the arrows or passing by riffles them, and the leaf that reaches the top comes out of the book into your hand:
+// large, live, tilting to the pointer. Click it to fill the screen. The tabs leave one kind in the book, and "Spread them
+// out" lays every leaf flat, side by side.
 // Each shader is shown on what suits it (the atlas's recipes/inputs.json): a generator runs raw, a filter sits on
 // a kit photo whose tags it suits, a transition loops between the two photos of a kit pair, a type shader burns one
 // of the site's own numbers. Drawing: pass 1 renders lenses into cells of one offscreen atlas (a few per frame,
@@ -9,7 +10,10 @@
 import "./shaders.css";
 import { onFrame, lenis, reduced, view, ScrollTrigger } from "../lib/motion.js";
 import { SHORT } from "../lib/page.js";
-import { recipeNames, warm, upload, layer, target, drawRecipe, variant } from "../lib/stage.js";
+import { copyFrom } from "../lib/copy.js";
+import { PALETTES, uniformsOf } from "../lib/grain-palettes.js";
+import grainCss from "../styles/grain-gradient.css?raw";
+import { recipeNames, warm, upload, layer, target, drawRecipe, variant, glsl } from "../lib/stage.js";
 import kit from "../assets/kit/kit.json";
 
 const kitUrl = Object.fromEntries(Object.entries(import.meta.glob("../assets/kit/*.webp", { import: "default", eager: true }))
@@ -56,14 +60,36 @@ const PAIRNAME = { portrait: "two portraits", product: "two product shots", arch
 const CHIP = { portrait: "Portrait", product: "Product", architecture: "Building", night: "Night", landscape: "Landscape", flowers: "Flowers", water: "Water" };
 const BROAD = new Set(["photo", "poster", "type", "number", "shape", "photo pair"]);
 
+// In the skill, but not in the book: too faint to judge at this size, or a second take on a neighbour.
+const LEFT_OUT = new Set(["two-lights", "torch", "light-leak", "dust-motes", "watercolor", "ripple", "bokeh", "caustics", "halftone", "fluted-glass", "chromatic-edge",
+  "sc-studio-background", "sc-satin", "sc-wave-distortion", "paper-liquid-metal", "paper-gem-smoke", "paper-neuro-noise", "paper-smoke-ring", "paper-mesh-gradient", "paper-static-radial-gradient",
+  "paper-static-mesh-gradient", "paper-warp-nectar", "paper-halftone-dots", "tr-bokeh-dissolve", "tr-split-diopter", "tr-lens-push", "tr-flow-dissolve"]);
+const TITLE = { "paper-fluted-glass": "Fluted glass", "heat-number": "Heat in a number", "paper-water": "Under water" };
+const SUITS = { "paper-water": ["portrait", "product"] }; // on a photo of water nobody can see what it does
 // Touch devices get these: every one is a program, a cell and often a photo in memory.
-const PICKS = new Set(["aura", "paper-liquid-metal", "anamorphic-flare", "iridescent-film", "sc-marble", "paper-god-rays", "topographic",
-  "paper-fluted-glass", "paper-halftone-cmyk", "sc-wave-distortion", "crt-screen", "tr-ink-bleed", "tr-viscous-fingers", "tr-paper-tear", "tr-book-flip", "heat-number"]);
+const PICKS = new Set(["aura", "paper-liquid-metal-backdrop", "iridescent-film", "sc-marble", "topographic", "paper-god-rays",
+  "paper-fluted-glass", "paper-halftone-cmyk", "crt-screen", "tr-ink-bleed", "tr-viscous-fingers", "tr-paper-tear", "tr-paint-dissolve", "thermal-number", "ember", "oil-slick", "eclipse", "peach-milk"]);
+
+/* The skill's grain gradients: one of three shaders with five colours each. */
+const GRAIN = { light: "grain-light", silk: "grain-silk", mesh: "grain-mesh" };
+const FORM = (p) => (p.shader === "light" ? ["edge", "horizon", "ring"][p.u.SHAPE] : p.shader === "silk" ? "edge" : "mesh");
+const FORM_LINE = { edge: "One crisp edge of light, then a long tail of colour.", horizon: "A planet's rim, lit from behind and rising from below.", ring: "An eclipse: light round a dark disc.", mesh: "Four soft fields with one firm fold.", silk: "Long folds of light, crisp where they catch it." };
+const STOPS = ["Ground", "Deep", "Body", "Glow", "Core"];
+const NOUGHT = { SHAPE: 0, ANGLE: 0, RAYS: 0, DISP: 0, FOLDS: 0, SPREAD: 0, LIFT: 0, GFPS: 0, SPEED: 0 }; // a shared program must not keep the last palette's value
+const lch = (s) => `oklch(${s.map((v) => +v.toFixed(3)).join(" ")})`;
+const px1 = document.createElement("canvas"); px1.width = px1.height = 1;
+function hexOf(s) { const x = px1.getContext("2d", { willReadFrequently: true }); x.fillStyle = lch(s); x.fillRect(0, 0, 1, 1); return "#" + [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v.toString(16).padStart(2, "0")).join(""); }
+function lchOf(hex) { // sRGB -> OKLCH
+  const [R, G, B] = rgb(hex).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const l = Math.cbrt(0.4122 * R + 0.5363 * G + 0.0515 * B), m = Math.cbrt(0.2119 * R + 0.6807 * G + 0.1074 * B), s = Math.cbrt(0.0883 * R + 0.2817 * G + 0.63 * B);
+  const a = 1.978 * l - 2.4286 * m + 0.4506 * s, b = 0.0259 * l + 0.7828 * m - 0.8087 * s;
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, Math.hypot(a, b), (Math.atan2(b, a) * 180 / Math.PI + 360) % 360];
+}
 
 export default {
   id: "shaders",
   mount(el, atlas) {
-    /* ---------- the lenses: every recipe with a kept catalog row, minus the gradient section's grain shaders */
+    /* ---------- the lenses: every recipe with a kept catalog row, then the grain gradients */
     const first = new Map();
     for (const e of atlas.effects) if (e.shader && !e.rejected && !first.has(e.shader)) first.set(e.shader, e);
     const inputs = atlas.inputs ?? {};
@@ -71,16 +97,17 @@ export default {
     const byId = Object.fromEntries(photos.map((p) => [p.id, p]));
     const pairs = kit.pairs.map(([a, b]) => ({ a: byId[a], b: byId[b], tag: byId[a].tag }));
     const s = atlas.stats;
-    const names = [...first.keys()].filter((n) => recipeNames.includes(n) && inputs[n] && !/^grain-/.test(n) && (!SHORT || PICKS.has(n)));
-    const N = names.length;
-    const NUMS = [[String(N), "lenses"], [String(s.styles), "styles"], [String(s.ways), "ways"], [String(s.refs), "references"], [String(s.elements), "elements"]];
+    const names = [...first.keys()].filter((n) => recipeNames.includes(n) && inputs[n] && !/^grain-/.test(n) && !LEFT_OUT.has(n) && (!SHORT || PICKS.has(n)));
+    const palettes = PALETTES.filter((p) => !SHORT || PICKS.has(p.id));
+    const N = names.length + palettes.length;
+    const NUMS = [[String(s.shaders), "shaders"], [String(s.styles), "styles"], [String(s.ways), "ways"], [String(s.refs), "references"], [String(s.elements), "elements"]];
 
     const raw = names.map((name) => {
       const e = first.get(name), inp = inputs[name], tune = TUNE[name] ?? {};
       const key = tune.patch ? variant("lens:" + name, name, tune.patch) : name;
-      const L = { name, key, kind: inp.kind, title: e.name, line: e.what.replace(/\s*Tap to replay\.?/, "").trim(), tune, seed: (names.indexOf(name) * 1.713) % 9 };
+      const L = { name, key, kind: inp.kind, title: TITLE[name] ?? e.name, line: e.what.replace(/\s*Tap to replay\.?/, "").trim(), tune, seed: (names.indexOf(name) * 1.713) % 9 };
       if (L.kind === "filter") {
-        const tags = inp.suits.filter((t) => !BROAD.has(t));
+        const tags = (SUITS[name] ?? inp.suits).filter((t) => !BROAD.has(t));
         // the first-named suit leads (spherize: products before portraits)
         const rank = (p) => Math.min(...p.tags.map((t) => (tags.includes(t) ? tags.indexOf(t) : 99)));
         const own = photos.filter((p) => rank(p) < 99).sort((a, b) => rank(a) - rank(b));
@@ -92,39 +119,45 @@ export default {
       else L.choices = [];
       return L;
     });
+    for (const p of palettes) raw.push({ name: GRAIN[p.shader], key: GRAIN[p.shader], kind: "gradient", title: p.name, line: FORM_LINE[p.shader === "silk" ? "silk" : FORM(p)], pal: p,
+      stops: p.stops.map((x) => [...x]), tune: {}, choices: [], seed: raw.length * 1.713 % 9 });
     // Kinds interleaved, so neighbours differ: each kind spread evenly along the ribbon in catalog order.
-    const kinds = ["generator", "filter", "transition", "type"];
+    const kinds = ["generator", "gradient", "filter", "transition", "type"];
     const lenses = kinds.flatMap((k, ki) => { const list = raw.filter((l) => l.kind === k); return list.map((l, i) => [(i + 0.5 + ki * 0.13) / list.length, l]); })
       .sort((a, b) => a[0] - b[0]).map(([, l], i) => Object.assign(l, { i }));
     if (lenses[0].kind !== "generator") { const g = lenses.findIndex((l) => l.kind === "generator"); [lenses[0], lenses[g]] = [lenses[g], lenses[0]]; lenses.forEach((l, i) => (l.i = i)); }
+    const TABS = [["all", "All"], ["raw", "On their own"], ["gradient", "Gradients"], ["on", "On a picture"], ["transition", "Between two"]];
+    const inTab = (id, l) => id === "all" || (id === "raw" ? l.kind === "generator" : id === "on" ? l.kind === "filter" || l.kind === "type" : l.kind === id);
     const typeDefault = { "thermal-number": 0, "heat-number": 1 };
 
     /* ---------- DOM */
     el.innerHTML = `
-      <div class="lenses-pin" style="--leaves:${N}">
-        <div class="lenses-stage">
-          <div class="lenses-hit" data-cursor=""></div>
-          <header class="lenses-head">
-            <h2 class="lenses-title kick"><span>${N}</span> materials.</h2>
-            <div class="lenses-say"><p class="lenses-lede">Every shader in the skill, on what suits it: light and texture run raw, filters sit on a photo, transitions move between two.</p>
-              <p class="lenses-credit">From this repo, Paper Shaders (Apache-2.0), shaders.com (MIT) and gl-transitions (MIT).</p></div>
-          </header>
-          <div class="lenses-hub"><div class="lenses-focus" aria-hidden="true"><p class="lenses-f-n"></p><p class="lenses-f-name"></p><p class="lenses-f-line"></p><p class="lenses-f-on"></p></div>
-            <p class="hint"><span><b>Drag</b> to turn</span><span class="hint-fine"><b>Click</b> to fill the screen</span><span class="hint-touch"><b>Tap</b> to fill the screen</span></p></div>
-          <div class="lenses-look" aria-hidden="true">
-            <button class="lenses-x" type="button">Close</button>
-            <div class="lenses-l-meta"><p class="lenses-l-on"></p><h3 class="lenses-l-name kick"></h3><p class="lenses-l-line"></p></div>
-            <div class="lenses-l-bar">
-              <div class="lenses-chips" role="group" aria-label="Picture"></div>
-              <div class="lenses-nav"><button class="lenses-prev" type="button" aria-label="Previous lens">&larr;</button><button class="lenses-next" type="button" aria-label="Next lens">&rarr;</button></div>
-            </div>
-          </div>
+      <div class="lenses-stage">
+        <div class="lenses-hit" data-cursor="" tabindex="0" role="group" aria-roledescription="swatch book" aria-label="${N} shaders. Left and right arrows turn the book, Enter opens the one in front."></div>
+        <header class="lenses-head">
+          <div><h2 class="lenses-title">Shaders <span>to hold.</span></h2>
+            <p class="lenses-lede">The skill has ${s.shaders}. ${N === names.length + 18 ? `Here are ${names.length} of them and 18 grain gradients` : `Here are ${N} to try`}, each on something it suits.</p></div>
+          <div class="lenses-tabs" role="group" aria-label="Kind">${TABS.map(([id, label], i) => `<button type="button" data-t="${id}" aria-pressed="${!i}">${label} <small>${lenses.filter((l) => inTab(id, l)).length}</small></button>`).join("")}
+            <button type="button" class="lenses-spread" aria-pressed="false">Spread them out</button></div>
+        </header>
+        <div class="lenses-hub"><div class="lenses-focus" aria-hidden="true"><p class="lenses-f-n"></p><p class="lenses-f-name"></p><p class="lenses-f-line"></p></div>
+          <p class="hint"><span><b>Drag</b> to turn</span><span class="hint-fine"><b>Click</b> to fill the screen</span><span class="hint-touch"><b>Tap</b> to fill the screen</span></p></div>
+        <div class="lenses-look" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shader, full screen">
+          <button class="lenses-x" type="button">Close</button>
+          <div class="lenses-l-foot"><div class="lenses-l-meta"><p class="lenses-l-on"></p><h3 class="lenses-l-name"></h3><p class="lenses-l-line"></p></div>
+          <div class="lenses-l-bar">
+            <div class="lenses-chips" role="group" aria-label="What it runs on"></div>
+            <div class="lenses-acts"><button class="btn go lenses-ask" type="button">Copy prompt</button><button class="btn lenses-code" type="button"></button></div>
+            <div class="lenses-nav"><button class="lenses-prev" type="button" aria-label="Previous shader">&larr;</button><button class="lenses-next" type="button" aria-label="Next shader">&rarr;</button></div>
+          </div></div>
         </div>
+        <p class="sr" aria-live="polite"></p>
       </div>
-      <ol class="sr lenses-list" aria-label="Lenses">${lenses.map((l) => `<li><button type="button" data-i="${l.i}">${esc(l.title)}: ${esc(l.line)}</button></li>`).join("")}</ol>`;
+      <p class="lenses-credit wrapx">From this repository, Paper Shaders (Apache-2.0), shaders.com (MIT) and gl-transitions (MIT). The gradients were learned from grainient.supply.</p>
+      <ol class="lenses-list" hidden></ol>`;
     const $ = (q) => el.querySelector(q);
-    const pin = $(".lenses-pin"), stageEl = $(".lenses-stage"), hit = $(".lenses-hit");
-    const dom = { fName: $(".lenses-f-name"), fLine: $(".lenses-f-line"), fOn: $(".lenses-f-on"), fN: $(".lenses-f-n"), look: $(".lenses-look"), lName: $(".lenses-l-name"), lLine: $(".lenses-l-line"), lOn: $(".lenses-l-on"), chips: $(".lenses-chips") };
+    const stageEl = $(".lenses-stage"), hit = $(".lenses-hit"), live = $("[aria-live]");
+    const dom = { fName: $(".lenses-f-name"), fLine: $(".lenses-f-line"), fN: $(".lenses-f-n"), look: $(".lenses-look"), lName: $(".lenses-l-name"), lLine: $(".lenses-l-line"), lOn: $(".lenses-l-on"), chips: $(".lenses-chips"), code: $(".lenses-code") };
 
     /* ---------- pictures: kit photos (decoded once), photos cut to another aspect, number masks */
     const imgs = {};
@@ -172,13 +205,13 @@ export default {
       if (ch.num) return { tex: upload(mask(ch.num, w, h)) };
       return {};
     }
-    const onWhat = (l, ch) => l.kind === "generator" && !ch ? "raw" : ch?.photo ? "on " + PHRASE[ch.photo.tag] : ch?.pair ? "between " + PAIRNAME[ch.pair.tag] : ch?.num ? `on the number ${ch.num}, ${ch.what}` : "raw";
+    const onWhat = (l, ch) => l.kind === "generator" && !ch ? "raw" : l.pal ? "a grain gradient, five colours" : ch?.photo ? "on " + (PHRASE[ch.photo.tag] ?? "your picture") : ch?.pair ? "between " + PAIRNAME[ch.pair.tag] : ch?.num ? `on the number ${ch.num}, ${ch.what}` : "raw";
 
     /* ---------- the book: one ring of leaves; pictures dealt so neighbours never repeat */
     let tiles = [];
     function layout() {
       const use = {};
-      tiles = lenses.map((l) => ({ l, ch: null, has: false, last: -1, f: 0, hov: 0, vis: false, hit: new Float32Array(8), sx: 0, sy: 0, rec: null, asp: 0.8, side: 0, uk: 1 }));
+      tiles = lenses.map((l) => ({ l, ch: null, has: false, last: -1, f: 0, hov: 0, vis: false, hit: new Float32Array(8), ri: l.i, gi: 0, th: 0, th0: 0, p: 1, sx: 0, sy: 0, rec: null, asp: 0.8, side: 0, uk: 1 }));
       const near = (t) => tiles.filter((o) => { const d = Math.abs(o.l.i - t.l.i); return o !== t && o.ch && Math.min(d, N - d) <= 4; });
       const ids = (ch) => ch.photo ? [ch.photo.id] : ch.pair ? [ch.pair.a.id, ch.pair.b.id] : ch.num ? [ch.num] : [];
       for (const t of tiles) {
@@ -197,7 +230,7 @@ export default {
     }
 
     /* ---------- engine state */
-    const G = { cx: 0, W: 1, H: 1, left: 0, top: 0, phone: innerWidth < 640, s: 0, v: 0, D: 4, hover: null, rx: 0, ry: 0, fy: 1 / Math.tan((35 * Math.PI) / 360), focus: null, pinTop: 0, pinLen: 1, on: false, liveN: 6, dtAcc: 0, dtN: 0 };
+    const G = { cx: 0, W: 1, H: 1, left: 0, top: 0, phone: innerWidth < 640, s: 0, v: 0, D: 4, hover: null, rx: 0, ry: 0, fy: 1 / Math.tan((35 * Math.PI) / 360), focus: null, top0: 0, base: 0, turn: 0, grid: 0, wantGrid: false, mix: 1, at: 0, on: false, liveN: 6, dtAcc: 0, dtN: 0 };
     const P = { x: -1, y: -1, inside: false, touch: false, down: null };
     const L = { open: false, t: 0, i: 0, ch: null, from: [0, 0, 1, 1], dirty: true, mx: null, my: null, y0: 0, at: 0, fix: null };
     let hiDirty = true;
@@ -205,11 +238,16 @@ export default {
     let atlas_ = null, acols = 8, CW = 256, CH = 320, hi = null, flood = null, cprog = null, cu = null, cvao = null, cbuf = null;
     layout();
 
-    function measure() {
-      const r = pin.getBoundingClientRect();
-      G.pinTop = r.top + scrollY; G.pinLen = Math.max(1, pin.offsetHeight - innerHeight);
-      G.phone = innerWidth < 640;
+    /* the leaves of the chosen kind, in book order; in the grid they lie by kind */
+    let ring = [], cells = [];
+    function setRing(id) {
+      const next = tiles.filter((t) => inTab(id, t.l)), keep = next.indexOf(G.focus);
+      tiles.forEach((t) => { t.th0 = t.th; t.inRing = next.includes(t); }); next.forEach((t, i) => (t.ri = i));
+      ring = next; cells = next.slice().sort((a, b) => kinds.indexOf(a.l.kind) - kinds.indexOf(b.l.kind)); cells.forEach((t, i) => (t.gi = i));
+      G.base = Math.max(0, keep) - Math.round(G.turn); G.s = G.base + Math.round(G.turn); G.mix = reduced ? 1 : 0;
     }
+    function measure() { G.top0 = stageEl.getBoundingClientRect().top + scrollY; G.phone = innerWidth < 640; }
+    setRing("all");
     measure();
     ScrollTrigger.addEventListener("refresh", measure);
     addEventListener("resize", () => { measure(); L.dirty = true; hiDirty = true; });
@@ -218,11 +256,12 @@ export default {
     /* ---------- focus label */
     function showFocus(t) {
       if (!t) return;
-      dom.fName.textContent = t.l.title; dom.fLine.textContent = t.l.line; dom.fOn.textContent = onWhat(t.l, t.ch); dom.fN.textContent = `${t.l.i + 1} / ${N}`;
+      dom.fName.textContent = t.l.title; dom.fLine.textContent = t.l.line; dom.fN.textContent = `${String(t.ri + 1).padStart(2, "0")} / ${ring.length}`;
+      if (document.activeElement === hit) live.textContent = `${t.l.title}. ${t.l.line}`;
     }
     function setFocus(t) {
       if (t === G.focus) return;
-      const old = G.focus; G.focus = t; hiDirty = true; showFocus(t);
+      const old = G.focus; G.focus = t; G.at = performance.now(); hiDirty = true; showFocus(t);
       if (old && hi && hi.tile === old && old.has && atlas_) handBack(old);
     }
 
@@ -232,30 +271,47 @@ export default {
       const t = tiles[L.i], l = t.l;
       dom.lName.textContent = l.title; dom.lLine.textContent = l.line; dom.lOn.textContent = onWhat(l, L.ch);
       dom.chips.innerHTML = "";
-      dom.chips.hidden = !l.choices.length;
+      dom.chips.hidden = !l.choices.length && !l.pal; dom.code.textContent = l.pal ? "Copy CSS" : "Copy GLSL"; delete dom.code.dataset.label;
+      l.stops?.forEach((stop, k) => { // five colours you can change; the shader and the CSS follow
+        const w = document.createElement("label"); w.className = "lenses-well"; w.innerHTML = `<input type="color" value="${hexOf(stop)}"><span>${l.pal.shader === "mesh" && k ? "Field " + k : STOPS[k]}</span>`;
+        w.firstChild.addEventListener("input", (e) => { l.stops[k] = lchOf(e.target.value); L.dirty = true; t.last = -1; }); dom.chips.append(w);
+      });
       const seen = {};
       for (const ch of l.choices) {
         const b = document.createElement("button"); b.type = "button"; b.className = "lenses-chip";
         b.setAttribute("aria-pressed", String(ch === L.ch));
         let label;
-        if (ch.photo) { seen[ch.photo.tag] = (seen[ch.photo.tag] ?? 0) + 1; label = CHIP[ch.photo.tag] + (l.choices.filter((c) => c.photo?.tag === ch.photo.tag).length > 1 ? " " + seen[ch.photo.tag] : ""); }
+        if (ch.photo) { seen[ch.photo.tag] = (seen[ch.photo.tag] ?? 0) + 1; label = !CHIP[ch.photo.tag] ? "Yours" : CHIP[ch.photo.tag] + (l.choices.filter((c) => c.photo?.tag === ch.photo.tag).length > 1 ? " " + seen[ch.photo.tag] : ""); }
         else if (ch.pair) label = CHIP[ch.pair.tag] + "s";
         else label = ch.num + " " + ch.what;
-        const thumb = ch.photo ? kitUrl[ch.photo.id] : ch.pair ? kitUrl[ch.pair.a.id] : null;
+        const thumb = ch.photo ? imgs[ch.photo.id].src : ch.pair ? kitUrl[ch.pair.a.id] : null;
         b.innerHTML = (thumb ? `<img src="${thumb}" alt="" width="22" height="22">` : "") + `<span>${esc(label)}</span>`;
         b.addEventListener("click", (e) => { e.stopPropagation(); L.ch = ch; L.dirty = true; L.burn = performance.now(); fillLook(); });
         dom.chips.append(b);
       }
+      if (l.kind !== "filter") return;
+      const own = document.createElement("label"); own.className = "lenses-chip lenses-own"; own.innerHTML = `<input type="file" accept="image/*" class="sr"><span>+ Your picture</span>`;
+      own.firstChild.addEventListener("change", async (e) => { // it stays in this page: nothing is sent anywhere
+        const file = e.target.files[0]; if (!file) return;
+        const im = new Image(); im.src = URL.createObjectURL(file); try { await im.decode(); } catch { own.lastChild.textContent = "Not a picture"; return; }
+        const c = document.createElement("canvas"), k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)); c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(im.src); im.src = c.toDataURL("image/jpeg", 0.9); await im.decode();
+        const id = "own" + performance.now(); imgs[id] = im; const ch = { id, photo: { id, tags: [] } };
+        for (const x of lenses) if (x.kind === "filter") x.choices = [ch, ...x.choices.filter((o) => !o.id.startsWith("own"))];
+        if (L.open && L.i === l.i) { L.ch = ch; L.dirty = true; fillLook(); }
+      });
+      dom.chips.append(own);
     }
+    const askOf = (l) => `Use the taste-atlas skill. Use its shader "${l.title}" (techniques/recipes/shaders/${l.name}.frag)${l.stops ? ` with the colours ${l.stops.map(lch).join(", ")}` : ""}. It looks like this: ${l.line}`;
+    const codeOf = (l) => l.pal ? `/* ${l.title}, from Taste Atlas. <section class="gg gg--${FORM(l.pal)} mine">…</section> */\n.mine { ${l.stops.map((x, i) => `--g${i}: ${lch(x)};`).join(" ")} }\n\n${grainCss.slice(grainCss.indexOf("*/") + 2).trim()}\n` : glsl(l.key);
+    $(".lenses-ask").addEventListener("click", (e) => { e.stopPropagation(); copyFrom(e.currentTarget, askOf(tiles[L.i].l)); });
+    dom.code.addEventListener("click", (e) => { e.stopPropagation(); copyFrom(e.currentTarget, codeOf(tiles[L.i].l)); });
     function openLook(i) {
       const t = tiles[i];
       L.open = true; L.i = i; L.ch = t.ch; L.dirty = true; L.at = L.burn = performance.now(); L.mx = L.my = null;
       const h = t.hit, xs = [h[0], h[2], h[4], h[6]], ys = [h[1], h[3], h[5], h[7]];
       L.from = t.vis ? [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] : [G.W * 0.4, G.H * 0.4, G.W * 0.2, G.H * 0.2];
-      // Open with the stage pinned, so the flood fills the screen; scrolling away later closes it.
-      const want = clamp(view.y, G.pinTop, G.pinTop + G.pinLen);
-      L.y0 = want;
-      if (Math.abs(want - view.y) > 1) lenis.scrollTo(want, { duration: reduced ? 0 : 0.4, immediate: reduced });
+      L.y0 = G.top0; if (Math.abs(L.y0 - view.y) > 1) lenis.scrollTo(L.y0, { duration: reduced ? 0 : 0.4, immediate: reduced });
       fillLook();
       el.classList.add("is-looking"); dom.look.setAttribute("aria-hidden", "false");
       if (reduced) L.t = 1;
@@ -267,9 +323,9 @@ export default {
       el.classList.remove("is-looking"); dom.look.setAttribute("aria-hidden", "true");
       tiles[L.i].last = -1;
       if (reduced) L.t = 0;
-      el.querySelector(`.lenses-list button[data-i="${L.i}"]`)?.focus({ preventScroll: true });
+      turnTo(tiles[L.i].ri); hit.focus({ preventScroll: true });
     }
-    const stepLook = (d) => { if (!L.open) return; L.i = mod(L.i + d, N); L.ch = tiles[L.i].ch; L.dirty = true; L.burn = performance.now(); fillLook(); };
+    const stepLook = (d) => { if (!L.open) return; L.i = ring[mod(tiles[L.i].ri + d, ring.length)].l.i; L.ch = tiles[L.i].ch; L.dirty = true; L.burn = performance.now(); fillLook(); };
     $(".lenses-x").addEventListener("click", (e) => { e.stopPropagation(); closeLook(); });
     $(".lenses-prev").addEventListener("click", (e) => { e.stopPropagation(); stepLook(-1); });
     $(".lenses-next").addEventListener("click", (e) => { e.stopPropagation(); stepLook(1); });
@@ -281,46 +337,56 @@ export default {
     dom.look.addEventListener("pointermove", (e) => { const r = stageEl.getBoundingClientRect(); L.mx = e.clientX - r.left; L.my = e.clientY - r.top; });
     addEventListener("keydown", (e) => {
       if (!L.open) return;
-      if (e.key === "Escape") closeLook(); else if (e.key === "ArrowRight") stepLook(1); else if (e.key === "ArrowLeft") stepLook(-1);
+      if (e.key === "Escape") return closeLook();
+      if (e.key === "Tab") { // the look is a dialog: Tab goes round inside it
+        const f = [...dom.look.querySelectorAll("button, input")].filter((x) => x.offsetParent), i = f.indexOf(document.activeElement);
+        if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      }
+      if (e.target.matches?.("input")) return;
+      if (e.key === "ArrowRight") stepLook(1); else if (e.key === "ArrowLeft") stepLook(-1);
     });
 
-    /* ---------- keyboard and screen readers: a hidden list; focusing a lens turns the book to it */
-    const rowPx = () => G.pinLen / Math.max(1, N - 1);
-    function goTo(i) {
-      const y = G.pinTop + i * rowPx();
-      lenis.scrollTo(y, { duration: reduced ? 0 : 0.6, immediate: reduced });
-    }
-    el.querySelector(".lenses-list").addEventListener("focusin", (e) => { const b = e.target.closest("button"); if (b) { kbd = +b.dataset.i; goTo(kbd); } });
-    el.querySelector(".lenses-list").addEventListener("focusout", () => { kbd = -1; });
-    el.querySelector(".lenses-list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openLook(+b.dataset.i); });
-    let kbd = -1;
+    /* ---------- turning: base is the leaf the hand asked for, and passing by the section riffles a few more */
+    function turnTo(i) { const n = ring.length, now = G.base + Math.round(G.turn); G.base += mod(i - now + n / 2, n) - n / 2; }
+    const front = () => mod(Math.round(G.base + Math.round(G.turn)), ring.length);
+    hit.addEventListener("keydown", (e) => {
+      const col = G.wantGrid ? G.cols : 1, list = G.wantGrid ? cells : ring, at = list.indexOf(G.focus);
+      const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: col, ArrowUp: -col }[e.key];
+      if (d) { e.preventDefault(); turnTo(list[mod(at + d, list.length)].ri); } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLook(G.focus.l.i); } else if (e.key === "Escape" && G.wantGrid) spread(false);
+    });
+    const tabs = [...el.querySelectorAll(".lenses-tabs [data-t]")], spreadB = $(".lenses-spread");
+    tabs.forEach((b) => b.addEventListener("click", () => { tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); setRing(b.dataset.t); if (!ring.includes(G.focus)) setFocus(ring[0]); else showFocus(G.focus); }));
+    function spread(on) { G.wantGrid = on; el.classList.toggle("is-spread", on); spreadB.setAttribute("aria-pressed", String(on)); spreadB.textContent = on ? "Back to the book" : "Spread them out"; }
+    spreadB.addEventListener("click", () => spread(!G.wantGrid));
 
-    /* ---------- pointer: a sideways drag turns the book (through the page's own scroll), a click on a leaf turns to it,
-       a click on the one in your hand fills the screen; vertical drags stay the page's */
+    /* ---------- pointer: a sideways drag turns the book, a click on a leaf turns to it, a click on the one in your hand
+       fills the screen; vertical drags stay the page's */
     const rel = (e) => { const r = stageEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    const TURN = () => rowPx() / (G.phone ? 26 : 44); // page px per px of drag: one leaf per 44 px of hand
+    const PER = () => (G.phone ? 26 : 44); // px of hand for one leaf
     hit.addEventListener("pointermove", (e) => {
       [P.x, P.y] = rel(e); P.touch = e.pointerType !== "mouse"; P.inside = !P.touch;
       if (!P.down || L.open) return;
       const dx = P.x - P.down.x;
-      if (!P.drag && Math.abs(dx) > 7) { P.drag = true; hit.setPointerCapture(e.pointerId); hit.classList.add("is-held"); }
-      if (P.drag) lenis.scrollTo(clamp(P.down.scroll - dx * TURN(), G.pinTop, G.pinTop + G.pinLen), { immediate: true, force: true });
+      if (!P.drag && Math.abs(dx) > 7 && !G.wantGrid) { P.drag = true; hit.setPointerCapture(e.pointerId); hit.classList.add("is-held"); }
+      if (P.drag) G.base = P.down.base - dx / PER();
     });
     hit.addEventListener("pointerleave", () => { P.inside = false; G.hover = null; });
-    hit.addEventListener("pointerdown", (e) => { const [x, y] = rel(e); P.down = { x, y, t: performance.now(), scroll: view.y }; P.drag = false; P.touch = e.pointerType !== "mouse"; });
+    hit.addEventListener("pointerdown", (e) => { const [x, y] = rel(e); P.down = { x, y, t: performance.now(), base: G.base }; P.drag = false; P.touch = e.pointerType !== "mouse"; });
     hit.addEventListener("pointerup", (e) => {
       const d = P.down, dragged = P.drag; P.down = null; P.drag = false; hit.classList.remove("is-held");
       if (!d || L.open) return;
       const [x, y] = rel(e);
       if (dragged) { // let go: carry on for a few leaves, then sit square on one
-        const v = (x - d.x) / Math.max(60, performance.now() - d.t) * 180, i = clamp(Math.round((view.y - v * TURN() - G.pinTop) / rowPx()), 0, N - 1);
-        lenis.scrollTo(G.pinTop + i * rowPx(), { duration: reduced ? 0 : 0.6, immediate: reduced }); return;
+        const v = (x - d.x) / Math.max(60, performance.now() - d.t) * 180;
+        G.base = Math.round(G.base - v / PER()); return;
       }
       if (performance.now() - d.t > 600) return;
       const t = hitTest(x, y);
-      if (t) t === G.focus ? openLook(t.l.i) : goTo(t.l.i);
+      if (t) t === G.focus || G.wantGrid ? openLook(t.l.i) : turnTo(t.ri);
     });
-    hit.addEventListener("pointercancel", () => { P.down = null; P.drag = false; hit.classList.remove("is-held"); });
+    hit.addEventListener("pointercancel", () => { if (P.drag) G.base = Math.round(G.base); P.down = null; P.drag = false; hit.classList.remove("is-held"); });
+    let wheelT = 0;
+    hit.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || G.wantGrid) return; e.preventDefault(); G.base += e.deltaX / 60; clearTimeout(wheelT); wheelT = setTimeout(() => { G.base = Math.round(G.base); }, 140); }, { passive: false });
 
     /* ---------- placement (CPU, every frame the section is on screen) */
     const SEG = 6, VPT = SEG * SEG * 6, FL = 10;
@@ -355,18 +421,31 @@ export default {
     }
     // Everything is measured in stage heights, y up from the middle. The pivot sits just under the bottom edge.
     const BOOK = { hub: 0.27, tip: 0.8, w: 0.17, card: 0.56, cardY: 0.065, pivot: -0.53 }, BOOK_PHONE = { hub: 0.2, tip: 0.6, w: 0.13, card: 0.43, cardY: 0.03, pivot: -0.51 };
-    const angle = (d) => Math.sign(d) * (0.078 * Math.abs(d) + 0.15 * (1 - Math.exp(-Math.abs(d) * 1.1))); // the leaves open a gap beside the one in your hand
+    const angle = (d) => Math.sign(d) * (clamp(3 / ring.length, 0.078, 0.16) * Math.abs(d) + 0.15 * (1 - Math.exp(-Math.abs(d) * 1.1))); // the leaves open a gap beside the one in your hand
+    /** The wall: as many columns as make the swatches largest, in the room between the title and the caption. */
+    function wall() {
+      const tall = G.W < G.H * 0.9, pad = Math.max(16, G.W * 0.032), x0 = pad, x1 = G.W - pad - (tall ? 0 : 190), y0 = tall ? 176 : 92, y1 = G.H - (tall ? 130 : G.H < 560 ? 60 : 118), n = ring.length;
+      let best = { w: 0 };
+      for (let c = 1; c <= n; c++) { const w = Math.min((x1 - x0) / c, (y1 - y0) / Math.ceil(n / c) * 0.8); if (w > best.w) best = { w, c }; }
+      const { w, c } = best, h = w / 0.8, X = x0 + w / 2, Y = y0 + ((y1 - y0) - Math.ceil(n / c) * h) / 2 + h / 2;
+      G.cols = c;
+      return (i) => ({ x: (X + (i % c) * w - G.W / 2) / G.H, y: (G.H / 2 - Y - Math.floor(i / c) * h) / G.H, w: (w - 8) / G.H, h: (h - 8) / G.H });
+    }
     function place(dt) {
       recs = []; nv = 0;
       const B = G.W < G.H * 0.9 ? BOOK_PHONE : BOOK, s = G.s, k = reduced ? 1 : 1 - Math.exp(-dt * 11), lag = reduced ? 0 : clamp(G.v * 0.006, -0.22, 0.22);
+      G.grid = reduced ? +G.wantGrid : clamp(G.grid + (G.wantGrid ? dt : -dt) / 0.7, 0, 1); G.mix = Math.min(1, G.mix + dt / 0.6);
+      const grid = G.grid > 0 ? wall() : null, turn = ease(G.mix);
       const cardH = Math.min(B.card, (G.W / G.H) * 0.98), cardW = cardH * 0.8;
       for (const t of tiles) {
         t.vis = false; t.rec = null;
-        const d = mod(t.l.i - s + N / 2, N) - N / 2, th = angle(d);
-        t.f += ((t === G.focus && (!L.open || L.i === t.l.i) ? 1 : 0) - t.f) * k;
+        t.p += ((t.inRing ? 1 : 0) - t.p) * k; if (!t.inRing && t.p < 0.02) { t.p = 0; continue; }
+        const n = ring.length, d = mod(t.ri - s + n / 2, n) - n / 2, th = Math.abs(angle(d) - t.th0) < 1.6 ? lerp(t.th0, angle(d), turn) : angle(d);
+        t.th = th; const cell = grid?.(t.gi), g = grid ? ease(clamp(G.grid * 1.5 - (t.gi % (G.cols || 1)) / (G.cols || 1) * 0.5, 0, 1)) : 0;
+        t.f += ((t === G.focus && !G.wantGrid && (!L.open || L.i === t.l.i) ? 1 : 0) - t.f) * k;
         t.hov += ((t === G.hover && t !== G.focus ? 1 : 0) - t.hov) * k;
         if (t.f < 0.002) t.f = 0;
-        if (Math.abs(th) > 1.75) continue;
+        if (Math.abs(th) > 1.75 && !g) continue;
         const f = ease(t.f), r0 = B.hub * 0.86, len = B.tip - r0 + 0.035 * t.hov, slat = clamp(d * 0.5, -1, 1) * 0.42, z0 = -Math.abs(d) * 0.012;
         const sx = Math.sin(G.rx), cxr = Math.cos(G.rx), sy = Math.sin(G.ry), cyr = Math.cos(G.ry);
         const fn = (u, v, o) => {
@@ -378,18 +457,20 @@ export default {
             const x1 = X * cyr + Z * sy, z1 = -X * sy + Z * cyr, y1 = Y * cxr - z1 * sx, z2 = Y * sx + z1 * cxr;
             x = lerp(x, x1, f); y = lerp(y, B.cardY + y1, f); z = lerp(z, 0.12 + z2, f) + 0.16 * Math.sin(Math.PI * f) * (t === G.focus ? 1 : 0.2);
           }
+          if (g > 0) { const big = 1 + 0.1 * t.hov; x = lerp(x, cell.x + (u - 0.5) * cell.w * big, g); y = lerp(y, cell.y + (v - 0.5) * cell.h * big, g); z = lerp(z, 0.02 * t.hov, g) + 0.12 * Math.sin(Math.PI * g); }
+          if (t.p < 1) y -= (1 - t.p) * 0.9; // a leaf of another kind drops out of the book
           o[0] = x; o[1] = y; o[2] = z - G.D;
         };
         const wAsp = (B.w * 0.75) / len; // a leaf shows the middle strip of its picture, uncropped in height
-        t.asp = lerp(wAsp, 0.8, f); t.uk = lerp(wAsp / 0.8, 1, f); t.side = -clamp(d, -1, 1) * (1 - f);
-        const bright = lerp(1, 0.34, sstep(0.3, 1.7, Math.abs(th))) * lerp(0.9 + 0.25 * t.hov, 1, f) * (1 - 0.82 * ease(L.t));
-        addTile(t, fn, bright, sstep(1.74, 1.5, Math.abs(th)));
+        const flat = Math.max(f, g); t.asp = lerp(wAsp, 0.8, flat); t.uk = lerp(wAsp / 0.8, 1, flat); t.side = -clamp(d, -1, 1) * (1 - flat);
+        const bright = lerp(lerp(1, 0.34, sstep(0.3, 1.7, Math.abs(th))), 1, g) * lerp(0.9 + 0.25 * t.hov, 1, f) * (1 - 0.82 * ease(L.t));
+        addTile(t, fn, bright, Math.max(g, sstep(1.74, 1.5, Math.abs(th))));
       }
     }
 
     /* ---------- per frame: how far the book is turned, which leaf is out */
     let lastY = view.y, idleOn = false;
-    new IntersectionObserver(([e]) => { G.on = e.isIntersecting; if (lay) lay.on = G.on; if (G.on && !idleOn) { idleOn = true; warm(lenses.map((l) => l.key)); } if (!G.on && L.open) closeLook(); }).observe(el);
+    new IntersectionObserver(([e]) => { G.on = e.isIntersecting; if (lay) lay.on = G.on; if (G.on && !idleOn) { idleOn = true; warm(lenses.map((l) => l.key)); } if (!G.on && L.open) closeLook(); }).observe(stageEl);
     onFrame((_, dtMs) => {
       if (!G.on) return;
       const now = performance.now();
@@ -401,7 +482,8 @@ export default {
       G.left = r.left; G.top = r.top;
       if (r.width !== G.W || r.height !== G.H) { G.W = Math.max(1, r.width); G.H = Math.max(1, r.height); L.dirty = true; }
       G.cx = 0; G.D = G.fy / 2; // one unit is the height of the stage
-      const turned = (view.y - G.pinTop) / rowPx();
+      G.turn = clamp((view.y - G.top0) / G.H, -1, 1) * 5;
+      const goal = G.base + Math.round(G.turn), turned = reduced ? goal : G.s + (goal - G.s) * (1 - Math.exp(-dt * (P.drag ? 30 : 8)));
       G.v = lerp(G.v, dt > 0 ? (turned - G.s) / dt : 0, 0.25); if (Math.abs(G.v) < 0.01) G.v = 0;
       G.s = turned;
       const px = P.inside || P.down ? clamp(P.x / G.W * 2 - 1, -1, 1) : 0, py = P.inside || P.down ? clamp(P.y / G.H * 2 - 1, -1, 1) : 0, kt = reduced ? 1 : 1 - Math.exp(-dt * 7);
@@ -409,12 +491,13 @@ export default {
       if (L.open) L.t = reduced ? 1 : Math.min(1, L.t + dt / 0.38); else L.t = reduced ? 0 : Math.max(0, L.t - dt / 0.26);
       // Scrolling the page away from an open look closes it, so the page is never held.
       if (L.open && now - L.at > 800 && Math.abs(view.y - L.y0) > 80) closeLook();
-      if (L.open && now - L.at <= 800) L.y0 = clamp(view.y, G.pinTop, G.pinTop + G.pinLen);
+      if (L.open && now - L.at <= 800) L.y0 = view.y;
       place(dt);
       if (!L.open) {
         const over = P.inside && !P.drag && Math.abs(view.y - lastY) < 0.5 ? hitTest(P.x, P.y) : null;
-        G.hover = over; hit.dataset.cursor = P.drag ? "" : over ? (over === G.focus ? "Look" : "Turn") : "";
-        const fo = tiles[clamp(Math.round(G.s), 0, N - 1)];
+        G.hover = over; hit.dataset.cursor = P.drag ? "" : over ? (over === G.focus || G.wantGrid ? "Look" : "Turn") : "";
+        const fo = G.wantGrid && over ? over : ring[G.wantGrid ? front() : mod(Math.round(G.s), ring.length)];
+        if (G.wantGrid && over) turnTo(over.ri);
         if (fo !== G.focus) setFocus(fo);
       }
       lastY = view.y;
@@ -424,23 +507,23 @@ export default {
     const lay = layer(draw);
     const glc = lay.gl;
     if (!glc) { // no WebGL2: the book cannot be drawn, so it is read instead
-      el.classList.add("is-text"); $(".lenses-list").classList.remove("sr");
+      el.classList.add("is-text"); $(".lenses-list").hidden = false;
       $(".lenses-lede").textContent = "This browser has no WebGL2, so here they are by name, each with what it does.";
-      for (const b of el.querySelectorAll(".lenses-list button")) { const l = lenses[+b.dataset.i], p = document.createElement("p"); p.innerHTML = `<b>${esc(l.title)}</b> ${esc(l.line)}`; b.replaceWith(p); }
+      $(".lenses-list").innerHTML = lenses.map((l) => `<li><p><b>${esc(l.title)}</b> ${esc(l.line)}</p></li>`).join("");
       G.on = false; return;
     }
     const t0 = performance.now();
     const clock = (now, l) => (now - t0) / 1000 * (l.tune.speed ?? 1) + l.seed;
     const STILL = 3.2;
     function kOf(time) { // transition progress: ease there, hold, ease back, hold
-      const P_ = 5.6, ph = mod(time, P_) / P_;
-      if (ph < 0.2) return 0; if (ph < 0.5) return ease((ph - 0.2) / 0.3); if (ph < 0.7) return 1; return 1 - ease((ph - 0.7) / 0.3);
+      const P_ = 5, ph = mod(time, P_) / P_;
+      if (ph < 0.08) return 0; if (ph < 0.5) return ease((ph - 0.08) / 0.42); if (ph < 0.58) return 1; return 1 - ease((ph - 0.58) / 0.42);
     }
     function lens(l, ch, tgt, x, y, w, h, time, m, kFix, kType = 1) {
       const inp = inputsFor(l, ch, w / h, w, h);
       if (!inp) return false;
-      const uniforms = { ...(l.tune.uniforms ?? {}), IAR: w / h };
-      const k = kFix != null && l.kind === "transition" ? kFix : l.kind === "transition" ? (reduced ? 0.5 : kOf(time)) : l.kind === "type" ? kType : undefined;
+      const uniforms = l.pal ? { ...NOUGHT, ...uniformsOf(l.pal), ...Object.fromEntries(l.stops.map((x, i) => ["C" + i, x])), GRAIN: l.pal.shader === "mesh" ? 0.32 : 0.42 } : { ...(l.tune.uniforms ?? {}), IAR: w / h };
+      const k = kFix != null && l.kind === "transition" ? kFix : l.kind === "transition" ? (reduced ? 0.5 : tgt === atlas_ ? 0.5 + 0.26 * Math.sin(time * 1.1) : kOf(time)) : l.kind === "type" ? kType : undefined;
       return drawRecipe(l.key, tgt, x, y, w, h, { time, k: k ?? Math.min(1, time / 2), m, tex: inp.tex, tex2: inp.tex2, uniforms });
     }
     function ensure() {
@@ -497,7 +580,7 @@ export default {
       let useHi = false;
       if (f && f.vis && !L.open) {
         if (!reduced || hiDirty || hi.tile !== f) {
-          const tm = reduced ? STILL + f.l.seed : clock(now, f.l);
+          const tm = reduced ? STILL + f.l.seed : f.l.kind === "transition" ? (now - G.at) / 1000 + 1.1 : clock(now, f.l); // a transition comes into the hand half way through
           if (lens(f.l, f.ch, hi, 0, 0, hi.w, hi.h, tm, G.hover === f ? handOn(f) : [0.5 + 0.25 * Math.sin(tm * 0.5), 0.5 + 0.25 * Math.cos(tm * 0.4)])) { hiDirty = false; hi.tile = f; f.has = true; f.last = now; }
         }
         useHi = hi.tile === f;

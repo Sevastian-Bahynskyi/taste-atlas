@@ -325,6 +325,8 @@ export function recipe(name) {
   const e = program(name);
   try { return ready(e) ? e : null; } catch (err) { console.warn(err.message); return null; }
 }
+/** The GLSL of a recipe, ready to compile: what "Copy GLSL" copies. */
+export const glsl = (name) => source(name);
 /** Look up (once per program) and cache a uniform location on a recipe entry. */
 export function uniform(entry, k) { return k in entry.u ? entry.u[k] : (entry.u[k] = gl.getUniformLocation(entry.p, k)); }
 
