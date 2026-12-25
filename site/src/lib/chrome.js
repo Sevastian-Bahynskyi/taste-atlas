@@ -104,10 +104,10 @@ function arrive(el) {
 }
 
 /** Smooth jump to an element / id / y. */
-export function scrollToTarget(target, onDone) {
+export function scrollToTarget(target, onDone, offset = 0) {
   const el = typeof target === "string" ? (target === "top" ? 0 : document.getElementById(target)) : target;
   if (el == null) return false;
-  lenis.scrollTo(el, { duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } });
+  lenis.scrollTo(el, { offset, duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } });
   return true;
 }
 
@@ -119,7 +119,9 @@ export function goTo(kind, index, extra = {}) {
     if (sent || index == null) return; sent = true;
     window.dispatchEvent(new CustomEvent("atlas:focus", { detail: { kind, index, ...extra } }));
   };
-  if (!scrollToTarget(id, send)) { send(); return; }
+  // the thing asked for, in the middle of the screen, and not the headline above it
+  const el = document.getElementById(id), land = index != null && el?.querySelector("[data-land]");
+  if (!scrollToTarget(land || id, send, land ? -Math.max(0, (innerHeight - land.offsetHeight) / 2) : 0)) { send(); return; }
   setTimeout(send, 1700);
 }
 
@@ -477,10 +479,10 @@ function initSearch(atlas) {
   const fams = Object.fromEntries(families(atlas).map((f) => [f.family, f.name]));
   const index = [];
   atlas.elements.forEach((e, ei) => {
-    index.push({ kind: "element", index: ei, name: e.title, sub: `Element · ${e.ways.length} ways`, star: false, rank: 1 });
-    e.ways.forEach((w, wi) => index.push({ kind: "element", index: ei, way: wi, name: w.name, sub: e.title, desc: w.desc ?? "", star: !!w.star, rank: 0 }));
+    index.push({ kind: "element", index: ei, name: shortTitle(e), sub: `${e.ways.length} ways`, desc: e.title, star: false, rank: 1 });
+    e.ways.forEach((w, wi) => index.push({ kind: "element", index: ei, way: wi, name: w.name, sub: shortTitle(e), desc: w.desc ?? "", star: !!w.star, rank: 0 }));
   });
-  atlas.styles.forEach((s, si) => index.push({ kind: "style", index: si, name: s.name, sub: `Style · ${fams[s.family]}`, desc: s.words ?? "", star: false, rank: 0.5 }));
+  atlas.styles.forEach((s, si) => index.push({ kind: "style", index: si, name: s.name, sub: fams[s.family], desc: s.words ?? "", star: false, rank: 0.5 }));
   const st = atlas.stats;
   for (const [id, name, desc] of [["top", "What is in it", `${st.steps} steps from brief to site, web kit, page types, Expo app parts, builds`], ["install", "Install", "skill Claude Code Codex command setup"], ...SECTIONS.map(([id, name]) => [id, name, WORDS[id] ?? ""])]) {
     index.push({ kind: "page", index: null, id, name, sub: "On this page", desc, star: false, rank: 0.8 });
@@ -494,8 +496,8 @@ function initSearch(atlas) {
     <div class="chrome-search-panel">
       <label class="chrome-search-field"><span class="sr">Search ways and styles</span>
         <input type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="chrome-results" aria-autocomplete="list"
-          placeholder="Search ${atlas.stats.ways} ways and ${atlas.stats.styles} styles">
-        <kbd>esc</kbd></label>
+          placeholder="${matchMedia("(max-width: 700px)").matches ? "Search" : `Search ${atlas.stats.ways} ways and ${atlas.stats.styles} styles`}">
+        <kbd>esc</kbd><button type="button" class="chrome-search-x">Close</button></label>
       <ul class="chrome-results" id="chrome-results" role="listbox"></ul>
       <p class="chrome-search-foot label"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>enter</kbd> jump</span><span>${index.length} entries</span></p>
     </div>`;
@@ -504,7 +506,7 @@ function initSearch(atlas) {
   let results = [], active = 0, prevFocus = null;
 
   const SUGGEST = () => {
-    const ways = index.filter((i) => i.star).slice(0, 4);
+    const seen = new Set(), ways = index.filter((i) => i.star && !seen.has(i.index) && seen.add(i.index)).slice(0, 4); // one way each from four elements
     const sts = index.filter((i) => i.kind === "style" && ["Swiss Style", "Future Medieval", "Kinetic Typography", "Dither / 1-bit"].includes(i.name));
     return [...ways, ...sts];
   };
@@ -555,6 +557,7 @@ function initSearch(atlas) {
   }
   function pick(r) { if (!r) return; close(); if (r.kind === "page") { scrollToTarget(r.id); return; } goTo(r.kind, r.index, r.way != null ? { way: r.way } : {}); }
   chrome.openSearch = open;
+  box.querySelector(".chrome-search-x").addEventListener("click", (e) => { e.preventDefault(); close(); });
 
   input.addEventListener("input", () => { active = 0; render(); });
   input.addEventListener("keydown", (e) => {

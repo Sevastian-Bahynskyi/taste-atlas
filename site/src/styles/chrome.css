@@ -161,7 +161,11 @@
 @media (max-width: 359px) { .chrome-nav.has-where .chrome-where { display: none; } }
 
 /* a finger has no slash key: it gets a lens to press, and a way out it can see */
-@media (pointer: coarse) { .chrome-find svg { display: block; } .chrome-find kbd { display: none; } }
+.chrome-search-x { display: none; }
+@media (pointer: coarse) {
+  .chrome-find svg { display: block; } .chrome-find kbd, .chrome-search kbd { display: none; }
+  .chrome-search-x { display: block; flex: none; min-height: 44px; margin-right: -8px; padding: 0 12px; border: 0; background: none; color: var(--b); font: 500 16px/1 var(--mono); }
+}
 /* the page moves focus to the section it scrolled to; a frame round a whole section would say nothing */
 [data-section]:focus { outline: none; }
 .chrome-skip { position: fixed; left: var(--gutter); top: 76px; z-index: 60; padding: 12px 18px; border-radius: 999px; background: var(--b); color: var(--k); font: 500 var(--fs-label)/1 var(--mono); }

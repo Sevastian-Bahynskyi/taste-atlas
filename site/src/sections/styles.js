@@ -82,7 +82,7 @@ export default {
         <button type="button" class="styles-chip is-on" aria-pressed="true" data-fam="" data-cursor="Pick">${SHORT ? `Picks <small>${PICKS.size}</small>` : `All <small>${N}</small>`}</button>
         ${fams.map((f) => `<button type="button" class="styles-chip" aria-pressed="false" data-fam="${f.family}" data-cursor="Pick">${esc(f.name)} <small>${f.count}</small></button>`).join("")}
       </div>
-      <div class="styles-wall">
+      <div class="styles-wall" data-land>
         <div class="styles-hud" aria-hidden="true">
           <p class="styles-hud-n"><b class="styles-hud-i">01</b> / <span class="styles-hud-of">${N}</span></p>
           <p class="styles-hud-name"></p>
@@ -313,14 +313,9 @@ export default {
       if (d.kind !== "style" || d.index == null) return;
       const s = styles[d.index];
       if (!s) return;
-      const r = ribbonEl.getBoundingClientRect();
-      const bring = () => {
-        let k = list.findIndex((x) => x.idx === s.idx);
-        if (k < 0) { filter(picks.includes(s) ? "" : s.family, { focusIdx: s.idx }); k = list.indexOf(s); }
-        ribbon.focus(k);
-      };
-      if (r.bottom < 0 || r.top > innerHeight) lenis.scrollTo(ribbonEl, { offset: -Math.max(0, (innerHeight - r.height) / 2), duration: 1.2, onComplete: bring });
-      else bring();
+      let k = list.findIndex((x) => x.idx === s.idx);
+      if (k < 0) { filter(picks.includes(s) ? "" : s.family, { focusIdx: s.idx }); k = list.indexOf(s); }
+      ribbon.focus(k);
     });
 
     // ---------------------------------------------------------------- S05 copy

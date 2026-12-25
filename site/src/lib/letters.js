@@ -122,8 +122,12 @@ export const POSTERS = {
   "Grainy Gradients": { tone: "orange", flood: "circle", draw: (L, W, id) => `<defs><radialGradient id="${id}" cx=".72" cy=".86" r=".95"><stop stop-color="#FFE3B8"/><stop offset=".22" stop-color="#FF7A59"/><stop offset=".5" stop-color="#B3123F"/><stop offset=".8" stop-color="#1B1030"/><stop offset="1" stop-color="#0F172A"/></radialGradient><filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.38"/></filter></defs>` + ground(`url(#${id})`, W)
     + glyph("swiss", L, box(W, 0.18, 18), 'fill="#FFF3EA"') + `<rect width="${n(W)}" height="100" filter="url(#${id}n)" opacity=".28"/>` },
 
-  "Kinetic Typography": { tone: "dark", flood: "columns", draw: (L, W) => ground("#0b0b0c", W) + glyph("kinetic", L, [W * 0.05, 6, W * 0.9, 88], 'fill="#f1eee6"', 1.9) },
+  "Kinetic Typography": { tone: "dark", flood: "columns", draw: (L, W) => ground("#0b0b0c", W) + glyph("kinetic", L, [W * 0.05, 7, W * 0.9, 76], 'fill="#f1eee6"', 1.9) },
 };
+
+/** Can this letter still be read in this style on a tile of this shape? The wall spells a name, so a poster that hides its letter stays out. */
+const HIDES = { "Future Medieval": "TSE", "Chrome / Liquid Metal": "A", "Blueprint / Technical": "A", Isometric: "TL", "Glitch Art": "S" }, NARROW = ["Isometric", "ASCII / Terminal", "Glitch Art"];
+export const readable = (name, L, aspect) => !HIDES[name]?.includes(L) && (aspect > 0.85 || !NARROW.includes(name));
 
 /** The page before anyone names a style: every tile the same card, the same grey, the same face. */
 export const AVERAGE = { draw: (L, W, id) => `<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#f0f0f1"/><stop offset="1" stop-color="#d9d9dc"/></linearGradient></defs>` + ground(`url(#${id})`, W) + glyph("average", L, box(W, 0.3, 33), 'fill="#8b8b90"', 1.05) };

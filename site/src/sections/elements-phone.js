@@ -20,7 +20,7 @@ export function mountPhone(sec, atlas, els, { toneStyle, credit, esc }) {
       <h2 class="open-h"><span class="open-l"><span>${N} elements.</span></span></h2>
       <div class="open-foot"><p class="open-lede">Live, so press it. Swipe the names.</p></div>
     </header>
-    <div class="eph-block">
+    <div class="eph-block" data-land>
       <div class="eph-stage elements-stage" role="tabpanel" id="eph-stage"></div>
       <div class="eph-wheel" role="tablist" aria-label="Elements">${picks.map((i, k) => `<button type="button" role="tab" id="eph-tab-${k}" aria-controls="eph-stage" aria-selected="false" tabindex="-1">${esc(els[i].cfg.short)}</button>`).join("")}</div>
       <p class="eph-line"></p>

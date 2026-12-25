@@ -89,6 +89,7 @@ export default {
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) measure(); }).observe(track);
 
     function paint(force) {
+      if (!view.h) return; // a hidden tab can report no height
       const x = (view.y - top) / view.h;
       if (!force && x === lastX) return; lastX = x;
       const last = STEPS.length, at = clamp(Math.floor(x / STEP), 0, last), grown = reduced ? (at === last ? 1 : 0) : ease(clamp((x - STEP * last) / GROW));

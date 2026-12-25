@@ -25,7 +25,7 @@ const NOTES = [
   { at: "nav", ax: 1, ay: 0.5, dx: 64, dy: 52, m: { ax: 0.18, ay: 1, dx: 24, dy: 46 }, text: "Glass pill nav. Blur as decoration." },
   { at: "eyebrow", ax: 0, ay: 0.5, dx: -96, dy: -46, m: { ax: 0.04, ay: 0, dx: 28, dy: -18 }, text: "Eyebrow label. Centred everything." },
   { at: "grad", ax: 1, ay: 0.55, dx: 96, dy: 44, m: { ax: 0.5, ay: 0.96, dx: -24, dy: 40 }, text: "Gradient text. Emphasis on autopilot." },
-  { at: "purple", ax: 0, ay: 0.6, dx: -112, dy: 64, m: { ax: 0.08, ay: 0, dx: 24, dy: -18 }, text: "Purple gradient. Every model's first colour." },
+  { at: "purple", ax: 0, ay: 0.6, dx: -112, dy: 64, m: { ax: 0.08, ay: 0, dx: 24, dy: -18 }, text: "The same button for a bakery and a monk." },
   { at: "cards", ax: 0.92, ay: 0, dx: 40, dy: -46, m: { ax: 0.88, ay: 0, dx: -24, dy: -22 }, text: "Three identical cards. Why three?" },
   { at: "badge", ax: 1, ay: 0.5, dx: 96, dy: -30, m: { ax: 1, ay: 0.5, dx: 64, dy: -36 }, text: "“AI-powered”. A badge, not a reason." },
 ];
@@ -109,9 +109,9 @@ export default {
 
     el.innerHTML = `
       <header class="open wrapx">
-        <h2 class="open-h" aria-label="The average has a name."><span class="open-l" aria-hidden="true"><span>The average</span></span><span class="open-l open-r" aria-hidden="true"><span><em>has a</em> name.</span></span></h2>
+        <h2 class="open-h" aria-label="The average looks like this."><span class="open-l" aria-hidden="true"><span>The average</span></span><span class="open-l open-r" aria-hidden="true"><span><em>looks</em> like this.</span></span></h2>
         <div class="open-foot">
-          <p class="open-lede">Six people asked an agent for a website: a bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. This is what each of them got.</p>
+          <p class="open-lede">Six briefs: a bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. An agent with no help makes the same page for all six.</p>
         </div>
       </header>
 
@@ -135,12 +135,12 @@ export default {
           </ul>
           <div class="average-named" aria-hidden="true">${namedPage(first)}</div>
           <canvas class="average-gl" aria-hidden="true"></canvas>
-          <div class="average-tag" aria-hidden="true"><span>The same brief, named</span></div>
+          <div class="average-tag" aria-hidden="true"><span>Hold to name it</span></div>
         </div>
         <div class="average-bar" data-cursor="">
           <span class="average-bar-ask" id="average-ask">A website for a</span>
           <div class="average-briefs" role="group" aria-labelledby="average-ask">${BRIEFS.map((b) => `<button type="button" aria-pressed="${b === first}" data-id="${b.id}">${b.id}</button>`).join("")}</div>
-          <button class="btn go average-all" type="button" aria-pressed="false">Name a style</button>
+          <button class="btn go average-all" type="button" aria-pressed="false">Show it named</button>
           ${CAN_FALL ? `<button class="btn average-fall" type="button">Fall in</button>` : ""}
         </div>
       </div>
@@ -151,7 +151,7 @@ export default {
         <div class="average-say-body wrapx">
           <p>Describe a look and an agent gives you the middle of everything it has seen. Name one and it knows the type, the grid, the colours and what to leave out.</p>
           <p>So the atlas is a book of names: styles, elements, effects, and the many ways to build each. It is what a well-travelled designer has seen.</p>
-          <p>It is not a menu, though. Read it, then think about this product. The best answer is often on none of its pages.</p>
+          <p>It is not a menu, though. Read it, then think about your own product. The best answer is often on none of its pages.</p>
         </div>
       </div>
 `;
@@ -179,13 +179,13 @@ function six(el, wake) {
     W = stage.clientWidth; H = reduced ? innerHeight : stage.clientHeight;
     if (reduced) pages.forEach((el) => { el.style.height = H + "px"; }); // no pinned screen to be as tall as
     const cols = W < 760 ? 2 : 3, rowsN = N / cols, gut = parseFloat(getComputedStyle(el.querySelector(".open")).paddingLeft);
-    const top = reduced ? 0 : 84, gap = W < 760 ? 14 : 28, cap = W < 760 ? 30 : 38;
+    const top = reduced ? 0 : 84, gap = W < 760 ? 14 : 28, cap = W < 760 ? 30 : 38, row = W < 760 ? 18 : 30; // cap: room for the words over a page; row: the air between two rows
     part = W < 760 ? 0.6 : 1;
     // the biggest page that fits the grid both ways; then the grid is centred in what is left
-    const k = Math.min((W - 2 * gut - (cols - 1) * gap) / cols / W, reduced ? 1 : ((H - top - 20) / rowsN - cap - 8) / H / part);
+    const k = Math.min((W - 2 * gut - (cols - 1) * gap) / cols / W, reduced ? 1 : ((H - top - 20 - (rowsN - 1) * row) / rowsN - cap - 8) / H / part);
     const w = W * k, h = H * k * part, gx = Math.min(gap * 3, cols > 1 ? (W - 2 * gut - cols * w) / (cols - 1) : 0);
-    const x0 = (W - cols * w - (cols - 1) * gx) / 2, y0 = top + (reduced ? 0 : Math.max(0, (H - top - rowsN * (h + cap)) / 2));
-    cells = pages.map((_, i) => ({ x: x0 + (i % cols) * (w + gx), y: y0 + Math.floor(i / cols) * (h + cap) + cap, k }));
+    const x0 = (W - cols * w - (cols - 1) * gx) / 2, y0 = top + (reduced ? 0 : Math.max(0, (H - top - rowsN * (h + cap) - (rowsN - 1) * row) / 2));
+    cells = pages.map((_, i) => ({ x: x0 + (i % cols) * (w + gx), y: y0 + Math.floor(i / cols) * (h + cap + row) + cap, k }));
     const mk = W < 760 ? 0.6 : 0.5;
     mid = { x: W * (1 - mk) / 2, y: H * (1 - mk) / 2 + 26, k: mk };
     stage.style.setProperty("--ask-w", w.toFixed(0) + "px");
@@ -296,8 +296,8 @@ function drawNamed(cv, root, dpr) {
   x.fillStyle = "#000";
   for (const wd of words) {
     x.shadowColor = "rgba(2, 3, 12, 0.62)"; x.shadowOffsetX = FAR * dpr; x.shadowOffsetY = 0;
-    x.shadowBlur = Math.max(6, Math.min(34, wd.f.size * 0.2)) * dpr;
-    put(wd, -FAR);
+    x.shadowBlur = Math.max(12, Math.min(34, wd.f.size * 0.2)) * dpr;
+    for (let i = wd.f.size < 30 ? 3 : 1; i--;) put(wd, -FAR); // small words need the sky darker behind them
   }
   x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetX = 0;
   for (const wd of words) { x.fillStyle = wd.f.color; put(wd, 0); }
@@ -325,18 +325,21 @@ function torch(el) {
   let tagW = 0, awake = false, born = 0; // the blob opens once the six pages have become this one
 
   const outDpr = () => Math.min(2, devicePixelRatio || 1);
-  let typeCv = null, typeDpr = 1;
+  let typeCv = null, typeDpr = 1, rest = 1;
+  const mid = { x: 0, y: 0 }; // the middle of the named page's headline
   function buildType() {
     // ~12 M px at most (a tall exhibit at 2x); the overlay copies it 1:1 when the ratios match
     typeDpr = Math.min(outDpr(), Math.sqrt((SHORT ? 4e6 : 12e6) / Math.max(1, geo.w * geo.h)));
     typeCv = typeCv || document.createElement("canvas");
     drawNamed(typeCv, named, typeDpr);
+    const h = named.querySelector(".average-n-h1").getBoundingClientRect(), n = named.getBoundingClientRect();
+    mid.x = geo.w / 2; mid.y = h.top - n.top + h.height * 0.55; rest = Math.min(1, fullR * 1.9 / geo.w);
   }
 
   function measure() {
     const r = ex.getBoundingClientRect();
     geo.top = r.top + scrollY; geo.left = r.left + scrollX; geo.w = r.width; geo.h = r.height;
-    fullR = Math.max(110, Math.min(190, geo.w * 0.12));
+    fullR = Math.max(120, Math.min(230, geo.w * 0.145));
     if (!seeded) {
       head.x = geo.w * 0.62; head.y = Math.min(geo.h * 0.3, innerHeight * 0.45);
       for (const d of drops) { d.x = head.x; d.y = head.y; }
@@ -446,14 +449,14 @@ function torch(el) {
     pinned = !pinned;
     allBtn.setAttribute("aria-pressed", String(pinned));
     allBtn.classList.toggle("go", !pinned);
-    allBtn.textContent = pinned ? "Back to average" : "Name a style";
+    allBtn.textContent = pinned ? "Back to average" : "Show it named";
     setOpen();
     if (!reduced && !pinned && !held) open.dv = Math.min(open.dv, -1.4);
   });
 
   // ---- another brief: the grey page changes its nouns, the named one says something else entirely
   const slop = ex.querySelector(".average-slop"), chips = [...el.querySelectorAll(".average-briefs button")];
-  const strip = chips[0].parentElement, inStrip = (c) => strip.scrollTo({ left: c.offsetLeft - (strip.clientWidth - c.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+  const strip = chips[0].parentElement, inStrip = (c) => strip.scrollTo({ left: c.offsetLeft - (strip.clientWidth - c.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" }); // only a phone on its side has to scroll them
   strip.scrollLeft = 1e4; // the chosen one is the last
   chips.forEach((chip) => chip.addEventListener("click", () => {
     const b = BRIEFS.find((x) => x.id === chip.dataset.id);
@@ -473,7 +476,7 @@ function torch(el) {
   // the type over them with source-atop. size() is cv's CSS box; ta the type's alpha (it dissolves on the fall).
   const copier = (cv, size) => {
     let ctx = null, dirty = false;
-    return (d, rect, ta = 1) => {
+    return (d, rect, ta = 1, page = [0, 0, 1]) => { // page: where the named page lies in rect, and its scale
       if (!d) { if (dirty) { ctx.clearRect(0, 0, cv.width, cv.height); dirty = false; } return; }
       const k = outDpr(), [cw, ch] = size(), W = Math.round(cw * k), H = Math.round(ch * k);
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; dirty = false; }
@@ -485,14 +488,19 @@ function torch(el) {
       if (!typeCv || !rect || ta <= 0.003) return;
       // The type over the sky, only where the sky was drawn (source-atop keeps the blob's own edge and alpha).
       // Whole-pixel offset and a 1:1 scale when the ratios match, so the letters stay as sharp as the DOM's.
-      const f = k / typeDpr, ox = Math.round(rect.left * k), oy = Math.round(rect.top * k);
+      const f = k / typeDpr * page[2], ox = Math.round((rect.left + page[0]) * k), oy = Math.round((rect.top + page[1]) * k);
       let x0 = Math.floor(d.x * s), y0 = Math.floor(top * s), x1 = Math.ceil((d.x + d.w) * s), y1 = Math.ceil((top + d.h) * s);
       x0 = Math.max(x0, ox); y0 = Math.max(y0, oy); x1 = Math.min(x1, ox + typeCv.width * f); y1 = Math.min(y1, oy + typeCv.height * f);
       if (x1 <= x0 || y1 <= y0) return;
-      ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = ta;
+      ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = ta; ctx.imageSmoothingQuality = "high";
       ctx.drawImage(typeCv, (x0 - ox) / f, (y0 - oy) / f, (x1 - x0) / f, (y1 - y0) / f, x0, y0, x1 - x0, y1 - y0);
       ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
     };
+  };
+  // At rest the blob holds the whole named page, small enough to see at once; as it opens the page grows to full size.
+  const small = () => {
+    const k = Math.min(1, Math.max(0, open.v)), z = rest + (1 - rest) * k;
+    return [(head.x - mid.x * z) * (1 - k), (head.y - mid.y * z) * (1 - k), z];
   };
   let rect = null;
   const copy = copier(ov, () => [view.w, view.h]);
@@ -502,7 +510,7 @@ function torch(el) {
     start: t0,
     uniforms: () => U,
     box: (r) => { rect = r; return box && { left: r.left + box[0], top: r.top + box[1], right: r.left + box[2], bottom: r.top + box[3] }; },
-    after: (d) => copy(d, rect, reduced ? (fall.mode >= 2 ? 0 : 1 - fall.c) : 1), // calm mode: the type fades as the charge
+    after: (d) => copy(d, rect, reduced ? (fall.mode >= 2 ? 0 : 1 - fall.c) : 1, small()), // calm mode: the type fades as the charge
   });
 
   /* ---- the fall. A long hold: once the blob has swallowed the exhibit, a charge builds (the galaxy pushes in and
@@ -638,7 +646,7 @@ function torch(el) {
     Object.assign(fall, { mode: 0, c: 0, cs: 0, d: 0, a: 0, auto: false, kb: false, heldAt: 0, uni: null });
     // the average is calm again when you scroll back up to it
     held = false; open.v = 0; open.dv = 0;
-    if (pinned) { pinned = false; allBtn.setAttribute("aria-pressed", "false"); allBtn.classList.add("go"); allBtn.textContent = "Name a style"; }
+    if (pinned) { pinned = false; allBtn.setAttribute("aria-pressed", "false"); allBtn.classList.add("go"); allBtn.textContent = "Show it named"; }
     setOpen();
     lenis.start();
     if (kb) uni?.pin.querySelector(".uni-rail button")?.focus({ preventScroll: true });

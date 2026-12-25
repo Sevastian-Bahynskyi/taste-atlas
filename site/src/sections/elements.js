@@ -96,7 +96,7 @@ export default {
       <div class="elements-bar wrapx">
         <p class="elements-count" aria-live="polite"><b class="elements-count-n">01</b><span>/ ${pad2(N)}</span><span class="elements-count-t"></span></p>
       </div>
-      <div class="elements-barrel" style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
+      <div class="elements-barrel" data-land style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
       <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" title="${esc(e.cfg.short)}" style="--c:${e.cfg.pal[0]}"><i></i></button>`).join("")}</div>`;
 
     const $ = (s) => sec.querySelector(s);

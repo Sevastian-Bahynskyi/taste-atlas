@@ -350,7 +350,7 @@ DEMOS.otp = (root, { atlas }) => {
   const gsap = kit();
   const code = `${atlas.stats.elements}${atlas.stats.styles}`.slice(0, 4).padEnd(4, "0");
   root.innerHTML = X(`<div class="@otp"><p class="@otp-q">Enter the code</p>
-    <div class="@otp-row" data-rb-nodrag>${[0, 1, 2, 3].map((i) => `<input class="@otp-box" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit ${i + 1}">`).join("")}</div>
+    <div class="@otp-row" data-rb-nodrag>${[0, 1, 2, 3].map((i) => `<input class="@otp-box" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit ${i + 1}">`).join("")}</div>
     <p class="@otp-msg" aria-live="polite">Hint: elements, then styles. ${code}.</p></div>`);
   const q = (s) => root.querySelector(C(s));
   const row = q("@otp-row"), boxes = [...root.querySelectorAll(C("@otp-box"))], msg = q("@otp-msg");
@@ -390,7 +390,8 @@ DEMOS.otp = (root, { atlas }) => {
       boxes[Math.min(3, t.length)].focus({ preventScroll: true }); check();
     });
   });
-  touch(root, () => { touched = true; att.clear(); });
+  // the first touch takes the demo's own digits away, so the visitor starts with four empty boxes
+  touch(root, () => { if (!touched && !busy) { boxes.forEach((b) => (b.value = "")); msg.textContent = hintText; } touched = true; att.clear(); });
   const ghost = () => {
     if (touched || busy) return;
     "1234".split("").forEach((d, k) => att.after(k * 150, () => { if (!touched) { boxes[k].value = d; if (k === 3) check(); } }));
@@ -479,7 +480,8 @@ DEMOS.list = (root, { atlas }) => {
     show(row ? rows.indexOf(row) : -1);
   });
   list.addEventListener("pointerleave", () => show(-1));
-  touch(root, () => { touched = true; att.clear(); });
+  // the first touch takes the demo's own digits away, so the visitor starts with four empty boxes
+  touch(root, () => { if (!touched && !busy) { boxes.forEach((b) => (b.value = "")); msg.textContent = hintText; } touched = true; att.clear(); });
   const ghost = () => {
     if (touched) return;
     const i = (cur + 1) % rows.length, r = rows[i];

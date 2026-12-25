@@ -1,16 +1,25 @@
 /* Hero: TASTE over ATLAS, ten letter posters edge to edge. It opens as the average (ten grey cards, the same frame
    index.html paints first) and a wave sets every letter in its own named style. Under it: the claim, and what to do. */
-#hero { --foot: 256px; position: relative; padding-top: var(--chrome-top); }
-.hero-first { display: flex; flex-direction: column; height: calc(100svh - var(--chrome-top)); min-height: 520px; }
+#hero { --foot: 256px; position: relative; }
+.hero-hold { height: calc(100svh + 115vh); }
+.hero-first { position: sticky; top: 0; overflow: hidden; box-sizing: border-box; padding-top: var(--chrome-top); display: flex; flex-direction: column; height: 100svh; min-height: 600px; }
+/* the finished site, in ten pieces of one picture: each rises over its letter */
+.hero-site { position: absolute; inset: 0; z-index: 3; pointer-events: none; container-type: size; }
+.hero-site i { position: absolute; left: calc(var(--c) * 20cqw); top: calc(var(--r) * 50cqh); width: calc(20cqw + 1px); height: calc(50cqh + 1px); overflow: hidden; clip-path: inset(100% 0 0 0); }
+.hero-site i::before { content: ""; position: absolute; left: calc(var(--c) * -20cqw); top: calc(var(--r) * -50cqh); width: 100cqw; height: 100cqh; background: #0b0b0c 50% 0 / cover no-repeat; transform: translateY(var(--lift, 0)); }
+.has-site .hero-site i::before { background-image: url("/hero/site-wide.webp"); }
+/* named the way every letter is: a black label in the corner */
+.hero-out { position: absolute; z-index: 4; left: 0; bottom: 0; margin: 0; padding: 14px var(--gutter) 16px; opacity: 0; pointer-events: none; background: #0b0b0c; font: 640 clamp(20px, 2vw, 34px)/1.05 var(--display); font-variation-settings: "wdth" 84, "wght" 680; color: #f1eee6; }
 
-/* ---------- the wall. Hover widens a letter's column and row; the drawings stretch with their tile. */
+/* ---------- the wall. A letter under the hand comes forward whole; nothing is ever stretched. */
 .hero-wall {
   flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0;
-  transition: grid-template-columns .5s var(--e-out), grid-template-rows .5s var(--e-out), gap var(--d-move) var(--e-inout), margin-inline var(--d-move) var(--e-inout);
+  transition: gap var(--d-move) var(--e-inout), margin-inline var(--d-move) var(--e-inout);
 }
 .hero-t {
   position: relative; display: block; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--k2); cursor: pointer; min-width: 0; min-height: 0;
-  -webkit-tap-highlight-color: transparent; transition: border-radius var(--d-move) var(--e-inout);
+  -webkit-tap-highlight-color: transparent; transition: border-radius var(--d-move) var(--e-inout), transform var(--d-ui) var(--e-out);
+  transform-origin: calc(var(--at, 2) * 25%) var(--up, 50%);
 }
 .hero-t:focus-visible { outline: 3px solid var(--pop); outline-offset: -3px; z-index: 2; }
 .hero-art { position: absolute; inset: 0; display: block; }
@@ -21,6 +30,8 @@
   font: 500 var(--fs-label)/1.2 "Geist Mono", ui-monospace, monospace; transition: background-color var(--d-hover), color var(--d-hover), transform var(--d-ui) var(--e-out);
 }
 .hero-n:empty { transform: translateY(100%); transition: none; }
+.hero-t:nth-child(5n+1) { --at: 0; } .hero-t:nth-child(5n+2) { --at: 1.4; } .hero-t:nth-child(5n+4) { --at: 2.6; } .hero-t:nth-child(5n) { --at: 4; }
+.hero-t.is-hot { transform: scale(1.12); z-index: 2; }
 .hero-t.is-hot .hero-n { background: var(--pop); color: var(--on-pop); }
 
 /* the average: cards with air between them */
@@ -61,26 +72,18 @@
 html.skin-on .hero-claim { font-size: clamp(26px, 2.9vw, 56px); font-weight: 700; }
 .hero-claim.is-average { font: 600 clamp(30px, 3.7vw, 68px)/.98 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: -.02em; color: var(--dim); }
 .hero-claim.is-average .hero-claim-b { visibility: hidden; }
-.hero-ask { margin: 0 0 10px; font: 400 clamp(20px, 1.7vw, 26px)/1.15 var(--display); font-variation-settings: "wdth" 84, "wght" 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* how to start: three short lines */
+.hero-steps { list-style: none; counter-reset: s; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font: 400 var(--fs-body)/1.5 var(--mono); color: var(--b2); }
+.hero-steps li { counter-increment: s; white-space: nowrap; } .hero-steps li::before { content: counter(s) " "; color: var(--b); font-weight: 600; }
 .hero-ask a { color: var(--b); text-decoration-color: var(--dim); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .hero-ask a:hover { text-decoration-color: var(--pop); }
 .hero-sub { margin: 0 0 20px; font: 400 var(--fs-body)/var(--lh-body) var(--mono); color: var(--b2); text-wrap: pretty; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
 .hero-install { min-width: 132px; justify-content: center; font-weight: 600; }
 .hero-side { grid-row: span 2; }
-.hero-hint { align-self: start; margin-top: 26px; }
 .hero-side { margin-top: 4px; }
-.hero-side, .hero-hint { transition: opacity var(--d-move) var(--e-out), transform var(--d-move) var(--e-out); }
-#hero.is-opening :is(.hero-side, .hero-hint) { opacity: 0; transform: translateY(14px); }
-
-/* ---------- what is in it: one line that is also a way down (desktop only) */
-.hero-in { padding-block: var(--sec-top) 0; }
-.hero-in ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.hero-row { display: block; padding: 18px 12px 18px 0; text-decoration: none; color: var(--b); }
-.hero-row b { display: block; font: 800 clamp(34px, 4vw, 64px)/1 var(--display); font-variation-settings: "wdth" 72, "wght" 780; font-variant-numeric: tabular-nums; transition: font-variation-settings var(--d-ui) var(--e-out); }
-.hero-row span { display: block; margin-top: 8px; font: 400 14px/1.4 var(--mono); color: var(--b2); }
-.hero-row:hover b { font-variation-settings: "wdth" 120, "wght" 860; }
-.hero-row:hover span { color: var(--b); }
+.hero-side, .hero-steps { transition: opacity var(--d-move) var(--e-out), transform var(--d-move) var(--e-out); }
+#hero.is-opening :is(.hero-side, .hero-steps) { opacity: 0; transform: translateY(14px); }
 
 @media (max-width: 1250px) { .hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: var(--s6); } .hero-claim { font-size: 3.7vw; } }
 @media (max-width: 1100px) { .hero-n { font-size: var(--fs-note); padding: 5px 7px 6px; } }
@@ -89,13 +92,15 @@ html.skin-on .hero-claim { font-size: clamp(26px, 2.9vw, 56px); font-weight: 700
   .hero-claim { font-size: clamp(30px, 5vw, 46px); }
   .hero-foot { grid-template-columns: 1fr; grid-template-rows: none; align-content: start; row-gap: 18px; padding-top: 24px; }
   .hero-side { grid-row: auto; }
-  .hero-hint { margin-top: 0; }
-  .hero-n { display: none; }
+  .hero-steps { flex-direction: column; margin-top: 14px; }
   .hero-claim, .hero-claim.is-average { margin-top: 0; }
-  .hero-in ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  #hero { --foot: min(410px, 60svh); }
+  #hero { --foot: 336px; }
+  .hero-steps { display: none; } /* there is no terminal here: the steps are in the install block */
+  .hero-hold { height: calc(100svh + 70svh); } .hero-first { min-height: 640px; }
+  .has-site .hero-site i::before { background-image: url("/hero/site.webp"); }
+  .hero-n { padding: 3px 4px 4px; max-width: 100%; white-space: normal; text-align: left; font: 600 11.5px/1 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 54, "wght" 600; letter-spacing: .02em; }
   .hero-foot { padding-inline: 16px; padding-top: 18px; row-gap: 14px; }
   .hero-wall.is-average { gap: 6px; margin-inline: 16px; }
   .hero-wall.is-average .hero-t { border-radius: 12px; }
@@ -106,4 +111,8 @@ html.skin-on .hero-claim { font-size: clamp(26px, 2.9vw, 56px); font-weight: 700
   .hero-ctas .btn { flex: 1; justify-content: center; }
 }
 /* a phone on its side: the wall is the first screen, the words follow */
-@media (max-height: 560px) and (min-width: 601px) { #hero { --foot: auto; } .hero-first { height: auto; } .hero-wall { flex: none; height: calc(100svh - var(--chrome-top)); min-height: 220px; } .hero-foot { height: auto; } }
+@media (max-height: 560px) and (min-width: 601px) { #hero { --foot: auto; } .hero-hold { height: auto; } .hero-site, .hero-out { display: none; } .hero-first { position: relative; height: auto; min-height: 0; } .hero-wall { flex: none; height: calc(100svh - var(--chrome-top)); min-height: 220px; } .hero-foot { height: auto; } }
+/* small phones: the words come first in what little room there is */
+@media (max-width: 600px) and (max-height: 700px) { .hero-first { min-height: 568px; } #hero { --foot: 312px; } .hero-sub { font-size: 14px; line-height: 1.45; } }
+@media (max-width: 340px) { .hero-n { display: none; } .hero-claim { font-size: 27px; } .hero-ctas .btn { padding-inline: 10px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .hero-hold { height: auto; } .hero-site, .hero-out { display: none; } .hero-first { position: relative; } }

@@ -159,20 +159,20 @@
 .average-n-go, .average-n-see { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; font: 600 15px var(--mono); }
 .average-n-go { background: var(--pop); color: var(--on-pop); }
 .average-n-see { border: 1px solid var(--b); }
-.average-n-spec { margin: 0; justify-self: end; text-align: right; font: 500 12px/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--b2); }
+.average-n-spec { margin: 0; justify-self: end; text-align: right; font: 500 14px/1.7 var(--mono); }
 .average-n-cards { flex: 1; display: grid; grid-template-columns: 6fr 3fr 3fr; min-height: 420px; border-bottom: 1px solid var(--b); }
 .average-n-cards > div { padding: 32px 28px 32px 0; }
 .average-n-cards > div + div { padding-left: 28px; border-left: 1px solid var(--b); }
-.average-n-c1 b { display: block; font: 900 17vw/.78 var(--display); font-variation-settings: "wdth" 150, "wght" 900; letter-spacing: -.03em; }
+.average-n-c1 b { display: block; font: 900 16vw/.8 var(--display); font-variation-settings: "wdth" 130, "wght" 850; }
 .average-n-c1 small { font-size: .32em; font-variation-settings: "wdth" 100, "wght" 400; letter-spacing: 0; }
-.average-n-cards span { display: block; max-width: 34ch; margin-top: 18px; font: 400 15px/1.55 var(--mono); color: var(--b2); }
+.average-n-cards span { display: block; max-width: 34ch; margin-top: 18px; font: 400 16px/1.55 var(--mono); }
 .average-n-c2 { display: flex; flex-direction: column; justify-content: space-between; }
-.average-n-c2 b { font: 900 7.2vw/.8 var(--display); font-variation-settings: "wdth" 50, "wght" 900; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-start; }
+.average-n-c2 b { font: 900 5.4vw/1 var(--display); font-variation-settings: "wdth" 90, "wght" 850; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-start; }
 .average-n-c3 > span { margin: 0 0 16px !important; font: 500 12px/1.3 var(--mono) !important; letter-spacing: .08em; text-transform: uppercase; }
 .average-n-c3 ol { margin: 0; padding: 0; list-style: none; }
 .average-n-c3 li { padding: 10px 0; border-top: 1px solid var(--line); font: 800 3.4vw/1 var(--display); font-variation-settings: "wdth" 120, "wght" 800; text-transform: uppercase; }
 .average-n-foot { display: flex; align-items: flex-end; gap: var(--s6); padding: 40px 0 64px; }
-.average-n-foot b { font: 900 19vw/.76 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.03em; }
+.average-n-foot b { font: 900 17vw/.8 var(--display); font-variation-settings: "wdth" 84, "wght" 850; }
 .average-n-foot span { max-width: 30ch; padding-bottom: 1.2vw; font: 400 17px/1.5 var(--mono); }
 
 /* ---------- the verdict */
@@ -192,9 +192,8 @@
 
 @media (max-width: 1100px) {
   .average-bar { flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); border-radius: 28px; }
-  .average-bar-ask { display: none; }
-  .average-briefs { flex: 1 0 100%; margin: 0; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
-  .average-briefs::-webkit-scrollbar { display: none; }
+  .average-bar-ask { flex: 1; padding: 0 8px 0 12px; }
+  .average-briefs { order: 3; flex: 1 0 100%; margin: 0; justify-content: center; }
   .average-bar .btn { flex: 1; justify-content: center; }
   .average-asks span { display: none; }
   .average-asks p { padding-bottom: 7px; }
@@ -251,6 +250,8 @@
   .average-n-foot b { font-size: 40vw; }
   .average-n-foot span { padding-bottom: 0; }
 
+  .average-briefs { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .average-bar { width: auto; margin-inline: 12px; border-radius: 26px; }
   .average-six { height: 230vh; }
   /* the point is made after a screen and a half: the rest of both pages is left out */
   .average-s-tile:not(.average-s-big), .average-n-c2, .average-n-c3 { display: none; }
@@ -263,6 +264,7 @@
 /* a phone on its side: the bar is one line and leaves the page its height */
 @media (max-height: 560px) {
   .average-bar { flex-wrap: nowrap; bottom: 8px; border-radius: 999px; padding: 4px; }
-  .average-briefs { flex: 1 1 auto; justify-content: flex-start; }
+  .average-bar-ask { display: none; }
+  .average-briefs { display: flex; order: 0; flex: 1 1 auto; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
   .average-bar .btn { flex: none; }
 }

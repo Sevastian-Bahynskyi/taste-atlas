@@ -150,7 +150,8 @@ function load() {
   screen.replaceChildren(frame, cover);
 }
 
-function close() { pushed ? history.back() : shut(url()); }
+let leaving = false; // Close always leaves; only the browser's own Back walks through a flow
+function close() { if (pushed) { leaving = true; history.back(); } else shut(url()); }
 function shut(clean) {
   if (clean) history.replaceState(null, "", clean);
   if (!dialog.open) return;
@@ -168,10 +169,11 @@ function shut(clean) {
 }
 addEventListener("popstate", () => {
   const id = new URLSearchParams(location.search).get("demo");
-  if (dialog.open && !id && depth > 0) { // inside a flow Back goes one screen back, like in an app
+  if (dialog.open && !id && depth > 0 && !leaving) { // inside a flow Back goes one screen back, like in an app
     screen.querySelector("iframe")?.contentWindow.postMessage({ type: "lab:back" }, location.origin);
     return history.forward();
   }
+  leaving = false;
   if (!id) return shut();
   if (!dialog.open) fromLink(true);
 });
