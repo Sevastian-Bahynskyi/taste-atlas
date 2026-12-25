@@ -5,7 +5,8 @@
     "for": "A concert hall in a salt mine",
     "idea": "The hall has no light of its own. Every visitor carries a lamp down, and the wall glows with the audience.",
     "ground": "#e9d3c4",
-    "kind": "site"
+    "kind": "site",
+    "light": "#ffb06b"
   },
   {
     "slug": "lomme",
@@ -13,7 +14,8 @@
     "for": "A lantern and its nine spare parts",
     "idea": "The lantern throws its own parts on the wall as drawings, so you can find the one you broke.",
     "ground": "#f0a9ae",
-    "kind": "site"
+    "kind": "site",
+    "light": "#ff6f61"
   },
   {
     "slug": "leaven",
@@ -21,7 +23,8 @@
     "for": "Software that plans a bakery’s night",
     "idea": "One night read backwards: set the opening time and every dough falls into place behind it.",
     "ground": "#a9d2ee",
-    "kind": "site"
+    "kind": "site",
+    "light": "#86ccff"
   },
   {
     "slug": "havelod",
@@ -29,6 +32,7 @@
     "for": "An app for a shared garden",
     "idea": "The garden from above, printed like oilcloth. Pick up the can and pour over the dry beds.",
     "ground": "#74cc5c",
-    "kind": "app"
+    "kind": "site",
+    "light": "#74dc58"
   }
 ]
