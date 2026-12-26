@@ -96,6 +96,30 @@
     ]
   },
   {
+    "slug": "in-your-pocket",
+    "name": "In Your Pocket All Along",
+    "for": "A magic shop",
+    "idea": "The shop has lost a rabbit. You look at it from the first second and do not see it.",
+    "ground": "#ea2a1e",
+    "light": "#ff6a5c",
+    "brief": "Build the site of a magic shop: twenty-four things with prices, and a basket. One trick over the whole visit. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "The lamp of the shop is cut in the shape of a rabbit and hangs upside down. Every white shine on the page is that rabbit, until the lamp is turned."
+      ],
+      [
+        "Turned down",
+        "A card trick that guesses your card. It works only if you follow the steps, and it needs luck or a lie."
+      ],
+      [
+        "What was hard",
+        "Turning every shine at once on a phone. Each picture has a small map of where it mirrors the lamp, so the page draws the shine itself."
+      ]
+    ]
+  },
+  {
     "slug": "three-seconds-behind",
     "name": "Three Seconds Behind",
     "for": "A team of simultaneous interpreters",
@@ -127,7 +151,7 @@
     "ground": "#e9d3c4",
     "light": "#ffb06b",
     "brief": "Build the site of Nordschacht, a 480-seat concert hall in a worked-out salt mine, 312 metres down, reached by the miners' lift. People must understand the place, feel it, choose a concert and book a lift time. Make it a showpiece with real-time 3D. Use the taste-atlas skill.",
-    "walk": true,
+    "walk": false,
     "made": [
       [
         "The idea that won",
