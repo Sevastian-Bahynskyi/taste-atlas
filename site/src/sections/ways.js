@@ -1,254 +1,148 @@
-// Every way to show work: each gallery and carousel the atlas keeps, one at a time, full size, on its own ground.
-// The section is a tall track with a sticky full-screen stage. Scrolling first moves the gallery on screen (it turns,
-// glides or steps with the scroll), then, past its stretch, the next one takes over with a wipe; after the last
-// one the page carries on. A family strip says where you are and jumps to a family's first gallery.
-//
-// Only the gallery on screen runs. The AlignCanvas layouts share one WebGL engine (lib/align/engine.js), so a
-// switch between two of them is the engine's own cross-fade; every other gallery is mounted when it is next (in a
-// still moment) and torn down when it is two away. Nothing exists while the section is far from the screen.
-// Near a boundary the scroll settles softly onto a gallery. Reduced motion: no scrubbed motion, plain cuts.
+// Show work: the same 24 pieces, hung six ways. One room fills the screen; you turn the gallery with a drag or the arrow
+// keys and take a piece in your hand with a click. Choosing another gallery sends every piece flying to its new place.
+// Until somebody touches it, it turns by itself and shows the next gallery every few seconds.
+// The shapes are the skill's own recipe (techniques/recipes/galleries/forms.js), the drawing in lib/show.js, rooms and words in ways-data.js. The page's scroll is never held.
 import "./ways.css";
-import { gsap, onFrame, reduced, lenis, view, opening } from "../lib/motion.js";
-import { FAMS, WAYS, mountWay } from "../lib/align/ways.js";
-import { LAYOUTS } from "../lib/align/presets.js";
-import { createAlignStage } from "../lib/align/engine.js";
-import { picture, PICS } from "../lib/align/pics.js";
+import { onFrame, reduced } from "../lib/motion.js";
+import { goTo } from "../lib/chrome.js";
+import { copyFrom } from "../lib/copy.js";
+import { PHONE, SHORT } from "../lib/page.js";
+import { createShow } from "../lib/show.js";
+import { CARDS, PICS } from "../../../skills/taste-atlas/techniques/recipes/galleries/forms.js";
+import { WAYS, WORK } from "./ways-data.js";
 
-const pad = (n) => String(n).padStart(2, "0");
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const N = WAYS.length;
-const famOf = (id) => FAMS.find((f) => f.id === id);
-const firstOf = (fid) => WAYS.findIndex((w) => w.fam === fid);
-const preset = (w) => LAYOUTS.find((x) => x.id === w.align);
-const GROUND = "#f4f4f4", HAZE = "#ffffff"; // the reference's room: light grey ground, white glass mist
-const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap";
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const STAY = 6.5; // seconds a gallery stays while nobody touches it
+const two = (n) => String(n).padStart(2, "0");
 
 export default {
   id: "ways",
-  mount(el) {
+  mount(el, atlas) {
+    const ei = atlas.elements.findIndex((e) => e.id === "cards-galleries"), more = atlas.elements[ei].ways.length;
     el.innerHTML = `
-      <header class="open wrapx">
-        <h2 class="open-h" aria-label="Every way to show work.">
-          <span class="open-l" aria-hidden="true"><span>Every way</span></span>
-          <span class="open-l open-r" aria-hidden="true"><span><em>to show</em> work.</span></span>
-        </h2>
-        <div class="open-foot">
-          <p class="open-lede">Ask an agent for a gallery and you get a grid. Here are ${N} other answers: a ring, a globe, a wall, a stream, steps and lenses. The skill has 23.</p>
-          <p class="hint"><span><b>Scroll</b> to turn each one</span></p>
+      <div class="show" data-ink="${WAYS[0].ink}" style="--ground:${WAYS[0].ground}">
+        <button type="button" class="show-hit" aria-roledescription="gallery"></button>
+        <header class="show-head"><h2>Every way to show work.</h2><p>The same 24 pieces, hung six ways. Drag to turn, ${SHORT ? "tap" : "click"} a piece to hold it.</p></header>
+        <p class="show-tag" aria-hidden="true"></p>
+        <div class="show-foot">
+          <div class="show-now"><p class="show-line"></p><div class="show-does"><button type="button" class="show-ask">Copy prompt</button><button type="button" class="show-more">All ${more} ways</button></div></div>
+          <div class="show-tabs" role="group" aria-label="Gallery">${WAYS.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="false">${w.name}</button>`).join("")}</div>
         </div>
-      </header>
-      <div class="ways-track">
-        <div class="ways-stage" role="region" aria-roledescription="gallery" aria-label="Galleries, one at a time">
-          <div class="ways-gl" aria-hidden="true"></div>
-          <div class="ways-slots"></div>
-          <div class="ways-ui">
-            <p class="ways-now" aria-live="polite"><span class="ways-num"><b>01</b> / ${pad(N)}</span><span class="ways-name"></span><span class="ways-line"></span></p>
-            <nav class="ways-fams" aria-label="Gallery families">${FAMS.map((f) => `<button type="button" class="ways-fam" data-f="${f.id}">${esc(f.name)}</button>`).join("")}</nav>
-          </div>
-        </div>
+        <div class="show-held" hidden><p><b></b> <span></span></p><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></div>
+        <p class="sr" aria-live="polite"></p>
       </div>`;
+    const $ = (q) => el.querySelector(q);
+    const room = $(".show"), hit = $(".show-hit"), tag = $(".show-tag"), held = $(".show-held"), live = $("[aria-live]"), tabs = [...el.querySelectorAll(".show-tabs button")];
+    for (const w of WAYS) w.rgb = rgb(w.ground);
 
-    const track = el.querySelector(".ways-track"), stage = el.querySelector(".ways-stage"), glHost = el.querySelector(".ways-gl"), slotsEl = el.querySelector(".ways-slots");
-    const numB = el.querySelector(".ways-num b"), nameEl = el.querySelector(".ways-name"), lineEl = el.querySelector(".ways-line");
-    const famBtns = [...el.querySelectorAll(".ways-fam")];
+    let show = null, near = false, on = false, i = 0, touched = reduced, stay = 0, still = 0; // still: seconds since the last touch
+    const v = { s: 0, p: 0 }; // speed, in cards a second
+    let box = { left: 0, top: 0 }, mouse = null, press = null;
 
-    opening(el.querySelector(".open"));
+    function paint() {
+      const w = WAYS[i], row = tabs[0].parentElement; tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      row.scrollTo({ left: tabs[i].offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" }); // a narrow screen cannot show all six
+      room.dataset.ink = w.ink; $(".show-line").textContent = w.line;
+      hit.setAttribute("aria-label", `${w.name}. ${w.line} Arrow keys turn it, Enter takes the piece in the middle in your hand.`);
+    }
+    function choose(k, byHand = true) {
+      if (byHand) touched = true;
+      if (k === i) return;
+      drop(); i = k; stay = 0; v.s = v.p = 0; paint(); show?.to(WAYS[i]);
+      if (byHand) live.textContent = `${WAYS[i].name}. ${WAYS[i].line}`;
+    }
 
-    // ---- geometry: each gallery owns `seg` px of the track; the stage is pinned for N * seg
-    let seg = 600, top0 = 0, vh = innerHeight;
-    const measure = () => {
-      vh = stage.clientHeight || innerHeight;
-      seg = Math.round(vh * (innerWidth < 700 ? 0.66 : 0.72));
-      track.style.height = `${N * seg + vh}px`;
-      top0 = track.getBoundingClientRect().top + view.y;
+    // ---- one piece in the hand
+    const pictures = new Map(); // the large files, fetched when asked for
+    function hold(k) {
+      const n = k % PICS; touched = true; tag.classList.remove("is-on"); show.hover(-1);
+      show.hold(k); room.classList.add("is-held"); held.hidden = false;
+      held.querySelector("b").textContent = WORK[n]; held.querySelector("span").textContent = `${n + 1} of ${PICS}`; live.textContent = `${WORK[n]}, ${n + 1} of ${PICS}`;
+      if (!pictures.has(n)) { const img = new Image(); img.src = `work/${two(n + 1)}.webp`; pictures.set(n, img.decode().then(() => img, () => null)); }
+      pictures.get(n).then((img) => { if (img && show?.held === k) show.hold(k, img); });
+    }
+    function drop() { if (show && show.held >= 0) { show.hold(-1); room.classList.remove("is-held"); held.hidden = true; } }
+    /** The next piece comes from the same copy of the set, so it is one that stands in the gallery now. */
+    const turn = (d) => { const k = show.held, n = (k % PICS + d + PICS) % PICS; hold(k - (k % PICS) + n); };
+
+    // ---- the pointer
+    const at = (e) => [e.clientX - box.left, e.clientY - box.top];
+    hit.addEventListener("pointerdown", (e) => {
+      if (!show || e.button) return;
+      box = room.getBoundingClientRect(); press = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), far: 0 }; touched = true; v.s = v.p = 0;
+    });
+    hit.addEventListener("pointermove", (e) => {
+      if (!show) return;
+      if (!press) { if (e.pointerType === "mouse") { box = room.getBoundingClientRect(); mouse = at(e); } return; }
+      const dx = e.clientX - press.x, dy = e.clientY - press.y, now = performance.now(), dt = Math.max(8, now - press.t) / 1000;
+      press.far = Math.max(press.far, Math.hypot(e.clientX - press.x0, e.clientY - press.y0));
+      if (press.far > 6 && !press.drag) { press.drag = true; drop(); hit.setPointerCapture(press.id); room.classList.add("is-drag"); tag.classList.remove("is-on"); show.hover(-1); }
+      if (press.drag) {
+        const one = show.px(), ds = -dx / one, dp = WAYS[i].turn ? (dy / one) * 0.39 : dy / one;
+        show.at.s += ds; push(dp); v.s = v.s * 0.6 + (ds / dt) * 0.4; v.p = v.p * 0.6 + (dp / dt) * 0.4; still = 0;
+      }
+      press.x = e.clientX; press.y = e.clientY; press.t = now;
+    });
+    const up = (e) => {
+      if (!press) return; const p = press; press = null; room.classList.remove("is-drag");
+      if (p.drag) { if (performance.now() - p.t > 90 || reduced) v.s = v.p = 0; return; }
+      if (e.type !== "pointerup") return;
+      if (show.held >= 0) return drop();
+      const k = show.pick(...at(e)); if (k >= 0) hold(k);
     };
-    measure();
-    addEventListener("resize", () => { measure(); for (const s of slots.values()) s.stale = true; });
-    const at = (y) => clamp((y - top0) / seg, 0, N - 1e-4); // gallery index + q
+    hit.addEventListener("pointerup", up); hit.addEventListener("pointercancel", up);
+    hit.addEventListener("pointerleave", () => { mouse = null; });
+    /** The second direction: a globe stops before its pole. */
+    function push(dp) { if (WAYS[i].turn) show.at.p = Math.min(1, Math.max(-1.3, show.at.p + dp)); else show.at.p += dp; }
 
-    // ---- what the strip says
-    function paint(i) {
-      const w = WAYS[i];
-      numB.textContent = pad(i + 1); nameEl.textContent = w.name; lineEl.textContent = w.line;
-      stage.classList.toggle("is-dark", w.tone === "dark");
-      famBtns.forEach((b) => { const on = b.dataset.f === w.fam; b.classList.toggle("is-on", on); on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
-      // keep the family in view on a narrow strip, without moving the page
-      const fb = famBtns.find((b) => b.dataset.f === w.fam), strip = fb.parentElement;
-      if (strip.scrollWidth > strip.clientWidth + 2) strip.scrollTo({ left: fb.offsetLeft - (strip.clientWidth - fb.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
-      stage.setAttribute("aria-label", `${w.name}, ${famOf(w.fam).name}, ${i + 1} of ${N}. ${w.line}`);
-    }
-    paint(0);
+    // ---- the keyboard
+    let aim = null; // where an arrow key is taking it
+    hit.addEventListener("keydown", (e) => {
+      if (!show) return; const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (by) {
+        if (by[1] && !(WAYS[i].turn || WAYS[i].form === "wall")) return; // this one has no up and down, so the page scrolls
+        e.preventDefault(); touched = true; if (show.held >= 0) return by[0] && turn(by[0]);
+        v.s = v.p = 0; aim ??= [show.at.s, show.at.p]; aim[0] = Math.round(aim[0]) + by[0]; aim[1] = WAYS[i].turn ? Math.min(1, Math.max(-1.3, aim[1] + by[1] * 0.3)) : aim[1] + by[1];
+        if (reduced) { [show.at.s, show.at.p] = aim; aim = null; }
+      } else if (e.key === "Escape" && show.held >= 0) { e.preventDefault(); drop(); }
+    });
+    hit.addEventListener("click", (e) => { if (e.detail === 0 && show) show.held >= 0 ? drop() : hold(show.front()); }); // Enter or Space
+    held.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.go) turn(+b.dataset.go); else { drop(); hit.focus({ preventScroll: true }); } });
+    held.addEventListener("keydown", (e) => { if (e.key === "Escape") { drop(); hit.focus({ preventScroll: true }); } });
+    room.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) touched = true; });
 
-    // ---- the shared engine for the AlignCanvas layouts
-    let eng = null, engOn = false;
-    // No WebGL: the same pictures as a plain row that moves with the scroll, a step to the left for each gallery.
-    function plainRow() {
-      glHost.innerHTML = `<div class="ways-still"></div>`;
-      const row = glHost.firstElementChild;
-      for (let k = 0; k < PICS * 2; k++) { const c = document.createElement("canvas"); c.width = 480; c.height = 600; c.getContext("2d").drawImage(picture(k % PICS, 480, 600), 0, 0); row.append(c); }
-    }
-    const engine = () => {
-      if (eng === null) { // false once it has failed: ask once, not every frame
-        try { eng = createAlignStage(glHost, { picture, pics: PICS, ground: GROUND, haze: HAZE, reduced }); }
-        catch (err) { console.warn("ways:", err.message); eng = false; plainRow(); }
+    tabs.forEach((b, k) => b.addEventListener("click", () => choose(k)));
+    $(".show-ask").addEventListener("click", (e) => { const w = WAYS[i]; copyFrom(e.currentTarget, `Use the taste-atlas skill. Show my work as ${w.ask}. In elements/cards-galleries.md this is "${w.way}"; the positions are in techniques/recipes/galleries/forms.js (FORMS.${w.form}). Use my own pictures. Dragging must keep its speed when I let go, arrow keys must work too, and a click must open a piece large.`); });
+    $(".show-more").addEventListener("click", () => goTo("element", ei));
+
+    // ---- every frame, while it is on screen
+    function frame(now, ms) {
+      if (!on || !show) return;
+      const dt = Math.min(0.05, ms / 1000), w = WAYS[i]; still += dt;
+      if (aim) { const k = 1 - Math.exp(-dt * 9); show.at.s += (aim[0] - show.at.s) * k; show.at.p += (aim[1] - show.at.p) * k; if (Math.abs(aim[0] - show.at.s) + Math.abs(aim[1] - show.at.p) < 0.003) aim = null; }
+      else if (!press && show.held < 0 && !reduced) {
+        const slow = Math.exp(-dt * 2.4); show.at.s += v.s * dt; push(v.p * dt); v.s *= slow; v.p *= slow;
+        if (w.clicks && Math.abs(v.s) < 0.9) { v.s = 0; const to = Math.round(show.at.s); show.at.s += (to - show.at.s) * (1 - Math.exp(-dt * 8)); } // a record stops upright
+        if (!touched) { if (w.clicks) { if (Math.floor(stay / 1.15) !== Math.floor((stay + dt) / 1.15)) aim = [Math.round(show.at.s) + 1, show.at.p]; } else { show.at.s += w.step[0] * dt; push(w.step[1] * dt); } }
       }
-      return eng || null;
-    };
+      if (!touched) { stay += dt; room.style.setProperty("--stay", Math.min(1, stay / STAY).toFixed(3)); if (stay > STAY) choose((i + 1) % WAYS.length, false); }
+      else room.style.setProperty("--stay", 0);
+      if (mouse && !press && show.held < 0 && !show.flying) {
+        const k = show.pick(...mouse); show.hover(k); hit.style.cursor = k >= 0 ? "pointer" : ""; tag.classList.toggle("is-on", k >= 0);
+        if (k >= 0) { tag.textContent = WORK[k % PICS]; tag.style.transform = `translate(${mouse[0] + 16}px, ${mouse[1] + 18}px)`; }
+      } else if (!mouse) { show.hover(-1); tag.classList.remove("is-on"); }
+      show.step(dt);
+      if (show.flying || !frame.done) { room.style.setProperty("--ground", `rgb(${show.ground.map((c) => Math.round(c * 255))})`); frame.done = !show.flying; }
+    }
+    onFrame(frame);
 
-    // ---- slots: one mounted gallery each (not the align ones)
-    const slots = new Map(); // i -> { el, inst, ready }
-    const ctxNow = () => ({ reduced, W: stage.clientWidth, H: stage.clientHeight });
-    function slot(i) {
-      let s = slots.get(i);
-      if (s) return s;
-      const w = WAYS[i];
-      const box = document.createElement("div");
-      box.className = "ways-slot"; box.dataset.way = w.id; box.style.background = w.bg || "";
-      box.hidden = true;
-      slotsEl.append(box);
-      s = { i, el: box, inst: null, ready: null, dead: false };
-      slots.set(i, s);
-      return s;
-    }
-    // mounting builds a demo's pictures and scene in one go: it only happens while the scroll is calm (see tick)
-    function mountSlot(s) {
-      if (s.ready) return;
-      const w = WAYS[s.i], box = s.el;
-      s.ready = mountWay(w, box, ctxNow()).then((inst) => { if (s.dead) { inst.destroy(); return null; } s.inst = inst; box.classList.add("is-ready"); return inst; })
-        .catch((err) => { console.warn("ways:", w.id, err?.message || err); box.classList.add("is-failed"); return null; });
-    }
-    function drop(i) {
-      const s = slots.get(i); if (!s) return;
-      s.dead = true; s.inst?.destroy(); s.el.remove(); slots.delete(i);
-    }
-
-    // ---- switching: cur is on screen; a wipe brings the next one up (or the last one down)
-    const rushing = () => speed > vh * 0.12; // px a frame: a fling or a jump
-    let cur = -1, anim = null, lastX = 0, engWant = -1, engShown = -1, engFade = 0;
-    function show(i, dir) {
-      if (i === cur) return;
-      anim?.progress(1);
-      const prev = cur, pw = WAYS[prev], w = WAYS[i];
-      cur = i; paint(i);
-      const z = (s, v) => { s.el.style.zIndex = v; };
-      if (w.kind === "align") {
-        engWant = i; engFade = pw?.kind === "align" && engShown >= 0 ? 0.6 : 0; // shown by tick once the scroll is calm
-        engOn = true; glHost.hidden = false;
-        if (pw && pw.kind !== "align") {
-          // the old gallery wipes away (up when going on), the engine is underneath
-          const s = slots.get(prev);
-          if (s && !reduced && !rushing()) {
-            z(s, 3);
-            anim = gsap.fromTo(s.el, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: dir > 0 ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)", duration: 0.75, ease: "inOut",
-              onComplete: () => { s.el.hidden = true; s.el.style.clipPath = ""; anim = null; } });
-            gsap.fromTo(glHost, { yPercent: dir > 0 ? 6 : -6 }, { yPercent: 0, duration: 0.75, ease: "out" });
-          } else if (s) s.el.hidden = true;
-        }
-      } else {
-        const s = slot(i);
-        s.el.hidden = false; z(s, 4);
-        for (const o of slots.values()) if (o !== s && !o.el.hidden) z(o, 2);
-        const done = () => {
-          anim = null;
-          for (const o of slots.values()) if (o !== s) { o.el.hidden = true; o.el.style.clipPath = ""; }
-          if (WAYS[cur].kind !== "align") { engOn = false; glHost.hidden = true; }
-        };
-        if (reduced || prev < 0 || rushing()) { s.el.style.clipPath = ""; done(); } // a fast run cuts instead of wiping
-        else {
-          anim = gsap.fromTo(s.el, { clipPath: dir > 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "inOut", onComplete: done });
-          gsap.fromTo(s.el, { "--ty": dir > 0 ? "10vh" : "-10vh" }, { "--ty": "0vh", duration: 0.75, ease: "out" });
-        }
-      }
-    }
-
-    // ---- the frame: where the scroll is, what moves, what gets ready
-    let live = false, lastY = -1, still = 0, dirY = 1, jumping = false, speed = 0;
-    function tick(now, dt) {
-      const y = view.y;
-      const dy = lastY >= 0 ? Math.abs(y - lastY) : 0;
-      speed += (dy - speed) * 0.25; // px a frame, followed
-      if (y !== lastY) { if (lastY >= 0) dirY = Math.sign(y - lastY) || dirY; lastY = y; still = 0; } else still += dt;
-      const calm = speed < vh * 0.05;
-      const x = at(y), i = Math.min(N - 1, Math.floor(x)), q = x - i;
-      // the stage grows to the full frame as it arrives
-      const enter = clamp((y - top0) / vh + 1);
-      stage.style.setProperty("--in", (1 - enter).toFixed(4));
-      if (!jumping && i !== cur) show(i, i > cur ? 1 : -1);
-      const w = WAYS[cur];
-      const dq = x - lastX; lastX = x;
-      if (w.kind === "align") { if (eng && !reduced) eng.drive(x * w.span); else if (eng === false) glHost.firstElementChild.style.transform = `translateX(${(-x / N * 50).toFixed(2)}%)`; }
-      else { const s = slots.get(cur); s?.inst?.drive(clamp(x - cur), cur === i ? dq : 0, dt / 1000); }
-      if (engOn && eng) eng.frame(now, dt);
-      for (const s of slots.values()) if (s.inst && !s.el.hidden) s.inst.frame(now, dt);
-      // the one on screen mounts once the scroll is calm (a fast run or a jump shows its ground only); the next one
-      // gets ready in a still moment, or once the scroll is well into this one; the rest are let go
-      if (calm && !jumping) {
-        const sc = slots.get(cur); if (sc && WAYS[cur].kind !== "align") mountSlot(sc);
-        if (engWant >= 0 && engWant !== engShown && engine()) { engShown = engWant; eng.show(preset(WAYS[engWant]).make(), { gsap, fade: engFade, idle: 0.35 }); }
-        if (still > 150 || (q > 0.35 && q < 0.65)) {
-          const want = q > 0.5 || dirY > 0 ? cur + 1 : cur - 1;
-          if (want >= 0 && want < N && WAYS[want].kind !== "align") mountSlot(slot(want));
-          else if (!eng && (WAYS[want]?.kind === "align")) engine();
-        }
-      }
-      for (const k of [...slots.keys()]) if (Math.abs(k - cur) > 1 && !(anim && k === cur)) { const s = slots.get(k); if (s.el.hidden) drop(k); }
-      for (const s of slots.values()) if (s.stale && s.i !== cur && s.el.hidden) drop(s.i);
-      snap(y, x, i, q);
-    }
-
-    // ---- soft snap: stopped near a boundary, finish the move onto the gallery in the direction you were going
-    let snapping = false, touching = false;
-    function snap(y, x, i, q) {
-      if (reduced || snapping || jumping || touching || still < 220 || still > 2000) return;
-      if (y <= top0 || y >= top0 + N * seg) return;
-      if ((i === 0 && q < 0.5) || (i === N - 1 && q > 0.5)) return;
-      const edge = 0.16;
-      let to = null;
-      if (q > 1 - edge) to = dirY > 0 ? i + 1.5 : i + 0.5;
-      else if (q < edge) to = dirY > 0 ? i + 0.5 : i - 0.5;
-      if (to === null) return;
-      snapping = true;
-      lenis.scrollTo(top0 + to * seg, { duration: 0.7, easing: (t) => 1 - Math.pow(1 - t, 3), onComplete: () => { snapping = false; still = 2001; } });
-      setTimeout(() => { snapping = false; }, 900);
-    }
-    addEventListener("touchstart", () => {
-      touching = true;
-      if (snapping) { snapping = false; lenis.scrollTo(window.scrollY, { immediate: true, force: true }); } // a finger takes over at once
-    }, { passive: true });
-    addEventListener("touchend", () => { touching = false; still = 0; }, { passive: true });
-    addEventListener("wheel", () => { still = 0; }, { passive: true });
-
-    // ---- the family strip jumps to a family's first gallery
-    famBtns.forEach((b) => b.addEventListener("click", () => {
-      const i = firstOf(b.dataset.f); if (i < 0) return;
-      measure();
-      const to = top0 + (i + 0.5) * seg;
-      jumping = true; show(i, i > cur ? 1 : -1);
-      lenis.scrollTo(to, { duration: reduced ? 0 : 1.1, immediate: reduced, force: true, onComplete: () => { jumping = false; lastX = at(view.y); } });
-      setTimeout(() => { jumping = false; }, 1600);
-    }));
-
-    // ---- alive only near the screen
-    let off = null, fontsAsked = false;
-    function wake() {
-      if (live) return; live = true;
-      if (!fontsAsked) { fontsAsked = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.append(l); }
-      measure();
-      lastX = at(view.y); cur = -1;
-      show(Math.min(N - 1, Math.floor(lastX)), 1);
-      off = onFrame(tick);
-    }
-    function sleep() {
-      if (!live) return; live = false;
-      off?.(); off = null; anim?.kill(); anim = null;
-      for (const k of [...slots.keys()]) drop(k);
-      if (eng) { eng.destroy(); eng = null; } engOn = false; cur = -1; engWant = engShown = -1;
-    }
-    new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? wake() : sleep(); }, { rootMargin: "40% 0px" }).observe(track);
-    addEventListener("pagehide", sleep);
-
-    // a handle for checks: the ways, where each one starts on the page
-    el.__ways = { WAYS, go: (i) => top0 + (i + 0.5) * seg, state: () => ({ cur, seg, top0, slots: [...slots.keys()], eng: !!eng }) };
+    // ---- the pictures come when the section is near, and nothing runs while it is away
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || near) return; near = true;
+      const sheet = new Image(); sheet.src = `work/${PHONE ? "all-small" : "all"}.webp`;
+      sheet.decode().then(() => { show = createShow(room, { sheet, reduced }); show.to(WAYS[0], true); el.__show = { show, choose, hold, drop, WAYS, CARDS }; }).catch(() => room.classList.add("no-gl"));
+    }, { rootMargin: "120% 0px" }).observe(room);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (!on) { drop(); mouse = null; } }, { threshold: 0.2 }).observe(room);
+    paint();
   },
 };

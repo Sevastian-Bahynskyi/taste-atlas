@@ -1,7 +1,7 @@
 # Gallery recipes
 
 Galleries and carousels the owner approved, rebuilt as dependency-free modules for the Taste Atlas guide page (December 2026). Each file starts with a header that states what it is, its inputs, what it returns and how it behaves on a phone. Every module:
-- registers itself on `window.TG`;
+- registers itself on `window.TG` (not `forms.js`, a plain ES module);
 - returns `dispose()`;
 - stops off screen;
 - respects `prefers-reduced-motion`;
@@ -19,6 +19,7 @@ Styles are in `galleries.css`, prefixed per recipe.
 | [`before-after.js`](before-after.js) | Two full screenshots split by a handle you drag | Before/after, default vs fixed, two themes | owner brief, round 6 |
 | [`demo-carousel.js`](demo-carousel.js) + [`demo-stage.js`](demo-stage.js) | Native scroll-snap row of heavy live demos; only the front one runs | Several WebGL or interactive demos on one page | showcase demos |
 | [`reorder-list.js`](reorder-list.js) | A short list ordered by dragging the rows; press and hold on touch | Priorities, rankings, settings order | owner brief, round 6 |
+| [`forms.js`](forms.js) | Six ways to stand the same cards in a room: ring, globe, wall, spiral, record crate, flight. Pure numbers, no renderer: feed them to WebGL, CSS 3D or Skia, and move between two forms by easing each card from one place to the other | A portfolio or archive that people turn, or several views of one collection | new, not judged; live in "Show work" on the atlas's page |
 
 **Rules of use**
 - One gallery is the page's focal moment. A second one sits lower and is quieter.

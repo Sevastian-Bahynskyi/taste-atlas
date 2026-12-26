@@ -20,6 +20,8 @@
 | Reorder by drag: lift a card and the others make room | recipe `reorder-list.js` |
 | Cover flow, stacking cards with depth, expand to full bleed ★: one card faces you, the rest turn away behind it | demos `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed` |
 | Image mask reveal ★: the card opens like a shutter while its photo zooms out | Dzianis effects 0:21 (getlayers.ai/layer/northwall) |
+| Record crate: cards stand one behind the other and tip towards you as you flip through | recipe `forms.js` (`crate`), live in "Show work" on the atlas's page |
+| Flight: you move through the middle and the cards come past out of the dark | recipe `forms.js` (`flight`), same place |
 | Glass-edged layouts: the frame's rims bend the cards like liquid glass ★ | AlignCanvas (reference, ★ loved 11 Dec, "I want you to be able to build all of it") · one engine, 15 presets: demos `r11-align-flip-trio`, `-glass-gallery`, `-amphitheater`, `-twist-band`, `-flare-duo`, `-side-push`, `-glass-carousel`, `-orb-marquee`, `-marquee`, `-glass-feed`, `-glass-stream`, `-melt-row`, `-crossfire`, `-masonry`, `-tilt-grid` (engine `library/demos/showpieces/_align.js`; a new layout is one `layout(i, E)` function) |
 
 All recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/galleries/README.md) (phone-first, no dependencies, release velocity measured in an 80 ms window).

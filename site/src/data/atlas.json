@@ -1,7 +1,7 @@
 {
  "stats": {
   "elements": 20,
-  "ways": 210,
+  "ways": 212,
   "stars": 62,
   "styles": 71,
   "families": 10,
@@ -13,7 +13,7 @@
   "starters": 6,
   "appParts": 20,
   "screens": 50,
-  "builds": 6
+  "builds": 7
  },
  "elements": [
   {
@@ -694,6 +694,18 @@
      "desc": "The card opens like a shutter while its photo zooms out.",
      "star": true,
      "seen": "Dzianis effects 0:21 (getlayers.ai/layer/northwall)"
+    },
+    {
+     "name": "Record crate",
+     "desc": "Cards stand one behind the other and tip towards you as you flip through.",
+     "star": false,
+     "seen": "recipe forms.js (crate), live in \"Show work\" on the atlas's page"
+    },
+    {
+     "name": "Flight",
+     "desc": "You move through the middle and the cards come past out of the dark.",
+     "star": false,
+     "seen": "recipe forms.js (flight), same place"
     },
     {
      "name": "Glass-edged layouts",
