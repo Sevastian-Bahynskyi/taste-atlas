@@ -45,7 +45,7 @@ The lab loads the demos straight from this folder (Metro watches it), so an edit
 
 Write `demos/<element>/<id>.tsx` (id starts with `n-`, element is an element page slug) with `export const meta = { id, name, element, feel, when, deps, credit? }` as a plain object literal, then run `node scripts/build-native.mjs` from the repository root. Check it on the simulator at the default and the largest text size, light and dark if it follows the system, and with Reduce Motion on.
 
-A flow is `flows/f-<name>.tsx` with `meta = { id, name, job, feel, when, deps, screens: [{ id, name }], states: [{ id, name }] }`, the file named after the id. Walk it forwards and backwards. The website needs a picture of every screen and state: with the lab running, `node native-lab/scripts/posters.mjs http://localhost:8081 f-<name>`. They are taken in Chromium, not on a phone.
+A flow is `flows/f-<name>.tsx` with `meta = { id, name, job, feel, when, deps, screens: [{ id, name }], states: [{ id, name, after }] }` (`after` is the screen where it goes wrong), the file named after the id. Walk it forwards and backwards. The website needs a picture of every screen and state: with the lab running, `node native-lab/scripts/posters.mjs http://localhost:8081 f-<name>`. They are taken in Chromium, not on a phone.
 
 ## Verdicts
 

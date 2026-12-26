@@ -1,5 +1,5 @@
 // Where one demo or flow plays: waits for its code, says so if it cannot be loaded, and gives a flow its way back.
-// Inside the website's player (an iframe) it also reports to the page: ready, failed, and how deep into a flow you are.
+// Inside the website's player (an iframe) it also reports to the page: ready, failed, how deep into a flow you are, and on which screen.
 import { Stack } from "expo-router";
 import { Component, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
@@ -11,6 +11,8 @@ const web = process.env.EXPO_OS === "web";
 const tell = (type: string, more = {}): void => {
   if (web && window.parent !== window) window.parent.postMessage({ type: `lab:${type}`, ...more }, window.location.origin);
 };
+
+const showing = (screen: string): void => tell("screen", { screen });
 
 type Props = { id: string; at?: string; top?: string; bottom?: string; bare?: boolean };
 export function Stage({ id, at, top, bottom, bare }: Props) {
@@ -34,7 +36,7 @@ export function Stage({ id, at, top, bottom, bare }: Props) {
     <SafeAreaInsetsContext.Provider value={insets}>
       {/* Deep in a flow the flow's own back and swipe take over from the lab's. */}
       <Stack.Screen options={bare ? { headerShown: false } : { headerTitle: "", headerShown: depth === 0, gestureEnabled: depth === 0 }} />
-      <FlowHost.Provider value={{ at, back, onDepth: setDepth }}>
+      <FlowHost.Provider value={{ at, back, onDepth: setDepth, onScreen: showing }}>
         <Guard key={id}><Suspense fallback={<Centre><ActivityIndicator /></Centre>}><Demo /><Ready /></Suspense></Guard>
       </FlowHost.Provider>
     </SafeAreaInsetsContext.Provider>

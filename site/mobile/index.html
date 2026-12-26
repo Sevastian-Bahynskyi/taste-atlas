@@ -17,42 +17,56 @@
 </head>
 <body>
 <div id="page">
-  <header class="mast wrapx">
-    <a class="wordmark kick" href="../">Taste Atlas</a>
-    <button type="button" class="btn install" data-install>Copy command</button>
+  <header class="chrome-nav is-docked">
+    <nav class="chrome-pill" aria-label="This page">
+      <a class="chrome-home" href="../" aria-label="Taste Atlas"><span class="chrome-logo" aria-hidden="true">Taste Atlas</span></a>
+      <a class="chrome-btn" href="#flows">Flows</a>
+      <a class="chrome-btn" href="#screens">Screens</a>
+    </nav>
   </header>
   <main>
-    <header class="intro wrapx">
-      <h1 class="kick">Start to finish</h1>
-      <p>Whole app flows you can play, built in React Native. The refused card and the lost signal are in there too. Tap any screen to start from it.</p>
-    </header>
-    <noscript><p class="wrapx">These flows run in the browser and need JavaScript. <a href="https://github.com/sevastian-bahynskyi/taste-atlas/tree/main/skills/taste-atlas/native">Their code can be read on GitHub</a>.</p></noscript>
+    <section class="four" id="start">
+      <h1 class="sr">Start to finish: four apps you can use here</h1>
+      <div class="four-pin">
+      <div class="four-row"></div>
+      <div class="four-foot wrapx">
+        <p>Ask for an app and get all of it, start to finish: the ticket, the refused card, the lost signal. Your AI coding tool built these four in React Native, with the free Taste Atlas skill.</p>
+        <p class="hint"><span><b class="hint-fine">Press</b><b class="hint-touch">Tap</b> any screen to use it from there</span></p>
+        <button type="button" class="btn go" data-install>Copy install command</button>
+      </div>
+      </div>
+    </section>
+    <noscript><p class="wrapx">These apps run in the browser and need JavaScript. <a href="https://github.com/Sevastian-Bahynskyi/taste-atlas/tree/main/skills/taste-atlas/native/flows">Their code can be read on GitHub</a>.</p></noscript>
     <div id="flows"></div>
     <section id="screens" aria-labelledby="screens-title">
       <div class="head wrapx">
-        <h2 id="screens-title" class="kick">Single screens</h2>
-        <p>One interaction each, done properly. These are the picks.</p>
+        <h2 id="screens-title">Single screens</h2>
+        <p></p>
+        <div class="move"><button class="btn" id="more" aria-expanded="false" aria-controls="shelf"></button><span class="arrows"><button type="button" aria-label="Back along the row">←</button><button type="button" aria-label="Further along the row">→</button></span></div>
       </div>
       <form class="tools wrapx" role="search" hidden>
         <input type="search" aria-label="Search screens" placeholder="Search" autocomplete="off" enterkeyhint="search">
         <select aria-label="Part of the interface"></select>
+        <p id="count" role="status"></p>
       </form>
-      <p class="sr" id="count" role="status"></p>
       <ul id="shelf" class="wrapx"></ul>
-      <div class="wrapx"><button class="btn" id="more" aria-expanded="false" aria-controls="shelf"></button></div>
+      <p id="rest" class="wrapx"></p>
     </section>
-    <section id="apps" class="wrapx" aria-labelledby="apps-title">
-      <h2 id="apps-title" class="kick">Apps to install and feel</h2>
-      <ul></ul>
-      <p id="rest"></p>
-      <p class="take"><code></code><button type="button" class="btn" data-install>Copy command</button></p>
+    <section class="four fin" id="finish" aria-label="Install">
+      <div class="four-row"></div>
+      <div class="four-foot wrapx">
+        <div class="take">
+          <div class="take-bar"><pre class="take-cmd"><code></code></pre><button type="button" class="btn go take-copy" data-install>Copy command</button></div>
+          <p class="take-then"><span>Paste it in a terminal (it needs Node 22), then ask:</span> <b>an app to share a rowing boat</b></p>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="wrapx"><a href="../">Web Atlas</a><a href="../native/">Every demo in one lab ↗</a><a href="https://github.com/Sevastian-Bahynskyi/taste-atlas">GitHub ↗</a></footer>
+  <footer class="wrapx"><a href="../">Web Atlas</a><a href="../native/" target="_blank" rel="noopener">Every screen in one lab ↗</a><a href="https://github.com/Sevastian-Bahynskyi/taste-atlas" target="_blank" rel="noopener">Source on GitHub ↗</a></footer>
 </div>
-<noscript><p class="wrapx">The flows need JavaScript. Their code is on <a href="https://github.com/Sevastian-Bahynskyi/taste-atlas/tree/main/skills/taste-atlas/native/flows">GitHub</a>.</p></noscript>
 <dialog aria-labelledby="name">
-  <div class="phone"><div class="screen"></div></div>
+  <div class="shade"></div>
+  <div class="phone"><div class="screen"><p class="clock" aria-hidden="true">9:41<svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"/><rect x="2.5" y="2.5" width="19" height="8" rx="2.2" fill="currentColor"/><path d="M25 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor"/></svg></p></div></div>
   <div class="notes">
     <p class="label" id="kind"></p>
     <h2 id="name"></h2>

@@ -59,6 +59,7 @@ export function nativeFiles() {
     if (meta.id !== f.replace(/\.tsx$/, "")) throw new Error(`${relative(ROOT, p)}: meta.id must match the file name`);
     const ids = [...meta.screens, ...meta.states].map((s) => s.id);
     if (meta.screens.length < 3 || new Set(ids).size !== ids.length) throw new Error(`${relative(ROOT, p)}: a flow needs three screens or more, and every screen and state its own id`);
+    if (meta.states.some((s) => !meta.screens.some((x) => x.id === s.after))) throw new Error(`${relative(ROOT, p)}: every state needs \`after\`, the screen where it goes wrong`);
     return { ...meta, file: `flows/${f}`, ...statusOf(meta.id) };
   }) : [];
   const order = (e) => { const i = ELEMENT_ORDER.indexOf(e); return i < 0 ? 99 : i; };
@@ -94,7 +95,7 @@ export function nativeFiles() {
   const lab = [`// ${GEN}`, "/* eslint-disable */", "import { lazy, type ComponentType } from \"react\";", "import { skia } from \"./skia\";", "", "const here = Promise.resolve();",
     "type Meta = { id: string; name: string; feel: string; when: string; deps: string[]; status: string; fullBleed?: boolean };",
     "export type Demo = { meta: Meta & { element: string }; Component: ComponentType };",
-    "export type Flow = { meta: Meta & { job: string; screens: { id: string; name: string }[]; states: { id: string; name: string }[] }; Component: ComponentType };", "",
+    "export type Flow = { meta: Meta & { job: string; screens: { id: string; name: string }[]; states: { id: string; name: string; after: string }[] }; Component: ComponentType };", "",
     "export const flows: Flow[] = [", ...flows.map((e) => `  { meta: ${labMeta(e)}, Component: ${load(e)} },`), "];", "",
     "export const demos: Demo[] = [", ...entries.map((e) => `  { meta: ${labMeta(e)}, Component: ${load(e)} },`), "];", ""];
   return { [join(NATIVE, "INDEX.md")]: md.join("\n").replace(/\n{3,}/g, "\n\n"), [join(NATIVE, "index.json")]: json, [LAB]: lab.join("\n") };

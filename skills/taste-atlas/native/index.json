@@ -25,7 +25,7 @@
         },
         {
           "id": "match",
-          "name": "Yours above, its below"
+          "name": "Your recording and the blackbird's song"
         },
         {
           "id": "list",
@@ -35,15 +35,18 @@
       "states": [
         {
           "id": "ask",
-          "name": "Asked when needed"
+          "name": "Asked when needed",
+          "after": "now"
         },
         {
           "id": "looks",
-          "name": "No microphone"
+          "name": "No microphone",
+          "after": "now"
         },
         {
           "id": "short",
-          "name": "Too little to tell"
+          "name": "Too little to tell",
+          "after": "listen"
         }
       ],
       "file": "flows/f-dawn-list.tsx",
@@ -91,19 +94,23 @@
       "states": [
         {
           "id": "full",
-          "name": "No bed that night"
+          "name": "No bed that night",
+          "after": "nights"
         },
         {
           "id": "taken",
-          "name": "Somebody was faster"
+          "name": "Somebody was faster",
+          "after": "berth"
         },
         {
           "id": "declined",
-          "name": "Card refused"
+          "name": "Card refused",
+          "after": "pay"
         },
         {
           "id": "expired",
-          "name": "The hold ran out"
+          "name": "The hold ran out",
+          "after": "pay"
         }
       ],
       "file": "flows/f-night-berth.tsx",
@@ -148,11 +155,13 @@
       "states": [
         {
           "id": "failed",
-          "name": "The hall didn't answer"
+          "name": "The hall didn't answer",
+          "after": "leave"
         },
         {
           "id": "frozen",
-          "name": "Frozen until spring"
+          "name": "Frozen until spring",
+          "after": "freeze"
         }
       ],
       "file": "flows/f-off-the-wall.tsx",
@@ -195,15 +204,18 @@
       "states": [
         {
           "id": "address",
-          "name": "An address that won't arrive"
+          "name": "An address that won't arrive",
+          "after": "write"
         },
         {
           "id": "bag",
-          "name": "No signal, kept in the bag"
+          "name": "No signal, kept in the bag",
+          "after": "send"
         },
         {
           "id": "box",
-          "name": "In the box, you can still stop it"
+          "name": "In the box, you can still stop it",
+          "after": "send"
         }
       ],
       "file": "flows/f-post-a-card.tsx",

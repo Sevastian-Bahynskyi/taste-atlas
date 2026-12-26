@@ -19,7 +19,7 @@ export type Nav = {
   lock: (on: boolean) => void;
 };
 /** What a host (the lab, a preview) can pass in: which screen or state to open on, and a way to step back from outside. */
-export type Host = { at?: string; onDepth?: (depth: number) => void; back?: { current: (() => boolean) | null } };
+export type Host = { at?: string; onDepth?: (depth: number) => void; onScreen?: (name: string) => void; back?: { current: (() => boolean) | null } };
 export const FlowHost = createContext<Host>({});
 const NavContext = createContext<Nav | null>(null);
 
@@ -85,7 +85,7 @@ export function FlowStack({ screens, trail, sheets = [], background, fade = fals
   const nav = useRef<Nav>({ push: (name) => forward(name, land), back, home, finish: (name) => forward(name, setFloor), lock: (on) => { locked.current = on; } }).current;
 
   useEffect(() => { host.onDepth?.(top - floor); }, [top, floor]);
-  useEffect(() => { onScreen?.(live.current.names[top] ?? ""); }, [top]);
+  useEffect(() => { const name = live.current.names[top] ?? ""; onScreen?.(name); host.onScreen?.(name); }, [top]);
   useEffect(() => {
     if (host.back) host.back.current = back;
     const hardware = BackHandler.addEventListener("hardwareBackPress", () => locked.current || back());

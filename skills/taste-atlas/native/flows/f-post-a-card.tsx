@@ -28,9 +28,9 @@ export const meta = {
     { id: "posted", name: "Postmarked" },
   ],
   states: [
-    { id: "address", name: "An address that won't arrive" },
-    { id: "bag", name: "No signal, kept in the bag" },
-    { id: "box", name: "In the box, you can still stop it" },
+    { id: "address", name: "An address that won't arrive", after: "write" },
+    { id: "bag", name: "No signal, kept in the bag", after: "send" },
+    { id: "box", name: "In the box, you can still stop it", after: "send" },
   ],
 };
 

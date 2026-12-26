@@ -19,13 +19,13 @@ export const meta = {
   screens: [
     { id: "now", name: "Who sings at this hour" },
     { id: "listen", name: "Ten seconds of song" },
-    { id: "match", name: "Yours above, its below" },
+    { id: "match", name: "Your recording and the blackbird's song" },
     { id: "list", name: "One bird on the wire" },
   ],
   states: [
-    { id: "ask", name: "Asked when needed" },
-    { id: "looks", name: "No microphone" },
-    { id: "short", name: "Too little to tell" },
+    { id: "ask", name: "Asked when needed", after: "now" },
+    { id: "looks", name: "No microphone", after: "now" },
+    { id: "short", name: "Too little to tell", after: "listen" },
   ],
 };
 

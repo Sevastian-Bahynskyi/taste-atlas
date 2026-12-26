@@ -31,10 +31,10 @@ export const meta = {
     { id: "morning", name: "07:15, the Alps" },
   ],
   states: [
-    { id: "full", name: "No bed that night" },
-    { id: "taken", name: "Somebody was faster" },
-    { id: "declined", name: "Card refused" },
-    { id: "expired", name: "The hold ran out" },
+    { id: "full", name: "No bed that night", after: "nights" },
+    { id: "taken", name: "Somebody was faster", after: "berth" },
+    { id: "declined", name: "Card refused", after: "pay" },
+    { id: "expired", name: "The hold ran out", after: "pay" },
   ],
 };
 

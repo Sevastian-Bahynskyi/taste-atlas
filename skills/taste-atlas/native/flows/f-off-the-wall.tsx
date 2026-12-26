@@ -24,8 +24,8 @@ export const meta = {
     { id: "left", name: "Done, with a way back" },
   ],
   states: [
-    { id: "failed", name: "The hall didn't answer" },
-    { id: "frozen", name: "Frozen until spring" },
+    { id: "failed", name: "The hall didn't answer", after: "leave" },
+    { id: "frozen", name: "Frozen until spring", after: "freeze" },
   ],
 };
 
