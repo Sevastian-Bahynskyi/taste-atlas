@@ -59,10 +59,12 @@ export function layout() {
   dispatchEvent(new Event("laidout")); compute(); for (const s of world.storeys) draw(s);
 }
 
+// The lines are drawn between the headline and the deepest column top. A storey off screen gives its canvas back: a phone has little room.
 function size(s) {
-  const dpr = Math.min(devicePixelRatio || 1, 2), over = Math.min(24, world.left); s.over = over;
-  s.canvas.width = (world.W + 2 * over) * dpr; s.canvas.height = (s.high - s.under + 4) * dpr; Object.assign(s.canvas.style, { width: world.W + 2 * over + "px", height: s.high - s.under + 4 + "px", left: -over + "px", top: s.under + "px" }); s.dpr = dpr;
+  const over = Math.min(24, world.left), high = Math.max(...s.columns.map((c) => c.top)) - s.under + 0.45 * s.fs; s.over = over; s.dpr = Math.min(devicePixelRatio || 1, 2); s.inkHigh = high;
+  Object.assign(s.canvas.style, { width: world.W + 2 * over + "px", height: high + "px", left: -over + "px", top: s.under + "px" }); show(s, s.seen);
 }
+export function show(s, seen) { s.seen = seen; s.canvas.width = seen ? (world.W + 2 * s.over) * s.dpr : 0; s.canvas.height = seen ? s.inkHigh * s.dpr : 0; }
 
 export function compute() {
   for (const s of world.storeys) {
@@ -113,6 +115,7 @@ export function flow(s, count = Math.max(2, Math.round(s.total / world.unit))) {
   return [spots(s.come), spots(even)];
 }
 function ink(s) {
+  if (!s.seen) return;
   const g = s.canvas.getContext("2d"), { W } = world, [from, to] = flow(s); g.setTransform(s.dpr, 0, 0, s.dpr, s.over * s.dpr, 0); g.clearRect(-s.over, 0, W + 2 * s.over, s.high);
   if (ramp.t < 1) { g.save(); g.beginPath(); g.rect(-s.over, 0, W + 2 * s.over, s.vault * 1.4 * ramp.t); g.clip(); }
   const live = s.columns.filter((c) => c.out < 1).sort((a, b) => a.x - b.x); g.beginPath(); let j = 0;

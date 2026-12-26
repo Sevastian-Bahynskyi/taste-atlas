@@ -1,4 +1,4 @@
-import { calm, compute, draw, layout, ramp, read, world } from "./page.js";
+import { calm, compute, draw, layout, ramp, read, show, world } from "./page.js";
 import { pulling } from "./pull.js";
 import { ground } from "./ground.js";
 
@@ -15,7 +15,7 @@ function tick(now) {
   compute(); for (const s of world.storeys) if (s.seen) draw(s); end.frame();
   if (moving.size) wake(); else last = 0;
 }
-const eye = new IntersectionObserver((es) => { for (const e of es) { const s = world.storeys.find((x) => x.root === e.target); s.seen = e.isIntersecting; if (s.seen) draw(s); } }, { rootMargin: "20% 0px" });
+const eye = new IntersectionObserver((es) => { for (const e of es) { const s = world.storeys.find((x) => x.root === e.target); show(s, e.isIntersecting); if (s.seen) draw(s); } }, { rootMargin: "20% 0px" });
 for (const s of world.storeys) eye.observe(s.root);
 
 // The first second: the page takes up its load.
