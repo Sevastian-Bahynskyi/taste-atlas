@@ -1,7 +1,7 @@
 // drawing.js: the technical drawings, made from the same outlines the 3D model is turned from.
 // Left half: the part from outside. Right half: cut open, material hatched. Everything is returned as SVG text in pixels,
 // origin at the part's centre, `k` pixels per millimetre, so lines and lettering keep their weight at any scale.
-import { PARTS, WIRE, soften, byId } from "./parts.js";
+import { WIRE, soften, byId } from "./parts.js";
 
 const n2 = (v) => Math.round(v * 100) / 100;
 const line = (pts) => "M" + pts.map(([x, y]) => `${n2(x)} ${n2(y)}`).join("L");
@@ -28,7 +28,7 @@ export function extent(id) {
 }
 
 /** The part itself. `hatch` is the id of a pattern, or null for a plain section. */
-export function shape(id, k, { hatch = null, side = false, y0 = byId(id).centre } = {}) {
+export function shape(id, k, { hatch = null, side = false, y0 = byId(id).centre, full = false } = {}) {
   const p = byId(id), X = (r) => r * k, Y = (y) => (y0 - y) * k, sect = `class="sect"${hatch ? ` style="--hatch:url(#${hatch})"` : ""}`;
   if (id === "handle") return `<path class="ol steel" d="${line(wire().map(([x, y]) => [X(x), Y(y)]))}Z"/>`;
   if (p.cell) { const l = p.cell.l / 2, r = p.cell.d / 2, c = p.centre; return `<path class="ol cell" d="M${n2(X(-l + 1))} ${n2(Y(c + r))}H${n2(X(l - 1))}q${n2(k)} 0 ${n2(k)} ${n2(k)}V${n2(Y(c - r + 1))}q0 ${n2(k)} ${n2(-k)} ${n2(k)}H${n2(X(-l + 1))}q${n2(-k)} 0 ${n2(-k)} ${n2(-k)}V${n2(Y(c + r - 1))}q0 ${n2(-k)} ${n2(k)} ${n2(-k)}Z"/><path class="ol thin" d="M${n2(X(-l + 6))} ${n2(Y(c + r))}V${n2(Y(c - r))}"/>${side ? "" : `<path class="ol thin" d="M${n2(X(-l + 1.6))} ${n2(Y(c) - k * 2.2)}v${n2(k * 4.4)}m${n2(-k * 0)} 0M${n2(X(l - 7))} ${n2(Y(c))}h${n2(k * 4.4)}"/>`}`; }
@@ -41,40 +41,37 @@ export function shape(id, k, { hatch = null, side = false, y0 = byId(id).centre 
   const hull = outer(p), cut = soften(p.outline), R = (y) => hull.reduce((m, q) => (Math.abs(q[1] - y) < 0.06 ? Math.max(m, q[0]) : m), 0);
   const edges = p.outline.filter((q) => q[2] !== -1 && q[0] > 1 && q[0] >= R(q[1]) - 1.2).map((q) => `M${n2(-X(q[0] - 0.2))} ${n2(Y(q[1]))}H0`).join("");
   const bead = id === "light" ? `<path class="ol bead" d="M${n2(-3.4 * k)} ${n2(Y(76))}a${n2(3.4 * k)} ${n2(4.8 * k)} 0 0 1 ${n2(6.8 * k)} 0Z"/>` : "";
-  return `<path class="ol ${id}" d="${line([[0, Y(hull[0][1])], ...hull.map(([r, y]) => [-X(r), Y(y)]), [0, Y(hull.at(-1)[1])]])}Z"/><path class="ol thin" d="${edges}"/><path ${sect} d="${line(cut.map((q) => [X(q.r), Y(q.y)]))}Z"/>${bead}`;
+  const all = full ? `<path class="ol" d="${line([...hull.map(([r, y]) => [-X(r), Y(y)]), ...[...hull].reverse().map(([r, y]) => [X(r), Y(y)])])}Z"/>` : ``; // a shadow has no holes where the material is thin
+  return `${all}<path class="ol ${id}" d="${line([[0, Y(hull[0][1])], ...hull.map(([r, y]) => [-X(r), Y(y)]), [0, Y(hull.at(-1)[1])]])}Z"/><path class="ol thin" d="${edges}"/><path ${sect} d="${line(cut.map((q) => [X(q.r), Y(q.y)]))}Z"/>${bead}`;
 }
 
 const arrow = (x, y, a, s = 7) => `M${n2(x)} ${n2(y)}L${n2(x + Math.cos(a - 0.28) * s)} ${n2(y + Math.sin(a - 0.28) * s)}M${n2(x)} ${n2(y)}L${n2(x + Math.cos(a + 0.28) * s)} ${n2(y + Math.sin(a + 0.28) * s)}`;
 /** Dimension lines in pixels round a part drawn at k. */
-export function dims(id, k, gap = 26) {
+export function dims(id, k, gap = 26, along = false) { // along: heights are written beside their line, bottom to top, where there is no room to the right
   const p = byId(id), [w, up, down] = extent(id).map((v) => v * k); let d = "", t = "";
   const text = (x, y, s, anchor = "middle") => (t += `<text x="${n2(x)}" y="${n2(y)}" text-anchor="${anchor}">${s}</text>`);
   for (const [kind, v, label] of p.dims) {
     const h = (v / 2) * k;
     if (kind === "w") { const y = down + gap; d += `M${n2(-h)} ${n2(down + 5)}V${n2(y + 6)}M${n2(h)} ${n2(down + 5)}V${n2(y + 6)}M${n2(-h)} ${n2(y)}H${n2(h)}` + arrow(-h, y, 0) + arrow(h, y, Math.PI); text(0, y + 19, label); }
-    if (kind === "h") { const x = w + gap, a = -up, b = -up + v * k; d += `M${n2(w + 5)} ${n2(a)}H${n2(x + 6)}M${n2(w + 5)} ${n2(b)}H${n2(x + 6)}M${n2(x)} ${n2(a)}V${n2(b)}` + arrow(x, a, Math.PI / 2) + arrow(x, b, -Math.PI / 2); text(x + 9, (a + b) / 2 + 5, label, "start"); }
+    if (kind === "h") { const x = w + gap, a = -up, b = -up + v * k; d += `M${n2(w + 5)} ${n2(a)}H${n2(x + 6)}M${n2(w + 5)} ${n2(b)}H${n2(x + 6)}M${n2(x)} ${n2(a)}V${n2(b)}` + arrow(x, a, Math.PI / 2) + arrow(x, b, -Math.PI / 2); along ? (t += `<text transform="translate(${n2(x + 18)} ${n2((a + b) / 2)}) rotate(-90)" text-anchor="middle">${label}</text>`) : text(x + 9, (a + b) / 2 + 5, label, "start"); }
     if (kind === "e") { const y = -up - gap; d += `M${n2(-h)} ${n2(-up - 5)}V${n2(y - 6)}M${n2(h)} ${n2(-up - 5)}V${n2(y - 6)}M${n2(-h)} ${n2(y)}H${n2(h)}` + arrow(-h, y, 0) + arrow(h, y, Math.PI); text(0, y - 9, label); }
-    if (kind === "i") { d += `M${n2(-h)} 0H${n2(h)}` + arrow(-h, 0, 0) + arrow(h, 0, Math.PI); text(0, -9, label); }
+    if (kind === "i") { d += `M${n2(-h)} 0H${n2(h)}` + arrow(-h, 0, 0) + arrow(h, 0, Math.PI); text(h * 0.5, -9, label); } // beside the centre line, never on it
     if (kind === "d") { const q = id === "handle" ? [-43 * k, 0] : [-w * 0.7071 + 0.7 * k, -w * 0.7071 + 0.7 * k]; d += `M${n2(q[0])} ${n2(q[1])}l-30 -22h-10`; text(q[0] - 45, q[1] - 17, label, "end"); }
   }
-  const c = p.view === "face" ? `M0 ${n2(-up - 10)}V${n2(down + 10)}M${n2(-w - 10)} 0H${n2(w + 10)}` : `M0 ${n2(-up - 12)}V${n2(down + 12)}`;
+  const c = p.view === "face" ? `M0 ${n2(-up - 10)}V${n2(down + 10)}M${n2(-w - 10)} 0H${n2(-w)}M${n2(w)} 0H${n2(w + 10)}` : `M0 ${n2(-up - 12)}V${n2(down + 12)}`;
   return `<path class="cl" d="${c}"/><path class="dm" d="${d}"/><g class="dt">${t}</g>`;
 }
 
 export const hatch = (id, size = 6) => `<pattern id="${id}" width="${size}" height="${size}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V${size}" class="hatch"/></pattern>`;
 
-/** A small picture of one part (or the whole lantern, id "lantern") for rows and baskets. All drawn at k px per mm. */
+/** A small picture of one part, k px per mm. */
 export function picture(id, k, { pad = 2 } = {}) {
-  if (id === "lantern") return `<svg class="drawn" viewBox="${n2(-47 * k)} 0 ${n2(94 * k)} ${n2(156 * k)}" width="${n2(94 * k)}" height="${n2(156 * k)}" aria-hidden="true"><g transform="translate(0 ${n2(155 * k)})">${ORDER.map((q) => `<g>${shape(q, k, { side: true, y0: 0 }).replace(/<(path|rect) class="sect"[^>]*>/g, "")}${mirror(q, k)}</g>`).join("")}</g></svg>`;
   const [w, up, down] = extent(id), W = (w + pad) * 2 * k, H = (up + down + pad * 2) * k;
-  return `<svg class="drawn" viewBox="${n2(-W / 2)} ${n2(-(up + pad) * k)} ${n2(W)} ${n2(H)}" width="${n2(W)}" height="${n2(H)}" aria-hidden="true">${shape(id, k)}</svg>`;
+  return `<svg class="drawn" viewBox="${n2(-W / 2)} ${n2(-(up + pad) * k)} ${n2(W)} ${n2(H)}" width="${n2(W)}" height="${n2(H)}" style="--w:${n2(W)};--h:${n2(H)}" aria-hidden="true">${shape(id, k, { full: true })}</svg>`;
 }
-const mirror = (id, k) => (["handle", "battery", "seals"].includes(id) ? "" : `<g transform="scale(-1 1)">${shape(id, k, { side: true, y0: 0 }).replace(/<(path|rect) class="sect"[^>]*>/g, "")}</g>`);
-const ORDER = ["globe", "body", "base", "dial", "cap", "handle"];
 
 /** The whole lantern cut in half, each part a group with data-part, to show where a spare sits. */
 export function section(k = 3) {
   const order = ["battery", "base", "body", "light", "dial", "globe", "seals", "cap", "handle"];
   return `<svg class="drawn section" viewBox="${-50 * k} 0 ${100 * k} ${160 * k}" role="img" aria-label="The lantern cut in half, showing where each of the nine parts sits"><defs>${hatch("hs", 7)}</defs><g transform="translate(0 ${157 * k})"><path class="floor" d="M${-50 * k} 0H${50 * k}"/>${order.map((id) => `<g data-part="${id}">${shape(id, k, { side: true, y0: 0, hatch: "hs" })}</g>`).join("")}<path class="cl" d="M0 ${-159 * k}V${3 * k}"/></g></svg>`;
 }
-export const names = PARTS.map((p) => p.id);

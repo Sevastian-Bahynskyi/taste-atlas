@@ -25,7 +25,7 @@ export const PARTS = [
     dims: [["w", 90, "90"], ["h", 126.5, "126.5"], ["d", 4, "Ø 4"]],
   },
   {
-    id: "cap", name: "Cap", price: 16, grams: 77, stock: 96, made: "Aluminium, turned and powder coated", centre: 111.6, view: "side", coloured: "a",
+    id: "cap", name: "Cap", price: 16, grams: 77, stock: 96, made: "Aluminium, turned and lacquered", centre: 111.6, view: "side", coloured: "a",
     outline: [[0, 119.6, 0], [12, 119.3, -1], [22, 118.2, -1], [30, 116.4, -1], [38, 112.6, 2.2], [38, 104.4, 0.8], [35.8, 104.4, 0.6], [35.8, 109, 1.4], [31.6, 109, 0.3], [31.6, 107, 0.3], [25.4, 107, 0.3], [25.4, 113.6, 1.6], [0, 116.4, 0]],
     does: "Keeps rain off the light and holds the globe down.",
     broken: ["The cap is dented", "I lost the cap"],
@@ -52,7 +52,7 @@ export const PARTS = [
     outline: [[0, 76, 0], [9, 76, 0.4], [9, 73.6, 0.4], [6, 73.6, 0.4], [6, 67.6, 0.4], [14, 67.6, 0.5], [14, 65.6, 0.5], [6, 65.6, 0.4], [6, 61.6, 0.4], [16, 61.6, 0.5], [16, 59.6, 0.5], [6, 59.6, 0.4], [6, 55.6, 0.4], [18, 55.6, 0.5], [18, 53.6, 0.5], [6, 53.6, 0.4], [6, 46, 0.6], [26, 46, 0.6], [26, 43, 0.6], [8, 43, 0.4], [8, 39, 0.8], [0, 39, 0]],
     does: "Makes the light. 2700 K, colour rendering 95, up to 240 lumens through the globe.",
     broken: ["It flickers", "It charges but stays dark"],
-    job: { minutes: 3, tool: "No tools", steps: ["Take the battery out first (coin, bottom).", "Take off the cap and the globe.", "Turn the post a quarter to the left and lift it out.", "Drop the new one in, turn right until it stops. Battery back in."] },
+    job: { minutes: 3, tool: "A coin", steps: ["Open the base with a coin and take the battery out.", "Take off the cap and the globe.", "Turn the post a quarter to the left and lift it out.", "Drop the new one in, turn right until it stops. Battery back in."] },
     dims: [["w", 52, "Ø 52"], ["h", 42, "42"], ["e", 18, "Ø 18"]],
   },
   {
@@ -63,7 +63,7 @@ export const PARTS = [
     dims: [["w", 76, "Ø 76"], ["i", 60.8, "Ø 60.8"]],
   },
   {
-    id: "body", name: "Body", price: 26, grams: 94, stock: 73, made: "Aluminium, turned and powder coated", centre: 32, view: "side", coloured: "a",
+    id: "body", name: "Body", price: 26, grams: 94, stock: 73, made: "Aluminium, turned and lacquered", centre: 32, view: "side", coloured: "a",
     outline: [[30, 55, 0.6], [30, 44.8, 0.4], [36.6, 44.8, 0.3], [38, 43.4, 0.8], [38, 9.4, 0.6], [35.5, 9.4, 0.4], [35.5, 41, 1], [23, 41, 0.4], [23, 43, 0.4], [26.3, 43, 0.4], [26.3, 55, 0.5]],
     does: "Holds everything else. The serial number is engraved inside the neck.",
     broken: ["The body is dented", "I want another colour"],
@@ -93,10 +93,10 @@ export const byId = (id) => PARTS.find((p) => p.id === id);
 // warm = the lantern's light as the eye sees it in that room: we adapt to a blue room more than to a pink one.
 export const COLOURS = {
   tomato: { name: "Tomato", a: "#e23d1f", b: "#f7b3c2", wall: "#f5a9b8", table: "#2a49b0", word: "#e23d1f", ink: "#2b0d12", warm: "#ffc58c", onTable: "#fff1ea" },
-  yolk: { name: "Yolk", a: "#f6b10c", b: "#e8502a", wall: "#8cc6ea", table: "#e8502a", word: "#fbe9a8", ink: "#0c2433", warm: "#ffe0bd", onTable: "#0c2433" },
-  kelp: { name: "Kelp", a: "#1d6a4c", b: "#f4c23b", wall: "#f4c23b", table: "#e8643c", word: "#1d6a4c", ink: "#12281d", warm: "#ffcf95", onTable: "#12281d" },
+  yolk: { name: "Yolk", a: "#f6b10c", b: "#e8502a", wall: "#8cc6ea", table: "#e8502a", word: "#fbe9a8", ink: "#0c2433", warm: "#ffe0bd", onTable: "#fff4e6" },
+  kelp: { name: "Kelp", a: "#1d6a4c", b: "#f4c23b", wall: "#f4c23b", table: "#dc5626", word: "#1d6a4c", ink: "#12281d", warm: "#ffcf95", onTable: "#fffcf7" },
   harbour: { name: "Harbour", a: "#234fb8", b: "#ff8a5c", wall: "#f79a72", table: "#1f6a5c", word: "#234fb8", ink: "#1c1233", warm: "#ffc894", onTable: "#fff1e6" },
-  chalk: { name: "Chalk", a: "#f2efe6", b: "#33363b", wall: "#6fbfa3", table: "#f0b429", word: "#f2efe6", ink: "#0d2a21", warm: "#ffdcae", onTable: "#0d2a21" },
+  chalk: { name: "Chalk", a: "#f2efe6", b: "#2b323c", wall: "#6fbfa3", table: "#f0b429", word: "#f2efe6", ink: "#0d2a21", warm: "#ffdcae", onTable: "#06170f" },
 };
 
 // ---- light and hours -------------------------------------------------------------------------------------------------

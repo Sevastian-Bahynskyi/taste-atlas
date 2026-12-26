@@ -19,33 +19,45 @@ function ringShape(r, teeth, depth) {
   return s;
 }
 
-/** Shared materials. `paint(colour)` recolours every lantern at once. */
+/** Shared materials. `paint(colour)` recolours every lantern at once; `env(texture, k)` gives them the room to reflect. */
 export function materials() {
   const fine = speckle(3, 96, 160, 256, [9, 3]), std = (o) => new THREE.MeshPhysicalMaterial(o);
   const M = {
-    a: std({ roughness: 0.5, bumpMap: fine, bumpScale: 0.35, clearcoat: 0.18, clearcoatRoughness: 0.42 }),
-    b: std({ roughness: 0.58, bumpMap: fine, bumpScale: 0.25 }),
-    steel: std({ color: "#cfd2d4", metalness: 1, roughness: 0.2 }),
-    alu: std({ color: "#d9dadb", metalness: 1, roughness: 0.34 }),
-    silicone: std({ roughness: 0.62, sheen: 0.4 }),
+    // two coats of lacquer: colour with a faint tooth, then a clear hard one that mirrors the window
+    a: std({ roughness: 0.46, bumpMap: fine, bumpScale: 0.12, clearcoat: 1, clearcoatRoughness: 0.07 }),
+    b: std({ roughness: 0.5, bumpMap: fine, bumpScale: 0.3, clearcoat: 0.25, clearcoatRoughness: 0.3 }),
+    steel: std({ color: "#dfe2e4", metalness: 1, roughness: 0.16 }),
+    alu: std({ color: "#d9dadb", metalness: 1, roughness: 0.3 }),
+    cut: std({ color: "#f2efe8", metalness: 1, roughness: 0.2 }),         // edges cut bright after lacquering
+    silicone: std({ roughness: 0.55, sheen: 0.4 }),
     board: std({ color: "#f3f1ea", roughness: 0.5 }), chip: std({ color: "#ffce5a", roughness: 0.4, emissive: "#ffb65c", emissiveIntensity: 0 }),
     bead: std({ color: "#fff4e0", roughness: 0.08, clearcoat: 1, emissive: "#ffc27a", emissiveIntensity: 0 }),
     dark: std({ color: "#17181a", roughness: 0.6 }), brass: std({ color: "#d9a94e", metalness: 1, roughness: 0.28 }),
-    // opal glass: white in daylight, and lit from inside brightest where the light sits. The glow is a texture along the height.
-    opal: std({ color: "#f7f4ee", roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06, emissive: "#ffffff", emissiveIntensity: 0 }),
+    // flashed opal glass: a milky layer inside a clear one. Looked at straight on, the post behind it shows a little;
+    // towards the edge the glass is seen lengthwise, gets dense and mirrors the room.
+    opal: std({ color: "#f6f1e8", roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.025, emissive: "#ffffff", emissiveIntensity: 0, transparent: true, side: THREE.FrontSide }),
+    print: new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }),
   };
-  // object-space glow, so the bright spot is at the light and not at the middle of the glass
+  M.glass = { uClear: { value: 1 } };
   M.opal.onBeforeCompile = (sh) => {
+    sh.uniforms.uClear = M.glass.uClear;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvObj = position;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;").replace("#include <emissivemap_fragment>", `float dh = vObj.y - ${((LED_Y - 81) * U).toFixed(4)}; float face = clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.);
-      float hot = exp(-dh * dh * 5.5) * (.35 + .65 * pow(face, 1.6)); totalEmissiveRadiance *= mix(vec3(.62, .25, .07), vec3(1., .72, .4), hot) * (.42 + 1.5 * hot);`);
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj; uniform float uClear;")
+      .replace("#include <emissivemap_fragment>", `float dh = vObj.y - ${((LED_Y - 81) * U).toFixed(4)}; float face = clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.);
+      float hot = exp(-dh * dh * 6.5) * (.3 + .7 * pow(face, 1.8)); totalEmissiveRadiance *= mix(vec3(.66, .27, .075), vec3(1., .74, .43), hot) * (.4 + 1.6 * hot);
+      float ends = smoothstep(.36, .455, abs(vObj.y)); diffuseColor.rgb *= mix(vec3(1.), vec3(.74, .80, .80), .55 * pow(1. - face, 2.2) + .5 * ends); // clear glass at the rims reads grey-green
+      diffuseColor.a = mix(1., mix(1., .80, pow(face, 1.4)) , uClear); roughnessFactor = mix(roughnessFactor, .12, ends);`);
   };
   const sleeve = paint(1024, 512, (x) => { // a printed cell, no brand
     x.fillStyle = "#2f6f5e"; x.fillRect(0, 0, 1024, 512); x.fillStyle = "#f1efe6"; x.fillRect(0, 0, 90, 512); x.font = "700 92px Gabarito, Arial, sans-serif"; x.fillText("18650", 150, 150); x.font = "500 44px Gabarito, Arial, sans-serif"; x.fillText("3.6 V   3500 mAh   12.6 Wh", 150, 224); x.fillText("Lithium-ion. Recycle it.", 150, 286); x.font = "700 110px Arial, sans-serif"; x.fillStyle = "#2f6f5e"; x.fillText("+", 14, 180);
   }, { srgb: true });
   M.cell = std({ map: sleeve, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.25 });
-  M.paint = (c) => { M.a.color.set(c.a); M.b.color.set(c.b); M.silicone.color.set(c.b).lerp(new THREE.Color(c.a), 0.55); };
+  // the print on the body: the name at reading size, and under the dial the scale its notch points at
+  M.print.map = paint(2048, 512, (x) => { const w = 4096, h = 1024; x.clearRect(0, 0, w, h); x.scale(0.5, 0.5); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.font = "850 430px Gabarito, Arial, sans-serif"; x.fillText("Lomme", w / 2, 760); x.font = "560 104px Gabarito, Arial, sans-serif"; x.fillText("nine parts, one coin", w / 2, 930);
+    for (let i = 0; i <= 24; i++) { const u = w / 2 + (i - 12) * 92, big = i % 6 === 0; x.fillRect(u - (big ? 11 : 6), 44, big ? 22 : 12, big ? 96 : 56); } x.font = "700 92px Gabarito, Arial, sans-serif"; x.fillText("5", w / 2 - 12 * 92 - 78, 138); x.fillText("240", w / 2 + 12 * 92 + 118, 138); }, { srgb: true });
+  M.paint = (c) => { M.a.color.set(c.a); M.b.color.set(c.b); M.print.color.set(c.b); M.silicone.color.set(c.b).lerp(new THREE.Color(c.a), 0.55); };
   M.all = () => Object.values(M).filter((m) => m?.isMaterial);
+  M.env = (tex, k) => M.all().forEach((m) => { m.envMap = tex; m.envMapIntensity = k * (m.metalness > 0.5 ? 1.25 : 1); });
   return M;
 }
 
@@ -62,7 +74,7 @@ export function buildParts(M, lod = 1) {
   for (const p of PARTS) {
     const g = new THREE.Group(); g.name = p.id; out[p.id] = g;
     if (p.id === "handle") { const m = add(g, new THREE.TubeGeometry(wireCurve(), Math.round(220 * lod), (WIRE.d / 2) * U, 14), M.steel); m.position.y = -p.centre * U; for (const s of [-1, 1]) { const tip = add(g, new THREE.SphereGeometry((WIRE.d / 2) * U, 14, 10), M.steel); tip.position.set(s * 34 * U, (30 - p.centre) * U, 0); } }
-    if (p.id === "cap") add(g, turned(p), M.a);
+    if (p.id === "cap") { add(g, turned(p), M.a); add(g, turn([[37.4, 105.7, 0], [38.12, 105.7, 0.2], [38.12, 104.3, 0.3], [37.4, 104.3, 0]].map(([r, y, k]) => [r, y - p.centre, k]), seg), M.cut); }
     if (p.id === "globe") add(g, turned(p), M.opal).castShadow = true;
     if (p.id === "seals") for (const y of [p.centre, p.pair]) { const m = add(g, new THREE.TorusGeometry(p.ring.r * U, (p.ring.d / 2) * U, 14, seg), M.silicone); m.rotation.x = Math.PI / 2; m.position.y = (y - p.centre) * U; m.name = y === p.centre ? "lower" : "upper"; }
     if (p.id === "light") {
@@ -80,12 +92,12 @@ export function buildParts(M, lod = 1) {
       const s = ringShape(p.ring.outer, p.ring.teeth, 0.9), hole = new THREE.Path(); hole.absarc(0, 0, p.ring.inner * U, 0, Math.PI * 2, true); s.holes.push(hole);
       const bevel = 0.7 * U, geo = new THREE.ExtrudeGeometry(s, { depth: p.ring.h * U - bevel * 2, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 64 });
       geo.translate(0, 0, (-p.ring.h * U) / 2 + bevel); geo.rotateX(-Math.PI / 2); add(g, geo, M.b);
-      const mark = add(g, new THREE.BoxGeometry(1.6 * U, 6.4 * U, 0.6 * U), M.steel); mark.position.set(0, 0, 38 * U);
+      const mark = add(g, new THREE.BoxGeometry(2.2 * U, 9.2 * U, 1.2 * U), M.cut); mark.position.set(0, 0, 37.8 * U); mark.name = "notch";
     }
     if (p.id === "body") {
       add(g, turned(p), M.a);
-      const print = paint(2048, 256, (x) => { x.clearRect(0, 0, 2048, 256); x.fillStyle = "#fff"; x.textAlign = "center"; x.font = "800 118px Gabarito, Arial, sans-serif"; x.fillText("Lomme", 1024, 128); x.font = "500 44px Gabarito, Arial, sans-serif"; x.fillText("nine parts, one coin", 1024, 200); }, { srgb: true });
-      const label = add(g, new THREE.CylinderGeometry(38.06 * U, 38.06 * U, 15 * U, 64, 1, true, -1.58, 3.16), new THREE.MeshStandardMaterial({ map: print, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 })); label.position.y = (24 - p.centre) * U; label.castShadow = false; label.name = "print";
+      add(g, turn([[36.4, 44.95, 0], [37.2, 44.35, 0.2], [38.1, 43.2, 0.2], [37.4, 43, 0]].map(([r, y, k]) => [r, y - p.centre, k]), seg), M.cut);
+      const label = add(g, new THREE.CylinderGeometry(38.05 * U, 38.05 * U, 30 * U, 64, 1, true, -1.58, 3.16), M.print); label.position.y = (26.6 - p.centre) * U; label.castShadow = false; label.name = "print";
     }
     if (p.id === "battery") {
       const r = (p.cell.d / 2) * U, l = p.cell.l * U, tube = turn([[0, l / U / 2 - 0.8, 0], [6.6, l / U / 2 - 0.8, 0.2], [6.8, l / U / 2 - 0.2, 0.2], [9.2, l / U / 2 - 0.2, 1.1], [9.2, -l / U / 2, 1.1], [0, -l / U / 2, 0]], 48);
