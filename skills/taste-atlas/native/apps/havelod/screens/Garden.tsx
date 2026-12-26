@@ -38,6 +38,7 @@ export function Garden({ startPouring = false }: { startPouring?: boolean }) {
   // The whole garden on one screen where that costs at most a tenth of its size; otherwise it scrolls.
   const wide = Math.min(width, 520) / MAP.width;
   const k = t.big ? wide : wide * Math.max(0.88, Math.min(1, (height - head - foot + 8) / (MAP.height * wide)));
+  const floor = (height - head - foot) / k;
 
   const finish = useCallback((beds: string[]) => {
     const all = beds.length === dry.length;
@@ -105,7 +106,7 @@ export function Garden({ startPouring = false }: { startPouring?: boolean }) {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.grass, overflow: "hidden" }}>
+    <View style={{ flex: 1, backgroundColor: c.lawn, overflow: "hidden" }}>
       <ScrollView
         scrollEnabled={!pouring}
         refreshControl={<RefreshControl refreshing={false} onRefresh={() => { void reload().catch(() => {}); }} tintColor={t.colour.onBrand} progressViewOffset={safe.top} />}
@@ -113,7 +114,7 @@ export function Garden({ startPouring = false }: { startPouring?: boolean }) {
       >
         <View onLayout={(e) => setHead(e.nativeEvent.layout.height)} style={{ zIndex: 1, paddingTop: safe.top + 6, paddingHorizontal: t.space.gutter, paddingBottom: 10, flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
           <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLiveRegion="polite" accessibilityLabel={`${words.big}. ${words.small}`}>
-            <Txt as="display" tone="onBrand" numberOfLines={t.big ? 2 : 1} adjustsFontSizeToFit>{words.big}</Txt>
+            <Txt as="display" tone="onBrand" numberOfLines={t.big ? 2 : 1} adjustsFontSizeToFit style={!t.big && words.big.length > 13 ? { fontSize: 33 } : undefined}>{words.big}</Txt>
             <Txt as="strong" tone="onBrand">{words.small}</Txt>
           </View>
           {!pouring && (
@@ -122,7 +123,7 @@ export function Garden({ startPouring = false }: { startPouring?: boolean }) {
         </View>
         <View style={{ alignItems: "center" }}>
           <Loading on={loading} label="Fetching the garden">
-            <GardenMap garden={garden} k={k} pouring={pouring} rainbow={rainbow} onSoaked={soaked} onBed={(id) => (garden.beds.find((b) => b.id === id)?.crop ? nav.go({ name: "bed", bed: id }) : setPlanting(id))} onTurns={() => nav.go({ name: "turns" })} onTable={() => nav.go({ name: "table" })} />
+            <GardenMap garden={garden} k={k} pouring={pouring} rainbow={rainbow} floor={t.big ? undefined : floor} onSoaked={soaked} onBed={(id) => (garden.beds.find((b) => b.id === id)?.crop ? nav.go({ name: "bed", bed: id }) : setPlanting(id))} onTurns={() => nav.go({ name: "turns" })} onTable={() => nav.go({ name: "table" })} />
           </Loading>
         </View>
         {t.big && <View style={{ marginTop: 16 }}>{bar}<InWords garden={garden} onBed={(bed) => nav.go({ name: "bed", bed })} /></View>}

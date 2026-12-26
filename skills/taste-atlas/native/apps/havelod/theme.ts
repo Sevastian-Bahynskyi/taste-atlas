@@ -20,7 +20,8 @@ export const voksdug: Spec = {
     body: { fontWeight: "500", size: 18, line: 26, letterSpacing: -0.1, ramp: "body" },
     note: { fontWeight: "600", size: 16, line: 21, ramp: "subheadline" },
     button: { ...fat, size: 22, line: 30, ramp: "title3", max: 1.8 },
-    number: { ...fat, size: 40, line: 46, letterSpacing: -0.5, ramp: "largeTitle", max: 1.35 },
+    // Shrikhand draws a 4 like a 2 with a tail, so figures are set in the phone's own face.
+    number: { fontWeight: "800", size: 38, line: 46, letterSpacing: -1, ramp: "largeTitle", max: 1.35 },
   },
   radius: { control: 30, field: 14, card: 14, sheet: 34, photo: 14, chip: 22, avatar: 99 },
   space: { gutter: 16, row: 14, gap: 10, section: 32 },

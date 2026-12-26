@@ -1,32 +1,28 @@
-// Puts plates on the screen. Everything drawn in the app goes through here.
+// Puts the pictures on the screen. Everything that grows in the app goes through here.
 import { memo } from "react";
-import Svg, { G, Path } from "react-native-svg";
+import { Image, View } from "react-native";
 import { useLoading, useTheme } from "../../../kit";
 import type { Household } from "../model";
-import { inks, type Inks } from "./inks";
-import { type Plate, plant, type Produce, produce } from "./plants";
+import { inks } from "./inks";
+import { faces, things } from "./pictures";
+import type { Produce } from "./plants";
 
 export const useInks = () => inks(useTheme().isDark);
 
-export const Print = memo(function Print({ plates, c }: { plates: Plate[]; c: Inks }) {
-  return <>{plates.map((plate, i) => <Path key={i} d={plate.d} fill={c[plate.ink]} />)}</>;
-});
-
-/** One picked thing. */
-export function Picture({ kind, size, seed = 1 }: { kind: Produce; size: number; seed?: number }) {
-  const c = useInks();
+/** One picked thing, with its shadow. `seed` chooses which of them, so that two apples are not the same apple. */
+export const Picture = memo(function Picture({ kind, size, seed = 1 }: { kind: Produce; size: number; seed?: number }) {
   const grey = useLoading();
-  if (grey) return <Svg width={size} height={size} />;
-  return <Svg width={size} height={size} viewBox="-50 -50 100 100"><Print plates={produce(kind, 44, seed)} c={c} /></Svg>;
-}
+  const own = things[kind];
+  if (grey) return <View style={{ width: size, height: size }} />;
+  return <Image source={own[(seed - 1) % own.length]!} style={{ width: size, height: size }} accessible={false} />;
+});
 
 /** A household's plant, on a round of oilcloth. It stands where other apps put a face. */
 export function Flower({ of, size }: { of: Household; size: number }) {
   const c = useInks();
   return (
-    <Svg width={size} height={size} viewBox="-50 -50 100 100">
-      <Path d="M-50 0a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z" fill={of.flower === "dahlia" ? c.leafDark : c.leafLight} />
-      <G scale={0.92}><Print plates={of.flower === "dahlia" ? produce("dahlia", 46, of.seed) : plant(of.flower, of.flower === "cabbage" ? 44 : 40, of.seed)} c={c} /></G>
-    </Svg>
+    <View style={{ width: size, height: size, borderRadius: size / 2, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: of.flower === "dahlia" ? c.leafDark : c.leafLight }}>
+      <Image source={faces[of.id]!} style={{ width: size * 0.98, height: size * 0.98 }} accessible={false} />
+    </View>
   );
 }

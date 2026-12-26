@@ -37,7 +37,7 @@ export type Doing =
   | { type: "pick"; bed: string; count: number; to: "home" | "table" }
   | { type: "put"; kind: Produce; name: string; count: number; unit: [string, string]; until: string; note?: string }
   | { type: "take"; thing: string; count: number }
-  | { type: "evening"; day: number; by: string | null }
+  | { type: "evening"; day: number; taker: string | null }
   | { type: "plant"; bed: string; crop: Crop };
 export type Event = Doing & { id: string; by: string; at: string };
 
@@ -68,7 +68,7 @@ export function sentence(e: Event, beds: Bed[], table: Thing[]): string {
     }
     case "put": return `put ${amount(e.count, e.unit)} on the table`;
     case "take": { const t = table.find((x) => x.id === e.thing); return t ? `took ${amount(e.count, t.unit)} from the table` : "took something from the table"; }
-    case "evening": return e.by ? `will water ${day(e.day).when}` : `can’t water ${day(e.day).when}`;
+    case "evening": return e.taker ? `will water ${day(e.day).when}` : `can’t water ${day(e.day).when}`;
     case "plant": return `planted ${crops[e.crop].name.toLowerCase()}`;
   }
 }
@@ -93,7 +93,7 @@ export function play(first: Garden, events: Event[]): Garden {
       }
       case "put": lay(g.table, { id: e.id, kind: e.kind, name: e.name, count: e.count, unit: e.unit, from: e.by, until: e.until, note: e.note }); break;
       case "take": { const t = g.table.find((x) => x.id === e.thing); if (t) t.count = Math.max(0, t.count - e.count); break; }
-      case "evening": { const t = g.evenings.find((x) => x.day === e.day); if (t) t.by = e.by; break; }
+      case "evening": { const t = g.evenings.find((x) => x.day === e.day); if (t) t.by = e.taker; break; }
       case "plant": { const b = g.beds.find((x) => x.id === e.bed); if (b) Object.assign(b, { crop: e.crop, dry: true, ripe: 0, most: 12, soon: "Just planted" }); break; }
     }
   }

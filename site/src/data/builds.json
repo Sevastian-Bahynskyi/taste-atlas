@@ -243,7 +243,7 @@
     "slug": "havelod",
     "name": "Havelod",
     "for": "An app for a shared garden",
-    "idea": "The garden from above, printed like oilcloth. Pick up the can and pour over the dry beds.",
+    "idea": "The page is the same garden as the app that runs in it. Pour here, and the soil turns wet on the phones too.",
     "ground": "#74cc5c",
     "light": "#74dc58",
     "brief": "Build Havelod, the app a shared allotment garden uses to decide who waters, what is ripe and what is free to take, and its one-page site. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others. Use the taste-atlas skill.",
@@ -251,7 +251,7 @@
     "made": [
       [
         "The idea that won",
-        "The garden from above, printed like the oilcloth on the shed table. You pick up the can and pour over the pale beds."
+        "One garden seen from above, from low sun to lanterns. You water it on the page or on the phones, and it is the same water."
       ],
       [
         "Turned down",
@@ -259,7 +259,7 @@
       ],
       [
         "What was hard",
-        "Your hand covered the bed you were watering. The water now falls ahead of the thumb, so you see it land."
+        "Every bed exists dry, wet and picked, rendered from one camera. The page keeps the app's own rules, so the two never disagree."
       ]
     ]
   }

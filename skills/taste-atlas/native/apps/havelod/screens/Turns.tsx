@@ -21,7 +21,7 @@ export function Turns({ ask }: { ask?: number }) {
   const free = garden.evenings.filter((e) => !e.by && !e.rain).length;
 
   async function change(evening: Evening, by: string | null) {
-    const e = await act({ type: "evening", day: evening.day, by });
+    const e = await act({ type: "evening", day: evening.day, taker: by });
     setOpen(null);
     const d = day(evening.day);
     toast({ text: by ? `${evening.day === 0 ? "Tonight" : d.weekday} is yours` : `${evening.day === 0 ? "Tonight" : d.weekday} is open. Everyone can see it`, undo: () => undo(e.id) });
@@ -45,7 +45,8 @@ export function Turns({ ask }: { ask?: number }) {
       <View style={{ paddingHorizontal: 12, paddingTop: 14, gap: 6 }}>
         {garden.evenings.map((e) => <Line key={e.day} evening={e} mine={e.by === me} onPress={() => setOpen(e.day)} />)}
       </View>
-      <Sheet open={!!chosen} onClose={() => setOpen(null)} title={chosen ? `${day(chosen.day).weekday} ${day(chosen.day).date} ${day(chosen.day).month}` : ""}>
+      <Sheet open={!!chosen} onClose={() => setOpen(null)} title={chosen ? (chosen.day === 0 ? "Tonight" : day(chosen.day).weekday) : ""}>
+        {chosen && <Txt as="strong">{`${day(chosen.day).weekday} ${day(chosen.day).date} ${day(chosen.day).month}`}</Txt>}
         {chosen && (chosen.by === me ? (
           <>
             <Txt>If you can’t come, the evening opens up and the other households see it. Nobody has to answer you.</Txt>

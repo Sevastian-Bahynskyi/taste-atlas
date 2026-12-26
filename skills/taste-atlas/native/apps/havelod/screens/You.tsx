@@ -1,4 +1,4 @@
-// This phone: whose it is, whether it buzzes, and the switches that make the bad days easy to look at.
+// This phone: whose it is, whether it buzzes, and, with ?try=1 in the address, the switches that make the bad days easy to look at.
 import { useState } from "react";
 import { View } from "react-native";
 import { Button, feel, Row, Screen, Section, setHaptics, SwitchRow, Txt, useTheme } from "../../../kit";
@@ -37,10 +37,10 @@ export function You() {
         <Row title="This is somebody else’s phone" detail="Choose another household" onPress={() => nav.go({ name: "join" })} />
         <SwitchRow title="Buzz when soil gets wet" detail="And when something is saved" value={buzz} onChange={(on) => { buzzing = on; setHaptics(on); setBuzz(on); if (on) feel.done(); }} />
       </Section>
-      <Section title="For trying things out" note="This garden is an example that lives on this phone. Svaleager and its people are made up.">
+      {nav.trying && <Section title="For trying things out" note="This garden is an example that lives on this phone. Svaleager and its people are made up.">
         <SwitchRow title="No signal" detail="As behind the shed" value={signal === "none"} onChange={(on) => setSignal(on ? "none" : "good")} />
         <SwitchRow title="Sending fails" detail="Things stay on the phone and wait" value={signal === "failing"} onChange={(on) => setSignal(on ? "failing" : "good")} />
-      </Section>
+      </Section>}
       <View style={{ padding: t.space.gutter, gap: 10 }}>
         <Button look="quiet" label="See the first day" onPress={() => { startOver(true); nav.go({ name: "garden" }); }} />
         <Button look="quiet" label="Start this evening again" onPress={() => { startOver(false); nav.go({ name: "garden" }); }} />

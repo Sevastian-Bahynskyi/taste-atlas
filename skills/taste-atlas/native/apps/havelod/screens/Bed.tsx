@@ -1,13 +1,14 @@
 // One bed, close enough to pick from. Every ripe thing is a thing on the screen: press it and it is in your hand.
 import { useMemo, useState } from "react";
-import { useWindowDimensions, View } from "react-native";
+import { Image, useWindowDimensions, View } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue, useReducedMotion, withSpring, withTiming } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
 import { Button, feel, Press, Row, Screen, Section, Txt, useTheme, useToast } from "../../../kit";
-import { bed as drawBed, type Crop } from "../art/plants";
-import { Flower, Picture, Print, useInks } from "../art/Print";
+import { map, SHOWN } from "../art/pictures";
+import type { Crop } from "../art/plants";
+import { Flower, Picture, useInks } from "../art/Print";
 import { rng, round } from "../art/shapes";
-import { amount, crops, who } from "../model";
+import { amount, type Bed as Plot, crops, who } from "../model";
 import { useNav } from "../nav";
 import { useGarden } from "../store";
 import { Stepper, useSignalNote, Waves } from "./parts";
@@ -42,7 +43,7 @@ export function Bed({ id }: { id: string }) {
       title={crop.name}
       onBack={nav.back}
       offline={note}
-      hero={<View><Close crop={b.crop} dry={b.dry} ripe={b.ripe} picked={picked} onPick={toggle} /><View style={{ marginTop: -16 }}><Waves /></View></View>}
+      hero={<View><Close bed={b} crop={b.crop} dry={b.dry} ripe={b.ripe} picked={picked} onPick={toggle} /><View style={{ marginTop: -16 }}><Waves /></View></View>}
       footer={b.ripe > 0 ? (
         <View style={{ gap: 10 }}>
           <View style={{ flexDirection: t.big ? "column" : "row", alignItems: t.big ? "flex-start" : "center", justifyContent: "space-between", gap: 8 }}>
@@ -71,13 +72,14 @@ export function Bed({ id }: { id: string }) {
   );
 }
 
-/** The bed at arm's length: leaves behind, everything you can pick in front. */
-function Close({ crop, dry, ripe, picked, onPick }: { crop: Crop; dry: boolean; ripe: number; picked: number[]; onPick: (i: number) => void }) {
+/** The bed at arm's length: leaves behind, a little out of focus, and everything you can pick in front. */
+function Close({ bed: b, crop, dry, ripe, picked, onPick }: { bed: Plot; crop: Crop; dry: boolean; ripe: number; picked: number[]; onPick: (i: number) => void }) {
   const c = useInks();
+  const { isDark } = useTheme();
   const { width } = useWindowDimensions();
-  const zoom = 2.1;
-  const leaves = useMemo(() => drawBed(crop, width / zoom, TALL / zoom, 0), [crop, width]);
-  const soil = useMemo(() => round(width / 2, TALL / 2, (a) => width * 0.78 + 10 * Math.cos(9 * a), 60), [width]);
+  const zoom = Math.max(width / (b.w - 14), TALL / (b.h - 12)); // the same picture as on the map, with the wood outside the frame
+  const young = b.soon === "Just planted";
+  const ground = young ? (dry ? map.dryYoung : map.upYoung) : dry ? map.dryPicked : map.upPicked;
   // Rows with a little disorder, so nothing hides behind anything else and every target stays 56 or more.
   const spots = useMemo(() => {
     const cols = ripe > 8 ? 5 : ripe > 4 ? 4 : 3, rows = Math.ceil(ripe / cols), roll = rng(crop.length * 7);
@@ -86,11 +88,11 @@ function Close({ crop, dry, ripe, picked, onPick }: { crop: Crop; dry: boolean; 
       return { x: ((i % cols) + 0.5 + (cols - inRow) / 2) * (width / cols) + (roll() - 0.5) * 14, y: 26 + (row + 0.5) * ((TALL - 66) / rows) + (roll() - 0.5) * 14 };
     });
   }, [crop, ripe, width]);
-  const size = ripe > 8 ? 70 : 92;
+  const size = ripe > 8 ? 78 : 104;
   return (
     <View style={{ height: TALL, overflow: "hidden", backgroundColor: dry ? c.dust : c.wet }}>
-      <Svg width={width} height={TALL} style={{ position: "absolute" }}><Path d={soil} fill={dry ? c.dust : c.wet} /></Svg>
-      <Svg width={width} height={TALL} viewBox={`0 0 ${width / zoom} ${TALL / zoom}`} style={{ position: "absolute" }}><Print plates={leaves} c={c} /></Svg>
+      <Image source={ground} accessible={false} style={{ position: "absolute", width: SHOWN.w * zoom, height: SHOWN.h * zoom, left: width / 2 - (b.x + b.w / 2 - SHOWN.x) * zoom, top: TALL / 2 - (b.y + b.h / 2 - SHOWN.y) * zoom }} />
+      {isDark && <View style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, backgroundColor: "rgba(6,20,66,0.5)" }} />}
       {spots.map((s, i) => <Fruit key={i} kind={crop} seed={i + 1} size={size} x={s.x} y={s.y} taken={picked.includes(i)} onPress={() => onPick(i)} label={`${crops[crop].one} ${i + 1} of ${ripe}`} />)}
     </View>
   );

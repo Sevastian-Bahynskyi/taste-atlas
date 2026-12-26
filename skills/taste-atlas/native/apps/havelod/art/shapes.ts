@@ -1,5 +1,4 @@
-// Small geometry for the garden's plants, all seen from above. Everything returns SVG path data, so the same drawing serves
-// the app (react-native-svg) and the website (plain SVG). No React in this folder's .ts files.
+// Small geometry for what is still drawn and not photographed: waves, drops, stickers. Everything returns SVG path data.
 
 /** Same seed, same drawing, on every phone. */
 export function rng(seed: number) {
@@ -15,7 +14,6 @@ export function rng(seed: number) {
 const f = (n: number) => Math.round(n * 10) / 10;
 const p = (x: number, y: number) => `${f(x)} ${f(y)}`;
 export const TAU = Math.PI * 2;
-export const GOLDEN = 2.39996; // 137.5 degrees: how leaves and petals really follow each other
 
 export const circle = (x: number, y: number, r: number) => `M${p(x - r, y)}a${f(r)} ${f(r)} 0 1 0 ${f(r * 2)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-r * 2)} 0Z`;
 
@@ -27,13 +25,7 @@ export function leaf(x: number, y: number, angle: number, length: number, width:
   return `M${at(0, 0)}C${at(belly * 0.35, 0.55)} ${at(belly, 0.72)} ${at(1, t)}${blunt ? `Q${at(1.1, 0)} ${at(1, -t)}` : ""}C${at(belly, -0.72)} ${at(belly * 0.35, -0.55)} ${at(0, 0)}Z`;
 }
 
-/** The cheap leaf: two curves. For the hundreds of small ones. */
-export function blade(x: number, y: number, angle: number, length: number, width: number) {
-  const c = Math.cos(angle), s = Math.sin(angle), h = length * 0.5;
-  return `M${p(x, y)}Q${p(x + c * h - s * width, y + s * h + c * width)} ${p(x + c * length, y + s * length)}Q${p(x + c * h + s * width, y + s * h - c * width)} ${p(x, y)}Z`;
-}
-
-/** A closed outline whose distance from the centre is `radius(angle)`: cabbages, frills, lobed leaves, splashes. */
+/** A closed outline whose distance from the centre is `radius(angle)`: stickers, rings. */
 export function round(x: number, y: number, radius: (angle: number) => number, steps = 36) {
   const pts = Array.from({ length: steps }, (_, i) => {
     const a = (i / steps) * TAU, r = radius(a);
@@ -42,13 +34,6 @@ export function round(x: number, y: number, radius: (angle: number) => number, s
   // Quadratic curves through the midpoints: smooth with half the numbers of a cubic spline.
   const mid = (i: number) => { const a = pts[i % steps], b = pts[(i + 1) % steps]; return p((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); };
   return `M${mid(steps - 1)}${pts.map((q, i) => `Q${p(q[0], q[1])} ${mid(i)}`).join("")}Z`;
-}
-
-/** A bar with round ends, bent sideways by `bend`: pods, courgettes, poles. */
-export function pod(x: number, y: number, angle: number, length: number, width: number, bend = 0) {
-  const c = Math.cos(angle), s = Math.sin(angle), h = length / 2, w = width / 2;
-  const at = (along: number, side: number) => p(x + c * along - s * side, y + s * along + c * side);
-  return `M${at(-h, -w)}Q${at(0, -w + bend)} ${at(h, -w)}A${f(w)} ${f(w)} 0 0 1 ${at(h, w)}Q${at(0, w + bend)} ${at(-h, w)}A${f(w)} ${f(w)} 0 0 1 ${at(-h, -w)}Z`;
 }
 
 /** The wavy edge of the oilcloth: half circles along a straight line, filled below. */

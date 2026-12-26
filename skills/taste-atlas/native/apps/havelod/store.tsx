@@ -142,7 +142,10 @@ export function GardenProvider({ me: known, empty = false, phase: firstPhase = "
 
 /** The demo's evening starts at 19:20 and runs at normal speed. */
 const opened = Date.now();
+/** A page around the app may say what time it is in the garden (web.tsx). */
+export const hour: { at?: string } = {};
 function clock() {
+  if (hour.at) return hour.at;
   const minutes = 19 * 60 + 20 + Math.floor((Date.now() - opened) / 60000);
   return `${Math.floor(minutes / 60) % 24}:${String(minutes % 60).padStart(2, "0")}`;
 }

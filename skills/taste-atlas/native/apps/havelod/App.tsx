@@ -19,7 +19,7 @@ import { GardenProvider, type Phase, type Signal } from "./store";
 import { voksdug } from "./theme";
 
 /** Everything a script or a page may ask for in the address: ?me=aase&show=offline&appearance=dark&text=2 */
-export type Look = { me?: string; show?: string; appearance?: string; text?: string; room?: string };
+export type Look = { me?: string; show?: string; appearance?: string; text?: string; room?: string; /** Shows the switches for no signal and failed sending in the settings. */ try?: string };
 
 export function Havelod({ look = {}, children }: { look?: Look; children: ReactNode }) {
   const { me, show, appearance, text, room } = look;
@@ -58,13 +58,13 @@ export function screen(place: Place, pouring = false) {
   }
 }
 
-export function MemoryStack({ first, pouring }: { first: Place; pouring?: boolean }) {
+export function MemoryStack({ first, pouring, trying }: { first: Place; pouring?: boolean; trying?: boolean }) {
   const t = useTheme();
   const reduced = useReducedMotion();
   const [stack, setStack] = useState<Place[]>(first.name === "garden" || first.name === "join" ? [first] : [{ name: "garden" }, first]);
   const go = useCallback((to: Place) => setStack((s) => (to.name === "garden" ? [to] : [...s, to])), []);
   const back = useCallback(() => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)), []);
-  const nav = useMemo(() => ({ go, back }), [go, back]);
+  const nav = useMemo(() => ({ go, back, trying }), [go, back, trying]);
   return (
     <NavProvider value={nav}>
       <View style={{ flex: 1, overflow: "hidden", backgroundColor: t.colour.page }}>

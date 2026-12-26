@@ -1,11 +1,10 @@
 // The table by the gate, seen from above. What lies here is anybody's.
 import { useState } from "react";
 import { useWindowDimensions, View } from "react-native";
-import Svg, { G, Path } from "react-native-svg";
+import Svg, { Path } from "react-native-svg";
 import { Button, Press, Screen, Sheet, Txt, useTheme, useToast } from "../../../kit";
 import { Checks } from "../art/Cloth";
-import { produce } from "../art/plants";
-import { Flower, Picture, Print, useInks } from "../art/Print";
+import { Flower, Picture, useInks } from "../art/Print";
 import { circle, rng } from "../art/shapes";
 import { amount, onTable, type Thing, who } from "../model";
 import { useNav } from "../nav";
@@ -82,19 +81,19 @@ export function Table({ thing }: { thing?: string }) {
 /** Up to seven of a thing on a white plate; the label has the real number. */
 function Plate({ thing, size }: { thing: Thing; size: number }) {
   const c = useInks();
-  const shown = Math.min(thing.count, 7), roll = rng(thing.name.length);
-  if (shown === 1) return <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}><Svg style={{ position: "absolute" }} width={size} height={size}><Path d={circle(size / 2, size / 2, size / 2 - 2)} fill={c.white} /></Svg><Picture kind={thing.kind} size={size * 0.8} /></View>;
-  const r = shown > 4 ? 19 : shown > 2 ? 22 : 25;
+  const shown = Math.min(thing.count, 7), roll = rng(thing.name.length), one = size * (shown === 1 ? 0.8 : shown > 4 ? 0.4 : 0.5), far = shown === 1 ? 0 : size * (shown > 4 ? 0.27 : 0.2);
   return (
-    <Svg width={size} height={size} viewBox="-64 -64 128 128">
-      <Path d={circle(3, 5, 61)} fill={c.dark} opacity={0.18} />
-      <Path d={circle(0, 0, 61)} fill={c.white} />
-      <Path d={circle(0, 0, 49)} fill="none" stroke={c.pink} strokeWidth={2.5} />
+    <View style={{ width: size, height: size }}>
+      <Svg style={{ position: "absolute" }} width={size} height={size} viewBox="-64 -64 128 128">
+        <Path d={circle(4, 5, 59)} fill={c.dark} opacity={0.2} />
+        <Path d={circle(0, 0, 61)} fill={c.white} />
+        <Path d={circle(0, 0, 57)} fill="none" stroke={c.plumLight} strokeWidth={1.6} />
+        <Path d={circle(0, 0, 44)} fill={c.dark} opacity={0.045} />
+      </Svg>
       {Array.from({ length: shown }, (_, i) => {
-        const centre = shown > 4 && i === shown - 1, a = (i / (shown > 4 ? shown - 1 : shown)) * 6.28 + roll();
-        const far = centre ? 0 : shown > 4 ? 31 : 24;
-        return <G key={i} x={Math.cos(a - roll() * 0.2) * far} y={Math.sin(a) * far}><Print plates={produce(thing.kind, r, i + 1)} c={c} /></G>;
+        const centre = shown > 4 && i === shown - 1, a = (i / (shown > 4 ? shown - 1 : shown)) * 6.28 + roll() * 0.5, r = centre ? 0 : far;
+        return <View key={i} style={{ position: "absolute", left: size / 2 + Math.cos(a) * r - one / 2, top: size / 2 + Math.sin(a) * r - one / 2 }}><Picture kind={thing.kind} size={one} seed={i + 1} /></View>;
       })}
-    </Svg>
+    </View>
   );
 }

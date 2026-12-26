@@ -1,18 +1,19 @@
-// Haveforeningen Svaleager, a made-up garden with six households, on Thursday 13 August. The map is 390 wide and 540 high.
+// Haveforeningen Svaleager, a made-up garden with six households, on Thursday 13 August. The map is 390 wide and 548 high.
+// The picture of it is rendered from the same numbers (builds/havelod/making/scenes.py, BEDS): move a bed here and it has to be rendered again.
 import type { Bed, Entry, Evening, Garden } from "./model";
 
 export const MAP = { width: 390, height: 548 };
-export const SHED = { x: 246, y: 8, w: 128, h: 92 };
-export const TABLE = { x: 16, y: 462, w: 214, h: 80 };
+export const SHED = { x: 206, y: 108, w: 166, h: 100 };
+export const TABLE = { x: 18, y: 466, w: 210, h: 74 };
 
 const beds: Bed[] = [
-  { id: "glass", crop: "tomato", x: 16, y: 8, w: 214, h: 92, glass: true, dry: true, ripe: 14, most: 14, wateredBy: "bent", wateredAt: "yesterday" },
-  { id: "south", crop: "courgette", x: 16, y: 116, w: 172, h: 100, dry: true, ripe: 5, most: 6, wateredBy: "bent", wateredAt: "yesterday" },
-  { id: "long", crop: "carrot", x: 204, y: 116, w: 170, h: 100, dry: true, ripe: 0, most: 20, soon: "Ready in two weeks", wateredBy: "bent", wateredAt: "yesterday" },
-  { id: "round", crop: "beetroot", x: 16, y: 232, w: 140, h: 100, dry: true, ripe: 8, most: 12, wateredBy: "bent", wateredAt: "yesterday" },
-  { id: "north", crop: "cabbage", x: 172, y: 232, w: 202, h: 100, dry: false, ripe: 0, most: 6, soon: "Ready in October", wateredBy: "ruth", wateredAt: "this morning" },
-  { id: "poles", crop: "bean", x: 16, y: 348, w: 200, h: 98, dry: true, ripe: 6, most: 8, wateredBy: "bent", wateredAt: "yesterday" },
-  { id: "cut", crop: "dahlia", x: 232, y: 348, w: 142, h: 98, dry: false, ripe: 9, most: 12, wateredBy: "thilde", wateredAt: "at lunch" },
+  { id: "glass", crop: "tomato", x: 16, y: 30, w: 214, h: 70, glass: true, dry: true, ripe: 14, most: 14, wateredBy: "bent", wateredAt: "yesterday" },
+  { id: "south", crop: "courgette", x: 16, y: 118, w: 172, h: 96, dry: true, ripe: 5, most: 6, wateredBy: "bent", wateredAt: "yesterday" },
+  { id: "long", crop: "carrot", x: 248, y: 8, w: 126, h: 92, dry: true, ripe: 0, most: 20, soon: "Ready in two weeks", wateredBy: "bent", wateredAt: "yesterday" },
+  { id: "round", crop: "beetroot", x: 16, y: 232, w: 140, h: 98, dry: true, ripe: 8, most: 12, wateredBy: "bent", wateredAt: "yesterday" },
+  { id: "north", crop: "cabbage", x: 172, y: 232, w: 202, h: 98, dry: false, ripe: 0, most: 6, soon: "Ready in October", wateredBy: "ruth", wateredAt: "this morning" },
+  { id: "poles", crop: "bean", x: 16, y: 372, w: 200, h: 72, dry: true, ripe: 6, most: 8, wateredBy: "bent", wateredAt: "yesterday" },
+  { id: "cut", crop: "dahlia", x: 232, y: 350, w: 142, h: 94, dry: false, ripe: 9, most: 12, wateredBy: "thilde", wateredAt: "at lunch" },
 ];
 
 const evenings: Evening[] = [
