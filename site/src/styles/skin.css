@@ -32,7 +32,7 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
   position: fixed; right: 50%; translate: 50% 0; bottom: calc(14px + env(safe-area-inset-bottom)); height: 48px; z-index: 60; display: flex; align-items: center; gap: 12px;
   max-width: calc(100vw - 2 * var(--gutter)); padding: 6px 6px 6px 14px; border-radius: 999px;
   background: var(--b); color: var(--k); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .45);
-  font: 500 13px/1.2 var(--mono);
+  font: 500 0.8125rem/1.2 var(--mono);
 }
 .skin-pill[hidden] { display: none; }
 .skin-pill-sw { display: flex; gap: 3px; flex: none; }
@@ -44,19 +44,19 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 .skin-pill-t b { font-weight: 700; }
 .skin-pill-off {
   flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 14px; border: 0; border-radius: 999px;
-  background: var(--k); color: var(--b); font: 600 13px var(--mono); cursor: pointer; transition: transform .15s var(--e-out);
+  background: var(--k); color: var(--b); font: 600 0.8125rem var(--mono); cursor: pointer; transition: transform .15s var(--e-out);
 }
 .skin-pill-off span + span { display: none; }
 @media (max-width: 760px) {
-  html.skin-on .eph-wheel button { font-size: min(11.5vw, 52px); } /* most faces are wider than the home face */
+  html.skin-on .eph-wheel button { font-size: min(11.5vw, 3.25rem); } /* most faces are wider than the home face */
   /* the pill is as wide as the phone: the name stays in the site's narrow face */
-  html.skin-on body .chrome-nav .chrome-logo { font: 800 24px/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
+  html.skin-on body .chrome-nav .chrome-logo { font: 800 1.5rem/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
   /* a thumb's width in the corner, so it covers no button */
   .skin-pill { right: 10px; translate: none; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 2px; }
   .skin-pill-t, .skin-pill-sw, .skin-pill-off kbd { display: none; } .skin-pill-off { min-height: 44px; min-width: 44px; padding: 0 8px; justify-content: center; } .skin-pill-off span:first-child { display: none; } .skin-pill-off span + span { display: inline; }
 }
 .skin-pill-off:active { transform: scale(.97); }
-.skin-pill-off kbd { font: 500 12px var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
+.skin-pill-off kbd { font: 500 0.75rem var(--mono); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--b) 18%, transparent); }
 .skin-pill-off:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
 
 /* ---------- the toast: one mono line, top centre */
@@ -76,8 +76,8 @@ html.skin-on :is(.hero-row b, .elements-count-n) {
 
 /* ---------- the name in the nav pill: in the skin's own face, or, for a skin with "logo": "base" (a swash or drip face
    that will not read this small), in the site's. */
-html.skin-on .chrome-logo { font-weight: var(--display-wght, 700); font-size: 22px; line-height: 1; text-transform: none; }
-html.skin-logo-base body .chrome-nav .chrome-logo { font: 800 26px/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
+html.skin-on .chrome-logo { font-weight: var(--display-wght, 700); font-size: 1.375rem; line-height: 1; text-transform: none; }
+html.skin-logo-base body .chrome-nav .chrome-logo { font: 800 1.625rem/.88 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 62, "wght" 820 !important; text-transform: uppercase; }
 
 /* ---------- Blotch: the drips hang below the letters; the display lines' reveal mask gives them room to end */
 html.skin-is-blotch #app :is([class*='-h-line'], .open-l) { padding-bottom: .34em; margin-bottom: -.31em; }

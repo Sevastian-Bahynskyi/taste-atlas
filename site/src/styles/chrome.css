@@ -4,17 +4,16 @@
 /* ---------- nav pill (Minimal top morph) */
 .chrome-nav { position: fixed; top: 16px; left: var(--gutter); z-index: calc(var(--chrome-z) + 2); pointer-events: none; }
 .chrome-pill {
-  pointer-events: auto; display: flex; align-items: center; gap: 2px; height: 48px; padding: 4px;
+  pointer-events: auto; display: flex; align-items: center; gap: 2px; height: 3rem; padding: 4px;
   border-radius: 999px; border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--k) 86%, transparent); /* dense enough to stay black over the light sections */
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  background: var(--k); /* solid: over a light section a see-through pill turns grey */
 }
-.chrome-home { display: block; width: 0; height: 38px; overflow: hidden; border-radius: 999px; outline-offset: 2px; text-decoration: none; transition: width var(--d-ui) var(--e-out); }
+.chrome-home { display: block; width: 0; height: 2.375rem; overflow: hidden; border-radius: 999px; outline-offset: 2px; text-decoration: none; transition: width var(--d-ui) var(--e-out); }
 .chrome-nav.is-docked .chrome-home { width: var(--w, auto); }
-.chrome-logo { display: inline-block; padding: 8px 12px 0 14px; white-space: nowrap; font: 800 26px/.88 var(--display); font-variation-settings: "wdth" 62, "wght" 820; text-transform: uppercase; color: var(--b); transform: translateY(110%); transition: transform var(--d-ui) var(--e-out); }
+.chrome-logo { display: inline-block; padding: 8px 12px 0 14px; white-space: nowrap; font: 800 1.625rem/.88 var(--display); font-variation-settings: "wdth" 62, "wght" 820; text-transform: uppercase; color: var(--b); transform: translateY(110%); transition: transform var(--d-ui) var(--e-out); }
 .chrome-nav.is-docked .chrome-logo { transform: none; }
 .chrome-btn {
-  display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border: 0; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 10px; height: 2.375rem; padding: 0 16px; border: 0; border-radius: 999px;
   background: transparent; color: var(--b); font: 500 var(--fs-label)/1 var(--mono); letter-spacing: 0; cursor: pointer;
   transition: background-color .2s var(--chrome-ease), color .2s var(--chrome-ease), transform .15s var(--chrome-ease);
 }
@@ -22,17 +21,17 @@
 .chrome-btn:active { transform: scale(.97); }
 .chrome-btn kbd, .chrome-search kbd, .chrome-menu kbd {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px;
-  border: 1px solid var(--line); color: var(--b2); font: 500 12px/1 var(--mono); text-transform: none;
+  border: 1px solid var(--line); color: var(--b2); font: 500 0.75rem/1 var(--mono); text-transform: none;
 }
 .chrome-find svg { display: none; width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.chrome-open { width: 108px; justify-content: space-between; }
+.chrome-open { width: 6.75rem; justify-content: space-between; }
 /* where you are: section number + name, folded away in the hero; the page's progress runs along the pill's foot */
 .chrome-pill { position: relative; }
 .chrome-where {
   width: 0; padding: 0; gap: 8px; overflow: hidden; opacity: 0; justify-content: flex-start; white-space: nowrap; color: var(--b2);
   transition: width .5s var(--chrome-ease), padding .5s var(--chrome-ease), opacity .3s var(--chrome-ease), background-color .2s var(--chrome-ease), color .2s var(--chrome-ease);
 }
-.chrome-nav.has-where .chrome-where { width: 188px; padding: 0 16px 0 14px; opacity: 1; box-shadow: inset 1px 0 0 var(--line); border-radius: 0 999px 999px 0; }
+.chrome-nav.has-where .chrome-where { width: var(--name, 11.75rem); padding: 0 16px 0 14px; opacity: 1; box-shadow: inset 1px 0 0 var(--line); border-radius: 0 999px 999px 0; }
 .chrome-where:hover { color: var(--b); }
 .chrome-where-n { font: 700 var(--fs-label)/1 var(--mono); color: var(--b); font-variant-numeric: tabular-nums; }
 .chrome-where-t { overflow: hidden; text-overflow: clip; }
@@ -72,12 +71,12 @@
 .chrome-row:hover, .chrome-row:focus-visible { color: var(--pop); outline: none; }
 .chrome-row:hover .chrome-row-m, .chrome-row:focus-visible .chrome-row-m { color: var(--pop); }
 .chrome-col-sec .chrome-row { padding: 2px 0 4px; border-bottom-color: transparent; }
-.chrome-col-sec .chrome-row-t { font: 400 clamp(24px, min(3.2vw, (var(--menu-h) - 230px) / var(--rows) - 6px), 48px)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
+.chrome-col-sec .chrome-row-t { font: 400 clamp(1.5rem, min(3.2vw, (var(--menu-h) - 14.375rem) / var(--rows) - 6px), 3rem)/1 var(--display); font-variation-settings: "wdth" 70, "wght" 700; text-transform: uppercase; letter-spacing: -0.01em; }
 .chrome-col-sec .chrome-row:hover .chrome-row-t { font-variation-settings: "wdth" 120, "wght" 800; }
 .chrome-col-sec .chrome-row-t { transition: font-variation-settings .35s var(--chrome-ease); }
 .chrome-col-el ol { columns: 2; column-gap: 32px; }
 .chrome-col-el li { break-inside: avoid; }
-.chrome-col-el .chrome-row-t, .chrome-col-st .chrome-row-t { font: 500 13px/1.6 var(--mono); }
+.chrome-col-el .chrome-row-t, .chrome-col-st .chrome-row-t { font: 500 0.8125rem/1.6 var(--mono); }
 .chrome-menu-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .chrome-shade { position: fixed; inset: 0; z-index: calc(var(--chrome-z) - 1); display: none; border: 0; padding: 0; background: transparent; cursor: pointer; }
 
@@ -110,37 +109,37 @@
 /* ---------- quick search (no open/close animation: it is a keyboard tool) */
 .chrome-search { position: fixed; inset: 0; z-index: 900; display: grid; justify-items: center; align-items: start; padding-top: 14vh; background: color-mix(in srgb, var(--k) 72%, transparent); }
 .chrome-search[hidden] { display: none; }
-.chrome-search-panel { width: min(720px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 20px; background: var(--k2); overflow: hidden; box-shadow: 0 30px 80px -20px #000c; }
+.chrome-search-panel { width: min(720px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r2); background: var(--k2); overflow: hidden; box-shadow: 0 30px 80px -20px #000c; }
 .chrome-search-field { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
 .chrome-search-field input {
   flex: 1; min-width: 0; height: 72px; border: 0; outline: 0; background: transparent; color: var(--b); caret-color: var(--pop);
-  font: 400 30px/1 var(--display); font-variation-settings: "wdth" 80, "wght" 600;
+  font: 400 1.875rem/1 var(--display); font-variation-settings: "wdth" 80, "wght" 600;
 }
 .chrome-search-field input::placeholder { color: var(--dim); opacity: .7; }
 .chrome-results { list-style: none; margin: 0; padding: 8px; max-height: 52vh; overflow: auto; }
-.chrome-result { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 12px 12px; border-radius: 12px; cursor: pointer; }
+.chrome-result { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 12px 12px; border-radius: var(--r1); cursor: pointer; }
 .chrome-result.is-active { background: var(--k3); }
 .chrome-result.is-active .chrome-result-n { color: var(--pop); }
 .chrome-result-k { font: 500 var(--fs-label)/1 var(--mono); color: var(--b2); }
-.chrome-result-n { font: 500 15px/1.3 var(--mono); color: var(--b); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chrome-result-n { font: 500 0.9375rem/1.3 var(--mono); color: var(--b); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chrome-result-n mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--pop); text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.chrome-star { margin-left: 8px; color: var(--b2); font-size: 12px; }
+.chrome-star { margin-left: 8px; color: var(--b2); font-size: 0.75rem; }
 .chrome-result-s { font: 400 var(--fs-label)/1.3 var(--mono); color: var(--b2); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
-.chrome-empty { padding: 20px 12px; color: var(--dim); font: 400 14px var(--mono); }
+.chrome-empty { padding: 20px 12px; color: var(--dim); font: 400 0.875rem var(--mono); }
 .chrome-search-foot { display: flex; gap: 24px; margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); }
 .chrome-search-foot span:last-child { margin-left: auto; }
 .chrome-search-foot kbd { margin-right: 4px; }
 
 @media (max-width: 1023px) {
   .chrome-menu-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .chrome-col-sec .chrome-row-t { font-size: 30px; }
+  .chrome-col-sec .chrome-row-t { font-size: 1.875rem; }
   .chrome-col-el { grid-column: 1 / -1; grid-row: 2; }
   .chrome-find span { display: none; }
 }
 /* a phone: the pill carries the docked wordmark, search, Index and the section number only (the name would push
    it past the screen edge), with tighter buttons, so it ends well inside the right gutter */
 @media (max-width: 480px) {
-  .chrome-btn { padding: 0 12px; height: 44px; } .chrome-home { height: 44px; } .chrome-pill { padding: 1px 4px; } .chrome-logo { padding-top: 11px; }
+  .chrome-btn { padding: 0 12px; height: 2.75rem; } .chrome-home { height: 2.75rem; } .chrome-pill { padding: 1px 4px; } .chrome-logo { padding-top: 11px; }
   .chrome-open { width: auto; }
   .chrome-nav.has-where .chrome-where { width: 46px; padding: 0 12px; justify-content: center; }
   .chrome-where-t { display: none; }
@@ -148,7 +147,7 @@
 /* a phone: one column, so the elements and style families keep their counts inside the gutters */
 @media (max-width: 600px) {
   .chrome-search { padding-top: 76px; }
-  .chrome-search-field input { height: 60px; font-size: 22px; }
+  .chrome-search-field input { height: 60px; font-size: 1.375rem; }
   .chrome-result { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 12px; }
   .chrome-result-n { grid-column: 1; grid-row: 1; }
   .chrome-result-s { grid-column: 1; grid-row: 2; max-width: none; }
@@ -164,7 +163,7 @@
 .chrome-search-x { display: none; }
 @media (pointer: coarse) {
   .chrome-find svg { display: block; } .chrome-find kbd, .chrome-search kbd { display: none; }
-  .chrome-search-x { display: block; flex: none; min-height: 44px; margin-right: -8px; padding: 0 12px; border: 0; background: none; color: var(--b); font: 500 16px/1 var(--mono); }
+  .chrome-search-x { display: block; flex: none; min-height: 2.75rem; margin-right: -8px; padding: 0 12px; border: 0; background: none; color: var(--b); font: 500 1rem/1 var(--mono); }
 }
 /* the page moves focus to the section it scrolled to; a frame round a whole section would say nothing */
 [data-section]:focus { outline: none; }

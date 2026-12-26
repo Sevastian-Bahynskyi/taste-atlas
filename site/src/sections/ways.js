@@ -28,7 +28,7 @@ export default {
           <div class="show-now"><p class="show-line"></p><div class="show-does"><button type="button" class="show-ask">Copy prompt</button><button type="button" class="show-more">All ${more} ways</button></div></div>
           <div class="show-tabs" role="group" aria-label="Gallery">${WAYS.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="false">${w.name}</button>`).join("")}</div>
         </div>
-        <div class="show-held" hidden><p><b></b> <span></span></p><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></div>
+        <div class="show-held" hidden><p><b></b> <span></span></p><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" class="x" data-close>Close</button></div></div>
         <p class="sr" aria-live="polite"></p>
       </div>`;
     const $ = (q) => el.querySelector(q);

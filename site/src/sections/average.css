@@ -27,11 +27,11 @@
 }
 .average-bar-ask { flex: none; padding: 0 6px 0 16px; font: 400 14px/1 var(--mono); color: var(--b2); white-space: nowrap; }
 .average-briefs { position: relative; display: flex; gap: 2px; min-width: 0; margin-right: 10px; }
-.average-briefs button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--b); font: 500 14px/1 var(--mono); cursor: pointer; white-space: nowrap; transition: background-color var(--d-hover), color var(--d-hover), transform var(--d-press); }
+.average-briefs button { min-height: var(--chip); padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--b); font: 500 14px/1 var(--mono); cursor: pointer; white-space: nowrap; transition: background-color var(--d-hover), color var(--d-hover), transform var(--d-press); }
 .average-briefs button:hover { background: var(--k3); }
 .average-briefs button:active { transform: scale(.96); }
 .average-briefs button[aria-pressed="true"] { background: var(--b); color: var(--k); }
-.average-bar .btn { min-height: 44px; padding: 0 18px; white-space: nowrap; }
+.average-bar .btn { min-height: var(--chip); padding: 0 18px; white-space: nowrap; }
 
 /* ---------- the exhibit: one generic page, and a blob with a galaxy in it.
    The blob and the galaxy are a stage tile; its pixels are copied each frame onto .average-gl, a viewport-sized canvas

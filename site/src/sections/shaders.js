@@ -143,7 +143,7 @@ export default {
         <div class="lenses-hub"><div class="lenses-focus" aria-hidden="true"><p class="lenses-f-n"></p><p class="lenses-f-name"></p><p class="lenses-f-line"></p></div>
           <p class="hint"><span><b>Drag</b> to turn</span><span class="hint-fine"><b>Click</b> to fill the screen</span><span class="hint-touch"><b>Tap</b> to fill the screen</span></p></div>
         <div class="lenses-look" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shader, full screen">
-          <button class="lenses-x" type="button">Close</button>
+          <button class="x lenses-x" type="button">Close</button>
           <div class="lenses-l-foot"><div class="lenses-l-meta"><p class="lenses-l-on"></p><h3 class="lenses-l-name"></h3><p class="lenses-l-line"></p></div>
           <div class="lenses-l-bar">
             <div class="lenses-chips" role="group" aria-label="What it runs on"></div>

@@ -129,5 +129,7 @@ const demos = nativeIndex.entries.filter((d) => ["loved", "good"].includes(d.sta
   .map(({ id, name, element, feel, file, status }) => ({ id, name, element, feel, file, star: status === "loved" }));
 for (const d of demos) poster(`previews/${d.id}.webp`);
 const appRefs = allRefs.filter((r) => r.kind === "app" && (!r.status || ["loved", "good"].includes(r.status)));
+// counted in the page the sentence links to
+const notedApps = new Set(read("mobile/apps.md").match(/apps\.apple\.com\/[^\s)]*?id\d+/g).map((u) => u.match(/id\d+/)[0])).size;
 const apps = appRefs.filter((r) => r.owner_mark).map((r) => ({ name: r.title, url: r.url }));
-writeFileSync(join(root, "src/data/mobile.json"), JSON.stringify({ flows, demos, apps, total: { apps: appRefs.length, styles: allStyles.filter((s) => s.rn_build).length } }, null, 1) + "\n");
+writeFileSync(join(root, "src/data/mobile.json"), JSON.stringify({ flows, demos, apps, total: { apps: notedApps } }, null, 1) + "\n");

@@ -27,7 +27,8 @@ import { add, sub, scl, dot, cross, norm, len, mix, mix3, clamp, smooth, turn } 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const clip = (s, n = 130) => { s = String(s ?? "").trim(); return s.length > n ? s.slice(0, s.lastIndexOf(" ", n)) + "…" : s; };
 const FEATURED = "hero";                 // the element Pairs opens with
-const CHAR = 8.41;                       // width of one character of a label (Geist Mono 14 px)
+const REM = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; // text grows with the browser's own size
+const CHAR = 8.41 * REM;                     // width of one character of a label (Geist Mono 14 px)
 
 /* Chapters: the rail's names, where each one's words show, and where its button scrolls to (screens). */
 const CH = [

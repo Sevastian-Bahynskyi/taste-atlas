@@ -1,6 +1,6 @@
 // What the page shows, in order: [id, name in the menu, in the short version?]. Touch devices get the short version: a
 // section that is off there is never mounted, so it costs no memory and is missing from the menu and the search too.
-const ALL = [
+export const ALL = [
   ["average", "The average", true], ["builds", "Whole sites", true], ["elements", "Elements", true], ["works", "One job", false],
   ["styles", "Styles", true], ["shaders", "Shaders", true], ["thinks", "How it thinks", true],
   ["refs", "Places to look", false], ["ways", "Show work", true], ["universe", "The universe", false],

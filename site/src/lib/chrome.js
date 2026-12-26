@@ -188,7 +188,7 @@ function buildNav(atlas) {
     <div class="chrome-menu-in" data-lenis-prevent>
       <nav class="chrome-col chrome-col-sec" aria-label="Sections">
         <h2 class="label">Page</h2>
-        <ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}${row("./mobile/", "Mobile Atlas", "↗")}</ol>
+        <ol>${SECTIONS.map(([id, label], i) => row("#" + id, label, String(i + 1).padStart(2, "0"))).join("")}${row("./mobile/", "Mobile Atlas", "")}</ol>
       </nav>
       <nav class="chrome-col chrome-col-el" aria-label="Elements">
         <h2 class="label">${atlas.elements.length} elements</h2>
@@ -204,7 +204,8 @@ function buildNav(atlas) {
   shade.type = "button"; shade.setAttribute("aria-label", "Close index"); shade.tabIndex = -1;
   // first in the document, so the first Tab is the way around
   const page = document.getElementById("app");
-  page.before(nav, menu, platform, shade);
+  const skip = h("a", "chrome-skip", "Skip to the page"); skip.href = "#app";
+  page.before(skip, nav, menu, platform, shade);
 
   const openBtn = nav.querySelector(".chrome-open");
   const openLabel = nav.querySelector(".chrome-open-label");
@@ -340,6 +341,7 @@ function initWhere(nav, openIndex) {
     n.textContent = String(i + 1).padStart(2, "0");
     t.textContent = SECTIONS[i][1];
     t.dataset.text = SECTIONS[i][1];
+    nav.style.setProperty("--name", 38 + n.offsetWidth + t.scrollWidth + "px"); // the pill ends where the name ends
     scramble(t, { duration: 0.35 });
   });
 }

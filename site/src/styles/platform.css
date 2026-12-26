@@ -4,8 +4,8 @@
   background: color-mix(in srgb, var(--k) 85%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .platform-switch a {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
-  color: var(--b2); font: 500 13px/1 var(--mono); text-decoration: none; border-radius: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 2.5rem; padding: 0 16px;
+  color: var(--b2); font: 500 0.8125rem/1 var(--mono); text-decoration: none; border-radius: inherit;
 }
 .platform-switch svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; }
 .platform-switch a:hover { color: var(--b); background: var(--k3); }
@@ -14,7 +14,7 @@
 .platform-switch { transition: transform var(--d-ui) var(--e-out), opacity var(--d-hover), visibility 0s; }
 .platform-switch.is-away:not(.is-open) { transform: translateY(-72px); opacity: 0; visibility: hidden; transition: transform var(--d-ui) var(--e-leave), opacity var(--d-hover), visibility 0s var(--d-ui); }
 @media (max-width: 520px) {
-  .platform-switch a { padding-inline: 12px; font-size: 12px; gap: 6px; min-height: 44px; }
+  .platform-switch a { padding-inline: 12px; font-size: 0.75rem; gap: 6px; min-height: 2.75rem; }
   .platform-switch { padding: 1px; }
   .platform-switch.is-open { display: none; } /* the open index needs that corner for Close, and lists the Mobile Atlas itself */
 }

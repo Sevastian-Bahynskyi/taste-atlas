@@ -1,10 +1,15 @@
 # Taste Atlas
 
-A standalone, free skill for **Claude Code**, **Codex**, **Cursor** and other coding agents, for web and mobile UI. Build a whole site, from a quiet product page to an award-level showpiece, or an Expo app. Create a screen, improve an existing design, audit a flow, explore references or fix one component. It keeps the product's brand, asks before changing direction and checks for decorative status dots and side stripes.
+Your agent ships the average: the same centred headline, three cards and a purple gradient for every brief. Taste Atlas is a free folder of design knowledge that **Claude Code**, **Codex**, **Cursor** and other AI coding tools read before they build. With it you get:
 
-Try “Show me three mobile gallery ideas for a ceramicist” or “Проверь, почему форма выглядит шаблонно. Пока без правок.” The [library index](skills/taste-atlas/library/INDEX.md) lists current demo counts.
+- **Whole websites** with one idea that belongs to the client, from a quiet product page to a showpiece, and a method for finding that idea.
+- **App screens and flows** in React Native, start to finish, with the states where things go wrong.
+- **Parts and styles**: the elements of a page with many ways to build each one, named styles, and shaders to start from.
+- **A second look** at what you already have: it says what reads as generic and fixes it without touching your brand.
 
-**See it:** [sevastian-bahynskyi.github.io/taste-atlas](https://sevastian-bahynskyi.github.io/taste-atlas/), the atlas as a website (source in [`site/`](site/), deployed by `.github/workflows/pages.yml`).
+Ask for “three gallery ideas for a ceramicist, on a phone” or “why does this form look like a template? Don't change anything yet.” It shows you options and lets you pick before it changes direction. Any language works.
+
+**See it:** [sevastian-bahynskyi.github.io/taste-atlas](https://sevastian-bahynskyi.github.io/taste-atlas/), with finished sites to walk into. The [Mobile tab](https://sevastian-bahynskyi.github.io/taste-atlas/mobile/) has app flows you can play in the browser. The source is in [`site/`](site/).
 
 ## Where to go
 

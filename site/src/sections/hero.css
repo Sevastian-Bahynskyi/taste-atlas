@@ -1,6 +1,6 @@
 /* Hero: TASTE over ATLAS, ten letter posters edge to edge. It opens as the average (ten grey cards, the same frame
    index.html paints first) and a wave sets every letter in its own named style. Under it: the claim, and what to do. */
-#hero { --foot: 256px; position: relative; }
+#hero { --foot: 16rem; position: relative; }
 .hero-hold { height: calc(100svh + 115vh); }
 .hero-first { position: sticky; top: 0; overflow: hidden; box-sizing: border-box; padding-top: var(--chrome-top); display: flex; flex-direction: column; height: 100svh; min-height: 600px; }
 /* the finished site, in ten pieces of one picture: each rises over its letter */
@@ -9,7 +9,7 @@
 .hero-site i::before { content: ""; position: absolute; left: calc(var(--c) * -20cqw); top: calc(var(--r) * -50cqh); width: 100cqw; height: 100cqh; background: #0b0b0c 50% 0 / cover no-repeat; transform: translateY(var(--lift, 0)); }
 .has-site .hero-site i::before { background-image: url("/hero/site-wide.webp"); }
 /* named the way every letter is: a black label in the corner */
-.hero-out { position: absolute; z-index: 4; left: 0; bottom: 0; margin: 0; padding: 14px var(--gutter) 16px; opacity: 0; pointer-events: none; background: #0b0b0c; font: 640 clamp(20px, 2vw, 34px)/1.05 var(--display); font-variation-settings: "wdth" 84, "wght" 680; color: #f1eee6; }
+.hero-out { position: absolute; z-index: 4; left: 0; bottom: 0; margin: 0; padding: 14px var(--gutter) 16px; opacity: 0; pointer-events: none; background: #0b0b0c; font: 640 clamp(1.25rem, 2vw, 2.125rem)/1.05 var(--display); font-variation-settings: "wdth" 84, "wght" 680; color: #f1eee6; }
 
 /* ---------- the wall. A letter under the hand comes forward whole; nothing is ever stretched. */
 .hero-wall {
@@ -36,7 +36,7 @@
 
 /* the average: cards with air between them */
 .hero-wall.is-average { gap: 12px; margin-inline: var(--gutter); }
-.hero-wall.is-average .hero-t { border-radius: 18px; cursor: default; }
+.hero-wall.is-average .hero-t { border-radius: var(--r2); cursor: default; }
 .is-opening .hero-n { visibility: hidden; }
 .hero-wall.is-instant, .hero-wall.is-instant .hero-t { transition: none; }
 
@@ -63,14 +63,14 @@
 }
 
 /* ---------- under the wall: the claim left, the way in right */
-.hero-foot { flex: none; box-sizing: border-box; height: var(--foot); padding-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: var(--s8); grid-template-rows: auto 1fr; }
-.hero-claim { margin: 0; font: 640 clamp(34px, 3.9vw, 76px)/1 var(--display); font-variation-settings: "wdth" 84, "wght" 680; letter-spacing: -.015em; color: var(--b); }
+.hero-foot { flex: none; box-sizing: border-box; height: var(--foot); padding-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr) 27.5rem; column-gap: var(--s8); grid-template-rows: auto 1fr; }
+.hero-claim { margin: 0; font: 640 clamp(2.125rem, 3.9vw, 4.75rem)/1 var(--display); font-variation-settings: "wdth" 84, "wght" 680; letter-spacing: -.015em; color: var(--b); }
 .hero-claim span { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
 .hero-claim br { display: none; }
 .hero-claim i { display: block; font-style: normal; }
 /* a skin may bring a face twice as wide */
-html.skin-on .hero-claim { font-size: clamp(26px, 2.9vw, 56px); font-weight: 700; }
-.hero-claim.is-average { font: 600 clamp(30px, 3.7vw, 68px)/.98 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: -.02em; color: var(--dim); }
+html.skin-on .hero-claim { font-size: clamp(1.625rem, 2.9vw, 3.5rem); font-weight: 700; }
+.hero-claim.is-average { font: 600 clamp(1.875rem, 3.7vw, 4.25rem)/.98 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: -.02em; color: var(--dim); }
 .hero-claim.is-average .hero-claim-b { visibility: hidden; }
 /* how to start: three short lines */
 .hero-steps { list-style: none; counter-reset: s; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font: 400 var(--fs-body)/1.5 var(--mono); color: var(--b2); }
@@ -78,41 +78,48 @@ html.skin-on .hero-claim { font-size: clamp(26px, 2.9vw, 56px); font-weight: 700
 .hero-ask a { color: var(--b); text-decoration-color: var(--dim); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .hero-ask a:hover { text-decoration-color: var(--pop); }
 .hero-sub { margin: 0 0 20px; font: 400 var(--fs-body)/var(--lh-body) var(--mono); color: var(--b2); text-wrap: pretty; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.hero-ctas { display: flex; gap: var(--s3); }
+.hero-ctas .btn { white-space: nowrap; }
 .hero-install { min-width: 132px; justify-content: center; font-weight: 600; }
 .hero-side { grid-row: span 2; }
 .hero-side { margin-top: 4px; }
 .hero-side, .hero-steps { transition: opacity var(--d-move) var(--e-out), transform var(--d-move) var(--e-out); }
 #hero.is-opening :is(.hero-side, .hero-steps) { opacity: 0; transform: translateY(14px); }
 
-@media (max-width: 1250px) { .hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: var(--s6); } .hero-claim { font-size: 3.7vw; } }
+@media (max-width: 1250px) { .hero-foot { grid-template-columns: minmax(0, 1fr) 25rem; column-gap: var(--s6); } .hero-claim { font-size: 3.7vw; } }
 @media (max-width: 1100px) { .hero-n { font-size: var(--fs-note); padding: 5px 7px 6px; } }
 @media (max-width: 900px) {
-  #hero { --foot: 400px; }
-  .hero-claim { font-size: clamp(30px, 5vw, 46px); }
+  #hero { --foot: 25rem; }
+  .hero-claim { font-size: clamp(1.875rem, 5vw, 2.875rem); }
   .hero-foot { grid-template-columns: 1fr; grid-template-rows: none; align-content: start; row-gap: 18px; padding-top: 24px; }
   .hero-side { grid-row: auto; }
   .hero-steps { flex-direction: column; margin-top: 14px; }
   .hero-claim, .hero-claim.is-average { margin-top: 0; }
 }
 @media (max-width: 600px) {
-  #hero { --foot: 336px; }
+  #hero { --foot: 21rem; }
   .hero-steps { display: none; } /* there is no terminal here: the steps are in the install block */
   .hero-hold { height: calc(100svh + 70svh); } .hero-first { min-height: 640px; }
   .has-site .hero-site i::before { background-image: url("/hero/site.webp"); }
-  .hero-n { padding: 3px 4px 4px; max-width: 100%; white-space: normal; text-align: left; font: 600 11.5px/1 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 54, "wght" 600; letter-spacing: .02em; }
-  .hero-foot { padding-inline: 16px; padding-top: 18px; row-gap: 14px; }
-  .hero-wall.is-average { gap: 6px; margin-inline: 16px; }
-  .hero-wall.is-average .hero-t { border-radius: 12px; }
+  .hero-n { padding: 3px 4px 4px; max-width: 100%; white-space: normal; text-align: left; font: 600 0.7188rem/1 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 54, "wght" 600; letter-spacing: .02em; }
+  .hero-foot { padding-top: 18px; row-gap: 14px; }
+  .hero-wall.is-average { gap: 6px; }
+  .hero-wall.is-average .hero-t { border-radius: var(--r1); }
   .hero-claim br { display: inline; }
-  .hero-claim { font-size: clamp(30px, 9.2vw, 48px); }
-  .hero-claim.is-average { font-size: clamp(28px, 8.6vw, 44px); }
+  .hero-claim { font-size: clamp(1.875rem, 9.2vw, 3rem); }
+  .hero-claim.is-average { font-size: clamp(1.75rem, 8.6vw, 2.75rem); }
   .hero-sub { margin-bottom: 16px; }
   .hero-ctas .btn { flex: 1; justify-content: center; }
 }
-/* a phone on its side: the wall is the first screen, the words follow */
-@media (max-height: 560px) and (min-width: 601px) { #hero { --foot: auto; } .hero-hold { height: auto; } .hero-site, .hero-out { display: none; } .hero-first { position: relative; height: auto; min-height: 0; } .hero-wall { flex: none; height: calc(100svh - var(--chrome-top)); min-height: 220px; } .hero-foot { height: auto; } }
+/* a phone on its side: the name on the left, the words and the way in on the right, all in the first screen */
+@media (max-height: 560px) and (min-width: 601px) {
+  .hero-hold { height: auto; } .hero-site, .hero-out, .hero-steps { display: none; }
+  .hero-first { position: relative; min-height: 0; flex-direction: row; gap: var(--s5); padding-right: var(--gutter); padding-bottom: var(--s4); }
+  .hero-wall { flex: 1.25; } .hero-wall.is-average { margin-inline: var(--gutter) 0; gap: 6px; }
+  .hero-foot { flex: 1; height: auto; padding: 0; align-content: center; grid-template-columns: 1fr; grid-template-rows: none; row-gap: var(--s4); }
+  .hero-claim, .hero-claim.is-average, html.skin-on .hero-claim { font-size: clamp(24px, 3.4vw, 34px); } .hero-side { margin: 0; } .hero-sub { margin-bottom: var(--s4); font-size: .875rem; line-height: 1.45; }
+}
 /* small phones: the words come first in what little room there is */
-@media (max-width: 600px) and (max-height: 700px) { .hero-first { min-height: 568px; } #hero { --foot: 312px; } .hero-sub { font-size: 14px; line-height: 1.45; } }
-@media (max-width: 340px) { .hero-n { display: none; } .hero-claim { font-size: 27px; } .hero-ctas .btn { padding-inline: 10px; font-size: 13px; } }
+@media (max-width: 600px) and (max-height: 700px) { .hero-first { min-height: 568px; } #hero { --foot: 19.5rem; } .hero-sub { font-size: 0.875rem; line-height: 1.45; } }
+@media (max-width: 340px) { .hero-n { display: none; } .hero-claim { font-size: 1.6875rem; } .hero-ctas .btn { padding-inline: 10px; font-size: 0.8125rem; } }
 @media (prefers-reduced-motion: reduce) { .hero-hold { height: auto; } .hero-site, .hero-out { display: none; } .hero-first { position: relative; } }

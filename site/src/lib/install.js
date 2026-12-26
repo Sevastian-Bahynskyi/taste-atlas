@@ -26,7 +26,7 @@ export function mountInstall(root) {
     clearTimeout(timer);
     t.textContent = ok ? "Copied" : "Select the line";
     if (!ok) return;
-    slab.classList.add("is-copied"); then.textContent = "Paste it in a terminal, then ask:";
+    slab.classList.add("is-copied"); then.textContent = "Paste it in a terminal (it needs Node 22), then ask:";
     const say = ASKS[times++ % ASKS.length];
     if (reduced) ask.textContent = say; else gsap.to(ask, { duration: 0.5, scrambleText: { text: say, chars: "lowerCase", speed: 1 }, overwrite: true });
     gsap.fromTo(tick, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: reduced ? 0 : 0.32, ease: "out" });

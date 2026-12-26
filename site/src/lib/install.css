@@ -1,14 +1,14 @@
 /* The command, the largest thing on the last screen you can press. */
-.take { width: min(860px, 100%); padding: var(--s4) var(--s4) var(--s4) var(--s5); border: 1px solid var(--line); border-radius: 20px; background: rgb(11 11 12 / .92); color: var(--b); cursor: pointer; transition: background-color var(--d-ui) var(--e-out), color var(--d-ui) var(--e-out); }
+.take { width: min(53.75rem, 100%); padding: var(--s4) var(--s4) var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r2); background: rgb(11 11 12 / .92); color: var(--b); cursor: pointer; transition: background-color var(--d-ui) var(--e-out), color var(--d-ui) var(--e-out); }
 .take.is-copied { background: var(--pop); color: var(--on-pop); }
 .take-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); }
-.take-cmd { min-width: 0; margin: 0; font: 400 clamp(16px, 1.3vw, 20px)/1.4 var(--mono); white-space: normal; user-select: text; -webkit-user-select: text; }
+.take-cmd { min-width: 0; margin: 0; font: 400 clamp(1rem, 1.3vw, 1.25rem)/1.4 var(--mono); white-space: normal; user-select: text; -webkit-user-select: text; }
 .take-cmd code { font: inherit; }
 .take-then { margin: var(--s2) 0 0; font: 400 var(--fs-body)/1.5 var(--mono); }
 .take-then span { opacity: .8; }
 .take-then b { font-weight: 500; }
 .take:not(.is-copied) .take-then b { color: var(--pop); }
-.take-copy { flex: none; min-width: 11em; min-height: 48px; justify-content: center; gap: 0; }
+.take-copy { flex: none; min-width: 11em; min-height: 3rem; justify-content: center; gap: 0; }
 .take.is-copied .take-copy { background: var(--on-pop); border-color: var(--on-pop); color: var(--pop); }
 .take-k { width: 0; overflow: hidden; display: inline-grid; transition: width var(--d-hover) var(--e-out); }
 .is-copied .take-k { width: 30px; }

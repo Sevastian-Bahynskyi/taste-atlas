@@ -4,10 +4,13 @@ import "./footer.css";
 import { gsap, ScrollTrigger, onFrame, reduced } from "../lib/motion.js";
 import { tile } from "../lib/stage.js";
 import { SECTIONS, scrollToTarget } from "../lib/chrome.js";
-import { SHORT } from "../lib/page.js";
+import { ALL, SHORT } from "../lib/page.js";
 import { installMarkup, mountInstall } from "../lib/install.js";
 
 const REPO = "https://github.com/Sevastian-Bahynskyi/taste-atlas";
+
+// what a phone does not get, by its name in the index
+const MORE = ALL.filter(([, , short]) => !short).map(([, name]) => `“${name}”`);
 
 export default {
   id: "footer",
@@ -23,6 +26,7 @@ export default {
           <li><a href="./mobile/">Mobile Atlas</a></li><li><a href="${REPO}" target="_blank" rel="noopener">Source on GitHub</a></li>
         </ul></nav>
         <div class="foot-says">
+          ${SHORT ? `<p>This is the short version. On a computer you also get ${MORE.slice(0, -1).join(", ")} and ${MORE.at(-1)}.</p>` : ""}
           <p>Free, MIT licence. Works in Claude Code, Codex, Cursor and more than 40 other agents. Update it with <code>npx skills update taste-atlas -g</code></p>
           <p>Learned from reels by Kevin Kopp, Dzianis Kravchu, Arshan Adili, Diego Aranda and others.</p>
           <p class="foot-hint">Type <kbd>slop</kbd> to wreck this page for six seconds, or <kbd>invent</kbd> to paint with light.</p>

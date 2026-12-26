@@ -256,7 +256,7 @@ export default {
     // ---------- how it was made ----------
     function how(b, from) {
       sheet.style.setProperty("--light", lightOf(b));
-      sheet.innerHTML = `<div class="bd-sheet-in"><header><h3 id="bd-sheet-t">${esc(b.name)}</h3><button type="button" class="btn bd-shut" autofocus>Close</button></header>
+      sheet.innerHTML = `<div class="bd-sheet-in"><header><h3 id="bd-sheet-t">${esc(b.name)}</h3><button type="button" class="x bd-shut" autofocus>Close</button></header>
         <section><h4>What the agent was asked</h4><p class="bd-brief">${esc(b.brief ?? "Not written down yet.")}</p><p class="bd-row"><button type="button" class="btn go bd-copy">Copy the brief</button></p></section>
         ${(b.made ?? []).map(([t, d]) => `<section><h4>${esc(t)}</h4><p>${esc(d)}</p></section>`).join("")}
         <p class="bd-row"><a class="btn" href="${codeOf(b)}" target="_blank" rel="noopener">Read the code</a><a class="btn" href="${esc(urlOf(b))}" target="_blank" rel="noopener">Open in a tab</a></p></div>`;

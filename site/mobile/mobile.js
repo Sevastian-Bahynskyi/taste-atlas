@@ -26,7 +26,7 @@ $("#flows").innerHTML = flows.map((flow) => `
       <p class="label">${flow.isNew ? "<b>New</b> " : ""}${escape(flow.job)}</p>
       <h2 id="${flow.id}">${escape(flow.name)}</h2>
       <p>${escape(flow.feel)}.</p>
-      <div class="act"><button class="btn go" data-open="${flow.id}"><svg aria-hidden="true" viewBox="0 0 12 14" width="12" height="14"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Play it<span class="sr">: ${escape(flow.name)}</span></button><a href="${skill}native/${flow.file}" target="_blank" rel="noopener">Code ↗</a><button type="button" class="btn ask" data-ask="${flow.id}">Copy the ask</button></div>
+      <div class="act"><button class="btn go" data-open="${flow.id}"><svg aria-hidden="true" viewBox="0 0 12 14" width="12" height="14"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Play it<span class="sr">: ${escape(flow.name)}</span></button><a href="${skill}native/${flow.file}" target="_blank" rel="noopener">Code ↗</a><button type="button" class="btn ask" data-ask="${flow.id}">Copy prompt</button></div>
     </div>
     <div class="strip" role="group" aria-label="Screens of ${escape(flow.name)}">
       <ol>${flow.screens.map((s) => shot(flow, s)).join("")}</ol>
@@ -73,7 +73,7 @@ $("#apps ul").innerHTML = apps.map((a) => {
   const [name, what = ""] = a.name.split(" · ");
   return `<li><a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer"><b>${escape(name)}</b> <span>${escape(what)}</span></a></li>`;
 }).join("");
-$("#rest").innerHTML = `The skill keeps notes on <a href="${skill}mobile/apps.md" target="_blank" rel="noopener">${total.apps} apps</a> and <a href="${skill}styles.md" target="_blank" rel="noopener">${total.styles} styles</a>, each with a way to build it.`;
+$("#rest").innerHTML = `The skill keeps notes on <a href="${skill}mobile/apps.md" target="_blank" rel="noopener">${total.apps} apps</a>: what each one does well, and how to build it.`;
 
 // ---- the player. One live demo at a time, in an iframe that exists only while it is open.
 const dialog = $("dialog"), screen = $(".screen"), safe = $("#safe");

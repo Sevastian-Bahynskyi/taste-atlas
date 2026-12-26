@@ -111,7 +111,7 @@ export default {
       <header class="open wrapx">
         <h2 class="open-h" aria-label="The average looks like this."><span class="open-l" aria-hidden="true"><span>The average</span></span><span class="open-l open-r" aria-hidden="true"><span><em>looks</em> like this.</span></span></h2>
         <div class="open-foot">
-          <p class="open-lede">Six briefs: a bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. An agent with no help makes the same page for all six.</p>
+          <p class="open-lede">A bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. Ask an agent for all six and you get something like this.</p>
         </div>
       </header>
 

@@ -169,7 +169,7 @@ export default {
       ground: () => tok("--k"),
       onFocus(i) {
         countN.textContent = pad2(i + 1); countT.textContent = els[i].title;
-        ticks.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.setAttribute("aria-selected", k === i); });
+        ticks.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
         cards.forEach((c, k) => c.classList.toggle("is-on", k === i));
         barrelEl.setAttribute("aria-activedescendant", "elements-card-" + i);
         settled = -1;
@@ -179,8 +179,13 @@ export default {
       onSelect(i) { openSheet(i); },
     });
     const ribbon = barrel; // the sheet code below speaks to it by this name
-    cards[0].classList.add("is-on"); countT.textContent = els[0].title; ticks[0].classList.add("is-on");
+    cards[0].classList.add("is-on"); countT.textContent = els[0].title; ticks[0].classList.add("is-on"); ticks.forEach((t, k) => { t.tabIndex = k ? -1 : 0; });
     ticks.forEach((t, i) => t.addEventListener("click", () => ribbon.focus(i)));
+    // The rail is one stop for the keyboard; the arrows walk along it.
+    ticks[0].parentElement.addEventListener("keydown", (e) => {
+      const at = ticks.indexOf(document.activeElement), to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: ticks.length - 1 }[e.key]; if (at < 0 || to == null) return;
+      e.preventDefault(); const k = (to + ticks.length) % ticks.length; ribbon.focus(k); ticks[k].focus({ preventScroll: true });
+    });
     // dragging along the rail runs the barrel past, one card per chip
     const rail = $(".elements-rail");
     let scrub = -1;
@@ -244,9 +249,9 @@ export default {
       <div class="elements-sheet-bg"></div>
       <div class="elements-sheet-in">
         <div class="elements-sheet-top">
-          <button type="button" class="elements-sheet-close">Close <kbd>Esc</kbd></button>
           <span class="elements-sheet-crumb"></span>
           <span class="elements-sheet-nav"><button type="button" class="elements-sheet-prev" aria-label="Previous element">←</button><button type="button" class="elements-sheet-next" aria-label="Next element">→</button></span>
+          <button type="button" class="x elements-sheet-close">Close</button>
         </div>
         <div class="elements-sheet-left">
           <h2 class="elements-sheet-title" id="elements-sheet-title"></h2>
