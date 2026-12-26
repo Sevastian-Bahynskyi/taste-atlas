@@ -72,6 +72,30 @@
     ]
   },
   {
+    "slug": "both-sides",
+    "name": "Both Sides",
+    "for": "Software for contracts",
+    "idea": "Half of the page is theirs, half is yours. Pull the border and it gives way somewhere else.",
+    "ground": "#1b2cff",
+    "light": "#ffb9d6",
+    "brief": "Build the site of software in which two sides write one contract. The visitor can haggle with the page over the price. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "In a contract one side gives what the other wins. So the two colours change places but never size, while you pull."
+      ],
+      [
+        "Turned down",
+        "A chat that haggles. It must pretend to think, and its limits stay hidden."
+      ],
+      [
+        "What was hard",
+        "Keeping both halves equal in every frame. The page measures the curve it has drawn and shows the number."
+      ]
+    ]
+  },
+  {
     "slug": "it-stands",
     "name": "It Stands",
     "for": "Structural engineers",
