@@ -6,7 +6,7 @@
 .bd-gl { position: absolute; inset: 0; }
 .bd-svh { position: absolute; width: 0; height: 100vh; height: 100svh; visibility: hidden; }
 .bd-hit { position: absolute; z-index: 2; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-.is-flat .bd-track { display: none; } .is-flat .bd-all { padding-top: var(--sec-top); }
+.bd-more { display: none; } .is-flat .bd-track { display: none; } .is-flat .bd-all { padding-top: var(--sec-top); }
 
 /* the running site: full size behind the opening, cut to it */
 .bd-site { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
@@ -65,6 +65,7 @@
   .bd-stage::after { background: linear-gradient(transparent, rgb(6 6 7 / .84) 40%); }
   .bd-name { font-size: min(5.25rem, 10.6vw); margin-bottom: var(--s2); } .bd-n { display: none; }
   .bd-acts { margin-top: var(--s3); } .bd-acts .btn { flex: 1; justify-content: center; padding-inline: 12px; white-space: nowrap; }
+  .bd-every, section:not(.is-flat) .is-walked { display: none; } .bd-more { display: inline; } /* less on a phone: not the doors you just walked past */
   .bd-all ul { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 40%), 1fr)); gap: var(--s7) var(--s5); } .bd-card b { margin-top: 62px; font-size: 1.375rem; } .bd-door::after { height: 3.25rem; }
 }
 /* a phone on its side: the door stands right, the words left of it */

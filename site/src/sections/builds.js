@@ -53,14 +53,14 @@ export default {
         <div class="bd-say">
           <div class="bd-at" data-at="shut"><h2 class="bd-name">Whole sites.</h2><p>There is one behind every door. An agent made each of them from one brief and this skill.</p></div>
           <div class="bd-at" data-at="door"><p class="bd-n"></p><h3 class="bd-name"></h3><p><b class="bd-for"></b> <span class="bd-idea"></span></p></div>
-          <div class="bd-at" data-at="end"><p class="bd-n">The way you came</p><h3 class="bd-name">Any door.</h3><p>${list.length > N ? `All ${NUM[list.length]?.toLowerCase() ?? list.length} stand in a row below.` : "They stand in a row below."}</p></div>
+          <div class="bd-at" data-at="end"><p class="bd-n">The way you came</p><h3 class="bd-name">Any door.</h3><p>${list.length > N ? `<span class="bd-every">All ${NUM[list.length]?.toLowerCase() ?? list.length} stand below.</span><span class="bd-more">The other ${NUM[list.length - N]?.toLowerCase() ?? list.length - N} stand below.</span>` : "They stand below."}</p></div>
           <p class="bd-acts"><a class="btn go bd-in">Walk in</a><button type="button" class="btn bd-how">How it was made</button></p>
         </div>
         <i class="bd-svh"></i>
         <button type="button" class="bd-out" hidden><span aria-hidden="true">←</span> Taste Atlas</button>
       </div></div>
       <div class="bd-all wrapx"><h3 class="sr">All the doors</h3><ul>${list.map((b, i) => `
-        <li style="--ground:${b.ground};--light:${lightOf(b)}"><a class="bd-card" href="${esc(urlOf(b))}" data-i="${i}" data-cursor="Walk in"><span class="bd-door" aria-hidden="true"><img src="doors/${b.slug}.webp" alt="" loading="lazy" decoding="async" width="640" height="1480"><i></i><i></i></span><b>${esc(b.name)}</b></a>
+        <li${b.walk ? ' class="is-walked"' : ""} style="--ground:${b.ground};--light:${lightOf(b)}"><a class="bd-card" href="${esc(urlOf(b))}" data-i="${i}" data-cursor="Walk in"><span class="bd-door" aria-hidden="true"><img src="doors/${b.slug}.webp" alt="" loading="lazy" decoding="async" width="640" height="1480"><i></i><i></i></span><b>${esc(b.name)}</b></a>
           <p>${esc(b.for)}</p><button type="button" class="bd-link" data-how="${i}">How it was made<span class="sr">: ${esc(b.name)}</span></button></li>`).join("")}</ul></div>
       <dialog class="bd-sheet" data-lenis-prevent aria-labelledby="bd-sheet-t"></dialog>`;
     const $ = (q) => el.querySelector(q);
