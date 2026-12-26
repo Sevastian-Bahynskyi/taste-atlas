@@ -33,7 +33,7 @@ export function makeBooking({ now, onHour, onDone }) {
   days.innerHTML = `<div class="hours" aria-hidden="true"><span>midnight</span><span>6</span><span>noon</span><span>18</span><span>midnight</span></div><div class="field"><canvas></canvas><ol>${Array.from({ length: DAYS }, (_, i) => `<li><span class="date">${day(first + i * DAY)}</span><div class="row" data-day="${first + i * DAY}"></div></li>`).join("")}</ol></div>`;
   for (const c of list) {
     const row = days.querySelector(`[data-day="${midnight(c.from)}"]`), b = document.createElement("button"); b.type = "button"; b.dataset.from = c.from;
-    const x0 = (c.from - midnight(c.from)) / DAY, x1 = Math.min(1, (c.to - midnight(c.from)) / DAY); b.style.left = x0 * 100 + "%"; b.style.width = (x1 - x0) * 100 + "%";
+    const x0 = (c.from - midnight(c.from)) / DAY, x1 = Math.min(1, (c.to - midnight(c.from)) / DAY); b.style.left = `min(${x0 * 100}%, 100% - var(--pill))`; b.style.width = (x1 - x0) * 100 + "%";
     b.setAttribute("aria-label", `${longDay(c.from)}, ${clock(c.from)} to ${clock(c.to)}`); b.innerHTML = `<i>${clock(c.from)}</i><i class="to">${clock(c.to)}</i>`; if (x1 - x0 < 0.075) b.classList.add("thin"); if (x0 > (innerWidth < 760 ? 0.82 : 0.83)) b.classList.add("edge"); row.append(b);
     if (midnight(c.to) > midnight(c.from)) { const next = days.querySelector(`[data-day="${midnight(c.to)}"]`); if (next) { const s = document.createElement("span"); s.className = "rest"; s.dataset.from = c.from; s.style.width = ((c.to - midnight(c.to)) / DAY) * 100 + "%"; next.append(s); } }
   }

@@ -229,3 +229,11 @@ dialog li b { font-size: 1.2rem; font-weight: 700; } dialog li span { font-weigh
 @media (max-height: 700px) and (min-width: 760px) { :root { --tape: 5.6rem; } .at { font-size: 1.9rem; } h1 span { font-size: min(25vw, 38svh); } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; } }
 @media print { #sea, #tide, .top nav, #form, .lateness { display: none !important; } .hut, .slates, body { color: #000 !important; background: #fff !important; } [data-high] { color: #000 !important; } }
+/* Very large text. The times no longer fit side by side on the hours of the day, so the table becomes a list; and on a phone the bar gives the page its room back. */
+#days { container: days / inline-size; --pill: 8.3rem; }
+@container days (max-width: 28rem) { .row .to { display: none; } .row { --pill: 2.9rem; } .row button { min-width: 2.9rem; padding: 0 .3rem; } }
+@container days (max-width: 17.2rem) {
+  .hours, .field canvas, .row .rest { display: none; } .days li { height: auto; grid-template-columns: 1fr; padding-block: .5rem; border-top: 1px solid rgb(12 31 30 / .3); }
+  .row { display: flex; flex-wrap: wrap; gap: .4rem; height: auto; } .row button { position: relative; inset: auto !important; width: auto !important; min-height: 2.4rem; background: var(--foam); } .row .to, .row .thin .to { display: inline; }
+}
+@media (max-width: 759px) and (max-height: 30rem) { :root { --tape: 7rem; } .on, .state, .do [href] { display: none; } .strip { height: 3rem; } #tide { flex-wrap: wrap; } }
