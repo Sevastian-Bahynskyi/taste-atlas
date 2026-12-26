@@ -27,17 +27,21 @@ One number carries it: 12 lifts of 40 people make 480 seats, so 24 × 20 = 480 b
 |---|---|---|
 | The full wall and the name | 1.0 | what and where |
 | Over the heads towards the stage | 1.5 | every light is a person |
-| Two blocks, close | 1.3 | "this one could be yours" |
+| Two blocks, close | 1.3 | "this one could be yours"; after a booking they are, in blue |
 | The shutter closes | 1.1 | the rest: nearly black |
 | **One note crosses the hall as light** (peak) | 2.1 | you see an echo |
 | Strike a block, fill the seats | 1.5 | play with the acoustics |
-| Season, then the lift as a paragraph that takes ninety seconds | 5 | plain pages on pale salt: choose and book |
-| Before you come, the mine's story | 2.5 | coat, small spaces, wheelchair, last lift |
-| The lamps go up, one stays | 2.0 | *Glück auf*: come back up |
+| Season, six evenings and a button for the rest | 1.7 | plain rows on pale salt: choose and book |
+| **The lift**: press *Ride down*, 312 metres of rock pass behind the mesh for ninety seconds, the words light up as you go | 2.5 | you have been down there |
+| 30 September 1994: forty miners sing once in the empty chamber | 2 | why there is a hall |
+| Before you come | 1.3 | coat, small spaces, wheelchair, last lift |
+| The lamps go up lift by lift, one stays | 1.6 | *Glück auf*: come back up |
+
+Booking keeps the wall, its times and the answer in one window. The confirmation is the wall again: it fills, then your lamps come on in blue.
 
 ## Parts used
 
-`techniques/recipes/scenes/_stage.js` for the renderer, kit CSS for reset, forms and layout, the storyboard format, the concept tests. New here: [`hall.js`](js/hall.js) and [`salt.glsl.js`](js/salt.glsl.js) (the room), [`season.js`](js/season.js) (dates, prices and the acoustics as plain functions), [`wall.js`](js/wall.js) (the same wall in 2D for lists and booking), [`sound.js`](js/sound.js).
+`techniques/recipes/scenes/_stage.js` for the renderer, kit CSS for reset, forms and layout, the storyboard format, the concept tests. New here: [`hall.js`](js/hall.js) and [`salt.glsl.js`](js/salt.glsl.js) (the room), [`season.js`](js/season.js) (dates, prices and the acoustics as plain functions), [`wall.js`](js/wall.js) (the same wall in 2D for lists and booking), [`ride.js`](js/ride.js) (ninety seconds down), [`sound.js`](js/sound.js).
 
 Without WebGL, and with reduced motion, each beat is a rendered still from the same scene.
 
@@ -45,8 +49,10 @@ Without WebGL, and with reduced motion, each beat is a rendered still from the s
 
 - **Salt looked like marble, then like meat.** Parallel beds instead of veins, square cleavage, and light that reaches near white in the thinnest places.
 - **Words over a bright wall.** Captions leave before the wall fills the frame, or stand on a plate of salt.
-- **Spectacle against booking.** The page cuts hard from dark to pale at the season. From there it is type, rows and one button.
+- **Spectacle against booking.** The page cuts hard from dark to pale at the season: type, rows and one button. Then it goes dark again, because the first version had nothing to look at after the hall.
+- **A perfect grid looked like glass bricks.** Courses of different height, staggered joints, chipped edges, and crystals you can see from close by.
+- **A picture and its words.** Captions work with stills first; the live hall loads afterwards, so a failed 3D file costs nothing but movement.
 
 ## Honest weaknesses
 
-Seen only in software rendering: smoothness on a real phone is unknown. three.js comes from jsDelivr. The hall, performers and prices are invented and the booking is a labelled demonstration.
+Seen only in software rendering: smoothness on a real phone is unknown. three.js is a 690 KB file, loaded after the first picture. The hall, performers and prices are invented and the booking is a labelled demonstration.

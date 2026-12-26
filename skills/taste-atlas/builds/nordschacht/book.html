@@ -8,8 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f0c0b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alike+Angular&display=swap">
+<link rel="preload" href="fonts/alike-angular-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;</style>
 <link rel="stylesheet" href="../../kit/css/tokens.css">
 <link rel="stylesheet" href="../../kit/css/reset.css">
@@ -52,37 +51,57 @@
     <fieldset class="lifts" data-scheme="dark" id="lifts">
       <legend class="sr-only">Your lift</legend>
       <div class="lifts-head">
-        <h2 aria-hidden="true">Pick your lift</h2>
+        <h2 id="lifts-h" aria-hidden="true">Pick your lift</h2>
+        <p class="how"><span class="wide">Each pair of columns</span><span class="tall">Each row</span> is one lift, and one block is one lamp and one seat. Lit blocks are taken.</p>
         <div class="field party"><label for="party">People</label><div class="stepper" data-stepper><button type="button" aria-label="One fewer">&minus;</button><input id="party" name="party" type="number" inputmode="numeric" value="2" min="1" max="6"><button type="button" aria-label="One more">+</button></div></div>
         <label class="check"><input type="checkbox" id="chair" name="chair"><span>One of us uses a wheelchair</span></label>
       </div>
-      <div class="wall-pick" id="pick"></div>
+      <div class="plan-of-hall"><p class="edge edge-back" aria-hidden="true">Back rows</p><div class="wall-pick" id="pick"></div><p class="edge edge-stage" aria-hidden="true"><span>Stage</span></p></div>
       <p class="pick-say" id="say" role="status"></p>
     </fieldset>
 
     <!-- 3. who: the mining office wants a name for every lamp -->
-    <section class="people">
+    <section class="people" id="people">
       <h2>A name for every lamp</h2>
       <p>Mining law: we write down everyone who goes below, and tick them off when they come up.</p>
+      <div data-summary></div>
       <div class="names" id="names"></div>
-      <div class="field"><label for="email">Email for the tickets</label><input class="input" id="email" name="email" type="email" autocomplete="email" required data-missing="We need an address to send the tickets to" data-wrong="That address looks incomplete, it needs an @ and a domain"></div>
+      <div class="field"><label for="email">Email for the tickets</label><input class="input" id="email" name="email" type="email" autocomplete="email" required data-missing="We need an address to send the tickets to" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" data-wrong="That address looks incomplete. It needs an @ and an ending such as .com"></div>
+      <div class="field party half"><label for="half">At half price <small>under 27, or ever worked in a mine</small></label><div class="stepper" data-stepper><button type="button" aria-label="One fewer at half price">&minus;</button><input id="half" name="half" type="number" inputmode="numeric" value="0" min="0" max="2"><button type="button" aria-label="One more at half price">+</button></div></div>
     </section>
 
     <!-- 4. the honest last step -->
-    <section class="pay">
+    <section class="pay" id="pay">
       <dl id="bill"></dl>
       <p class="note"><strong>This is a demonstration.</strong> Nordschacht does not exist. The button below charges nothing, sends nothing and keeps your names on this page only.</p>
       <button class="btn" data-size="l" type="submit" id="send"><span>Light our lamps</span></button>
     </section>
   </form>
 
+  <!-- a full night: what you can still do about it -->
+  <section class="full" id="full" hidden aria-labelledby="full-h">
+    <form id="returns" novalidate>
+      <h2 id="full-h">Ask for returns</h2>
+      <p>People fall ill and lamps come back, most of them in the last three days. We write to you in the order you asked, and you have a day to say yes. Whatever is left is sold at the gate from 17:30.</p>
+      <div class="field party"><label for="want">Places</label><div class="stepper" data-stepper><button type="button" aria-label="One fewer">&minus;</button><input id="want" name="want" type="number" inputmode="numeric" value="2" min="1" max="6"><button type="button" aria-label="One more">+</button></div></div>
+      <div class="field"><label for="r-email">Your email</label><input class="input" id="r-email" name="email" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" data-missing="We need an address to write to" data-wrong="That address looks incomplete. It needs an @ and an ending such as .com"></div>
+      <button class="btn" data-size="l" type="submit"><span>Put us on the list</span></button>
+      <p class="note"><strong>This is a demonstration.</strong> Nothing is sent and nobody will write.</p>
+    </form>
+    <div class="listed" id="listed" role="status" hidden></div>
+    <div class="others"><h2>Or another evening</h2><ul id="others"></ul></div>
+  </section>
+
   <section id="done" class="done" data-scheme="dark" hidden tabindex="-1" aria-labelledby="done-h">
-    <h2 id="done-h"></h2>
-    <p id="done-say"></p>
-    <ul id="tags" class="tags"></ul>
-    <dl id="plan" class="plan"></dl>
-    <div class="cluster"><button class="btn" type="button" id="ics"><span>Add to calendar</span></button><button class="btn" data-variant="outline" type="button" onclick="print()"><span>Print</span></button><button class="btn" data-variant="outline" type="button" id="undo"><span>Hang the lamps back</span></button><a class="btn" data-variant="quiet" href="index.html#last"><span>See them on the wall</span></a></div>
-    <p class="note"><strong>This was a demonstration.</strong> There is no ticket, no charge and no email.</p>
+    <canvas id="done-wall" class="done-wall" width="24" height="20" role="img" aria-label="The wall of salt with your lamps lit in blue"></canvas>
+    <div class="done-text">
+      <h2 id="done-h"></h2>
+      <p id="done-say"></p>
+      <ul id="tags" class="tags"></ul>
+      <dl id="plan" class="plan"></dl>
+      <div class="cluster"><a class="btn" href="index.html#yours"><span id="fly">See them on the wall</span></a><button class="btn" data-variant="outline" type="button" id="ics"><span>Add to calendar</span></button><button class="btn" data-variant="outline" type="button" onclick="print()"><span>Print</span></button><button class="btn" data-variant="quiet" type="button" id="undo"><span>Hang them back</span></button></div>
+      <p class="note"><strong>This was a demonstration.</strong> There is no ticket, no charge and no email.</p>
+    </div>
   </section>
 </main>
 <footer class="foot" data-scheme="dark">

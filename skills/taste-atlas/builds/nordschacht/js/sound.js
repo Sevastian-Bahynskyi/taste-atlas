@@ -31,7 +31,7 @@ export async function open(T) {
 export function tune(T) { // a new room; notes already in the air finish in the old one
   if (!ctx || Math.abs(T - made) < 0.05) return; made = T; room = ctx.createConvolver(); room.normalize = true; room.buffer = impulse(T); room.connect(wet);
 }
-export const close = () => ctx?.suspend();
+export const close = () => { rumble(false); ctx?.suspend(); };
 export const on = () => ctx?.state === "running";
 
 // Rows of the wall are pitches: a scale without a wrong note, because everything you play is still there when the next one comes.
@@ -47,4 +47,13 @@ export function strike(row, pan = 0, loud = 1) {
 /** The shaft bell: three strokes for down, one for stop. */
 export function bell(times) {
   if (!on()) return; for (let i = 0; i < times; i++) for (const [r, a, life] of [[1, 1, 1.6], [2.01, 0.6, 1.1], [2.76, 0.7, 0.9], [4.1, 0.4, 0.5], [5.43, 0.5, 0.35], [8.2, 0.25, 0.15]]) { const at = ctx.currentTime + 0.05 + i * 0.62, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 610 * r; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(a * 0.09, at + 0.002); g.gain.exponentialRampToValueAtTime(1e-4, at + life); o.connect(g).connect(dry); o.start(at); o.stop(at + life); }
+}
+
+/** The cage on its rails: a low, slightly uneven roar for as long as the lift moves. */
+let roar;
+export function rumble(go) {
+  if (!go || !on()) { if (roar) { const { level, src } = roar, now = ctx.currentTime; level.gain.cancelScheduledValues(now); level.gain.setTargetAtTime(0, now, 0.6); src.stop(now + 3); roar = null; } return; }
+  if (roar) return;
+  const n = ctx.sampleRate * 4, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let v = 0, w = 0; for (let i = 0; i < n; i++) { v += 0.02 * (Math.random() * 2 - 1 - v); w += 0.0006 * (Math.random() * 2 - 1 - w); d[i] = v * (0.7 + w * 30); } for (let i = 0; i < 4000; i++) { const k = i / 4000; d[i] = d[i] * k + d[n - 4000 + i] * (1 - k); }
+  const src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), level = ctx.createGain(); src.buffer = b; src.loop = true; src.loopEnd = (n - 4000) / ctx.sampleRate; low.type = "lowpass"; low.frequency.value = 140; level.gain.setValueAtTime(0, ctx.currentTime); level.gain.setTargetAtTime(1.4, ctx.currentTime + 1, 1.8); src.connect(low).connect(level).connect(dry); src.start(); roar = { src, level };
 }

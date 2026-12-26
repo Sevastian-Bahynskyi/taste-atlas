@@ -90,7 +90,7 @@ export default function mount(form, { send, keep = form.id } = {}) {
       }
       box.append(list);
     }
-    form.prepend(box);
+    (form.querySelector("[data-summary]") ?? form).prepend(box); // a long form can say where, close to the fields
     box.focus();
   }
   return { destroy: off };

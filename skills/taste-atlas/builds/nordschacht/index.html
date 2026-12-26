@@ -7,8 +7,9 @@
 <meta name="description" content="A 480-seat concert hall in a worked-out salt mine. You ride the miners' lift for ninety seconds and carry your own lamp. A note lasts eleven seconds.">
 <meta name="theme-color" content="#0f0c0b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alike+Angular&display=swap">
+<link rel="preload" href="fonts/alike-angular-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{ "imports": { "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "../vendor/three-0.170.0.module.min.js" } }</script>
+<script>document.documentElement.classList.add("js")</script>
 <style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion, kit.skin, kit.print;</style>
 <link rel="stylesheet" href="../../kit/css/tokens.css">
 <link rel="stylesheet" href="../../kit/css/reset.css">
@@ -20,6 +21,7 @@
 </head>
 <body class="home">
 <div class="stage" id="stage"><picture><source media="(orientation: portrait)" srcset="img/hall-0-tall.webp"><img src="img/hall-0-wide.webp" width="1600" height="1000" alt="A long hall cut in salt. At its end a wall of 480 blocks glows, one lamp behind each, over the heads of the audience." fetchpriority="high"></picture></div>
+<output class="lamp-tag" id="lamp-tag" aria-hidden="true"></output>
 <a class="skip sr-only" href="#season">Skip to the programme</a>
 <header class="top" data-over="hall" id="top">
   <div class="top-row">
@@ -39,7 +41,7 @@
 
 <main id="main">
 <!-- The hall: say what it is, show how it works, let people play it. The stage stays; the words scroll over it. -->
-<section class="hall" data-scheme="dark" aria-label="The hall">
+<section class="hall" data-scheme="dark" data-over-dark aria-label="The hall">
   <div class="beats">
     <div class="beat beat-open" data-beat="full">
       <h1>Nordschacht</h1>
@@ -52,9 +54,9 @@
       <div class="say"><h2>Everyone carries a lamp down</h2>
       <p>You get it at the gate, with a number on it. Below, you hang it behind the wall of salt at the end of the hall. 480 people, 480 lamps, 480 blocks.</p></div>
     </div>
-    <div class="beat" data-beat="block" data-side="end" style="--h:130svh">
-      <div class="say"><h2>This one could be yours</h2>
-      <p>Lamp 214, behind seventy centimetres of a sea that dried up 255 million years ago. The grey lines are its worst summers.</p></div>
+    <div class="beat" data-beat="block" id="yours" data-side="end" style="--h:150svh">
+      <div class="say"><h2 id="yours-h">This one could be yours</h2>
+      <p id="yours-p">Lamp 214, behind seventy centimetres of a sea that dried up 255 million years ago. The grey lines are its worst summers.</p></div>
     </div>
     <div class="beat" data-beat="dark" style="--h:110svh">
       <div class="say"><h2>At 19:29 we close a shutter</h2>
@@ -62,14 +64,14 @@
     </div>
     <div class="beat" data-beat="note" data-side="end" style="--h:210svh">
       <div class="say"><h2>It reaches the back wall and turns round</h2>
-      <p>Sixty-two metres, 0.18 seconds. Then again, and again. After eleven seconds you can only just hear it. It has travelled 3.8 kilometres and never left the room.</p></div>
+      <p>Sixty-two metres, 0.18 seconds. Then again, and again. After eleven seconds you can only just hear it. By then it has travelled 3.8 kilometres and never left the room.</p></div>
     </div>
     <div class="beat" data-beat="play" id="wall" style="--h:150svh">
       <div class="play"><div class="say">
         <div>
           <h2>Every coat shortens the note</h2>
-          <p>Touch any block: its light fades exactly as fast as its note. Then fill the seats and touch it again. There is room for 900 chairs, but the echo would drop to 3.9 seconds. We stopped at 480.</p>
-          <div class="cluster"><button class="btn" type="button" id="strike"><span>Strike a note</span></button><button class="btn" data-variant="outline" type="button" id="sound" aria-pressed="false"><span>Turn sound on</span></button></div>
+          <p>Touch any block: its light fades exactly as fast as its note. Then fill the seats and strike it again. There is room for 900 chairs, but the echo would drop to 3.9 seconds. We stopped at 480.</p>
+          <div class="cluster"><button class="btn" type="button" id="strike"><span>Strike a note</span></button><button class="btn" data-variant="outline" type="button" data-sound aria-pressed="false"><span>Turn sound on</span></button></div>
         </div>
         <div class="dial"><output for="coats" id="dial">11.2<small> s</small></output><label for="coats" id="coats-label">An empty hall</label><input class="coats" id="coats" type="range" min="0" max="480" step="1" value="0"></div>
       </div></div>
@@ -200,13 +202,25 @@
       </li>
       <!--/season-->
   </ol>
+  <p class="more js-only"><button class="btn" data-variant="outline" type="button" id="more"><span>All sixteen concerts</span></button></p>
 </section>
 
-<!-- The ride: remove the fear by letting people feel how long ninety seconds are. -->
-<section class="part ride" id="ride" aria-labelledby="ride-h">
-  <header><h2 id="ride-h">The lift takes ninety seconds. So does this paragraph.</h2></header>
-  <div class="controls"><button class="btn" type="button" id="ride-go"><span>Read it at lift speed</span></button><output id="ride-clock" aria-hidden="true"></output><p>Not sure about lifts? There is a free test ride every Saturday at 11:00.</p></div>
-  <p class="text" id="ride-text">The gate closes and Emil, who runs the cage, strikes the bell three times. Three means down. There are forty of you on two decks, standing, each with a lamp. The floor gives a little, the way a boat does, and then the daylight goes: not slowly, but like a drawer being shut. For the next twenty metres it is clay, and you can smell it. After that it is dry. You are moving at three and a half metres a second, but with nothing to look at you will not feel it. What you will feel, somewhere near the middle, is your ears. Swallow. It happens once. Below a hundred and forty metres the wall behind the mesh turns from brown to grey to white, and begins to glitter as your lamps go past. That is the salt. It was a sea once, and you are on your way to the bottom of it. The air is fourteen degrees now, and there it stays. Your phone gave up a while ago. Nobody talks much; most people look at their lamp. Then the cage slows, which feels like being gently picked up. It settles, moves a hand’s width, settles again. One stroke of the bell. One means stop. Emil opens the gate, and you walk out into a street with a ceiling, a hundred and forty metres, level all the way, towards the sound of other people being quiet.</p>
+<!-- The ride: remove the fear by letting people feel how long ninety seconds are. The shaft goes past behind the words. -->
+<section class="ride" id="ride" data-scheme="dark" data-over-dark aria-labelledby="ride-h">
+  <div class="ride-in">
+    <h2 id="ride-h">The lift takes ninety seconds. So does this paragraph.</h2>
+    <p class="text" id="ride-text">The gate closes and Emil, who runs the cage, strikes the bell three times. Three means down. There are forty of you on two decks, standing, each with a lamp. The floor gives a little, the way a boat does, and then the daylight goes: not slowly, but like a drawer being shut. For the next twenty metres it is clay, and you can smell it. After that it is dry. You are moving at three and a half metres a second, but with nothing to look at you will not feel it. What you will feel, somewhere near the middle, is your ears. Swallow. It happens once. Below a hundred and forty metres the wall behind the mesh turns from brown to grey to white, and begins to glitter as your lamps go past. That is the salt. It was a sea once, and you are on your way to the bottom of it. The air is fourteen degrees now, and there it stays. Your phone gave up a while ago. Nobody talks much; most people look at their lamp. Then the cage slows, which feels like being gently picked up. It settles, moves a hand’s width, settles again. One stroke of the bell. One means stop. Emil opens the gate, and you walk out into a street with a ceiling, a hundred and forty metres, level all the way, towards the sound of other people being quiet.</p>
+  </div>
+  <div class="ride-bar js-only"><button class="btn" type="button" id="ride-go"><span>Ride down</span></button><button class="btn" data-variant="outline" type="button" data-sound aria-pressed="false"><span>Turn sound on</span></button><output id="ride-clock" aria-hidden="true"></output></div>
+</section>
+
+<!-- What the hall was before: one picture, one song, and the light it makes. -->
+<section class="mine" id="mine" data-scheme="dark" data-over-dark aria-labelledby="mine-h">
+  <h2 id="mine-h">30 September 1994. The last shift sings one song.</h2>
+  <div class="cols2">
+    <p>Chamber 14 gave 31,900 tonnes of salt, and most of it was eaten. On the day the mine closed the works choir went down with the last shift and sang in the biggest room they could find, then waited for the song to stop. Someone had a wristwatch. Eleven seconds. It took fifteen years, one piano slung under the cage and a good deal of arguing with the mining office before anybody could buy a ticket.</p>
+    <p>The rule about lamps is older than the hall. Every miner took one with a number, and as long as a hook was empty, somebody was still below. Look for number 333 when you hang up yours. Potassium in the next bed shone on that block for 250 million years, and turned it blue.</p>
+  </div>
 </section>
 
 <!-- Before you come: the six things people ring up about. -->
@@ -220,20 +234,13 @@
     <div><h3>Your lift, and the last one up</h3><p>Lifts go down every four minutes from 18:30 to 19:14. Nobody goes down after that. The first lift up leaves ten minutes after the last note, the last at 22:10.</p></div>
     <div><h3>No interval</h3><p>Getting 480 people up and down again would take 96 minutes. There are toilets at both ends of the shaft. Leave wet umbrellas at the top, because water dissolves the hall.</p></div>
   </div>
+  <p>Not sure about lifts? There is a free test ride every Saturday at 11:00.</p>
   <p class="after"><a class="link" href="visit.html">Everything about your visit on one plain page</a></p>
 </section>
 
-<section class="part mine" data-scheme="dark" aria-labelledby="mine-h">
-  <h2 id="mine-h">31,900 tonnes of salt were taken out to make this room. Most of it was eaten.</h2>
-  <div class="cols2">
-    <p>Chamber 14 was cut between 1934 and 1937 and then forgotten, because the better salt lay to the east. The mine closed on 30 September 1994. The works choir went down with the last shift, sang one song in the biggest room they could find, and waited for it to stop. Someone had a wristwatch. Eleven seconds.</p>
-    <p>It took fifteen years, one piano slung under the cage and a good deal of arguing with the mining office before anybody could buy a ticket. The rule about lamps is older than the hall. Every miner took one with a number, and as long as a hook was empty, somebody was still below.</p>
-    <p>Look for number 333. That block is blue all the way through. Potassium in the next bed shone on it for 250 million years, and salt remembers.</p>
-  </div>
-</section>
 </main>
 
-<section class="end" data-scheme="dark" aria-labelledby="end-h">
+<section class="end" data-scheme="dark" data-over-dark aria-labelledby="end-h">
   <div class="last" id="last">
     <div>
     <h2 id="end-h" lang="de">Glück auf</h2>

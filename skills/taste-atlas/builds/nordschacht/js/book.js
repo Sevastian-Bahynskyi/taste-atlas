@@ -2,7 +2,7 @@
 import { start } from "../../../kit/js/kit.js";
 import form from "../../../kit/js/form.js";
 import { SEASON, find, taken, freeIn, together, place, liftTime, lastUp, echo, euro, fmt, mine, LIFTS, PER_LIFT, SEATS } from "./season.js";
-import { salt } from "./wall.js";
+import { salt, hangLamps } from "./wall.js";
 start();
 const $ = (id) => document.getElementById(id), el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const CHAIR_LIFTS = [6, 7], url = new URLSearchParams(location.search);
@@ -13,7 +13,7 @@ const long = (c) => fmt(c.date, { weekday: "long", day: "numeric", month: "long"
 // ---- 1. the concert ----
 $("concert").append(...SEASON.map((c) => el("option", { value: c.id, textContent: `${fmt(c.date, { day: "numeric", month: "short" })}, ${c.who}${c.sold === SEATS ? " (sold out)" : ""}` })));
 function choose(c) {
-  show = c; lift = 0; $("concert").value = c.id;
+  show = c; lift = 0; $("concert").value = c.id; $("returns").hidden = false; $("listed").hidden = true;
   $("who").textContent = c.who; $("when").textContent = `${long(c)}, ${c.time}. ${euro(c.price)}, about ${c.length} minutes.`; $("works").innerText = c.works.join("\n");
   document.title = `${c.who}: book a lift | Nordschacht`; history.replaceState(null, "", `?c=${c.id}`); build(); update();
 }
@@ -46,11 +46,12 @@ function update() {
   blocks.forEach((b) => b.classList.remove("you")); lamps = lift ? together(show, lift, n) : [];
   lamps.forEach((l, i) => { blocks[l].style.setProperty("--k", i); blocks[l].classList.add("you"); });
   const say = $("say"), us = n === 1 ? "you" : `the ${["", "", "two", "three", "four", "five", "six"][n]} of you`; delete say.dataset.wrong;
-  if (full) say.textContent = "Every lamp is taken. Returned tickets are sold at the gate from 17:30, or choose another concert above.";
+  if (full) say.textContent = "Every lamp is taken. It rings for 5.6 s.";
   else if (![...$("pick").querySelectorAll("input")].some((i) => !i.disabled)) say.textContent = chair ? "Lifts 6 and 7 have no room for all of you that evening. Ring us on +49 30 23125 312 and we will make some." : "No lift has that many places together. Try fewer people, or ring us.";
-  else if (!lift) say.textContent = `Lit blocks are taken. The middle lifts sit in the middle of the hall. With ${show.sold} people the hall rings for ${echo(show.sold).toFixed(1)} seconds.`;
-  else say.textContent = `Down at ${liftTime(show, lift)}, ${n === 1 ? "lamp" : "lamps"} ${list(lamps)}. The hall would have rung for ${echo(show.sold).toFixed(2)} seconds. With ${us} it will be ${echo(show.sold + n).toFixed(2)}.`;
-  people(n); bill(n); $("send").disabled = full;
+  else if (!lift) say.textContent = `${SEATS - show.sold} lamps are still to be had. The middle lifts sit in the middle of the hall. Now the hall rings ${echo(show.sold).toFixed(1)} s.`;
+  else say.textContent = `Down at ${liftTime(show, lift)}, ${n === 1 ? "lamp" : "lamps"} ${list(lamps)}. Now the hall rings ${echo(show.sold).toFixed(2)} s. With ${us} it will be ${echo(show.sold + n).toFixed(2)} s.`;
+  $("people").hidden = $("pay").hidden = full; $("full").hidden = !full; $("lifts").toggleAttribute("data-full", full); $("lifts-h").textContent = full ? "A full house" : "Pick your lift"; if (full) otherNights();
+  $("half").max = n; if (+$("half").value > n) $("half").value = n; $("half").dispatchEvent(new Event("input")); people(n); bill(n);
   $("send").firstElementChild.textContent = n === 1 ? "Light my lamp" : "Light our lamps";
 }
 const list = (a) => (a.length < 2 ? `${a[0]}` : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
@@ -62,14 +63,25 @@ function people(n) {
   while (box.children.length < n) {
     const i = box.children.length + 1, id = `name-${i}`;
     box.append(el("div", { className: "field" }, el("label", { htmlFor: id }), el("input", { className: "input", id, name: id, required: true, autocomplete: i === 1 ? "name" : "off", maxLength: 60 })));
-    box.lastChild.lastChild.dataset.missing = "Every lamp needs a name";
+    
   }
-  [...box.children].forEach((f, i) => (f.firstChild.textContent = lamps[i] ? `Lamp ${lamps[i]}` : n === 1 ? "Your name" : `Person ${i + 1}`));
+  [...box.children].forEach((f, i) => { const who = lamps[i] ? `Lamp ${lamps[i]}` : n === 1 ? "Your lamp" : `Person ${i + 1}`; f.firstChild.textContent = lamps[i] || n > 1 ? who : "Your name"; f.querySelector("input").dataset.missing = `${who} needs a name`; });
 }
 function bill(n) {
-  const free = $("chair").checked && n > 1 ? 1 : 0, sum = (n - free) * show.price;
-  $("bill").replaceChildren(el("dt", { textContent: `${n} ${n === 1 ? "place" : "places"} at ${euro(show.price)}` }), el("dd", { textContent: euro(n * show.price) }), ...(free ? [el("dt", { textContent: "Companion, free" }), el("dd", { textContent: `−${euro(show.price)}` })] : []), el("dt", { textContent: "Lift down and up, lamps, booking" }), el("dd", { textContent: "included" }), el("dt", { className: "total", textContent: "Total" }), el("dd", { className: "total", textContent: euro(sum) }));
+  const free = $("chair").checked && n > 1 ? 1 : 0, half = Math.min(+$("half").value || 0, n - free), sum = (n - free - half / 2) * show.price, line = (what, how, cls = "") => [el("dt", { textContent: what, className: cls }), el("dd", { textContent: how, className: cls })];
+  $("bill").replaceChildren(...line(`${n} ${n === 1 ? "place" : "places"} at ${euro(show.price)}`, euro(n * show.price)), ...(half ? line(`${half} at half price`, `−${euro((half * show.price) / 2)}`) : []), ...(free ? line("Companion, free", `−${euro(show.price)}`) : []), ...line("Lift down and up, lamps, booking", "included"), ...line("Total", euro(sum), "total"));
 }
+$("half").addEventListener("input", () => bill(party()));
+
+// ---- a full night ----
+function otherNights() { // the next evenings with room for you, soonest first
+  const n = party(), next = SEASON.filter((c) => c.id !== show.id && SEATS - c.sold >= n).sort((a, b) => (a.date < show.date) - (b.date < show.date) || a.date.localeCompare(b.date)).slice(0, 4);
+  $("others").replaceChildren(...next.map((c) => { const a = el("a", { href: `?c=${c.id}` }, el("b", { textContent: fmt(c.date, { day: "numeric", month: "long" }) }), el("span", { textContent: c.who }), el("small", { textContent: `${SEATS - c.sold} left, ${euro(c.price)}` })); a.addEventListener("click", (e) => { e.preventDefault(); choose(c); scrollTo({ top: 0 }); $("concert").focus({ preventScroll: true }); }); return el("li", {}, a); }));
+}
+form($("returns"), { keep: "", send: async () => {
+  await new Promise((r) => setTimeout(r, 500)); const n = Math.min(6, Math.max(1, +$("want").value || 1));
+  $("returns").hidden = true; $("listed").hidden = false; $("listed").replaceChildren(el("h2", { textContent: "You are on the list" }), el("p", { textContent: `${n === 1 ? "One place" : `${n} places`} for ${show.who} on ${long(show)}. If lamps come back we write to ${$("r-email").value}.` }), el("p", { className: "note", textContent: "This was a demonstration. Nothing was sent." }));
+} });
 
 // ---- 4. the end of the demo ----
 $("book").addEventListener("submit", (e) => {
@@ -86,7 +98,8 @@ function done() {
   $("tags").replaceChildren(...lamps.map((l, i) => { const li = el("li", { className: "tag" }); li.innerHTML = tag(l, liftTime(show, lift)); li.append(el("span", { textContent: names[i] })); return li; }));
   const at = liftTime(show, lift), [h, m] = at.split(":").map(Number), be = h * 60 + m - 30, hm = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`;
   $("plan").replaceChildren(...[[hm(be), "At the gate. Bags in the cloakroom, coats stay on. You get your lamps here."], [at, "The lift goes. Ninety seconds."], [show.time, "The concert, after one minute without light."], [lastUp(show), "Last lift up, at the latest."]].flatMap(([a, b]) => [el("dt", { textContent: a }), el("dd", { textContent: b })]));
-  $("book").hidden = true; $("done").hidden = false; document.title = "Your lamps | Nordschacht"; scrollTo(0, 0); $("done").focus({ preventScroll: true });
+  $("fly").textContent = n === 1 ? "See it on the wall" : "See them on the wall"; $("book").hidden = true; $("done").hidden = false; setTimeout(() => hangLamps($("done-wall"), taken(show), lamps, 90), 350); // the hall fills lift by lift, then your lamps come on, one after the other
+  document.title = "Your lamps | Nordschacht"; scrollTo(0, 0); $("done").focus({ preventScroll: true });
 }
 const tag = (n, t) => `<svg viewBox="0 0 120 132" role="img" aria-label="Brass tag, lamp ${n}, lift ${t}"><defs><linearGradient id="b${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6a35"/><stop offset=".28" stop-color="#e9cf93"/><stop offset=".42" stop-color="#b98f4e"/><stop offset=".74" stop-color="#7c5a2b"/><stop offset="1" stop-color="#c9a263"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#b${n})" d="M60 2c9 0 15 6 16 13a58 58 0 1 1-32 0C45 8 51 2 60 2Zm0 9a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"/><circle cx="60" cy="73" r="49" fill="none" stroke="#5d4220" stroke-width="1.5" opacity=".7"/><circle cx="60" cy="74" r="49" fill="none" stroke="#fbe9bd" stroke-width=".8" opacity=".6"/><g fill="#fbe9bd" opacity=".55" transform="translate(0 1)"><text x="60" y="87" font-size="42">${n}</text></g><g fill="#2f2010"><text x="60" y="86" font-size="42">${n}</text><text x="60" y="48" font-size="11">Nordschacht</text><text x="60" y="106" font-size="14">${t}</text></g></svg>`;
 $("undo").addEventListener("click", () => { mine.set(null); $("done").hidden = true; $("book").hidden = false; document.title = `${show.who}: book a lift | Nordschacht`; $("lifts").scrollIntoView(); $("concert").focus({ preventScroll: true }); });

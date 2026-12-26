@@ -11,7 +11,7 @@
 .visit p + p { margin-block-start: 0.6em; }
 .visit table { inline-size: 100%; margin-block: 0.25rem 0.9rem; }
 .visit th, .visit td { padding: 0.35rem 1.5rem 0.35rem 0; vertical-align: top; font-variant-numeric: lining-nums tabular-nums; }
-.visit th { inline-size: 9.5rem; font-weight: 700; }
+.visit th { inline-size: clamp(5.5rem, 16vw, 9.5rem); font-weight: 700; }
 @media print { .foot, .top { display: none; } .visit { padding: 0; } }
 .lost p { font-size: var(--step-1); margin-block: 1.25rem 2.5rem; max-inline-size: 44ch; }
 .lost canvas { inline-size: min(100%, 44rem); aspect-ratio: 24 / 20; }

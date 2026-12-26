@@ -72,6 +72,30 @@
     ]
   },
   {
+    "slug": "three-seconds-behind",
+    "name": "Three Seconds Behind",
+    "for": "A team of simultaneous interpreters",
+    "idea": "One voice speaks German. The other says it in English, three seconds late, printed over the first.",
+    "ground": "#ffe45c",
+    "light": "#ffe45c",
+    "brief": "Build Three Seconds Behind, a team of conference interpreters. Visitors want to know what the team does, which languages, what a day costs, how to brief them and how to ask for a date. A site of type only that is still a showpiece. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "An interpreter listens to one sentence while saying another. So both voices stand in the same place, in two inks, and every line is one second."
+      ],
+      [
+        "Turned down",
+        "Two columns, because that was a text page with an effect. A slider for the delay, because pressing a button at the right moment teaches more."
+      ],
+      [
+        "What was hard",
+        "The verb first landed below the window, where nobody saw it. Now it lands on top of the German one, three lines high."
+      ]
+    ]
+  },
+  {
     "slug": "nordschacht",
     "name": "Nordschacht",
     "for": "A concert hall in a salt mine",
@@ -103,7 +127,7 @@
     "ground": "#f0a9ae",
     "light": "#ff6f61",
     "brief": "Build the shop of Lomme, a small lantern with nine replaceable parts, each sold as a spare for ten years. Visitors must want it, trust that it can be repaired, choose a colour, and buy the lantern or one part. Use the taste-atlas skill.",
-    "walk": true,
+    "walk": false,
     "made": [
       [
         "The idea that won",

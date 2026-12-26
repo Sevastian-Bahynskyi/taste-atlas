@@ -35,10 +35,10 @@ export function freeIn(concert, lift) {
   for (let n = (lift - 1) * PER_LIFT + 1; n <= lift * PER_LIFT; n++) if (!t.has(n)) out.push(n);
   return out;
 }
-/** The n free lamps of a lift that hang closest together, nearest the front. */
+/** The n free lamps of a lift that hang closest together, as near as possible to the best row: far enough back to see over the stage. */
 export function together(concert, lift, n) {
-  const free = freeIn(concert, lift); let best = 0, spread = Infinity;
-  for (let i = 0; i + n <= free.length; i++) { const w = free[i + n - 1] - free[i]; if (w < spread) { spread = w; best = i; } }
+  const free = freeIn(concert, lift); let best = 0, worst = Infinity;
+  for (let i = 0; i + n <= free.length; i++) { const w = (free[i + n - 1] - free[i]) * 3 + Math.abs(place(free[i]).row - 8); if (w < worst) { worst = w; best = i; } }
   return free.slice(best, best + n);
 }
 /** Block position on the wall: column 0…23 from the left, row 0…19 from the floor. Seats lie the same way in the hall. */

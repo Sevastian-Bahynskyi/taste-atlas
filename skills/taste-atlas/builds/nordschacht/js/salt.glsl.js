@@ -4,12 +4,11 @@ float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.
 vec2 hash2(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= .5; } return s; }
-// Salt breaks into cubes. A cell is split four times at random places, which gives square panes of every size, as in a real cleavage face.
-// x = distance to the nearest edge (cells), y = one random number per pane, zw = -1…1 inside the pane
-vec4 cubes(vec2 p){ vec2 n = floor(p), lo = vec2(0.), hi = vec2(1.), f = fract(p); float id = hash(n + .5);
-  for (int i = 0; i < 4; i++) { vec2 s = hi - lo; bool wide = s.x * (.8 + .4 * hash(vec2(id, 1.))) > s.y; float c = .3 + .4 * hash(vec2(id * 57., float(i))); if (i > 1 && hash(vec2(id * 91., float(i))) < .3) break;
-    if (wide) { float m = lo.x + s.x * c; if (f.x < m) { hi.x = m; id = hash(vec2(id * 71., 3.)); } else { lo.x = m; id = hash(vec2(id * 71., 5.)); } } else { float m = lo.y + s.y * c; if (f.y < m) { hi.y = m; id = hash(vec2(id * 71., 7.)); } else { lo.y = m; id = hash(vec2(id * 71., 9.)); } } }
-  vec2 e = min(f - lo, hi - f); return vec4(min(e.x, e.y), id, (f - lo) / (hi - lo) * 2. - 1.); }`;
+// Rock salt is a mosaic of crystals grown into each other, each a little blocky and each turned its own way.
+// x = distance to the seam with the next crystal, y = one random number per crystal, zw = where we are inside it, along its own axes
+vec4 grains(vec2 p){ vec2 n = floor(p), f = fract(p), at = vec2(0.); float a = 9., b = 9., id = 0.;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(i, j), h = hash2(n + g), r = g + .5 + (h - .5) * .86 - f; float k = h.x * 6.283; r = mat2(cos(k), -sin(k), sin(k), cos(k)) * r; vec2 q = abs(r); float d = mix(length(r), max(q.x, q.y) * 1.25, .55) * (.82 + .36 * h.y); if (d < a) { b = a; a = d; id = fract(h.x * 7.31 + h.y * 3.17); at = r; } else if (d < b) b = d; }
+  return vec4(b - a, id, at); }`;
 
 /** Baked once at mount, one texel = 8 mm. r: how much the beds grey the light, g: iron (white, honey, coral), b: brightness of the crystals, a: relief.
  *  World metres in, so the beds of the old sea run straight across the saw cuts. */
@@ -20,9 +19,9 @@ void main(){ vec2 p = at + v * size;
   float stop = 0.; // the summers: one thin grey line each, in families, some of them bad
   for (int i = 0; i < 3; i++) { float k = i == 0 ? 1.1 : i == 1 ? 3.7 : 9.5, id = floor(f * k), u = fract(f * k), w = hash(vec2(id, float(i) * 7. + 2.)), thin = (i == 0 ? .10 : i == 1 ? .16 : .22) * (.35 + .65 * w); stop += smoothstep(thin, thin * .3, abs(u - .5 + .2 * (w - .5))) * w * w * (i == 0 ? 1.25 : i == 1 ? .85 : .4) * (.7 + .3 * noise(vec2(p.x * 1.3, id))); }
   float bed = f * .62, i0 = floor(bed), t = smoothstep(.3, .7, fract(bed)), iron = mix(hash(vec2(i0, 33.)), hash(vec2(i0 + 1., 33.)), t); iron = smoothstep(.25, .95, iron) * (.8 + .5 * noise(vec2(p.x * .16, f * .4) + 5.)); // colour changes bed by bed
-  vec4 c = cubes(p * 3.1 + .3), c2 = cubes(p * 8.3 + 7.); float cloud = noise(p * vec2(.7, 1.1) + 11.);
-  float bright = .56 + (c.y - .5) * .5 + (c2.y - .5) * .42 + .12 * c.z * (c.y - .5) + .3 * (cloud - .5); bright += .32 * smoothstep(.035, .0, c.x) * step(.45, c.y) + .22 * smoothstep(.06, 0., c2.x) * step(.6, c2.y);
-  float relief = c.y * .5 + c2.y * .22 + .22 * c.z * (c.y - .5) + .06 * noise(p * 30.);
+  vec4 c = grains(p * 9. + .3), c2 = grains(p * 21. + 7.); float cloud = noise(p * vec2(.7, 1.1) + 11.), veil = fbm(p * vec2(1.6, 2.3) + 31.);
+  float bright = .50 + (c.y - .5) * .42 + (c2.y - .5) * .34 + .55 * (cloud - .5) + .5 * (veil - .5); bright -= .16 * smoothstep(.05, 0., c.x) + .08 * smoothstep(.07, 0., c2.x);
+  float relief = c.y * .35 + c2.y * .2 + .3 * dot(c.zw, vec2(c.y - .5, .5 - fract(c.y * 9.))) + .10 * noise(p * 30.) + .5 * veil;
   gl_FragColor = vec4(clamp(stop * 1.05, 0., 1.), clamp(iron, 0., 1.), clamp(bright, 0., 1.), clamp(relief, 0., 1.)); }`;
 
 /** Grey layers (anhydrite and clay) only take light away, a little more red than blue, so they stay cool. */
