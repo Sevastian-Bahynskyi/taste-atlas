@@ -72,6 +72,30 @@
     ]
   },
   {
+    "slug": "it-stands",
+    "name": "It Stands",
+    "for": "Structural engineers",
+    "idea": "Every block of text holds up the one above it. Pull one out and the load finds another way.",
+    "ground": "#ffffff",
+    "light": "#d9dde2",
+    "brief": "Build the site of a small office of structural engineers: what they do, what it costs, how to write to them. Black on white, no pictures. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "The layout is worked out like a building. Type is bold where it carries, and thin lines show where the weight goes."
+      ],
+      [
+        "Turned down",
+        "Letting the page collapse. Staying up is what engineers sell."
+      ],
+      [
+        "What was hard",
+        "Lines of type that keep their exact width while their weight changes. Each line finds its own letter width, many times a second."
+      ]
+    ]
+  },
+  {
     "slug": "three-seconds-behind",
     "name": "Three Seconds Behind",
     "for": "A team of simultaneous interpreters",

@@ -1,0 +1,35 @@
+@import url("../../../kit/css/reset.css");
+@font-face { font-family: "Anybody"; src: url("../fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: block; }
+:root { --gutter: clamp(18px, 3vw, 56px); color-scheme: light; }
+html { background: #fff; overflow-x: clip; overflow-y: scroll; }
+:focus-visible { outline: 3px solid; outline-offset: 3px; border-radius: 0; } body { margin: 0; background: #fff; color: #000; font-family: "Anybody", "Arial Narrow", Arial, sans-serif; font-kerning: none; -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-y: scroll; }
+.spoken { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Before the script runs, or without it: the same storeys, standing still. */
+:root:not(.set) { & .storey { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem; padding-block: 1rem 3rem; } & :is(h1, h2) { grid-column: 1 / -1; margin: 0; font-size: clamp(2.6rem, 9vw, 9rem); line-height: 0.95; font-variation-settings: "wght" 300; } & .storey p { margin: 0; font-size: 1.25rem; line-height: 1.3; } & .storey br { display: none; } & :is(.tools, .tally, .tower) { display: none; } & .view { position: static; color: inherit; padding: 3rem var(--gutter) 0; max-inline-size: none; } & .stage { block-size: auto; position: static; } & .foot { position: static; } }
+main { margin-inline: var(--gutter); }
+.set .storey { position: relative; }
+.beam { position: absolute; inset: 0 0 auto; block-size: calc(100% * 0); }
+.beam span { position: absolute; left: 0; line-height: 1; white-space: pre; transform-origin: 0 0.7775em; }
+.lines { position: absolute; max-inline-size: none; pointer-events: none; }
+.set .col { position: absolute; margin: 0; touch-action: pan-y; cursor: grab; } .set .col.held { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.set .col p { margin: 0; } .set .col p span { display: block; white-space: pre; }
+.head { display: flex; justify-content: space-between; align-items: center; inline-size: 100%; block-size: 2.875rem; padding: 0; border: 0; border-block-start: 3px solid; background: #fff; color: inherit; font: inherit; font-size: 1rem; cursor: grab; }
+.col.held { z-index: 3; } .col.held p, .col.held .head { background: #fff; } .col.gone p, .col.gone .after { visibility: hidden; } .col.gone .head { border-block-start-style: dashed; border-block-start-width: 1px; } .col.gone .t { display: none; }
+.beam .breaks { background: #000; color: #fff; } .col.breaks p span { background: #000; color: #fff; }
+.prop { position: absolute; border-inline: 2px solid; background: linear-gradient(#000, #000) 50% 0 / 220% 4px no-repeat, linear-gradient(#000, #000) 50% 62% / 100% 10px no-repeat, linear-gradient(#000, #000) 50% 100% / 100% 4px no-repeat, #fff; }
+.say { position: absolute; z-index: 4; background: #000; color: #fff; padding: 1rem 1.1rem 1.1rem; font-size: 1.25rem; line-height: 1.25; font-variation-settings: "wght" 460, "wdth" 92; } .say p { margin: 0; }
+.say button { margin-block-start: 0.8rem; min-block-size: 2.75rem; padding: 0 1rem; border: 0; background: #fff; color: #000; font: inherit; cursor: pointer; }
+.head .do { text-decoration: underline; text-underline-offset: 0.2em; }
+a { color: inherit; }
+.roof { display: flex; justify-content: space-between; align-items: baseline; margin-inline: var(--gutter); padding-block: 1rem 0.6rem; font-size: 1.125rem; font-variation-settings: "wght" 300; }
+.roof a { text-decoration: none; display: inline-block; padding-block: 0.6rem; } .roof nav a { margin-inline-start: 1.2rem; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.roof nav { white-space: nowrap; } @media (width < 400px) { .roof { font-size: 1rem; } .roof nav a { margin-inline-start: 0.7rem; } }
+.set .after { padding-block: 0.9rem 0.3rem; } .write { font-size: 1.25rem; font-variation-settings: "wght" 800, "wdth" 90; text-underline-offset: 0.2em; }
+.ground { background: #000; color: #fff; } .set .ground { block-size: 330svh; } .stage { position: sticky; inset-block-start: 0; block-size: 100svh; overflow: hidden; touch-action: pan-y; }
+.tower { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; }
+.gets { position: absolute; inset-inline: var(--gutter); inset-block-end: 12%; margin: 0; font-size: clamp(2.6rem, 9vw, 9rem); line-height: 0.95; font-variation-settings: "wght" 900, "wdth" 80; pointer-events: none; }
+.view { position: absolute; inset-inline: var(--gutter); inset-block-start: 9svh; color: #000; max-inline-size: 50vw; }
+.still { margin: 0; font-size: clamp(3.4rem, 11.5vw, 12rem); line-height: 0.86; letter-spacing: -0.02em; font-variation-settings: "wght" 130, "wdth" 86; } .tally { font-size: 1.375rem; line-height: 1.35; max-inline-size: 30ch; margin-block: 1.6rem 1.2rem; font-variation-settings: "wght" 420; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; } .tools button { min-block-size: 3rem; padding-inline: 1.2rem; border: 2px solid; background: #fff; color: #000; font: inherit; font-size: 1.125rem; cursor: pointer; } .tools button[hidden] { display: none; }
+.foot { position: absolute; inset: auto 0 0; padding: 1.5rem var(--gutter) 1.6rem; display: grid; grid-template-columns: max-content minmax(0, 21rem); align-items: end; gap: 0.8rem 3rem; } .foot p { margin: 0; } .foot p:first-child { font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-variation-settings: "wght" 860, "wdth" 86; } .foot a { text-underline-offset: 0.16em; }
+@media (width < 700px) { .view { max-inline-size: none; inset-block-start: 4rem; } .foot { grid-template-columns: minmax(0, 1fr); } .view .still { font-size: 17.5vw; } .tally { font-size: 1.125rem; margin-block: 0.9rem 0.9rem; max-inline-size: none; } }
