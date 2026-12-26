@@ -35,7 +35,7 @@
 
 /* all of them, small, ajar: the leaves open a little further under your hand */
 .bd-all { position: relative; background: #08080a; padding-block: var(--s8) var(--sec-bottom); }
-.bd-all ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 15vw, 230px), 1fr)); gap: var(--s8) var(--s6); }
+.bd-all ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s8) var(--s6); }
 .bd-card { display: block; color: var(--b); text-decoration: none; }
 .bd-door { position: relative; display: block; aspect-ratio: 5 / 8; perspective: 620px; border: 6px solid #1b1b1e; border-bottom: 0; background: var(--ground); box-shadow: 0 0 0 1px color-mix(in srgb, var(--light) 60%, transparent), 0 0 60px -8px color-mix(in srgb, var(--light) 55%, transparent); }
 .bd-door img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
@@ -65,7 +65,7 @@
   .bd-stage::after { background: linear-gradient(transparent, rgb(6 6 7 / .84) 40%); }
   .bd-name { font-size: min(5.25rem, 10.6vw); margin-bottom: var(--s2); } .bd-n { display: none; }
   .bd-acts { margin-top: var(--s3); } .bd-acts .btn { flex: 1; justify-content: center; padding-inline: 12px; white-space: nowrap; }
-  .bd-all ul { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s5); } .bd-card b { margin-top: 62px; font-size: 1.375rem; } .bd-door::after { height: 3.25rem; }
+  .bd-all ul { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 40%), 1fr)); gap: var(--s7) var(--s5); } .bd-card b { margin-top: 62px; font-size: 1.375rem; } .bd-door::after { height: 3.25rem; }
 }
 /* a phone on its side: the door stands right, the words left of it */
 @media (max-height: 519px) and (min-aspect-ratio: 95/100) {
