@@ -24,7 +24,7 @@ export function shotAt(s, t, aspect, art, { cam = null } = {}) {
   // Mastheads belong to the place, not to the screen: they are set up from the camera of their own chapter and stay there.
   const tall = aspect < TALL, open = pose(0.35, 0, aspect), hole = pose(4.4, 0, aspect);
   let word = null;
-  if (s < 1.6) word = board(open, art.words.universe, { d: 32, w: 0.92, h: tall ? 0.25 : 0.27, up: tall ? 0.25 : 0.18, aspect, lamp: [0, 1, 0], fall: 0.020, a: 1 - smooth(0.95, 1.35, s) });
+  if (s < 1.6) word = board(open, art.words.universe, { d: 32, w: tall ? 0.92 : 0.88, h: tall ? 0.25 : 0.27, up: tall ? 0.25 : 0.18, aspect, lamp: [0, 1, 0], fall: 0.020, a: 1 - smooth(0.95, 1.35, s) });
   else if (s > 3.5) {
     // The word arrives whole, above the hole; then it is pulled down behind it and torn.
     const pull = smooth(4.20, 4.62, s), up = tall ? 0.115 : 0.315 * (1 - pull);

@@ -24,6 +24,30 @@
     ]
   },
   {
+    "slug": "the-rail",
+    "name": "The Rail",
+    "for": "A racecourse seen from the fence",
+    "idea": "Eleven horses gallop behind a white fence, and only while you move. Stop, and they stand still.",
+    "ground": "#35c45a",
+    "light": "#35c45a",
+    "brief": "Build The Rail, a racecourse seen from the fence. Visitors want the race days, the runners, the going, a ticket and the train home. Showpiece, with practical parts that work. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "At the rail you only see slices of a horse, and your eye makes the gallop. So the fence is the machine: six drawings cut into slices, and bars that move when you do."
+      ],
+      [
+        "Turned down",
+        "A running horse behind painted bars, because it would run without them. Odds and a bet slip, because you can follow a horse without paying."
+      ],
+      [
+        "What was hard",
+        "The legs went soft, because two drawings showed in every gap. The gap is now a little more than one slice, and the fence stops where the first horse is clear."
+      ]
+    ]
+  },
+  {
     "slug": "nordschacht",
     "name": "Nordschacht",
     "for": "A concert hall in a salt mine",
@@ -103,7 +127,7 @@
     "ground": "#74cc5c",
     "light": "#74dc58",
     "brief": "Build Havelod, the app a shared allotment garden uses to decide who waters, what is ripe and what is free to take, and its one-page site. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others. Use the taste-atlas skill.",
-    "walk": true,
+    "walk": false,
     "made": [
       [
         "The idea that won",

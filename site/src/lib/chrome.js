@@ -313,9 +313,10 @@ function initWhere(nav, openIndex) {
   const where = nav.querySelector(".chrome-where"), n = where.querySelector(".chrome-where-n"), t = where.querySelector(".chrome-where-t");
   const prog = nav.querySelector(".chrome-prog");
   where.addEventListener("click", openIndex);
-  let tops = [], max = 1, cur = -2, lastY = -1;
+  let tops = [], foot = Infinity, max = 1, cur = -2, lastY = -1;
   const measure = () => {
     tops = SECTIONS.map(([id]) => { const el = document.getElementById(id); return el ? el.getBoundingClientRect().top + scrollY : Infinity; });
+    const f = document.getElementById("footer"); foot = f ? f.getBoundingClientRect().top + scrollY : Infinity; // no name down there: it belongs to no section
     max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     lastY = -1;
   };
@@ -331,6 +332,7 @@ function initWhere(nav, openIndex) {
     const probe = y + view.h * 0.45;
     let i = -1;
     for (let k = 0; k < tops.length; k++) if (tops[k] <= probe) i = k;
+    if (foot <= probe) i = -1;
     if (i === cur) return;
     cur = i;
     nav.classList.toggle("has-where", i >= 0);

@@ -10,7 +10,8 @@ import "./universe.css";
 import { mountIce } from "../lib/ice/ice.js";
 import { gsap, onFrame, reduced, view, lenis } from "../lib/motion.js";
 import { tile, layer, warm, upload } from "../lib/stage.js";
-import { goTo } from "../lib/chrome.js";
+import { goTo, scrollToTarget } from "../lib/chrome.js";
+import { installMarkup, mountInstall } from "../lib/install.js";
 import { createCosmos } from "../lib/cosmos/render.js";
 import { layout, toWorld, crest } from "../lib/cosmos/world.js";
 import { pose, facing, SCORE, LENGTH, BH, RS } from "../lib/cosmos/path.js";
@@ -74,12 +75,11 @@ export default {
           <div class="uni-card" role="status" aria-live="polite"><span class="uni-card-k"></span><strong class="uni-card-t"></strong><span class="uni-card-d"></span><span class="uni-card-p"></span></div>
         </div>
         <canvas class="uni-grey" aria-hidden="true"></canvas>
-        <button class="uni-ice" type="button" data-cursor="Hold" aria-label="Everything here is average, and frozen. Hold or press to break out of the ice; again to thaw it and see the gallery inside." disabled>
+        <button class="uni-ice" type="button" data-cursor="Hold" aria-label="Everything here is average, and frozen. Hold or press to break out of the ice; again to thaw it and see the finished sites inside." disabled>
           <span class="uni-hold">Hold or scroll to break out</span>
         </button>
         <div class="uni-end">
-          <p class="uni-p">All of it is one folder your agent reads before it writes a line of interface.</p>
-          <a class="btn go" href="#install" data-cursor="Install">Install the skill</a>
+          ${installMarkup}
         </div>
         <ol class="uni-rail" aria-label="Chapters">${CH.map((c, i) => `<li><button type="button" data-i="${i}" data-cursor="Go">${c.name}</button></li>`).join("")}</ol>
       </div>`;
@@ -141,6 +141,9 @@ export default {
     const yAt = (s) => el.getBoundingClientRect().top + lenis.scroll + (stepped ? nearestStill(s) : s) * H;
     const go = (s, o = {}) => lenis.scrollTo(yAt(s), stepped ? { immediate: true } : { duration: 1.6, ...o });
     railBtns.forEach((b, i) => b.addEventListener("click", () => go(CH[i].go, { duration: Math.min(5.5, 1.2 + Math.abs(CH[i].go - S) * 0.9) })));
+    // Every "Install" on the page leads to the last screen, where the command is.
+    mountInstall(end);
+    document.addEventListener("click", (e) => { if (!e.target.closest?.('a[href="#install"]') || e.metaKey || e.ctrlKey) return; e.preventDefault(); scrollToTarget(yAt(LENGTH)); }, true);
     const ice = mountIce(button, {
       webgl: !noGL,
       page: () => greyCv,
@@ -319,6 +322,8 @@ export default {
       return pool[i];
     }
     const nodeOf = new Map();
+    // Where the masthead stands while the first chapter opens: no name may sit on its letters.
+    const mastBox = () => (view.w / H < TALL ? { l: 0, r: view.w, t: H * 0.12, b: H * 0.38 } : { l: 0, r: view.w, t: H * 0.2, b: H * 0.46 });
     function drawLabels(cam, rot, avoid) {
       const wants = [], armsOn = S < 0.95 && !focus.s, namesOn = S > 1.0 && S < 2.3, pairs = stringsOn > 0.4;
       if (armsOn) for (const m of marks) {
@@ -403,7 +408,7 @@ export default {
           boxes = [...(copies[ci] ? [...copies[ci].children].map((n) => box(n, 14)) : []), box(rail, 10), box(find.box, 10), { l: 0, t: 0, r: view.w, b: 76 }];
         }
         fade(find.box, 1 * (1 - smooth(3.3, 3.45, S)));
-        drawLabels(cam, rot, boxes); drawStrings(stepped ? 1e4 : dt, cam, rot);
+        drawLabels(cam, rot, S < 0.6 ? [...boxes, mastBox()] : boxes); drawStrings(stepped ? 1e4 : dt, cam, rot);
         if (noGL) [...sky.children].forEach((n, i) => n.classList.toggle("on", STILLS[i] === S));
         if (hot && hot.on) {
           if (phone()) card.style.transform = `translate3d(16px,${(H - cardH - 88).toFixed(0)}px,0)`;

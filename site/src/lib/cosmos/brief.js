@@ -4,15 +4,19 @@ import { reduced } from "../motion.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const KINDS = ["element", "style", "effect"];
-// Element names as they read inside a sentence.
-const ASK = { "Type in motion": "moving type", Hero: "a hero", "Tab bar": "a tab bar", Footer: "a footer", Cursor: "a cursor", Navigation: "navigation", Onboarding: "onboarding" };
-const said = (s) => ASK[s.t] ?? s.t.toLowerCase();
+// What an element is called when somebody asks for one.
+const ASK = {
+  Navigation: "a menu", "Tab bar": "a tab bar", Buttons: "buttons", "Toggles and pickers": "a toggle", Forms: "a form", Hero: "a first screen", Steps: "a how-it-works part", Lists: "a list of projects",
+  "Cards and carousels": "a gallery", "Sheets and modals": "a sheet", Footer: "a footer", Backgrounds: "a background", "Type in motion": "a moving headline", "Scroll and pointer": "a scroll scene", Cursor: "a cursor",
+  Transitions: "a page transition", "Numbers and data": "a big number", "Empty, 404, loaders": "a 404 page", Onboarding: "a welcome screen", "Logos in motion": "a moving logo",
+};
+const say1 = { element: (s) => ASK[s.t] ?? s.t.toLowerCase(), style: (s) => s.t.split(" / ")[0].replace(/ style$/i, ""), effect: (s) => s.t.split(",")[0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) };
 
 export const briefMarkup = `
   <div class="uni-brief">
-    <p class="uni-ask"><span>Build </span><button type="button" class="uni-slot k-element" data-kind="element"></button><span> in </span><button type="button" class="uni-slot k-style" data-kind="style"></button><span> with </span><button type="button" class="uni-slot k-effect" data-kind="effect"></button></p>
+    <p class="uni-ask"><span>Build </span><button type="button" class="uni-slot k-element" data-kind="element"></button><span> in </span><button type="button" class="uni-slot k-style" data-kind="style"></button><span> style, with the </span><button type="button" class="uni-slot k-effect" data-kind="effect"></button><span> effect.</span></p>
     <div class="uni-brief-do">
-      <button type="button" class="btn go uni-copyask" data-cursor="Copy">Copy the brief</button>
+      <button type="button" class="btn go uni-copyask" data-cursor="Copy">Copy prompt</button>
       <button type="button" class="btn uni-shuffle" data-cursor="Shuffle">Shuffle</button>
     </div>
     <p class="sr" role="status" aria-live="polite"></p>
@@ -23,14 +27,14 @@ export function mountBrief(root, stars, start, changed) {
   const box = root.querySelector(".uni-brief"), slots = Object.fromEntries([...box.querySelectorAll(".uni-slot")].map((b) => [b.dataset.kind, b])), say = box.querySelector("[role=status]");
   const byKind = Object.fromEntries(KINDS.map((k) => [k, stars.filter((s) => s.kind === k)])), three = {};
   const any = (list) => list[Math.floor(Math.random() * list.length)];
-  const text = () => `Build ${said(three.element)} in ${three.style.t} with ${three.effect.t}. Use the taste-atlas skill.`;
+  const text = () => `Build ${say1.element(three.element)} in ${three.style.t.replace(/ style$/i, "")} style, with the "${three.effect.t}" effect. Use the taste-atlas skill.`;
   /** What suits a: of a kind, best match with b as well if there is one. */
   function suits(kind, a, b, skip) {
     const of = (s) => (s ? s.rel.filter((r) => r.kind === kind && r !== skip) : []), A = of(a), both = A.filter((r) => b?.rel.includes(r));
     return both[0] ?? A[0] ?? of(b)[0] ?? null;
   }
   function show(star) {
-    for (const k of KINDS) { slots[k].innerHTML = esc(k === "element" ? said(three[k]) : three[k].t); slots[k].setAttribute("aria-label", `${k}: ${three[k].t}. Try another`); }
+    for (const k of KINDS) { slots[k].innerHTML = esc(say1[k](three[k])); slots[k].setAttribute("aria-label", `${k}: ${three[k].t}. Try another`); }
     changed(three, star);
   }
   function pick(s, quiet) {
@@ -51,8 +55,8 @@ export function mountBrief(root, stars, start, changed) {
   const copy = box.querySelector(".uni-copyask"); let timer;
   copy.addEventListener("click", async () => {
     let ok = true; try { await navigator.clipboard.writeText(text()); } catch { ok = false; }
-    copy.textContent = ok ? "Copied" : "Could not copy"; clearTimeout(timer); timer = setTimeout(() => { copy.textContent = "Copy the brief"; }, reduced ? 2400 : 1600);
-    say.textContent = ok ? "Brief copied" : text();
+    copy.textContent = ok ? "Copied" : "Could not copy"; clearTimeout(timer); timer = setTimeout(() => { copy.textContent = "Copy prompt"; }, reduced ? 2400 : 1600);
+    say.textContent = ok ? "Prompt copied" : text();
   });
   return { three, pick, box };
 }

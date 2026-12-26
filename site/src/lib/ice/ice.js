@@ -1,17 +1,10 @@
 // The Round 10 shard. It arrives as the average page: flat grey filling the frame, because the camera is right up against
 // one face of the ice with that page frozen into it. Cracks run out from where you hold, the camera breaks away, and the
-// shard hangs before the wordmark. Held again it thaws, and the Atlas gallery is inside.
+// shard hangs before the wordmark. Held again it thaws, and the sites the skill built are inside.
 import * as THREE from "three";
 import { onFrame, reduced } from "../motion.js";
-import { rng, noise3, fbm, clamp, smooth, damp, canvas } from "../align/lib/kit-show.js";
-import { picture } from "../align/pics.js";
-import jacket from "../../assets/kit/portrait-4.webp";
-import flowers from "../../assets/kit/texture-1.webp";
-import dunes from "../../assets/kit/nature-1.webp";
-import sneaker from "../../assets/kit/product-3.webp";
-import street from "../../assets/kit/arch-3.webp";
-import waves from "../../assets/kit/texture-2.webp";
-import arch from "../../assets/kit/arch-1.webp";
+import { rng, noise3, fbm, clamp, smooth, damp, canvas } from "./kit-show.js";
+import entries from "../../data/builds.json";
 
 function shardGeometry(seed, { N = 38, half = [0.62, 0.86, 0.5], round = 0.075, chips = 12, bite = 1 } = {}) {
   const n3 = noise3(seed), r = rng(seed * 7 + 3), V = THREE.Vector3;
@@ -116,7 +109,7 @@ function studioEnv(renderer) {
 
 const BG_VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const BG_FRAG = `
-uniform sampler2D uText; uniform float uTime, uThaw, uAspect, uEnter; uniform vec2 uRes;
+uniform sampler2D uText; uniform float uTime, uThaw, uAspect, uEnter, uUp; uniform vec2 uRes;
 varying vec2 vUv;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
@@ -131,7 +124,7 @@ float stars(vec2 px, float cell, float keep, float sharp){
   return exp(-d * d / (sharp * (.35 + 1.4 * s))) * (.25 + .75 * s * s) * (.55 + .45 * sin(uTime * (.7 + 2.4 * hash(id + 1.3)) + h * 40.));
 }
 void main(){
-  vec2 px = vUv * uRes, p = vec2((vUv.x - .5) * uAspect, vUv.y - .5);
+  vec2 px = vUv * uRes, p = vec2((vUv.x - .5) * uAspect, vUv.y - .5 - uUp);
   vec3 col = vec3(.043, .043, .047);
   // a faint galaxy lane behind the shard
   float lane = dot(p, normalize(vec2(.42, 1.))) + .08 * sin(p.x * 3.1 + 1.3);
@@ -150,13 +143,13 @@ void main(){
     col += vec3(.48,.68,.86) * exp(-d * d * 310. - dot(beam,beam) * 72.) * (1. - uThaw);
   }
   col += vec3(.18,.1,.065) * exp(-12. * dot(p + vec2(.23,.18), p + vec2(.23,.18)));
-  vec2 title = (vUv - .5) / vec2(.945, min(.28, uAspect * .18)) + .5;
+  vec2 title = (vUv - .5 - vec2(0., uUp)) / vec2(.945, min(.28, uAspect * .18)) + .5;
   if (uAspect < .9) {
-    float row = sign(vUv.y - .5);
-    float h = min(.16, uAspect * .33);
-    float gap = min(.165, uAspect * .30);
+    float y = vUv.y - .5 - uUp, row = sign(y);
+    float h = min(.13, uAspect * .29);
+    float gap = min(.19, uAspect * .42);
     title.x = (vUv.x - .5) / .94 + .5;
-    title.y = .5 + row * .5 * clamp((abs(vUv.y - .5) - gap) / h, .001, .999);
+    title.y = .5 + row * .5 * clamp((abs(y) - gap) / h, .001, .999);
   }
   float ink = texture2D(uText, clamp(title, 0., 1.)).a;
   col = mix(col, vec3(.965,.948,.91), ink * (.98 - .52 * uThaw) * smoothstep(.30,.60,uEnter));
@@ -165,17 +158,19 @@ void main(){
   #include <colorspace_fragment>
 }`;
 
+// TASTE and ATLAS stand apart, and the ice hangs in the room between them: beside each other on a wide screen, one above the
+// other on a tall one. Nothing of the name is ever behind the ice.
+const WORD = 0.335;                       // a word's share of the width on a wide screen
 function wordmark(portrait) {
   const { c, x } = canvas(2048, portrait ? 2048 : 512);
-  x.font = '870 320px "Anybody", sans-serif';
+  x.font = portrait ? '870 320px "Anybody", sans-serif' : 'condensed 870 320px "Anybody", sans-serif';
   x.fillStyle = "#fff";
-  const lines = portrait ? ["TASTE", "ATLAS"] : ["TASTE ATLAS"];
-  const h = c.height / lines.length;
-  lines.forEach((text, i) => {
+  const h = portrait ? 1024 : 512, w = portrait ? c.width : c.width * WORD;
+  [["TASTE", 0, h], ["ATLAS", portrait ? 0 : c.width - w, portrait ? 2 * h : h]].forEach(([text, left, foot]) => {
     const m = x.measureText(text);
     x.save();
-    x.translate(4, (i + 1) * h - 12);
-    x.scale((c.width - 8) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight), (h - 24) / m.actualBoundingBoxAscent);
+    x.translate(left + 16, foot - 12);
+    x.scale((w - 32) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight), (h - 24) / m.actualBoundingBoxAscent);
     x.fillText(text, m.actualBoundingBoxLeft, 0);
     x.restore();
   });
@@ -196,19 +191,11 @@ const FROZEN = `
   gl_FragColor.rgb += vec3(.62,.84,1.) * crack * open * onFace * (1. - uAway) * .75;
 `;
 
+// Inside the ice: the sites this skill built, nine pictures on one sheet.
 async function gallery() {
-  const sources = [waves, jacket, street, 0, flowers, 7, arch, sneaker, dunes];
-  const { c, x } = canvas(1536, 1920);
-  await Promise.all(sources.map(async (src, i) => {
-    let img;
-    if (typeof src === "number") img = picture(src, 512, 640);
-    else {
-      img = new Image();
-      img.src = src;
-      try { await img.decode(); } catch { img = picture(i, 512, 640); }
-    }
-    x.drawImage(img, (i % 3) * 512, Math.floor(i / 3) * 640, 512, 640);
-  }));
+  const { c, x } = canvas(1536, 1920), pics = await Promise.all(entries.slice(0, 9).map(async (b) => { const img = new Image(); img.src = `./doors/${b.slug}.webp`; try { await img.decode(); return img; } catch { return null; } }));
+  const good = pics.filter(Boolean);
+  if (good.length) for (let i = 0; i < 9; i++) x.drawImage(good[i % good.length], 0, 0, 640, 800, (i % 3) * 512, Math.floor(i / 3) * 640, 512, 640);
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;
   map.wrapT = THREE.RepeatWrapping;
@@ -219,7 +206,7 @@ async function gallery() {
 // physical material clips the pictures to the chips and leaves the studio reflections intact.
 const INTERIOR = `
   vec2 posInIce = (vWorldPosition.xy - uCentre) / uSize;
-  vec2 film = posInIce - normal.xy * (.18 - .09 * uThaw);
+  vec2 film = posInIce - normal.xy * (.18 - .15 * uThaw);
   film = mat2(.989, .148, -.148, .989) * film;
   float col = floor(film.x / .69 + 1.5);
   vec2 cell = vec2(film.x / .69 + 1.5, film.y / .8625 + .5);
@@ -249,7 +236,7 @@ function create(host, map, page) {
     uText: { value: null }, uGallery: { value: map }, uTime: { value: 0 }, uEnter: { value: 1 },
     uThaw: { value: 0 }, uFilm: { value: 0 }, uCentre: { value: new THREE.Vector2() }, uSize: { value: 1 },
     uAspect: { value: 1 }, uRes: { value: new THREE.Vector2() },
-    uPage: { value: new THREE.CanvasTexture(page()) }, uFlat: { value: 1 }, uCrack: { value: 0 }, uAway: { value: 0 }, uHit: { value: new THREE.Vector2() }, uStand: { value: 1.5 }, uTan: { value: new THREE.Vector2(1, 1) }, uK: { value: 1 },
+    uPage: { value: new THREE.CanvasTexture(page()) }, uFlat: { value: 1 }, uCrack: { value: 0 }, uUp: { value: 0 }, uAway: { value: 0 }, uHit: { value: new THREE.Vector2() }, uStand: { value: 1.5 }, uTan: { value: new THREE.Vector2(1, 1) }, uK: { value: 1 },
   };
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     uniforms: u, vertexShader: BG_VERT, fragmentShader: BG_FRAG, toneMapped: false, depthWrite: false,
@@ -297,7 +284,8 @@ function create(host, map, page) {
       u.uText.value?.dispose();
       u.uText.value = wordmark(portrait);
     }
-    size = Math.min(1.03, a * 1.42);
+    // The ice fills the room between the words; everything stands a little above the middle, with the command below.
+    size = Math.min(1.03, a * (portrait ? 1.6 : 0.62), portrait ? 0.68 : 2); u.uUp.value = portrait ? 0.09 : 0.075;
     // Where the camera first stands: near enough that the front face covers the frame, whatever its shape.
     stand = .5 * size + Math.min(.86 * size / (2 * TAN * a), 1.25 * size / (2 * TAN));
     u.uK.value = size; u.uStand.value = stand; u.uTan.value.set(TAN * a, TAN);
@@ -328,7 +316,8 @@ function create(host, map, page) {
       if (hit) u.uHit.value.set(hit.x, hit.y);
       shard.scale.setScalar(k);
       // It leaves the frame face on, then sways: mostly the side with the frozen page towards you.
-      shard.position.y = .035 * Math.sin(time * .62) * away;
+      const up = u.uUp.value * 2 * TAN * FAR * away;
+      shard.position.y = up + .035 * Math.sin(time * .62) * away;
       shard.rotation.set((.16 * Math.sin(time * .32 + .6) + .10 + y) * away, (.40 + .34 * Math.sin(time * .21) + x) * away, .12 * Math.cos(time * .27) * away);
       shard.quaternion.slerp(face, thaw);
       ice.roughness = .96 - .88 * thaw;
@@ -342,7 +331,7 @@ function create(host, map, page) {
       fragments.forEach((f, i) => {
         const a = i * 2.4 + time * (.06 + .013 * i);
         const r = (1.14 + i * .05 + .15 * thaw) * k;
-        f.position.set(Math.sin(a + .42) * r, Math.cos(a + .42) * r * .88, Math.cos(a) * .46);
+        f.position.set(Math.sin(a + .42) * r, up + Math.cos(a + .42) * r * .88, Math.cos(a) * .46);
         const s = k * [.072, .025, .04, .055, .024][i];
         f.scale.set(s, s * 1.45, s * .75);
         f.rotation.set(a * 3, a * 5, a);
