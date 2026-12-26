@@ -159,7 +159,7 @@ export default function Cut(): ReactElement {
               <Text style={{ fontSize: 22, fontWeight: "600", color: ink }}>Bell table lamp</Text>
               <Text style={{ fontSize: 21, fontWeight: "500", color: ink }}>€235</Text>
             </View>
-            <Text style={{ fontSize: 16, color: "#675f58", marginTop: 6 }}>Vermilion enamel · 34 cm</Text>
+            <Text style={{ fontSize: 16, color: "#675f58", marginTop: 6 }}>Vermilion enamel, 34 cm tall</Text>
           </>
         )}
       </ScrollView>

@@ -24,8 +24,8 @@ export const meta = {
 
 const trips = [
   { city: "Reykjavík", code: "KEF", gate: "A12", seconds: 18 * 60 + 8, x: 82, y: 112 },
-  { city: "Lisbon", code: "LIS", gate: "B05", seconds: 42 * 60 + 36, x: 127, y: 247 },
-  { city: "Athens", code: "ATH", gate: "C24", seconds: 56 * 60 + 52, x: 261, y: 251 },
+  { city: "Lisbon", code: "LIS", gate: "B05", seconds: 42 * 60 + 36, x: 118, y: 276 },
+  { city: "Athens", code: "ATH", gate: "C24", seconds: 56 * 60 + 52, x: 246, y: 284 },
 ];
 
 const Globe = memo(function Globe({ size, route }: { size: number; route: number }): ReactElement {
@@ -158,7 +158,7 @@ export default function DepartureFlaps(): ReactElement {
         alignItems: "center",
       }}
     >
-      <Text style={s.eyebrow}>FROM COPENHAGEN</Text>
+      <Text style={s.eyebrow}>From Copenhagen</Text>
       <Text style={s.city} adjustsFontSizeToFit numberOfLines={1} maxFontSizeMultiplier={1.2}>
         {trips[route].city}
       </Text>
@@ -178,7 +178,7 @@ export default function DepartureFlaps(): ReactElement {
           )}
         </View>
         <Text maxFontSizeMultiplier={1.3} style={s.caption}>
-          {seconds ? "MIN   /   SEC TO BOARDING" : "BOARDING NOW"}
+          {seconds ? "until boarding" : "Boarding now"}
         </Text>
       </View>
       <View style={{ width: "100%", paddingHorizontal: 22 }}>
@@ -211,8 +211,7 @@ export default function DepartureFlaps(): ReactElement {
 const s = StyleSheet.create({
   eyebrow: {
     color: "#a6bfde",
-    letterSpacing: 2,
-    fontSize: 12,
+    fontSize: 16,
     textAlign: "center",
     marginHorizontal: 18,
     fontWeight: "600",
@@ -220,10 +219,9 @@ const s = StyleSheet.create({
   city: { fontSize: 44, fontWeight: "700", color: "#f8fafc", letterSpacing: -1.4, marginTop: 6, marginHorizontal: 22 },
   board: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 15 },
   caption: {
-    fontSize: 12,
-    letterSpacing: 1.6,
+    fontSize: 16,
     color: "#fff",
-    marginTop: 21,
+    marginTop: 14,
     fontWeight: "700",
     backgroundColor: "#061123dc",
     paddingHorizontal: 10,

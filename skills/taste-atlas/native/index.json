@@ -313,6 +313,7 @@
       "when": "detail screens led by one strong picture: a place, a dish, an album, a product",
       "deps": [
         "react-native-reanimated",
+        "react-native-svg",
         "expo-blur",
         "expo-haptics"
       ],

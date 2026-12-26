@@ -20,6 +20,7 @@ const titles = {
 };
 const title = (id) => titles[id] || id.replaceAll("-", " and ").replace(/^./, (c) => c.toUpperCase());
 const poster = (item, at) => (item.screens ? `../flows/${item.id}-${at || item.screens[0].id}.webp` : `../previews/${item.id}.webp`);
+const large = (item, at) => poster(item, at).replace(/flows|previews/, "covers"); // the same still, sharp at the size of a whole phone
 const picture = (src) => `<img loading="lazy" decoding="async" width="504" height="1096" alt="" src="${src}">`;
 const press = `<i class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg></i>`;
 
@@ -149,8 +150,10 @@ function grow(from, out) {
 }
 
 /** The clock and battery over the live app, dark on a light screen and light on a dark one: the still of that screen tells which. */
+const HOUR = { "f-dawn-list": "5:12", "f-night-berth": "21:40" }; // when these two happen, as on their stills (native-lab/scripts/posters.mjs)
 const clock = $(".clock"), pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
 function ink(id) {
+  clock.firstChild.data = HOUR[item.id] ?? "9:41";
   const img = new Image(); img.src = poster(item, id);
   img.decode().then(() => { const k = img.naturalWidth / 402; pen.drawImage(img, 30 * k, 4 * k, 100 * k, 12 * k, 0, 0, 1, 1); const [r, g, b] = pen.getImageData(0, 0, 1, 1).data; clock.style.color = 0.3 * r + 0.59 * g + 0.11 * b < 130 ? "#fff" : "#000"; }).catch(() => {});
 }
@@ -166,7 +169,9 @@ function load() {
   const query = new URLSearchParams({ demo: item.id, ...(at && { at }), top, bottom: wide.matches ? 34 : 0 });
   frame.title = item.name;
   cover.className = "cover";
-  cover.innerHTML = `<img alt="" src="${poster(item, at)}">`;
+  cover.style.setProperty("--up", wide.matches ? "0px" : `calc(100vw * ${(top - 59) / 402})`); // the still has a status bar of its own; a real phone does not need a second one
+  cover.style.backgroundImage = `url(${poster(item, at)})`; // already here from the shelf, until the sharp one is
+  cover.innerHTML = `<img alt="" src="${large(item, at)}">`;
   status.setAttribute("role", "status");
   status.textContent = "Loading";
   cover.append(status);

@@ -123,11 +123,13 @@ const nativeIndex = JSON.parse(read("native/index.json"));
 const poster = (path) => { if (!existsSync(join(root, "public", path))) throw new Error("Missing poster: " + path); };
 const flowOrder = ["f-night-berth", "f-post-a-card", "f-dawn-list", "f-off-the-wall"], place = (id) => (flowOrder.indexOf(id) + 1 || 99);
 const flows = nativeIndex.flows.filter((f) => f.status !== "bad").sort((a, b) => place(a.id) - place(b.id))
-  .map(({ id, name, job, feel, file, status, screens, states }) => ({ id, name, job, feel, file, isNew: status === "none", screens, states }));
-for (const f of flows) for (const s of [...f.screens, ...f.states]) poster(`flows/${f.id}-${s.id}.webp`);
-const demos = nativeIndex.entries.filter((d) => ["loved", "good"].includes(d.status))
+  .map(({ id, name, job, feel, file, screens, states }) => ({ id, name, job, feel, file, screens, states }));
+for (const f of flows) for (const s of [...f.screens, ...f.states]) { poster(`flows/${f.id}-${s.id}.webp`); poster(`covers/${f.id}-${s.id}.webp`); }
+// Still in the skill, not on the website's shelf: a second screen with the same trick, or one with nothing drawn on it.
+const OFF = ["n-drag-segments", "n-swipe-deck", "n-skeleton-swap", "n-chart-scrub", "n-island-toast", "n-hold-to-send", "n-pull-sunrise", "n-tab-shrink", "n-card-expand", "n-peek-carousel", "n-swipe-actions", "n-drag-reorder", "n-code-cells", "n-pay-button", "n-harbour-tide"];
+const demos = nativeIndex.entries.filter((d) => ["loved", "good"].includes(d.status) && !OFF.includes(d.id))
   .map(({ id, name, element, feel, file, status }) => ({ id, name, element, feel, file, star: status === "loved" }));
-for (const d of demos) poster(`previews/${d.id}.webp`);
+for (const d of demos) { poster(`previews/${d.id}.webp`); poster(`covers/${d.id}.webp`); }
 const appRefs = allRefs.filter((r) => r.kind === "app" && (!r.status || ["loved", "good"].includes(r.status)));
 // counted in the page the sentence links to
 const notedApps = new Set(read("mobile/apps.md").match(/apps\.apple\.com\/[^\s)]*?id\d+/g).map((u) => u.match(/id\d+/)[0])).size;

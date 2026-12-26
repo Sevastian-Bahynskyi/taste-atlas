@@ -122,7 +122,7 @@ export default function GrainCoast(): ReactElement {
           }
         >
           <Text maxFontSizeMultiplier={1.4} style={s.label}>
-            LIGHT STUDY / 55° N
+            55° North
           </Text>
           <Text adjustsFontSizeToFit numberOfLines={1} maxFontSizeMultiplier={1.2} style={s.title}>
             Bornholm
@@ -159,9 +159,8 @@ const s = StyleSheet.create({
   label: {
     color: "#fff6dc",
     textAlign: "center",
-    fontFamily: "Menlo",
-    fontSize: 11,
-    letterSpacing: 2,
+    fontSize: 16,
+    fontWeight: "500",
     marginBottom: 8,
   },
   options: { flexDirection: "row", padding: 4, borderRadius: 35, backgroundColor: "#ffffff15" },

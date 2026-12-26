@@ -105,7 +105,7 @@ export default function Flight(): ReactElement {
             style={{ backgroundColor: "#0b1021ef", padding: 22, borderRadius: 34, borderCurve: "continuous", gap: 16 }}
           >
             <View style={{ flexDirection: wide ? "row" : "column", justifyContent: "space-between" }}>
-              <Text style={s.small}>SK 721 / CPH to FCO</Text>
+              <Text style={s.small}>SK 721, Copenhagen to Rome</Text>
               <Text style={[s.small, { color: amber }]}>{phases[phase]}</Text>
             </View>
             <View style={{ height: 32, justifyContent: "center", marginHorizontal: 1 }}>

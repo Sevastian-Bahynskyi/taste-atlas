@@ -19,7 +19,7 @@ export const meta = {
   credit: "Robinhood and Apple Stocks",
 };
 
-const N = 60;
+const N = 60, TODAY = 8409.54;
 const paper = "#f7f5f0", ink = "#151515", up = "#0b7a53", down = "#d2492a";
 const RANGES = ["1D", "1W", "1M", "1Y", "5Y"] as const;
 type Range = (typeof RANGES)[number];
@@ -33,7 +33,7 @@ function series(seed: number, drift: number, vol: number, start: number) {
     v *= 1 + drift + ((r / 2147483647) - 0.5) * vol;
     out.push(v);
   }
-  return out;
+  return out.map((p) => (p * TODAY) / out[N - 1]); // one fund has one price today, whatever range you look at
 }
 const DATA: Record<Range, { values: number[]; label: (i: number) => string }> = {
   "1D": { values: series(7, 0.0004, 0.006, 8160), label: (i) => `Today ${String(9 + Math.floor((i * 8) / N)).padStart(2, "0")}:${String(Math.floor(((i * 8 * 60) / N) % 60)).padStart(2, "0")}` },

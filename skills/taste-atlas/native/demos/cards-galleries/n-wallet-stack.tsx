@@ -21,10 +21,10 @@ export const meta = {
 
 type Pass = { key: string; bg: string; fg: string; title: string; kicker: string; big: string; lines: [string, string][]; note: string };
 const PASSES: Pass[] = [
-  { key: "metro", bg: "#2346d6", fg: "#fff", title: "Kyiv Metro", kicker: "MONTHLY · ZONES A–C", big: "M", lines: [["Valid until", "31 Jan"], ["Rides", "Unlimited"]], note: "Hold near the barrier reader" },
-  { key: "flight", bg: "#f2ede3", fg: "#16130f", title: "KBP → LIS", kicker: "BOARDING PASS · TP 1272", big: "14A", lines: [["Gate", "B12"], ["Boards", "06:40"]], note: "Show at security and the gate" },
+  { key: "metro", bg: "#2346d6", fg: "#fff", title: "Kyiv Metro", kicker: "Monthly, zones A to C", big: "M", lines: [["Valid until", "31 Jan"], ["Rides", "Unlimited"]], note: "Hold near the barrier reader" },
+  { key: "flight", bg: "#f2ede3", fg: "#16130f", title: "KBP → LIS", kicker: "Boarding pass TP 1272", big: "14A", lines: [["Gate", "B12"], ["Boards", "06:40"]], note: "Show at security and the gate" },
   { key: "coffee", bg: "#5b3423", fg: "#f6e7d4", title: "Klub Kawy", kicker: "STAMP CARD", big: "5/8", lines: [["Next", "8th cup free"], ["Since", "Oct 2026"]], note: "Scan at the till before you pay" },
-  { key: "library", bg: "#244f3c", fg: "#eaf2e6", title: "City Library", kicker: "READER CARD · 0042 7719", big: "3", lines: [["Books due", "Fri 19 Dec"], ["Branch", "Podil"]], note: "Scan at the self-service desk" },
+  { key: "library", bg: "#244f3c", fg: "#eaf2e6", title: "City Library", kicker: "Reader card 0042 7719", big: "3", lines: [["Books due", "Fri 19 Dec"], ["Branch", "Podil"]], note: "Scan at the self-service desk" },
   { key: "studio", bg: "#e7c1b3", fg: "#2a1712", title: "Studio Forma", kicker: "CLASS PASS", big: "6", lines: [["Classes left", "6 of 10"], ["Expires", "Mar 2027"]], note: "Check in at the front desk" },
 ];
 
@@ -60,7 +60,7 @@ export default function WalletStack() {
     <View style={{ flex: 1, backgroundColor: "#0f0f11" }}>
       <View style={{ paddingTop: insets.top + 56, paddingHorizontal: 20 }}>
         <Text maxFontSizeMultiplier={1.15} style={s.h1}>Passes</Text>
-        <Text maxFontSizeMultiplier={1.35} style={s.sub}>{open < 0 ? "5 passes · tap one to open it" : "Drag down or tap the pile to close"}</Text>
+        <Text maxFontSizeMultiplier={1.35} style={s.sub}>{open < 0 ? "Five passes. Tap one to open it" : "Drag down or tap the pile to close"}</Text>
       </View>
 
       {open >= 0 && (

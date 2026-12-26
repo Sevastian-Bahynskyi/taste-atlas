@@ -63,7 +63,7 @@ export default function TabShrink() {
     <View style={{ flex: 1, backgroundColor: paper }}>
       <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingTop: insets.top + 56, paddingBottom: insets.bottom + 100 }}>
         <Text maxFontSizeMultiplier={1.15} style={s.mast}>Ridge</Text>
-        <Text maxFontSizeMultiplier={1.35} style={s.date}>Sunday, 14 December · {TABS[tab].key}</Text>
+        <Text maxFontSizeMultiplier={1.35} style={s.date}>Sunday, 14 December</Text>
         {STORIES.map(([t, d, id], i) => (
           <View key={t} style={[s.story, i === 0 && { borderTopWidth: 0 }]}>
             <View style={{ flex: 1 }}>

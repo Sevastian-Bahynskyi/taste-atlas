@@ -76,14 +76,14 @@ export default function PayButton() {
   const tickAt = useAnimatedStyle(() => ({ transform: [{ translateX: (H - 28) / 2 + ((w.value - H) / (W - H)) * (18 - (H - 28) / 2) }] }));
   const wide = useAnimatedStyle(() => ({ opacity: w.value > W * 0.7 ? withTiming(1, { duration: 150 }) : 0 }));
 
-  const label = state === "idle" ? "Pay €4.60" : state === "paid" ? "Paid · ready at the bar in about 4 min" : state === "declined" ? "Card declined · tap to try again" : "";
+  const label = state === "idle" ? "Pay €4.60" : state === "paid" ? "Paid, ready at the bar in about 4 min" : state === "declined" ? "Card declined, tap to try again" : "";
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: crema }} contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + 56 }}>
       <Image source={{ uri: "https://picsum.photos/id/431/900/700" }} style={{ height: 300, marginHorizontal: 20, borderRadius: 24 }} />
       <View style={{ paddingHorizontal: 20, marginTop: 20 }}>
         <Text maxFontSizeMultiplier={1.15} style={s.title}>Flat white, oat</Text>
-        <Text maxFontSizeMultiplier={1.35} style={s.sub}>Double shot of the Huila washed · Kava Lab, Podil</Text>
+        <Text maxFontSizeMultiplier={1.35} style={s.sub}>Double shot of the Huila washed, from Kava Lab in Podil</Text>
         <View style={s.lines}>
           {[["Flat white, oat", "€4.20"], ["Takeaway cup", "€0.40"], ["Total", "€4.60"]].map(([k, v], i) => (
             <View key={k} style={s.line}><Text maxFontSizeMultiplier={1.4} style={[s.k, i === 2 && s.bold]}>{k}</Text><Text maxFontSizeMultiplier={1.4} style={[s.k, i === 2 && s.bold]}>{v}</Text></View>

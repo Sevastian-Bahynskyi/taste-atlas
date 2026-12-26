@@ -86,7 +86,7 @@ export default function FoilCentury(): ReactElement {
   return (
     <View style={[s.page, { paddingTop: safe.top + 52, paddingBottom: safe.bottom + 12 }]}>
       <Text maxFontSizeMultiplier={1.5} style={s.label}>
-        RIDE COLLECTION / 07
+        Print 7 of 12
       </Text>
       <GestureDetector gesture={drag}>
         <Animated.View
@@ -144,7 +144,7 @@ export default function FoilCentury(): ReactElement {
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: "#f9f8f5", alignItems: "center", justifyContent: "space-around" },
-  label: { fontFamily: "Menlo", color: "#21211f", fontSize: 12, letterSpacing: 1 },
+  label: { color: "#21211f", fontSize: 16, fontWeight: "600" },
   print: {
     backgroundColor: "#131413",
     alignItems: "center",

@@ -16,6 +16,7 @@ export const meta = {
   credit: "draftbit mobile-taste-skill (permission priming); Apple HIG, requesting permission",
 };
 
+const webThumb = process.env.EXPO_OS === "web" ? { activeThumbColor: "#fff" } : {}; // the web version paints its own thumb teal
 const ink = "#0e1726", page = "#f4f6f8", blue = "#1e5eff";
 
 export default function PermissionPrime() {
@@ -30,7 +31,7 @@ export default function PermissionPrime() {
       <Animated.View entering={FadeIn.duration(300)} style={s.saved}>
         <Text style={s.savedK}>Saved</Text>
         <Text style={s.savedT}>07:42 Irpin → Kyiv-Pasazhyrskyi</Text>
-        <Text style={s.savedS}>Weekdays · usually platform 5</Text>
+        <Text style={s.savedS}>Weekdays, usually platform 5</Text>
       </Animated.View>
 
       <Text maxFontSizeMultiplier={1.15} style={s.h1}>Know before you leave the house</Text>
@@ -52,7 +53,7 @@ export default function PermissionPrime() {
         {([["delays", "Delays over 5 minutes"], ["platform", "Platform changes"], ["summary", "Morning summary at 06:30"]] as const).map(([k, label], i) => (
           <View key={k} style={[s.opt, i > 0 && s.optLine]}>
             <Text style={s.optText}>{label}</Text>
-            <Switch value={kinds[k]} onValueChange={() => toggle(k)} trackColor={{ true: blue }} accessibilityLabel={label} />
+            <Switch value={kinds[k]} onValueChange={() => toggle(k)} trackColor={{ true: blue, false: "#cfd3da" }} thumbColor="#fff" {...webThumb} accessibilityLabel={label} />
           </View>
         ))}
       </View>

@@ -34,14 +34,26 @@ export default function TrialTimeline() {
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
   const [plan, setPlan] = useState<"year" | "month">("year");
+  const [end, setEnd] = useState<null | "began" | "closed">(null);
+  const [restored, setRestored] = useState(false);
   const draw = useSharedValue(reduced ? 1 : 0);
   useEffect(() => { draw.value = withDelay(300, withTiming(1, { duration: 1100, easing: Easing.inOut(Easing.cubic) })); }, []);
   const line = useAnimatedStyle(() => ({ transform: [{ scaleY: draw.value }] }));
   const pick = (p: "year" | "month") => { if (p !== plan) { Haptics.selectionAsync(); setPlan(p); } };
 
+  if (end) {
+    const text = end === "closed" ? "Nothing was bought. The free shelf is still yours." : plan === "year" ? "Everything is open until 20 December. We write to you on the 18th, before anything is charged." : "Everything is open. The next €7.99 is due on 14 January.";
+    return (
+      <Animated.View entering={reduced ? undefined : FadeIn} style={[s.end, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={1.15} style={s.h1}>{end === "closed" ? "No hard feelings." : plan === "year" ? "Your 7 days start now." : "Welcome to Folio Plus."}</Text>
+        <Text style={s.stepText}>{text}</Text>
+        <Pressable onPress={() => setEnd(null)} style={s.again} accessibilityRole="button"><Text maxFontSizeMultiplier={1.35} style={s.againText}>Back to the offer</Text></Pressable>
+      </Animated.View>
+    );
+  }
   return (
     <View style={{ flex: 1, backgroundColor: night }}>
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 64, paddingHorizontal: 24, paddingBottom: 24 }}>
+      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 44, paddingHorizontal: 24, paddingBottom: 24 }}>
         <Text style={s.brand}>Folio Plus</Text>
         <Text maxFontSizeMultiplier={1.15} style={s.h1}>Read the whole shelf free for 7 days</Text>
 
@@ -67,17 +79,17 @@ export default function TrialTimeline() {
       </ScrollView>
 
       {/* visible and tappable from the first frame: a delayed or faint close is the most resented paywall trick */}
-      <Pressable style={[s.close, { top: insets.top + 8 }]} hitSlop={12} accessibilityRole="button" accessibilityLabel="Close">
+      <Pressable style={[s.close, { top: insets.top + 8 }]} hitSlop={12} onPress={() => setEnd("closed")} accessibilityRole="button" accessibilityLabel="Close">
         <Text maxFontSizeMultiplier={1.35} style={s.closeText}>×</Text>
       </Pressable>
       <View style={[s.footer, { paddingBottom: insets.bottom + 8 }]}>
-        <Pressable onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)} style={({ pressed }) => [s.cta, { transform: [{ scale: pressed ? 0.97 : 1 }] }]} accessibilityRole="button">
+        <Pressable onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); setEnd("began"); }} style={({ pressed }) => [s.cta, { transform: [{ scale: pressed ? 0.97 : 1 }] }]} accessibilityRole="button">
           <Text maxFontSizeMultiplier={1.35} style={s.ctaText}>{plan === "year" ? "Start my 7 free days" : "Subscribe for €7.99 a month"}</Text>
         </Pressable>
         <Text maxFontSizeMultiplier={1.35} style={s.fine}>{plan === "year" ? "Then €39.99 a year. Cancel in Settings any time before 20 Dec and pay nothing." : "Renews monthly. Cancel in Settings any time."}</Text>
-        <View style={{ flexDirection: "row", justifyContent: "center", gap: 20, marginTop: 6 }}>
-          {["Restore purchase", "Terms", "Privacy"].map((t) => <Text key={t} style={s.link} accessibilityRole="link">{t}</Text>)}
-        </View>
+        <Pressable onPress={() => setRestored(true)} style={s.restore} accessibilityRole="button" accessibilityLiveRegion="polite">
+          <Text style={[s.link, restored && { textDecorationLine: "none" }]}>{restored ? "No earlier purchase on this account." : "Restore purchase"}</Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -115,5 +127,9 @@ const s = StyleSheet.create({
   cta: { height: 56, borderRadius: 28, backgroundColor: mint, alignItems: "center", justifyContent: "center", borderCurve: "continuous" },
   ctaText: { color: night, fontSize: 17, fontWeight: "700" },
   fine: { color: dim, fontSize: 13, textAlign: "center", marginTop: 10, lineHeight: 18 },
+  restore: { minHeight: 44, alignItems: "center", justifyContent: "center" },
+  end: { flex: 1, backgroundColor: night, justifyContent: "center", paddingHorizontal: 24 },
+  again: { alignSelf: "flex-start", height: 50, justifyContent: "center", paddingHorizontal: 22, borderRadius: 25, borderWidth: 1.5, borderColor: "#f3efe633", marginTop: 28 },
+  againText: { color: paper, fontSize: 17, fontWeight: "600" },
   link: { color: dim, fontSize: 13, textDecorationLine: "underline" },
 });

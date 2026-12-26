@@ -90,7 +90,7 @@ export default function VoiceTide(): ReactElement {
   return (
     <View style={[s.page, { paddingTop: safe.top + 52, paddingBottom: safe.bottom + 16 }]}>
       <Text maxFontSizeMultiplier={1.4} style={s.label}>
-        FIELD NOTES / 018
+        Sunday, on the pier
       </Text>
       <Text maxFontSizeMultiplier={1.2} style={s.title} numberOfLines={1} adjustsFontSizeToFit>
         Breakwater
@@ -103,7 +103,7 @@ export default function VoiceTide(): ReactElement {
         <Rect x={0} y={side - 3} width={marker} height={2} color="#ff6c14" />
       </Canvas>
       <Text maxFontSizeMultiplier={1.5} style={s.caption}>
-        Simulated levels / 00:06
+        Made-up levels, 0:06
       </Text>
       <Pressable
         onPress={toggle}
@@ -120,7 +120,7 @@ export default function VoiceTide(): ReactElement {
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: "#0f0e12", alignItems: "center", justifyContent: "space-around" },
-  label: { fontFamily: "Menlo", color: "#b2b2b2", fontSize: 12, letterSpacing: 1.4 },
+  label: { color: "#b2b2b2", fontSize: 16 },
   title: { fontWeight: "700", color: "#f6f8f7", fontSize: 47, letterSpacing: -1.6, paddingHorizontal: 18 },
   caption: { color: "#e5e5e5", fontSize: 14, fontFamily: "Menlo", fontVariant: ["tabular-nums"] },
   toggle: {

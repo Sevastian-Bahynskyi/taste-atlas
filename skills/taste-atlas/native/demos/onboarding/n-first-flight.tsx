@@ -185,7 +185,7 @@ export default function FirstFlight(): ReactElement {
         entering={reduced ? undefined : FadeInUp.duration(220)}
         style={{ width: "100%", gap: 12 }}
       >
-        <Text style={s.label}>{["WELCOME ABOARD", "WINDOW SEAT   /   14A", "IN FLIGHT", "ARRIVALS"][stage]}</Text>
+        <Text style={s.label}>{["Welcome aboard", "Seat 14A, by the window", "In flight", "Arrived"][stage]}</Text>
         <Text
           accessibilityLiveRegion={stage === 2 ? "none" : "polite"}
           style={[s.heading, { fontSize: stage === 2 ? 65 : fontScale > 1.5 ? 23 : 34 }]}

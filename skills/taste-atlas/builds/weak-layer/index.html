@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avalanche courses in Val Arnesca | Weak Layer</title>
+<meta name="description" content="An avalanche school where the page is the snow. Go down through two metres of winter, do the column test yourself, then book a day on real snow.">
+<meta name="theme-color" content="#a9cbe0">
+<meta property="og:title" content="Weak Layer, an avalanche school">
+<meta property="og:description" content="Two metres of winter, cut open. One line in it does not hold.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A slope of snow cut open. The name Weak Layer is carved into the upper part, above a thin grey line.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/weak-layer-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/weak-layer.css">
+<script>document.documentElement.className = "js" + ("WebGL2RenderingContext" in window && !matchMedia("(forced-colors: active)").matches ? " live" : "")</script>
+</head>
+<body>
+<a class="skip" href="#courses">Skip to the courses</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a href="#top" class="brand">Weak Layer</a>
+  <nav aria-label="Main"><a href="#test">The test</a><a href="#courses">Courses</a></nav>
+</header>
+
+<main>
+<section class="start" id="top" data-tone="light">
+  <div class="pin">
+    <h1>Weak Layer</h1>
+    <div class="lead">
+      <p class="big">An avalanche school in Val&nbsp;Arnesca. This is last winter, two metres deep, cut open.</p>
+      <p>Go down through it. Every part of this page is a layer of that snow.</p>
+      <p><a class="go" href="#courses">Courses and dates</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Everything in here is the slab. Heights are the real thickness in centimetres. -->
+<div class="slab" id="slab">
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="layer new" style="--thick:14" data-tone="light">
+    <div class="words">
+      <h2>The top is three days old</h2>
+      <p>We dug this pit on 14 February 2026, on a north slope at 2,180 metres. The top fell from 11 to 13 February with hardly any wind, so the stars still have their arms. On a phone you see them at about their real size.</p>
+      <p>Push a fist in and it goes. Snow this soft is written down as “fist”.</p>
+    </div>
+    <dl class="note"><div><dt>Snow</dt><dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>New snow, stars of 1 to 3 mm</dd></div><div><dt>Depth</dt><dd>0 to 14 cm</dd></div><div><dt>Hardness</dt><dd>Fist</dd></div></dl>
+  </section>
+
+  <section class="layer wind" style="--thick:19" data-tone="light">
+    <div class="words">
+      <h2>The wind packed this</h2>
+      <p>On 5 and 6 February it broke the stars on the ridge and pressed the pieces in here. The grains are a third of a millimetre. One finger goes in, four do not.</p>
+      <p>Snow like this holds together in one piece. That piece is called a slab.</p>
+      <h3>How hard is hard?</h3>
+      <p>Five things, always in this order: fist, four fingers, one finger, pencil, knife. You note the first one that goes in.</p>
+      <p>And how hard do you push? Avalanche.org has the best answer: press your fist to your nose until it is uncomfortable. <a href="https://avalanche.org/avalanche-encyclopedia/snowpack/snow-layer/snow-hardness/">That much</a>.</p>
+    </div>
+    <dl class="note"><div><dt>Snow</dt><dd><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="full" cx="10" cy="10" r="4.5"/></svg>Wind slab, round grains of 0.3 mm</dd></div><div><dt>Depth</dt><dd>14 to 33 cm</dd></div><div><dt>Hardness</dt><dd>One finger</dd></div></dl>
+  </section>
+
+  <section class="layer thaw" style="--thick:6" data-tone="light">
+    <div class="words">
+      <h2>One day of rain</h2>
+      <p>30 January. The night was clear and it froze. Only a pencil goes in.</p>
+    </div>
+    <dl class="note"><div><dt>Snow</dt><dd><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="10" r="4"/><circle cx="13" cy="10" r="4"/></svg>Melt-freeze crust</dd></div><div><dt>Depth</dt><dd>33 to 39 cm</dd></div></dl>
+  </section>
+
+  <section class="layer settled" style="--thick:23" data-tone="light">
+    <div class="words">
+      <h2>Nothing here looks wrong</h2>
+      <p>About 60 cm fell between 18 and 24 January. In three weeks it has sunk to 23 cm. It is even and it holds. Four fingers go in at the top, one at the bottom.</p>
+      <p>Most people stop digging here. The snow is good, the sun is out, and the slope below is white and smooth.</p>
+      <p>We are three teachers. We ask you to dig on, and to read every line to the end.</p>
+    </div>
+    <dl class="note"><div><dt>Snow</dt><dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16L15 4"/></svg>Settled snow, broken and rounded</dd></div><div><dt>Depth</dt><dd>39 to 62 cm</dd></div><div><dt>Hardness</dt><dd>Four fingers to one finger</dd></div></dl>
+    <p class="hoar" id="line" tabindex="-1"><span class="told">Here it is.</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6 10 6-10"/></svg>Surface hoar, 3 mm. Depth 62 cm. Fist. Grew on 14, 15 and 16 January.</p>
+  </section>
+</div>
+
+<section class="stage" id="slide" data-tone="light">
+  <div class="pin">
+    <picture><source media="(min-aspect-ratio: 10/11)" srcset="img/before-wide.webp" width="1440" height="900"><img class="still before" src="img/before-tall.webp" alt="The slope cut open, with the name Weak Layer carved into the upper snow." loading="lazy" width="640" height="1390"></picture>
+    <p class="weight">This is everything you have read so far, on its real slope of 34 degrees. Now you are standing on it.</p>
+    <picture><source media="(min-aspect-ratio: 10/11)" srcset="img/after-wide.webp" width="1440" height="900"><img class="still after" src="img/after-tall.webp" alt="The same slope. The upper 62 cm have slid away. A broken wall of snow stands at the top and the hard layer under it lies bare." loading="lazy" width="640" height="1390"></picture>
+    <div class="asked">
+      <h2>Did you see it?</h2>
+      <p>One line did not hold: frost, 3 mm thin, under every word you read. The page even told you.</p>
+      <p><a class="go" href="#line" id="back">Go back and look</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="pit" id="test" data-tone="light">
+  <div class="told-what">
+    <h2>Now ask the snow yourself</h2>
+    <p>Next to the slide, the slope is still standing. We cut a column free, 90 cm wide, and lay a shovel on one end. Tap on it: ten times from the wrist, ten from the elbow, ten from the shoulder.</p>
+    <p>You are waiting for a crack, and you want to know how far it runs.</p>
+  </div>
+  <div id="column" aria-hidden="true">
+    <div class="touch"></div>
+  </div>
+  <div class="hand">
+    <p class="count" id="count" role="status">Pit 1 of 3. Lay your hand on the shovel.</p>
+    <div class="keys"><button type="button" class="go" id="tap">Tap the shovel</button><button type="button" class="quiet" id="ten">Ten taps</button></div>
+    <div class="result" id="result" hidden></div>
+    <p class="plain">The drawn test does not run here. In words: pit 1 broke right across at tap 13. Pit 2, ten metres away, cracked under the shovel only. Pit 3 did not break in thirty taps. Three pits, one slope, three answers. A test can warn you. It can never tell you that a slope is safe.</p>
+  </div>
+</section>
+
+<div class="old" id="old">
+  <section class="firm" id="courses" data-tone="dark">
+    <div class="words">
+      <h2>This is the part that holds</h2>
+      <p>December snow, 70 cm down and lower. It has carried everything above it for two months. Our courses stand on it.</p>
+      <p class="how">Read them like a snow profile. The first course lies at the bottom, because it falls first. A thick layer takes more days. A long one needs a harder hand.</p>
+    </div>
+    <form class="book" id="book" novalidate>
+      <fieldset class="profile">
+        <legend>Winter 2027</legend>
+        <label class="c k3" style="--days:1" data-price="130" data-left="6" data-days="1"><input type="radio" name="course" value="Spring snow, 10 April"><b>Spring snow</b><span>10 April, 1 day</span><span>€130, 6 places</span></label>
+        <label class="c k5" style="--days:5" data-price="740" data-left="3" data-days="5"><input type="radio" name="course" value="For people who lead others, 22 to 26 March"><b>For people who lead others</b><span>22 to 26 March, 5 days</span><span>€740, 3 places</span></label>
+        <label class="c k2" style="--days:2" data-price="260" data-left="8" data-days="2"><input type="radio" name="course" value="Two days on snow, 13 and 14 March"><b>Two days on snow</b><span>13 and 14 March</span><span>€260, 8 places</span></label>
+        <label class="c k4" style="--days:5" data-price="690" data-left="5" data-days="5"><input type="radio" name="course" value="A week of profiles, 22 to 26 February"><b>A week of profiles</b><span>22 to 26 February, 5 days</span><span>€690, 5 places</span></label>
+        <label class="c k3" style="--days:2" data-price="280" data-left="2" data-days="2"><input type="radio" name="course" value="Plan your own tour, 6 and 7 February"><b>Plan your own tour</b><span>6 and 7 February</span><span>€280, 2 places</span></label>
+        <label class="c k1 full" style="--days:1" data-price="120" data-left="0" data-days="1"><input type="radio" name="course" value="Transceiver day, 23 January" disabled><b>Transceiver day</b><span>23 January, 1 day</span><span>Full</span></label>
+        <label class="c k2" style="--days:2" data-price="260" data-left="4" data-days="2"><input type="radio" name="course" value="Two days on snow, 16 and 17 January" checked><b>Two days on snow</b><span>16 and 17 January</span><span>€260, 4 places</span></label>
+        <label class="c k1" style="--days:1" data-price="120" data-left="3" data-days="1"><input type="radio" name="course" value="Your first pit, 9 January"><b>Your first pit</b><span>9 January, 1 day</span><span>€120, 3 places</span></label>
+        <ol class="scale">
+          <li><b>Fist</b> You have never dug in snow.</li>
+          <li><b>Four fingers</b> You go on tours that others plan.</li>
+          <li><b>One finger</b> You plan your own.</li>
+          <li><b>Pencil</b> You want to write full profiles.</li>
+          <li><b>Knife</b> Others follow you.</li>
+        </ol>
+      </fieldset>
+
+      <div class="slip">
+        <h3>Your place</h3>
+        <p class="chosen" id="chosen">Two days on snow, 16 and 17 January</p>
+        <div class="row"><span id="who">How many people</span>
+          <div class="step" role="group" aria-labelledby="who"><button type="button" id="less" aria-label="One person less">−</button><output id="people">1</output><button type="button" id="more" aria-label="One person more">+</button></div></div>
+        <p class="hint" id="limit" role="status"></p>
+        <label class="row check"><span>Lend us transceivers, shovels and probes, €18 a day each</span><input type="checkbox" id="kit" name="kit"></label>
+        <label class="field" for="mail">Your email</label>
+        <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" aria-describedby="mail-no">
+        <p class="wrong" id="mail-no" role="alert"></p>
+        <p class="sum"><span>Together</span><output id="sum">€260</output></p>
+        <button class="go wide" type="submit">Take the place</button>
+        <p class="hint">This school is an example. The form sends nothing and keeps nothing.</p>
+      </div>
+      <div class="done" id="done" tabindex="-1" hidden></div>
+    </form>
+  </section>
+
+  <section class="cups" data-tone="dark">
+    <div class="words wide">
+      <h2>What this page cannot do</h2>
+      <p class="big">A web page teaches nobody to judge a slope. This one neither.</p>
+      <p>The slide was made to be seen from outside, in good light, from a chair. Real snow gives you none of that. Learn it outdoors with people who know the place, and read the bulletin of the day before every tour.</p>
+      <p>Bulletins: <a href="https://www.avalanches.org/">Europe, all services</a>, <a href="https://www.slf.ch/en/">Switzerland</a>, <a href="https://avalanche.org/">United States</a>, <a href="https://avalanche.ca/">Canada</a>.</p>
+      <h3>What we took from where</h3>
+      <ul class="took">
+        <li>The steps from fist to knife and which snow has which: <a href="https://www.avalanches.org/glossary/">EAWS glossary</a>. So is “steep” from 30 degrees, and that weak layers can last for weeks to months.</li>
+        <li>Buried frost shows as a thin grey stripe, and you may find it in one pit and not in the next, ten yards away: <a href="https://avalanche.org/avalanche-encyclopedia/snowpack/weak-layer/persistent-weak-layers/surface-hoar-2">avalanche.org, surface hoar</a>.</li>
+        <li>Cracks in a weak layer were measured at 50 to 130 metres a second: <a href="https://slf.ch/en/news/cracks-in-snow-faster-than-theoretically-expected">SLF, February 2026</a>. We drew ours much slower, or you would not see it.</li>
+        <li>The column test: <a href="https://avalanche.org/avalanche-encyclopedia/snowpack/snowpack-observations/snowpack-test/extended-column-test-ect">avalanche.org</a>. When it counts as poor, and that snow at the ground is often at 0 degrees: <a href="https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/snow-maps/information-about-snow-profiles">SLF</a>.</li>
+        <li>Lasting weak layers are often surface hoar or sugar snow: <a href="https://avalanche.ca/blogs/persistent-slab">Avalanche Canada</a>.</li>
+        <li>The small signs for the grains: <a href="https://unesdoc.unesco.org/ark:/48223/pf0000186462">UNESCO, 2009</a>.</li>
+      </ul>
+      <p>The layers, dates and depths of this pit are invented. They follow patterns these services describe.</p>
+    </div>
+    <dl class="note"><div><dt>Snow</dt><dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15l6-10 6 10"/></svg>Depth hoar from November, cups of 2 to 5 mm</dd></div><div><dt>Hardness</dt><dd>Fist to four fingers</dd></div></dl>
+  </section>
+
+  <section class="ground" id="ground" data-tone="dark">
+    <div class="words">
+      <h2>Grass</h2>
+      <p>Two metres down it is often 0 degrees, even in January. This is where the snow stands, and where our days begin: at the bus stop below the sawmill in Val&nbsp;Arnesca, at 8:15.</p>
+      <p>Bring warm gloves, a pencil, and lunch. You will stand still for a long time.</p>
+    </div>
+  </section>
+</div>
+
+<section class="again" id="again" data-tone="light">
+  <div class="pin">
+    <div class="mark" aria-hidden="true"><span>3 mm</span></div>
+    <picture><source media="(min-aspect-ratio: 10/11)" srcset="img/before-wide.webp" width="1440" height="900"><img class="still" src="img/before-tall.webp" alt="The first picture again: the slope cut open, whole." loading="lazy" width="640" height="1390"></picture>
+    <div class="lead">
+      <h2>The first picture</h2>
+      <p id="found" role="status">Nothing in it has changed. Put your finger on the weak layer.</p>
+      <p class="keys"><a class="go" href="#courses">Pick a course</a> <button type="button" class="quiet" id="show">Show me</button></p>
+      <p class="small">Weak Layer and Val Arnesca are invented. The page is an example made for Taste Atlas.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script type="module" src="js/main.js"></script>
+<script src="../way-back.js" defer></script>
+</body>
+</html>

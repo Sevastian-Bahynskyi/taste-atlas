@@ -88,6 +88,7 @@ export default function PendingFlight(): ReactElement {
       ),
     );
   }
+  const [open, setOpen] = useState(false); // the pending payment, unfolded: only this clears the mark on the tab
   const sent = state === "pending" || state === "seen";
   return (
     <View ref={frame} collapsable={false} style={{ flex: 1, paddingTop: top + 53, backgroundColor: paper }}>
@@ -105,17 +106,22 @@ export default function PendingFlight(): ReactElement {
               ["Metro", "Yesterday", "€3.50"],
               ["Hotel Ottilia", "Monday", "€212"],
             ].map(([n, d, v]) => (
-              <View
+              <Pressable
                 key={n}
+                disabled={d !== "Pending"}
+                accessibilityRole={d === "Pending" ? "button" : undefined}
+                accessibilityState={d === "Pending" ? { expanded: open } : undefined}
+                onPress={() => { setOpen(!open); set("seen"); }}
                 style={{ flexDirection: fontScale > 1.45 ? "column" : "row", gap: 8, alignItems: "flex-start" }}
               >
                 {d === "Pending" && <Pending />}
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 19, color: ink, fontWeight: "600" }}>{n}</Text>
-                  <Text style={{ fontSize: 16, color: d === "Pending" ? blue : "#545454" }}>{d}</Text>
+                  <Text style={{ fontSize: 16, color: d === "Pending" ? blue : "#545454" }}>{d === "Pending" && !open ? "Pending, tap to see why" : d}</Text>
+                  {d === "Pending" && open && <Text style={{ fontSize: 16, lineHeight: 22, color: ink, marginTop: 6 }}>Mira’s bank has it. It lands by tomorrow noon, and you can call it back until then.</Text>}
                 </View>
                 <Text style={{ fontSize: 20, fontWeight: "600", color: ink }}>{v}</Text>
-              </View>
+              </Pressable>
             ))}
           </View>
         ) : (
@@ -144,7 +150,7 @@ export default function PendingFlight(): ReactElement {
             <Pressable
               disabled={state === "flying"}
               accessibilityRole="button"
-              onPress={sent ? () => set("ready") : send}
+              onPress={sent ? () => { set("ready"); setOpen(false); } : send}
               style={{
                 alignSelf: "stretch",
                 backgroundColor: sent ? "#e6e2de" : ink,
@@ -200,7 +206,6 @@ export default function PendingFlight(): ReactElement {
               accessibilityLabel={i && state === "pending" ? "Activity, pending payment" : n}
               onPress={() => {
                 show(i === 1);
-                if (i && state === "pending") set("seen");
               }}
               style={{ flex: 1, alignItems: "center", gap: 4 }}
             >

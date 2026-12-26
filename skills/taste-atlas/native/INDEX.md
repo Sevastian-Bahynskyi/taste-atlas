@@ -29,7 +29,7 @@ Page: [../elements/tab-bar.md](../elements/tab-bar.md)
 
 Page: [../elements/headers-search.md](../elements/headers-search.md)
 
-- ✓ n-stretchy-header · Stretchy photo header with a title that hands over · Pull down and the photo grows from its top edge; scroll up and it drifts slower than the text, then a frosted bar takes the title as the big one slides under it · when: detail screens led by one strong picture: a place, a dish, an album, a product · react-native-reanimated, expo-blur, expo-haptics · idea: Arshan Adili's big-title reel (0:16); Airbnb and Apple Music detail screens · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/headers-search/n-stretchy-header.tsx](demos/headers-search/n-stretchy-header.tsx)
+- ✓ n-stretchy-header · Stretchy photo header with a title that hands over · Pull down and the photo grows from its top edge; scroll up and it drifts slower than the text, then a frosted bar takes the title as the big one slides under it · when: detail screens led by one strong picture: a place, a dish, an album, a product · react-native-reanimated, react-native-svg, expo-blur, expo-haptics · idea: Arshan Adili's big-title reel (0:16); Airbnb and Apple Music detail screens · good 2026-12-15 live "owner approved the set in chat, 15 Dec 2026" · [demos/headers-search/n-stretchy-header.tsx](demos/headers-search/n-stretchy-header.tsx)
 
 ## buttons-controls
 

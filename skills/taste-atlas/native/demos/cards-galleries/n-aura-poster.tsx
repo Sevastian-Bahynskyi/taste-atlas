@@ -156,7 +156,7 @@ export default function AuraPoster(): ReactElement {
             maxFontSizeMultiplier={1}
             adjustsFontSizeToFit
             numberOfLines={1}
-            style={[s.poster, { fontSize: size * (process.env.EXPO_OS === "web" ? 0.335 : 0.41), letterSpacing: -size * 0.031 }]}
+            style={[s.poster, { fontSize: size * (process.env.EXPO_OS === "web" ? 0.3 : 0.41), letterSpacing: -size * 0.031 }]}
           >
             AURA
           </Text>
@@ -172,11 +172,11 @@ export default function AuraPoster(): ReactElement {
       </View>
       <View style={{ flex: 1, paddingHorizontal: 24, justifyContent: "center", gap: 18 }}>
         <View style={s.row}>
-          <Text style={s.type}>WIRELESS / 40 H / −32 dB</Text>
+          <Text style={s.type}>40 hours, no wires</Text>
           <Text style={s.type}>$249</Text>
         </View>
         <View style={[s.row, { borderTopColor: "#d8d6cc", borderTopWidth: 1, paddingTop: 12 }]}>
-          <Text style={s.type}>{finishes[index].name.toUpperCase()}</Text>
+          <Text style={s.type}>{finishes[index].name}</Text>
           <View style={{ flexDirection: "row" }}>
             {finishes.map((f, i) => (
               <Pressable
@@ -242,7 +242,7 @@ const s = StyleSheet.create({
     shadowOffset: { width: 3, height: 18 },
   },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 },
-  type: { fontWeight: "700", fontSize: 13, letterSpacing: 1.1, color: "#192419", flexShrink: 1 },
+  type: { fontWeight: "600", fontSize: 17, color: "#192419", flexShrink: 1 },
   choice: { width: 49, height: 48, alignItems: "center", justifyContent: "center" },
   action: {
     padding: 22,

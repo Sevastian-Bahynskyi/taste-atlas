@@ -96,7 +96,7 @@ export default function Windup(): ReactElement {
   }));
   const plus = useAnimatedStyle(() => ({
     opacity: interpolate(t.value, [0, 0.7, 1], [1, 0.55, 0], "clamp"),
-    transform: [{ rotate: `${reduced ? 0 : t.value * 90}deg` }],
+    transform: [{ scale: reduced ? 1 : interpolate(t.value, [0, 1], [1, 0.4], "clamp") }], // it shrinks into the sun: turned, it would read as a cross
   }));
   function begin() {
     if (done || t.value >= 1) return;
@@ -211,7 +211,7 @@ export default function Windup(): ReactElement {
           accessibilityLiveRegion="polite"
           style={{ fontSize: 19, textAlign: "center", fontWeight: "600", color: "white" }}
         >
-          {done ? "Walk 18 of 60" : holding ? "Keep holding" : "Hold the sun to finish"}
+          {done ? "That was walk 18 of 60" : holding ? "Keep holding" : "Hold the sun to finish"}
         </Text>
         <Pressable accessibilityRole="button" onPress={toggle} style={{ minWidth: 50, minHeight: 50, justifyContent: "center" }}>
           <Text style={{ fontSize: 16, textAlign: "center", color: "#dfcdc4", textDecorationLine: "underline" }}>

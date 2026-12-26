@@ -213,7 +213,7 @@ export default function StudioNotes(): ReactElement {
           if (turns.length && follow.current) scroller.current?.scrollToEnd({ animated: false });
         }}
       >
-        <Text style={s.eyebrow}>PRESS NOTES / 15 DEC</Text>
+        <Text style={s.eyebrow}>15 December</Text>
         <Text style={s.title} maxFontSizeMultiplier={1.4}>
           Winter edition
         </Text>
@@ -284,7 +284,7 @@ export default function StudioNotes(): ReactElement {
   );
 }
 const s = StyleSheet.create({
-  eyebrow: { color: "#5b6f00", fontSize: 12, fontWeight: "700", letterSpacing: 1.6 },
+  eyebrow: { color: "#5b6f00", fontSize: 16, fontWeight: "600" },
   title: { fontFamily: "Georgia", fontSize: 39, letterSpacing: -1.3, marginTop: 8, color: "#0e0f0c" },
   note: {
     fontSize: 18,

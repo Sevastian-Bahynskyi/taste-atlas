@@ -182,7 +182,7 @@ export default function SleevePlayer(): ReactElement {
         importantForAccessibility={expanded ? "no-hide-descendants" : "auto"}
         contentContainerStyle={{ paddingTop: top + 58, paddingBottom: 22, paddingHorizontal: 22 }}
       >
-        <Text style={s.kicker}>PRIVATE PRESS / VOL. 06</Text>
+        <Text style={s.kicker}>Private Press, the sixth</Text>
         <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5} style={s.heading}>
           Late shifts
         </Text>
@@ -269,7 +269,7 @@ export default function SleevePlayer(): ReactElement {
             accessibilityElementsHidden={expanded}
           >
             <Pressable
-              style={{ flex: 1 }}
+              style={{ flex: 1, alignSelf: "stretch" }}
               accessibilityRole="button"
               accessibilityActions={[{ name: "activate", label: "Expand player" }]}
               onAccessibilityAction={() => settle(true)}
@@ -293,7 +293,7 @@ export default function SleevePlayer(): ReactElement {
             >
               <View style={{ width: 44, height: 5, borderRadius: 4, backgroundColor: "#ffffff88" }} />
             </Pressable>
-            <View style={[s.controls, { top: topEdge + cover + 86 }]}>
+            <View style={[s.controls, { top: topEdge + cover + 98 }]}>
               <View style={s.progress}>
                 <View
                   style={{
@@ -343,7 +343,7 @@ export default function SleevePlayer(): ReactElement {
 }
 const s = StyleSheet.create({
   heading: { fontSize: 43, fontWeight: "800", letterSpacing: -1.6, color: "white", marginTop: 8, marginBottom: 22 },
-  kicker: { fontSize: 12, letterSpacing: 2, color: "#b3b3b3", fontWeight: "600" },
+  kicker: { fontSize: 16, color: "#b3b3b3" },
   jacket: {
     position: "absolute",
     aspectRatio: 1,

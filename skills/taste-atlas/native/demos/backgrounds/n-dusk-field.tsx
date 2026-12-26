@@ -55,7 +55,7 @@ export default function DuskField() {
         <Fill><Shader source={effect} uniforms={uniforms} /></Fill>
       </Canvas>
       <View style={{ flex: 1, paddingTop: insets.top + 64, paddingHorizontal: 28, paddingBottom: insets.bottom + 28 }}>
-        <Text maxFontSizeMultiplier={1.35} style={s.kicker}>Tonight · 21:30</Text>
+        <Text maxFontSizeMultiplier={1.35} style={s.kicker}>Tonight at 21:30</Text>
         <Text maxFontSizeMultiplier={1.15} style={s.title}>Evening{"\n"}wind-down</Text>
         <Text maxFontSizeMultiplier={1.35} style={s.sub}>12 minutes of slow breathing and a body scan. Lights low, phone face down after you press play.</Text>
         <View style={{ flex: 1 }} />
@@ -68,7 +68,7 @@ export default function DuskField() {
           </Pressable>
           <View>
             <Text maxFontSizeMultiplier={1.35} style={s.now}>{playing ? "Breathing in for four" : "Ready when you are"}</Text>
-            <Text maxFontSizeMultiplier={1.35} style={s.len}>{playing ? "0:14 of 12:00" : "12:00 · voice by Mariana"}</Text>
+            <Text maxFontSizeMultiplier={1.35} style={s.len}>{playing ? "0:14 of 12:00" : "12 minutes, read by Mariana"}</Text>
           </View>
         </View>
       </View>

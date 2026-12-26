@@ -74,8 +74,8 @@ export default function SwipeDeck() {
   const w = WORDS[top], u = WORDS[top + 1];
   return (
     <View style={{ flex: 1, backgroundColor: "#ece5d8", paddingTop: insets.top + 56, alignItems: "center" }}>
-      <Text style={s.head}>Ukrainian · Food & places</Text>
-      <Text maxFontSizeMultiplier={1.35} style={s.count}>{left > 0 ? `${left} left · ${score.knew} known · ${score.again} again` : "Done for today"}</Text>
+      <Text style={s.head}>Ukrainian, food and places</Text>
+      <Text maxFontSizeMultiplier={1.35} style={s.count}>{left > 0 ? `${left} left, ${score.knew} known, ${score.again} again` : "Done for today"}</Text>
       <View style={{ width: CARD_W, height: CARD_W * 1.25, marginTop: 24 }}>
         {u && <Animated.View style={[s.card, StyleSheet.absoluteFill, under]}><Face word={u} /></Animated.View>}
         {w ? (
@@ -102,7 +102,7 @@ export default function SwipeDeck() {
           </View>
         )}
       </View>
-      <Text maxFontSizeMultiplier={1.35} style={s.hint}>Tap to turn over · throw right if you knew it, left for again</Text>
+      <Text maxFontSizeMultiplier={1.35} style={s.hint}>Tap to turn over, throw right if you knew it, left for again</Text>
     </View>
   );
 }

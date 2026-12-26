@@ -94,7 +94,7 @@ export default function DustPrint(): ReactElement {
   return (
     <View style={[s.page, { paddingTop: safe.top + 52, paddingBottom: safe.bottom + 16 }]}>
       <Text maxFontSizeMultiplier={1.5} style={s.label}>
-        TEST PRINT / 03
+        third test print
       </Text>
       <View style={{ justifyContent: "center", alignItems: "center" }}>
         <Canvas style={{ width: side, height: side * 1.18 }}>
@@ -123,7 +123,7 @@ export default function DustPrint(): ReactElement {
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: "#f1ece2", alignItems: "center", justifyContent: "space-around" },
-  label: { color: "#24221c", fontSize: 13, fontFamily: "Menlo", letterSpacing: 1.4 },
+  label: { color: "#24221c", fontSize: 14, fontFamily: "Menlo" },
   empty: { position: "absolute", textAlign: "center", color: "#665f56", fontSize: 19 },
   title: { color: "#24221c", fontSize: 40, fontWeight: "600", letterSpacing: -1.7 },
   toggle: {

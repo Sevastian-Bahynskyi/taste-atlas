@@ -22,10 +22,10 @@ export const meta = {
 };
 
 const CAFES = [
-  ["Kava Lab", "Specialty · 3 min walk", "Open until 21:00"], ["Svit Kavy", "Roastery · 6 min", "Open until 20:00"],
-  ["Lviv Coffee Mine", "Classic · 8 min", "Open until 23:00"], ["Black Honey", "Filter bar · 9 min", "Opens 08:00 tomorrow"],
-  ["Na Bambetli", "Café and bakery · 11 min", "Open until 19:00"], ["Vintage Coffee", "Espresso · 12 min", "Open until 22:00"],
-  ["Pid Synioiu Pliashkoiu", "Bar and café · 14 min", "Open until 01:00"],
+  ["Kava Lab", "Specialty, 3 min walk", "Open until 21:00"], ["Svit Kavy", "Roastery, 6 min", "Open until 20:00"],
+  ["Lviv Coffee Mine", "Classic, 8 min", "Open until 23:00"], ["Black Honey", "Filter bar, 9 min", "Opens 08:00 tomorrow"],
+  ["Na Bambetli", "Café and bakery, 11 min", "Open until 19:00"], ["Vintage Coffee", "Espresso, 12 min", "Open until 22:00"],
+  ["Pid Synioiu Pliashkoiu", "Bar and café, 14 min", "Open until 01:00"],
 ];
 const paper = "#f4f1ea", ink = "#1b1d1f", accent = "#d9542b";
 
@@ -37,9 +37,10 @@ export default function DetentSheet() {
   const top = useSharedValue(SNAPS[1]);
   const start = useSharedValue(0);
   const [full, setFull] = useState(false);
+  const [fits, setFits] = useState(true); // at large text sizes the list is longer than the screen and has to scroll
 
   const landed = (i: number) => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setFull(i === 2); };
-  const pan = usePanGesture({
+  const drag: Parameters<typeof usePanGesture>[0] = {
     onBegin: () => { start.value = top.value; },
     onUpdate: (e) => {
       const y = start.value + e.translationY, min = SNAPS[2], max = SNAPS[0];
@@ -52,11 +53,24 @@ export default function DetentSheet() {
       top.value = withSpring(SNAPS[best], { velocity: e.velocityY, dampingRatio: 0.9, duration: 500 });
       scheduleOnRN(landed, best);
     },
-  });
+  };
+  const pan = usePanGesture(drag), listPan = usePanGesture(drag); // the list drags the sheet too, as long as all of it fits
 
   const sheet = useAnimatedStyle(() => ({ transform: [{ translateY: top.value }] }));
   const map = useAnimatedStyle(() => ({ transform: [{ scale: interpolate(top.value, [SNAPS[2], SNAPS[1]], [0.94, 1], Extrapolation.CLAMP) }], borderRadius: interpolate(top.value, [SNAPS[2], SNAPS[1]], [24, 0], Extrapolation.CLAMP) }));
   const dim = useAnimatedStyle(() => ({ opacity: interpolate(top.value, [SNAPS[2], SNAPS[1]], [0.35, 0], Extrapolation.CLAMP) }));
+
+  const rows = CAFES.map(([n, d, o], i) => (
+        <Pressable key={n} style={({ pressed }) => [s.row, pressed && { backgroundColor: "#00000008" }]} accessibilityRole="button">
+          <Text maxFontSizeMultiplier={1.35} style={s.num}>{i + 1}</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={s.name}>{n}</Text>
+            <Text style={s.meta}>{d}</Text>
+            {stack && <Text style={[s.open, { textAlign: "left", maxWidth: undefined }, o.startsWith("Opens") && { color: "#1b1d1f80" }]}>{o}</Text>}
+          </View>
+          {!stack && <Text style={[s.open, o.startsWith("Opens") && { color: "#1b1d1f80" }]}>{o}</Text>}
+        </Pressable>
+      ));
 
   return (
     <View style={{ flex: 1, backgroundColor: "#000" }}>
@@ -72,22 +86,12 @@ export default function DetentSheet() {
             onAccessibilityAction={(e) => { const i = e.nativeEvent.actionName === "increment" ? 2 : 0; top.value = withSpring(SNAPS[i]); landed(i); }}>
             <View style={s.handle} />
             <Text maxFontSizeMultiplier={1.35} style={s.h}>Coffee near Rynok Square</Text>
-            <Text maxFontSizeMultiplier={1.35} style={s.sub}>7 open now · sorted by walking time</Text>
+            <Text maxFontSizeMultiplier={1.35} style={s.sub}>7 open now, sorted by walking time</Text>
           </View>
         </GestureDetector>
-        <ScrollView scrollEnabled={full} contentContainerStyle={{ paddingBottom: 200 }}>
-          {CAFES.map(([n, d, o], i) => (
-            <Pressable key={n} style={({ pressed }) => [s.row, pressed && { backgroundColor: "#00000008" }]} accessibilityRole="button">
-              <Text maxFontSizeMultiplier={1.35} style={s.num}>{i + 1}</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={s.name}>{n}</Text>
-                <Text style={s.meta}>{d}</Text>
-                {stack && <Text style={[s.open, { textAlign: "left", maxWidth: undefined }, o.startsWith("Opens") && { color: "#1b1d1f80" }]}>{o}</Text>}
-              </View>
-              {!stack && <Text style={[s.open, o.startsWith("Opens") && { color: "#1b1d1f80" }]}>{o}</Text>}
-            </Pressable>
-          ))}
-        </ScrollView>
+        {fits
+          ? <GestureDetector gesture={listPan}><View onLayout={(e) => setFits(e.nativeEvent.layout.height < height - SNAPS[2] - 90)}>{rows}</View></GestureDetector>
+          : <ScrollView scrollEnabled={full} onScrollEndDrag={(e) => { if (e.nativeEvent.contentOffset.y < -40) { top.value = withSpring(SNAPS[1]); landed(1); } }} contentContainerStyle={{ paddingBottom: 200 }}>{rows}</ScrollView>}
       </Animated.View>
     </View>
   );
@@ -102,7 +106,7 @@ function MapArt({ width, height }: { width: number; height: number }) {
       {Array.from({ length: 9 }, (_, i) => <Path key={`h${i}`} d={`M0 ${40 + i * 70} L${width} ${20 + i * 74}`} stroke="#fff" strokeWidth={i % 3 ? 6 : 11} />)}
       {Array.from({ length: 7 }, (_, i) => <Path key={`v${i}`} d={`M${i * 66 - 10} 0 L${i * 70 + 30} ${height}`} stroke="#fff" strokeWidth={i % 2 ? 6 : 10} />)}
       <Path d={`M${width * 0.38} ${height * 0.27} h70 v50 h-70 Z`} fill="#d9d2c0" />
-      <SvgText x={width * 0.38 + 6} y={height * 0.27 + 30} fontSize={11} fill="#6b6457">Rynok Sq.</SvgText>
+      <SvgText x={width * 0.38 + 4} y={height * 0.27 + 66} fontSize={12} fontWeight="600" fill="#6b6457">Rynok Square</SvgText>
       {pins.map(([x, y], i) => (
         <Circle key={i} cx={x * width} cy={y * height} r={13} fill={accent} stroke="#fff" strokeWidth={2.5} />
       ))}

@@ -91,13 +91,23 @@ function Label({ text, i, pos }: { text: string; i: number; pos: SharedValue<num
   );
 }
 
-// a quiet chart so the control has something to switch: bar heights spring to each range
+// a quiet chart so the control has something to switch: each range has its own bars, named, in hours of sleep
+const BARS: [string, number][][] = [
+  [["23", 0.2], ["0", 0.8], ["1", 1], ["2", 0.9], ["3", 0.95], ["4", 0.7], ["5", 0.9], ["6", 0.8]],
+  [["M", 7.0], ["T", 6.4], ["W", 5.9], ["T", 7.1], ["F", 7.2], ["S", 8.1], ["S", 7.2]],
+  [["3 Nov", 7.1], ["10", 6.8], ["17", 7.4], ["24", 7.2]],
+  [["J", 6.5], ["F", 6.6], ["M", 6.7], ["A", 6.9], ["M", 6.8], ["J", 7.0], ["J", 7.2], ["A", 7.4], ["S", 6.9], ["O", 6.8], ["N", 7.1], ["D", 6.9]],
+];
 function Bars({ sel }: { sel: number }) {
-  const sets = [[6.2, 7.1, 7.5, 5.9, 7.2, 8.1, 7.2], [7.0, 6.4, 7.3, 6.1, 7.2, 7.4, 7.0], [7.1, 6.8, 7.4, 7.2, 6.9, 7.0, 7.3], [6.5, 6.7, 6.9, 7.2, 7.4, 6.8, 6.9]];
+  const bars = BARS[sel], top = Math.max(...bars.map(([, v]) => v)), floor = sel ? 4 : 0;
   return (
-    <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 10, height: 180, marginTop: 36 }}>
-      {sets[sel].map((v, k) => (
-        <Animated.View key={k} style={{ flex: 1, height: `${((v - 4) / 5) * 100}%`, backgroundColor: k === 6 ? lav : "#ffffff26", borderRadius: 8, transitionProperty: "height", transitionDuration: 450 } as object} />
+    <View style={{ flexDirection: "row", alignItems: "flex-end", gap: bars.length > 8 ? 6 : 10, height: 210, marginTop: 36 }}>
+      {bars.map(([name, v], k) => (
+        <View key={k} style={{ flex: 1, height: "100%", justifyContent: "flex-end", alignItems: "center", gap: 6 }}>
+          {v === top && sel > 0 && <Text maxFontSizeMultiplier={1.2} style={s.value}>{`${Math.floor(v)}:${String(Math.round((v % 1) * 60)).padStart(2, "0")}`}</Text>}
+          <Animated.View style={{ width: "100%", height: ((v - floor) / (top - floor)) * 150, backgroundColor: v === top ? lav : "#ffffff26", borderRadius: 8, transitionProperty: "height", transitionDuration: 450 } as object} />
+          <Text maxFontSizeMultiplier={1.2} style={s.unit}>{name}</Text>
+        </View>
       ))}
     </View>
   );
@@ -110,5 +120,7 @@ const s = StyleSheet.create({
   label: { fontSize: 15, fontWeight: "600" },
   big: { color: "#fff", fontSize: 52, fontWeight: "700", letterSpacing: -1.5, marginTop: 34, fontVariant: ["tabular-nums"] },
   line: { color: "#ffffffb3", fontSize: 17, marginTop: 2 },
+  value: { color: lav, fontSize: 13, fontWeight: "600", fontVariant: ["tabular-nums"] },
+  unit: { color: "#ffffff99", fontSize: 13, fontVariant: ["tabular-nums"] },
   detail: { color: lav, fontSize: 15, marginTop: 10 },
 });

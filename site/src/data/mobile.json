@@ -6,7 +6,6 @@
    "job": "Browse, choose, pay, keep the ticket",
    "feel": "Lie down and look out: swipe the night's weather past your window, move your eye from bunk to bunk, and drag the paid ticket from Copenhagen's lamps to pink Alps",
    "file": "flows/f-night-berth.tsx",
-   "isNew": true,
    "screens": [
     {
      "id": "nights",
@@ -58,7 +57,6 @@
    "job": "Make something and send it",
    "feel": "Pick a two-ink print, turn it over to write, push it through the slot, and if there is no signal watch it wait in your bag until it goes",
    "file": "flows/f-post-a-card.tsx",
-   "isNew": true,
    "screens": [
     {
      "id": "front",
@@ -101,7 +99,6 @@
    "job": "First run to first result",
    "feel": "Open at dawn, hold the phone to the window, watch the song draw itself and put your first bird on the wire",
    "file": "flows/f-dawn-list.tsx",
-   "isNew": true,
    "screens": [
     {
      "id": "now",
@@ -144,7 +141,6 @@
    "job": "Change, pause or cancel a subscription",
    "feel": "Your visits hang on the wall as holds. Freeze and they frost over, cancel and they drop off, change your mind and they bolt back on",
    "file": "flows/f-off-the-wall.tsx",
-   "isNew": true,
    "screens": [
     {
      "id": "plan",
@@ -199,51 +195,11 @@
    "star": false
   },
   {
-   "id": "n-tab-shrink",
-   "name": "Floating tab bar that shrinks while you read",
-   "element": "tab-bar",
-   "feel": "Scroll down and the bar folds into a small pill with just the current tab; scroll up or tap it and it opens again, the selected capsule sliding between tabs with a tick",
-   "file": "demos/tab-bar/n-tab-shrink.tsx",
-   "star": false
-  },
-  {
    "id": "n-stretchy-header",
    "name": "Stretchy photo header with a title that hands over",
    "element": "headers-search",
    "feel": "Pull down and the photo grows from its top edge; scroll up and it drifts slower than the text, then a frosted bar takes the title as the big one slides under it",
    "file": "demos/headers-search/n-stretchy-header.tsx",
-   "star": false
-  },
-  {
-   "id": "n-hold-to-send",
-   "name": "Hold to send, rewinds if you let go",
-   "element": "buttons-controls",
-   "feel": "The pill fills under your thumb with a light tick every quarter; let go early and it springs back with a hint, hold through and a check draws itself",
-   "file": "demos/buttons-controls/n-hold-to-send.tsx",
-   "star": false
-  },
-  {
-   "id": "n-pay-button",
-   "name": "Pay button: spinner, then a tick or a shake",
-   "element": "buttons-controls",
-   "feel": "The pill narrows into a spinning ring while the payment runs, fills green as a tick draws, then widens to say when it's ready; a decline shakes it and the label explains",
-   "file": "demos/buttons-controls/n-pay-button.tsx",
-   "star": false
-  },
-  {
-   "id": "n-drag-segments",
-   "name": "Segmented control with a draggable thumb",
-   "element": "toggles-segmented",
-   "feel": "Tap and the thumb springs over; press and it squashes slightly so you can slide it, labels darken as it passes and each new segment gives a selection tick",
-   "file": "demos/toggles-segmented/n-drag-segments.tsx",
-   "star": false
-  },
-  {
-   "id": "n-code-cells",
-   "name": "One-time code cells that pop, shake or tick",
-   "element": "forms-inputs",
-   "feel": "Digits pop into six boxes as you type or paste, the caret blinks in the next box; a wrong code shakes the row with an error buzz and clears, the right one fills the row with a calm tick",
-   "file": "demos/forms-inputs/n-code-cells.tsx",
    "star": false
   },
   {
@@ -271,36 +227,12 @@
    "star": true
   },
   {
-   "id": "n-drag-reorder",
-   "name": "Hold, lift and drag to reorder",
-   "element": "lists-sections",
-   "feel": "Hold a row and it lifts off the page with a firm tick; as you drag, the other rows slide apart to show where it will land and tick at each slot; release and it drops into the gap",
-   "file": "demos/lists-sections/n-drag-reorder.tsx",
-   "star": false
-  },
-  {
    "id": "n-drop-task",
    "name": "Drop a task into the day",
    "element": "lists-sections",
    "feel": "Pull the plus into the running order. A gap follows your hand, then becomes an editor at the exact drop point.",
    "file": "demos/lists-sections/n-drop-task.tsx",
    "star": true
-  },
-  {
-   "id": "n-pull-sunrise",
-   "name": "Pull to refresh that raises a sun",
-   "element": "lists-sections",
-   "feel": "Pull down and a sun rises over a thin horizon as its arc fills; at the line a tick and \"Release to update\", let go and the rays turn while the hours below change",
-   "file": "demos/lists-sections/n-pull-sunrise.tsx",
-   "star": false
-  },
-  {
-   "id": "n-swipe-actions",
-   "name": "Swipe to archive with a commit point and undo",
-   "element": "lists-sections",
-   "feel": "The action grows out of the edge as you drag; past the line it fills the row with a firm tick, release and the row slides away while the list closes the gap",
-   "file": "demos/lists-sections/n-swipe-actions.tsx",
-   "star": false
   },
   {
    "id": "n-aura-poster",
@@ -317,22 +249,6 @@
    "feel": "Tilt a finisher’s print under a light. The wheel catches a moving rainbow while the stock stays black.",
    "file": "demos/cards-galleries/n-foil-century.tsx",
    "star": true
-  },
-  {
-   "id": "n-peek-carousel",
-   "name": "Peek carousel with parallax photos",
-   "element": "cards-galleries",
-   "feel": "Swipe and the next card slides to the centre and grows while its photo drifts the other way inside the frame; the title and dates below change with a small slide and a tick",
-   "file": "demos/cards-galleries/n-peek-carousel.tsx",
-   "star": false
-  },
-  {
-   "id": "n-swipe-deck",
-   "name": "Flashcards you turn over and throw",
-   "element": "cards-galleries",
-   "feel": "Tap and the card flips; drag and it tilts as Knew it or Again stamps in on that side; a throw carries your speed off screen and the next card rises from the pile",
-   "file": "demos/cards-galleries/n-swipe-deck.tsx",
-   "star": false
   },
   {
    "id": "n-wallet-stack",
@@ -364,14 +280,6 @@
    "element": "sheets-modals",
    "feel": "The pill swells into a white tray from where it sits; each step resizes the tray and slides its content the way you are going, and the last step folds back into the pill",
    "file": "demos/sheets-modals/n-morph-tray.tsx",
-   "star": false
-  },
-  {
-   "id": "n-island-toast",
-   "name": "Toast that drops out of the Dynamic Island",
-   "element": "feedback-toasts",
-   "feel": "A black pill drops out of the island and widens into a message with an Undo, waits, then rises back into it; flick it up and it goes at once",
-   "file": "demos/feedback-toasts/n-island-toast.tsx",
    "star": false
   },
   {
@@ -423,14 +331,6 @@
    "star": true
   },
   {
-   "id": "n-card-expand",
-   "name": "Card that grows into its story",
-   "element": "transitions",
-   "feel": "The card you tap swells to fill the screen with its photo pinned on top and the story sliding up beneath; pull the photo down and it shrinks back into its slot in the feed",
-   "file": "demos/transitions/n-card-expand.tsx",
-   "star": false
-  },
-  {
    "id": "n-dust-print",
    "name": "Dust off a test print",
    "element": "transitions",
@@ -455,14 +355,6 @@
    "star": false
   },
   {
-   "id": "n-chart-scrub",
-   "name": "Line chart you scrub with a thumb",
-   "element": "numbers-data",
-   "feel": "A hairline and a ringed point follow the finger and click into each data point with a selection tick; the big number above becomes that day's value, and a new range morphs the line",
-   "file": "demos/numbers-data/n-chart-scrub.tsx",
-   "star": false
-  },
-  {
    "id": "n-departure-flaps",
    "name": "Departure board in orbit",
    "element": "numbers-data",
@@ -471,27 +363,11 @@
    "star": false
   },
   {
-   "id": "n-harbour-tide",
-   "name": "Harbour tide table",
-   "element": "numbers-data",
-   "feel": "A sailboat rides the wave as you change the horizon. Scrub to the next crest and feel a tick at each hour.",
-   "file": "demos/numbers-data/n-harbour-tide.tsx",
-   "star": false
-  },
-  {
    "id": "n-rolling-balance",
    "name": "Balance whose digits roll, separators slide",
    "element": "numbers-data",
    "feel": "Each digit spins on its own reel to the new value, rightmost first; a new thousands digit slides in and pushes the comma, while the change drifts up and fades",
    "file": "demos/numbers-data/n-rolling-balance.tsx",
-   "star": false
-  },
-  {
-   "id": "n-skeleton-swap",
-   "name": "Skeleton in the final layout, then a soft swap",
-   "element": "states-empty-404-loaders",
-   "feel": "Grey shapes the exact size of the avatar, name, lines and photo, with a slow light sweeping across; the real posts fade in over them, the first few a beat apart, and nothing moves",
-   "file": "demos/states-empty-404-loaders/n-skeleton-swap.tsx",
    "star": false
   },
   {

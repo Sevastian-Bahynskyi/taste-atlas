@@ -200,7 +200,7 @@ export default function ContactSheet(): ReactElement {
         importantForAccessibility={item ? "no-hide-descendants" : "auto"}
         contentContainerStyle={{ paddingHorizontal: 21, paddingTop: top + 53, paddingBottom: bottom + 24 }}
       >
-        <Text style={s.tag}>FIELD PRINTS / 06</Text>
+        <Text style={s.tag}>Six prints</Text>
         <Text maxFontSizeMultiplier={1.4} numberOfLines={1} adjustsFontSizeToFit style={s.head}>
           Inland Sea
         </Text>
@@ -228,7 +228,7 @@ export default function ContactSheet(): ReactElement {
 }
 const s = StyleSheet.create({
   head: { fontFamily: "Georgia", fontSize: 47, letterSpacing: -1.6, color: "#22271e", marginTop: 8, marginBottom: 22 },
-  tag: { fontWeight: "600", fontSize: 12, letterSpacing: 2, color: "#83522e" },
+  tag: { fontFamily: "Georgia", fontStyle: "italic", fontSize: 18, color: "#83522e" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   viewerTop: { position: "absolute", right: 20 },
   close: {

@@ -118,7 +118,7 @@ export default function TidalGlass(): ReactElement {
       </Canvas>
       <View style={{ paddingTop: safe.top + 52, paddingHorizontal: 30 }}>
         <Text maxFontSizeMultiplier={1.35} style={s.station}>
-          WHITBY / NORTH SEA
+          Whitby harbour
         </Text>
         <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={s.level}>
           {levels[hour]} m

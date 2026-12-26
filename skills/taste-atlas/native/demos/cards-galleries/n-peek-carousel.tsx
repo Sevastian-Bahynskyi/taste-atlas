@@ -43,7 +43,7 @@ export default function PeekCarousel() {
 
   return (
     <View style={{ flex: 1, backgroundColor: paper, paddingTop: insets.top + 56 }}>
-      <Text maxFontSizeMultiplier={1.35} style={s.kicker}>LVIV · THIS WEEK</Text>
+      <Text maxFontSizeMultiplier={1.35} style={s.kicker}>This week in Lviv</Text>
       <Text maxFontSizeMultiplier={1.15} style={s.h1}>Exhibitions</Text>
       <Animated.ScrollView horizontal style={{ flexGrow: 0 }} showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16}
         snapToInterval={CARD + GAP} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: SIDE, gap: GAP, paddingVertical: 20 }}>
@@ -53,7 +53,7 @@ export default function PeekCarousel() {
         <Animated.View key={i} entering={FadeInRight.springify().dampingRatio(0.9).duration(320)} exiting={FadeOutLeft.duration(140)}>
           <Text maxFontSizeMultiplier={1.35} style={s.kind}>{show.kind}</Text>
           <Text style={s.title}>{show.title}</Text>
-          <Text style={s.meta}>{show.place} · {show.dates}</Text>
+          <Text style={s.meta}>{show.place}, {show.dates}</Text>
         </Animated.View>
       </View>
       <Text maxFontSizeMultiplier={1.35} style={[s.count, { paddingHorizontal: SIDE }]} accessibilityLabel={`Exhibition ${i + 1} of ${SHOWS.length}`}>{String(i + 1).padStart(2, "0")} / {String(SHOWS.length).padStart(2, "0")}</Text>

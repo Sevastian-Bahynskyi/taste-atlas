@@ -106,7 +106,7 @@ export default function FolioCurl(): ReactElement {
   return (
     <View style={[s.page, { paddingTop: safe.top + 52, paddingBottom: safe.bottom + 15 }]}>
       <Text maxFontSizeMultiplier={1.5} style={s.label}>
-        PAPER CUTS / VOL. 2
+        Paper Cuts
       </Text>
       <GestureDetector gesture={drag}>
         <View
@@ -153,7 +153,7 @@ export default function FolioCurl(): ReactElement {
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: "#252526", alignItems: "center", justifyContent: "space-around" },
-  label: { color: "#f7eeda", fontSize: 12, fontFamily: "Menlo", letterSpacing: 1.8 },
+  label: { color: "#f7eeda", fontSize: 19, fontWeight: "700" },
   paper: {
     shadowOpacity: 0.45,
     shadowRadius: 16,

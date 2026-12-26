@@ -37,6 +37,7 @@ function Card(): ReactElement {
         shadowOffset: { width: 0, height: 14 },
         shadowRadius: 15,
         shadowOpacity: 0.26,
+        borderRadius: 22,
       }}
     >
       <View
@@ -236,7 +237,7 @@ export default function Transfer(): ReactElement {
                   </View>
                 ))
               ) : (
-                <Text style={{ fontSize: 17, color: ink, textAlign: "center" }}>Dinner · Demo transfer</Text>
+                <Text style={{ fontSize: 17, color: ink, textAlign: "center" }}>For dinner</Text>
               )}
             </Animated.View>
           </ScrollView>

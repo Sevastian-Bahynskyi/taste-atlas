@@ -79,7 +79,7 @@ export default function IslandToast() {
     <View style={{ flex: 1, backgroundColor: "#fff" }}>
       <View style={{ paddingTop: insets.top + 52, paddingHorizontal: 16, paddingBottom: 10 }}>
         <Text maxFontSizeMultiplier={1.15} style={s.h1}>Lisbon, May</Text>
-        <Text maxFontSizeMultiplier={1.35} style={s.sub}>{picked.length} selected · tap photos to change</Text>
+        <Text maxFontSizeMultiplier={1.35} style={s.sub}>{picked.length} selected, tap photos to change</Text>
       </View>
       <View style={s.grid}>
         {PHOTOS.map((id, i) => {
@@ -94,7 +94,7 @@ export default function IslandToast() {
         })}
       </View>
       <View style={[s.bar, { paddingBottom: insets.bottom + 8 }]}>
-        <Pressable disabled={!picked.length} onPress={() => show({ title: `Saved ${picked.length} to “Lisbon, May”`, sub: "Shared album · 3 people can see them" })}
+        <Pressable disabled={!picked.length} onPress={() => show({ title: `Saved ${picked.length} to “Lisbon, May”`, sub: "Shared album, 3 people can see them" })}
           style={({ pressed }) => [s.save, !picked.length && { opacity: 0.4 }, { transform: [{ scale: pressed ? 0.97 : 1 }] }]} accessibilityRole="button">
           <Text maxFontSizeMultiplier={1.35} style={s.saveText}>Add {picked.length} to shared album</Text>
         </Pressable>

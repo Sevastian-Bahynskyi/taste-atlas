@@ -1,5 +1,8 @@
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { fonts } from "../fonts";
+
+fonts();
 
 export default function Layout() {
   return (

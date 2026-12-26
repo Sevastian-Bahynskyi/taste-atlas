@@ -48,6 +48,30 @@
     ]
   },
   {
+    "slug": "weak-layer",
+    "name": "Weak Layer",
+    "for": "An avalanche school",
+    "idea": "The page is the snow. One thin line in it does not hold.",
+    "ground": "#1b5078",
+    "light": "#7fc0ee",
+    "brief": "Build the site of an avalanche school: courses, dates and a booking. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "Every section is a layer of one winter. You read your way down, then all of it slides away on 3 mm of frost. Scroll back and the frost was there, with its label."
+      ],
+      [
+        "Turned down",
+        "Blocks that fall towards you. That is a threat, and this school does not sell fear."
+      ],
+      [
+        "What was hard",
+        "Making the slide look like snow. A small solver works out the fall of 158 blocks once, and the page plays it forwards and backwards."
+      ]
+    ]
+  },
+  {
     "slug": "nordschacht",
     "name": "Nordschacht",
     "for": "A concert hall in a salt mine",
@@ -103,7 +127,7 @@
     "ground": "#a9d2ee",
     "light": "#86ccff",
     "brief": "Build the site of Leaven, software that plans a bakery's night: from the opening time and tomorrow's orders back to when each dough is mixed, shaped and baked in the ovens there are. A bakery owner on a phone at four in the afternoon must get it in ten seconds, try it without an account, see the price and start. No WebGL. Use the taste-atlas skill.",
-    "walk": true,
+    "walk": false,
     "made": [
       [
         "The idea that won",

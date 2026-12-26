@@ -70,7 +70,7 @@ export default function MarginLight(): ReactElement {
         key={mode === "done" ? 1 : 0}
       >
         <Text style={s.date} maxFontSizeMultiplier={1.6}>
-          MON 14 SEP / 09:30
+          Monday 14 September, 09:30
         </Text>
         <Text style={s.title} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.25}>
           Print room
@@ -89,7 +89,7 @@ export default function MarginLight(): ReactElement {
         style={({ pressed }) => [s.toggle, { marginBottom: safe.bottom + 22, opacity: pressed ? 0.74 : 1 }]}
       >
         <Text maxFontSizeMultiplier={1.5} accessibilityLiveRegion="polite" style={s.action}>
-          {mode === "done" ? "Show notes" : mode === "idle" ? "Find assignments" : "Finding tasks · Cancel"}
+          {mode === "done" ? "Show notes" : mode === "idle" ? "Find assignments" : "Finding tasks. Cancel"}
         </Text>
       </Pressable>
       {mode === "working" && (
@@ -106,7 +106,7 @@ export default function MarginLight(): ReactElement {
 const ink = "#0e0f0c";
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: "#f7f7f2" },
-  date: { fontFamily: "Menlo", color: "#454745", fontSize: 12, letterSpacing: 1 },
+  date: { color: "#454745", fontSize: 15 },
   title: { fontSize: 56, color: ink, fontFamily: "ui-serif", letterSpacing: -2.6, marginTop: 16 },
   section: { fontSize: 17, color: "#454745", marginTop: 10, marginBottom: 30 },
   row: { paddingVertical: 18, borderTopColor: "#c6c8c0", borderTopWidth: StyleSheet.hairlineWidth },

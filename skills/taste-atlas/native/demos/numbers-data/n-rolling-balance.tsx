@@ -43,7 +43,7 @@ export default function RollingBalance() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: navy }} contentContainerStyle={[s.screen, { paddingTop: insets.top + 64, paddingBottom: insets.bottom + 20 }]}>
       <Text maxFontSizeMultiplier={1.35} style={s.kicker}>Sea house jar</Text>
-      <Text style={s.goal}>€20,000 goal · Lisbon, summer 2027</Text>
+      <Text style={s.goal}>€20,000 for Lisbon, summer 2027</Text>
       <View style={{ height: 28, marginTop: 28, justifyContent: "flex-end" }}>
         {delta && (
           <Animated.Text key={delta.k} entering={ZoomIn.springify().dampingRatio(0.7)} exiting={FadeOutUp.duration(500)} style={[s.delta, { color: delta.v > 0 ? coral : cream }]}>
@@ -58,14 +58,14 @@ export default function RollingBalance() {
             ? <Reel key={key} digit={+ch} delay={(whole.length - chars.findIndex((c) => c.key === key)) * 35} />
             : <Animated.Text key={key} layout={LinearTransition.springify().dampingRatio(0.85)} style={s.digit}>{ch}</Animated.Text>
         )}
-        <Animated.View layout={LinearTransition.springify().dampingRatio(0.85)} style={{ flexDirection: "row", alignItems: "flex-end" }}>
-          <Text maxFontSizeMultiplier={1.15} style={[s.digit, s.cents]}>.</Text>
+        <Animated.View layout={LinearTransition.springify().dampingRatio(0.85)} style={{ flexDirection: "row", alignItems: "flex-end", marginBottom: LINE * 0.085 }}>
+          <Text maxFontSizeMultiplier={1.15} style={[s.digit, s.point]}>.</Text>
           <Reel digit={+frac[0]} delay={20} small />
           <Reel digit={+frac[1]} delay={0} small />
         </Animated.View>
       </View>
       <Progress value={cents / 2000000} />
-      <Text style={s.small}>{Math.round((cents / 2000000) * 100)}% there · €{format(2000000 - cents)} to go</Text>
+      <Text style={s.small}>{Math.round((cents / 2000000) * 100)}% there, €{format(2000000 - cents)} to go</Text>
 
       <Text style={s.h2}>Recent</Text>
       <View style={{ flex: 1, overflow: "hidden" }}>
@@ -128,6 +128,7 @@ const s = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "flex-end", height: LINE },
   sign: { color: "#f4ecdf80", fontSize: SIZE * 0.6, lineHeight: LINE, fontWeight: "600", marginRight: 4 },
   digit: { color: cream, fontSize: SIZE, lineHeight: LINE, fontWeight: "700", fontVariant: ["tabular-nums"], letterSpacing: -2 },
+  point: { fontSize: SIZE * 0.45, height: LINE * 0.5, lineHeight: LINE * 0.5, color: "#f4ecdfb3", letterSpacing: 0 },
   cents: { fontSize: SIZE * 0.45, color: "#f4ecdfb3", letterSpacing: 0 },
   delta: { fontSize: 17, fontWeight: "700", fontVariant: ["tabular-nums"] },
   h2: { color: cream, fontSize: 17, fontWeight: "600", marginTop: 36, marginBottom: 4 },

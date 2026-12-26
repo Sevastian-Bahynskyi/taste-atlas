@@ -20,6 +20,7 @@ export const meta = {
 const ink = "#161616", page = "#efeae2", accent = "#3b5bfd", sub = "#7a756d";
 // monograms in one neutral tone, like Contacts: four pastel avatars is a generated-app tell (use real photos when the app has them)
 const FRIENDS = [{ n: "Sofiia", i: "SK" }, { n: "Danylo", i: "DM" }, { n: "Ira", i: "IH" }, { n: "Max", i: "MB" }];
+const ITEMS: [string, string, number][] = [["Borscht with smoked pear", "×2", 19.0], ["Duck, sour cherry", "×2", 52.4], ["Varenyky with cheese", "×1", 14.2], ["Natural wine, Beykush", "×1", 48.0], ["Honey cake", "×1", 15.0]];
 const TOTAL = 148.6;
 const spring = { dampingRatio: 0.9, duration: 480 };
 type Step = 0 | 1 | 2 | 3; // 0 closed, 1 how, 2 who, 3 sent
@@ -31,6 +32,9 @@ export default function MorphTray() {
   const [step, setStep] = useState<Step>(0);
   const [dir, setDir] = useState(1);
   const [who, setWho] = useState([0, 1, 2]);
+  const [how, setHow] = useState<"even" | "items" | "own">("even");
+  const [mine, setMine] = useState([0]); // the dishes that were yours
+  const [owes, setOwes] = useState([30, 30, 30, 0]);
   const [h, setH] = useState(56);
   const open = useSharedValue(0);
   const height = useSharedValue(56);
@@ -60,6 +64,7 @@ export default function MorphTray() {
   const pillLabel = useAnimatedStyle(() => ({ opacity: interpolate(open.value, [0, 0.3], [1, 0], "clamp") }));
   const shade = useAnimatedStyle(() => ({ opacity: open.value * 0.35 }));
   const each = (TOTAL / (who.length + 1)).toFixed(2);
+  const others = TOTAL - mine.reduce((sum, i) => sum + ITEMS[i][2], 0), asked = owes.reduce((a, b) => a + b, 0);
 
   const enter = () => {
     "worklet";
@@ -74,13 +79,13 @@ export default function MorphTray() {
   return (
     <View style={{ flex: 1, backgroundColor: page }}>
       <View style={{ paddingTop: insets.top + 60, paddingHorizontal: 24 }}>
-        <Text maxFontSizeMultiplier={1.35} style={s.kicker}>Fri 12 Dec · 21:40</Text>
+        <Text maxFontSizeMultiplier={1.35} style={s.kicker}>Friday 12 December, 21:40</Text>
         <Text maxFontSizeMultiplier={1.15} style={s.title}>Kanapa, Andriivskyi Descent</Text>
-        {[["Borscht with smoked pear", "×2", 19.0], ["Duck, sour cherry", "×2", 52.4], ["Varenyky with cheese", "×1", 14.2], ["Natural wine, Beykush", "×1", 48.0], ["Honey cake", "×1", 15.0]].map(([n, q, p]) => (
-          <View key={n as string} style={[s.item, stack && { flexDirection: "column", alignItems: "flex-start", gap: 2 }]}>
+        {ITEMS.map(([n, q, p]) => (
+          <View key={n} style={[s.item, stack && { flexDirection: "column", alignItems: "flex-start", gap: 2 }]}>
             <Text style={[s.itemName, stack && { flex: 0 }]}>{n}</Text>
             <Text style={s.itemQty}>{q}</Text>
-            <Text style={s.itemPrice}>€{(p as number).toFixed(2)}</Text>
+            <Text style={s.itemPrice}>€{p.toFixed(2)}</Text>
           </View>
         ))}
         <View style={[s.item, { borderBottomWidth: 0, marginTop: 6 }]}>
@@ -106,8 +111,8 @@ export default function MorphTray() {
         {step === 1 && (
           <Animated.View key="how" entering={enter} exiting={exit} style={s.step} onLayout={measure}>
             <Header title="How do you want to split?" icon="close" onPress={() => go(0)} />
-            {[["Evenly", `€${(TOTAL / 4).toFixed(2)} each for four`], ["By what each person had", "Tick items for each person"], ["Custom amounts", "Type what each person owes"]].map(([t, d], i) => (
-              <Pressable key={t} onPress={() => i === 0 && go(2)} style={({ pressed }) => [s.option, pressed && { backgroundColor: "#f2f2f2" }]} accessibilityRole="button">
+            {([["even", "Evenly", `€${(TOTAL / 4).toFixed(2)} each for four`], ["items", "I pay for what I had", "Tick your dishes, the rest is theirs"], ["own", "My own amounts", "Set what each person owes"]] as const).map(([k, t, d]) => (
+              <Pressable key={k} onPress={() => { setHow(k); go(2); }} style={({ pressed }) => [s.option, pressed && { backgroundColor: "#f2f2f2" }]} accessibilityRole="button">
                 <View style={{ flex: 1 }}>
                   <Text maxFontSizeMultiplier={1.35} style={s.optTitle}>{t}</Text>
                   <Text maxFontSizeMultiplier={1.35} style={s.optSub}>{d}</Text>
@@ -117,7 +122,39 @@ export default function MorphTray() {
             ))}
           </Animated.View>
         )}
-        {step === 2 && (
+        {step === 2 && how === "items" && (
+          <Animated.View key="items" entering={enter} exiting={exit} style={s.step} onLayout={measure}>
+            <Header title="What was yours?" icon="back" onPress={() => go(1)} />
+            {ITEMS.map(([n, , p], i) => {
+              const on = mine.includes(i);
+              return (
+                <Pressable key={n} onPress={() => { Haptics.selectionAsync(); setMine((m) => (on ? m.filter((x) => x !== i) : [...m, i])); }} style={s.option} accessibilityRole="checkbox" accessibilityState={{ checked: on }}>
+                  <View style={[s.tick, on && { backgroundColor: accent, borderColor: accent }]}>{on && <Text maxFontSizeMultiplier={1} style={s.tickText}>✓</Text>}</View>
+                  <Text maxFontSizeMultiplier={1.35} style={[s.itemName, { fontWeight: on ? "600" : "400" }]}>{n}</Text>
+                  <Text maxFontSizeMultiplier={1.35} style={s.itemPrice}>€{p.toFixed(2)}</Text>
+                </Pressable>
+              );
+            })}
+            <Send off={!others} label={others ? `Request €${others.toFixed(2)} from the others` : "Then it is all yours"} onPress={() => go(3)} />
+          </Animated.View>
+        )}
+        {step === 2 && how === "own" && (
+          <Animated.View key="own" entering={enter} exiting={exit} style={s.step} onLayout={measure}>
+            <Header title="Who owes what?" icon="back" onPress={() => go(1)} />
+            {FRIENDS.map((f, i) => (
+              <View key={f.n} style={s.option}>
+                <Text maxFontSizeMultiplier={1.35} style={[s.optTitle, { flex: 1 }]}>{f.n}</Text>
+                {[-5, 5].map((by) => (
+                  <Pressable key={by} disabled={by < 0 ? !owes[i] : asked + by > TOTAL} onPress={() => { Haptics.selectionAsync(); setOwes((o) => o.map((v, k) => (k === i ? v + by : v))); }} hitSlop={6} style={({ pressed }) => [s.round, (pressed || (by < 0 ? !owes[i] : asked + by > TOTAL)) && { opacity: 0.4 }]} accessibilityRole="button" accessibilityLabel={`${f.n} ${by < 0 ? "less" : "more"}`}>
+                    <Text style={s.sign}>{by < 0 ? "−" : "+"}</Text>
+                  </Pressable>
+                )).toSpliced(1, 0, <Text key="v" maxFontSizeMultiplier={1.35} style={s.owed}>€{owes[i]}</Text>)}
+              </View>
+            ))}
+            <Send off={!asked} label={asked ? `Request €${asked} in all` : "Set an amount first"} onPress={() => go(3)} />
+          </Animated.View>
+        )}
+        {step === 2 && how === "even" && (
           <Animated.View key="who" entering={enter} exiting={exit} style={s.step} onLayout={measure}>
             <Header title="Who was there?" icon="back" onPress={() => go(1)} />
             <View style={{ flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 6, marginTop: 8 }}>
@@ -132,9 +169,7 @@ export default function MorphTray() {
               })}
             </View>
             <Text style={s.math}>€{TOTAL.toFixed(2)} ÷ {who.length + 1} people (you included) = <Text style={{ color: ink, fontWeight: "700" }}>€{each}</Text></Text>
-            <Pressable disabled={!who.length} onPress={() => go(3)} style={({ pressed }) => [s.cta, !who.length && { opacity: 0.4 }, { transform: [{ scale: pressed ? 0.97 : 1 }] }]} accessibilityRole="button">
-              <Text maxFontSizeMultiplier={1.35} style={s.ctaText}>{who.length ? `Request €${each} from ${who.length}` : "Pick at least one person"}</Text>
-            </Pressable>
+            <Send off={!who.length} label={who.length ? `Request €${each} from ${who.length}` : "Pick at least one person"} onPress={() => go(3)} />
           </Animated.View>
         )}
         {step === 3 && (
@@ -146,6 +181,14 @@ export default function MorphTray() {
         )}
       </Animated.View>
     </View>
+  );
+}
+
+function Send({ label, off, onPress }: { label: string; off: boolean; onPress: () => void }) {
+  return (
+    <Pressable disabled={off} onPress={onPress} style={({ pressed }) => [s.cta, off && { opacity: 0.4 }, { transform: [{ scale: pressed ? 0.97 : 1 }] }]} accessibilityRole="button">
+      <Text maxFontSizeMultiplier={1.35} style={s.ctaText}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -188,6 +231,10 @@ const s = StyleSheet.create({
   option: { flexDirection: "row", alignItems: "center", paddingHorizontal: 6, paddingVertical: 12, borderRadius: 14 },
   optTitle: { color: ink, fontSize: 17, fontWeight: "600" },
   optSub: { color: sub, fontSize: 14, marginTop: 2 },
+  tick: { width: 24, height: 24, borderRadius: 8, borderWidth: 1.5, borderColor: "#c9c4bb", alignItems: "center", justifyContent: "center", marginRight: 12 },
+  tickText: { color: "#fff", fontSize: 15, fontWeight: "800" },
+  sign: { fontSize: 20, lineHeight: 24, color: ink },
+  owed: { width: 64, textAlign: "center", color: ink, fontSize: 17, fontWeight: "600", fontVariant: ["tabular-nums"] },
   chev: { color: "#b5b0a8", fontSize: 24 },
   face: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
   faceText: { color: "#fff", fontSize: 17, fontWeight: "600", letterSpacing: 0.5 },

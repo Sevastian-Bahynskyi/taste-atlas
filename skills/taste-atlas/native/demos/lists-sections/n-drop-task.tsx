@@ -227,7 +227,7 @@ export default function Order(): ReactElement {
             marginBottom: 15,
           }}
         >
-          <Text style={{ color: "#1255a4", fontSize: 15, fontWeight: "600" }}>11:30 · Refshaleøen</Text>
+          <Text style={{ color: "#1255a4", fontSize: 15, fontWeight: "600" }}>11:30, Refshaleøen</Text>
           <Text style={{ color: "#16395d", fontSize: 19, fontWeight: "600" }}>Location shoot</Text>
         </View>
         <View
@@ -265,7 +265,7 @@ export default function Order(): ReactElement {
                     placeholder="Task name"
                     placeholderTextColor="#596774"
                     maxLength={96}
-                    style={{ minHeight: 46, color: ink, fontSize: 19 }}
+                    style={{ minHeight: 50, paddingHorizontal: 14, borderRadius: 12, backgroundColor: "#fff", borderWidth: 2, borderColor: "#1777e8", color: ink, fontSize: 19, outlineColor: "transparent" }}
                     autoFocus
                     value={draft}
                     onChangeText={write}

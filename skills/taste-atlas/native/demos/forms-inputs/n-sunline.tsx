@@ -115,7 +115,7 @@ export default function Sunline(): ReactElement {
         }}
       >
         <View style={{ alignItems: "center", paddingHorizontal: 22 }}>
-          <Text style={s.kicker}>COPENHAGEN / PHOTO PLAN</Text>
+          <Text style={s.kicker}>Photo plan, Copenhagen</Text>
           <Text maxFontSizeMultiplier={1.2} style={s.time}>
             {roundTime(step)}
           </Text>
@@ -192,10 +192,10 @@ export default function Sunline(): ReactElement {
             </Animated.View>
             <View style={s.labels}>
               <Text maxFontSizeMultiplier={1.35} style={s.tag}>
-                Rise · 06:00
+                Rise 06:00
               </Text>
               <Text maxFontSizeMultiplier={1.35} style={s.tag}>
-                Set · 18:00
+                Set 18:00
               </Text>
             </View>
           </View>
@@ -225,7 +225,7 @@ export default function Sunline(): ReactElement {
 }
 
 const s = StyleSheet.create({
-  kicker: { color: "#172f39", fontSize: 12, letterSpacing: 1.7, fontWeight: "700", textAlign: "center" },
+  kicker: { color: "#172f39", fontSize: 17, fontWeight: "600", textAlign: "center" },
   time: { fontSize: 82, fontWeight: "400", letterSpacing: -5, color: "#172f39", fontVariant: ["tabular-nums"] },
   sun: { position: "absolute", top: 0, left: 0, width: 180, height: 180 },
   labels: {

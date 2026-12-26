@@ -125,12 +125,12 @@ export default function HarbourTide(): ReactElement {
         : samples[hour] > samples[hour - 1]
           ? "Rising tide"
           : "Falling tide";
-  const label = ["Tue 15", "Wed 16", "Thu 17"][Math.floor(hour / 24)] + " Dec  ·  " + time(hour);
+  const label = ["Tue 15", "Wed 16", "Thu 17"][Math.floor(hour / 24)] + " Dec, " + time(hour);
 
   return (
     <LinearGradient style={{ flex: 1 }} colors={["#081630", "#103956", "#071b32"]}>
       <ScrollView contentContainerStyle={{ minHeight: screenHeight, paddingTop: top + 55, paddingBottom: bottom + 20 }}>
-        <Text style={s.kicker}>LE HAVRE / TIDE TABLE</Text>
+        <Text style={s.kicker}>Le Havre</Text>
         <View style={s.readout}>
           <Text style={s.number} maxFontSizeMultiplier={1.15}>
             {samples[hour].toFixed(1)}

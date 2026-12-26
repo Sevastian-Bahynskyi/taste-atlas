@@ -75,10 +75,10 @@ export default function FlowerFocus(): ReactElement {
       </Canvas>
       <View style={s.line}>
         <Text maxFontSizeMultiplier={1.4} style={s.serial}>
-          BOTANICAL PRINTS
+          Botanical prints
         </Text>
         <Text maxFontSizeMultiplier={1.4} style={s.serial}>
-          04 / 12
+          4 of 12
         </Text>
       </View>
       <View style={{ flex: 1 }} />

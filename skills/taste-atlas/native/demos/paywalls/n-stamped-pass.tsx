@@ -78,10 +78,10 @@ export default function StampedPass(): ReactElement {
         <Animated.View style={[s.slip, slip]}>
           <View style={s.strip}>
             <Text maxFontSizeMultiplier={1.4} adjustsFontSizeToFit numberOfLines={1} style={[s.code, { color: paper }]}>
-              FIELD NOTES
+              ONE-TIME PASS
             </Text>
             <Text maxFontSizeMultiplier={1.4} adjustsFontSizeToFit numberOfLines={1} style={[s.code, { color: paper }]}>
-              CPH / 014
+              No. 14
             </Text>
           </View>
           <View style={{ padding: 20, gap: 16 }}>

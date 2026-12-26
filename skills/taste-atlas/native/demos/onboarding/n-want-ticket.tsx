@@ -90,7 +90,7 @@ export default function WantTicket(): ReactElement {
       keyboardShouldPersistTaps="handled"
     >
       <View style={{ gap: 15 }}>
-        <Text style={s.label}>SPEND JOURNAL / 01</Text>
+        <Text style={s.label}>Before you buy</Text>
         <Text accessibilityRole="header" style={[s.head, { fontSize: large ? 24 : 40 }]}>
           {printed ? "Your first estimate" : "What’s on your wish list?"}
         </Text>
@@ -107,7 +107,7 @@ export default function WantTicket(): ReactElement {
                 accessible
                 accessibilityLabel={`${name.trim()}. ${price} euros divided by ${uses} uses. ${result} per use.`}
               >
-                <Text style={s.receipt}>ESTIMATE / 001</Text>
+                <Text style={s.receipt}>Estimate</Text>
                 <Text style={[s.receipt, { fontWeight: "700", fontSize: large ? 15 : 21 }]}>{name.trim()}</Text>
                 <View style={s.rule} />
                 <Text style={s.receipt}>Price €{amount.toFixed(2)}</Text>
@@ -125,7 +125,7 @@ export default function WantTicket(): ReactElement {
                 <Svg
                   width="100%"
                   height={11}
-                  style={{ position: "absolute", bottom: -10 }}
+                  style={{ position: "absolute", left: 0, right: 0, bottom: -10 }}
                   viewBox="0 0 300 11"
                   preserveAspectRatio="none"
                 >

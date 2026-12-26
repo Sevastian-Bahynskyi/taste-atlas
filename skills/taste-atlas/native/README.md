@@ -25,6 +25,7 @@ Each demo is **one self-contained screen**: `demos/<element>/<id>.tsx` exports `
 
 - `flows/stack.tsx` stands in for the router so a flow runs from one component. In a project use expo-router; the top of that file says what each call becomes.
 - Every screen and state opens directly: `at` takes any id in `meta.screens` or `meta.states`.
+- `ui-serif`, `Georgia`, `Menlo` and `ui-monospace` in the demos are fonts every iPhone has. Android has none of them: there, load Source Serif 4, Gelasio and DejaVu Sans Mono with `expo-font` under your own names (the web lab does the same, `native-lab/src/fonts.web.ts`).
 - Fonts are in `flows/fonts/` and `kit/fonts/` (all OFL, licences beside them).
 
 APIs used (check against the project's versions): Reanimated 4 (`withSpring(v, { dampingRatio, duration })`, `scheduleOnRN` from `react-native-worklets` instead of `runOnJS`), Gesture Handler 3 hooks (`usePanGesture({ onActivate, onUpdate, onDeactivate })` with `<GestureDetector>`). Older projects: map `onActivate` → `onStart`, `onDeactivate` → `onEnd`, and use `Gesture.Pan()`.

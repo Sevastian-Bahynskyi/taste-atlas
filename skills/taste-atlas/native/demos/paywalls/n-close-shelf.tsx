@@ -135,8 +135,8 @@ export default function Shelf(): ReactElement {
       style={{ backgroundColor: paper, flex: 1 }}
       contentContainerStyle={{ paddingTop: top + 53, paddingHorizontal: 24, paddingBottom: bottom + 24, gap: 20 }}
     >
-      <Text style={{ fontWeight: "600", fontSize: 14, color: green, letterSpacing: 1.4, textAlign: "center" }}>
-        FOLIO / DEMO ACCOUNT
+      <Text style={{ fontFamily: "Georgia", fontWeight: "700", fontSize: 20, color: green, textAlign: "center" }}>
+        Folio
       </Text>
       <View
         accessibilityElementsHidden
