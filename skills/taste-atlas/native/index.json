@@ -5,11 +5,13 @@
       "id": "f-dawn-list",
       "name": "The first bird on your list",
       "job": "First run to first result",
-      "feel": "Open at dawn, hold the phone to the window, watch the song draw itself and put your first bird on the wire",
+      "feel": "Five dark birds on a wire before sunrise. One sings and its breath hangs in the cold air as notes; the sun comes up, shows you who it was, and it lands on your list",
       "when": "a first run where one real input gives a real result in under a minute, and a permission stands in between",
       "deps": [
+        "@shopify/react-native-skia",
         "react-native-reanimated",
         "react-native-gesture-handler",
+        "react-native-worklets",
         "react-native-svg",
         "expo-haptics",
         "expo-font"
@@ -121,11 +123,13 @@
       "id": "f-off-the-wall",
       "name": "Leaving the climbing hall",
       "job": "Change, pause or cancel a subscription",
-      "feel": "Your visits hang on the wall as holds. Freeze and they frost over, cancel and they drop off, change your mind and they bolt back on",
+      "feel": "Your visits hang on a real wall as holds with the day on a strip of tape. Freeze and ice grows over them, cancel and they fall past the whole screen, change your mind and they are bolted back on one by one",
       "when": "managing anything that renews. The honest version: what stops, on which day, for how much, and how to undo it",
       "deps": [
+        "@shopify/react-native-skia",
         "react-native-reanimated",
         "react-native-gesture-handler",
+        "react-native-worklets",
         "react-native-svg",
         "expo-haptics",
         "expo-font"
@@ -141,7 +145,7 @@
         },
         {
           "id": "freeze",
-          "name": "Pause from a sheet"
+          "name": "Pause, and see the ice grow"
         },
         {
           "id": "leave",

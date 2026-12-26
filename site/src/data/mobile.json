@@ -97,7 +97,7 @@
    "id": "f-dawn-list",
    "name": "The first bird on your list",
    "job": "First run to first result",
-   "feel": "Open at dawn, hold the phone to the window, watch the song draw itself and put your first bird on the wire",
+   "feel": "Five dark birds on a wire before sunrise. One sings and its breath hangs in the cold air as notes; the sun comes up, shows you who it was, and it lands on your list",
    "file": "flows/f-dawn-list.tsx",
    "screens": [
     {

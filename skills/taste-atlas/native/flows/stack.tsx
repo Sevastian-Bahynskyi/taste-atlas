@@ -99,7 +99,7 @@ export function FlowStack({ screens, trail, sheets = [], background, fade = fals
 
   return (
     <NavContext.Provider value={nav}>
-      <View style={{ flex: 1, backgroundColor: background, overflow: "hidden" }}>
+      <View style={{ flex: 1, backgroundColor: sheets.includes(names[top] ?? "") ? "#000" : background, overflow: "hidden" }}>
         {names.map((name, i) => {
           const Screen = screens[name];
           return i < floor || !Screen ? null : (
