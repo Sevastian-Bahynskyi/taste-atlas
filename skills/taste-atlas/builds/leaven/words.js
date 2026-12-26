@@ -1,10 +1,8 @@
-// The planner in sentences. Used by every page, so a number is said the same way everywhere.
+// The planner in sentences. Used by every page, so a number is said the same way everywhere: always as a figure, people are people, hours are 16:00.
 import { BY_ID, DOUGHS, clock, span, solve } from "./plan.js";
 
-const NUM = ["no", "one", "two", "three", "four"];
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-export const inWords = (n, one, many = `${one}s`) => `${NUM[n] ?? n} ${n === 1 ? one : many}`;
-export const pairs = (n) => (n === 1 ? "one pair of hands" : `${NUM[n]} pairs of hands`);
+export const people = (n) => plural(n, "person", "people");
 const STEP = { bulk: "sit in bulk", rest: "lie on the bench", proof: "stand in proof" };
 
 function clash(c, open) {
@@ -18,7 +16,7 @@ function clash(c, open) {
 export function verdict(night, plan = solve(night)) {
   if (!plan) return { fits: false, title: "Nothing to bake.", text: "Add a loaf and the night appears.", more: 0 };
   const load = plural(plan.loads.length, "load");
-  if (plan.fits) return { fits: true, title: "It fits.", text: `${plan.total} pieces, ${load}, ${inWords(night.ovens, "oven")}, ${pairs(night.hands)}. The last bake is out at ${clock(night.open, plan.lastOut)}.`, more: 0 };
+  if (plan.fits) return { fits: true, title: "It fits.", text: `${plan.total} pieces, ${load}, ${plural(night.ovens, "oven")}, ${people(night.hands)}. The last bake is out at ${clock(night.open, plan.lastOut)}.`, more: 0 };
   const worst = [...plan.clashes].sort((a, b) => weight(b) - weight(a))[0];
   return { fits: false, title: "It does not fit.", text: clash(worst, night.open), more: plan.clashes.length - 1 };
 }

@@ -147,7 +147,7 @@
     "slug": "leaven",
     "name": "Leaven",
     "for": "Software that plans a bakery’s night",
-    "idea": "One night read backwards: set the opening time and every dough falls into place behind it.",
+    "idea": "One night read backwards: set the opening time, every dough falls into place behind it, and one loaf un-bakes as you scroll.",
     "ground": "#a9d2ee",
     "light": "#86ccff",
     "brief": "Build the site of Leaven, software that plans a bakery's night: from the opening time and tomorrow's orders back to when each dough is mixed, shaped and baked in the ovens there are. A bakery owner on a phone at four in the afternoon must get it in ten seconds, try it without an account, see the price and start. No WebGL. Use the taste-atlas skill.",
@@ -155,7 +155,7 @@
     "made": [
       [
         "The idea that won",
-        "The site is one bakery night read backwards. You set the opening time, and every dough falls into place behind it, drawn as high as it has risen."
+        "The site is one bakery night read backwards. You set the opening time, and every dough falls into place behind it. At the end one loaf un-bakes under your thumb, down to its leaven."
       ],
       [
         "Turned down",
@@ -163,7 +163,7 @@
       ],
       [
         "What was hard",
-        "A chart of thin bars said nothing. Drawn with volume, the dough shows mixing, rising and baking without a legend."
+        "Crust drawn as vectors looked like balloons. It is now rendered once, offline, and shipped as pictures, so it stays light on a phone."
       ]
     ]
   },

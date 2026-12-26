@@ -4,7 +4,7 @@ Complete pieces made with this skill by an agent that had only the brief and the
 
 | Build | Brief | Idea | Worth learning |
 |---|---|---|---|
-| [Leaven](leaven/README.md) | SaaS that plans a bakery's night; quiet business, distinctive page, no WebGL | the site is one night read backwards from opening time | a product that demonstrates itself; numerals as material; a tested planner behind the drawing |
+| [Leaven](leaven/README.md) | SaaS that plans a bakery's night; quiet business, distinctive page, no WebGL | the site is one night read backwards from opening time, until one loaf un-bakes into its leaven | a product that demonstrates itself; dough and crust rendered offline and shipped as pictures; a scroll that is the clock; a tested planner behind the drawing |
 | [Low Water](low-water/README.md) | an inn on a tidal island; showpiece with a real booking | the sea floods the page, and you book the dry hours | words as ground with a height; computed water; always a way to dry words |
 | [The Rail](the-rail/README.md) | a racecourse with race days, runners, going and tickets; showpiece, no WebGL | horses gallop behind a fence only while you move, by a real barrier grid | one old trick used in a new way by every section; a drawn gallop rig; a true slit-scan photo finish |
 | [Weak Layer](weak-layer/README.md) | an avalanche school with courses, dates and booking; showpiece | the page is a snowpack that lets go on a line you were shown | a baked simulation that can be rewound; true scale as layout; a truth in plain sight |

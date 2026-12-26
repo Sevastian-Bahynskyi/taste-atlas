@@ -1,11 +1,13 @@
 // Sign-up in three questions. Each step has its own address, so Back, reload and a second tab all behave.
 import form from "../../kit/js/form.js";
-import { timeSvg } from "./digits.js";
 import { DOUGHS, LIMITS, clock, solve } from "./plan.js";
 import { night, nextDoors } from "./state.js";
 import { mountTime } from "./time.js";
+import { nums } from "./nums.js";
 import { sheet } from "./parts.js";
-import { day, jobs, verdict } from "./words.js";
+import { day, jobs, people, plural, verdict } from "./words.js";
+
+import "./top.js";
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const memo = { get: (k) => { try { return sessionStorage.getItem(`leaven-${k}`); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(`leaven-${k}`, v); } catch {} } };
@@ -44,7 +46,7 @@ form($("#form-email"), { send: async (data) => {
 
 // the code is typed as raw dough
 const code = $("#code"), shown = $(".digits-show");
-const drawCode = () => { const v = code.value; shown.innerHTML = [0, 1, 2, 3].map((i) => (v[i] ? timeSvg(v[i], "dough") : `<i class="${i === v.length ? "next" : ""}"></i>`)).join(""); };
+const drawCode = () => { const v = code.value; shown.innerHTML = [0, 1, 2, 3].map((i) => (v[i] ? nums(v[i], "dough", "6rem") : `<i class="${i === v.length ? "next" : ""}"></i>`)).join(""); };
 code.addEventListener("input", () => { code.value = code.value.replace(/\D/g, "").slice(0, 4); drawCode(); if (code.value.length === 4) $("#form-code").requestSubmit(); });
 drawCode();
 let tries = 0;
@@ -63,7 +65,7 @@ $("[data-again]").onclick = () => { tries = 0; again(); $("[data-again-in]").tex
 
 // ── the bakery, filled in from the plan ──────────────────────────────────────────────────────────────────────
 const kept = (memo.get("days") ?? "Tue,Wed,Thu,Fri,Sat,Sun").split(",");
-$(".days-row").innerHTML = DAYS.map((d) => `<label><input class="sr-only" type="checkbox" name="days" value="${d}" ${kept.includes(d) ? "checked" : ""}>${d}</label>`).join("");
+$(".days-row").innerHTML = DAYS.map((d) => `<label><input class="tucked" type="checkbox" name="days" value="${d}" ${kept.includes(d) ? "checked" : ""}>${d}</label>`).join("");
 const doors = $("#doors");
 form($("#form-bakery"), { send: async (data) => {
   const days = data.getAll("days"), error = $("#days-error");
@@ -83,7 +85,7 @@ function plan() {
   const v = night.value, p = solve(v), said = verdict(v, p);
   opening.set(clock(v.open, 0)); if (p) mixing.set(clock(v.open, p.begin));
   ticket.querySelector("ul").innerHTML = DOUGHS.filter((d) => v.orders[d.id]).map((d) => `<li><span>${d.name}</span><span>${v.orders[d.id]}</span></li>`).join("");
-  ticket.querySelector(".not").textContent = said.fits ? `It fits, with ${v.ovens} ${v.ovens === 1 ? "oven" : "ovens"} and ${v.hands} ${v.hands === 1 ? "person" : "people"}.` : `${said.title} You can keep it and mend it later.`;
+  ticket.querySelector(".not").textContent = said.fits ? `It fits, with ${plural(v.ovens, "oven")} and ${people(v.hands)}.` : `${said.title} You can keep it and mend it later.`;
   $$("[data-of]").forEach((o) => { o.textContent = v[o.dataset.of]; });
   $$("[data-set]").forEach((b) => { const [lo, hi] = LIMITS[b.dataset.set], n = v[b.dataset.set]; b.disabled = b.dataset.by < 0 ? n <= lo : n >= hi; });
 }

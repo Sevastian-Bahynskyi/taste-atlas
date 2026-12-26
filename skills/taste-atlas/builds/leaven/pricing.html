@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="skip sr-only" href="#price">Skip to the price</a>
-<header class="top page"><div><a class="logo" href="index.html" aria-label="Leaven, home"><span>L</span><span>e</span><span>a</span><span>v</span><span>e</span><span>n</span></a><a class="maybe" href="index.html#night">Planner</a><a href="pricing.html" aria-current="page">Price</a><a class="btn" href="start.html"><span>Keep this plan</span></a></div></header>
+<header class="top page"><div><a class="logo" href="index.html" aria-label="Leaven, home"><span>L</span><span>e</span><span>a</span><span>v</span><span>e</span><span>n</span></a><a href="index.html#night">Planner</a><a href="pricing.html" aria-current="page">Price</a><a class="btn" href="start.html"><span>Keep<span class="long"> this plan</span></span></a></div></header>
 <main>
 <!-- The whole price in two sentences, then the visitor's own number, drawn on the thing that is counted. -->
 <section class="price-top page" id="price">
@@ -24,12 +24,12 @@
     <div class="tower" data-tower aria-hidden="true"></div>
     <div class="bill">
       <div class="bill-ask"><span class="cond" id="ovens-label">Your ovens</span><div class="count" role="group" aria-labelledby="ovens-label"><button class="less" data-ovens="-1" aria-label="One oven fewer"></button><output data-n>2</output><button data-ovens="1" aria-label="One oven more"></button></div></div>
-      <div class="btn-group pay-how" role="group" aria-label="How you pay"><label><input class="sr-only" type="radio" name="pay" value="month" checked>By the month</label><label><input class="sr-only" type="radio" name="pay" value="year">By the year</label></div>
-      <p class="sum" aria-live="polite"><span data-time="crust" data-sum>€36</span></p>
-      <p class="lede" data-line>a month for two ovens. €24 for the first and €12 for the other. VAT comes on top.</p>
+      <div class="btn-group pay-how" role="group" aria-label="How you pay"><label><input class="tucked" type="radio" name="pay" value="month" checked>By the month</label><label><input class="tucked" type="radio" name="pay" value="year">By the year</label></div>
+      <p class="sum" aria-live="polite"><span data-time="crust" data-sum><span class="sr-only">€36</span><span class="nums" aria-hidden="true"><img src="img/crust/euro-s.webp" srcset="img/crust/euro-s.webp 221w, img/crust/euro.webp 506w" sizes="10rem" width="158" height="200" alt="" draggable="false"><img src="img/crust/3-s.webp" srcset="img/crust/3-s.webp 216w, img/crust/3.webp 493w" sizes="10rem" width="154" height="200" alt="" draggable="false"><img src="img/crust/6-s.webp" srcset="img/crust/6-s.webp 224w, img/crust/6.webp 512w" sizes="10rem" width="160" height="200" alt="" draggable="false"></span></span></p>
+      <p class="lede" data-line>a month for 2 ovens. €24 for the first and €12 for the other. VAT comes on top.</p>
       <p class="cond per" data-per>That is €1.38 a night if you bake 26 nights a month.</p>
       <a class="btn" data-size="l" href="start.html"><span>Keep this plan</span></a>
-      <p>14 nights to try it. No card until then.</p>
+      <p>14 nights to try it. No card until then. <span data-more hidden>The planner on this site shows up to 4 ovens, an account up to 8.</span></p>
     </div>
   </div>
 </section>
@@ -53,12 +53,12 @@
 <section class="beat page ground is-sky" data-scheme="light" id="when">
   <h2>What happens when</h2>
   <dl class="when">
-    <div><dt>the 14 nights are over?</dt><dd>Nothing is charged. Your plans can be read and printed. You choose whether to go on.</dd></div>
-    <div><dt>you buy a third oven?</dt><dd>€12 more a month, from the day you add it, counted by the day. Take it away again and the €12 goes with it.</dd></div>
-    <div><dt>you hire two people?</dt><dd>Nothing. The price has no people in it.</dd></div>
-    <div><dt>you close for three weeks?</dt><dd>Pause it. Whole weeks on pause cost nothing, up to eight weeks a year.</dd></div>
-    <div><dt>you stop?</dt><dd>It ends with the month you have paid. On a year, we return the months you have not used. Your doughs, orders and nights come with you as a spreadsheet.</dd></div>
-    <div><dt>you run more than eight ovens?</dt><dd>Write to us. The sum stays the same, but a plan that size needs somebody to set it up with you for an afternoon.</dd></div>
+    <div><dt><img src="img/loaf/27-s.webp" width="600" height="440" alt="" loading="lazy"><span>the 14 nights are over?</span></dt><dd>Nothing is charged. Your plans can still be read and printed. You choose whether to go on.</dd></div>
+    <div><dt><img src="img/breads/bun-0.webp" width="600" height="440" alt="" loading="lazy"><span>you hire 2 people?</span></dt><dd>Nothing. The price has no people in it.</dd></div>
+    <div><dt><img src="img/breads/rye-0.webp" width="600" height="440" alt="" loading="lazy"><span>you buy a third oven?</span></dt><dd>€12 more a month, counted by the day. Take the oven away and the €12 goes with it.</dd></div>
+    <div><dt><img src="img/leaven/00-s.webp" width="600" height="440" alt="" loading="lazy"><span>you close for 3 weeks?</span></dt><dd>Pause it. Whole weeks on pause cost nothing, up to 8 weeks a year. Feed your leaven.</dd></div>
+    <div><dt><img src="img/breads/country-3.webp" width="600" height="440" alt="" loading="lazy"><span>you stop?</span></dt><dd>It ends with the month you have paid. Of a year, we return the months you have not used. Doughs, orders and nights come with you as a spreadsheet.</dd></div>
+    <div><dt><img src="img/breads/croissant-0.webp" width="600" height="440" alt="" loading="lazy"><span>you have more than 8 ovens?</span></dt><dd>Write to us. The sum stays the same, but a plan that size needs somebody to set it up with you.</dd></div>
   </dl>
 </section>
 

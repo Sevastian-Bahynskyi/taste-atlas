@@ -151,11 +151,11 @@ export function solve(input) {
 /** What would make a night fit: only answers that were really tried. Cheapest first. */
 export function remedies(input) {
   const found = [], tryIt = (change, label) => { const next = { ...input, ...change, orders: { ...input.orders, ...change.orders } }, plan = solve(next); if (plan?.fits) found.push({ change, label }); return plan?.fits; };
-  if (input.hands < LIMITS.hands[1]) tryIt({ hands: input.hands + 1 }, "One more pair of hands");
+  if (input.hands < LIMITS.hands[1]) tryIt({ hands: input.hands + 1 }, "One more person");
   if (input.ovens < LIMITS.ovens[1]) tryIt({ ovens: input.ovens + 1 }, "One more oven");
   const fewer = DOUGHS.filter((d) => input.orders[d.id] > d.deck).map((d) => ({ d, to: (Math.ceil(input.orders[d.id] / d.deck) - 1) * d.deck })).sort((a, b) => (input.orders[a.d.id] - a.to) / input.orders[a.d.id] - (input.orders[b.d.id] - b.to) / input.orders[b.d.id]);
   for (const { d, to } of fewer) if (tryIt({ orders: { [d.id]: to } }, `Only ${to} ${d.many}`) && found.length > 2) break;
-  if (!found.length && input.hands < 4 && input.ovens < 4) tryIt({ hands: input.hands + 1, ovens: input.ovens + 1 }, "One more oven and one more pair of hands");
+  if (!found.length && input.hands < 4 && input.ovens < 4) tryIt({ hands: input.hands + 1, ovens: input.ovens + 1 }, "One more oven and one more person");
   return found.slice(0, 3);
 }
 
