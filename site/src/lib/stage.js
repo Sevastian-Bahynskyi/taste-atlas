@@ -2,12 +2,10 @@
 // Tiles register a DOM element and a recipe name; the stage draws only tiles on screen.
 // Recipes are the atlas's own .frag files (shared header + body), unchanged except that
 // gl_FragCoord is shifted so each tile sees its own origin.
-import common from "../shaders/_common.glsl?raw";
-
-const recipes = import.meta.glob("../shaders/*.frag", { query: "?raw", import: "default", eager: true });
-export const recipeNames = Object.keys(recipes).map((k) => k.split("/").pop().replace(".frag", "")).sort();
-// The site's own shaders (not atlas recipes, so they stay out of recipeNames and survive `npm run data`).
-const siteShaders = import.meta.glob("../shaders-site/*.frag", { query: "?raw", import: "default", eager: true });
+let files = null; // the text of all shaders, see shader-files.js
+export let recipeNames = [];
+/** Sections are mounted only after this, so a tile always finds its shader. */
+export const loadShaders = () => import("./shader-files.js").then((m) => { files = m; recipeNames = Object.keys(m.recipes).map((k) => k.split("/").pop().replace(".frag", "")).sort(); });
 
 const VERT = "#version 300 es\nin vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,6 +21,7 @@ const variants = new Map();
 export function variant(key, base, patch) { variants.set(key, { base, patch }); return key; }
 
 function source(name) {
+  const { common, recipes, siteShaders } = files;
   const v = variants.get(name);
   const raw = (n) => recipes[`../shaders/${n}.frag`] ?? siteShaders[`../shaders-site/${n}.frag`];
   const body = v ? (raw(v.base) && v.patch(raw(v.base))) : raw(name);

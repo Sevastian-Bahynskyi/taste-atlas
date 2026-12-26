@@ -3,6 +3,7 @@
 import "../styles/chrome.css";
 import { platformSwitch } from "./platform.js";
 import { SECTIONS } from "./page.js";
+import { page, whole } from "./whole.js";
 import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js";
 
 /* ------------------------------------------------------------------ shared data */
@@ -107,12 +108,13 @@ function arrive(el) {
 export function scrollToTarget(target, onDone, offset = 0) {
   const el = typeof target === "string" ? (target === "top" ? 0 : document.getElementById(target)) : target;
   if (el == null) return false;
-  lenis.scrollTo(el, { offset, duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } });
+  page.hurry(); whole.then(() => lenis.scrollTo(el, { offset, duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } }));
   return true;
 }
 
 /** Jump to #elements / #styles (or a section id) and tell the ribbon which card to focus. */
-export function goTo(kind, index, extra = {}) {
+export function goTo(kind, index, extra) { page.hurry(); whole.then(() => go(kind, index, extra)); }
+function go(kind, index, extra = {}) {
   const id = kind === "element" ? "elements" : kind === "style" ? "styles" : kind;
   let sent = false;
   const send = () => {

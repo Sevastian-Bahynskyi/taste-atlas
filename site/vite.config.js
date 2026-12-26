@@ -1,8 +1,5 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
-import { viteSingleFile } from "vite-plugin-singlefile";
-
-// One self-contained HTML file: the page is hosted where it cannot fetch anything but Google Fonts.
 
 /** Draws the ten grey letters of the first frame (index.html) from the same outlines the hero uses. */
 const firstLetters = {
@@ -15,22 +12,19 @@ const firstLetters = {
   },
 };
 
-/** The inlined script and styles weigh megabytes; in <head> they would hold the first paint until the last byte.
-    At the end of <body> the first frame shows as soon as its own few kilobytes are here. */
-const inlineLast = {
-  name: "inline-last", enforce: "post", apply: "build",
-  generateBundle: { order: "post", handler(_, bundle) {
-    for (const f of Object.values(bundle)) {
-      if (!f.fileName.endsWith(".html")) continue;
-      const html = String(f.source), a = html.indexOf('<script type="module" crossorigin>'), style = html.indexOf('<style rel="stylesheet" crossorigin>'), end = html.lastIndexOf("</head>");
-      if (a < 0 || style < a || end < style) { this.warn(`${f.fileName}: nothing moved`); continue; }
-      const body = html.lastIndexOf("</body>");
-      f.source = html.slice(0, a) + html.slice(end, body) + html.slice(style, end) + html.slice(a, style) + html.slice(body);
-    }
+/** A stylesheet in <head> holds the first paint. After the first frame (the markup at the top of <body>) it holds only what follows. */
+const stylesAfterFirstFrame = {
+  name: "styles-after-first-frame", enforce: "post", apply: "build",
+  transformIndexHtml: { order: "post", handler(html) {
+    const links = html.match(/<link rel="stylesheet"[^>]*>/g) ?? [], at = '<main id="app">';
+    if (!html.includes(at)) return html;
+    for (const l of links) html = html.replace(l, "");
+    return html.replace(at, links.join("") + at);
   } },
 };
 
 export default defineConfig({
-  plugins: [firstLetters, viteSingleFile(), inlineLast],
-  build: { target: "es2022", assetsInlineLimit: 100_000_000, cssCodeSplit: false, chunkSizeWarningLimit: 4000 },
+  base: "./", // the site lives in a folder of its host
+  plugins: [firstLetters, stylesAfterFirstFrame],
+  build: { target: "es2022", chunkSizeWarningLimit: 1000 },
 });

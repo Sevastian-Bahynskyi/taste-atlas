@@ -132,6 +132,8 @@ What we have and a template shop does not: the reasons. Every build shows which 
 
 ## Order of work
 
+Steps 1 to 5 and the builds of step 6 are done (26 December 2026). The browser game waits for a better idea.
+
 Each step ends with something live. A later step does not wait for a perfect earlier one, except where it says so.
 
 **Step 1. Stop losing people.** The broken things: keep the place after reload, move focus after a jump, Close, Back and Tab in the builds and flows, the index on phones, the form demo, the blur that works only in Safari, printed-over texts, cut titles, one count for each thing, our notes off the page.

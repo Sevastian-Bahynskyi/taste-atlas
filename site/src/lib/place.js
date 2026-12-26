@@ -11,8 +11,8 @@ history.scrollRestoration = "manual";
 function brought() { try { const p = JSON.parse(sessionStorage.getItem("atlas:return")); sessionStorage.removeItem("atlas:return"); return p; } catch { return null; } }
 
 const type = performance.getEntriesByType?.("navigation")[0]?.type;
-/** The place to go back to, or null on a fresh visit or when the address names one. */
-export const place = brought() ?? (location.hash.length > 1 || (type !== "reload" && type !== "back_forward") ? null : history.state?.[KEY] ?? null);
+/** The place to go back to, or null on a fresh visit. After a reload the note wins over a #section in the address: it is more exact. */
+export const place = brought() ?? (type === "reload" || type === "back_forward" ? history.state?.[KEY] ?? null : null);
 /** Remember this visit before leaving for a build's own page. */
 export function leaving() { note(); try { sessionStorage.setItem("atlas:from", JSON.stringify({ url: location.href, place: history.state?.[KEY] })); } catch { /* private window */ } }
 

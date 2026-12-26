@@ -1,6 +1,6 @@
 # Audit, 25 December 2026
 
-What is wrong or weak on the site, in the four builds and in the Mobile tab. Nothing here is fixed yet. The order of work is in [plan.md](plan.md).
+What is wrong or weak on the site, in the four builds and in the Mobile tab. A ticked line is fixed and was tried again in a browser. The order of work is in [plan.md](plan.md).
 
 Twenty reviewers each took one part and wrote down 537 findings. After joining the ones that describe the same thing, 501 remain:
 

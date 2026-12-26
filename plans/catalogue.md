@@ -1,6 +1,6 @@
 # The catalogue: new builds
 
-What each door should open on. Nothing here is built yet. The order of work is in [plan.md](plan.md).
+What each door should open on. All eight are built, on 25 and 26 December 2026. What each one turned into, and what is still weak in it, stands in its README under [`builds/`](../skills/taste-atlas/builds/README.md). The order of work was in [plan.md](plan.md).
 
 ## The rule we learned while checking ideas
 
@@ -20,6 +20,7 @@ What was still open: pages where **the page itself obeys the subject's law**. No
 ## First wave
 
 ### 1. Low Water: an inn on a tidal island
+[Built.](../skills/taste-atlas/builds/low-water/README.md)
 - **In one sentence:** the sea comes in over the page, and you can only book the hours when the road is dry.
 - **You see:** a pale causeway from above, running down the screen, with the inn at its end. Real moving water, thin and clear over sand, darker as it deepens. The words lie on the ground.
 - **You do:** drag the hour. The water rises, bends the letters, then hides them. The parts of the page on high ground stay dry the longest, so the page is ordered by height: the phone number is on the roof.
@@ -30,6 +31,7 @@ What was still open: pages where **the page itself obeys the subject's law**. No
 - **Found nearby:** pages that show tide levels; real tidal hotels with ordinary sites. No page that floods.
 
 ### 2. Weak Layer: an avalanche school
+[Built.](../skills/taste-atlas/builds/weak-layer/README.md)
 - **In one sentence:** the page is the snow, one week of winter per layer, and one of the layers does not hold.
 - **You see:** a clean cut through two metres of snow, lit from behind, blue at the bottom. Each section of the site is a layer with its own grain: powder, wind crust, ice, and a thin line of sugar.
 - **You do:** scroll down, and your weight is on it. At the weak layer the whole page above lets go and slides off the screen in slabs, and you are standing on the bare layer that was under everything. Then the site asks: did you see it? Scroll back and it was there, 3 mm thin, the whole time.
@@ -40,6 +42,7 @@ What was still open: pages where **the page itself obeys the subject's law**. No
 - **Found nearby:** slope simulators and hazard maps. No page that is the snow.
 
 ### 3. Three Seconds Behind: a team of interpreters
+[Built.](../skills/taste-atlas/builds/three-seconds-behind/README.md)
 - **In one sentence:** the left half speaks, the right half says the same in another language, three seconds late.
 - **You see:** two columns of very large type and nothing else. No picture on the whole site.
 - **You do:** scroll or type on the left. The right follows, always late, and catches up at the end of a sentence. When the left makes a joke, the right pauses, then finds another joke.
@@ -50,6 +53,7 @@ What was still open: pages where **the page itself obeys the subject's law**. No
 - **Found nearby:** side-by-side translators, all in step. None that is late on purpose.
 
 ### 4. The Rail: a racecourse
+[Built.](../skills/taste-atlas/builds/the-rail/README.md)
 - **In one sentence:** the horses gallop only while you move past the fence.
 - **You see:** a white fence across a field of one flat green. Behind the bars, slices of horses that make no sense standing still.
 - **You do:** scroll. The bars slide over the slices and eleven horses run, at your speed, in ink. Stop and they stop. Each race day has its own colours and its own field.
@@ -62,18 +66,21 @@ What was still open: pages where **the page itself obeys the subject's law**. No
 ## Second wave
 
 ### 5. Both Sides: software for contracts
+[Built.](../skills/taste-atlas/builds/both-sides/README.md)
 - **In one sentence:** two lawyers are still arguing about this home page while you read it.
 - **You do:** watch a promise get struck out and written smaller and truer. Then take a side: change a clause, and the price at the bottom answers. You leave with the price you argued for, inside limits the page states openly.
 - **Shows:** a serious business product with a funny, honest demo. Kind: software.
 - **Found nearby:** many tools for this work. None lets the visitor haggle with the site itself.
 
 ### 6. It Stands: structural engineers
+[Built.](../skills/taste-atlas/builds/it-stands/README.md)
 - **In one sentence:** every block on this page holds up the one above it.
 - **You do:** pull a paragraph out. The headline sags, thin lines show the weight finding another way down, and it holds. Pull the wrong one and the page tells you, before it falls, which one that was.
 - **Shows:** a page whose layout is computed, black on white, no colour. Kind: studio.
 - **Found nearby:** many pages where everything falls down. None where it stays up, which is the engineers' whole point.
 
 ### 7. In Your Pocket All Along: a magic shop
+[Built.](../skills/taste-atlas/builds/in-your-pocket/README.md)
 - **In one sentence:** the site does a trick on you, and the answer was on the screen from the first second.
 - **You do:** think of a card and shop as normal. At the end, the card is where you already looked ten times.
 - **Shows:** wit, timing and a shop. Kind: shop.
