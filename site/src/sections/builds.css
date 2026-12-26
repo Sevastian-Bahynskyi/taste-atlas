@@ -39,8 +39,8 @@
 .bd-card { display: block; color: var(--b); text-decoration: none; }
 .bd-door { position: relative; display: block; aspect-ratio: 5 / 8; perspective: 620px; border: 6px solid #1b1b1e; border-bottom: 0; background: var(--ground); box-shadow: 0 0 0 1px color-mix(in srgb, var(--light) 60%, transparent), 0 0 60px -8px color-mix(in srgb, var(--light) 55%, transparent); }
 .bd-door img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.bd-door i { position: absolute; inset: 0 50% 0 0; transform-origin: 0 50%; transform: rotateY(-58deg); background: linear-gradient(90deg, #17171a, #26262a); border-right: 1px solid var(--light); transition: transform var(--d-move) var(--e-out); }
-.bd-door i + i { inset: 0 0 0 50%; transform-origin: 100% 50%; transform: rotateY(58deg); background: linear-gradient(-90deg, #17171a, #26262a); border: 0; border-left: 1px solid var(--light); }
+.bd-door i { position: absolute; inset: 0 50% 0 0; transform-origin: 0 50%; transform: rotateY(-73deg); background: linear-gradient(90deg, #17171a, #26262a); border-right: 1px solid var(--light); transition: transform var(--d-move) var(--e-out); }
+.bd-door i + i { inset: 0 0 0 50%; transform-origin: 100% 50%; transform: rotateY(73deg); background: linear-gradient(-90deg, #17171a, #26262a); border: 0; border-left: 1px solid var(--light); }
 .bd-card:is(:hover, :focus-visible) i { transform: rotateY(-96deg); } .bd-card:is(:hover, :focus-visible) i + i { transform: rotateY(96deg); }
 .bd-door::after { content: ""; position: absolute; left: -30%; right: -30%; top: 100%; height: 74px; background: linear-gradient(color-mix(in srgb, var(--light) 62%, transparent), transparent); clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); pointer-events: none; }
 .bd-card b { position: relative; display: block; margin-top: 88px; font: 900 var(--fs-h3)/.95 var(--display); font-variation-settings: "wdth" 74, "wght" 900; text-transform: uppercase; }
@@ -63,7 +63,7 @@
   #builds { --step: 72vh; --step: 72svh; }
   .bd-say { display: block; top: calc(var(--floor) + 14px); font-size: 0.875rem; line-height: 1.42; }
   .bd-stage::after { background: linear-gradient(transparent, rgb(6 6 7 / .84) 40%); }
-  .bd-name { font-size: min(5.25rem, 13vw); margin-bottom: var(--s2); } .bd-n { display: none; }
+  .bd-name { font-size: min(5.25rem, 10.6vw); margin-bottom: var(--s2); } .bd-n { display: none; }
   .bd-acts { margin-top: var(--s3); } .bd-acts .btn { flex: 1; justify-content: center; padding-inline: 12px; white-space: nowrap; }
   .bd-all ul { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s5); } .bd-card b { margin-top: 62px; font-size: 1.375rem; } .bd-door::after { height: 3.25rem; }
 }

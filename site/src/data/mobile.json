@@ -139,7 +139,7 @@
    "id": "f-off-the-wall",
    "name": "Leaving the climbing hall",
    "job": "Change, pause or cancel a subscription",
-   "feel": "Your visits hang on the wall as holds. Freeze and they frost over, cancel and they drop off, change your mind and they bolt back on",
+   "feel": "Your visits hang on a real wall as holds with the day on a strip of tape. Freeze and ice grows over them, cancel and they fall past the whole screen, change your mind and they are bolted back on one by one",
    "file": "flows/f-off-the-wall.tsx",
    "screens": [
     {
@@ -152,7 +152,7 @@
     },
     {
      "id": "freeze",
-     "name": "Pause from a sheet"
+     "name": "Pause, and see the ice grow"
     },
     {
      "id": "leave",

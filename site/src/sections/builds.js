@@ -12,7 +12,7 @@
 //   { "slug": "leaven", "name": "Leaven", "for": "Software that plans a bakery's night", "idea": "One sentence.", "ground": "#a9d2ee", "light": "#86ccff",
 //     "walk": true, "brief": "Build …", "made": [["Turned down", "…"], …] }
 //   ground is the build's own page colour, light what falls through its door; brief is what the agent was asked, made how it
-//   went; `page` replaces index.html when the way in is another file. Stills: public/doors/<slug>.webp (640 x 1210) and <slug>-wide.webp (1200 x 750).
+//   went; `page` replaces index.html when the way in is another file. Stills: public/doors/<slug>.webp (640 x 1480) and <slug>-wide.webp (1200 x 750), made by scripts/doors.mjs.
 // ?build=<slug> shows any one folder of skills/taste-atlas/builds/ without an entry, for looking at a build while it is made.
 import "./builds.css";
 import { gsap, onFrame, view, reduced, lenis } from "../lib/motion.js";
@@ -60,7 +60,7 @@ export default {
         <button type="button" class="bd-out" hidden><span aria-hidden="true">←</span> Taste Atlas</button>
       </div></div>
       <div class="bd-all wrapx"><h3 class="sr">All the doors</h3><ul>${list.map((b, i) => `
-        <li style="--ground:${b.ground};--light:${lightOf(b)}"><a class="bd-card" href="${esc(urlOf(b))}" data-i="${i}" data-cursor="Walk in"><span class="bd-door" aria-hidden="true"><img src="doors/${b.slug}.webp" alt="" loading="lazy" decoding="async" width="640" height="1210"><i></i><i></i></span><b>${esc(b.name)}</b></a>
+        <li style="--ground:${b.ground};--light:${lightOf(b)}"><a class="bd-card" href="${esc(urlOf(b))}" data-i="${i}" data-cursor="Walk in"><span class="bd-door" aria-hidden="true"><img src="doors/${b.slug}.webp" alt="" loading="lazy" decoding="async" width="640" height="1480"><i></i><i></i></span><b>${esc(b.name)}</b></a>
           <p>${esc(b.for)}</p><button type="button" class="bd-link" data-how="${i}">How it was made<span class="sr">: ${esc(b.name)}</span></button></li>`).join("")}</ul></div>
       <dialog class="bd-sheet" data-lenis-prevent aria-labelledby="bd-sheet-t"></dialog>`;
     const $ = (q) => el.querySelector(q);
@@ -76,7 +76,7 @@ export default {
       const floor = H * (low ? 0.9 : tall ? 0.665 : 0.73), top = low ? 16 : tall ? 82 : Math.max(84, H * 0.13), h = tall ? 2.9 : 2.75;
       const px = (floor - top) / h, V = Hc / px, lens = (FAR * 2) / V; // px per metre at the wall
       const PH = EYE + ((h - EYE) * (FAR + BACK)) / FAR, PW = (PH * W) / Hc, cx = low ? 0.2 * W : 0; // low: the door stands right, the words left
-      const w = Math.min(tall ? 1.75 : (W / px) * 0.5, (W / px) * 0.8, (PW * FAR) / (FAR + BACK) * 0.985);
+      const w = Math.min(tall ? 1.75 : (W / px) * 0.56, (PW * FAR) / (FAR + BACK));
       G = { tall, low, h, w, px, lens, PH, PW, cx: cx / px, shift: 1 - (2 * floor) / Hc + (EYE * lens) / FAR };
       stage.classList.toggle("is-low", low); stage.style.setProperty("--floor", floor.toFixed(0) + "px");
     }
