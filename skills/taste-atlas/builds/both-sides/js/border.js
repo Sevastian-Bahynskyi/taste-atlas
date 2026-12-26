@@ -9,7 +9,10 @@ export class Border {
     this.other = side.cloneNode(true); this.other.classList.add("other"); this.other.setAttribute("aria-hidden", "true"); this.other.inert = true; for (const e of this.other.querySelectorAll("[id]")) e.removeAttribute("id"); side.after(this.other);
     this.w = this.h = 0; new ResizeObserver(() => this.measure()).observe(side); this.near = false; new IntersectionObserver((e) => { this.near = e[0].isIntersecting; if (this.near) this.draw(); }, { rootMargin: "20% 0px" }).observe(box); this.measure();
   }
-  measure() { this.w = this.side.offsetWidth; this.h = this.side.offsetHeight; this.onsize?.(); this.draw(); }
+  measure() {
+    this.side.style.minHeight = ""; const high = this.side.getBoundingClientRect().height; if (high % 1) this.side.style.minHeight = Math.ceil(high) + "px"; // whole pixels, or a hair of blue shows where two sections meet
+    this.w = this.side.offsetWidth; this.h = this.side.offsetHeight; this.onsize?.(); this.draw();
+  }
   /** `stops`: [y, x] in shares of the section. The first and the last should be [0, .5] and [1, .5], so that sections join. */
   draw() {
     if (!this.near || !this.w) return; const { w, h } = this, s = this.lines(), p = (n) => n.toFixed(1); let d = `M${p(w)} 0H${p(s[0][1] * w)}`, area = 0;
