@@ -1,6 +1,4 @@
-# Havelod: an app and its one-page site
-
-New, not judged by the owner. Site: `index.html`. App source: [native/apps/havelod](../../native/apps/havelod/README.md).
+# Havelod: an app and its one-page site Site: `index.html`. App source: [native/apps/havelod](../../native/apps/havelod/README.md).
 
 **Brief.** The app a shared allotment garden uses to decide who waters, what is ripe and what is free to take. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others.
 

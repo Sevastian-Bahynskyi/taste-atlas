@@ -61,4 +61,4 @@ const where = relative(process.cwd(), root) || ".";
 console.log(`${type}: ${files.size - kept.length} files in ${where} (css: ${cssParts.length} parts, js: ${js.size} modules).`);
 if (kept.length) console.log(`Already there, left alone: ${kept.join(", ")}`);
 console.log(flag("vite") ? `Next: cd ${where} && npm install && npm run dev` : `Next: python3 -m http.server --bind 127.0.0.1 -d ${where} 5173`);
-console.log("Then: twelve tokens in site.css, the TODOs, and sites/finish.md before launch.");
+console.log("Then: twelve tokens in site.css, the TODOs, and step 8 of make.md before launch.");

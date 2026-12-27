@@ -2,7 +2,7 @@
 
 **Job:** the mark appears once with character, then stays still.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#logos-brand-marks) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#logos-brand-marks) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -14,9 +14,7 @@
 | Stretching letters | The letters of the name run down to different lengths | Kopp footers 0:22 |
 | Construction lines | The mark is drawn with the lines and circles it was built from | Originkit "Vector Wordmark" |
 
-★ = the owner picked it.
-
-**2 + 1 here:** the mark keeps the brand's own colours.
+★ = a favourite.
 
 ## Rule
 One appearance per session; the logo in the nav stays still.

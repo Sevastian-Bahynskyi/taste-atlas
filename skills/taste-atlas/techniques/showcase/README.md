@@ -1,6 +1,6 @@
 # Showcase: worked examples
 
-Nine original demos, each rebuilding one quality from `references/` at the level of the real reference. The owner rated all nine Good on 9 Dec 2026; a tenth (ice that breaks into dust) was rated "idea good, implementation bad" and is not included.
+Nine original demos, each rebuilding one quality from `references/` at the level of the real reference.
 
 They are **worked examples, not references**: read them to see how a quality is built (springs, shared elements, lensing, scroll-scrubbed 3D, live re-tinting), then build your own from the reference and your product's real assets. Every image here is generated in code; a real build needs real photography, renders or models (see each demo's `assets_needed` note in its reference).
 

@@ -36,7 +36,7 @@ Also: [A real object or scene you can visit](q-real-scene.md), [A control explai
 
 Also: [One signature move, everything else quiet](q-one-signature.md), [Type set like an object](q-type-object.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A plain studio portrait answers the pointer by showing patches of the driver's helmet, and does it by itself when you do nothing, so the interaction explains itself. The rest is restrained: drained photos, one neon used for signature, buttons and three words, and a thin serif arguing with a heavy grotesque in the same line. Awwwards Site of the Year 2025.
 - **Contexts:** athlete, artist or founder site; a product with a hidden inside or a second state; campaign around one person
 - **Not for:** Pages without one strong portrait or object pair.
@@ -52,7 +52,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md), [Type set
 
 Also: [A control explains its state](q-control-state.md), [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Headline, buttons and logos are done at first paint; then images start to be dropped, varied and connected below as if a colleague were working. Your pointer carries a name tag, so a web page reads as a shared file. The prompts on the arrows explain the workflow better than a feature list.
 - **Contexts:** creative tools; collaborative software; AI tools that need to show a process
 - **Not for:** Products without a canvas or a live process.

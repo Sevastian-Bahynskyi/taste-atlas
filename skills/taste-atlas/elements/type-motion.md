@@ -2,7 +2,7 @@
 
 **Job:** make words arrive, change or respond in a way that helps reading or carries the brand; never slow the reader.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#type-motion) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#type-motion) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -22,8 +22,6 @@
 **A hundred more to copy:** KAWAI DESIGN, free code: https://kawai-text-animation.pages.dev/ (shown in Cindy's reel at 0:13, https://www.instagram.com/reel/DguwH7xo61O/).
 
 **Seen live and approved** ("Type that moves", 9 Dec), besides those above: `r4-scroll-handoff`, `r4-depth-layers`, `r4-rack-focus-frame`, `r4-axis-specimen`, `r4-squash-drop`, `r4-sdf-morph`, `r4-word-ring-ticker`, `r4-marker-notes`, `r4-ring-scroll`. Rejected live: `r4-resize-reflow`, `r4-warp-horizon`, `r4-fold-hinge`, `r4-falling-letters`, `r4-text-wraps-shape`, `r4-long-shadow`, `r4-shatter-mend`, `r4-slice-align`. Running code: [library](../library/INDEX.md#type-motion).
-
-**2 + 1 here:** the third colour on one highlighted word at most.
 
 ## Build
 Split text with `Intl.Segmenter` or GSAP SplitText (free); animate `transform`/`opacity` only; `aria-label` holds the full string, letters `aria-hidden`. Native: Reanimated per-glyph is costly; animate lines or words, or use Skia text.

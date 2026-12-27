@@ -2,7 +2,7 @@
 
 **Job:** get correct input with the least effort and no surprises; checkout, sign-up, settings.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#forms-inputs) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#forms-inputs) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -16,8 +16,6 @@
 | Inline validation after blur | Errors in place with the fix, never on every key | Stripe Checkout above |
 
 **Basics that always apply:** the right keyboard (`inputmode`, `autocomplete`); one column; labels that stay visible; an OTP field that accepts paste; segmented controls or steppers for small choices; native pickers on mobile.
-
-**2 + 1 here:** the third colour goes on the submit or pay button only.
 
 ## Route
 Impeccable `harden` and `clarify` cover form faults (states, errors, copy); Emil's skill covers the button's press feel. On mobile: keyboard avoidance, `returnKeyType` chains and haptics (route to **expo-animation**).

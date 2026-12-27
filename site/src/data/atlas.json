@@ -8,7 +8,7 @@
   "refs": 59,
   "shaders": 84,
   "effects": 111,
-  "steps": 10,
+  "steps": 8,
   "studied": 25,
   "starters": 6,
   "appParts": 20,
@@ -20,7 +20,6 @@
    "id": "navigation-web",
    "title": "Navigation",
    "job": "show where you are and get you anywhere in one or two moves, then get out of the way of the content.",
-   "twoPlusOne": "The third colour on the one call to action inside the open menu (Contact, Book, Start), never on every link.",
    "reels": [
     "https://www.instagram.com/reel/DgbTe9aIbU8/"
    ],
@@ -103,7 +102,6 @@
    "id": "tab-bar",
    "title": "Tab bar and app navigation",
    "job": "move between the app's 3–5 main places with one thumb, and always show where you are.",
-   "twoPlusOne": "Keep the system tint on the selected tab; the third colour belongs to the screen's main action, not the bar.",
    "reels": [
     "https://www.instagram.com/reel/Dgtu1cRyLXi/"
    ],
@@ -192,7 +190,6 @@
    "id": "buttons-controls",
    "title": "Buttons and controls",
    "job": "say what will happen, react the instant you touch it, and show what it is doing, did, or why it can't.",
-   "twoPlusOne": "The third colour on the primary action only; secondary buttons stay in the two main colours.",
    "reels": [
     "https://www.instagram.com/reel/Dgp_nxgSOdu/",
     "https://www.instagram.com/reel/Dgi0rGOIn31/"
@@ -336,7 +333,6 @@
    "id": "toggles-segmented",
    "title": "Toggles, segmented controls and pickers",
    "job": "switch between a few options and show the current one at a glance (monthly/yearly, list/grid, a colourway).",
-   "twoPlusOne": "The third colour on the recommended plan's button, not on the toggle.",
    "reels": [
     "https://www.instagram.com/reel/Dgp_nxgSOdu/"
    ],
@@ -383,7 +379,6 @@
    "id": "forms-inputs",
    "title": "Forms and inputs",
    "job": "get correct input with the least effort and no surprises; checkout, sign-up, settings.",
-   "twoPlusOne": "The third colour goes on the submit or pay button only.",
    "reels": [
     "https://www.instagram.com/reel/Dgp_nxgSOdu/"
    ],
@@ -436,7 +431,6 @@
    "id": "hero",
    "title": "Hero (first screen)",
    "job": "say what this is and why it matters in one look, and set the page's one signature.",
-   "twoPlusOne": "The third colour on the hero's one button or one highlighted word, nowhere else on the first screen.",
    "reels": [
     "https://www.instagram.com/reel/DggL9gwqxbW/",
     "https://www.instagram.com/reel/DgqhvlxoEa1/"
@@ -490,7 +484,6 @@
    "id": "steps-how-it-works",
    "title": "Steps and \"how it works\"",
    "job": "explain a process in 3–5 steps so people understand it before they try it.",
-   "twoPlusOne": "The third colour marks the current step, or the step's one action.",
    "reels": [
     "https://www.instagram.com/reel/DgdzEbsIdqC/"
    ],
@@ -543,7 +536,6 @@
    "id": "lists-sections",
    "title": "Lists of services, projects, features",
    "job": "let people scan many items quickly and open the one they want; it's where most templates look identical.",
-   "twoPlusOne": "The third colour on the hovered or open row, or on its arrow.",
    "reels": [
     "https://www.instagram.com/reel/DgdzEbsIdqC/"
    ],
@@ -614,7 +606,6 @@
    "id": "cards-galleries",
    "title": "Cards, galleries and carousels",
    "job": "browse a set of things (work, products, photos) and pick one, quickly, on a phone too.",
-   "twoPlusOne": "The third colour on the active card's indicator or its action.",
    "reels": [],
    "ways": [
     {
@@ -719,7 +710,6 @@
    "id": "sheets-modals",
    "title": "Sheets, drawers and modals",
    "job": "show a focused task on top of the context, and let people leave the way they expect (swipe down, tap outside, Esc).",
-   "twoPlusOne": "The third colour on the sheet's confirm action.",
    "reels": [],
    "ways": [
     {
@@ -776,7 +766,6 @@
    "id": "footer",
    "title": "Footer",
    "job": "a last chance to act (contact, sign up, the next step) and a calm end to the page.",
-   "twoPlusOne": "The third colour on the footer's one action (sign up, contact).",
    "reels": [
     "https://www.instagram.com/reel/DgtEFA2ItQ-/"
    ],
@@ -829,7 +818,6 @@
    "id": "backgrounds",
    "title": "Backgrounds and surfaces",
    "job": "give a section depth and mood without fighting the content; colour and texture, not decoration.",
-   "twoPlusOne": "A background is one of the two main colours (or a texture of it); the third colour never fills a background.",
    "reels": [
     "https://www.instagram.com/reel/DffEWqKhKWo/",
     "https://www.instagram.com/reel/DdrK2xeJY15/"
@@ -973,7 +961,6 @@
    "id": "type-motion",
    "title": "Text and type in motion",
    "job": "make words arrive, change or respond in a way that helps reading or carries the brand; never slow the reader.",
-   "twoPlusOne": "The third colour on one highlighted word at most.",
    "reels": [
     "https://www.instagram.com/reel/DguzRP6OJqi/",
     "https://www.instagram.com/reel/DguwH7xo61O/"
@@ -1051,7 +1038,6 @@
    "id": "scroll-and-pointer-effects",
    "title": "Scroll, 3D and pointer effects",
    "job": "the page's one signature moment: it should explain or reveal something, not just move.",
-   "twoPlusOne": "The effect carries the two main colours; the third marks what the effect points at.",
    "reels": [
     "https://www.instagram.com/reel/DguzRP6OJqi/"
    ],
@@ -1116,7 +1102,6 @@
    "id": "cursor-pointer",
    "title": "Cursor and pointer",
    "job": "make pointing feel alive only where it reveals or explains something; desktop only.",
-   "twoPlusOne": "The cursor label or ring can take the third colour over clickable things only.",
    "reels": [],
    "ways": [
     {
@@ -1179,7 +1164,6 @@
    "id": "transitions",
    "title": "Page, section and state transitions",
    "job": "show where something came from and where it went, so nothing teleports.",
-   "twoPlusOne": "No third colour in transitions; they carry the surfaces they move.",
    "reels": [],
    "ways": [
     {
@@ -1236,7 +1220,6 @@
    "id": "numbers-data",
    "title": "Numbers, stats and data",
    "job": "make a number legible and believable, and show how it changed.",
-   "twoPlusOne": "The third colour on the one number or delta that matters.",
    "reels": [],
    "ways": [
     {
@@ -1317,7 +1300,6 @@
    "id": "states-empty-404-loaders",
    "title": "Empty states, errors, 404 and loaders",
    "job": "turn a dead end into a next step; show progress honestly.",
-   "twoPlusOne": "The third colour on the action that gets people out of the state.",
    "reels": [
     "https://www.instagram.com/reel/DgvuZ99RW1Z/",
     "https://www.instagram.com/reel/Dgp_nxgSOdu/"
@@ -1395,7 +1377,6 @@
    "id": "onboarding",
    "title": "Onboarding and first run",
    "job": "get someone to the first moment of value fast, and teach the one gesture or idea that matters.",
-   "twoPlusOne": "The third colour on the continue button; progress in a main colour.",
    "reels": [],
    "ways": [
     {
@@ -1458,7 +1439,6 @@
    "id": "logos-brand-marks",
    "title": "Logos and brand marks in motion",
    "job": "the mark appears once with character, then stays still.",
-   "twoPlusOne": "The mark keeps the brand's own colours.",
    "reels": [
     "https://www.instagram.com/reel/DdrK2xeJY15/"
    ],

@@ -2,7 +2,7 @@
 
 **Job:** show where you are and get you anywhere in one or two moves, then get out of the way of the content.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#navigation-web) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#navigation-web) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Seen in |
@@ -20,9 +20,7 @@
 | Hide on scroll down, show on scroll up | The bar leaves while you read on and returns when you turn back; a good default for long pages | everywhere |
 | Index as navigation | The home page is the list of pages/projects (rows, hover previews) | Kopp lists reel |
 
-★ = the owner picked it (10 Dec 2026). Reel: https://www.instagram.com/reel/DgbTe9aIbU8/
-
-**2 + 1 here:** the third colour on the one call to action inside the open menu (Contact, Book, Start), never on every link.
+★ = a favourite. Reel: https://www.instagram.com/reel/DgbTe9aIbU8/
 
 ## Build
 - **Web:** one shared element that changes size is a *layout animation*: Motion `layout`/`layoutId`, or the View Transitions API (`view-transition-name`) with no library. Springs for the grow (Emil: no bounce on chrome unless it's the brand move), `clip-path` for reveals, `inert` + focus trap + Esc + `aria-expanded` for the open state.

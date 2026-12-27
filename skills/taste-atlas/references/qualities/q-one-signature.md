@@ -21,7 +21,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The app opens on a focused field with the keyboard up (its own words: a 'keyboard-ready start'), archives inactive tabs automatically and hides a fidget-spinner logo as an easter egg. The whole first screen is the one thing people came to do. Apple Design Award 2024 finalist, Interaction.
 - **Contexts:** search-first apps; launcher or capture apps; a quick-add screen; waiting states with a small toy
 - **Not for:** Apps whose first job is browsing a feed, not typing.
@@ -37,7 +37,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [Nothing teleports](q-continuity.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A weekly photo journal for close friends that starts by backfilling past weeks from photos you already took, so a new profile is full on day one.
 - **Contexts:** social apps with a cold-start problem; journals and memories; onboarding that imports instead of asking
 - **Not for:** Apps with nothing personal to import.
@@ -53,7 +53,7 @@ Also: [Nothing teleports](q-continuity.md)
 
 Also: [One answer without opening the app](q-ambient-glance.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The app is mostly a widget: a friend's new photo appears on your home screen, and tapping the widget opens the camera to reply. Feedback arrives outside the app, where you look many times a day.
 - **Contexts:** social apps for close friends; anything glanceable; widget-first products
 - **Not for:** Content that needs context or reading.
@@ -81,7 +81,7 @@ Also: [One answer without opening the app](q-ambient-glance.md)
 
 Also: [Art direction carries the page](q-art-direction.md), [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The line 'see life from a different angle' becomes a physical rule: cards, photos, menu and section edges are a few degrees off, and a big illustrated wheel turns a quarter for each programme with a small wind-up and overshoot. Warm without being childish, and about 1.7 MB. Developer jury average 7.98.
 - **Contexts:** care, education or family services; programmes or stages of life; playful pricing or service cards
 - **Not for:** Brands whose promise is precision.

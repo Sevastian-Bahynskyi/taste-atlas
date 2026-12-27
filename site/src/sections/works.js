@@ -17,11 +17,11 @@ const FILES = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skil
 // name, what happens, the page of the skill it comes from as [title, path], and the hour the lake shows meanwhile
 const STEPS = [
   { name: "The ask", say: "“A site for nine cabins on a mountain lake.” This is what usually comes back. It could belong to any lodge.", hour: 13 },
-  { name: "Ten facts", say: "First it collects what only this place has: hours, temperatures, one boat. Four of them turn out to be the site.", read: ["Building a whole site", "sites.md"], hour: 13 },
-  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", read: ["Finding the idea", "sites/concept.md"], hour: 13 },
-  { name: "The score", say: "The page is planned as time, before any layout: where it is loud, where it rests, what colour the ground is.", read: ["Planning a page as time", "sites/storyboard.md"], hour: 13 },
+  { name: "Ten facts", say: "First it collects what only this place has: hours, temperatures, one boat. Four of them turn out to be the site.", read: ["Making a page", "make.md"], hour: 13 },
+  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", read: ["Finding the picture", "make.md#2-find-the-picture-that-makes-people-want-it"], hour: 13 },
+  { name: "The score", say: "The page is planned as time, before any layout: where it is loud, where it rests, what colour the ground is.", read: ["Motion over a whole page", "techniques/choreography.md"], hour: 13 },
   { name: "The hard part first", say: "What people will remember is built alone, on an empty page: a lake that knows the hour. Then the words and one button, and nothing else moves.", read: ["The code of the lake", "techniques/recipes/svg/day-lake.js"], hour: 13 },
-  { name: "Look, mark, fix", say: "It takes its own screenshots and marks them up. Three faults at noon, three fixes.", read: ["What it checks", "checks.md"], hour: 12.6 },
+  { name: "Look, mark, fix", say: "It takes its own screenshots and marks them up. Three faults at noon, three fixes.", read: ["Look, compare, fix", "bar.md"], hour: 12.6 },
 ];
 const FACTS = [["9", "cabins, each facing its own way"], ["08:10", "the boat arrives", 1], ["17:40", "the boat leaves", 1], ["82°", "in the sauna"], ["6°", "in the lake, in May"], ["23:00", "lamps out, all of them", 1], ["1", "rowing boat, shared"], ["October", "the road closes"], ["0", "bars of signal past the jetty"], ["05:20", "mist, most mornings", 1]];
 const IDEAS = [["A catalogue of cabins with prices.", "Any lodge could run it."], ["A guest book in many hands.", "There are no real guests to quote yet, and inventing them would be a lie."], ["One day at the lake. The scroll is the clock.", ""]];

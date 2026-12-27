@@ -21,7 +21,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [The product speaks like someone](q-voice.md)
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** The pet writes a journal entry about you. Drag the corner and the paper folds back, casting a shadow. In the task list, rows simply make room as you reorder them.
 - **Contexts:** journals; personal letters
 - **Not for:** Fast paging through search results.
@@ -37,7 +37,7 @@ Also: [The product speaks like someone](q-voice.md)
 
 Also: [Art direction carries the page](q-art-direction.md), [Light and focus give depth](q-light-focus.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** For December the home page is an advent calendar: 25 white relief shapes under a single light, complete at first paint, no headline and no animation. One material turns a plain grid into an object. This is a seasonal page and may change.
 - **Contexts:** seasonal or campaign home pages; icon or category grids; quiet pages that need a tactile idea
 - **Not for:** Pages that must explain an unknown product.

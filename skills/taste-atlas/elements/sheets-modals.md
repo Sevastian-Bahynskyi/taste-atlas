@@ -2,7 +2,7 @@
 
 **Job:** show a focused task on top of the context, and let people leave the way they expect (swipe down, tap outside, Esc).
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#sheets-modals) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#sheets-modals) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Build |
@@ -17,8 +17,6 @@
 | Context menu | Long-press shows actions with a preview | `Link.Preview` + `Link.Menu` (https://docs.expo.dev/router/reference/link-preview/), `@expo/ui` `ContextMenu` |
 
 App demos: [native block](../native/INDEX.md#sheets-modals). Library choice (formSheet, TrueSheet, gorhom): [mobile/libraries.md](../mobile/libraries.md).
-
-**2 + 1 here:** the third colour on the sheet's confirm action.
 
 ## Pitfalls
 Scroll that leaks behind the sheet; focus not returned on close; a modal for something that should be inline; a hand-rolled absolute `View` with a backdrop instead of a native sheet; glass on glass.

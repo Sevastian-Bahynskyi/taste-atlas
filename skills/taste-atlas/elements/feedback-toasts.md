@@ -2,7 +2,7 @@
 
 **Job:** confirm that something happened, close to where it happened, for as long as it matters, and offer the way back when it can be undone.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#feedback-toasts) (★ loved, ✓ good, ✗ rejected). App demos: [native block](../native/INDEX.md#feedback-toasts).
+**Running pieces:** [the list](../library/INDEX.md#feedback-toasts) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Seen in |
@@ -17,9 +17,7 @@
 | Widget as feedback | Friends' photos or listening land on the home screen | Locket (https://apps.apple.com/us/app/locket-widget/id1600525061) |
 | Human-checked alert | An alert says who verified it and shows it on a map | Watch Duty, ADA 2025 (https://apps.apple.com/us/app/watch-duty-wildfire-floods/id1574452924) |
 
-★ = the owner picked it (on the [buttons page](buttons-controls.md)).
-
-**2 + 1 here:** feedback uses the system's success, warning and error meanings; the third colour stays on the main action, not on every toast.
+★ = a favourite (on the [buttons page](buttons-controls.md)).
 
 ## Choosing
 - On the control when the result belongs to it (copy, save, like). A toast only when the result happened elsewhere or off-screen.
@@ -36,7 +34,7 @@
 - **Web version:** Sonner; `aria-live="polite"`; never cover the main action.
 
 ## Pitfalls
-`Alert.alert` for success; a toast for every tap; a toast that hides the button that caused it; a coloured dot or side stripe as the "status" (see [checks](../checks.md#no-status-dots-owner-rule-1112-dec-2026)); haptic on every toast; "Oops! Something went wrong" with no next step.
+`Alert.alert` for success; a toast for every tap; a toast that hides the button that caused it; a coloured dot or side stripe as the "status" (see [slop](../slop.md#never)); haptic on every toast; "Oops! Something went wrong" with no next step.
 
 ## Where it is live on iOS
 

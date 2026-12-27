@@ -2,7 +2,7 @@
 
 **Job:** let people scan many items quickly and open the one they want; it's where most templates look identical.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#lists-sections) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#lists-sections) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 Reel https://www.instagram.com/reel/DgdzEbsIdqC/ (Kopp)
@@ -21,9 +21,7 @@ Reel https://www.instagram.com/reel/DgdzEbsIdqC/ (Kopp)
 
 **Also:** bento grid (only when sizes mean something), sticky-stacking cards, horizontal pinned ribbon, accordion with real content, comparison table, a timeline. Approved gallery recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/galleries/README.md).
 
-★ = the owner picked it.
-
-**2 + 1 here:** the third colour on the hovered or open row, or on its arrow.
+★ = a favourite.
 
 ## Build
 Rows = semantic list of links; the effect sits on `:hover`/`:focus-visible` (and a tap state on phones). Scroll unfold: `animation-timeline: view()` with a `@supports` fallback. Cursor image: one absolutely positioned image, lerped with rAF only while hovering.

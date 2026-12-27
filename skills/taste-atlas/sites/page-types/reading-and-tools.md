@@ -66,4 +66,4 @@ Long read, docs, dashboard. Shared rules and how examples were checked: [page ty
 
 **Goes wrong:** four stat cards with arrows and no meaning · red and green without context · a sidebar of 20 icons · charts that animate on every visit · a spinner for the whole page instead of each panel · the empty first day designed last.
 **Phone:** not the same dashboard. The answer, what needs you, and one chart. Tables become rows with two facts and a chevron. Bottom bar with 3 to 5 places ([tab bar](../../elements/tab-bar.md)).
-**Build:** [numbers and data](../../elements/numbers-data.md), [states](../../elements/states-empty-404-loaders.md). An app almost always has its own system: use that, and take only `.skeleton`, `.state`, `toast`, `menu` from the kit if they are missing. State in words, never a coloured dot ([rule](../../checks.md)).
+**Build:** [numbers and data](../../elements/numbers-data.md), [states](../../elements/states-empty-404-loaders.md). An app almost always has its own system: use that, and take only `.skeleton`, `.state`, `toast`, `menu` from the kit if they are missing. State in words, never a coloured dot ([rule](../../slop.md)).

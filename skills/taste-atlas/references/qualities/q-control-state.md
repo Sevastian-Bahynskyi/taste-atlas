@@ -80,7 +80,7 @@ Also: [Nothing teleports](q-continuity.md)
 
 [apps.apple.com/us/app/fantastical-calendar/id718043190](https://apps.apple.com/us/app/fantastical-calendar/id718043190) · app · Flexibits · checked 2026-12-14
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Type 'lunch with Ana Friday 1pm at Lola' and the parser fills the date, time, people and place, with autocomplete suggestions as you go. One input replaces a form of six fields, and the preview shows what will be created before you confirm.
 - **Contexts:** event or task creation; booking and reminder inputs; quick-add from anywhere; search with structured filters
 - **Not for:** Inputs where the structure matters more than speed (legal forms, payments).
@@ -96,7 +96,7 @@ Also: [Nothing teleports](q-continuity.md)
 
 Also: [The pointer touches something real](q-pointer-purpose.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** You pull the time-zone column to the right to 'travel to any city' and add more zones: a setting becomes a gesture on the thing it changes, and the grid shows the result while you drag.
 - **Contexts:** calendars and schedules; anything with units or zones; settings that can be previewed in place
 - **Not for:** Settings that are rarely changed or have no visible result.
@@ -112,7 +112,7 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 
 Also: [Light and focus give depth](q-light-focus.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Manual controls that show their effect: focus peaking outlines what is sharp and a focus loupe magnifies while you turn the dial, so the control explains itself in the picture. Process Zero skips computational processing for natural, film-like results.
 - **Contexts:** camera and media tools; precision sliders and dials; pro tools on a phone
 - **Not for:** Casual apps where a dial is friction.
@@ -126,7 +126,7 @@ Also: [Light and focus give depth](q-light-focus.md)
 
 [apps.apple.com/us/app/bevel-ai-health-coach/id6456176249](https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249) · app · Starlight Tech · checked 2026-12-14
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Recovery and sleep each become one number for the day, with the stages, duration and interruptions one tap away. The hero metric answers the question; the drill-down explains it.
 - **Contexts:** health and fitness; finance summaries; any dashboard that wants one hero number
 - **Not for:** Domains where a single score would mislead.
@@ -140,7 +140,7 @@ Also: [Light and focus give depth](q-light-focus.md)
 
 [apps.apple.com/us/app/strava-run-bike-walk/id426826309](https://apps.apple.com/us/app/strava-run-bike-walk/id426826309) · app · Strava · checked 2026-12-14
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The upgrade screen shows the trial as a vertical timeline: today you unlock the features, two days before the end you get a reminder, in 30 days you are charged. Under the button: the exact charge date and when you can cancel. 'See all plans' is a second, outlined action and the close button is visible from the start. Seen as a real screen in Pablooo.
 - **Contexts:** subscription paywalls; trial offers; any commitment with dates
 - **Not for:** One-off purchases.
@@ -154,7 +154,7 @@ Also: [Light and focus give depth](q-light-focus.md)
 
 [apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659](https://apps.apple.com/us/app/monzo-bank-mobile-banking/id1052238659) · app · Monzo Bank · checked 2026-12-14
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Money in and out arrives as an instant notification, so the phone confirms a card payment before the receipt does. Feedback lives where the person already looks.
 - **Contexts:** banking and payments; deliveries and orders; any event that happens away from the app
 - **Not for:** Low-value events that would become noise.
@@ -170,7 +170,7 @@ Also: [Light and focus give depth](q-light-focus.md)
 
 Also: [The product speaks like someone](q-voice.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Wildfire and flood alerts vetted by active and retired firefighters and dispatchers ('not robots or AI'), shown on street and satellite maps with real-time updates. Trust is part of the feedback. Apple Design Award 2025, Social Impact.
 - **Contexts:** safety and emergency apps; alerts with a map; feeds where the source matters
 - **Not for:** Casual feeds.
@@ -186,7 +186,7 @@ Also: [The product speaks like someone](q-voice.md)
 
 Also: [Type set like an object](q-type-object.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Step-by-step mode shows one step at a time; tap an ingredient inside the step to see its quantity without jumping back, and a hands-free mode moves on without touching the phone. Apple Design Award 2024, Interaction.
 - **Contexts:** recipes and instructions; workouts and routines; any flow used with busy hands
 - **Not for:** Reference content people scan rather than follow.
@@ -244,7 +244,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 [apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800](https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800) · app · Gentler Stories (makers of Gentler Streak) · checked 2026-12-15
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** Today leads with one score. Open a factor such as sleep, scrub its chart and change the range from seven days to four weeks or six months.
 - **Contexts:** health trends; composite scores
 - **Not for:** An opaque score with no underlying observations to show.
@@ -297,7 +297,7 @@ Also: [One product, many moods](q-colourway.md)
 
 Also: [Art direction carries the page](q-art-direction.md), [Type set like an object](q-type-object.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Six full-screen covers, each showing its subject at the most extreme crop: a letter with its handles, one object on brown, light on black. Inside, you type into a specimen, widen colour stripes with the pointer and turn an alphabet with the wheel. Trying replaces explaining.
 - **Contexts:** design systems and guidelines; documentation covers; portfolios with few chapters
 - **Not for:** Pages that must load light: the home page pulls over 100 MB.

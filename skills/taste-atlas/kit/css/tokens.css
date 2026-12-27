@@ -19,7 +19,7 @@
     --lift: 1;                         /* 0 = flat, 1 = soft shadows, 2 = deep */
     --tempo: 1;                        /* 0.7 snappy … 1.6 slow */
 
-    /* Dark is derived. Design it instead by setting these three (see sites/finish.md, dark mode). */
+    /* Dark is derived. Design it instead by setting these three for each ground. */
     --paper-dark: oklch(from var(--ink) 0.175 min(c, 0.035) h);
     --ink-dark: oklch(from var(--paper) 0.94 min(c, 0.02) h);
     --accent-dark: oklch(from var(--accent) max(l, 0.8) c h);

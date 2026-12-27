@@ -21,7 +21,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Progress counts towards 60 repetitions instead of a streak you can break; missing a day changes nothing. The copy says it plainly ('No streaks. No guilt.') and the 3D objects make each step feel like play.
 - **Contexts:** habit and progress trackers; learning streaks; any app tempted by streak anxiety
 - **Not for:** Contexts where a deadline is real.
@@ -37,7 +37,7 @@ Also: [Feedback you can feel](q-felt.md)
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Health data becomes plain guidance on when to move, when to push and when to rest, and rest days keep the streak alive. The tone is encouraging and the empty day is framed as recovery, not failure. Apple Design Award 2024, Social Impact.
 - **Contexts:** fitness and wellbeing; habit apps; empty and missed states with a kind tone
 - **Not for:** Competitive training apps where pressure is the point.
@@ -53,7 +53,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Daily reflection through one short wisdom a day, written in a caveman voice ('every sunrise grug share one wisdom'), which you can draw on and share. The character makes a small habit playful. Apple Design Award 2026, Delight and Fun.
 - **Contexts:** journaling and reflection; daily prompts; apps that want a character
 - **Not for:** Serious or sensitive domains where a joke voice would grate.
@@ -69,7 +69,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [Feedback you can feel](q-felt.md), [One signature move, everything else quiet](q-one-signature.md)
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** During a lesson, watch the mouth line up with the sounds in each word. After an answer the face, sound and Continue button react together.
 - **Contexts:** spoken lessons; character dialogue
 - **Not for:** Critical instructions where a face could distract from the words.
@@ -99,7 +99,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md), [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Product page as quiet as the product: a 44 px headline, the real interface below it, and chapter headings that are two sentences in one size, claim in white and consequence in grey. Interface crops dissolve into the ground instead of sitting in cards, and the only bright colour belongs to customer quotes.
 - **Contexts:** software home pages; feature chapters; dark interfaces that must stay readable
 - **Not for:** Brands with nothing real to show yet.
@@ -115,7 +115,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md), [A contro
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A very dense page that never feels lost: hairline columns align all 17 screens, type is a light weight at 48 to 56 px, and each audience gets the same section pattern. The hero is complete in the first paint, with the moving ribbon as company, not as a gate.
 - **Contexts:** platforms with many products; several audiences on one page; enterprise pages that need facts
 - **Not for:** Copying the violet and the ribbon: they are Stripe's signature.

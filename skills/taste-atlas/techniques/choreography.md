@@ -1,6 +1,6 @@
 # Choreography: how the pieces move together
 
-One page is one performance. This is how to plan it, time it and check it. What happens on each screen comes from the [storyboard](../sites/storyboard.md); small controls are in the [kit](../kit/README.md) and [checks](../checks.md#motion-10-tips-dzianis-kravchu-emils-skill-says-the-same-in-depth); things to move are in [SVG](svg.md), [scenes](scenes.md) and [the library](../library/README.md).
+One page is one performance. This is how to plan it, time it and check it. What happens on each screen comes from the [layout of the page](../make.md#4-lay-out-the-whole-page); small controls are in the [kit](../kit/README.md); things to move are in [SVG](svg.md), [scenes](scenes.md) and [the library](../library/README.md).
 
 **See it:** [`recipes/personalities.html`](recipes/personalities.html) plays the same first screen seven ways with its timing sheet. The numbers live in [`recipes/personalities.js`](recipes/personalities.js) and nowhere else.
 
@@ -16,11 +16,11 @@ One page is one performance. This is how to plan it, time it and check it. What 
 | **Filmic** | look at this, only this | 900 / 1500 / 2600 | `cubic-bezier(.6, .02, .18, 1)` | 130 | 30 % | focus pull, scale 1.12 | creeps in, 9 s |
 | **Handmade** | somebody made this | 420 / 580 / 1000 | 12 pictures a second, each 0.5 to 2° off | 83 | 40 % | 12 %, no fade | boils, 750 ms |
 
-s = a line or an icon, m = a card or a word, l = something that crosses the screen. The same score takes 0.9 s in Exact, 2 s in Springy and Staccato, 4 s in Weighty and 8.6 s in Filmic, so Filmic is for one chapter, not for a shop. Products people use daily: Exact. Mixing two is allowed once: the signature may be Weighty while the interface stays Exact.
+s = a line or an icon, m = a card or a word, l = something that crosses the screen. The same score takes 0.9 s in Exact, 2 s in Springy and Staccato, 4 s in Weighty and 8.6 s in Filmic, so Filmic is for one chapter, not for a shop. Products people use daily: Exact. Two can share a page when each has its own job: the big thing Weighty, the interface Exact.
 
 ## 2. The six rules
 
-1. **One soloist.** At any moment one thing moves far; everything else moves under a third of that or waits. If two compete, delay one until the other is 60 % done.
+1. **One soloist.** At any moment one thing moves far; everything else moves less or waits, so the eye knows where to go. If two compete, delay one until the other is 60 % done. The next moment can have another soloist.
 2. **Overlap, don't queue.** The next beat starts inside the last one. Zero overlap reads as a slide show; everything at once reads as a page load.
 3. **Duration follows distance and mass.** `ms = 180 + 28 · √px`, times the personality's m / 240. A 16 px nudge is about 290, a 600 px crossing about 870. Big things start slower, small things follow them.
 4. **Leave faster than you arrive:** exits take 40 to 80 % of the entrance (`exit`), accelerate, and go the way the next thing comes from.

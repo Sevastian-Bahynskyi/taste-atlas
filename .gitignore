@@ -1,3 +1,5 @@
 
 # The native lab links its node_modules next to the demos
 skills/taste-atlas/native/node_modules
+
+__pycache__/

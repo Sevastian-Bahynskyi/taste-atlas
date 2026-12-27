@@ -14,12 +14,12 @@ export const tile = {
   licence: "original code",
   async mount(host, api) {
     await B5.fonts('600 14px "Bricolage Grotesque"', '500 10px "Geist Mono"');
-    const { w, h } = api.size(), CW = 150, GAP = 14, N = 6, SW = N * (CW + GAP), [c, x] = B5.cv(SW, h);
-    x.fillStyle = "#0c0c0d"; x.fillRect(0, 0, SW, h);
+    const { w, h } = api.size(), CW = 150, GAP = 14, N = 6, z = h / 320, SW = N * (CW + GAP) * z, [c, x] = B5.cv(SW, h); // z: drawn for a 320 px tile, sharp at any height
+    x.fillStyle = "#0c0c0d"; x.fillRect(0, 0, SW, h); x.scale(z, z);
     const T = ["Harbour at six", "Brick and light", "Salt flats", "Night ferry", "Tower block", "Low tide"], K = ["landscape", "architecture", "landscape", "objects", "architecture", "landscape"];
     for (let i = 0; i < N; i++) {
       const X = i * (CW + GAP) + GAP / 2, Y = 38, PH = 188;
-      x.save(); B5.rr(x, X, Y, CW, PH, 8); x.clip(); x.drawImage(api.photo(i * 5 + 2, CW * 2, PH * 2, K[i]), X, Y, CW, PH); x.restore();
+      x.save(); B5.rr(x, X, Y, CW, PH, 8); x.clip(); x.drawImage(api.photo(i * 5 + 2, Math.round(CW * 2 * z), Math.round(PH * 2 * z), K[i]), X, Y, CW, PH); x.restore();
       x.fillStyle = "#efede7"; x.font = '600 14px "Bricolage Grotesque"'; x.fillText(T[i], X, Y + PH + 22); x.fillStyle = "#807e78"; x.font = '500 10px "Geist Mono"'; x.fillText("0" + (i + 1) + " — 2026", X, Y + PH + 40);
     }
     const fx = api.shader(B5.sh(`
@@ -39,8 +39,8 @@ export const tile = {
     B5.tex(fx, "u_tex", c, true, { repeat: true });
     let pos = 0, v = 0;
     api.loop((t, dt) => {
-      const p = api.ptr(t), tgt = (p.nx - .5) * 2 * 300; v += (tgt - v) * Math.min(1, dt * 3); pos = (pos + v * dt) % SW;
-      fx.set("u_pos", pos); fx.set("u_v", v); fx.set("u_sw", [w, SW]);
+      const p = api.ptr(t), tgt = (p.nx - .5) * 2 * 300 * z; v += (tgt - v) * Math.min(1, dt * 3); pos = (pos + v * dt) % SW;
+      fx.set("u_pos", pos); fx.set("u_v", v / z); fx.set("u_sw", [w, SW]);
     });
   },
 };

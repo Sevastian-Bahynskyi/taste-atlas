@@ -1,4 +1,12 @@
-# Archive: the round-7 rule system
+# Archive
+
+Earlier versions of the skill. Nothing here is loaded.
+
+## `pipeline-v8/`: the long whole-site method (until 27 Dec 2026)
+
+`SKILL.md`, `sites.md` with concept, storyboard, finish and awards, `design.md`, `checks.md`, `problems.md` and `directions.mjs`. Replaced by `make.md`, `change.md`, `special.md`, `bar.md` and `slop.md`. Why: [plans/skill-audit.md](../plans/skill-audit.md). Links inside these pages point to where the files used to be.
+
+## The round-7 rule system
 
 Kept for history; the skill doesn't load anything here. Tag `rules-v7` marks the last commit where it was live.
 

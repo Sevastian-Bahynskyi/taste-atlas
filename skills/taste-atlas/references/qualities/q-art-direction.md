@@ -97,7 +97,7 @@ Also: [Transitions made of paper and sheets](q-sheet-material.md), [Type set lik
 
 Also: [A control explains its state](q-control-state.md), [One answer without opening the app](q-ambient-glance.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Tides and weather as full-screen animated charts; one tap switches the condition or view, and widgets carry the same chart to the Home and Lock Screen. Apple Design Award 2026, Visuals and Graphics, cited for animated full-screen charts and clear hourly forecasts.
 - **Contexts:** data-first utilities; a chart as the main screen; widgets that repeat the main chart
 - **Not for:** Dense dashboards with many small charts.
@@ -128,7 +128,7 @@ Also: [A real object or scene you can visit](q-real-scene.md)
 
 Also: [The product speaks like someone](q-voice.md)
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** Open Today to find a few sessions for this part of the day. A single tap starts one. The choice is small enough to make while you are still waking up.
 - **Contexts:** daily routines; session libraries
 - **Not for:** A library people open to find a particular title.
@@ -157,7 +157,7 @@ Also: [The product speaks like someone](q-voice.md)
 
 Also: [Light and focus give depth](q-light-focus.md), [Scroll is the playhead](q-scroll-playhead.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A hotel that is not built yet is sold through drawings: mountains, sheep and birds made only of vertical lines whose width follows brightness. Two colours swap roles through 37 screens, and a tight serif at 144 px faces wide flat capitals at 10 px. Awwwards Site of the Month, June 2026; highest developer score in our sample.
 - **Contexts:** hospitality or property before it exists; heritage and nature brands; mixing poor photos and video into one look
 - **Not for:** Products people must see in true colour.
@@ -173,7 +173,7 @@ Also: [Light and focus give depth](q-light-focus.md), [Scroll is the playhead](q
 
 Also: [A real object or scene you can visit](q-real-scene.md), [Scroll is the playhead](q-scroll-playhead.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Sleep science as a two-ink picture book: a flat text chapter, then a 3D plate that acts it out, for 46 screens. The 3D is patterned and outlined so it looks printed, not rendered. On the phone every plate is recomposed for portrait. Made by one person; Awwwards 8.03.
 - **Contexts:** long explainers; health and education campaigns; annual reports
 - **Not for:** Quick answers; it hides everything behind an Enter button and more than 40 MB of video.

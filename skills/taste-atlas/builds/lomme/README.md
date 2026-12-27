@@ -1,6 +1,6 @@
 # Lomme: a shop page lit by the thing it sells
 
-Home, repairs and a demo checkout. Plain ES modules, three.js from [`../vendor`](../vendor), no outside requests. Serve the repository over HTTP and open `index.html`. New, not judged by the owner.
+Home, repairs and a demo checkout. Plain ES modules, three.js from [`../vendor`](../vendor), no outside requests. Serve the repository over HTTP and open `index.html`.
 
 **Brief.** A small lantern with nine replaceable parts, each sold as a spare for ten years. Visitors must want it, trust that it can be repaired, choose a colour, and buy the lantern or one part. **Level:** distinctive, with one real 3D object.
 

@@ -2,7 +2,7 @@
 
 **Job:** explain a process in 3–5 steps so people understand it before they try it.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#steps-how-it-works) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#steps-how-it-works) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -14,8 +14,6 @@
 | Sticky grid assemble | The steps assemble into one picture | demo `r4-sticky-grid-assemble` (★) |
 | A gesture that teaches it | Do the first step yourself (draw, drag, tap) | Why Zero (reference below) |
 | A timeline | Steps on a line with real times or dates | Getty: Tracing Art (reference below) |
-
-**2 + 1 here:** the third colour marks the current step, or the step's one action.
 
 **Signature:** if this section is the page's signature moment, the hero stays quieter, and the other way round. One section leads.
 

@@ -2,7 +2,7 @@
 
 **Job:** make pointing feel alive only where it reveals or explains something; desktop only.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#cursor-pointer) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#cursor-pointer) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -17,9 +17,7 @@
 | Cursor with a word | The cursor says what a press will do: View, Drag, Play | build: one label, only over things you can press |
 | Something real to touch | The pointer moves dust, water or a lens | reference quality |
 
-The owner's note on toys with no job ("Things with weight"): "Most of them are useless". Give the effect a job.
-
-**2 + 1 here:** the cursor label or ring can take the third colour over clickable things only.
+A toy with no job wears off after one visit. Give the effect a job.
 
 ## Build
 One rAF loop only while the pointer moves; `pointer: fine` media query; nothing that hides the system cursor without a reason; nothing on touch.

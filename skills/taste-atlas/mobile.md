@@ -19,7 +19,7 @@ Glass (`expo-glass-effect`) goes on the control layer only: floating buttons, to
 ## The distinctive layer
 Native chrome is the floor, not the design. On top of it:
 - **One signature moment per screen.** One interaction, header or component the product is remembered for; everything else quiet and native. Rarer moments may be louder ([motion](mobile/motion.md)).
-- **2 + 1 colour** ([checks](checks.md#colour-2--1-diego-aranda)): the system tint or brand pair does 90 %; the third colour only on what you want pressed.
+- **Colour with a job:** the system tint or brand pair does most of the work; a third colour marks what you want pressed.
 - **A real type hierarchy.** SF Pro for UI, New York for reading moments (`fontFamily: "ui-serif"`), a brand face for display only. System text styles so Dynamic Type works.
 - **Content first.** Open on something useful; real names, real numbers, real photos.
 
@@ -56,7 +56,7 @@ Native chrome is the floor, not the design. On top of it:
 ## Before shipping a flow
 - Run the [flow checklist](mobile/flows.md#before-you-call-it-done) and the [34 detail checks](mobile/details.md). Check safe areas, accessible names, 44 pt targets, keyboard avoidance, focus return, interrupted gestures.
 - No decorative status dots or side bars, including absolute views and coloured borders ([slop](mobile/slop.md)).
-- The [back-gesture list](checks.md#back-gesture-bugs-mobile-arshan-adili), at the largest text size, in both themes, on one Android device too.
+- The [back-gesture list](mobile/details.md#back-gesture-bugs), at the largest text size, in both themes, on one Android device too.
 - Simulator: `node scripts/verify-native.mjs shoot` captures light, dark and the largest text and lists targets under 44 pt ([tools](scripts/README.md#app-verification-ios-simulator)). By hand: `xcrun simctl ui <device> appearance dark`, `content_size accessibility-extra-extra-extra-large` (reset with `large`), `xcrun simctl io <device> screenshot shot.png`.
 - At the largest text size rows stack, fixed screens scroll so the main button stays reachable, and only display numbers, fixed-size objects and chrome cap `maxFontSizeMultiplier`.
 - To drive the app (tap, scroll, capture) use Callstack's `agent-device` skill: https://github.com/callstackincubator/agent-skills. Haptics, gestures and frame rate need a real phone; say which you used.

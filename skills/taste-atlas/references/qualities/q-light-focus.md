@@ -51,7 +51,7 @@ Also: [A real object or scene you can visit](q-real-scene.md), [Art direction ca
 
 Also: [One product, many moods](q-colourway.md)
 
-- **Owner:** ★ loved, 2026-12-11, seen live
+- ★ a favourite
 - **Why it is good:** Hundreds of gradients that never look like the AI default: each is light falling on a tinted near-black or pale ground, chroma peaking mid-ramp and fading to a near-white core, one firm edge and a long soft tail, most of the frame left dark, and fine luminance grain that also kills banding. Measured in detail in gradients.md.
 - **Contexts:** hero or section background; product launch; music, film or event; app onboarding and paywall backdrops; wallpapers and covers
 - **Not for:** Behind long text; behind controls; as a fill for text, buttons or bars.
@@ -67,7 +67,7 @@ Also: [One product, many moods](q-colourway.md)
 
 Also: [Type set like an object](q-type-object.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Focus Mode dims everything except the current sentence or paragraph, so typography itself becomes the focus control. Apple Design Award 2025 finalist, Interaction.
 - **Contexts:** writing and reading apps; step-by-step instructions; any long text with a current position
 - **Not for:** Scanning tasks where everything must stay visible.
@@ -83,7 +83,7 @@ Also: [Type set like an object](q-type-object.md)
 
 Also: [One answer without opening the app](q-ambient-glance.md), [A real object or scene you can visit](q-real-scene.md)
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** Set an alarm by dragging a puck between rise and set. The sky changes colour beneath a precise time label. The widget names the location and counts down to golden hour.
 - **Contexts:** sun alarms; outdoor planning
 - **Not for:** A clock that has to work with no sunrise or sunset unless you provide another way to set it.
@@ -98,7 +98,7 @@ Also: [One answer without opening the app](q-ambient-glance.md), [A real object 
 
 Also: [A real object or scene you can visit](q-real-scene.md), [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A payment card treated as an object: on a plinth, then turning inside a slow ring of photographs. One black, one silver, one typeface, and a gradient fixed to the window so figures brighten as they pass. The ground flips from black to silver to white, which keeps 13 screens legible.
 - **Contexts:** cards, keys, tickets and other flat objects; membership or premium tiers; fintech without charts
 - **Not for:** Copying as is on phones: its headlines clip at 390 px.

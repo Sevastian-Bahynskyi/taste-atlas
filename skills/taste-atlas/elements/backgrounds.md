@@ -2,7 +2,7 @@
 
 **Job:** give a section depth and mood without fighting the content; colour and texture, not decoration.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#backgrounds) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#backgrounds) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.com/reel/DffEWqKhKWo/ (times from his on-screen timer)
@@ -33,9 +33,7 @@ Charles Liu, "22 backgrounds to make designs less flat": https://www.instagram.c
 
 **From the repos reel** (Cindy, https://www.instagram.com/reel/DdrK2xeJY15/): moving gradients ★ (0:41), liquid metal logo ★ (0:48, Paper `LiquidMetal` / liquid.paper.design), 3D scenes ★ (0:27, React Three Fiber).
 
-★ = the owner picked it. Owner's earlier gradient marks: grain, dither, halftone, fluted, thermal, aura, caustics, riso, ASCII, lens, iridescent = good; generic AI purple, sunset, candy, chrome-on-everything = bad. Those were bad gradients, not a ban on gradients: see [Premium gradients](#premium-gradients).
-
-**2 + 1 here:** a background is one of the two main colours (or a texture of it); the third colour never fills a background.
+★ = a favourite. Liked in earlier rounds: grain, dither, halftone, fluted, thermal, aura, caustics, riso, ASCII, lens, iridescent = good; generic AI purple, sunset, candy, chrome-on-everything = bad. Those were bad gradients, not a ban on gradients: see [Premium gradients](#premium-gradients).
 
 ## Rules of use
 One living background per page; still elsewhere. Pause off-screen and after 2 s idle. Contrast over the texture in both themes. A still image fallback for reduced motion and no WebGL.

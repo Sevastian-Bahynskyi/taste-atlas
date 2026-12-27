@@ -2,7 +2,7 @@
 
 **Job:** the page's one signature moment: it should explain or reveal something, not just move.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#scroll-and-pointer-effects) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#scroll-and-pointer-effects) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 **Dzianis, 9 effects** (all are getlayers.ai layers; open them live): https://www.instagram.com/reel/DguzRP6OJqi/
@@ -18,12 +18,10 @@
 | Ripple distortion: the picture bends in rings where you touch it | getlayers.ai/layer/herbier-blanc | 0:36 |
 | Hover image preview: point at a name and its picture appears beside it | getlayers.ai/layer/halden | 0:41 |
 
-**Owner-approved ("Scroll in depth", every one ★ loved on 11 Dec, seen live):** `r4-page-tilt-plane` (the page leans back into a plane: the 3D fly-through), `r4-hyperspace-poster-tunnel`, `r4-tilted-drum`, `r4-genie-pinch-list`, `r4-cursor-swarm-build`, `r4-can-label-swap`, `r4-layered-zoom-through`, `r4-block-tunnel-glide`, `r4-spline-gallery-walk`, `r4-diorama-dolly`, `r4-inside-image-tube`, `r4-sticky-grid-assemble`, `r4-scrubbed-bento`, `r4-elastic-lag-wall`, `r4-velocity-skew-stack`, `r4-waypoint-traveller`, `r4-layout-formations`, `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed`, `r4-tilted-route-map`, `r4-ghost-trails-type`, `r4-pinned-horizontal-ribbon`, `r4-page-turn-book`. Rejected live: `r4-tea-box-turn`, `r4-contour-map-camera`, `r4-frame-sequence-vase`. All in the [library](../library/INDEX.md#scroll-and-pointer-effects), running code included.
-**Owner's note on physics toys** ("Things with weight"): "Most of them are useless": a toy without a job fails.
+**Favourites:** `r4-page-tilt-plane` (the page leans back into a plane: the 3D fly-through), `r4-hyperspace-poster-tunnel`, `r4-tilted-drum`, `r4-genie-pinch-list`, `r4-cursor-swarm-build`, `r4-can-label-swap`, `r4-layered-zoom-through`, `r4-block-tunnel-glide`, `r4-spline-gallery-walk`, `r4-diorama-dolly`, `r4-inside-image-tube`, `r4-sticky-grid-assemble`, `r4-scrubbed-bento`, `r4-elastic-lag-wall`, `r4-velocity-skew-stack`, `r4-waypoint-traveller`, `r4-layout-formations`, `r4-cover-flow`, `r4-stacking-cards-depth`, `r4-expand-to-full-bleed`, `r4-tilted-route-map`, `r4-ghost-trails-type`, `r4-pinned-horizontal-ribbon`, `r4-page-turn-book`. Rejected live: `r4-tea-box-turn`, `r4-contour-map-camera`, `r4-frame-sequence-vase`. All in the [library](../library/INDEX.md#scroll-and-pointer-effects), running code included.
+**Physics toys** need a job: a toy that does nothing for the page wears off after one visit.
 
-★ = the owner picked it.
-
-**2 + 1 here:** the effect carries the two main colours; the third marks what the effect points at.
+★ = a favourite.
 
 ## Build
 Scroll: CSS scroll-driven animations first; Motion `useScroll` or GSAP ScrollTrigger when it needs pinning. 3D: CSS 3D transforms for carousels and cylinders; three.js/React Three Fiber only for a real scene. Pointer: one rAF loop that runs only while the pointer moves. Approved recipes: [`../techniques/catalog.md`](../techniques/catalog.md).

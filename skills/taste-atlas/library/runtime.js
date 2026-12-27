@@ -7,7 +7,10 @@
 // Each demo module exports `tile` (the original object: id, name, feel, kind, libs, mount(host, api)) and
 // `mount(el, opts)`. This file is the `api` every tile was written against (the lab's tile API, unchanged),
 // plus loading of fonts, GSAP 3.13.0 and three.js 0.170.0 from jsDelivr at exact versions.
-// opts: { reduced: bool (default: prefers-reduced-motion), fonts: false to skip the Google Fonts link }
+// opts: { pictures: ["a.jpg", …] the page's own pictures (addresses, images or canvases) in place of the painted ones,
+//         track: a tall section whose sticky child is el: the page's scroll drives a "scroll inside" piece from start to end,
+//         zoom: how much larger than its 440 × 320 tile a DOM piece is drawn (default: as large as el allows; 1 = as made),
+//         reduced: bool (default: prefers-reduced-motion), fonts: false to skip the Google Fonts link }
 
 const GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/";
 const LIB = {
@@ -22,7 +25,7 @@ const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;7
 const BASE_CSS = `
 .lib-stage { position: relative; overflow: hidden; isolation: isolate; background: #000; }
 .lib-stage > .host { position: absolute; inset: 0; overflow: hidden; }
-.lib-stage .scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.lib-stage .scroller { position: absolute; inset: 0; container-type: size; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
 `;
 
 const once = new Map();
@@ -68,6 +71,16 @@ const PAL = [
   ["#3a1d2b", "#e27b6b", "#f4c7a1", "#4a2332", "#22101a"], ["#20242c", "#c9cdd6", "#f2f2f0", "#2c313b", "#14171c"],
   ["#2b2416", "#d9b26a", "#f3e6c4", "#3b301b", "#18130b"], ["#132235", "#6fa3d8", "#e3eef8", "#1a2d45", "#0b1522"],
 ];
+const loadPicture = (p) => typeof p !== "string" ? p : new Promise((res, rej) => {
+  const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("[library] picture not found: " + p)); i.src = p;
+});
+// One of the page's own pictures, filling w × h like object-fit: cover.
+function cover(img, w, h) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(w / iw, h / ih);
+  c.getContext("2d").drawImage(img, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
+  return c;
+}
 export function photo(seed = 1, w = 640, h = 480, kind = "landscape") {
   const r = rng(seed + 7), p = PAL[seed % PAL.length];
   const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
@@ -110,7 +123,8 @@ export function photo(seed = 1, w = 640, h = 480, kind = "landscape") {
 }
 
 // ---------- the tile API (as in the lab's TILE-API.md) ----------
-function makeApi(tile, host, stage, reduced, onError) {
+function makeApi(tile, host, stage, reduced, onError, { pictures, track, zoom }) {
+  const turn = new Map(); // each stand-in asked for gets the next own picture
   const ac = new AbortController(), cleanups = [], loops = [];
   let raf = 0, last = 0;
   const t0 = performance.now();
@@ -120,7 +134,13 @@ function makeApi(tile, host, stage, reduced, onError) {
     onDispose(fn) { cleanups.push(fn); },
     size() { return { w: host.clientWidth, h: host.clientHeight }; },
     loop(fn) { loops.push(fn); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } return () => { const i = loops.indexOf(fn); if (i >= 0) loops.splice(i, 1); }; },
-    photo,
+    pictures, // the page's own, or null
+    zoom,
+    picture: (i, w, h) => cover(pictures[i % pictures.length], w, h),
+    photo: pictures ? (seed = 1, w = 640, h = 480, kind = "landscape") => {
+      const key = seed + kind; if (!turn.has(key)) turn.set(key, turn.size);
+      return cover(pictures[turn.get(key) % pictures.length], w, h);
+    } : photo,
     pointer: { x: 0, y: 0, nx: 0.5, ny: 0.5, active: false, down: false, lastMove: 0 },
     // Idle path for touch and for render checks: where an imaginary pointer would be at time t (seconds).
     auto(t) { const { w, h } = api.size(); const nx = 0.5 + 0.32 * Math.sin(t * 0.7), ny = 0.5 + 0.26 * Math.sin(t * 1.1 + 1); return { x: nx * w, y: ny * h, nx, ny }; },
@@ -208,6 +228,11 @@ function makeApi(tile, host, stage, reduced, onError) {
       const content = document.createElement("div"); content.style.cssText = `position:relative;height:${pages * 100}%;min-height:${pages * 100}%`;
       scroller.append(content); host.append(scroller);
       stage.dataset.scroll = "1";
+      if (track) { // the page scrolls, the inner area only follows
+        scroller.style.overflow = "hidden"; scroller.style.overscrollBehavior = "auto"; scroller.tabIndex = -1; content.dataset.track = "";
+        const follow = () => { const r = track.getBoundingClientRect(), run = r.height - innerHeight; scroller.scrollTop = Math.min(1, Math.max(0, -r.top / Math.max(1, run))) * (scroller.scrollHeight - scroller.clientHeight); };
+        api.on(window, "scroll", follow, { passive: true }); api.on(window, "resize", follow); requestAnimationFrame(follow);
+      }
       const progress = () => { const m = scroller.scrollHeight - scroller.clientHeight; return m > 0 ? scroller.scrollTop / m : 0; };
       return { scroller, content, progress };
     },
@@ -219,7 +244,7 @@ function makeApi(tile, host, stage, reduced, onError) {
     if (!document.hidden) { const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now; for (const f of [...loops]) { try { f(t, dt); } catch (e) { onError(e); return; } } }
     raf = requestAnimationFrame(tick);
   };
-  const setP = (e) => { const r = host.getBoundingClientRect(); const p = api.pointer; p.x = e.clientX - r.left; p.y = e.clientY - r.top; p.nx = p.x / r.width; p.ny = p.y / r.height; p.lastMove = performance.now(); };
+  const setP = (e) => { const r = host.getBoundingClientRect(); const p = api.pointer; p.x = (e.clientX - r.left) / zoom; p.y = (e.clientY - r.top) / zoom; p.nx = p.x / r.width; p.ny = p.y / r.height; p.lastMove = performance.now(); };
   api.on(host, "pointermove", (e) => { setP(e); api.pointer.active = true; }, { passive: true });
   api.on(host, "pointerdown", (e) => { setP(e); api.pointer.active = true; api.pointer.down = true; }, { passive: true });
   api.on(window, "pointerup", () => { api.pointer.down = false; }, { passive: true });
@@ -234,7 +259,11 @@ export async function run(tile, el, opts = {}) {
   const reduced = opts.reduced ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.classList.add("lib-stage", "t-" + tile.id);
   const host = document.createElement("div"); host.className = "host"; el.append(host);
+  const pictures = opts.pictures?.length ? await Promise.all(opts.pictures.map(loadPicture)) : null;
   await Promise.all([loadLibs(tile.libs), opts.fonts === false ? null : fontsReady(), ...(opts.css || []).map(loadCss)]);
+  // Pieces laid out in pixels for a 440 × 320 tile grow with the space they get. WebGL pieces already fit themselves.
+  const zoom = opts.zoom ?? (tile.gl ? 1 : Math.max(1, Math.min(el.clientWidth / 440, el.clientHeight / 320)));
+  host.style.zoom = zoom;
   let stopped = false, user = null, ctl = null;
   const destroy = () => {
     if (stopped) return; stopped = true;
@@ -242,7 +271,7 @@ export async function run(tile, el, opts = {}) {
     ctl?.stop(); host.remove(); el.classList.remove("t-" + tile.id); delete el.dataset.scroll;
   };
   const onError = (e) => { console.error(`[library ${tile.id}]`, e); opts.onError?.(e); destroy(); };
-  ctl = makeApi(tile, host, el, reduced, onError);
+  ctl = makeApi(tile, host, el, reduced, onError, { pictures, track: opts.track, zoom });
   try { user = await tile.mount(host, ctl.api); } catch (e) { onError(e); throw e; }
   return { tile, host, destroy };
 }

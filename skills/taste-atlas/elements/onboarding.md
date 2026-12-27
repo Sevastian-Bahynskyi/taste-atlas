@@ -2,7 +2,7 @@
 
 **Job:** get someone to the first moment of value fast, and teach the one gesture or idea that matters.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#onboarding) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#onboarding) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -19,11 +19,9 @@
 
 **Not this:** a carousel of three slides with illustration, headline, dots and Skip. A paywall comes after the first value moment ([paywalls](paywalls.md)).
 
-**2 + 1 here:** the third colour on the continue button; progress in a main colour.
-
 ## Native
 App demos: [native block](../native/INDEX.md#onboarding).
-expo-router stack with `gestureEnabled` thought through (see the back-gesture list in [`../checks.md`](../checks.md#back-gesture-bugs-mobile-arshan-adili)); haptics on each completed step. Onboarding as an `(onboarding)` route group swapped on completion, not conditional renders. Permission priming and other mobile tells: [mobile/slop.md](../mobile/slop.md).
+expo-router stack with `gestureEnabled` thought through (see the [back-gesture bugs](../mobile/details.md#back-gesture-bugs)); haptics on each completed step. Onboarding as an `(onboarding)` route group swapped on completion, not conditional renders. Permission priming and other mobile tells: [mobile/slop.md](../mobile/slop.md).
 
 ## From store page to first use
 

@@ -1,6 +1,6 @@
 # Technique catalog
 
-**Technique sketches, not references.** Every effect with a working recipe in `recipes/`, grouped by family; the gallery page (`index.html` at the repository root) shows them running. Start from the element page ([`../elements/`](../elements/README.md)) or a reference ([`../references/`](../references/index.md)); come here for a way to build an effect. The owner's ratings are ★ on the element pages. ✗ marks an effect the owner rated no: don't offer it unless asked.
+**Technique sketches, not references.** Every effect with a working recipe in `recipes/`, grouped by family; the gallery page (`index.html` at the repository root) shows them running. Start from the element page ([`../elements/`](../elements/README.md)) or a reference ([`../references/`](../references/index.md)); come here for a way to build an effect. Ratings are ★ on the element pages. ✗ marks an effect the owner rated no: don't offer it unless asked.
 
 ## Light and auras
 

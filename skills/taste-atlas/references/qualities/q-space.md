@@ -22,7 +22,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [One signature move, everything else quiet](q-one-signature.md), [A real object or scene you can visit](q-real-scene.md)
 
-- **Owner:** ★ loved, 2026-12-11, seen live
+- ★ a favourite
 - **Why it is good:** One idea carries everything: a 3D avatar falls through the centre while the client work orbits him in a helix, reflected on his jacket. A 'Zero gravity' switch inverts the page and lets the cards float free, with the music slowing. Client logos and nav stay tiny and calm, so the falling figure is the brand.
 - **Contexts:** creative portfolio index; agency or studio home; music / artist page; event lineup; product range around a hero object
 - **Not for:** Corporate B2B, accessibility-critical flows, slow devices without a static fallback.
@@ -38,7 +38,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md), [A real o
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Owner:** ★ loved, 2026-12-11, seen live
+- ★ a favourite
 - **Why it is good:** The whole case-study index is one ribbon of cards bent around you like the inside of a cylinder, moving sideways as you scroll; cards at the edges turn away in true perspective. Everything else (headline, one button, client logos) is small and quiet on white, so the curve is the only signature. Restraint is what makes it feel premium rather than gimmicky.
 - **Contexts:** portfolio or case-study index; app store / template gallery; product feature carousel; team or people strip; press logos and quotes
 - **Not for:** Long lists where people search or compare; text-heavy cards.
@@ -54,7 +54,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Owner:** ★ loved, 2026-12-11, seen live
+- ★ a favourite
 - **Why it is good:** The homepage is the whole portfolio: an endless grid of project tiles you drag in any direction with inertia, tiles wrapping seamlessly, each a different medium (3D characters, packaging, apps, posters). Small mono captions under each tile and a floating pill nav (Work / About / Careers) are the only chrome. It turns browsing into exploring without hiding anything.
 - **Contexts:** portfolio or agency index; photo or asset library; moodboard / inspiration board; event lineup or speakers; product catalogue for browsing, not searching
 - **Not for:** Search-and-compare shopping or anything with an order users must follow.
@@ -70,7 +70,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The portfolio boots like a late-90s console (Insert Disc, a preloader counter with zeros for the O's), then shows the work as a strip wrapped round a globe you scroll or swipe, with a CD spinning at the centre that also answers the scroll. Snapping is tuned so every rest pose lands cleanly; a screen-space Bayer dither gives the whole thing a print-like lo-fi look.
 - **Contexts:** portfolio index; a catalogue of 10–30 items with a theme; launch page with a nostalgic concept
 - **Not for:** Search or comparison; products without a playful concept to carry the console metaphor.
@@ -86,7 +86,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [Nothing teleports](q-continuity.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Project images sit on a 180° oval arc in one full-screen WebGPU scene; the hovered slide bulges toward the cursor and the camera tilts a little. Opening a project expands its slide into the case-study backdrop, where a vertical barrel gallery bends with scroll speed and flattens at rest, so motion explains speed instead of decorating.
 - **Contexts:** portfolio index; case-study gallery; media archive browsed by scrolling
 - **Not for:** Short lists (the arc needs enough items), and phones where hover bulge is the only feedback.
@@ -102,7 +102,7 @@ Also: [Nothing teleports](q-continuity.md)
 
 Also: [The pointer touches something real](q-pointer-purpose.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The Lab is a draggable field with no edges: one arrangement repeats in every direction, so the experiments feel like a place you wander. A chromatic channel split grows with drag or scroll speed and fades after you stop, and the About page hangs posters that ripple like cloth. Awwwards Honorable Mention.
 - **Contexts:** lab or experiments page; moodboard; archive of many small pieces
 - **Not for:** Content with an order to follow, or few items (the repetition shows).
@@ -118,7 +118,7 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 
 Also: [A real object or scene you can visit](q-real-scene.md)
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** Raise the phone to match the star map to the sky. Point at a light to identify it. Scrub time to see where it goes later tonight.
 - **Contexts:** sky maps; field guides
 - **Not for:** A sensor-only interface with no manual way to explore.
@@ -147,7 +147,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [Nothing teleports](q-continuity.md), [Art direction carries the page](q-art-direction.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Hairlines draw the logo, leave a grid behind, and in two screens nine coloured panels slide in and lock into one full-screen map that is the navigation. Each panel is one word and one glyph. 2.4 MB, DOM and SVG only. Awwwards Site of the Month; responsive score 8.6.
 - **Contexts:** guidelines and documentation hubs; product families; any site with 6 to 10 equal chapters
 - **Not for:** Sites where one item matters far more than the others.

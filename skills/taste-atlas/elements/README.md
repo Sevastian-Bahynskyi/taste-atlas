@@ -1,6 +1,6 @@
 # Elements
 
-One page per element. Each page says what the element is for, lists the ways to do it (named, with where you can see each one live and the second in the reel), how to build it on the web and in the app, where to look for more, and its live references. ★ marks the owner's picks. The ways are starting points: adopt one, adapt one to the product, or combine them into something new ([using references](../design.md#using-references)).
+One page per element. Each page says what the element is for, lists the ways to do it (named, with where you can see each one live and the second in the reel), how to build it on the web and in the app, where to look for more, and its live references. ★ marks favourites. The ways are starting points: adopt one, adapt one to the product, or combine them into something new ([using references](../references/README.md)).
 
 | Element | Page |
 |---|---|
@@ -35,4 +35,3 @@ One page per element. Each page says what the element is for, lists the ways to 
 
 For app work, real apps by element are in [mobile/apps.md](../mobile/apps.md).
 
-**Adding to a page:** a new way needs a name, one line of what you see, where it's live (URL, or reel + second) and how to build it. When the owner rates one, mark it ★ or remove it.

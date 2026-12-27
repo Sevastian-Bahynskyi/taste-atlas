@@ -19,7 +19,7 @@ export const tile = {
     pin.querySelector(".in").append(S3.cv(api, 1, 900, 600, "landscape"));
     const im = pin.querySelector(".im"), inn = pin.querySelector(".in"), l = pin.querySelector(".l"), r = pin.querySelector(".r"), sub = pin.querySelector(".sub"), cp = pin.querySelector(".cp");
     S3.drive(api, scroller, (sp) => {
-      const e = S3.inout(S3.seg(sp, 0.06, 0.78)), W = pin.clientWidth, H = 320;
+      const e = S3.inout(S3.seg(sp, 0.06, 0.78)), W = pin.clientWidth, H = pin.clientHeight;
       const iw = S3.lerp(150, W, e), ih = S3.lerp(190, H, e), x = (W - iw) / 2, y = S3.lerp(66, 0, e), rad = S3.lerp(20, 0, S3.smooth(S3.seg(e, 0.6, 1)));
       im.style.cssText = `left:${x}px;top:${y}px;width:${iw}px;height:${ih}px;border-radius:${rad}px`;
       inn.style.transform = `scale(${S3.lerp(1.45, 1, e)})`;

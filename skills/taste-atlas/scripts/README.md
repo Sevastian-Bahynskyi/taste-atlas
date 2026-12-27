@@ -13,19 +13,22 @@ node "<skill>/scripts/find.mjs" --draw lake                 # drawn recipes: SVG
 node "<skill>/scripts/review.mjs" src/Card.tsx src/card.css
 ```
 
-Search returns up to three short matches. It accepts an optional element slug, then English keywords, an alias or an ID. An exact lookup can explain an exclusion or locate a shader recipe by name. For a missing category use the suggested element page. To run a demo see [library playback](../library/README.md#see-it-live).
+Search takes ordinary words ("show five products", "how it is made"), an element name, an alias or an id, and prints up to six pieces, favourites first. Exact ids also say when something was rejected. The same pieces sorted by what you have to show: [special.md](../special.md).
+
+```sh
+node "<skill>/scripts/take.mjs" r4-cover-flow src/pieces     # copies it with everything it needs; prints how to mount it
+```
+
+`take` works for library pieces, scenes, drawings, galleries and shaders. It never writes over a folder that exists.
 
 Review only relevant source files. Hints are advisory. For React Native files add `--counts` for literal tints, radii, gradients, emoji and start labels. Check [native hints](../mobile/slop.md) against the [finish list](../mobile/details.md). Inspect nearby styles, component props, icons and pseudo-elements before changing code. A chart point, colour swatch or separator can be meaningful. A missing file returns 2.
 
 ## Starting something new
 
 ```sh
-node "<skill>/scripts/directions.mjs" "rope maker shop" --level distinctive   # three contrasting starting points to argue with (--avoid, --field, --seed)
 node "<skill>/scripts/start.mjs" ./site --type shop                           # copy the web kit and a starter page; never overwrites
 node "<skill>/scripts/start-app.mjs" ./my-app                                 # copy the React Native kit into an Expo app; never overwrites
 ```
-
-`directions` knows structures, styles and type, not your subject: rewrite its lines with real objects from the brief ([concept](../sites/concept.md)). If it prints the wrong field, pass `--field`.
 
 ## Browser verification
 
@@ -34,6 +37,8 @@ node "<skill>/scripts/start-app.mjs" ./my-app                                 # 
 Captures for web work: showing options side by side, checking a build at phone and desktop width, and recording a live reference to rebuild from (see [`../sources.md`](../sources.md#look-then-rebuild)). Web only; for the app use the simulator. It needs Playwright from your own project (this repository has none): run it where `node_modules/playwright` exists, or set `PLAYWRIGHT_FROM=/path/to/package.json`. `CHROMIUM=/path/to/chrome` picks the browser binary.
 
 ```sh
+node "<skill>/scripts/verify.mjs" map page.html                         # an existing page: every band with its layout, spacing and pictures, a screenshot of each, and what stands out
+node "<skill>/scripts/verify.mjs" beside page.html --with https://a.com,shot.png   # your page over others on one sheet
 node "<skill>/scripts/verify.mjs" shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, 320 px, 200 % text; overflow + console errors
 node "<skill>/scripts/verify.mjs" audit page.html                       # scrolls the page, then lists what is broken and what looks generic, at 390 and 1440
 node "<skill>/scripts/verify.mjs" story page.html --frames 24           # the whole scroll on one contact sheet per viewport (--phone or --desktop for one)

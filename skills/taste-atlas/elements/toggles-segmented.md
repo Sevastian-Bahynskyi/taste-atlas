@@ -2,7 +2,7 @@
 
 **Job:** switch between a few options and show the current one at a glance (monthly/yearly, list/grid, a colourway).
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#toggles-segmented) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#toggles-segmented) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Build |
@@ -16,8 +16,6 @@
 
 ## Pricing pages (where the toggle usually lives)
 Monthly/yearly toggle with the saving shown before you switch, plan cards, a comparison table. Live: https://linear.app/pricing · https://www.raycast.com/pricing · https://vercel.com/pricing · https://www.framer.com/pricing · https://www.notion.com/pricing · more on Awwwards: https://www.awwwards.com/websites/pricing/
-
-**2 + 1 here:** the third colour on the recommended plan's button, not on the toggle.
 
 ## Pitfalls
 A toggle whose state reads only by colour; a pill that jumps instead of sliding; yearly savings hidden until you switch.

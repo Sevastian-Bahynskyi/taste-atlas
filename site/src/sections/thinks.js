@@ -1,4 +1,4 @@
-// How it thinks: the first test the skill puts an idea to (sites/concept.md, "Swap"). Three ideas for one brief stand side
+// How it thinks: the first test the skill puts an idea to (make.md, step 2). Three ideas for one brief stand side
 // by side as pages. You put a competitor's name on all three. Two still fit, so they belong to everybody and are crossed
 // out; the third falls apart, so it is the one to build, and it grows into the real site.
 import "./thinks.css";

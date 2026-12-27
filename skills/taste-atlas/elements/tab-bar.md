@@ -2,7 +2,7 @@
 
 **Job:** move between the app's 3–5 main places with one thumb, and always show where you are.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#tab-bar) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#tab-bar) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Seen in |
@@ -21,11 +21,9 @@
 | Slides the way you tapped | The new tab enters from the side of the tab you tapped | Family (https://benji.org/family-values) |
 | Glass bar over a rich picture | The system glass bar floats over full-bleed content | Moonlitt, ADA 2026 Interaction (https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902) |
 
-★ = the owner picked it. Reel: https://www.instagram.com/reel/Dgtu1cRyLXi/
+★ = a favourite. Reel: https://www.instagram.com/reel/Dgtu1cRyLXi/
 
 **Android:** Material 3 navigation bar (3–5 destinations, a pill indicator behind the active icon, labels always or on the active item only): https://m3.material.io/components/navigation-bar/overview. A navigation rail on tablets and foldables. NativeTabs renders the Material bar on Android; the iOS-only ways above (Liquid Glass pill, minimise on scroll) fall back to it. Check the predictive back gesture on Android 14+.
-
-**2 + 1 here:** keep the system tint on the selected tab; the third colour belongs to the screen's main action, not the bar.
 
 ## Build (Expo / React Native)
 - **Native first:** `expo-router` NativeTabs (stable in SDK 58; `role="search"` gives the iOS 26 separate search tab: https://docs.expo.dev/router/advanced/native-tabs/), native stack large titles, `headerSearchBarOptions` (route to the **expo-router** and **expo-native-ui** skills). On Android, `NativeTabs.Trigger.Icon` with `md` needs `expo-symbols`. Headers and search: [headers-search.md](headers-search.md).
@@ -33,7 +31,7 @@
 - **Web version:** bottom bar with `position: fixed` + `env(safe-area-inset-bottom)`; scroll direction via one passive listener.
 
 ## Pitfalls
-Custom bar that loses the native minimise and accessibility; swipe-back that fights horizontal carousels; the back-gesture bugs in [`../checks.md`](../checks.md#back-gesture-bugs-mobile-arshan-adili).
+Custom bar that loses the native minimise and accessibility; swipe-back that fights horizontal carousels; the [back-gesture bugs](../mobile/details.md#back-gesture-bugs).
 
 **App demo:** `n-tab-shrink`, a floating bar that folds to the current tab while you read ([native block](../native/INDEX.md#tab-bar)). Use NativeTabs unless the bar is the brand moment.
 

@@ -2,7 +2,7 @@
 
 **Job:** say what will happen, react the instant you touch it, and show what it is doing, did, or why it can't.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#buttons-controls) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#buttons-controls) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 **State on the control (app and web)**: reel https://www.instagram.com/reel/Dgp_nxgSOdu/ (Arshan)
@@ -35,9 +35,7 @@
 | Rollover: the text rolls up and a copy rolls in | 0:21 |
 | Liquid glass on the web ★: the page bends in the button's rim | 0:22 |
 
-★ = the owner picked it.
-
-**2 + 1 here:** the third colour on the primary action only; secondary buttons stay in the two main colours.
+★ = a favourite.
 
 ## Build
 - **Feel:** press scale ~0.97 on `:active`/pressIn, 100–160 ms ease-out; exits faster than entrances; never animate from `scale(0)` (Emil's skill has the full list: route to **emil-design-eng**).

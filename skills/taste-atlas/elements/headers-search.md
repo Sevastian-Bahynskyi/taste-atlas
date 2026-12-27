@@ -2,7 +2,7 @@
 
 **Job:** say where you are, keep the screen's few actions in reach, and get people to what they are looking for in one move.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#headers-search) (★ loved, ✓ good, ✗ rejected). App demos: [native block](../native/INDEX.md#headers-search).
+**Running pieces:** [the list](../library/INDEX.md#headers-search) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Seen in |
@@ -16,9 +16,7 @@
 | Scope bar | A segmented control under the field narrows where to search | iOS search scopes (Mail: all mailboxes or the current one); check live |
 | Toolbar of the screen's actions | Two to four actions in a bottom or top toolbar, glass on iOS 26+ | system apps (Mail, Notes); expo-router `Stack.Toolbar` |
 
-★ = the owner picked it (on the [tab bar page](tab-bar.md)).
-
-**2 + 1 here:** the header stays in the two main colours; the third colour, if any, on the one primary toolbar action.
+★ = a favourite (on the [tab bar page](tab-bar.md)).
 
 ## Build (Expo / React Native)
 - **Native first:** native stack `headerLargeTitle: true` with `contentInsetAdjustmentBehavior="automatic"` on the first scroll view; `headerSearchBarOptions` for the search field; a separate search tab with `NativeTabs.Trigger role="search"` (https://docs.expo.dev/router/advanced/native-tabs/); `Stack.Toolbar` for actions, stable in SDK 58 (https://docs.expo.dev/router/advanced/stack-toolbar/). Route to **expo-router**.

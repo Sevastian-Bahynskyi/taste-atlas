@@ -69,8 +69,8 @@ function refEntry(r, quals, here) {
   out.push(`${link(r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), r.url)}${meta ? " · " + meta : ""}${r.checked ? " · checked " + r.checked : ""}`, "");
   const other = (r.qualities || []).filter((q) => q !== here);
   if (other.length) out.push(`Also: ${other.map((q) => link(quals.get(q)?.name || q, q + ".md")).join(", ")}`, "");
-  if (r.owner_mark) out.push(`- **Owner:** ${r.owner_mark}`);
-  if (r.status === "candidate") out.push("- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.");
+  if (r.owner_mark) out.push("- ★ a favourite");
+  if (r.status === "candidate") out.push("- **Status:** a newer find. Open it before you lean on it.");
   out.push(`- **Why it is good:** ${r.why_good}`);
   out.push(`- **Contexts:** ${(r.contexts || []).join("; ")}`);
   if (r.not_for) out.push(`- **Not for:** ${r.not_for}`);
@@ -119,7 +119,7 @@ function refsFiles() {
   }
   // index: qualities, then contexts, then every reference
   const out = [HEAD, "# Reference index", "",
-    `${refs.length} references (${refs.filter((r) => r.status === "candidate").length} candidates not yet judged; ★ = the owner loves it), ${qlist.length} qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.`, "",
+    `${refs.length} references (${refs.filter((r) => r.status === "candidate").length} newer finds, marked (candidate); ★ = a favourite), ${qlist.length} qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.`, "",
     "## By quality", "", "| Quality | What it is | References |", "|---|---|---|"];
   for (const q of qlist) {
     const n = refs.filter((r) => r.qualities.includes(q.id)).length;

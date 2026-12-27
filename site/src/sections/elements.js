@@ -281,7 +281,7 @@ export default {
       sTitle.innerHTML = `<span>${esc(c.short)}</span>`;
       sJob.textContent = e.job.charAt(0).toUpperCase() + e.job.slice(1);
       sCap.textContent = `Running here: ${e.main.name}${e.main.star ? " ★" : ""}`;
-      sRule.innerHTML = `<span class="elements-sw">${c.pal.map((h) => `<i style="background:${h}"></i>`).join("")}</span><p><b>Two colours and one accent.</b> ${esc(e.twoPlusOne || "Two colours do the work, the accent goes on one thing.")}</p>`;
+      sRule.innerHTML = `<span class="elements-sw">${c.pal.map((h) => `<i style="background:${h}"></i>`).join("")}</span><p>The colours of this example. Yours come from your own subject.</p>`;
       const live = shownBy(c);
       const order = [...[...live].map((n) => e.ways.find((w) => w.name === n)).filter(Boolean), ...e.ways.filter((w) => !live.has(w.name))]; // what you see running comes first
       sWays.innerHTML = order.map((w, n) => {

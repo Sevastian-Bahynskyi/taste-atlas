@@ -80,7 +80,7 @@ Also: [Art direction carries the page](q-art-direction.md), [One signature move,
 
 Also: [Art direction carries the page](q-art-direction.md), [The product speaks like someone](q-voice.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A free Google font at 432 px, a photographed burger with drawn eyes standing in front of it, and a wavy edge like running sauce at every ground change. Loud, funny and cheap to load: no canvas, 5.9 MB, 68 requests.
 - **Contexts:** restaurants and snacks; campaign pages; brands with a cartoon voice
 - **Not for:** Menus people need to read fast; the ordering page should be plain.
@@ -96,7 +96,7 @@ Also: [Art direction carries the page](q-art-direction.md), [The product speaks 
 
 Also: [A real object or scene you can visit](q-real-scene.md), [Scroll is the playhead](q-scroll-playhead.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The loading circle stays and becomes the dial behind a real-time watch that lands inside the letters FS 60P. Type at 24 percent of the window and labels at 12 px, nothing between. Words settle a beat before the object, which is what gives it mass.
 - **Contexts:** single hero products; numbers or short model names; launch teasers
 - **Not for:** Anything with a price list; it ends without an action.

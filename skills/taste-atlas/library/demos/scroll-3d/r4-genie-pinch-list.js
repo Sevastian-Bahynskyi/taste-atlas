@@ -27,7 +27,7 @@ export const tile = {
     const CH = 84, GAP = 12, PAD = 14, LH = PAD * 2 + items.length * (CH + GAP);
     let W = 0, H = 320, src = null;
     const build = () => {
-      W = Math.max(200, Math.round(pin.clientWidth)); H = 320;
+      W = Math.max(200, Math.round(pin.clientWidth)); H = pin.clientHeight;
       cv.width = W * D; cv.height = H * D;
       src = document.createElement("canvas"); src.width = W * D; src.height = LH * D;
       const x = src.getContext("2d"); x.scale(D, D);

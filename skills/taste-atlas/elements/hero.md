@@ -2,7 +2,7 @@
 
 **Job:** say what this is and why it matters in one look, and set the page's one signature.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#hero) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#hero) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 **Openings**: reel https://www.instagram.com/reel/DggL9gwqxbW/ (Kopp)
@@ -21,9 +21,7 @@ No eyebrow label · cut text that does nothing · a real typeface · 3–4 font 
 
 **Other strong patterns** (references in [`../references/`](../references/index.md)): product as object (scroll scrubs it), wordmark as the stage, live product demo as the hero, a data/number hero, an interactive toy hero (one gesture teaches the product).
 
-★ = the owner picked it.
-
-**2 + 1 here:** the third colour on the hero's one button or one highlighted word, nowhere else on the first screen.
+★ = a favourite.
 
 ## Build
 Text reveal: split lines, mask each, rise 100% → 0 with a stagger of 40–80 ms. Preloader ≤ 1.2 s, skip on revisit. Media switch: crossfade or `clip-path` wipe on an interval or on hover of the headline words. Shrinking/expanding: scroll-driven `animation-timeline: view()` or Motion `useScroll`.

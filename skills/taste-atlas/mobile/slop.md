@@ -6,8 +6,8 @@ Run `node scripts/review.mjs --counts <files>` from the skill. Files importing f
 
 ## Two hard bans
 
-- [Status dots](../checks.md#no-status-dots-owner-rule-1112-dec-2026) include a pulse or coloured circle beside a label. Say “Saved” and change the control itself.
-- [Side stripes](../checks.md#no-side-accent-bars-owner-rule-11-dec-2026) include coloured borders or narrow absolute views on rows, quotes and cards. Group with space, a heading or the whole surface. Keep meaningful chart, map and swatch marks.
+- [Status dots](../slop.md#never) include a pulse or coloured circle beside a label. Say “Saved” and change the control itself.
+- [Side stripes](../slop.md#never) include coloured borders or narrow absolute views on rows, quotes and cards. Group with space, a heading or the whole surface. Keep meaningful chart, map and swatch marks.
 
 ## Look for the repeated default
 

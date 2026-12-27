@@ -1,6 +1,6 @@
 # Nordschacht: a showpiece for a concert hall in a salt mine
 
-Home, visit, booking and 404. Plain ES modules, no build. Serve the repository over HTTP and open `index.html`. New, not judged by the owner.
+Home, visit, booking and 404. Plain ES modules, no build. Serve the repository over HTTP and open `index.html`.
 
 **Brief.** A 480-seat hall in a worked-out salt mine, 312 metres down, reached by the miners' lift. People must understand the place, feel it, choose a concert and book a lift time. **Level:** showpiece.
 

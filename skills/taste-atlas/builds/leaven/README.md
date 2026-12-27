@@ -6,7 +6,7 @@ Home with a working planner, price, sign-up, 404. Plain ES modules, no build. Se
 
 **Idea.** *The site is one bakery night read backwards: you set the doors, every dough falls into place behind them, and at the end one loaf un-bakes under your thumb, down to the bowl of leaven it came from.*
 
-Rejected: order dockets on a rail (any kitchen app could have it); a page that follows the clock (already the example under method 8 in [concept](../../sites/concept.md)); the three results of `directions.mjs`, which read the subject as "food" and offered a cut-open ingredient. The idea came from method 2 (it demonstrates itself) meeting a fact: leaven for a 06:30 opening is fed at 16:25, the hour the visitor is reading this.
+Rejected: order dockets on a rail (any kitchen app could have it); a page that follows the clock (already the example under method 8 in the skill's old idea page); the three results of `directions.mjs`, which read the subject as "food" and offered a cut-open ingredient. The idea came from method 2 (it demonstrates itself) meeting a fact: leaven for a 06:30 opening is fed at 16:25, the hour the visitor is reading this.
 
 ## Decisions
 

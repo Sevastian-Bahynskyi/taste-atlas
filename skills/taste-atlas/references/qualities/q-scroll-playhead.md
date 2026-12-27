@@ -97,7 +97,7 @@ Also: [Type set like an object](q-type-object.md), [Art direction carries the pa
 
 Also: [One signature move, everything else quiet](q-one-signature.md), [Art direction carries the page](q-art-direction.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** One green ribbon, as wide as a road, draws itself with the scroll and carries four stops with cards and drawn people. It crosses itself once, and the only gradient on a flat page is the shadow at that crossing. We counted 1.4 MB for the whole page: award level with no video and no 3D. Awwwards Site of the Month, Dec 2025.
 - **Contexts:** service with nothing to photograph; how it works in four steps; explainers and onboarding
 - **Not for:** Dense catalogues; brands that cannot commission or draw a consistent illustration set.

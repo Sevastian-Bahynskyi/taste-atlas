@@ -2,14 +2,14 @@
 
 # Library index
 
-370 entries: 129 runnable demos, 74 loved, 180 good, 1 to ask again, 55 not judged (or judged unseen), 60 rejected. How it works: [README.md](README.md).
+370 entries: 129 runnable demos, 74 loved, 180 good, 1 with mixed opinions, 55 not judged (or judged unseen), 60 rejected. How it works: [README.md](README.md).
 
 **Find:** `grep -i "<name>" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.
 **See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).
 **Line:** mark id · name · aka other names · verdicts, newest first (verdict date seen-as) · demo or code path · ref (reference ids) · live (where to see the original).
-**Marks:** ★ loved · ✓ good · ⚠ conflicting verdicts, ask the owner again · · not judged · ? judged only without seeing it (not a ban) · ✗ rejected after seeing it (no code kept).
+**Marks:** ★ loved · ✓ good · ⚠ opinions differ, look before you use it · · not judged · ? judged only without seeing it (not a ban) · ✗ rejected after seeing it (no code kept).
 
-## Ask the owner again
+## Opinions differ
 
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
@@ -236,7 +236,7 @@
 - ✓ craft · Craft · open a page from inside its parent · good 2026-12-16 preview · live apps.apple.com/us/app/craft-notes-docs-tasks/id1487937127
 - ✓ reel-fx-image-mask-reveal · Image mask reveal (Dzianis) · aka mask reveal, northwall (getlayers) · good 2026-12-10 preview · live instagram.com/reel/DguzRP6OJqi/ at 21s
 
-**Ask again**
+**Opinions differ**
 - ⚠ r4-accordion-gallery · Accordion gallery with an upright label · aka image accordion, accordion, accordion gallery, expanding strips, Summits accordion · loved 2026-12-11 preview "i want them as well; the 9 Dec demo of the same pattern w…"; loved 2026-12-11 live "resolves the 9 Dec bad: loved our demo live and the Summi…"; bad 2026-12-09 live · demo demos/micro-interactions/r4-accordion-gallery.js
 
 **Not judged yet**

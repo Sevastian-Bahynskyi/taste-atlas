@@ -50,4 +50,4 @@ A flow is `flows/f-<name>.tsx` with `meta = { id, name, job, feel, when, deps, s
 
 ## Verdicts
 
-Same rules as the [web library](../library/README.md#verdict-rules): add `{ target, v, date, seen, where, note }` to `verdicts.json`, never delete one, and a "no" given unseen is not a ban. New demos start unjudged (·).
+Same rules as the web library: add `{ target, v, date, seen, where, note }` to `verdicts.json`, never delete one, and a "no" given unseen is not a ban. New demos start unjudged (·).

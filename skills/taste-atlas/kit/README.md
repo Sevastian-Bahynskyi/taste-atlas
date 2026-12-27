@@ -2,7 +2,7 @@
 
 The floor under every site: reset, tokens, grid, type, components with all their states, and small behaviours. Plain CSS and ES modules, no build, no dependencies (Lenis is optional). It has no look of its own. **See it:** serve this folder over HTTP and open `index.html`: one fictional ferry line, one HTML file, four skins (`?skin=signal`, `regatta`, `nocturne`, or none). Keys 1 to 4 switch, More → Tune edits the tokens live and copies the CSS.
 
-**When not to use it.** The project already has tokens, components or a UI library: its own system wins, always. Then read a file here for a mechanism (`split.js`, `form.js`, `pin.js`) and write it in the project's way. Not for React Native. Not a design: a site that only fills in the kit looks like nobody made it. Decide the idea, the type and one signature first ([page types](../sites/page-types.md), [choosing a direction](../design.md)).
+**When not to use it.** The project already has tokens, components or a UI library: its own system wins, always. Then read a file here for a mechanism (`split.js`, `form.js`, `pin.js`) and write it in the project's way. Not for React Native. Not a design: a site that only fills in the kit looks like nobody made it. Decide the idea, the type and one signature first ([page types](../sites/page-types.md), [choosing a direction](../change.md)).
 
 ## Start
 
@@ -10,7 +10,7 @@ The floor under every site: reset, tokens, grid, type, components with all their
 node "<skill>/scripts/start.mjs" ./site --type saas|portfolio|shop|editorial|event|docs [--vite] [--all]
 ```
 
-Copies `starter/` with a skeleton for that type and only the parts it uses (never overwrites). Then: twelve tokens in `site.css`, compose the first screen, fill the TODOs, [finish list](../sites/finish.md). Skeletons are the jobs of a page in order, not a layout to keep.
+Copies `starter/` with a skeleton for that type and only the parts it uses (never overwrites). Then: twelve tokens in `site.css`, compose the first screen, fill the TODOs, [finish list](../make.md#8-make-sure-it-works). Skeletons are the jobs of a page in order, not a layout to keep.
 
 ## Re-skin: twelve tokens
 

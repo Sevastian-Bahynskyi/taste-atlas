@@ -1,8 +1,14 @@
 #!/usr/bin/env node
 // Captures for web work: screenshots at phone and desktop, idle and main-thread cost, frame strips, live reference captures.
-// Needs Playwright from your own project (this repo has no dependencies): run it from a folder whose node_modules has
-// `playwright`, or set PLAYWRIGHT_FROM=/path/to/a/package.json. CHROMIUM=/path/to/chrome overrides the browser binary.
+// Needs Playwright (this repo has no dependencies). It looks in your project, then in the global packages; if there is none it
+// prints the two commands that fetch one. PLAYWRIGHT_FROM=/path/to/a/package.json and CHROMIUM=/path/to/chrome override.
 //
+//   node verify.mjs map <page>
+//       Start here on a page that exists: its bands in order (heading, words, layout, share of pictures, padding, cards),
+//       the spacing, type, corners and colours really used, and a picture of each band at 1440 (band-NN.png) and 390.
+//   node verify.mjs beside <page> --with <url or image, comma separated>
+//       Your page and other sites on one sheet, at the same size, four places down each. The question it answers: which one
+//       would a stranger pick, and why?
 //   node verify.mjs shoot <page> [--out dir]
 //       390×844 (DPR 2, touch) and 1440×900: first screen + full page; dark, reduced motion, 200 % text and 320 px
 //       variants; reports console errors and horizontal overflow. --steps 6 also saves the first screen at 6 scroll
@@ -29,28 +35,56 @@
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
 import { inspectMarkers } from "./markers.mjs";
 import { inspectLook } from "./look.mjs";
+import { mapPage } from "./map.mjs";
 import { createRequire } from "node:module";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
 const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // healthy numbers
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
-if (!cmd || !target) { console.error("usage: verify.mjs shoot|audit|story|ref|perf|strip <page> [options]  (see the header)"); process.exit(2); }
+if (!cmd || !target) { console.error("usage: verify.mjs map|story|beside|audit|shoot|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
 
-const from = process.env.PLAYWRIGHT_FROM || join(process.cwd(), "package.json");
-let chromium;
-try { ({ chromium } = createRequire(from)("playwright")); }
-catch { console.error(`playwright not found from ${from}. Install it in your project or set PLAYWRIGHT_FROM.`); process.exit(2); }
-const url = /^https?:/.test(target) ? target : pathToFileURL(resolve(target)).href;
+const chromium = findPlaywright();
+function findPlaywright() {
+  const places = [process.env.PLAYWRIGHT_FROM, join(process.cwd(), "x.js"), resolve(process.execPath, "../../lib/node_modules/x.js"), join(tmpdir(), "taste-atlas-eyes/x.js")];
+  try { places.push(join(execFileSync("npm", ["root", "-g"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(), "x.js")); } catch {}
+  for (const from of places.filter(Boolean)) for (const name of ["playwright", "@playwright/test", "playwright-core"]) {
+    try { const found = createRequire(from)(name).chromium; if (found) return found; } catch {}
+  }
+  const dir = join(tmpdir(), "taste-atlas-eyes");
+  console.error(`No Playwright found, so nobody can look at the page. Fetch it once, outside your project, then run this again:\n  npm install --prefix ${dir} playwright\n  npx --prefix ${dir} playwright install chromium`);
+  process.exit(2);
+}
+const served = []; // small local servers: modules, fonts and fetch() don't work from file://
+const addressOf = async (place) => /^https?:/.test(place) ? place : await serve(resolve(place));
+const url = await addressOf(target);
+async function serve(file) {
+  if (!existsSync(file)) { console.error(`no such page: ${file}`); process.exit(2); }
+  if (statSync(file).isDirectory()) file = join(file, "index.html");
+  const root = file.startsWith(process.cwd() + sep) ? process.cwd() : dirname(file);
+  const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", avif: "image/avif", gif: "image/gif", woff2: "font/woff2", woff: "font/woff", mp4: "video/mp4", webm: "video/webm", glb: "model/gltf-binary", wasm: "application/wasm" };
+  const server = createServer((req, res) => {
+    let path = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)); // join() resolves "..": nothing outside root
+    if (existsSync(path) && statSync(path).isDirectory()) path = join(path, "index.html");
+    if (!path.startsWith(root) || !existsSync(path)) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-type": TYPES[path.split(".").pop().toLowerCase()] || "application/octet-stream" }).end(readFileSync(path));
+  });
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  served.push(server);
+  return `http://127.0.0.1:${server.address().port}/${relative(root, file).split(sep).map(encodeURIComponent).join("/")}`;
+}
 const OUT = resolve(opt("out", "verify")); mkdirSync(OUT, { recursive: true });
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
   userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1" };
 const DESK = { viewport: { width: 1440, height: 900 } };
-const browser = await chromium.launch({ ...(process.env.CHROMIUM && { executablePath: process.env.CHROMIUM }),
-  args: ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
+const launch = (more) => chromium.launch({ args: ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"], ...more });
+const browser = await launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
+  .catch((e) => launch({ channel: "chrome" }).catch(() => { throw e; })); // no bundled browser: use the installed Chrome
 
 // counts rAF callbacks, long tasks and WebGL contexts from the first script on
 const PROBE = () => {
@@ -248,6 +282,11 @@ async function audit() {
     for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 60 * h; y += h * 0.7) await wheelTo(page, y);
     await page.waitForTimeout(1200);
     const { broken, generic, facts } = await page.evaluate(inspectLook, name === "390");
+    const marks = await page.evaluate(inspectMarkers);
+    for (const what of ["side stripe", "status dot"]) {
+      const at = marks.filter((m) => m.startsWith(what)).map((m) => m.slice(what.length + 1));
+      if (at.length) generic.unshift(`${at.length} × ${what}: ${at.slice(0, 3).join("; ")}`);
+    }
     if (errors.length) broken.unshift(`${errors.length} browser errors`);
     if (broken.length) failed = true;
     console.log(`${name}: ${facts.screens} screens · ${facts.fonts.join(" + ")} · ${facts.sizes} sizes, body ${facts.bodyPx}, largest ${facts.largestHeadingPx} (${facts.ratio}×)`);
@@ -284,8 +323,57 @@ async function story() {
   return 0;
 }
 
-const run = { shoot, audit, story, perf, strip, ref: async () => (await ref(), 0) };
+async function map() {
+  for (const [name, base] of [["1440", DESK], ["390", PHONE]]) {
+    const { ctx, page } = await open({ ...base, isMobile: false, deviceScaleFactor: 1 });
+    await page.waitForTimeout(2500);
+    for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 40 * base.viewport.height; y += base.viewport.height * 0.8) await wheelTo(page, y);
+    const { rows, notes, facts } = await page.evaluate(mapPage);
+    if (name === "1440") {
+      for (const r of rows) console.log(`${String(r.n).padStart(2)}  ${r.tag}  ${r.screens} screens  "${r.head}"\n    ${r.layout} · ${r.words} words · ${r.pictures} % picture · ground ${r.ground} · padding ${r.pad}${r.cards ? " · " + r.cards : ""}${r.action.length ? " · presses: " + r.action.join(" | ") : ""}`);
+      console.log(`\nspacing  ${facts.space}\ntype     ${facts.type}  (px/weight)\ncorners  ${facts.corners || "square"}\ntext     ${facts.text}\nedges    ${facts.edges}  (left edges of text)`);
+    }
+    if (notes.length) console.log(`\n${name}: ` + notes.join("\n      "));
+    for (const r of rows) { await wheelTo(page, r.box.y); await page.waitForTimeout(500); await page.screenshot({ path: join(OUT, `band-${name}-${String(r.n).padStart(2, "0")}.png`) }); }
+    await ctx.close();
+  }
+  console.log(`\npictures of every band: ${OUT}`);
+  return 0;
+}
+
+async function beside() {
+  const others = (opt("with", "") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!others.length) { console.error("beside needs --with <url or image>[,<url or image>]"); return 2; }
+  const strips = [];
+  for (const place of [url, ...others]) {
+    if (existsSync(place) && /\.(png|jpe?g|webp)$/i.test(place)) { strips.push({ place, shots: [{ type: place.split(".").pop().replace("jpg", "jpeg"), b: readFileSync(place, "base64") }] }); continue; }
+    const ctx = await browser.newContext(DESK), page = await ctx.newPage();
+    try {
+      await page.goto(place === url ? url : await addressOf(place), { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.waitForTimeout(place === url ? 3500 : 7000); // other sites have loaders
+      await page.mouse.move(720, 450);
+      const shots = [];
+      for (const f of [0, 0.25, 0.5, 0.8]) {
+        await wheelTo(page, Math.round(f * await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)));
+        await page.waitForTimeout(900);
+        shots.push({ type: "jpeg", b: (await page.screenshot({ type: "jpeg", quality: 75 })).toString("base64") });
+      }
+      strips.push({ place, shots });
+    } catch (e) { console.log(`could not open ${place}: ${e.message.split("\n")[0]}`); }
+    await ctx.close();
+  }
+  if (strips.length < 2) { console.log("Nothing to compare with. Give a picture you saved, or judge with bar.md alone."); return 1; }
+  const ctx = await browser.newContext({ viewport: { width: 2000, height: 400 } }), page = await ctx.newPage();
+  await page.setContent(`<body style="margin:0;background:#777;font:14px system-ui;color:#fff">${strips.map((s, i) => `<div style="padding:8px 8px 0">${i ? s.place : "this page"}</div><div style="display:flex;gap:6px;padding:4px 8px">${s.shots.map((x) => `<img style="width:24.6%;object-fit:contain;object-position:top" src="data:image/${x.type};base64,${x.b}">`).join("")}</div>`).join("")}</body>`);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: join(OUT, "beside.png"), fullPage: true });
+  await ctx.close();
+  console.log(`${join(OUT, "beside.png")}: this page over ${strips.length - 1} other(s)`);
+  return 0;
+}
+
+const run = { shoot, audit, story, perf, strip, map, beside, ref: async () => (await ref(), 0) };
 let code = 2;
 try { if (Object.hasOwn(run, cmd)) code = await run[cmd](); else console.error(`unknown command ${cmd}`); }
-finally { await browser.close(); }
+finally { await browser.close(); served.forEach((s) => s.close()); }
 process.exit(code);

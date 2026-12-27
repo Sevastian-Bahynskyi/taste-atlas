@@ -21,7 +21,7 @@ Pick a reference by context below, then read its technique and build path. Back 
 
 Also: [A real object or scene you can visit](q-real-scene.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The developer calls it the first fully 3D camera interface, with dynamic lighting, sounds and custom haptics that evoke holding a real camera; film looks come from professional 3D LUTs. Every control has weight. Apple Design Award 2026 finalist, Visuals and Graphics.
 - **Contexts:** camera and creative tools; a signature control in a utility app; apps where the tactile feel is the brand
 - **Not for:** Everyday productivity: weighty controls slow frequent tasks.

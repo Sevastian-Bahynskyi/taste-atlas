@@ -108,4 +108,4 @@ h.seek(0.4); h.frame(0.4, 2.5); h.destroy();              // ease there · draw 
 | [herbarium](recipes/svg/herbarium.js) · [engraving](recipes/svg/engraving.js) | gardens, food, books | grows · relit line by line |
 | [sealed-letter](recipes/svg/sealed-letter.js) · [mark-assembly](recipes/svg/mark-assembly.js) · [icon-morph](recipes/svg/icon-morph.js) | invitations · brand openings · toggles | filters · construction · matched strokes |
 
-None is judged by the owner yet. Recolour and reshape through the options at the top of each file. Change the subject by replacing the data, not by restyling: a second site with the same heron is a template.
+Recolour and reshape through the options at the top of each file. Change the subject by replacing the data, not by restyling: a second site with the same heron is a template.

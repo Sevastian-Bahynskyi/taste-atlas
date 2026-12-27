@@ -266,18 +266,18 @@ export function libraryFiles() {
   const sorted = [...entries].sort((a, b) => RANK[a.status] - RANK[b.status] || KIND_RANK[a.kind] - KIND_RANK[b.kind] || a.id.localeCompare(b.id));
   const count = (s) => entries.filter((e) => e.status === s).length;
   const out = [GEN_MD, "# Library index", "",
-    `${entries.length} entries: ${entries.filter((e) => e.demo).length} runnable demos, ${count("loved")} loved, ${count("good")} good, ${count("ask")} to ask again, ${count("open") + count("unseen")} not judged (or judged unseen), ${count("rejected")} rejected. How it works: [README.md](README.md).`, "",
+    `${entries.length} entries: ${entries.filter((e) => e.demo).length} runnable demos, ${count("loved")} loved, ${count("good")} good, ${count("ask")} with mixed opinions, ${count("open") + count("unseen")} not judged (or judged unseen), ${count("rejected")} rejected. How it works: [README.md](README.md).`, "",
     "**Find:** `grep -i \"<name>\" INDEX.md` (aliases are on the lines), or read only your element's block: `sed -n '/^## cards-galleries/,/^## /p' INDEX.md`. Never read the demos to browse; open one file when you build that thing.",
     "**See it live:** serve `skills/taste-atlas/` over HTTP and open `library/view.html?id=<id>` (or `?element=<element>`).",
     "**Line:** mark id · name · aka other names · verdicts, newest first (verdict date seen-as) · demo or code path · ref (reference ids) · live (where to see the original).",
-    "**Marks:** ★ loved · ✓ good · ⚠ conflicting verdicts, ask the owner again · · not judged · ? judged only without seeing it (not a ban) · ✗ rejected after seeing it (no code kept).", ""];
+    "**Marks:** ★ loved · ✓ good · ⚠ opinions differ, look before you use it · · not judged · ? judged only without seeing it (not a ban) · ✗ rejected after seeing it (no code kept).", ""];
   const ask = sorted.filter((e) => e.status === "ask");
-  if (ask.length) out.push("## Ask the owner again", "", ...ask.map(line), "");
+  if (ask.length) out.push("## Opinions differ", "", ...ask.map(line), "");
   for (const el of ELEMENT_ORDER) {
     const es = sorted.filter((e) => e.element === el);
     out.push(`## ${el}`, `[Element page](../elements/${el}.md)`);
-    if (!es.length) out.push("Nothing judged here yet: start from the element page.", "");
-    const groups = [["Already liked", ["loved", "good"]], ["Ask again", ["ask"]], ["Not judged yet", ["open", "unseen"]], ["Rejected", ["rejected"]]];
+    if (!es.length) out.push("Nothing here yet: start from the element page.", "");
+    const groups = [["Already liked", ["loved", "good"]], ["Opinions differ", ["ask"]], ["Not judged yet", ["open", "unseen"]], ["Rejected", ["rejected"]]];
     for (const [title, st] of groups) {
       const g = es.filter((e) => st.includes(e.status));
       if (g.length) out.push(`**${title}**`, ...g.map(line), "");

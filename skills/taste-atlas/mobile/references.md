@@ -36,7 +36,7 @@ curl 'https://itunes.apple.com/lookup?id=1358823008&country=us'
 
 Read `screenshotUrls` (iPhone) and `ipadScreenshotUrls`. URLs end in `/320x480bb.jpg`; change that to `/1290x2796bb.jpg` for the largest size uploaded. These are **marketing shots** (device frames, headlines, promos), good for an app's visual language and hero screens, useless for real states and flows. The `description` and `releaseNotes` fields are the developer's own account of features: the cheapest way to confirm a mechanic before you cite it ([apps.md](apps.md) was checked this way).
 
-## 3. Paid options (ask the owner first)
+## 3. Paid options (ask the user first)
 | Source | What you get | Cost | Connect |
 |---|---|---|---|
 | Mobbin MCP (https://mobbin.com/mcp) | Screens, flows and sections from a large library of shipped apps; collections | Pro, Team or Enterprise ($10 a month billed yearly for Pro, https://mobbin.com/pricing); the free plan has no MCP | `https://api.mobbin.com/mcp`, OAuth; their docs recommend the plugin: `claude plugin marketplace add mobbin/skills` then `claude plugin install mobbin@mobbin` (https://docs.mobbin.com/mcp/clients/claude-code-cli) |

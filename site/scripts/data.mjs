@@ -24,7 +24,6 @@ const elements = files.filter(f => !mobilePages.has(f.slice(0, -3))).map((f) => 
   const lines = src.split(/^## Native$|^- \*\*App specifics/m)[0].split("\n");
   const title = lines[0].replace(/^#\s*/, "").replace(/\s*\((web|mobile)\)/, "").trim();
   const job = strip((src.match(/\*\*Job:\*\*\s*(.+)/) ?? [, ""])[1]);
-  const twoPlusOne = plain((src.match(/\*\*2 \+ 1 here:\*\*\s*(.+)/) ?? [, ""])[1]);
   const reels = [...src.matchAll(/https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/?/g)].map((m) => m[0]);
   const ways = [];
   let says = false; // does the second column of this table tell what you see?
@@ -43,7 +42,7 @@ const elements = files.filter(f => !mobilePages.has(f.slice(0, -3))).map((f) => 
       ways.push({ name: name.replace(/\s*★/, "").replace(/\s*\([^)]*\)\.?\s*$/, "").replace(/\.$/, ""), desc: "", star: l.includes("★"), seen: "" });
     }
   }
-  return { id: f.replace(".md", ""), title, job, twoPlusOne, reels, ways };
+  return { id: f.replace(".md", ""), title, job, reels, ways };
 });
 
 // Styles.
@@ -87,7 +86,7 @@ const list = (dir, re) => (existsSync(join(skill, dir)) ? readdirSync(join(skill
 const rows = (page, re) => (existsSync(join(skill, page)) ? [...read(page).matchAll(re)].length : 0);
 const native = JSON.parse(read("native/index.json")).entries;
 const parts = {
-  steps: rows("sites.md", /^\| \d+ \|/gm),                         // brief to finished page
+  steps: rows("make.md", /^## \d+\./gm),                              // brief to finished page
   studied: rows("sites/teardowns/README.md", /^\| \[/gm),          // sites taken apart
   starters: list("kit/starter/types", /\.html$/).length,            // page types to start from
   appParts: list("native/kit", /\.tsx$/).length,                    // React Native kit components

@@ -22,9 +22,9 @@ function find(...args) {
 test("lookup works outside the repo, gives short results and honours verdicts", () => {
   const gallery = find("cards-galleries");
   const lines = gallery.split("\n");
-  assert.equal(lines.filter(l => !/React Native demos? for/.test(l)).length, 3);
+  assert.equal(lines.filter(l => l.includes(" · ")).length, 6);
   assert.match(lines.at(-1), /find\.mjs --app cards-galleries/); // points to the app demos when there are some
-  assert.ok(gallery.length < 1200);
+  assert.ok(gallery.length < 2400);
   assert.match(find("CYLINDER"), /view.html\?id=r4-tilted-drum/);
   assert.match(find("buttons-controls", "copied"), /r4-btn-copied/);
   assert.match(find("forms-inputs"), /elements\/forms-inputs.md/);
@@ -167,18 +167,23 @@ test("the look audit separates broken pages from generic ones and passes a sound
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr">${card.repeat(3)}</div>`);
   assert.match(names(generic.generic), /gradient text/);
   assert.match(names(generic.generic), /purple gradient/);
-  assert.match(names(generic.generic), /row of equal icon cards/);
+  assert.match(names(generic.generic), /row of equal cards/);
 });
 
-test("directions prints three different starting points and its data is sound", () => {
-  assert.equal(run("directions", "--check").status, 0);
-  const out = run("directions", "rope maker shop", "--seed", "4").stdout;
-  for (const axis of ["Structure", "Opening", "Signature", "Style", "Type", "Colour"]) {
-    const lines = out.split("\n").filter(l => l.trim().startsWith(axis + " "));
-    assert.equal(lines.length, 3, axis);
-    assert.equal(new Set(lines).size, 3, axis + " repeats");
-  }
-  assert.equal(run("directions", "rope maker shop", "--seed", "4").stdout, out); // same seed, same answer
+test("ordinary words find something to show", () => {
+  for (const words of ["show five products", "hot sauce shop", "3d product", "collection", "bottle", "how it is made", "portfolio", "a map of the route"])
+    assert.ok(find(...words.split(" ")).split("\n").filter(l => l.includes(" · ")).length >= 2, words);
+  assert.match(find("lake"), /day-lake/); // drawings too
+});
+
+test("every piece on the menu can be taken, with all its files", t => {
+  const menu = readFileSync(new URL("../skills/taste-atlas/special.md", import.meta.url), "utf8");
+  for (const [, id] of menu.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+)`/g)) assert.equal(run("take", id).status, 0, id);
+  const dir = mkdtempSync(join(tmpdir(), "taste-take-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  assert.match(run("take", "r4-cover-flow", dir).stdout, /track: section/);
+  assert.ok(existsSync(join(dir, "r4-cover-flow/runtime.js")));
+  assert.equal(run("take", "r4-cover-flow", dir).status, 1); // never over your changes
 });
 
 test("drawn recipes can be found and their files exist", () => {

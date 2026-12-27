@@ -132,9 +132,9 @@ async function mountAlign(host, api, P) {
   // ---- pictures: one texture per picture kind, painted at the card shape ----
   const asp = P.aspect || 0.8, TW = asp >= 1 ? 768 : Math.round(640 * asp), TH = asp >= 1 ? Math.round(768 / asp) : 640;
   const texs = new Map();
-  const tex = (k) => { if (!texs.has(k)) { const t = new THREE.CanvasTexture(picture(k, TW, TH)); t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; texs.set(k, t); } return texs.get(k); };
+  const tex = (k) => { if (!texs.has(k)) { const t = new THREE.CanvasTexture(api.pictures ? api.picture(k, TW, TH) : picture(k, TW, TH)); t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; texs.set(k, t); } return texs.get(k); };
   api.onDispose(() => texs.forEach((t) => t.dispose()));
-  const picOrder = P.pics || [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const picOrder = api.pictures?.map((_, i) => i) || P.pics || [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   // ---- the card pool ----
   const geo = new THREE.PlaneGeometry(1, 1, P.segs || 40, 1);

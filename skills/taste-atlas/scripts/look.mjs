@@ -68,9 +68,9 @@ export function inspectLook(phone = false) {
   const eyebrows = h2s.filter((h) => {
     const p = h.previousElementSibling; if (!p || !shown(p)) return false;
     const s = getComputedStyle(p), px = parseFloat(s.fontSize);
-    return p.innerText.trim().length < 40 && px <= 15 && (s.textTransform === "uppercase" || parseFloat(s.letterSpacing) > 0.4 || /mono/i.test(s.fontFamily));
+    return (p.innerText ?? "").trim().length < 40 && px <= 15 && (s.textTransform === "uppercase" || parseFloat(s.letterSpacing) > 0.4 || /mono/i.test(s.fontFamily));
   });
-  if (eyebrows.length > 2) list(generic, "small label above a heading", eyebrows);
+  if (eyebrows.length > 1) list(generic, "small label above a heading", eyebrows);
   list(generic, "gradient text", texts.filter((el) => { const s = getComputedStyle(el); return s.backgroundClip === "text" && s.backgroundImage.includes("gradient"); }));
   list(generic, "purple gradient", [...document.body.querySelectorAll("*")].filter((el) => {
     const img = getComputedStyle(el).backgroundImage; if (!img.includes("gradient") || !shown(el)) return false;
@@ -84,11 +84,23 @@ export function inspectLook(phone = false) {
     const kids = [...el.children].filter(shown); if (kids.length < 3 || kids.length > 6) return false;
     const w = kids.map((k) => Math.round(k.getBoundingClientRect().width));
     return Math.max(...w) - Math.min(...w) < 3 && kids.every((k) => {
-      const icon = k.querySelector("svg, img"), r = icon?.getBoundingClientRect();
-      return icon && r.width <= 64 && k.querySelector("h3, h4") && k.querySelector("p") && k.innerText.length < 260;
+      const pic = [...k.querySelectorAll("img, video, canvas, svg")].some((m) => m.getBoundingClientRect().width > 64);
+      return !pic && k.querySelector("h3, h4, strong") && k.innerText.length > 12 && k.innerText.length < 260;
     });
   });
-  list(generic, "row of equal icon cards", trios);
+  list(generic, "row of equal cards with no picture", trios);
+  const emoji = texts.filter((el) => /^\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*$/u.test(ownText(el)) || (el.matches("a, button, h1, h2, h3, h4, li, [class*=logo i], [class*=brand i]") && /^\p{Extended_Pictographic}/u.test(ownText(el)) && !/^[©®™]/.test(ownText(el))));
+  list(generic, "emoji as an icon", emoji);
+  // a headline, a sentence and two buttons, all in the middle
+  const h1 = headings.find((h) => h.localName === "h1");
+  if (h1 && getComputedStyle(h1).textAlign === "center") {
+    const near = [...h1.closest("section, header, main, div").querySelectorAll("a, button")].filter((b) => shown(b) && b.getBoundingClientRect().height > 30);
+    if (near.length === 2) generic.push("centred headline over two buttons: the default first screen");
+  }
+  const stats = [...document.body.querySelectorAll("*")].filter((el) => { const k = [...el.children].filter(shown); return k.length >= 3 && k.length <= 5 && k.every((c) => /^[<>~$€£]?\d[\d.,]*\s?[%kKmMxX+]*\+?\s/.test((c.innerText ?? "").trim() + " ") && (c.innerText ?? "").length < 48); });
+  list(generic, "row of big numbers (keep only if each is true and checkable)", stats);
+  const said = (document.body.innerText.match(/\b(elevate|seamless(?:ly)?|unlock|unleash|supercharge|empower|effortless(?:ly)?|curated|crafted with|cutting.edge|next.level|game.chang\w+|revolutioni[sz]\w+|transform your|reimagin\w+|where \w+ meets|everything you(?:r \w+)? needs?|trusted by|ready to (?:get|go|start)\w*|get started today)\b/gi) || []).map((w) => w.toLowerCase());
+  if (said.length) generic.push(`stock phrases: ${[...new Set(said)].slice(0, 6).join(", ")}`);
   const sizes = new Map(), families = new Map();
   for (const el of texts) {
     const s = getComputedStyle(el), n = ownText(el).length, f = s.fontFamily.split(",")[0].replace(/["']/g, "");

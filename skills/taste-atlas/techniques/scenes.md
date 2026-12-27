@@ -2,7 +2,7 @@
 
 Six composed scenes are in [`recipes/scenes/`](recipes/scenes/_stage.js); see them in [`recipes/gallery.html`](recipes/gallery.html). This page is how to direct a new one. Drawings are in [SVG](svg.md), timing in [choreography](choreography.md), single effects in [the catalog](catalog.md), models and photos in [assets](assets.md).
 
-**Use 3D when** the reader gains from going round, into or through something. Otherwise a drawing or a photo is cheaper and often better. One scene a site. A real product needs its real model; code-built objects are for concepts, simple hardware, places and materials.
+**Use 3D whenever** going round, into or through something makes people want it, understand it or remember it. It can be one object that comes back in every section, several scenes, or a whole world. For a hero object, modelling by script in Blender with baked light ([assets](assets.md#a-model-of-your-own)) gets further than shapes put together in three.js; both beat a blob.
 
 ## Why model-made 3D looks cheap, and the fix
 
@@ -98,7 +98,7 @@ s.seek(0.33); s.frame(0.66, 0); s.destroy();
 To start your own: `createStage(el, opts, ({ scene, camera, film, renderer }) => ({ render(p, t) {…}, resize?, dispose? }))`. Full-screen shader scenes use [`_shader.js`](recipes/scenes/_shader.js) instead and need no three.js (12 to 17 KB): [lido](recipes/scenes/lido.js), [plaster-relief](recipes/scenes/plaster-relief.js).
 
 - **Poster first.** Paint the still, mount after first paint and only within one screen of the viewport. If WebGL is missing or the context is lost, the poster is simply still there.
-- **One WebGL context a page.** Destroy the last scene before mounting the next.
+- **Keep few WebGL contexts alive.** Browsers drop the oldest and phones run out of memory: share one canvas, or destroy a scene that has left before mounting the next.
 - Real words stay in the DOM: a canvas headline needs the same `<h1>` for readers and search.
 - Reduced motion: one designed frame, no scroll link. Touch: never trap the page's scroll; `touch-action: pan-y`.
 - Bundlers: change the import line in `_stage.js` to `three` (0.170.0).
@@ -117,7 +117,7 @@ To start your own: `createStage(el, opts, ({ scene, camera, film, renderer }) =>
 3. Histogram: a clear peak of light and one of dark. All in the middle means flat.
 4. Hold it beside a photograph of the same thing. List three differences and fix the first.
 5. Look at the worst moments: between chapters, at the edges, at the back, at 1 × zoom on noise and stair-steps.
-6. Would a still do? If the page loses nothing, ship the still.
+6. Would you buy it, eat it, go there? If not, the model or its light needs another round, not an effect on top.
 
 | Scene | Fits |
 |---|---|
@@ -128,4 +128,3 @@ To start your own: `createStage(el, opts, ({ scene, camera, film, renderer }) =>
 | [acorn-to-chair](recipes/scenes/acorn-to-chair.js) | from material to product |
 | [plaster-relief](recipes/scenes/plaster-relief.js) | a calm opening made of your own words |
 
-None is judged by the owner yet.

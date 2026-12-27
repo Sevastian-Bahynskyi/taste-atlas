@@ -1,6 +1,6 @@
 # Page types
 
-What each kind of page has to do, in what order, with what proof. Use it after you know the idea and before you design: it settles the skeleton, not the look. Find your type, answer the one question, pick a version, then build it with the [kit](../kit/README.md) and finish it with the [finish list](finish.md).
+What each kind of page has to do, in what order, with what proof. Use it after you know the idea and before you design: it settles the skeleton, not the look. Find your type, answer the one question, pick a version, then build it with the [kit](../kit/README.md) and finish it with the [last checks](../make.md#8-make-sure-it-works).
 
 | Page | The visitor's one question | Blueprint | Starter |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Each type lists two or three versions that differ in **structure**: what carries
 | many good things of equal weight | an index: a list that is the navigation |
 | very little yet | one screen: a sentence, a date, one field |
 
-When the brief is open, offer two versions from different rows, not two looks of one ([choosing a direction](../design.md)).
+When the brief is open, offer two versions from different rows, not two looks of one ([make a page](../make.md#2-find-the-picture-that-makes-people-want-it)).
 
 ## How the examples were checked
 

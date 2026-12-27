@@ -2,12 +2,12 @@
 
 Your agent ships the average: the same centred headline, three cards and a purple gradient for every brief. Taste Atlas is a free folder of design knowledge that **Claude Code**, **Codex**, **Cursor** and other AI coding tools read before they build. With it you get:
 
-- **Whole websites** with one idea that belongs to the client, from a quiet product page to a showpiece, and a method for finding that idea.
+- **Whole websites** that make people want the thing, with real pictures and moments worth sending to a friend, built and compared with the best until they hold up.
 - **App screens and flows** in React Native, start to finish, with the states where things go wrong.
 - **Parts and styles**: the elements of a page with many ways to build each one, named styles, and shaders to start from.
-- **A second look** at what you already have: it says what reads as generic and fixes it without touching your brand.
+- **A better version of the site you have:** it looks at every part, decides what to keep, restyle, rebuild or add, removes the AI look and puts something of its own there.
 
-Ask for “three gallery ideas for a ceramicist, on a phone” or “why does this form look like a template? Don't change anything yet.” It shows you options and lets you pick before it changes direction. Any language works.
+Say “make me a site for my ceramics studio”, “redesign this page, it looks like AI” or “three gallery ideas for a ceramicist, on a phone”. It does the whole job and shows you the result; ask for options or an opinion and it changes nothing. Any language works.
 
 **See it:** [sevastian-bahynskyi.github.io/taste-atlas](https://sevastian-bahynskyi.github.io/taste-atlas/), with finished sites to walk into. The [Mobile tab](https://sevastian-bahynskyi.github.io/taste-atlas/mobile/) has app flows you can play in the browser. The source is in [`site/`](site/).
 
@@ -16,47 +16,50 @@ Ask for “three gallery ideas for a ceramicist, on a phone” or “why does th
 | Job | Go to |
 |---|---|
 | The entry point the agent reads first | [`skills/taste-atlas/SKILL.md`](skills/taste-atlas/SKILL.md) |
-| A whole site: idea, storyboard, signature, polish | [`sites.md`](skills/taste-atlas/sites.md) and [`sites/`](skills/taste-atlas/sites/) |
-| What award winners really do, measured on 25 sites | [`sites/awards.md`](skills/taste-atlas/sites/awards.md), [teardowns](skills/taste-atlas/sites/teardowns/README.md) |
+| Making a page, from request to finished | [`make.md`](skills/taste-atlas/make.md) |
+| Changing a page that exists: improve, redesign, remove the AI look | [`change.md`](skills/taste-atlas/change.md) |
+| 80 running pieces by what you have to show | [`special.md`](skills/taste-atlas/special.md) |
+| Comparing with the best and fixing the gap | [`bar.md`](skills/taste-atlas/bar.md), [25 sites taken apart](skills/taste-atlas/sites/teardowns/README.md) |
+| Signs that nobody decided | [`slop.md`](skills/taste-atlas/slop.md) |
 | A base to start from | [web kit](skills/taste-atlas/kit/README.md), [React Native kit](skills/taste-atlas/native/kit/README.md) |
-| Drawing and motion in code | [SVG](skills/taste-atlas/techniques/svg.md), [3D scenes](skills/taste-atlas/techniques/scenes.md), [choreography](skills/taste-atlas/techniques/choreography.md) |
+| Drawing, 3D and motion in code | [a Blender studio](skills/taste-atlas/techniques/assets.md#a-model-of-your-own), [SVG](skills/taste-atlas/techniques/svg.md), [3D scenes](skills/taste-atlas/techniques/scenes.md), [choreography](skills/taste-atlas/techniques/choreography.md) |
 | Finished examples, brief to page | [`builds/`](skills/taste-atlas/builds/README.md) |
 | Ways to build an element | [`elements/`](skills/taste-atlas/elements/README.md) |
-| A problem and the moves that solve it | [`problems.md`](skills/taste-atlas/problems.md) |
 | Named styles | [`styles.md`](skills/taste-atlas/styles.md) |
 | Where to look, and look-then-rebuild | [`sources.md`](skills/taste-atlas/sources.md) |
 | Live references | [`references/`](skills/taste-atlas/references/index.md) |
 | App work: native first, motion, real apps, libraries, slop | [`mobile.md`](skills/taste-atlas/mobile.md) and [`mobile/`](skills/taste-atlas/mobile/) |
 | React Native flows and demos you can run in the lab app (`native-lab/`) | [`native/`](skills/taste-atlas/native/README.md) |
-| What the owner already liked or rejected, with running demos | [`library/INDEX.md`](skills/taste-atlas/library/INDEX.md) |
+| Everything tried so far, liked and rejected, with running demos | [`library/INDEX.md`](skills/taste-atlas/library/INDEX.md) |
 | This repo's own effect recipes | [`techniques/`](skills/taste-atlas/techniques/README.md) |
 
 ## What's inside
 
 ```
 skills/taste-atlas/
-  SKILL.md        the task modes, design constraints and verification
-  sites.md        a whole site, from brief to finished page
-  sites/          finding an idea, storyboards, page types, awards measured, 25 teardowns, finish list
+  SKILL.md        picks the job and says what good means
+  make.md         a new page, in eight steps
+  change.md       a page that exists: look, understand, decide about every part, rebuild, compare
+  special.md      running pieces by what you have to show
+  bar.md          comparing with the best, and the rounds that close the gap
+  slop.md         the signs that nobody decided, and what to do instead
+  sites/          what each type of page must answer, 25 award sites taken apart
   kit/            web foundation: tokens, components, behaviours, starter pages; no build step
   builds/         finished sites and an app made with the skill, with notes
-  design.md       choosing a direction and adapting references
   elements/       one page per element: ways, live examples (URL or reel + second), web and app build, references
-  problems.md     problems and different moves for each
   styles.md       named styles with palette, type and examples
   sources.md      sources (free and paid) and how to rebuild from looking
   references/     live references by element, quality and context (generated)
   library/        INDEX.md (verdicts, aliases, by element), demos/ (running code), view.html (runner); generated by scripts/build-library.mjs
-  checks.md       review criteria and craft defaults
   mobile.md       app entry: native first (Expo SDK 58), the distinctive layer, which Expo skill does what
   mobile/         composing flows, motion and haptics, benchmark apps by element, libraries, slop and craft markers, looking at real apps
   native/         a kit to start an app from, four whole flows, and React Native demos you can run in the lab app, native-lab/
-  techniques/     recipes (13 SVG drawings, 6 3D scenes, 84 shaders incl. 25 transitions, galleries, showcase), effects catalog, libraries and licences, assets
-  scripts/        compact search, source review, browser checks and captures
+  techniques/     recipes (a Blender studio, 13 SVG drawings, 6 3D scenes, 84 shaders incl. 25 transitions, galleries, showcase), effects catalog, libraries and licences, assets
+  scripts/        search, take a piece, read an existing page, compare, browser checks
 native-lab/       Expo app that runs the native/ demos on a phone, the simulator or the web (bun run ios | web)
 data/             refs.json, qualities.json (the reference atlas)
 scripts/          build.mjs (generate), build-library.mjs, build-native.mjs (native index + lab registry), check-structure.mjs (verify)
-archive/          the round-7 rule system, kept for history (tag rules-v7)
+archive/          earlier versions of the skill, kept for history
 index.html        a live page of the technique sketches (open over HTTP)
 ```
 
@@ -80,7 +83,7 @@ ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas
 
 Other design skills are optional. [Search and source review](skills/taste-atlas/scripts/README.md) run with Node 18+. Browser checks also need Playwright and Chromium.
 
-**Upgrading from round 7:** remove the `taste-design`, `taste-audit` and `taste-fix` links; their useful parts are in `taste-atlas/SKILL.md` now.
+**Upgrading from round 7:** remove the `taste-design`, `taste-audit` and `taste-fix` links; `taste-atlas` does all three jobs now.
 
 ## Editing
 

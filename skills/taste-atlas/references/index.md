@@ -2,7 +2,7 @@
 
 # Reference index
 
-113 references (49 candidates not yet judged; ★ = the owner loves it), 16 qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.
+113 references (49 newer finds, marked (candidate); ★ = a favourite), 16 qualities. How to use them: [README.md](README.md). Pick by quality, then context, then technique.
 
 ## By quality
 

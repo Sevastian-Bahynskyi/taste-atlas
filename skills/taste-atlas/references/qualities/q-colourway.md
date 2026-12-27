@@ -37,7 +37,7 @@ Also: [Nothing teleports](q-continuity.md)
 
 Also: [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A forecast designed like a 3D video game, with collectable app icons and skins that change the design of the entire app to match your mood. Same data, many moods, and a reason to open a utility every day.
 - **Contexts:** utilities that want personality; themes as a paid extra; collectable cosmetics
 - **Not for:** Apps where a theme would hide important state (finance, health alerts).
@@ -53,7 +53,7 @@ Also: [Feedback you can feel](q-felt.md)
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Instant Grade: pick a preset made by a named filmmaker and record with that look baked in, no edit required. A segmented choice of moods replaces a page of colour sliders, and the preview updates live.
 - **Contexts:** preset pickers; filters and themes; any choice better shown than described
 - **Not for:** Choices that need fine numeric control.
@@ -69,7 +69,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [Art direction carries the page](q-art-direction.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** An event page with themes, effects and posters you pick or upload, and guests who need no app to reply. The card people receive carries the mood of the event, not a form.
 - **Contexts:** invites and events; shareable cards; creator pages
 - **Not for:** Formal or transactional messages.
@@ -99,7 +99,7 @@ Also: [Feedback you can feel](q-felt.md)
 
 Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give depth](q-light-focus.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Three boats, three skies: dawn, sunset, deep green. Each gets the same sequence (name, approach, orbit, facts, exploded kit), so by the third you know how to read it. The coloured menu shrinks into a rail that doubles as a map of a 38-screen page.
 - **Contexts:** product families; hardware with specifications; long pages that need orientation
 - **Not for:** Slow connections: a full scroll is about 60 MB.

@@ -1,6 +1,6 @@
 # Teardowns
 
-25 sites looked at closely on 24 Dec 2026, for [the site workflow](../../sites.md). Read one page that matches your level and subject, not all four.
+25 sites looked at closely on 24 Dec 2026, for [the bar](../../bar.md). Read one page that matches your level and subject, not all four.
 
 **How they were studied.** Each site was opened in Chrome at 1440×900, 14 of them also at 390×844. We took frames at about 0.7, 1.7, 3, 4.5 and 7 s, scrolled in even steps, and read sizes, fonts, section heights and transfer from the page. "Seen" is that. "Read" is the linked write-up; those numbers are the author's. Limits: a slow machine with software WebGL (so load times are the worst case and scenes may look poorer than on yours); megabytes are the sum of declared response sizes after a full scroll, so streamed video is approximate; "no reduced motion" from us means no rule in the stylesheets we could read. Judging what works or fails is ours. Scores are from each award page. Nothing here has been rated by the owner.
 
@@ -34,4 +34,4 @@
 
 Not included because we could not see them properly: Heron AI (a bot check), Steven.com and Autopilot (never passed their loading screens here). Their ideas are described in the [Rick Xi](https://rickcreates.com/design) and [Animorio](https://animorio.com/en/journal/) archives, which are the best places to look for measured breakdowns of new winners.
 
-What the sample says as a whole: [awards](../awards.md).
+What the sample says as a whole: [what juries reward](../../bar.md#what-juries-reward).

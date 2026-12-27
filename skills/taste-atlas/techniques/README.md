@@ -2,7 +2,7 @@
 
 **Technique sketches, not references.** Working, dependency-free recipes for visual effects (light and auras, print textures, glass and optics, film looks, particles, maths patterns, fluids, depth, borders, moving type, transitions, surfaces, image treatments), written for this repository under MIT. They show *how* something can be built. They do not show what good looks like: that is the job of [`../references/`](../references/README.md).
 
-Come here last: quality first, then context, then a reference, then a technique to build it.
+A technique is at its best when it means something here: caustics for water, halftone for print, heat for spice. Pick by content in [special.md](../special.md); this page is how to mount and port them.
 
 **Drawing or moving something rather than adding an effect?** Read the guide first, then open its recipes. All run in [`recipes/gallery.html`](recipes/gallery.html); find one with `node scripts/find.mjs --draw <word>`.
 
@@ -19,7 +19,7 @@ Come here last: quality first, then context, then a reference, then a technique 
 - [`libraries.md`](libraries.md): where to find more, with licence classes (copyable, install only, learn only).
 - [`recipes/galleries/`](recipes/galleries/README.md): approved galleries and carousels (velocity ribbon, curved wall, card deck, before/after, demo carousel, reorder list), phone-first, no dependencies.
 - `recipes/`: `fx-runner.js` mounts any fragment shader (WebGL2), and `mountTransition()` plays a two-image transition you can scrub; `shaders/*.frag` (84, sharing `_common.glsl`; the three `grain-*.frag` are the premium gradients, see [`../gradients.md`](../gradients.md)); `css/effects.css`, `css/grain-gradient.css`; `js/effects.js` (canvas and DOM), `js/grain-palettes.js`; `gallery.json` indexes the gallery page (`index.html` at the repository root, served over HTTP).
-- Imported shaders (50 kept from round 1: 19 loved, 31 good; the 51 voted "no" are deleted): `tr-*.frag` transitions from gl-transitions (MIT, one BSD-3), `paper-*.frag` from Paper Shaders (Apache-2.0), `sc-*.frag` ported from shaders.com (MIT). [`recipes/inputs.json`](recipes/inputs.json) says what each shader takes as input (generator, filter, transition, type) and which pictures suit it. [`recipes/provenance.json`](recipes/provenance.json) records the source, version, author, licence and changes of each; licence texts sit in [`recipes/LICENSES/`](recipes/LICENSES/). Keep the header and notice when you copy one; they are listed in [`catalog.md`](catalog.md#imported-recipes-round-1-december-2026).
+- Imported shaders (50, chosen out of 101): `tr-*.frag` transitions from gl-transitions (MIT, one BSD-3), `paper-*.frag` from Paper Shaders (Apache-2.0), `sc-*.frag` ported from shaders.com (MIT). [`recipes/inputs.json`](recipes/inputs.json) says what each shader takes as input (generator, filter, transition, type) and which pictures suit it. [`recipes/provenance.json`](recipes/provenance.json) records the source, version, author, licence and changes of each; licence texts sit in [`recipes/LICENSES/`](recipes/LICENSES/). Keep the header and notice when you copy one; they are listed in [`catalog.md`](catalog.md#imported-recipes-round-1-december-2026).
 
 ## Proposing an effect
 
@@ -27,15 +27,15 @@ When someone asks for "something fancy", a background, a glow, a premium feel or
 
 1. **Read the context:** what the screen is for, the brand tone, the platform (web, React Native with Skia, SwiftUI), the stack in `package.json` (CSS only, Tailwind, Motion, GSAP, three.js, Skia, Paper Shaders) and how much traffic is mobile. The project's own taste and brand files win over this folder.
 2. **Find the quality and a reference first** ([`../references/`](../references/README.md)). Then shortlist **2–4 options**, each with: its name and feeling, where it would sit (behind the hero, a card border, one number), how it is built and the recipe file, 1–3 references, and its cost (performance, motion, accessibility).
-3. **Diversity:** options from different families; at least one CSS or SVG only; at most one that needs WebGL or WebGPU; every option has a meaning hook. Never offer only the flashiest one. Say which you would pick and why.
+3. **Make them differ:** options from different families, each with a reason that comes from the subject. Say which you would pick and why; when nobody is waiting to choose, take it.
 4. **Preview when it is cheap:** for a background or hero, a quick live page beats a description. Skip it when the person has already chosen or the effect is small.
 
 ## Building one
 
 - Start from the recipe; adapt colours, speed and scale to the brand. Prefer the project's stack: CSS first, then SVG or canvas, then a shader through `recipes/fx-runner.js` or a library already installed.
-- Ship a CSS or still poster first and mount the effect after the main content has painted. Don't add a large 3D library for something CSS can do.
+- Ship a CSS or still poster first and mount the effect after the main content has painted.
 - Licences: install third-party components through their package or CLI, or write your own code from the idea; never paste restricted code ([`libraries.md`](libraries.md)).
-- Check text contrast at the worst frame, no flashes, a pause control or off-screen pause, a still under reduced motion; then the motion checks in [`../checks.md`](../checks.md).
+- Check text contrast at the worst frame, no flashes, a pause control or off-screen pause, a still under reduced motion.
 
 A shader recipe in use:
 
@@ -67,5 +67,5 @@ Every recipe pauses off-screen, caps the pixel ratio, shows a still frame under 
 
 ## Editing this folder
 
-Keep `recipes/gallery.json` in sync when you add a recipe, and check the gallery page shows it without console errors. Record the owner's ratings as ★ in the matching [element file](../elements/README.md).
-- [`showcase/`](showcase/README.md): nine original demos rebuilt from the real references, each rated Good by the owner. Worked examples of how a quality is built; read them, never copy them as a reference.
+Keep `recipes/gallery.json` in sync when you add a recipe, and check the gallery page shows it without console errors. Favourites get a ★ in the matching [element file](../elements/README.md).
+- [`showcase/`](showcase/README.md): nine original demos rebuilt from the real references. Worked examples of how a quality is built; read them, never copy them as a reference.

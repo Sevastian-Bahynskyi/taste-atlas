@@ -67,7 +67,7 @@ Also: [Content moves through space](q-space.md)
 
 Also: [Type set like an object](q-type-object.md), [A real object or scene you can visit](q-real-scene.md)
 
-- **Owner:** ★ loved, 2026-12-11, seen live
+- ★ a favourite
 - **Why it is good:** The portfolio is one object: a glassy ice shard with the project logos slowly turning inside it and a ring of letters orbiting it, naming the work in view. Touching (on phones, holding) the shard breaks it into three works with a window into the dream between them; the refraction bends the real page behind it, so the glass reads as a material, not a filter. Big editorial type on a warm off-white grid sits behind, and a second 'Dream' mode is a full 3D game. The owner, 11 Dec: "crazy… if we could build this it would be extremely valuable".
 - **Contexts:** portfolio or studio index of a few flagship projects; product launch teaser around one object; hero that doubles as navigation; an easter-egg or second mode of a site
 - **Not for:** Dense lists, anything that must be fast on low-end phones, or a brand without one object worth holding.
@@ -83,7 +83,7 @@ Also: [Type set like an object](q-type-object.md), [A real object or scene you c
 
 Also: [Content moves through space](q-space.md)
 
-- **Owner:** ★ loved, 2026-12-11, seen live
+- ★ a favourite
 - **Why it is good:** Over 160 motion templates for a set of pictures, and nearly all of them are one card system with different placements: rows, rings, columns, tilted walls, crossing lanes, twisting bands. What makes them feel premium is the frame itself: its left and right (or top and bottom) rims behave like thick liquid glass, pulling the cards out in streaks, swelling them into the corners and splitting them into a rainbow fringe, on a quiet #f4f4f4 ground. Every layout loops seamlessly and can be dragged.
 - **Contexts:** portfolio or agency index; product launch or feature tour; photo or asset library; moodboard / inspiration board
 - **Not for:** Pages where the pictures must be read in full at the edges; dense data.
@@ -99,7 +99,7 @@ Also: [Content moves through space](q-space.md)
 
 Also: [Light and focus give depth](q-light-focus.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A realistic moon fills the screen and the system glass chrome floats over it, so the glass has something to bend. You scrub the lunar calendar to any date and preview eclipse phases and colours. Apple Design Award 2026, Interaction, cited for a clean, easy-to-learn interface and strong use of Liquid Glass.
 - **Contexts:** mobile tab bar over full-bleed imagery; astronomy, weather or nature apps; a date scrubber over a visual; widgets and Live Activities for a daily value
 - **Not for:** Flat, text-heavy screens: glass over a plain background shows nothing.

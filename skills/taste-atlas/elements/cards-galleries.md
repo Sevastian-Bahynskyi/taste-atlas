@@ -2,7 +2,7 @@
 
 **Job:** browse a set of things (work, products, photos) and pick one, quickly, on a phone too.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#cards-galleries) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#cards-galleries) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | Seen in / recipe |
@@ -26,9 +26,7 @@
 
 All recipes: [`../techniques/recipes/galleries/`](../techniques/recipes/galleries/README.md) (phone-first, no dependencies, release velocity measured in an 80 ms window).
 
-★ = the owner picked it.
-
-**2 + 1 here:** the third colour on the active card's indicator or its action.
+★ = a favourite.
 
 ## Native
 Horizontal FlatList with `snapToInterval`, Reanimated scroll-linked transforms, `react-native-pager-view` for full-page swipes. A photo opens with a shared element and pinch zoom (`@nandorojo/galeria`, or `Link.AppleZoom` to a detail screen).

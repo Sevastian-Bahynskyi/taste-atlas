@@ -59,3 +59,7 @@ Use the rows that apply to the flow. Run [review.mjs](../scripts/README.md) firs
 | 34. Sharing | Share a [universal link](https://docs.expo.dev/linking/overview/) with `Share`. Validate route parameters and check access on open. | Open the link on another device. Verify the same object and the denied state. |
 
 How back, interruptions and finished steps behave across a whole flow: [flows](flows.md#5-back-and-interruptions).
+
+## Back-gesture bugs
+
+Test these before shipping a flow: back mid-payment pays twice · back closes the whole app · back after send sends again · swipe back wipes the form · back from a deep link leaves the app · back skips screens · back restarts onboarding · back does nothing · back shows login while signed in · back opens a deleted page · back cancels an upload silently · an accidental edge swipe.

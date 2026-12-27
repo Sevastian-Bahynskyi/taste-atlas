@@ -2,7 +2,7 @@
 
 **Job:** a last chance to act (contact, sign up, the next step) and a calm end to the page.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#footer) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#footer) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 Reel https://www.instagram.com/reel/DgtEFA2ItQ-/ (Kopp; all from Details' 400 footers)
@@ -18,9 +18,7 @@ Reel https://www.instagram.com/reel/DgtEFA2ItQ-/ (Kopp; all from Details' 400 fo
 
 **Also:** the curtain reveal (footer fixed under the page, the page lifts away), a giant wordmark cropped by the viewport, a sitemap set as an index.
 
-★ = the owner picked it.
-
-**2 + 1 here:** the third colour on the footer's one action (sign up, contact).
+★ = a favourite.
 
 ## Build
 Curtain: footer `position: sticky; bottom: 0` under a page with a background and `z-index` above. Blur: `backdrop-filter` on the sliding layer (check contrast both themes). Stretch: scroll-driven `scaleY` per letter with `transform-origin: top`.

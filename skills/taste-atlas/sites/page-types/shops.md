@@ -67,4 +67,4 @@ What makes people leave, from [Baymard's study](https://baymard.com/lists/cart-a
 
 **Goes wrong:** errors only after the last button · a password rule revealed after typing · the site header and its 30 links during payment · a coupon field that sends people away to search · losing the form on Back.
 **Phone:** the right keyboard per field, 16 px text, the summary folded to one line with the total, the button above the keyboard.
-**Build:** [forms](../../elements/forms-inputs.md), [buttons](../../elements/buttons-controls.md), [back-gesture bugs](../../checks.md#back-gesture-bugs-mobile-arshan-adili). Kit: `form.js` (errors after leaving a field, summary, draft kept in the tab, one send), `button.js` `busy()`, `data-roll` for the total. Never store card fields; the kit's draft skips them.
+**Build:** [forms](../../elements/forms-inputs.md), [buttons](../../elements/buttons-controls.md), [back-gesture bugs](../../mobile/details.md#back-gesture-bugs). Kit: `form.js` (errors after leaving a field, summary, draft kept in the tab, one send), `button.js` `busy()`, `data-roll` for the total. Never store card fields; the kit's draft skips them.

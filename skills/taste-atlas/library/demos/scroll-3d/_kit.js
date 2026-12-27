@@ -9,6 +9,7 @@ window.S3 = {
   inout(t) { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
   // small "Scroll" cue pinned to the top of the scrolling content (scrolls away with it)
   cue(content, dark) {
+    if ("track" in content.dataset) return null; // the page itself scrolls: no hint needed
     const el = document.createElement("div");
     el.innerHTML = `<span>Scroll</span><i></i>`;
     el.style.cssText = `position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 11px;border-radius:99px;font:600 10px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;${dark ? "color:#f3efe6;background:#0009;" : "color:#1c1b19;background:#fffc;box-shadow:0 0 0 1px #0001;"}`;
@@ -21,7 +22,7 @@ window.S3 = {
   // sticky full-tile pin inside scroll content
   pin(content, cls) {
     const p = document.createElement("div"); p.className = "pin" + (cls ? " " + cls : "");
-    p.style.cssText = "position:sticky;top:0;height:320px;overflow:hidden;";
+    p.style.cssText = "position:sticky;top:0;height:100cqh;overflow:hidden;";
     content.append(p); return p;
   },
   // per-frame drive from smoothed scroll progress; fn(sp, info)
@@ -36,6 +37,6 @@ window.S3 = {
       fn(sp, { p, top, vel, t, dt, max: m, w: sc.clientWidth, h: sc.clientHeight });
     });
   },
-  cv(api, seed, w, h, kind) { const c = api.photo(seed, w, h, kind || "landscape"); c.style.cssText = "width:100%;height:100%;object-fit:cover;display:block"; return c; },
+  cv(api, seed, w, h, kind) { const z = api.zoom || 1, c = api.photo(seed, Math.round(w * z), Math.round(h * z), kind || "landscape"); c.style.cssText = "width:100%;height:100%;object-fit:cover;display:block"; return c; },
   rr(x, a, b, w, h, r) { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); },
 };

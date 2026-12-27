@@ -2,12 +2,12 @@
 
 **Job:** make a number legible and believable, and show how it changed.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#numbers-data) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#numbers-data) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live and build |
 |---|---|---|
-| Rolling digits | Digits roll to the new value, never jump | demo `r4-odometer`, owner-approved in "Type that moves"; tabular figures always |
+| Rolling digits | Digits roll to the new value, never jump | demo `r4-odometer`; tabular figures always |
 | Count up once | The number runs up when it comes into view, then stays | never loop |
 | Against a baseline | "+12 min vs scheduled" instead of a bare number | Flighty reference |
 | State in words and colour | A plain word for each state, with colour as the second sign | label first |
@@ -19,8 +19,6 @@
 | One score, open for detail | One number for the night, the reasons one tap away | Bevel, https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249 |
 | Full-screen chart | One tap changes what it shows | Tide Guide, ADA 2026 Visuals, https://apps.apple.com/us/app/tide-guide-charts-tables/id1406371071 |
 | Progress without guilt | Counts towards 60 times, with no streak to break | (Not Boring) Habits, https://apps.apple.com/us/app/not-boring-habits/id1593891243 |
-
-**2 + 1 here:** the third colour on the one number or delta that matters.
 
 ## Build
 `font-variant-numeric: tabular-nums`; `Intl.NumberFormat` for units; digits as a vertical strip moved with `transform`. Charts: route to the **dataviz** skill when it's installed. Native: `fontVariant: ['tabular-nums']`; `number-flow-react-native` for per-digit rolls; `react-native-svg` or Skia for charts; `selectionAsync` haptic on each scrub point.

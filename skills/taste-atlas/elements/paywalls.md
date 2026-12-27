@@ -2,7 +2,7 @@
 
 **Job:** show what the paid version gives, what it costs and when, and let people leave or restore without a hunt. An honest paywall converts the people who want it and keeps the trust of the rest.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#paywalls) (★ loved, ✓ good, ✗ rejected). App demos: [native block](../native/INDEX.md#paywalls) (`n-trial-timeline`).
+**Running pieces:** [the list](../library/INDEX.md#paywalls) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Seen in |
@@ -14,8 +14,6 @@
 | Second action, not a trap | "See all plans" as an outlined button under the main one; a visible close at the top | Strava, Pablooo screen |
 | Paywall at the moment of need | Shown when the person reaches the limit, naming what they just tried to do | AllTrails "limited time" offer on a download; [onboarding](onboarding.md) for first-run paywalls |
 | No paywall at first launch | Let people reach the first value moment, then offer the upgrade | draftbit's "honest paywall" block (https://github.com/draftbit/mobile-taste-skill) |
-
-**2 + 1 here:** the third colour only on the subscribe button; plans and features stay in the two main colours.
 
 ## Rules you can check
 - What you get for the price, clearly, before asking (App Review 3.1.2(c), https://developer.apple.com/app-store/review/guidelines/).

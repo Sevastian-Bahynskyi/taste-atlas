@@ -97,7 +97,7 @@ Also: [The pointer touches something real](q-pointer-purpose.md)
 
 Also: [Content moves through space](q-space.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** There is no menu: you walk down a hand-drawn 3D corridor and each door opens a section of the work (about, an illustrated rooftop with project panels, an ocean with signposts). Scroll moves the camera, so it plays like a game while staying a portfolio. The owner also noted a clothesline gallery (11 Dec).
 - **Contexts:** personal or studio portfolio; game or illustration brand; a playful about page
 - **Not for:** Anything people must scan quickly; brands without an illustrator.
@@ -113,7 +113,7 @@ Also: [Content moves through space](q-space.md)
 
 Also: [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Photograph your coffee or your dog and it becomes a cut-out word sticker with native pronunciation and a sentence, collected into your own word bank. Apple Design Award 2025, Delight and Fun.
 - **Contexts:** learning apps; collections built from the camera; turning a photo into a card
 - **Not for:** Apps where the camera is incidental.
@@ -129,7 +129,7 @@ Also: [One signature move, everything else quiet](q-one-signature.md)
 
 Also: [A control explains its state](q-control-state.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The top half of the upgrade screen is the paid feature itself: a trail on a map being downloaded for offline use. Three feature rows follow, then the price in plain words ('for 1 year, then … per year') and 'Cancel anytime'. Seen as a real screen in Pablooo.
 - **Contexts:** subscription paywalls; feature upsells at the moment of need
 - **Not for:** Products whose paid feature can't be shown.
@@ -174,7 +174,7 @@ Also: [Feedback you can feel](q-felt.md)
 
 Also: [Nothing teleports](q-continuity.md), [Feedback you can feel](q-felt.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A subscription box opens under the scroll until its white inside fills the screen and becomes the background of the next message. Around it, one flat colour per section, 120 px headlines and a single springy motion vocabulary. The offer and one button are readable on the first screen.
 - **Contexts:** subscription or packaged goods; unboxing and gifting; shops with a playful voice
 - **Not for:** Quiet or luxury brands.
@@ -190,7 +190,7 @@ Also: [Nothing teleports](q-continuity.md), [Feedback you can feel](q-felt.md)
 
 Also: [Scroll is the playhead](q-scroll-playhead.md), [Light and focus give depth](q-light-focus.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** A carbon wheel turns, narrows to its edge, splits open and closes while five short chapters pass. Silver, black, two thin circles and crosshairs, nothing else; the first colour photograph appears after ten screens and lands because of that.
 - **Contexts:** engineered objects; material and process stories; technical luxury
 - **Not for:** Shops where people come to compare models quickly.

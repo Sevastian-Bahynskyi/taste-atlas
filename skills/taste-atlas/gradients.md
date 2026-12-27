@@ -1,6 +1,6 @@
 # Premium gradients
 
-**Gradients are not the problem; bad gradients are.** grainient.supply (★ loved, 11 Dec) is what a good one looks like. The rules below come from measuring it: 362 gradients from 8 of its sets, 4 full-size covers, 8 animated previews and its live shader tool, sampled in OKLab. The slop gradients the owner rejected (AI purple, candy, still blob meshes, gradient text and buttons) break these rules; the ones the owner liked (colour fading to black, rings, the Apple-style glow, moving grain) follow them.
+**Gradients are not the problem; bad gradients are.** grainient.supply is what a good one looks like. The rules below come from measuring it: 362 gradients from 8 of its sets, 4 full-size covers, 8 animated previews and its live shader tool, sampled in OKLab. The slop gradients the owner rejected (AI purple, candy, still blob meshes, gradient text and buttons) break these rules; the ones the owner liked (colour fading to black, rings, the Apple-style glow, moving grain) follow them.
 
 **A gradient is light falling on a ground, not two colours blended.**
 1. **Negative space first.** Half of them are a dark ground (median L < 0.3). On those, 57 % of the frame is near-dark (L < 0.2) and only 9 % is lit (L > 0.6). Pale grounds (L 0.95–0.97) are the other common case, about 1 in 6.
@@ -57,4 +57,4 @@ To make a new palette, take the brand hue as the body (L about 0.58, C 0.15–0.
 
 Two looks on one page should never share all five. The CSS file is the still, no-WebGL version of a look (`techniques/recipes/css/grain-gradient.css`): use it for static backgrounds, emails, or when WebGL is off. The shaders are for anything that moves.
 
-Where gradients sit among other backgrounds, and the owner's marks on them: [`elements/backgrounds.md`](elements/backgrounds.md).
+Where gradients sit among other backgrounds: [`elements/backgrounds.md`](elements/backgrounds.md).

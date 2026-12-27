@@ -1,52 +1,50 @@
 ---
 name: taste-atlas
-description: Design, build, improve or audit websites, landing pages, web apps, mobile web and Expo / React Native apps, from a quiet product page to an award-level showpiece with SVG, shaders, 3D and scroll stories. Also single components, visual references, choosing a style, fixing awkward layouts and removing AI slop. Дизайн и создание сайта, лендинга или приложения, анимации, редизайн, референсы, аудит интерфейса, убрать AI-слоп. Skip purely backend work.
+description: Make a website or landing page, or change one that exists: redesign, improve, restyle, "make it look better", "make it wow", remove AI slop (deslopify), fix layout, spacing, type and colour, add a striking gallery, 3D object, shader or scroll scene. Also single parts of a page, visual references, a design review, and Expo / React Native apps. Дизайн и создание сайта, лендинга или приложения, анимации, редизайн, референсы, аудит интерфейса, убрать AI-слоп. Skip purely backend work.
 ---
 
 # Taste Atlas
 
-Start with the user's task, real content, existing brand, components and platform. Keep project conventions and working states. Atlas preferences are defaults. Work independently of other skills.
+Make the page a very creative designer would make if they had the time. That is the whole aim, and nothing here is meant to hold you back from it. Colour, 3D, shaders, sound, giant type, odd layouts, jokes: all open, as many as the page can carry well.
 
-**Before proposing and before finishing**, reject decorative status dots, pulsing rings beside labels and coloured side stripes on cards, quotes, callouts or rows. Show state in words and emphasis. Group with spacing, headings or a whole surface. Keep meaningful chart, map, diagram and swatch marks. Keep “owner” and internal review language out of page copy.
+Only two things are closed: [signs that nobody made a decision](slop.md), and anything that stops a person from using the page.
 
-## Pick the requested scope
+**Take it from the request to a finished page you have looked at.** Decide what you can decide and say it in a line. Ask only when the answer can't be found and would change everything, and ask once. A plan is not a delivery. If they want to choose, show them running things, not descriptions.
 
-- **Fix** — Make the smallest local repair directly. Preserve the rest. Skip inspiration and variants.
-- **Audit** — Inspect the actual UI and code with [checks](checks.md). Report prioritised evidence, user impact and concrete fixes. No edits.
-- **Improve** — Diagnose the weakest part of the task first. Preserve the brand and behaviour. Fix local issues directly. For a new direction follow [design](design.md).
-- **Component** — Reuse the project's patterns. Look up one [element](elements/README.md) and build it with its states.
-- **Whole site or page** — Follow [sites](sites.md). See below.
-- **App** (Expo, React Native) — Start at [mobile](mobile.md). See below.
-- **Explore** — Show distinct options with sources, fit and tradeoffs. Recommend one. Stop before building.
+## Pick the job
 
-For a new screen or direction, propose in plain text and wait for a choice, unless it is already decided or delegated (“just build it”, “your call”). When delegated, choose, say why in one line and build.
+| They want | Go to |
+|---|---|
+| a new site or page | [make.md](make.md) |
+| a page that exists to be better: improve, redesign, restyle, deslopify, "make it wow" | [change.md](change.md) |
+| one part: a gallery, a first screen, a menu, a button | the running pieces in [special.md](special.md), the ways in [elements](elements/README.md), then steps 5 to 7 of [make.md](make.md) |
+| an opinion or an audit | steps 1 to 3 of [change.md](change.md); report, change nothing |
+| a small fix | make it, look at it, leave the rest |
+| an Expo or React Native app | [mobile.md](mobile.md) |
+| ideas | three running pieces that suit their content, and which one you would take |
 
-## Whole site
+## What both pipelines come down to
 
-1. **Level.** Quiet product site, distinctive site or showpiece ([sites](sites.md) says what each spends effort on). A shop checkout is not a showpiece. A launch page is not a template.
-2. **Idea.** One sentence that could only belong to this subject ([concept](sites/concept.md)). If a competitor's name fits in it, find another. Stuck or drifting to the usual look: `node "<skill>/scripts/directions.mjs" "<subject>"`.
-3. **Storyboard.** Beats, rests, one peak, an ending ([storyboard](sites/storyboard.md)). For ordinary pages start from the [page type](sites/page-types.md).
-4. **Base.** In an empty project run `node "<skill>/scripts/start.mjs" <dir>` and re-skin the [kit](kit/README.md) until it is unrecognisable. In an existing project use its own system.
-5. **Signature first.** Build the one memorable thing alone, at both sizes, until it is excellent. Draw with [SVG](techniques/svg.md), [3D scenes](techniques/scenes.md), [shaders](techniques/README.md) and [gradients](gradients.md). If it stays mediocre, replace it with something simpler done perfectly.
-6. **The rest, quieter.** Real copy and working controls, then motion as one [choreography](techniques/choreography.md). Design the [phone version](mobile/mobile-web.md) as its own page.
-7. **Look, criticise, fix.** At least three rounds on real screenshots (below), then the [finish list](sites/finish.md).
+1. **See it.** Know the thing, the people and the page as it is.
+2. **Want it.** Before layout, find the picture that makes a stranger want this. A clever idea about something nobody wants to look at has lost already.
+3. **Give every screen something to look at**, made for this page, rich enough to stand close to.
+4. **Add something people will tell a friend about**, chosen for the content: a collection you can spin, an object you can turn, a place you can fly through.
+5. **Bring everything to the same level.** The price list and the footer are part of the page.
+6. **Look, compare with the best, fix the biggest gap, again** ([bar.md](bar.md)). This loop is where good pages come from. Most of the time should go here.
 
-[Finished builds](builds/README.md) show the whole path from brief to page. Read one build's notes for the method. Never reuse its look.
+## What is in the box
 
-## App
+`<skill>` is the folder of this file. Run the tools with Node.
 
-Choose the [primary object](mobile/structure.md) and the [app type](mobile/app-types.md). Keep navigation native. Compose a multi-step task as a [flow](mobile/flows.md). Give one moment to the product. Start from the [native kit](native/kit/README.md) when the app has no theme or primitives. Check [mobile details](mobile/details.md) before shipping.
+| | |
+|---|---|
+| [special.md](special.md) | 80 running pieces by what you have to show: collections, objects, places, processes, words, photographs. `node <skill>/scripts/take.mjs <id> <folder>` puts one into the project with everything it needs, ready for your own pictures |
+| `scripts/find.mjs <words>` | search all of it in plain words: `find.mjs show five products` |
+| `scripts/verify.mjs` | your eyes: `map` reads a page that exists, `story` shows the whole scroll on one sheet, `beside` sets your page next to others, `strip` shows a movement frame by frame, `audit` finds broken things and slop, `shoot` and `perf` for the last check ([all tools](scripts/README.md)) |
+| Craft | [3D: light, lens, materials](techniques/scenes.md) · [pictures, and a Blender studio for models](techniques/assets.md) · [drawing in SVG](techniques/svg.md) · [84 shaders and how to mount them](techniques/README.md) · [premium gradients](gradients.md) · [motion over a whole page](techniques/choreography.md) · [the phone](mobile/mobile-web.md) |
+| Looking around | [real sites by the quality they have](references/index.md) · [award winners taken apart](sites/teardowns/README.md) · [115 named styles](styles.md) · [what each type of page must answer](sites/page-types.md) · [where to find more](sources.md) |
+| Starting blocks | [kit](kit/README.md): `scripts/start.mjs <dir>` gives an empty project working menus, forms, dialogs and a basket. Its look is neutral on purpose; yours replaces it. [Finished builds](builds/README.md) with their notes |
 
-## Retrieve only what helps
+Open what the job needs, when it needs it. Two or three pages are normal; reading everything is time not spent on the page.
 
-Resolve paths from this SKILL.md. For inspiration run `node "<skill>/scripts/find.mjs" cards-galleries` or replace the argument with an English term, alias or ID. Translate queries as needed. Use up to three results. Skip rejected ideas. Preview and confirm uncertain verdicts. If needed read one [element](elements/README.md) or [problem](problems.md). Without Node, grep [the index](library/INDEX.md) by alias. Never load whole indexes or browse demo code. Open only the chosen demo. See [library](library/README.md) for playback and verdicts. Keep personal decisions in the project. Other installed skills can help with one specific job: see [optional help](design.md#optional-help).
-
-## Verify changes
-
-Review changed code and rendered states. During audits scan relevant files too. Run `node "<skill>/scripts/review.mjs" <changed UI files>`. Treat hints as leads. For web use `node "<skill>/scripts/verify.mjs"` and **inspect the images it writes**:
-
-- `shoot <page> --out <private-temp-dir>` for 390×844 and 1440×900, dark, reduced motion, 320 px and zoom.
-- `audit <page>` for invisible text, contrast, targets and patterns that make a page look generic.
-- `story <page> --out <dir>` for the whole scroll on one sheet. Use it to judge pacing on any page over three screens.
-
-See [tools](scripts/README.md) for setup. For apps use [native checks](mobile.md). If tools are missing use available browser/device or inspect source and flag gaps. Check focus, long labels, overflow, reduced motion and the main action. Apply [checks](checks.md) for screen work. On edits, correct regressions within scope and recheck. For audits report only. State what was actually tested.
+**Other skills are welcome.** This one decides what to make and whether it is good enough. For how, use whatever is installed, or offer to install it: [three.js](https://github.com/CloudAI-X/threejs-skills), [GSAP](https://github.com/greensock/gsap-skills), [Emil Kowalski](https://github.com/emilkowalski/skill) for interface motion, [Impeccable](https://github.com/pbakaus/impeccable) for interface craft, [frontend-design](https://github.com/anthropics/skills). In a project with its own design system, that system wins on tokens and components.

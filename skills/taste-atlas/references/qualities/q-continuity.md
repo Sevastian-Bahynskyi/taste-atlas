@@ -37,7 +37,7 @@ Also: [A control explains its state](q-control-state.md)
 
 Also: [Content moves through space](q-space.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Tasks and calendar events sit on one visual timeline you drag to plan, with an inbox for ideas to sort later. The day's shape is visible at once. Apple Design Award 2026 finalist, Inclusivity.
 - **Contexts:** planners and schedules; routines and habits; any ordered list with a time axis
 - **Not for:** Lists without time or order.
@@ -51,7 +51,7 @@ Also: [Content moves through space](q-space.md)
 
 [apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002](https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002) · app · Bijoy Thangaraj · checked 2026-12-14
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Open a foldable and the tuner transforms from the outer display to the larger inner one; spoken guidance covers pitch and finger placement. Apple Design Award 2026, Inclusivity.
 - **Contexts:** foldable and resizable layouts; tools used hands-busy; accessibility through voice
 - **Not for:** Apps that never change size.
@@ -65,7 +65,7 @@ Also: [Content moves through space](q-space.md)
 
 [apps.apple.com/us/app/shop-track-pay-discover/id1223471316](https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316) · app · Shopify · checked 2026-12-15
 
-- **Owner:** ★ loved, 2026-12-16, app reference
+- ★ a favourite
 - **Why it is good:** In the published save sequence, the product jumps up and drops behind the bar. The Favourites heart dips and bounces back in its place. The handoff shows where to find the item.
 - **Contexts:** shopping; saved items
 - **Not for:** A destination hidden behind a menu.
@@ -93,7 +93,7 @@ Also: [Content moves through space](q-space.md)
 
 Also: [Scroll is the playhead](q-scroll-playhead.md), [Art direction carries the page](q-art-direction.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Outdoor furniture shown where it stands: five full-screen places cover each other from below while the caption, badge and button keep their position and only change their words. The reader never searches for the text. One yellow marks what can be touched and finally floods the footer. Awwwards Site of the Month, May 2026.
 - **Contexts:** collections or categories; locations, projects or case studies; feature tours on phones
 - **Not for:** Comparing many items side by side.
@@ -109,7 +109,7 @@ Also: [Scroll is the playhead](q-scroll-playhead.md), [Art direction carries the
 
 Also: [Type set like an object](q-type-object.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** Five tiny design tiles sit between the words of a sentence, then fall out of it and land in an editor timeline; scroll up and they go home. The explanation and the demonstration are the same objects.
 - **Contexts:** tools built from blocks; ingredients, parts or plugins; explaining an integration
 - **Not for:** Body copy that must be read quickly or translated often.
@@ -125,7 +125,7 @@ Also: [Type set like an object](q-type-object.md)
 
 Also: [Transitions made of paper and sheets](q-sheet-material.md), [One signature move, everything else quiet](q-one-signature.md)
 
-- **Status:** candidate, not yet judged by the owner. Show it live before you lean on it.
+- **Status:** a newer find. Open it before you lean on it.
 - **Why it is good:** The logo is a four by four pixel mark, so covers, image reveals and the seams between sections are all drawn in that square, in the logo's own drawing order. It cannot be swapped to another brand. The client list stays a plain table with moving thumbnails. Awwwards Site of the Month, July 2026.
 - **Contexts:** agencies and studios; brands with a geometric logo; page transitions
 - **Not for:** Copying the opening: several seconds of black before any content.

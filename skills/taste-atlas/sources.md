@@ -3,7 +3,7 @@
 The point of these sources is to know **what exists and what can be built**. A paywall on a prompt or on code does not hide the result: the live site, the preview video or the demo shows it. Look at it, understand it, build your own.
 
 ## Look, then rebuild
-1. **Open the reference live** in the browser (vibe-browser, Playwright, or the owner's screen). Record a short clip ([`scripts/verify.mjs`](scripts/README.md) `ref <url>` captures stills and `strip` frame strips; a screen recording catches motion).
+1. **Open the reference live** in the browser (vibe-browser, Playwright, or the user's screen). Record a short clip ([`scripts/verify.mjs`](scripts/README.md) `ref <url>` captures stills and `strip` frame strips; a screen recording catches motion).
 2. **Name what you see:** the element, the trigger (load, scroll, hover, tap, drag), the properties that change (position, scale, clip, blur, colour), the timing (duration, delay, stagger, spring or ease), what stays still.
 3. **Measure, don't guess:** step through the recording frame by frame; read the DOM and CSS in DevTools when the site is public; note sizes at 390 and 1440.
 4. **Rebuild from free parts:** CSS, Motion, GSAP (free), View Transitions, Paper Shaders, three.js, the open registries below; Reanimated, Gesture Handler, Skia and expo-haptics on mobile.
@@ -11,7 +11,7 @@ The point of these sources is to know **what exists and what can be built**. A p
 
 **Licence lines that stay:** don't paste their code or their prompt text into a product; don't copy their images, fonts, logos or 3D files; a mechanic, a layout idea or a timing is free to learn from. Copyable licences (MIT, Apache-2.0, ISC, CC0) may be copied with the notice. Full list with licence classes: [`techniques/libraries.md`](techniques/libraries.md).
 
-## Sources (owner-approved 10 Dec 2026)
+## Sources
 | Source | What you get | Free part | Paid part | Best for |
 |---|---|---|---|---|
 | **Details** (details.so) | Hand-picked details from top live sites, filed by element (hero, footer, navigation, button, services, scroll and page transitions); remix to a prompt; MCP | browse | Pro $9/mo, Vault $19/mo (code + MCP) | finding 3–5 real options for one element |
@@ -24,17 +24,17 @@ The point of these sources is to know **what exists and what can be built**. A p
 | **getlayers.ai** (Textura) | Whole-site prompts; 13 free tools (text animation, cursors, ASCII, SVG to 3D, gradients) | free layers + tools | $139+ lifetime | cinematic references, free tools |
 | **MotionSites** | Interactive site designs with prompts | browse | $129 / 3 months | looks to study |
 | **Paper Shaders** (shaders.paper.design) | Grain, dither, halftone, fluted glass, paper, water, liquid metal, mesh gradients | all, Apache-2.0 | — | backgrounds and surfaces |
-| **React Three Fiber** | Real 3D scenes | all, MIT | — | only when 3D is the signature (owner: maybe) |
+| **React Three Fiber** | Real 3D scenes | all, MIT | — | for a React project |
 | Godly, Awwwards, Land-book, Siteinspire, Mobbin (free: 4 screens/app) | Galleries of live sites and apps | browse | Mobbin full | wide looking |
 
-**Breakdowns of award sites, found 24 Dec 2026, not yet approved by the owner:** [Animorio journal](https://animorio.com/en/journal) and [Rick Xi](https://rickcreates.com/design) describe how recent winners move, with timings. Our own measurements are in [sites/teardowns](sites/teardowns/README.md).
+**Breakdowns of award sites, found 24 Dec 2026:** [Animorio journal](https://animorio.com/en/journal) and [Rick Xi](https://rickcreates.com/design) describe how recent winners move, with timings. Our own measurements are in [sites/teardowns](sites/teardowns/README.md).
 
-Not used: liquid-glass-js (owner: no; iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat, uberdesigner (its [licence](https://uberdesigner.ai/license), read 25 Dec 2026, forbids using its templates for a tool that generates designs or prompts; open it only when the user asks and has their own account).
+Not used: liquid-glass-js (iOS has native glass), paying for prompt shops (we rebuild from looking), prompts.chat, uberdesigner (its [licence](https://uberdesigner.ai/license), read 25 Dec 2026, forbids using its templates for a tool that generates designs or prompts; open it only when the user asks and has their own account).
 
 ## App screens and motion
 Use the [app index](mobile/apps.md), [structure](mobile/structure.md) and [mobile styles](styles/mobile.md) first. The [element pages](elements/README.md) pair specific screens with ordinary examples. Treat motion inferred from stills as a suggestion.
 
-Checked 14 Dec 2026, not yet rated by the owner. How to use them: [mobile/references.md](mobile/references.md).
+Checked 14 Dec 2026. How to use them: [mobile/references.md](mobile/references.md).
 
 | Source | What you get | Free part | Paid part | Best for |
 |---|---|---|---|---|

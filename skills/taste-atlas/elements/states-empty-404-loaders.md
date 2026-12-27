@@ -2,7 +2,7 @@
 
 **Job:** turn a dead end into a next step; show progress honestly.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#states-empty-404-loaders) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#states-empty-404-loaders) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Live |
@@ -18,8 +18,6 @@
 | Live state at a glance | The state lives on the item itself (Dynamic Island, Flighty) | references below |
 | A miss is not a failure | Rest days keep the streak alive; the empty day is framed as recovery | Gentler Streak, ADA 2024 (https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102) |
 | Something to play with while waiting | The logo is a fidget spinner | Arc Search (https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080) |
-
-**2 + 1 here:** the third colour on the action that gets people out of the state.
 
 ## Native
 Skeletons at the final row height and radius; `expo-image` with a blurhash `placeholder` and `transition`; `RefreshControl` for refresh, distinct from first load; an offline banner with cached content; errors inline with a retry, never `Alert.alert`. Every data screen has empty, error, offline and refresh branches ([mobile/slop.md](../mobile/slop.md)).

@@ -2,7 +2,7 @@
 
 **Job:** show where something came from and where it went, so nothing teleports.
 
-**Owner's verdicts first:** [library block](../library/INDEX.md#transitions) (★ loved, ✓ good, ✗ rejected; run any id with `../library/view.html?id=<id>`).
+**Running pieces:** [the list](../library/INDEX.md#transitions) (★ favourite, ✓ good). `node <skill>/scripts/take.mjs <id> <folder>` copies one into the project.
 
 ## Ways to do it
 | Way | What happens | Build |
@@ -15,8 +15,6 @@
 | Zoom through | You fly into a detail of this page and it is the next page | scale from the detail's centre |
 | Paper | Pages tear, peel or turn like sheets | reference quality "Transitions made of paper and sheets" |
 | Section change | The end of one section becomes the start of the next | Details has a filter for them (Page Transitions, Section Transitions) |
-
-**2 + 1 here:** no third colour in transitions; they carry the surfaces they move.
 
 - **App specifics** ([motion contract](../mobile/motion.md)): a tab slides the way you tapped (Family); a multi-step tray changes height per step; a pending spinner flies to where the task now lives; the tuner moves from the outer to the inner display when a foldable opens (Guitar Wiz, ADA 2026, https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002).
 - **Native build:** app demos in the [native block](../native/INDEX.md#transitions); expo-router `Link.AppleZoom` + `Link.AppleZoomTarget` for a zoom from thumbnail to screen (iOS 18+, alpha since SDK 55, degrades to a push: https://docs.expo.dev/router/advanced/zoom-transition/); Reanimated `sharedTransitionTag`, on by default from 4.8 (the lab runs 4.7.1); layout transitions for anything that stays on screen.
