@@ -28,7 +28,11 @@ uv run --python 3.13 --with bpy --with pillow example_jar.py out --quick      # 
 3. **Add its company:** the ingredients, the tool, the hand-sized thing beside it.
 4. **Light it like a packshot:** one large window from the side, a strip behind for a bright edge, a coloured ground. Long lens, camera a little above.
 5. **Render small, look, correct**, five to ten times: quick renders take seconds. Then render large in the background.
-6. **Take it to the page:** stills and cut-outs where it stands; 24 to 60 frames where it turns; a GLB with [baked light](recipes/blender/studio.py) where people hold it. For glass, liquid and chrome in three.js export plain shapes and use physical materials with an environment ([scenes](scenes.md)).
+6. **Take it to the page:** stills and cut-outs where it stands; `layers` where people put things in and take them out; 24 to 60 frames where it turns, opens, melts or wilts; a GLB with [baked light](recipes/blender/studio.py) where people hold it. For glass, liquid and chrome in three.js export plain shapes and use physical materials with an environment ([scenes](scenes.md)).
+
+**Living and complicated things** come from one good part repeated with small differences. A leaf is a strip along a bent line: give it a width, a fold, a wave, a lighter midrib and some light coming through, then place forty with random turn, size and tone. That made [six recognisable house plants](../builds/fernway/making/plants.py) in about 150 lines, with one number that makes them wilt. The same goes for feathers, scales, tiles, bread crust, crowds.
+
+**Draft first.** Render everything at half size with 10 to 16 samples, build the whole page with those, and start the final renders in the background when the layout is right. Render time is then never what you wait for.
 
 ## Pipelines that worked (sites built with an agent)
 

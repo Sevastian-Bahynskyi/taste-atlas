@@ -23,6 +23,8 @@ Most library pieces take three useful options: `pictures: ["a.jpg", …]` puts y
 | **edges like thick glass** (one family, all with your pictures) | ★ `r11-align-glass-gallery` · `-glass-carousel` · `-glass-stream` · `-glass-feed` · `-melt-row` · `-side-push` · `-orb-marquee` · `-flare-duo` · `-twist-band` · `-marquee` |
 | **screens and projects, wide** | ★ `r10-bend-arc` frames on a drum, thrown with weight · ★ `r4-velocity-gallery` / `velocity-ribbon` pictures that smear with speed and land sharp |
 
+**Let people put it together:** a room they furnish, a box they fill, a table they lay. Render the empty set and every thing as a layer with its own shadow (`layers` in [the Blender studio](techniques/assets.md#a-model-of-your-own)); a press puts it in or takes it out, and the price follows. [Fernway](builds/fernway/README.md) does this with six plants in an office.
+
 A display is there to choose from: each item needs its name, its price or fact, and a way in. Put a plain list or grid one press away when people need to compare.
 
 ## One object

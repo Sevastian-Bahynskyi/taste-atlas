@@ -28,6 +28,12 @@ Why: two agents of equal strength built the same shop from the same request. One
 
 Running pieces and what people liked and rejected; the table of typical AI looks; the bans on status dots and side stripes; light, lens and material tables; the drawing and gradient pages; motion timing; phone limits; page types; 25 sites taken apart; the kit; the tools that take pictures.
 
+## Tried on a real case
+
+[Fernway](../skills/taste-atlas/builds/fernway/README.md) is a page written to have every sign in the book, then changed by following `change.md`. Signs found by `audit`: 11 kinds before, none after. Pictures: none before, on every screen after. What the try-out taught went back into the skill: layers with their own shadow, draft renders first, phones get their own arrangement.
+
+This was done by the same agent that wrote the pipeline, so it shows that the route works, not that a stranger's agent will walk it as well.
+
 ## What it still can't promise
 
 - Whether the new version beats no atlas is not shown yet. It needs the same blind test: one subject, three builds (no atlas, old, new), judged without knowing which is which.

@@ -224,3 +224,43 @@ def model(path, objects, bake=1024):
         o.select_set(False)
     for o in objects: o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=os.path.abspath(path), use_selection=True, export_image_format="WEBP" if bake else "AUTO")
+
+
+def layers(folder, groups, width=1600, height=900):
+    """One scene whose things can come and go on the page: the empty set, and every group {name: [objects]} as a cut-out that
+    carries its own shadow. Stack them in the page in per cent of the picture (layers.json has the boxes, far things first),
+    and people can furnish the room, fill the box, dress the table. Text can stand between the set and the things."""
+    import json
+    import numpy as np
+    from PIL import Image, ImageFilter
+    os.makedirs(folder, exist_ok=True)
+    movable = {o for objects in groups.values() for o in objects}
+    stage = [o for o in bpy.context.scene.objects if o.type == "MESH" and o not in movable]
+
+    def shot(only, cutout=False):
+        for name, objects in groups.items():
+            for o in objects: o.hide_render = name != only
+        still(f"{folder}/_shot.png", width, height, cutout)
+        return np.asarray(Image.open(f"{folder}/_shot.png").convert("RGBA")).astype(float) / 255
+
+    light = lambda a: a[..., :3] @ np.array([.3, .59, .11]) + .02
+    empty, boxes = shot(None), {}
+    Image.fromarray((empty[..., :3] * 255).astype("uint8")).save(f"{folder}/empty.webp", quality=86)
+    for name in groups:
+        full = shot(name)
+        for o in stage: o.is_holdout = True   # the set hides what stands behind it, and is itself left out
+        shape = shot(name, cutout=True)[..., 3]
+        for o in stage: o.is_holdout = False
+        shade = np.clip(1 - light(full) / light(empty) - .035, 0, 1)   # how much darker the thing makes the set
+        shade = np.asarray(Image.fromarray((shade * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1))) / 255
+        alpha = shape + (1 - shape) * shade
+        tone = np.clip(full[..., :3] * (shape / np.maximum(alpha, 1e-4))[..., None], 0, 1)
+        ys, xs = np.where(alpha > .03)
+        x0, y0, x1, y1 = max(xs.min() - 4, 0), max(ys.min() - 4, 0), min(xs.max() + 5, width), min(ys.max() + 5, height)
+        picture = Image.fromarray((np.dstack([tone, alpha]) * 255 + .5).astype("uint8"), "RGBA")
+        picture.crop((x0, y0, x1, y1)).save(f"{folder}/{name}.webp", quality=84)
+        boxes[name] = dict(x=x0 / width, y=y0 / height, w=(x1 - x0) / width, h=(y1 - y0) / height)
+    os.remove(f"{folder}/_shot.png")
+    with open(f"{folder}/layers.json", "w") as f: json.dump(boxes, f, indent=1)
+    for objects in groups.values():
+        for o in objects: o.hide_render = False

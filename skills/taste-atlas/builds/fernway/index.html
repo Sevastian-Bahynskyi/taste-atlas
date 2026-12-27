@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernway: big plants for offices in Ghent, by the month</title>
+<meta name="description" content="Rent big plants for your office in Ghent, from €8 a month. We bring them, water them every week and replace tired ones within 48 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 30C14 20 5 20 4 6c12 0 14 8 13 16 1-7 5-11 11-11 0 8-5 12-11 13z' fill='%231f6b3a'/%3E%3C/svg%3E">
+<link rel="preload" href="type/BagelFatOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Fernway</a>
+  <nav aria-label="Main"><a href="#p">Plants</a><a href="#f">Care</a><a href="#c">Order</a></nav>
+</header>
+
+<main id="top">
+<section class="room" aria-label="Your office with plants">
+  <div class="stage" data-stage>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/tall-empty.webp"><img class="empty" src="img/wide-empty.webp" alt="A sunny office with tall windows, a pink wall, a blue door and a long table"></picture>
+    <div class="wall"><h1>Big plants <br>for your office</h1></div>
+    <div class="layers" data-layers></div>
+  </div>
+  <p class="intro">We bring them, water them every week and take the tired ones away. In Ghent, from €8 a month.</p>
+</section>
+
+<section class="row" id="p" aria-labelledby="p-h">
+  <div class="pin">
+    <div class="track" data-track><h2 id="p-h">Six plants at their real height</h2><div class="floor" data-floor></div></div>
+  </div>
+</section>
+
+<section class="care" id="f" aria-labelledby="f-h">
+  <div class="pin">
+    <h2 id="f-h"><span data-say="0">A gardener comes every week to water, prune and turn.</span><span data-say="1" aria-hidden="true">Sometimes a plant gets tired anyway.</span><span data-say="2" aria-hidden="true">Then a new one stands there within 48 hours. Free.</span></h2>
+    <div class="wilt"><canvas data-wilt width="1000" height="800" role="img" aria-label="A monstera that slowly droops and is replaced by a fresh one"></canvas></div>
+  </div>
+</section>
+
+<section class="order" id="c" aria-labelledby="c-h">
+  <div class="stage evening"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/tall-evening.webp"><img src="img/wide-evening.webp" alt="The same office in the evening, with the lamp on over the table and the plants around it" loading="lazy"></picture></div>
+  <form class="slip" data-form action="mailto:hello@fernway.example" novalidate>
+    <h2 id="c-h">In your office by <span data-date>next week</span></h2>
+    <ul class="slip-list" data-list></ul>
+    <p class="slip-sum"><span>Every month</span><b data-sum>€97</b></p>
+    <p class="slip-what">Delivery, the weekly gardener and new plants for tired ones are in the price.</p>
+    <label>Company<input name="company" autocomplete="organization" required></label>
+    <label>Address in Ghent<input name="address" autocomplete="street-address" required></label>
+    <button class="go" type="submit">Write the email to Fernway</button>
+    <p class="slip-after" data-after role="status">It opens in your own mail, ready to send.</p>
+  </form>
+</section>
+</main>
+
+<footer><p>Fernway, Ghent</p><p><a href="mailto:hello@fernway.example">hello@fernway.example</a></p></footer>
+
+<a class="sum" href="#c" data-bar><span data-count>6 plants</span><b data-sum>€97</b><span>a month</span><i>Order</i></a>
+<script type="module" src="site.js"></script>
+</body>
+</html>

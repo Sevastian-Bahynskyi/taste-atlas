@@ -95,4 +95,6 @@ node <skill>/scripts/verify.mjs beside <new page> --with <old page>,<a page you 
 
 The old page must look clearly weaker at a glance. If the difference needs explaining, you haven't gone far enough. Then the rounds in [bar.md](bar.md) and step 8 of [make.md](make.md), plus the list from step 0: every form, link and address still works.
 
+**An example, start to finish:** [Fernway](builds/fernway/README.md), a plant rental page with every sign in [slop.md](slop.md), before and after.
+
 Tell them: what you changed and why, band by band in short lines; what you kept; what they need to supply (photos, true numbers); what you checked.

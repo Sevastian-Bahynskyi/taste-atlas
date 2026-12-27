@@ -1,9 +1,10 @@
 # Finished builds
 
-Complete pieces made with this skill by an agent that had only the brief and the skill. Read one to see how a brief became an idea, a storyboard and a page. Take the method, not the look: yours comes from [your own subject](../make.md#2-find-the-picture-that-makes-people-want-it).
+Complete pieces made with this skill. Read one to see how a brief became an idea and a page. Take the method, not the look: yours comes from [your own subject](../make.md#2-find-the-picture-that-makes-people-want-it).
 
 | Build | Brief | Idea | Worth learning |
 |---|---|---|---|
+| [Fernway](fernway/README.md) | **an existing page** for renting office plants that looked like every AI page; make it good | the office itself: put plants in, take them out, see the price | the whole of [change.md](../change.md) on one page, before and after; every thing a layer with its own shadow; a wilting plant under the scroll |
 | [Leaven](leaven/README.md) | SaaS that plans a bakery's night; quiet business, distinctive page, no WebGL | the site is one night read backwards from opening time, until one loaf un-bakes into its leaven | a product that demonstrates itself; dough and crust rendered offline and shipped as pictures; a scroll that is the clock; a tested planner behind the drawing |
 | [Low Water](low-water/README.md) | an inn on a tidal island; showpiece with a real booking | the sea floods the page, and you book the dry hours | words as ground with a height; computed water; always a way to dry words |
 | [The Rail](the-rail/README.md) | a racecourse with race days, runners, going and tickets; showpiece, no WebGL | horses gallop behind a fence only while you move, by a real barrier grid | one old trick used in a new way by every section; a drawn gallop rig; a true slit-scan photo finish |
