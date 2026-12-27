@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inspectMarkers } from "../skills/taste-atlas/scripts/markers.mjs";
-import { covered, inspectLook, noteSeen, readFrames } from "../skills/taste-atlas/scripts/look.mjs";
+import { covered, inspectLook, measureInk, noteSeen, overflow, readFrames } from "../skills/taste-atlas/scripts/look.mjs";
+import { digest, findings, readSession, requirements, sourceVersion, visitProof } from "../skills/taste-atlas/scripts/proof.mjs";
 
 const script = name => fileURLToPath(new URL("../skills/taste-atlas/scripts/" + name + ".mjs", import.meta.url));
 function run(name, ...args) {
@@ -111,7 +112,7 @@ test("finish hints and counts stay inside native files and omit source values", 
 const browserOptions = { skip: !process.env.PLAYWRIGHT_FROM && "Set PLAYWRIGHT_FROM for browser tests" };
 test("rendered CSS detects decoration while keeping data marks and ordinary controls", browserOptions, async t => {
   const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
   t.after(() => browser.close());
   const page = await browser.newPage();
   const css = '<style>article{position:relative;padding:16px}i,span::before{display:inline-block;width:9px;height:9px;background:green;border-radius:50%}span::before{content:""}</style>';
@@ -141,11 +142,12 @@ test("rendered CSS detects decoration while keeping data marks and ordinary cont
 
 test("the look audit separates broken pages from generic ones and passes a sound page", browserOptions, async t => {
   const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const look = async (html, head = '<title>T</title><meta name="description" content="d">') => {
     await page.setContent(`<!doctype html><html lang="en"><head>${head}</head><body style="font-family:Georgia">${html}</body></html>`);
+    await measureInk(page);
     return page.evaluate(inspectLook, false);
   };
   const names = list => list.join(" | ");
@@ -158,9 +160,16 @@ test("the look audit separates broken pages from generic ones and passes a sound
   assert.match(names(hidden.broken), /1 × low contrast text/);
   assert.match(names((await look("<h1>A</h1>", "")).broken), /missing title \| missing description/);
 
-  // text over a picture can't be measured, so it isn't reported
-  const photo = await look('<h1>A</h1><div style="background:url(data:,)"><p style="color:#eee">On a photo</p></div>');
-  assert.doesNotMatch(names(photo.broken), /contrast/);
+  const over = colour => look(`<div style="position:absolute;inset:0;background:linear-gradient(${colour},${colour})"></div><p style="position:relative;color:#eee">On a picture</p>`);
+  assert.deepEqual((await over("#111")).broken, []);
+  assert.match(names((await over("#fff")).broken), /low contrast/);
+  const scene = colour => look(`<canvas width="900" height="200" style="position:absolute;inset:0"></canvas>
+    <script>document.querySelector("canvas").getContext("2d").fillRect(0,0,900,200)</script>
+    <h1 style="position:relative;color:${colour}">On a canvas</h1>`);
+  assert.deepEqual((await scene("#fff")).broken, []);
+  assert.match(names((await scene("#111")).broken), /low contrast/);
+  const copy = await look('<div style="background:white"><p style="color:white;margin:0">Two colours</p><p style="position:absolute;left:8px;top:8px;color:black;margin:0" inert>Two colours</p></div>');
+  assert.deepEqual(copy.broken, []);
 
   const card = '<div><svg width="24" height="24"></svg><h3>Fast</h3><p>Very fast</p></div>';
   const generic = await look(`<h1 style="background:linear-gradient(90deg,#7c3aed,#6366f1);background-clip:text;color:transparent">Supercharge</h1>
@@ -168,11 +177,24 @@ test("the look audit separates broken pages from generic ones and passes a sound
   assert.match(names(generic.generic), /gradient text/);
   assert.match(names(generic.generic), /purple gradient/);
   assert.match(names(generic.generic), /row of equal cards/);
+  assert.match(names(generic.generic), /stock phrases/);
+  const defaults = await look(`<style>body{background:#fff5e3}h1,h2{text-align:center;font-family:serif}small{font:12px monospace}button{height:44px}</style>
+    <main><h1>Title</h1><button>🚀 Go</button><button>Read</button></main>
+    ${"<small>LABEL</small><h2>Section</h2>".repeat(3)}
+    <div><p>100 teams</p><p>50 cities</p><p>3x faster</p></div>
+    ${Array.from({ length: 10 }, (_, i) => `<span style="font-size:${12 + i}px">size</span>`).join("")}`);
+  assert.deepEqual(defaults.broken, []);
+  for (const hint of ["small label", "centred headline", "section headings are centred", "emoji", "big numbers", "font sizes", "cream ground"]) {
+    assert.ok(names(defaults.generic).includes(hint), hint);
+  }
+  const plain = await look('<p style="font-family:Arial">Words</p>');
+  assert.match(names(plain.generic), /default typefaces/);
+  assert.deepEqual(plain.broken, []);
 });
 
 test("the audit knows text that fades on leaving, and large text under a fixed label", browserOptions, async t => {
   const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   await page.setContent('<!doctype html><html lang="en"><title>T</title><meta name="description" content="d"><h1>A</h1><h2 id="gone">Shown, then faded</h2><h2 style="opacity:0">Never</h2>');
@@ -182,14 +204,14 @@ test("the audit knows text that fades on leaving, and large text under a fixed l
 
   const label = (style) => `<body style="margin:0"><a style="position:fixed;left:0;top:0;width:200px;height:60px;${style}">Logo</a><p style="margin:0;font:60px/60px serif">The last line of the page</p>`;
   await page.setContent(label("background:#fff"));
-  assert.deepEqual(await page.evaluate(covered), ["The last line of the page"]);
+  assert.deepEqual(await page.evaluate(covered), ["p at 0,0"]);
   await page.setContent(label("left:auto;right:0;background:#fff"));
   assert.deepEqual(await page.evaluate(covered), []);
 });
 
 test("the story numbers tell a full colourful screen from an empty grey one", browserOptions, async t => {
   const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 700, height: 440 } });
   const shot = async (css) => { await page.setContent(`<body style="margin:0;height:100vh;background:${css}">`); return "data:image/png;base64," + (await page.screenshot()).toString("base64"); };
@@ -197,6 +219,159 @@ test("the story numbers tell a full colourful screen from an empty grey one", br
   const [a, b, c] = await page.evaluate(readFrames, [[plain, plain, full], 1]);
   assert.deepEqual([a.filled, a.change, b.change], [0, null, 0]);
   assert.ok(c.filled > 90 && c.colour > 80 && c.change > 25 && a.colour < 5, JSON.stringify(c));
+});
+
+test("reading size, tap area, metadata and line length stay separate", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const doc = '<!doctype html><html lang="en"><title>Bakery</title><meta name="description" content="Hours"><body>';
+  await page.setContent(doc + '<h1 style="display:contents"><span>Opening</span></h1><p style="font-size:11px">Open today</p><button style="width:44px;height:44px">Buy</button><img alt="">');
+  assert.deepEqual((await page.evaluate(inspectLook, true)).broken, []);
+  await page.setContent('<html lang=" "><title> </title><meta name="description" content=" "><p style="font-size:10px">Some text</p><button style="width:12px;height:12px;padding:0"></button><img>');
+  const bad = await page.evaluate(inspectLook, true);
+  for (const what of ["missing title", "missing lang", "missing description", "without alt", "under 11 px", "tap target"]) assert.ok(bad.broken.some(s => s.includes(what)), what);
+  for (const width of [400, 1200]) {
+    await page.setContent(doc + `<p style="max-width:${width}px">${"Baking bread by hand. ".repeat(14)}</p>`);
+    const { broken, generic } = await page.evaluate(inspectLook, true);
+    assert.deepEqual(broken, []);
+    assert.equal(generic.some(s => s.includes("line longer")), width === 1200);
+  }
+  await page.setContent(doc + '<a href="#main" style="position:absolute;clip-path:inset(50%);width:1px;height:1px">Skip</a><div style="width:1500px;height:40px"></div>');
+  assert.deepEqual((await page.evaluate(inspectLook, true)).broken, []);
+  assert.ok(await page.evaluate(overflow) > 0);
+  await page.addStyleTag({ content: "body {overflow-x: clip}" });
+  assert.equal(await page.evaluate(overflow), 0);
+});
+
+test("rotating steps, collapsed answers and the bottom edge before the last stop", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.setContent(`<style>ol {display:grid} li {grid-area:1/1} li+li,#answer {opacity:0}</style>
+    <ol><li><h3>One</h3></li><li><h3>Two</h3></li></ol>
+    <button aria-controls="answer" aria-expanded="false">More</button><p id="answer">Details</p>
+    <a aria-current="true">Home</a><p style="opacity:0">Missing</p>`);
+  await page.evaluate(noteSeen);
+  assert.match((await page.evaluate(inspectLook)).broken.join(), /1 × text still invisible.*p at/);
+  const bar = '<nav style="position:fixed;inset:auto 0 0;background:black;height:64px;z-index:2"></nav>';
+  await page.setContent(bar + '<button style="position:absolute;top:800px">Copy command</button>');
+  assert.deepEqual(await page.evaluate(covered, { end: false }), []);
+  assert.match((await page.evaluate(covered, { end: true })).join(), /button/);
+  await page.setContent(bar + '<a style="position:absolute;top:800px;clip-path:inset(50%)">Skip</a>');
+  assert.deepEqual(await page.evaluate(covered), []);
+  await page.setContent('<section data-step="0"><button>Show</button><p class="reply" style="opacity:0">Yes</p><p class="reply" style="opacity:0">No</p><p style="opacity:0">Broken</p></section>');
+  assert.match((await page.evaluate(inspectLook)).broken.join(), /1 × text still invisible/);
+});
+
+function sessionLog(url) {
+  const call = (name, args, result = { code: "ok" }) => [
+    "### Tool call: browser_" + name, "- Args", "```json", JSON.stringify(args), "```",
+    "- Result", "```json", JSON.stringify(result), "```", "",
+  ].join("\n");
+  return call("resize", { width: 390, height: 844 }) + call("navigate", { url }) +
+    call("mouse_wheel", { deltaY: 500 }) + call("click", { target: "button" }) +
+    call("type", { text: "private input" }) + call("console_messages", {}, { result: "Total messages: 0" });
+}
+
+test("only completed calls on this page count, without copying typed input", () => {
+  const url = "http://localhost:5000/test/", other = url + "next/";
+  const log = sessionLog(url + "#item");
+  const calls = readSession(log, url);
+  assert.deepEqual(Object.keys(calls).sort(), ["click", "console", "keyboard", "phone", "scroll"]);
+  assert.doesNotMatch(JSON.stringify(calls), /private/);
+  assert.equal(readSession(log, other), null);
+  const partial = log.replace('"deltaY":500', '"deltaY":0').replace('"width":390', '"width":1440')
+    .replace("browser_click", "browser_snapshot").replace("browser_type", "browser_hover").replace('{"result":"Total messages: 0"}', '{"error":"failed"}');
+  assert.deepEqual(readSession(partial + sessionLog(other), url), {});
+  assert.equal(visitProof(url, "no-such-session.md").missing.length, 5);
+});
+
+test("distinct edits with pictures count as rounds, and an exception is specific to one finding", t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-proof-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const src = join(dir, "src"), file = join(src, "page.html"), steps = [];
+  mkdirSync(src);
+  const check = job => requirements(job, steps, dir, sourceVersion(src, dir), { calls: {} });
+  writeFileSync(file, "<p>Open now</p>");
+  assert.deepEqual(check("fix").missing, []);
+  assert.deepEqual(check("part").missing, []);
+  assert.equal(check("new").missing.length, 1);
+  assert.equal(check("change").missing.length, 2);
+  for (const word of ["one", "one", "two", "three"]) {
+    writeFileSync(file, "<p>" + word + "</p>");
+    const version = sourceVersion(src, dir);
+    const shot = word + ".png";
+    writeFileSync(join(dir, shot), word);
+    steps.push({ tool: "beside", version, pictures: [{ file: shot, hash: digest(word) }] });
+  }
+  assert.equal(check("new").rounds, 3);
+  assert.equal(check("change").missing.length, 1);
+  steps.push({ ...steps[0], tool: "map" });
+  assert.deepEqual(check("change").missing, []);
+  rmSync(join(dir, "two.png"));
+  assert.equal(check("new").rounds, 2);
+  const items = ["390 small control", "1440 small control"];
+  const { allowed, broken } = findings(items, new Map([[digest(items[0]).slice(0, 8), "A diagram key"]]));
+  assert.match(allowed.join(), /A diagram key/);
+  assert.match(broken.join(), /1440/);
+});
+
+test("gate checks the pictures and the live revision, never fails on decoration alone", browserOptions, t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-gate-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const file = join(dir, "index.html"), css = join(dir, "page.css"), out = join(dir, "verify");
+  const gate = (...args) => run("verify", "gate", file, "--out", out, ...args);
+  writeFileSync(css, "article { border-left:5px solid purple; padding:16px }");
+  writeFileSync(file, '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><meta name="description" content="Bread"><title>Bakery</title><link rel="stylesheet" href="page.css"><article>Open at seven</article>');
+  const good = gate("--job", "fix", "--no-mcp", "Automated fixture");
+  assert.equal(good.status, 0, good.stdout + good.stderr);
+  assert.match(good.stdout, /^NO PLAYWRIGHT MCP. Automated fixture[\s\S]*MUST FIX\n- None[\s\S]*LOOK AT THIS[\s\S]*side stripe/);
+  assert.equal(gate("--check").status, 0);
+  const proof = JSON.parse(readFileSync(join(out, "proof.json")));
+  assert.deepEqual(proof.steps.map(s => s.tool), ["audit", "story", "shoot"]);
+  assert.ok(proof.steps.every(s => s.pictures.length >= 2));
+  assert.ok(proof.gate.gpu);
+  writeFileSync(css, "article { color: red }");
+  assert.match(gate("--check").stderr, /OUT OF DATE/);
+  const bad = gate("--no-mcp", " ");
+  assert.equal(bad.status, 2);
+  assert.equal(gate("--allow", "12345678= ").status, 2);
+  writeFileSync(file, '<div style="width:2000px">Overflow</div><script>console.error("private debug text")</script>');
+  const fail = gate("--session", join(dir, "missing.md"));
+  assert.equal(fail.status, 1, fail.stderr);
+  for (const issue of ["overflow", "browser errors", "compare rounds 0/3", "Playwright MCP needs"]) assert.ok(fail.stdout.includes(issue), issue);
+  assert.doesNotMatch(fail.stdout, /private debug text/);
+});
+
+test("change uses an original map, three comparison pictures, the MCP visit and written reasons", browserOptions, t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-compare-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const file = join(dir, "page.html"), session = join(dir, "session.md"), out = join(dir, "proof");
+  const url = "http://localhost:5000/test/";
+  const verify = (tool, ...args) => run("verify", tool, file, "--source", dir, "--out", out, ...args);
+  const write = words => writeFileSync(file, `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Bakery</title><h1>${words}</h1>`);
+  writeFileSync(session, sessionLog(url));
+  write("Original");
+  assert.equal(verify("map").status, 0);
+  const reference = join(out, "band-390-01.png");
+  for (const version of ["First", "First", "Second", "Third"]) {
+    write(version);
+    const result = verify("beside", "--with", reference);
+    assert.equal(result.status, 0, result.stderr);
+  }
+  const allow = ["390", "1440"].flatMap(view => ["--allow", digest(view + " missing description").slice(0, 8) + "=Private preview"]);
+  const report = verify("gate", "--job", "change", "--session", session, "--mcp-url", url, ...allow);
+  assert.equal(report.status, 0, report.stdout + report.stderr);
+  assert.match(report.stdout, /3 compare rounds/);
+  assert.match(report.stdout, /Allowed .*Private preview/);
+  const proof = JSON.parse(readFileSync(join(out, "proof.json")));
+  assert.doesNotMatch(JSON.stringify(proof), /private input/);
+  assert.equal(verify("gate", "--check").status, 0);
+  rmSync(join(out, proof.steps.find(step => step.tool === "beside").pictures[0].file));
+  assert.equal(verify("gate", "--check").status, 1);
 });
 
 test("ordinary words find something to show", () => {
@@ -225,6 +400,7 @@ test("drawn recipes can be found and their files exist", () => {
 test("everyone gets the same Playwright MCP: this repo, the skill's commands and the README", () => {
   const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
   const { command, args } = JSON.parse(read(".mcp.json")).mcpServers.playwright;
+  assert.ok(args.includes("--save-session"));
   const add = "mcp add playwright -- " + [command, ...args].join(" ");
   const skill = read("skills/taste-atlas/SKILL.md");
   assert.ok(skill.includes("claude " + add) && skill.includes("codex " + add));

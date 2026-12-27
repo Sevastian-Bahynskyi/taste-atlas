@@ -2,7 +2,7 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@playwright/mcp@latest", "--caps=vision", "--isolated"]
+      "args": ["@playwright/mcp@latest", "--caps=vision", "--isolated", "--save-session"]
     }
   }
 }

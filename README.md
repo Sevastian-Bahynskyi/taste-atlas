@@ -84,10 +84,11 @@ ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas
 For websites it also needs the [Playwright MCP](https://github.com/microsoft/playwright-mcp) (Node 20), so your agent can use the page like a visitor. The skill checks for it and asks, or add it now:
 
 ```sh
-claude mcp add playwright -- npx @playwright/mcp@latest --caps=vision --isolated
+claude mcp add playwright -- npx @playwright/mcp@latest --caps=vision --isolated --save-session
+codex mcp add playwright -- npx @playwright/mcp@latest --caps=vision --isolated --save-session
 ```
 
-This repository brings it along in [`.mcp.json`](.mcp.json). Other design skills are optional. [Search and source review](skills/taste-atlas/scripts/README.md) run with Node 18+. The measuring tools also need Playwright and Chromium.
+This repository brings it along in [`.mcp.json`](.mcp.json). Restart the session after changing the command. The log includes what you type. Use test data and keep the log private. The [web gate](skills/taste-atlas/scripts/README.md#browser-verification) also needs Playwright and Chromium.
 
 **Upgrading from round 7:** remove the `taste-design`, `taste-audit` and `taste-fix` links; `taste-atlas` does all three jobs now.
 

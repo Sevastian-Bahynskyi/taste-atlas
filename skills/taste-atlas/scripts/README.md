@@ -32,31 +32,48 @@ node "<skill>/scripts/start-app.mjs" ./my-app                                 # 
 
 ## Browser verification
 
-These are the measurements. Using the page like a visitor is the job of the [Playwright MCP](../SKILL.md#before-a-web-job-the-playwright-mcp); a web job needs both.
+Use the [Playwright MCP](../SKILL.md#before-a-web-job-the-playwright-mcp) to visit the page. Use test data. Session logs include typed text. Keep them and the pictures private.
 
-`shoot` returns 1 for overflow, browser errors or suspected rendered markers. It prints counts and element coordinates without page text. Check the screenshots and source, correct confirmed problems and rerun. Document false positives. A clean run still needs human or agent visual inspection. Hidden states, canvas, embedded frames and arbitrary language or markup can evade detection.
+Run from the project with Playwright installed, or set `PLAYWRIGHT_FROM=/path/to/package.json`. The tools use full Chromium or installed Chrome. Set `CHROMIUM` to choose another executable. The report says when hardware graphics are unavailable.
 
-Captures for web work: showing options side by side, checking a build at phone and desktop width, and recording a live reference to rebuild from (see [`../sources.md`](../sources.md#look-then-rebuild)). Web only; for the app use the simulator. It needs Playwright from your own project (this repository has none): run it where `node_modules/playwright` exists, or set `PLAYWRIGHT_FROM=/path/to/package.json`. `CHROMIUM=/path/to/chrome` picks the browser binary.
+Use one URL and one private output folder per job. The default is `./verify/`. Here `verify` stands for `node "<skill>/scripts/verify.mjs"`.
 
 ```sh
-node "<skill>/scripts/verify.mjs" map page.html                         # an existing page: every band with its layout, spacing and pictures, a screenshot of each, and what stands out
-node "<skill>/scripts/verify.mjs" beside page.html --with https://a.com,shot.png   # your page over others on one sheet
-node "<skill>/scripts/verify.mjs" shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, sideways phone, 320 px, 200 % text; overflow + console errors
-node "<skill>/scripts/verify.mjs" audit page.html                       # scrolls the page, then lists what is broken and what looks generic, at 390 and 1440
-node "<skill>/scripts/verify.mjs" story page.html --frames 24           # the whole scroll on one contact sheet per viewport (--phone or --desktop for one)
-node "<skill>/scripts/verify.mjs" perf page.html                        # idle and main-thread cost at 390 px, 4× CPU throttle (nonzero exit on gate failure)
-node "<skill>/scripts/verify.mjs" strip page.html --sel .gallery --do hold   # frame strip: flick | hold | idle | tap | scroll | play
-node "<skill>/scripts/verify.mjs" shoot page.html --steps 6             # also first-screen shots at 6 scroll positions (pinned sections)
-node "<skill>/scripts/verify.mjs" ref https://example.com --steps 6     # private captures of a reference for the reviewer; blank frames skipped
+verify map <url> --out <folder>                       # before changing an existing page
+verify story <url> --out <folder>                     # the whole scroll at both sizes
+verify beside <url> --with <url>,<picture> --out <folder>
+verify gate <url> --job change --out <folder>
+verify gate <url> --check --out <folder>              # just before handover
 ```
 
-**Reading `audit`:** `broken` lines are measured (contrast, invisible text, targets, large text under a fixed bar, missing title) and fail the run. `generic` lines are patterns that make pages look alike: keep one only with a reason. Text over a photo, gradient or canvas can't be measured, so check it in the screenshots. A page of live interface miniatures reports their tiny labels too.
+| Job | What the gate needs |
+|---|---|
+| `new` (default) | Three [compare rounds](../bar.md#rounds). `beside` keeps a picture for each distinct version. |
+| `change` | Map the original page first. Then the same three rounds. |
+| `part`, `fix` | No compare rounds. |
+| `audit` | Inspect an unchanged page. This report only covers the audit. |
 
-**Reading `story`:** it prints how colourful, how filled and how changing the page is, and names the empty and the look-alike screens; [what the numbers mean](../bar.md#look). Then squint at the sheet. Neighbouring frames that look the same are dead scroll. One frame should clearly be the peak. The last frame should not be the emptiest.
+Every job needs the MCP visit. Open the URL, scroll with the wheel, click, press keys, try a phone size and read the console. The gate reads the latest matching `.playwright-mcp/session-*/session.md`. Use `--session <file>` for another log. For a file served separately to the MCP, give its address with `--mcp-url <url>`. If MCP cannot run, use `--no-mcp "reason"`. The reason heads the report.
 
-Reference captures are other people's work: keep them out of the repository.
+`gate` runs `audit`, `story` and `shoot`. Read `gate.txt` and open the pictures. `proof.json` holds the version, tools, picture hashes and MCP call numbers. A fresh pass is required to finish. `--check` fails if the page or evidence changed. Keep the same options for the source and output folders. For dynamic pages or lazy imports, use `--source <project-folder>` throughout. Otherwise the version uses same-origin files loaded by the opening view.
 
-Output goes to `--out` (default `./verify/`). Healthy numbers: 0 animation frames at rest, under 100 ms of main thread per second, no task over 200 ms. Headless GPU numbers say nothing about a mid-range Android; confirm there.
+- **MUST FIX** covers missing checks, browser errors, overflow, unreadable text, overlap at rest, small targets and missing metadata or image alternatives. For a deliberate finding, rerun with `--allow "id=reason"` using its printed ID. Repeat for another finding. The report prints the reasons. Missing proof still fails.
+- **LOOK AT THIS** points out [slop signs](../slop.md), long lines and stretches with little detail or change. Judge them from the pictures. They never fail a run.
+
+The audit samples the picture with and without text. Check canvas lettering, blends, embedded frames and hidden states by eye. A session log shows which controls you tried. Only you can say whether they worked.
+
+Run any measurement on its own. Use the same `--out` folder for the job.
+
+```sh
+verify audit <url>                          # scroll, readability and anchors at 390 and 1440
+verify shoot <url> --steps 6                # phone, desktop, full pages, dark, reduced motion, narrow, sideways and zoom
+verify strip <url> --sel .gallery --do hold # flick, hold, idle, tap, scroll or play
+verify perf <url>                           # idle and main-thread cost with 4× CPU throttle
+verify ref <url> --steps 6                  # private reference pictures
+```
+
+`shoot` fails on browser errors or sideways overflow. `perf` reports animation frames at rest, main-thread time, long tasks and memory. Confirm performance on a real phone.
+
 
 ## App verification (iOS Simulator)
 

@@ -3,6 +3,8 @@
 // Needs Playwright (this repo has no dependencies). It looks in your project, then in the global packages; if there is none it
 // prints the two commands that fetch one. PLAYWRIGHT_FROM=/path/to/a/package.json and CHROMIUM=/path/to/chrome override.
 //
+//   node verify.mjs gate <page> [--job new|change|part|fix|audit] [--check]
+//       Runs audit, story and shoot. See scripts/README.md for the evidence and exceptions.
 //   node verify.mjs map <page>
 //       Start here on a page that exists: its bands in order (heading, words, layout, share of pictures, padding, cards),
 //       the spacing, type, corners and colours really used, and a picture of each band at 1440 (band-NN.png) and 390.
@@ -26,21 +28,21 @@
 //       (auto-play-once effects).
 //
 //   node verify.mjs audit <page>
-//       Scrolls the whole page, then reads the rendered result at 390 and 1440: "broken" (invisible text, contrast, tap
-//       targets, line length, large text under a fixed bar after a menu link or at the end, missing title/alt) and "generic" (patterns that make pages look alike). Exit 1 if broken.
+//       Checks the page at 390 and 1440. Only broken lines fail. Long lines and style hints are for review.
 //   node verify.mjs story <page> [--frames 24] [--desktop | --phone]
 //       The whole scroll as one contact sheet per viewport, scrolled with a real wheel: judge pacing, contrast between
 //       neighbouring screens, dead stretches and where the peak falls. Look at this before single screenshots.
-//       Also prints how colourful, how filled and how changing the page is, and names the empty and the look-alike screens.
+//       Names stretches with little detail or change.
 //
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
+import { digest, findings, pageVersion, picturesIntact, requirements, sourceVersion, visitProof } from "./proof.mjs";
 import { inspectMarkers } from "./markers.mjs";
-import { covered, inspectLook, noteSeen, readFrames } from "./look.mjs";
+import { overflow, covered, inspectLook, noteSeen, readFrames, measureInk } from "./look.mjs";
 import { mapPage } from "./map.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
@@ -48,7 +50,7 @@ const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // healthy numbers
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
-if (!cmd || !target) { console.error("usage: verify.mjs map|story|beside|audit|shoot|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
+if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
 
 const chromium = findPlaywright();
 function findPlaywright() {
@@ -70,9 +72,12 @@ async function serve(file) {
   const root = file.startsWith(process.cwd() + sep) ? process.cwd() : dirname(file);
   const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", avif: "image/avif", gif: "image/gif", woff2: "font/woff2", woff: "font/woff", mp4: "video/mp4", webm: "video/webm", glb: "model/gltf-binary", wasm: "application/wasm" };
   const server = createServer((req, res) => {
-    let path = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)); // join() resolves "..": nothing outside root
+    let path;
+    try { path = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)); }
+    catch { res.writeHead(400).end(); return; }
+    if (path === join(root, "favicon.ico") && !existsSync(path)) { res.writeHead(204).end(); return; }
     if (existsSync(path) && statSync(path).isDirectory()) path = join(path, "index.html");
-    if (!path.startsWith(root) || !existsSync(path)) { res.writeHead(404).end(); return; }
+    if (!path.startsWith(root + sep) || !existsSync(path)) { res.writeHead(404).end(); return; }
     res.writeHead(200, { "content-type": TYPES[path.split(".").pop().toLowerCase()] || "application/octet-stream" }).end(readFileSync(path));
   });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
@@ -83,9 +88,35 @@ const OUT = resolve(opt("out", "verify")); mkdirSync(OUT, { recursive: true });
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
   userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1" };
 const DESK = { viewport: { width: 1440, height: 900 } };
-const launch = (more) => chromium.launch({ args: ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"], ...more });
-const browser = await launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
-  .catch((e) => launch({ channel: "chrome" }).catch(() => { throw e; })); // no bundled browser: use the installed Chrome
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: "chromium" })
+  .catch(e => chromium.launch({ channel: "chrome" }).catch(() => { throw e; }));
+const probe = await browser.newPage();
+const gpu = await probe.evaluate(() => {
+  const gl = document.createElement("canvas").getContext("webgl");
+  const ext = gl?.getExtension("WEBGL_debug_renderer_info");
+  return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "unknown";
+});
+await probe.close();
+const software = /swiftshader|llvmpipe|software|unknown|basic render/i.test(gpu);
+if (software) console.warn("Hardware graphics unavailable. Check WebGL and timing on a device.");
+
+const must = new Set(), look = new Set(), pictures = [];
+function results(view, broken, generic) {
+  for (const [items, dest, kind] of [[broken, must, "broken"], [generic, look, "look"]]) for (const item of items) {
+    dest.add(view + " " + item);
+    if (cmd !== "gate") console.log(view + " " + kind + "  " + item);
+  }
+}
+async function picture(page, name, options = {}) {
+  await page.screenshot({ path: join(OUT, name), ...options });
+  pictures.push(name);
+}
+
+async function settle(page, ms) {
+  const active = await page.evaluate(() => document.scripts.length || document.getAnimations().length);
+  if (active) await page.waitForTimeout(ms);
+  else await page.evaluate(async () => { await document.fonts.ready; });
+}
 
 // counts rAF callbacks, long tasks and WebGL contexts from the first script on
 const PROBE = () => {
@@ -111,7 +142,6 @@ async function open(ctxOpts, { probe = false, throttle = 0 } = {}) {
 }
 
 async function shoot() {
-  let failed = false;
   const runs = [
     ["390", PHONE, {}], ["1440", DESK, {}],
     ["390-dark", PHONE, { colorScheme: "dark" }], ["1440-dark", DESK, { colorScheme: "dark" }],
@@ -120,25 +150,23 @@ async function shoot() {
     ["sideways", { ...PHONE, viewport: { width: 844, height: 390 } }, {}],
     ["390-zoom200", { ...PHONE, viewport: { width: 195, height: 422 }, deviceScaleFactor: 4 }, {}], // 200 % browser zoom at 390 (WCAG 1.4.4)
   ];
-  for (const [name, base, extra, css] of runs) {
+  for (const [name, base, extra] of runs) {
     const { ctx, page, errors } = await open({ ...base, colorScheme: "light", ...extra });
-    if (css) await page.addStyleTag({ content: css });
-    await page.waitForTimeout(3000);
-    await page.screenshot({ path: join(OUT, `${name}.png`) });
+    await settle(page, 1800);
+    await picture(page, `${name}.png`);
     if (["390", "1440"].includes(name)) {
-      await page.screenshot({ path: join(OUT, `${name}-full.png`), fullPage: true });
+      await picture(page, `${name}-full.png`, { fullPage: true });
       await scrollShots(page, `${name}-scroll`, +opt("steps", 0));
     }
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    const markers = await page.evaluate(inspectMarkers);
-    const issues = [...(over > 0 ? ["overflow " + over + "px"] : []),
-      ...(errors.length ? [errors.length + " browser errors"] : []), ...markers.slice(0, 5)];
-    if (markers.length > 5) issues.push((markers.length - 5) + " more markers");
-    if (issues.length) failed = true;
-    console.log(name + ": " + (issues.join(", ") || "no automatic findings"));
+    const over = await page.evaluate(overflow);
+    const markers = cmd === "gate" ? [] : await page.evaluate(inspectMarkers);
+    const issues = [];
+    if (over > 0) issues.push("overflow " + over + "px");
+    if (errors.length) issues.push(errors.length + " browser errors");
+    results(name, issues, markers.slice(0, 5));
     await ctx.close();
   }
-  return failed ? 1 : 0;
+  return must.size ? 1 : 0;
 }
 
 // first-screen shots at evenly spaced scroll positions; skips frames that are one flat colour (loaders, blank WebGL)
@@ -151,7 +179,9 @@ async function scrollShots(page, prefix, steps, dwell = 900) {
     await page.waitForTimeout(dwell);
     const buf = await page.screenshot();
     if (await flat(page, buf)) continue;
-    writeFileSync(join(OUT, `${prefix}-${String(i).padStart(2, "0")}.png`), buf);
+    const file = `${prefix}-${String(i).padStart(2, "0")}.png`;
+    writeFileSync(join(OUT, file), buf);
+    pictures.push(file);
     kept++;
   }
   return kept;
@@ -257,7 +287,7 @@ async function strip() {
   const p2 = await c2.newPage();
   await p2.setContent(`<body style="margin:0;background:#777;font:12px system-ui"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px">${frames.map((f) => `<figure style="margin:0;background:#fff"><img src="data:image/png;base64,${f.b}" style="height:260px;display:block"><figcaption style="padding:2px 4px">${f.t} ms</figcaption></figure>`).join("")}</div></body>`);
   const name = `strip-${act}-${sel.replace(/[^a-z0-9]+/gi, "_")}.png`;
-  await p2.screenshot({ path: join(OUT, name), fullPage: true });
+  await picture(p2, name, { fullPage: true });
   await c2.close();
   console.log(`${name}: ${frames.length} frames (${act})`);
   return 0;
@@ -274,73 +304,104 @@ async function wheelTo(page, y) {
 }
 
 async function audit() {
-  let failed = false;
   for (const [name, base] of [["390", PHONE], ["1440", DESK]]) {
-    // a phone context has no wheel, so keep its size and touch flag but not isMobile
     const { ctx, page, errors } = await open({ ...base, isMobile: false });
-    await page.waitForTimeout(2500);
+    await settle(page, 1800);
     await page.mouse.move(20, 200);
-    const h = await page.evaluate(() => innerHeight);
-    for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 60 * h; y += h * 0.7) { await wheelTo(page, y); await page.evaluate(noteSeen); }
-    await page.waitForTimeout(1200);
-    await page.evaluate(noteSeen);
-    const hidden = new Set((await page.evaluate(covered)).map((t) => `"${t}" at the end of the page`));
-    for (const id of await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#"]')].map((a) => a.hash.slice(1)))].filter((id) => id && document.getElementById(decodeURIComponent(id))).slice(0, 12))) {
-      await page.evaluate((id) => { document.documentElement.style.scrollBehavior = "auto"; location.hash = ""; location.hash = id; }, id);
-      await page.waitForTimeout(250);
-      for (const t of await page.evaluate(covered)) hidden.add(`"${t}" after #${id}`);
+    const hidden = new Set(), h = base.viewport.height;
+    const atRest = async (label, anchor) => {
+      const end = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2);
+      for (const line of await page.evaluate(covered, { end, anchor })) hidden.add(`${line} ${label}`);
+    };
+    await atRest("at the start");
+    let widest = 0;
+    for (let i = 0; i < 100; i++) {
+      if (i) {
+        const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+        const step = Math.max(h * .45, max / 99);
+        await wheelTo(page, Math.min(max, Math.round(step * i)));
+        await page.waitForTimeout(320);
+      }
+      await page.evaluate(noteSeen);
+      await measureInk(page);
+      widest = Math.max(widest, await page.evaluate(overflow));
+      const end = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 3);
+      if (end) break;
     }
+    await page.waitForTimeout(550);
+    await page.evaluate(noteSeen);
+    const reached = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 3);
+    if (reached) await atRest("at the end");
+    await picture(page, `audit-${name}.jpg`);
     const { broken, generic, facts } = await page.evaluate(inspectLook, name === "390");
+    if (!reached) broken.push("incomplete scroll. Check the end of the page.");
     const marks = await page.evaluate(inspectMarkers);
     for (const what of ["side stripe", "status dot"]) {
-      const at = marks.filter((m) => m.startsWith(what)).map((m) => m.slice(what.length + 1));
-      if (at.length) generic.unshift(`${at.length} × ${what}: ${at.slice(0, 3).join("; ")}`);
+      const at = marks.filter(m => m.startsWith(what)).map(m => m.slice(what.length + 1));
+      if (at.length) generic.unshift(`${at.length} × ${what}: ${at.slice(0, 3).join(", ")}`);
     }
-    if (hidden.size) broken.push(`${hidden.size} × large text under a fixed bar: ${[...hidden].slice(0, 3).join("; ")}`);
-    if (errors.length) broken.unshift(`${errors.length} browser errors`);
-    if (broken.length) failed = true;
-    console.log(`${name}: ${facts.screens} screens · ${facts.fonts.join(" + ")} · ${facts.sizes} sizes, body ${facts.bodyPx}, largest ${facts.largestHeadingPx} (${facts.ratio}×)`);
-    for (const x of broken) console.log("  broken  " + x);
-    for (const x of generic) console.log("  generic " + x);
+    const ids = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#"]')].flatMap(a => {
+      try {
+        const id = decodeURIComponent(a.hash.slice(1));
+        return id && a.getClientRects().length && document.getElementById(id) ? [id] : [];
+      } catch { return []; }
+    }))]);
+    for (const id of ids) {
+      await page.evaluate(id => document.getElementById(id)?.scrollIntoView({ behavior: "instant" }), id);
+      await page.waitForTimeout(400);
+      await atRest("after #" + id, id);
+    }
+    if (widest) broken.push("overflow " + widest + "px");
+    if (hidden.size) broken.push("text under a fixed bar: " + [...hidden].slice(0, 3).join(", "));
+    if (errors.length) broken.push(errors.length + " browser errors");
+    results(name, broken, generic);
+    if (cmd !== "gate") console.log(`${name}: ${facts.screens} screens · ${facts.fonts.join(" + ")} · ${facts.sizes} sizes, body ${facts.bodyPx}, largest ${facts.largestHeadingPx} (${facts.ratio}×)`);
     await ctx.close();
   }
-  return failed ? 1 : 0;
+  return must.size ? 1 : 0;
 }
 
 async function story() {
   const n = Math.max(2, +opt("frames", 24));
-  const views = flag("desktop") ? [["1440", DESK]] : flag("phone") ? [["390", PHONE]] : [["1440", DESK], ["390", PHONE]];
+  const views = cmd !== "gate" && flag("desktop") ? [["1440", DESK]] : cmd !== "gate" && flag("phone") ? [["390", PHONE]] : [["1440", DESK], ["390", PHONE]];
   for (const [name, base] of views) {
-    const { ctx, page } = await open({ ...base, isMobile: false, deviceScaleFactor: 1 });
-    await page.waitForTimeout(3500);
+    const { ctx, page, errors } = await open({ ...base, isMobile: false, deviceScaleFactor: 1 });
+    await settle(page, 2000);
     await page.mouse.move(base.viewport.width / 2, base.viewport.height / 2);
     const shots = [];
-    for (let i = 0; i < n; i++) {
+    const count = await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight) ? 1 : n;
+    for (let i = 0; i < count; i++) {
       const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
       const y = Math.round((max * i) / (n - 1));
       await wheelTo(page, y);
-      await page.waitForTimeout(700);
-      shots.push({ vh: (y / base.viewport.height).toFixed(1), b: (await page.screenshot({ type: "jpeg", quality: 70 })).toString("base64") });
+      await page.waitForTimeout(450);
+      const vh = await page.evaluate(() => (scrollY / innerHeight).toFixed(1));
+      shots.push({ vh, b: (await page.screenshot({ type: "jpeg", quality: 70 })).toString("base64") });
     }
     await ctx.close();
     const c2 = await browser.newContext({ viewport: { width: 1600, height: 400 } }), p2 = await c2.newPage();
     const w = name === "390" ? 190 : 390;
     await p2.setContent(`<body style="margin:0;background:#777;font:12px system-ui"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px">${shots.map((s) => `<figure style="margin:0;background:#fff"><img src="data:image/jpeg;base64,${s.b}" style="width:${w}px;display:block"><figcaption style="padding:1px 4px">${s.vh} screens</figcaption></figure>`).join("")}</div></body>`);
     const read = await p2.evaluate(readFrames, [shots.map((s) => "data:image/jpeg;base64," + s.b), Math.max(1, Math.round((n - 1) / shots.at(-1).vh))]);
-    await p2.screenshot({ path: join(OUT, `story-${name}.jpg`), type: "jpeg", quality: 82, fullPage: true });
+    await picture(p2, `story-${name}.jpg`, { quality: 82, fullPage: true });
     await c2.close();
-    const mean = (k) => Math.round(read.reduce((a, r) => a + (r[k] ?? 0), 0) / read.filter((r) => r[k] !== null).length);
-    const where = (test) => shots.filter((_, i) => test(read[i])).map((s) => s.vh).join(", ") || "none";
-    console.log(`story-${name}.jpg: ${shots.length} frames over ${shots.at(-1).vh} screens\n  colour ${mean("colour")} · filled ${mean("filled")} % · change ${mean("change")}`
-      + `\n  little to look at, at screen: ${where((r) => r.filled < 55)}\n  hardly different from one screen earlier: ${where((r) => r.change !== null && r.change < 25)}`);
+    const hints = [];
+    const where = (label, test) => {
+      const stops = shots.filter((_, i) => test(read[i])).map(s => s.vh);
+      if (stops.length) hints.push(label + " at screen " + stops.slice(0, 4).join(", ") + (stops.length > 4 ? "…" : ""));
+    };
+    where("little detail", r => r.filled < 55);
+    where("looks like the previous screen", r => r.change !== null && r.change < 25);
+    results(name, errors.length ? [errors.length + " browser errors"] : [], hints);
+    if (cmd !== "gate") console.log(`story-${name}.jpg: ${shots.length} frames over ${shots.at(-1).vh} screens`);
   }
-  return 0;
+  return must.size ? 1 : 0;
 }
 
 async function map() {
   for (const [name, base] of [["1440", DESK], ["390", PHONE]]) {
     const { ctx, page } = await open({ ...base, isMobile: false, deviceScaleFactor: 1 });
-    await page.waitForTimeout(2500);
+    await settle(page, 2500);
     for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 40 * base.viewport.height; y += base.viewport.height * 0.8) await wheelTo(page, y);
     const { rows, notes, facts } = await page.evaluate(mapPage);
     if (name === "1440") {
@@ -348,7 +409,7 @@ async function map() {
       console.log(`\nspacing  ${facts.space}\ntype     ${facts.type}  (px/weight)\ncorners  ${facts.corners || "square"}\ntext     ${facts.text}\nedges    ${facts.edges}  (left edges of text)`);
     }
     if (notes.length) console.log(`\n${name}: ` + notes.join("\n      "));
-    for (const r of rows) { await wheelTo(page, r.box.y); await page.waitForTimeout(500); await page.screenshot({ path: join(OUT, `band-${name}-${String(r.n).padStart(2, "0")}.png`) }); }
+    for (const r of rows) { await wheelTo(page, r.box.y); await page.waitForTimeout(500); await picture(page, `band-${name}-${String(r.n).padStart(2, "0")}.png`); }
     await ctx.close();
   }
   console.log(`\npictures of every band: ${OUT}`);
@@ -359,35 +420,124 @@ async function beside() {
   const others = (opt("with", "") || "").split(",").map((s) => s.trim()).filter(Boolean);
   if (!others.length) { console.error("beside needs --with <url or image>[,<url or image>]"); return 2; }
   const strips = [];
-  for (const place of [url, ...others]) {
+  for (const place of [url, ...others.filter(o => o !== url && o !== target)]) {
     if (existsSync(place) && /\.(png|jpe?g|webp)$/i.test(place)) { strips.push({ place, shots: [{ type: place.split(".").pop().replace("jpg", "jpeg"), b: readFileSync(place, "base64") }] }); continue; }
     const ctx = await browser.newContext(DESK), page = await ctx.newPage();
     try {
-      await page.goto(place === url ? url : await addressOf(place), { waitUntil: "domcontentloaded", timeout: 30000 });
-      await page.waitForTimeout(place === url ? 3500 : 7000); // other sites have loaders
+      const res = await page.goto(place === url ? url : await addressOf(place), { waitUntil: "domcontentloaded", timeout: 30000 });
+      if (!res?.ok()) throw Error("Page did not load");
+      await settle(page, place === url ? 3500 : 7000);
       await page.mouse.move(720, 450);
       const shots = [];
       for (const f of [0, 0.25, 0.5, 0.8]) {
         await wheelTo(page, Math.round(f * await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)));
-        await page.waitForTimeout(900);
+        await settle(page, 900);
         shots.push({ type: "jpeg", b: (await page.screenshot({ type: "jpeg", quality: 75 })).toString("base64") });
       }
       strips.push({ place, shots });
-    } catch (e) { console.log(`could not open ${place}: ${e.message.split("\n")[0]}`); }
+    } catch { if (place === url) throw Error("Page did not load"); console.log("Could not open a reference"); }
     await ctx.close();
   }
-  if (strips.length < 2) { console.log("Nothing to compare with. Give a picture you saved, or judge with bar.md alone."); return 1; }
+  if (strips.length < 2) { console.log("Nothing to compare with. Give a picture you saved."); return 1; }
   const ctx = await browser.newContext({ viewport: { width: 2000, height: 400 } }), page = await ctx.newPage();
-  await page.setContent(`<body style="margin:0;background:#777;font:14px system-ui;color:#fff">${strips.map((s, i) => `<div style="padding:8px 8px 0">${i ? s.place : "this page"}</div><div style="display:flex;gap:6px;padding:4px 8px">${s.shots.map((x) => `<img style="width:24.6%;object-fit:contain;object-position:top" src="data:image/${x.type};base64,${x.b}">`).join("")}</div>`).join("")}</body>`);
-  await page.waitForTimeout(300);
+  await page.setContent(`<body style="margin:0;background:#777;font:14px system-ui;color:#fff">${strips.map((s, i) => `<div style="padding:8px 8px 0">${i ? "reference " + i : "this page"}</div><div style="display:flex;gap:6px;padding:4px 8px">${s.shots.map((x) => `<img style="width:${s.shots.length === 1 ? 100 : 24.6}%;object-fit:contain;object-position:top" src="data:image/${x.type};base64,${x.b}">`).join("")}</div>`).join("")}</body>`);
+  if (!await page.evaluate(async () => { await Promise.all([...document.images].map(img => img.decode())); return document.images.length > 4; })) return 1;
   await page.screenshot({ path: join(OUT, "beside.png"), fullPage: true });
   await ctx.close();
   console.log(`${join(OUT, "beside.png")}: this page over ${strips.length - 1} other(s)`);
   return 0;
 }
 
-const run = { shoot, audit, story, perf, strip, map, beside, ref: async () => (await ref(), 0) };
+// Use a separate output directory for each job. Receipts contain hashes and filenames, never session text.
+const proofFile = join(OUT, "proof.json"), reportFile = join(OUT, "gate.txt");
+const pageKey = digest(/^https?:/.test(target) ? target : resolve(target));
+const previous = existsSync(proofFile) ? JSON.parse(readFileSync(proofFile, "utf8")) : null;
+const proof = previous?.page === pageKey ? previous : { page: pageKey, steps: [] };
+const save = () => writeFileSync(proofFile, JSON.stringify(proof, null, 2) + "\n");
+const versionOf = () => opt("source") ? sourceVersion(resolve(opt("source")), OUT) : pageVersion(browser, url);
+function record(tool, version) {
+  const files = pictures.splice(0).map(file => ({ file, hash: digest(readFileSync(join(OUT, file))) }));
+  proof.steps = proof.steps.filter(s => s.tool !== tool || (tool === "beside" && s.version !== version));
+  proof.steps.push({ tool, version, time: new Date().toISOString(), pictures: files });
+}
+const checks = { audit, story, shoot };
+const list = items => (items.length ? items : ["None"]).map(item => "- " + item).join("\n");
+
+async function gate() {
+  const job = opt("job", flag("check") ? proof.gate?.job : "new");
+  if (flag("check")) {
+    const last = proof.gate;
+    if (!last || !existsSync(reportFile)) { console.error("No gate report for this page."); return 1; }
+    const report = readFileSync(reportFile, "utf8");
+    const fresh = last.job === job && digest(report) === last.report && last.version === await versionOf()
+      && Object.keys(checks).every(tool => proof.steps.some(s => s.tool === tool && s.version === last.version && picturesIntact(OUT, s)))
+      && (!last.passed || !requirements(job, proof.steps, OUT, last.version, last.visit).missing.length);
+    if (!fresh) {
+      const stale = "OUT OF DATE. Run gate again.\n";
+      if (!report.startsWith(stale)) writeFileSync(reportFile, stale + report);
+      console.error(stale.trim());
+      return 1;
+    }
+    console.log(report.trim());
+    return last.passed ? 0 : 1;
+  }
+  if (!["new", "change", "part", "fix", "audit"].includes(job)) throw Error("Use --job new, change, part, fix or audit");
+  const exceptions = new Map();
+  for (const [i, arg] of rest.entries()) if (arg === "--allow") {
+    const match = rest[i + 1]?.match(/^([a-f0-9]{8})=(.+)$/);
+    if (!match?.[2].trim()) throw Error("Use --allow 'id=written reason'");
+    exceptions.set(match[1], match[2].trim());
+  }
+  const reason = opt("no-mcp")?.trim();
+  if (flag("no-mcp") && (!reason || reason.startsWith("--") || /[\r\n]/.test(reason))) throw Error("Give a reason for --no-mcp");
+  const version = await versionOf();
+  delete proof.gate;
+  save();
+  writeFileSync(reportFile, "INCOMPLETE. Checks in progress.\n");
+  for (const [tool, run] of Object.entries(checks)) {
+    await run();
+    record(tool, version);
+  }
+  const visit = reason ? { reason } : visitProof(opt("mcp-url", url), opt("session"));
+  const { missing, rounds } = requirements(job, proof.steps, OUT, version, visit);
+  if (version !== await versionOf()) missing.push("Page changed during the checks. Run gate again.");
+  const { allowed, broken } = findings(must, exceptions);
+  const fixes = [...missing, ...broken], passed = !fixes.length;
+  const stamp = new Date().toISOString();
+  const report = [
+    reason && "NO PLAYWRIGHT MCP. " + reason,
+    `${passed ? "PASS" : "FAIL"} · ${job === "audit" ? "audit only" : job} · ${stamp} · ${version.slice(0, 10)}`,
+    "audit, story, shoot · " + (software ? "no hardware graphics" : "hardware graphics") + (["new", "change"].includes(job) ? " · " + rounds + " compare rounds" : ""),
+    visit.session && "MCP " + visit.session + " · " + Object.keys(visit.calls).join(", "),
+    ...allowed.map(item => "Allowed " + item),
+    "\nMUST FIX\n" + list(fixes),
+    "\nLOOK AT THIS\n" + list([...look]),
+  ].filter(Boolean).join("\n") + "\n";
+  proof.gate = { job, version, time: stamp, gpu, visit, rounds, passed, report: digest(report) };
+  writeFileSync(reportFile, report);
+  save();
+  console.log(report.trim());
+  return passed ? 0 : 1;
+}
+
+const run = { gate, ...checks, perf, strip, map, beside, ref: async () => (await ref(), 0) };
 let code = 2;
-try { if (Object.hasOwn(run, cmd)) code = await run[cmd](); else console.error(`unknown command ${cmd}`); }
-finally { await browser.close(); served.forEach((s) => s.close()); }
+try {
+  if (!Object.hasOwn(run, cmd)) throw Error("Unknown command");
+  if (cmd === "gate") code = await gate();
+  else {
+    const version = ["beside", "map"].includes(cmd) ? await versionOf() : null;
+    code = await run[cmd]();
+    if (cmd === "beside" && !code) {
+      if (version !== await versionOf()) throw Error("Page changed during beside. Compare again.");
+      const name = `beside-${version.slice(0, 12)}.png`;
+      copyFileSync(join(OUT, "beside.png"), join(OUT, name));
+      pictures.push(name);
+    }
+    if (pictures.length || cmd === "perf") { record(cmd, version); save(); }
+  }
+} catch (error) {
+  code = 2;
+  console.error(error.message.split("\n")[0]);
+} finally { await browser.close(); served.forEach(s => s.close()); }
 process.exit(code);

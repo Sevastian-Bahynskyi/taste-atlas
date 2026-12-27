@@ -1,8 +1,102 @@
+export function overflow() {
+  const root = document.documentElement;
+  const x = getComputedStyle(root).overflowX;
+  if (["clip", "hidden"].includes(x === "visible" ? getComputedStyle(document.body).overflowX : x)) return 0;
+  return Math.max(0, root.scrollWidth - innerWidth);
+}
+
+export async function measureInk(page) {
+  const style = "* { -webkit-text-fill-color: transparent !important; text-shadow: none !important }";
+  const shot = async style => (await page.screenshot({ scale: "css", style })).toString("base64");
+  await page.evaluate(sampleContrast, [await shot(), await shot(style)]);
+}
+
+// Removing only the ink keeps sibling pictures, gradients and canvas layers.
+async function sampleContrast([normal, paper]) {
+  async function pixels(png) {
+    const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(png) : Uint8Array.from(atob(png), c => c.charCodeAt(0));
+    const img = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+    const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    img.close();
+    return ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
+  }
+  const { data, width, height } = await pixels(paper);
+  const ink = (await pixels(normal)).data;
+  const ctx = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+  const lum = c => [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+    const v = c[i] / 255;
+    return sum + weight * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  }, 0);
+  window.__contrast ??= new WeakMap();
+  const range = document.createRange();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode());) {
+    const el = node.parentElement;
+    if (!node.data.trim() || el.closest("svg, script, style, noscript, template, :disabled, [aria-disabled=true]")) continue;
+    range.selectNodeContents(node);
+    const lines = [...range.getClientRects()].filter(r => r.width > 2 && r.right > 0 && r.left < width && r.top >= 0 && r.bottom <= height && r.height > 2);
+    if (!lines.length || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const s = getComputedStyle(el);
+    if (s.backgroundClip === "text" || s.textShadow !== "none" || parseFloat(s.webkitTextStrokeWidth)) continue;
+    let opacity = 1;
+    for (let e = el; e; e = e.parentElement) {
+      const css = getComputedStyle(e);
+      if (css.mixBlendMode !== "normal" || css.filter !== "none" || css.clipPath === "inset(50%)" ||
+          css.clip === "rect(0px, 0px, 0px, 0px)" || (+css.opacity < 1 && e.getAnimations().some(a => a.playState === "running"))) {
+        opacity = 0;
+        break;
+      }
+      opacity *= +css.opacity;
+    }
+    if (opacity < .05) continue;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = s.webkitTextFillColor || s.color;
+    ctx.fillRect(0, 0, 1, 1);
+    const fg = ctx.getImageData(0, 0, 1, 1).data, alpha = opacity * fg[3] / 255;
+    // A canvas can paint its own copy of the words behind a transparent text layer.
+    if (!alpha && [...document.querySelectorAll("canvas")].some(canvas => {
+      const box = canvas.getBoundingClientRect();
+      return lines.some(r => r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom);
+    })) continue;
+    const ratios = [];
+    for (const r of lines) for (const f of [.1, .3, .5, .7, .9]) {
+      const x = Math.floor(r.left + f * r.width), y = Math.floor(r.top + r.height / 2);
+      const hit = document.elementFromPoint(x, y);
+      if (!hit || x < 0 || x >= width || (!el.contains(hit) && !(hit.matches("img") && hit.parentElement === el.parentElement))) continue;
+      const i = 4 * (y * width + x), bg = data.subarray(i, i + 3);
+      const a = lum(bg) + .05, b = lum(Array.from(bg, (v, k) => v + alpha * (fg[k] - v))) + .05;
+      ratios.push(Math.max(a, b) / Math.min(a, b));
+    }
+    if (ratios.length < 3) continue;
+    // Require a poor reading across the line, even at the best stop during a fade.
+    let ratio = ratios.sort((a, b) => a - b)[Math.floor(.75 * ratios.length)];
+    // A clipped copy or a second layer can paint the words in another colour.
+    if (ratio < 4.5) {
+      let total = 0, clear = 0;
+      for (const r of lines) for (let y = Math.ceil(r.top); y < r.bottom; y++) {
+        for (let x = Math.max(0, Math.ceil(r.left)); x < Math.min(width, r.right); x++) {
+          const i = 4 * (y * width + x);
+          total++;
+          if (ink[i] === data[i] && ink[i + 1] === data[i + 1] && ink[i + 2] === data[i + 2]) continue;
+          const a = lum(data.subarray(i, i + 3)) + .05, b = lum(ink.subarray(i, i + 3)) + .05;
+          if (Math.max(a, b) / Math.min(a, b) >= (parseFloat(s.fontSize) >= 24 ? 3 : 4.5)) clear++;
+        }
+      }
+      if (clear > total * .02) ratio = 4.5;
+    }
+    if (ratio > (window.__contrast.get(el)?.ratio || 0)) {
+      const box = el.getBoundingClientRect();
+      window.__contrast.set(el, { ratio, x: Math.max(0, Math.round(box.left)), y: Math.round(box.top + scrollY) });
+    }
+  }
+}
+
 // Runs in the page (verify.mjs audit). Reads the rendered result, so it works for any stack.
 // Returns { broken, generic, facts }: broken = fix it; generic = a pattern that makes pages look alike, judge it in context.
 export function inspectLook(phone = false) {
   const broken = [], generic = [];
-  const shown = (el) => el.checkVisibility({ checkOpacity: false, checkVisibilityCSS: true }) && !el.closest('[aria-hidden="true"], dialog:not([open]), [hidden], [inert]');
+  const shown = (el) => (el.checkVisibility({ checkVisibilityCSS: true }) || getComputedStyle(el).display === "contents") && !el.closest('[aria-hidden="true"], dialog:not([open]), [hidden], [inert]');
   const where = (el) => {
     const r = el.getBoundingClientRect();
     return `${el.localName} at ${Math.round(r.left + scrollX)},${Math.round(r.top + scrollY)}`;
@@ -13,55 +107,60 @@ export function inspectLook(phone = false) {
   // any CSS colour (oklch, color-mix, named) to sRGB bytes, by letting the canvas parse it
   const cx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
   const rgba = (css) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = css; cx.fillRect(0, 0, 1, 1); return [...cx.getImageData(0, 0, 1, 1).data]; };
-  const lum = (c) => c.slice(0, 3).map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
   const hue = ([r, g, b]) => {
     const mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
     if (d < 40) return null; // too grey to have a hue
     return ((mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
   };
-  // the flat colour behind an element, or null when a picture, gradient or canvas is behind it (check those by eye)
-  const ground = (el) => {
-    for (let e = el; e; e = e.parentElement) {
-      const s = getComputedStyle(e);
-      if (s.backgroundImage !== "none" || s.backdropFilter !== "none" || s.mixBlendMode !== "normal") return null;
-      const c = rgba(s.backgroundColor);
-      if (c[3] === 255) return c;
-      if (c[3] > 0 || ["fixed", "absolute", "sticky"].includes(s.position)) return null;
-    }
-    return [255, 255, 255, 255];
-  };
-
   const texts = [...document.body.querySelectorAll("*")].filter((el) => !el.closest("svg, script, style, noscript, template") && ownText(el) && shown(el));
   const headings = texts.length ? [...document.querySelectorAll("h1, h2, h3")].filter(shown) : [];
 
   // --- broken ---
   const faint = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o < 0.05; };
-  // one step of several shown in turn (aria-current / aria-selected marks the visible one) is hidden on purpose
-  const inTurn = (el) => { for (let e = el; e.parentElement; e = e.parentElement) if (e.parentElement.querySelector(":scope > [aria-current], :scope > [aria-selected='true']")) return true; return false; };
-  list(broken, "text still invisible after scrolling past it", [...headings, ...texts.filter((e) => e.matches("p, li, a, button"))].filter((e) => faint(e) && !inTurn(e) && !window.__seen?.has(e)));
+  const inTurn = el => {
+    const step = el.closest("[data-step]");
+    if (step?.querySelector("button") && el.classList.length && step.getElementsByClassName(el.className).length > 1) return true;
+    for (let e = el; e.parentElement; e = e.parentElement) {
+      if (e.id && document.querySelector(`[aria-controls~="${CSS.escape(e.id)}"][aria-expanded=false]`)) return true;
+      const style = getComputedStyle(e);
+      if (style.visibility === "hidden") return true;
+      if (+style.opacity >= .05 && style.gridArea === "auto") continue;
+      const r = e.getBoundingClientRect();
+      for (const peer of e.parentElement.children) {
+        if (peer === e || peer.localName !== e.localName || (!window.__seen?.has(peer) && +getComputedStyle(peer).opacity < .5)) continue;
+        const p = peer.getBoundingClientRect();
+        // Rotating panels often share a grid cell or an absolute position.
+        if (Math.abs(p.left - r.left) < 3 && Math.min(p.bottom, r.bottom) > Math.max(p.top, r.top)) return true;
+        if (peer.matches("[aria-current=true], [aria-selected=true]")) return true;
+      }
+    }
+    return false;
+  };
+  const labels = [...headings, ...texts.filter(e => e.matches("p, li, a, button, label, [role=heading], [role=button]"))];
+  list(broken, "text still invisible after scrolling past it", labels.filter(e => faint(e) && !window.__seen?.has(e) && !inTurn(e)));
   const low = [], tiny = [], wide = [];
   for (const el of texts) {
     const s = getComputedStyle(el), px = parseFloat(s.fontSize);
-    if (px < 11) tiny.push(el);
-    if (el.matches("p, li, dd, blockquote") && ownText(el).length > 160 && el.clientWidth / px > 42) wide.push(el); // about 85 characters
-    if (el.matches(":disabled, [aria-disabled='true']") || s.backgroundClip === "text" || s.webkitTextFillColor === "rgba(0, 0, 0, 0)") continue;
-    const bg = ground(el), fg = rgba(s.color);
-    if (!bg || fg[3] < 255 || faint(el)) continue;
-    const [a, b] = [lum(bg), lum(fg)].sort((x, y) => y - x);
-    if ((a + 0.05) / (b + 0.05) < (px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5)) low.push(el);
+    if (px > 0 && px < 11 && (!faint(el) || window.__seen?.has(el))) tiny.push(el);
+    if (el.matches("p, li, dd, blockquote") && ownText(el).length > 160 && el.clientWidth / px > 42) wide.push(el);
+    const sample = window.__contrast?.get(el);
+    if (sample && sample.ratio < (px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5)) {
+      low.push(`${el.localName} at ${sample.x},${sample.y} (${sample.ratio.toFixed(2)}:1)`);
+    }
   }
-  list(broken, "low contrast text", low);
+  if (low.length) broken.push(`${low.length} × low contrast text: ${low.slice(0, 3).join(", ")}`);
   list(broken, "text under 11 px", tiny);
-  list(broken, "line longer than about 85 characters", wide);
+  list(generic, "line longer than about 85 characters", wide);
   if (phone) list(broken, "tap target under 24 px", [...document.querySelectorAll("a, button, input, select, summary, [role=button]")].filter((el) => {
     const r = el.getBoundingClientRect();
-    const inline = el.localName === "a" && getComputedStyle(el).display === "inline"; // links inside a sentence are exempt (WCAG 2.5.8)
-    return shown(el) && !inline && r.width && el.type !== "hidden" && !el.closest("label") && (r.width < 24 || r.height < 24);
+    const s = getComputedStyle(el);
+    const inline = el.localName === "a" && s.display === "inline" && (el.closest("p, blockquote, dd") || ownText(el.parentElement));
+    if (inline || s.clipPath === "inset(50%)" || s.clip === "rect(0px, 0px, 0px, 0px)") return false;
+    if ([...el.labels || []].some(l => l.offsetWidth >= 24 && l.offsetHeight >= 24)) return false;
+    return shown(el) && !faint(el) && r.width && r.height && el.type !== "hidden" && !el.matches(":disabled") && (r.width < 24 || r.height < 24);
   }));
   list(broken, "image without alt", [...document.images].filter((i) => !i.hasAttribute("alt")));
-  const h1s = [...document.querySelectorAll("h1")].filter(shown).length; // steps of one form may each have theirs, one at a time
-  if (h1s !== 1) broken.push(`${h1s} h1 headings showing (want 1)`);
-  for (const [name, ok] of [["title", document.title.trim()], ["lang", document.documentElement.lang], ["description", document.querySelector('meta[name="description" i]')?.content]]) if (!ok) broken.push(`missing ${name}`);
+  for (const [name, ok] of [["title", document.title.trim()], ["lang", document.documentElement.lang], ["description", document.querySelector('meta[name="description" i]')?.content]]) if (!ok?.trim()) broken.push(`missing ${name}`);
 
   // --- generic ---
   const h2s = headings.filter((h) => h.localName !== "h3");
@@ -94,7 +193,7 @@ export function inspectLook(phone = false) {
   // a headline, a sentence and two buttons, all in the middle
   const h1 = headings.find((h) => h.localName === "h1");
   if (h1 && getComputedStyle(h1).textAlign === "center") {
-    const near = [...h1.closest("section, header, main, div").querySelectorAll("a, button")].filter((b) => shown(b) && b.getBoundingClientRect().height > 30);
+    const near = [...(h1.closest("section, header, main, div") || document.body).querySelectorAll("a, button")].filter((b) => shown(b) && b.getBoundingClientRect().height > 30);
     if (near.length === 2) generic.push("centred headline over two buttons: the default first screen");
   }
   const stats = [...document.body.querySelectorAll("*")].filter((el) => { const k = [...el.children].filter(shown); return k.length >= 3 && k.length <= 5 && k.every((c) => /^[<>~$€£]?\d[\d.,]*\s?[%kKmMxX+]*\+?\s/.test((c.innerText ?? "").trim() + " ") && (c.innerText ?? "").length < 48); });
@@ -122,7 +221,7 @@ export function inspectLook(phone = false) {
 // Runs in the page at every stop on the way down. Text that shows while it is on screen may fade when it leaves.
 export function noteSeen() {
   window.__seen ??= new WeakSet();
-  for (const el of document.querySelectorAll("h1, h2, h3, p, li, a, button")) {
+  for (const el of document.querySelectorAll("h1, h2, h3, p, li, a, button, label, [role=heading], [role=button]")) {
     const r = el.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight && el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
       let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
@@ -131,22 +230,39 @@ export function noteSeen() {
   }
 }
 
-// Runs in the page where a visitor comes to rest: after a menu link, or at the end. Headings and other large lines that a fixed bar or label lies on.
-export function covered() {
-  return [...document.querySelectorAll("h1, h2, h3, p, div, span")].filter((h) => {
-    if (![...h.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) || (!h.matches("h1, h2, h3") && parseFloat(getComputedStyle(h).fontSize) < 28)) return false;
+// Check the arriving section. Words entering behind a bottom bar can still scroll into view until the end.
+export function covered({ end = true, anchor } = {}) {
+  return [...document.querySelectorAll("h1, h2, h3, p, div, span, button, a, label, li")].filter((h) => {
+    if (![...h.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) || h.closest("[aria-hidden=true], [inert]")) return false;
     const r = h.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight || !r.width || !h.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
-    const words = document.createRange(); words.selectNodeContents(h);
-    return [...words.getClientRects()].some((l) => [0.1, 0.3, 0.5].some((f) => {
+    if (r.bottom < 0 || r.top > innerHeight || r.width <= 1 || r.height <= 1 || !h.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+    for (let e = h; e; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.clipPath === "inset(50%)" || s.clip === "rect(0px, 0px, 0px, 0px)" || +s.opacity < .5) return false;
+    }
+    const target = document.getElementById(anchor);
+    if (target && !target.contains(h) && !end) return false;
+    const words = document.createRange();
+    const lines = [...h.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim()).flatMap(n => {
+      words.selectNodeContents(n);
+      return [...words.getClientRects()];
+    });
+    return lines.some((l) => [0.1, 0.3, 0.5, 0.7, 0.9].some((f) => {
+      if (l.width < 2 || l.height < 2) return false;
       let e = document.elementFromPoint(l.left + l.width * f, l.top + l.height / 2);
       if (!e || h.contains(e) || e.contains(h)) return false;
       const paints = (x) => { const s = getComputedStyle(x); return s.backgroundImage !== "none" || !/rgba\(.*, 0\)|transparent/.test(s.backgroundColor); };
       let solid = false;
-      for (; e && !e.contains(h); e = e.parentElement) { solid ||= paints(e); if (solid && ["fixed", "sticky"].includes(getComputedStyle(e).position)) return true; }
+      for (; e && !e.contains(h); e = e.parentElement) {
+        solid ||= paints(e);
+        if (solid && ["fixed", "sticky"].includes(getComputedStyle(e).position)) {
+          const bar = e.getBoundingClientRect();
+          return (bar.top < innerHeight / 2 || end) && bar.height < innerHeight * .5;
+        }
+      }
       return false;
     }));
-  }).map((h) => h.innerText.trim().replace(/\s+/g, " ").slice(0, 40));
+  }).map(h => `${h.localName} at ${Math.round(h.getBoundingClientRect().left)},${Math.round(h.getBoundingClientRect().top + scrollY)}`);
 }
 
 // Runs in a page with the frames of a story as data URLs. Per frame: how colourful it is (Hasler and Suesstrunk),
