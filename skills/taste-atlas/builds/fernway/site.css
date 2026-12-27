@@ -47,7 +47,7 @@ h1 { font-size: min(9.2cqw, 16cqh); color: var(--leaf) }
 .row h2 { flex: none; position: relative; width: min(44vw, 7.6em); padding: clamp(24px, 6svh, 64px) 0 0 clamp(20px, 3vw, 48px); height: 100%; box-sizing: content-box }
 .floor { position: relative; height: 100%; display: flex; align-items: flex-end; padding: 0 9vw 0 0; gap: calc(var(--m) * .16) }
 .one { position: relative; height: 100%; width: var(--w); flex: none }
-.one .num { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--floor) + var(--m) * (var(--h) * .74 - .1)); font-size: calc(var(--m) * .74); color: var(--paper); white-space: nowrap }
+.one .num { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--floor) + var(--m) * (var(--h) * .74 - .1)); font-size: calc(var(--m) * .74); color: var(--leaf); white-space: nowrap }
 .one img { position: absolute; left: 50%; bottom: calc(var(--floor) - 4svh - var(--foot)); width: var(--iw); height: auto; translate: -50% 0; transform-origin: 50% 96%; transform: rotate(var(--lean, 0deg)) }
 .one .say { position: absolute; left: 50%; translate: -50% 0; bottom: max(3svh, min(92px, 10.2svh)); width: max-content; text-align: center; line-height: 1.25 }
 .one h3 { font-size: 24px; font-weight: 800; letter-spacing: -.01em }
