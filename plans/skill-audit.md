@@ -40,8 +40,8 @@ Three agents on the same model got the same plain request, a website for a shop 
 
 - **This version came first, "obviously one level above".** Which of the other two came last was not clear from the answer.
 - All three had nearly the same idea: a wind slider that lifts each kite at its own wind, over a beach, with LULL in big letters. So the idea did not decide it.
-- What only the winner had: each name as wide as the screen with the kite across it, a tear you sew up yourself for the free repair, the sewing bench, and the cloth letters that lie down on the sand at the end.
-- The agent opened 8 pages of the skill, against 17 with the old version.
+- What only the winner had: each name as wide as the screen with the kite across it, a tear you sew up yourself for the free repair, and the cloth letters that lie down on the sand at the end.
+- The agent opened 9 pages of the skill, against 19 with the old version.
 - It also worked longest: 98 minutes, against 76 for the old version and 31 for no atlas, with about the same number of tokens. Part of the win may be the extra rounds of looking.
 - Still weak on the winning page: kites cover part of the first word, and the opening is cramped on a phone held sideways.
 
