@@ -40,4 +40,15 @@ Marks that carry meaning stay: chart points, map pins, swatches, page dots, radi
 
 ## Your own habits
 
+The old signs are easy to avoid; asked for something great, strong models rarely make them. They have new ones. Four pages made separately, three for a kite shop and one for office plants, shared most of these:
+
+- the name as giant 3D or cloth letters in the first screen, with things flying in front
+- a slider that changes the weather, the hour or the amount
+- the whole range "at real height" or "to scale"
+- the order as a slightly tilted sheet of paper, with the sum on it
+- the first scene again at dusk as the last screen
+- the typefaces Anybody and Familjen Grotesk
+
+None is bad, and any of them may be right. But the next page that has four of them is a template again. Keep the one that belongs to the subject and find something else for the rest.
+
 Name the last three pages you made. If this one shares its ground, its kind of type and its first screen with one of them, that is a habit and not a decision.

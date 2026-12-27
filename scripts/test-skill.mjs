@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inspectMarkers } from "../skills/taste-atlas/scripts/markers.mjs";
-import { inspectLook } from "../skills/taste-atlas/scripts/look.mjs";
+import { covered, inspectLook, noteSeen, readFrames } from "../skills/taste-atlas/scripts/look.mjs";
 
 const script = name => fileURLToPath(new URL("../skills/taste-atlas/scripts/" + name + ".mjs", import.meta.url));
 function run(name, ...args) {
@@ -168,6 +168,35 @@ test("the look audit separates broken pages from generic ones and passes a sound
   assert.match(names(generic.generic), /gradient text/);
   assert.match(names(generic.generic), /purple gradient/);
   assert.match(names(generic.generic), /row of equal cards/);
+});
+
+test("the audit knows text that fades on leaving, and large text under a fixed label", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
+  await page.setContent('<!doctype html><html lang="en"><title>T</title><meta name="description" content="d"><h1>A</h1><h2 id="gone">Shown, then faded</h2><h2 style="opacity:0">Never</h2>');
+  await page.evaluate(noteSeen);
+  await page.evaluate(() => { document.querySelector("#gone").style.opacity = 0; });
+  assert.match((await page.evaluate(inspectLook, false)).broken.join(), /1 × text still invisible/);
+
+  const label = (style) => `<body style="margin:0"><a style="position:fixed;left:0;top:0;width:200px;height:60px;${style}">Logo</a><p style="margin:0;font:60px/60px serif">The last line of the page</p>`;
+  await page.setContent(label("background:#fff"));
+  assert.deepEqual(await page.evaluate(covered), ["The last line of the page"]);
+  await page.setContent(label("left:auto;right:0;background:#fff"));
+  assert.deepEqual(await page.evaluate(covered), []);
+});
+
+test("the story numbers tell a full colourful screen from an empty grey one", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 700, height: 440 } });
+  const shot = async (css) => { await page.setContent(`<body style="margin:0;height:100vh;background:${css}">`); return "data:image/png;base64," + (await page.screenshot()).toString("base64"); };
+  const plain = await shot("#eee"), full = await shot("repeating-conic-gradient(red 0 25%, #06f 0 50%) 0 0/60px 60px");
+  const [a, b, c] = await page.evaluate(readFrames, [[plain, plain, full], 1]);
+  assert.deepEqual([a.filled, a.change, b.change], [0, null, 0]);
+  assert.ok(c.filled > 90 && c.colour > 80 && c.change > 25 && a.colour < 5, JSON.stringify(c));
 });
 
 test("ordinary words find something to show", () => {

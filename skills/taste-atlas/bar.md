@@ -12,6 +12,17 @@ verify.mjs strip <page> --sel "<css>" --do scroll     a movement frame by frame 
 
 **Compare with two or three real sites that are the best at the same job**: the same kind of product, or the same kind of show. Pick from [the references](references/index.md), [the teardowns](sites/teardowns/README.md), Awwwards or Godly. If the machine can't reach them, use your browser or a screenshot tool and pass the saved image. If that fails too, use the questions below and be harder on yourself. Never compare with the previous version only: it always wins.
 
+`story` also prints three numbers and names the screens that are empty or look like the one before. What they were on pages people judged:
+
+| | Colour | Filled | Change per screen |
+|---|---|---|---|
+| kite shop, first place ("a level above, you want to keep scrolling") | 90 | 91 % | 45 |
+| same shop, second | 59 | 79 % | 34 |
+| same shop, last ("too simple, unpolished") | 52 | 67 % | 49, but 10 of 24 stops looked like the screen before |
+| a typical AI landing page | 10 | 24 % | 8 |
+
+In an earlier duel the winner also had far more colour, 83 against 49. That is a handful of pages, not a law, and a quiet subject may sit lower on purpose. Use the numbers to find the weak stretch, never as a target: noise scores well too.
+
 ## Ask, in this order
 
 Answer from the pictures, in one honest sentence each. The first "no" is what you fix next.
@@ -23,7 +34,8 @@ Answer from the pictures, in one honest sentence each. The first "no" is what yo
 5. **Own.** Cover the logo. Whose site is it? Where have you seen this layout before?
 6. **Surprise.** Name the moment someone would show a friend. Then: is there a second one further down?
 7. **Composed.** Sizes far apart, alignments that hold, spacing that groups, type set with care, one light.
-8. **Easy.** Can the price, the order, the hours be found and done in seconds, on a phone?
+8. **Clear.** Can you read the shop's name and every big word while things move across them? Does a fixed logo or menu lie on a heading, above all on the last screen?
+9. **Easy.** Can the price, the order, the hours be found and done in seconds, on a phone?
 
 | If the gap is | It is usually fixed by | not by |
 |---|---|---|
@@ -33,6 +45,7 @@ Answer from the pictures, in one honest sentence each. The first "no" is what yo
 | stiff | timing: overlap, follow-through, speed handed from the finger to the object | more animated elements |
 | generic | what this subject alone has: its objects, words, printed matter, colours | a different font |
 | confusing | order and words | an explanation |
+| the same screen again and again | its own light, ground and scale for each; one that breaks the pattern | a new entrance animation |
 | weak second half | giving the collection or the story its own display there | a longer first half |
 
 ## Rounds

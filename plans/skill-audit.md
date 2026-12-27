@@ -38,12 +38,15 @@ This was done by the same agent that wrote the pipeline, so it shows that the ro
 
 Three agents on the same model got the same plain request, a website for a shop with six handmade kites: one with no atlas, one with the old version (`main` at db6db10), one with this version. A script shuffled them and the key stayed closed until one person had judged the pages.
 
-- **This version came first, "obviously one level above".** Which of the other two came last was not clear from the answer.
+- **This version came first, "obviously one level above".** No atlas came second, the old version last.
 - All three had nearly the same idea: a wind slider that lifts each kite at its own wind, over a beach, with LULL in big letters. So the idea did not decide it.
-- What only the winner had: each name as wide as the screen with the kite across it, a tear you sew up yourself for the free repair, and the cloth letters that lie down on the sand at the end.
+- All three also laid the kites out to scale, took the order as a letter and ended at dusk; two of them sew up a tear for the free repair. The first idea of a strong model is the first idea of every strong model.
+- What the winner did differently: a sky and a letter colour of its own for each kite, each name as wide as the screen with the kite large across it, more grounds (shed, yellow, red, sand, dusk), and pictures with more in them. Measured over the whole scroll: colour 90 against 59 and 52, screens filled 91 % against 79 and 67.
+- The page with the old version was last ("unpolished, too simple"): the same beach behind six small kites with the same column of text.
+- None of the three had the old AI signs, not even the one without the atlas. The request was full of real facts and asked for wow. The agents also had this repository's AGENTS.md in view, which may have helped; a cleaner test would hide it.
 - The agent opened 9 pages of the skill, against 19 with the old version.
 - It also worked longest: 98 minutes, against 76 for the old version and 31 for no atlas, with about the same number of tokens. Part of the win may be the extra rounds of looking.
-- Still weak on the winning page: kites cover part of the first word, and the opening is cramped on a phone held sideways.
+- Still weak on the winning page: kites cover part of the first word, the fixed logo lies on the last heading, six chapters share one layout, and the opening is cramped on a phone held sideways. `story`, `audit` and `shoot` now look for these.
 
 ## What it still can't promise
 

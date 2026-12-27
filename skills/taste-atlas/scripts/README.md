@@ -39,7 +39,7 @@ Captures for web work: showing options side by side, checking a build at phone a
 ```sh
 node "<skill>/scripts/verify.mjs" map page.html                         # an existing page: every band with its layout, spacing and pictures, a screenshot of each, and what stands out
 node "<skill>/scripts/verify.mjs" beside page.html --with https://a.com,shot.png   # your page over others on one sheet
-node "<skill>/scripts/verify.mjs" shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, 320 px, 200 % text; overflow + console errors
+node "<skill>/scripts/verify.mjs" shoot page.html                       # 390 / 1440, full pages, dark, reduced motion, sideways phone, 320 px, 200 % text; overflow + console errors
 node "<skill>/scripts/verify.mjs" audit page.html                       # scrolls the page, then lists what is broken and what looks generic, at 390 and 1440
 node "<skill>/scripts/verify.mjs" story page.html --frames 24           # the whole scroll on one contact sheet per viewport (--phone or --desktop for one)
 node "<skill>/scripts/verify.mjs" perf page.html                        # idle and main-thread cost at 390 px, 4× CPU throttle (nonzero exit on gate failure)
@@ -48,9 +48,9 @@ node "<skill>/scripts/verify.mjs" shoot page.html --steps 6             # also f
 node "<skill>/scripts/verify.mjs" ref https://example.com --steps 6     # private captures of a reference for the reviewer; blank frames skipped
 ```
 
-**Reading `audit`:** `broken` lines are measured (contrast, invisible text, targets, missing title) and fail the run. `generic` lines are patterns that make pages look alike: keep one only with a reason. Text over a photo, gradient or canvas can't be measured, so check it in the screenshots. A page of live interface miniatures reports their tiny labels too.
+**Reading `audit`:** `broken` lines are measured (contrast, invisible text, targets, large text under a fixed bar, missing title) and fail the run. `generic` lines are patterns that make pages look alike: keep one only with a reason. Text over a photo, gradient or canvas can't be measured, so check it in the screenshots. A page of live interface miniatures reports their tiny labels too.
 
-**Reading `story`:** squint at the sheet. Neighbouring frames that look the same are dead scroll. One frame should clearly be the peak. The last frame should not be the emptiest.
+**Reading `story`:** it prints how colourful, how filled and how changing the page is, and names the empty and the look-alike screens; [what the numbers mean](../bar.md#look). Then squint at the sheet. Neighbouring frames that look the same are dead scroll. One frame should clearly be the peak. The last frame should not be the emptiest.
 
 Reference captures are other people's work: keep them out of the repository.
 

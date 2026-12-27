@@ -22,6 +22,8 @@ Sketch three first screens, a few lines each, that differ in *what they show and
 4. **Can I make it look great?** Name how every picture gets made. An ambitious thing you can really build beats both a safe one and one you will fake.
 5. **Does the idea reach the rest of the page**, or does it end after the first screen?
 
+**Your first idea is everybody's first idea.** Three agents got the same request for a kite shop, separately. All three came back with a wind slider on a beach, the name in giant cloth letters, one screen for each kite, all of them laid out to scale, an order written as a letter and an ending at dusk. So write your first idea down and then do one of two things: leave it, or take it further than anyone else would bother to. The kite page that won had the same idea as the others and more in every picture.
+
 Take the strongest, not the safest. Two ideas that help each other may both go in. Style comes from the subject: its materials, its light, its printed things, its colours at full strength. If you catch yourself at a cream page with a serif, or near-black with one bright accent, look at the subject again ([more of these](slop.md)).
 
 ## 3. Get the pictures
@@ -40,6 +42,8 @@ Write one line per section: *what it is for · what you look at · how it is lai
 - Every section has something to look at. "Text on a colour" twice in a row means a picture is missing.
 - Neighbours differ in layout, scale and ground. If two could swap places unnoticed, change one.
 - **The collection gets a real display.** Products, projects, dishes, people: this is where the content is strongest and where most pages give up and use three cards. Choose from [special.md](special.md).
+- **When each thing gets a screen of its own, give it its own world too:** its own light and ground colour, its name as wide as the screen, the thing large enough to cross it. The same small thing beside the same column of text, six times on one background, is a list with a lot of scrolling. Let at least one of them break the pattern.
+- **Let people do something** in the middle of the page that shows what the words say: put a plant in the room, sew up the tear, set the wind.
 - More than one strong moment is fine, even good: a strong opening, a surprise in the middle, a last screen worth reaching.
 - Price, order, hours, contact are findable in seconds and work fully: a basket that counts, a form that answers.
 - The phone version is composed, not squeezed: which moments stay, how they work with a thumb, what can go.
@@ -70,7 +74,7 @@ Follow [bar.md](bar.md): whole scroll on one sheet, next to the best of its kind
 ## 8. Make sure it works
 
 - `verify.mjs audit` has no "broken" lines, and every "generic" line is fixed or deliberate.
-- `verify.mjs shoot`: phone, desktop, 320 px, zoom, dark, reduced motion. Nothing overflows, nothing is unreadable.
+- `verify.mjs shoot`: phone, phone on its side, desktop, 320 px, zoom, dark, reduced motion. Nothing overflows, nothing is unreadable.
 - Do each task from step 1 yourself, start to end, on the phone size and with the keyboard.
 - It is quick: pictures compressed, heavy scenes start after the first paint and stop off screen; a phone gets a lighter page. iPhones close pages that use too much memory ([limits](mobile/mobile-web.md#memory-the-page-ios-closes)).
 - Title, description, share picture, icon.

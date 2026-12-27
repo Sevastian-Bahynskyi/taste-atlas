@@ -10,8 +10,8 @@
 //       Your page and other sites on one sheet, at the same size, four places down each. The question it answers: which one
 //       would a stranger pick, and why?
 //   node verify.mjs shoot <page> [--out dir]
-//       390×844 (DPR 2, touch) and 1440×900: first screen + full page; dark, reduced motion, 200 % text and 320 px
-//       variants; reports console errors and horizontal overflow. --steps 6 also saves the first screen at 6 scroll
+//       390×844 (DPR 2, touch) and 1440×900: first screen + full page; dark, reduced motion, a phone on its side,
+//       200 % text and 320 px variants; reports console errors and horizontal overflow. --steps 6 also saves the first screen at 6 scroll
 //       positions per viewport (scroll-NN.png): a full-page shot shows a pinned section as empty space.
 //   node verify.mjs ref <url> [--out dir] [--steps 6]
 //       Capture a live reference for the reviewer: waits for loaders, scrolls in steps with a pause at each, skips
@@ -27,14 +27,15 @@
 //
 //   node verify.mjs audit <page>
 //       Scrolls the whole page, then reads the rendered result at 390 and 1440: "broken" (invisible text, contrast, tap
-//       targets, line length, missing title/alt) and "generic" (patterns that make pages look alike). Exit 1 if broken.
+//       targets, line length, large text under a fixed bar after a menu link or at the end, missing title/alt) and "generic" (patterns that make pages look alike). Exit 1 if broken.
 //   node verify.mjs story <page> [--frames 24] [--desktop | --phone]
 //       The whole scroll as one contact sheet per viewport, scrolled with a real wheel: judge pacing, contrast between
 //       neighbouring screens, dead stretches and where the peak falls. Look at this before single screenshots.
+//       Also prints how colourful, how filled and how changing the page is, and names the empty and the look-alike screens.
 //
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
 import { inspectMarkers } from "./markers.mjs";
-import { inspectLook } from "./look.mjs";
+import { covered, inspectLook, noteSeen, readFrames } from "./look.mjs";
 import { mapPage } from "./map.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -116,6 +117,7 @@ async function shoot() {
     ["390-dark", PHONE, { colorScheme: "dark" }], ["1440-dark", DESK, { colorScheme: "dark" }],
     ["390-reduced", PHONE, { reducedMotion: "reduce" }],
     ["320", { ...PHONE, viewport: { width: 320, height: 700 } }, {}],
+    ["sideways", { ...PHONE, viewport: { width: 844, height: 390 } }, {}],
     ["390-zoom200", { ...PHONE, viewport: { width: 195, height: 422 }, deviceScaleFactor: 4 }, {}], // 200 % browser zoom at 390 (WCAG 1.4.4)
   ];
   for (const [name, base, extra, css] of runs) {
@@ -279,14 +281,22 @@ async function audit() {
     await page.waitForTimeout(2500);
     await page.mouse.move(20, 200);
     const h = await page.evaluate(() => innerHeight);
-    for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 60 * h; y += h * 0.7) await wheelTo(page, y);
+    for (let y = 0; y < await page.evaluate(() => document.documentElement.scrollHeight) && y < 60 * h; y += h * 0.7) { await wheelTo(page, y); await page.evaluate(noteSeen); }
     await page.waitForTimeout(1200);
+    await page.evaluate(noteSeen);
+    const hidden = new Set((await page.evaluate(covered)).map((t) => `"${t}" at the end of the page`));
+    for (const id of await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#"]')].map((a) => a.hash.slice(1)))].filter((id) => id && document.getElementById(decodeURIComponent(id))).slice(0, 12))) {
+      await page.evaluate((id) => { document.documentElement.style.scrollBehavior = "auto"; location.hash = ""; location.hash = id; }, id);
+      await page.waitForTimeout(250);
+      for (const t of await page.evaluate(covered)) hidden.add(`"${t}" after #${id}`);
+    }
     const { broken, generic, facts } = await page.evaluate(inspectLook, name === "390");
     const marks = await page.evaluate(inspectMarkers);
     for (const what of ["side stripe", "status dot"]) {
       const at = marks.filter((m) => m.startsWith(what)).map((m) => m.slice(what.length + 1));
       if (at.length) generic.unshift(`${at.length} × ${what}: ${at.slice(0, 3).join("; ")}`);
     }
+    if (hidden.size) broken.push(`${hidden.size} × large text under a fixed bar: ${[...hidden].slice(0, 3).join("; ")}`);
     if (errors.length) broken.unshift(`${errors.length} browser errors`);
     if (broken.length) failed = true;
     console.log(`${name}: ${facts.screens} screens · ${facts.fonts.join(" + ")} · ${facts.sizes} sizes, body ${facts.bodyPx}, largest ${facts.largestHeadingPx} (${facts.ratio}×)`);
@@ -316,9 +326,13 @@ async function story() {
     const c2 = await browser.newContext({ viewport: { width: 1600, height: 400 } }), p2 = await c2.newPage();
     const w = name === "390" ? 190 : 390;
     await p2.setContent(`<body style="margin:0;background:#777;font:12px system-ui"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px">${shots.map((s) => `<figure style="margin:0;background:#fff"><img src="data:image/jpeg;base64,${s.b}" style="width:${w}px;display:block"><figcaption style="padding:1px 4px">${s.vh} screens</figcaption></figure>`).join("")}</div></body>`);
+    const read = await p2.evaluate(readFrames, [shots.map((s) => "data:image/jpeg;base64," + s.b), Math.max(1, Math.round((n - 1) / shots.at(-1).vh))]);
     await p2.screenshot({ path: join(OUT, `story-${name}.jpg`), type: "jpeg", quality: 82, fullPage: true });
     await c2.close();
-    console.log(`story-${name}.jpg: ${shots.length} frames over ${shots.at(-1).vh} screens`);
+    const mean = (k) => Math.round(read.reduce((a, r) => a + (r[k] ?? 0), 0) / read.filter((r) => r[k] !== null).length);
+    const where = (test) => shots.filter((_, i) => test(read[i])).map((s) => s.vh).join(", ") || "none";
+    console.log(`story-${name}.jpg: ${shots.length} frames over ${shots.at(-1).vh} screens\n  colour ${mean("colour")} · filled ${mean("filled")} % · change ${mean("change")}`
+      + `\n  little to look at, at screen: ${where((r) => r.filled < 55)}\n  hardly different from one screen earlier: ${where((r) => r.change !== null && r.change < 25)}`);
   }
   return 0;
 }

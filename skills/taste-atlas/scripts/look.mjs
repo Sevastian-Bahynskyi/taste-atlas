@@ -38,7 +38,7 @@ export function inspectLook(phone = false) {
   const faint = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o < 0.05; };
   // one step of several shown in turn (aria-current / aria-selected marks the visible one) is hidden on purpose
   const inTurn = (el) => { for (let e = el; e.parentElement; e = e.parentElement) if (e.parentElement.querySelector(":scope > [aria-current], :scope > [aria-selected='true']")) return true; return false; };
-  list(broken, "text still invisible after scrolling past it", [...headings, ...texts.filter((e) => e.matches("p, li, a, button"))].filter((e) => faint(e) && !inTurn(e)));
+  list(broken, "text still invisible after scrolling past it", [...headings, ...texts.filter((e) => e.matches("p, li, a, button"))].filter((e) => faint(e) && !inTurn(e) && !window.__seen?.has(e)));
   const low = [], tiny = [], wide = [];
   for (const el of texts) {
     const s = getComputedStyle(el), px = parseFloat(s.fontSize);
@@ -109,11 +109,68 @@ export function inspectLook(phone = false) {
   }
   const ranked = [...families].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
   if (ranked.length && ranked.every((f) => /^(inter|geist|geist mono|roboto|arial|helvetica|system-ui|ui-sans-serif|-apple-system)$/i.test(f))) generic.push(`only default typefaces (${ranked.join(", ")})`);
-  if (sizes.size > 10) generic.push(`${sizes.size} font sizes on one page`);
+  const reading = [...sizes.keys()].filter((px) => px < 40).length; // large type may fit its line; small type should follow one scale
+  if (reading > 9) generic.push(`${reading} font sizes under 40 px`);
   const bg = rgba(getComputedStyle(document.body).backgroundColor), [r, g, b] = bg;
   if (r > 235 && r - b > 8 && r - b < 45 && g > b && headings[0] && /serif|garamond|playfair|fraunces|instrument|cormorant|newsreader/i.test(getComputedStyle(headings[0]).fontFamily.replace(/sans-serif/gi, "")))
     generic.push("cream ground with a display serif: the current default look");
   const big = Math.max(0, ...headings.map((h) => parseFloat(getComputedStyle(h).fontSize)));
   const body = [...sizes].sort((a, b) => b[1] - a[1])[0]?.[0] || 16;
   return { broken, generic, facts: { fonts: ranked.slice(0, 4), sizes: sizes.size, bodyPx: body, largestHeadingPx: Math.round(big), ratio: +(big / body).toFixed(1), screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) } };
+}
+
+// Runs in the page at every stop on the way down. Text that shows while it is on screen may fade when it leaves.
+export function noteSeen() {
+  window.__seen ??= new WeakSet();
+  for (const el of document.querySelectorAll("h1, h2, h3, p, li, a, button")) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight && el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
+      let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
+      if (o > 0.5) window.__seen.add(el);
+    }
+  }
+}
+
+// Runs in the page where a visitor comes to rest: after a menu link, or at the end. Headings and other large lines that a fixed bar or label lies on.
+export function covered() {
+  return [...document.querySelectorAll("h1, h2, h3, p, div, span")].filter((h) => {
+    if (![...h.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) || (!h.matches("h1, h2, h3") && parseFloat(getComputedStyle(h).fontSize) < 28)) return false;
+    const r = h.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight || !r.width || !h.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+    const words = document.createRange(); words.selectNodeContents(h);
+    return [...words.getClientRects()].some((l) => [0.1, 0.3, 0.5].some((f) => {
+      let e = document.elementFromPoint(l.left + l.width * f, l.top + l.height / 2);
+      if (!e || h.contains(e) || e.contains(h)) return false;
+      const paints = (x) => { const s = getComputedStyle(x); return s.backgroundImage !== "none" || !/rgba\(.*, 0\)|transparent/.test(s.backgroundColor); };
+      let solid = false;
+      for (; e && !e.contains(h); e = e.parentElement) { solid ||= paints(e); if (solid && ["fixed", "sticky"].includes(getComputedStyle(e).position)) return true; }
+      return false;
+    }));
+  }).map((h) => h.innerText.trim().replace(/\s+/g, " ").slice(0, 40));
+}
+
+// Runs in a page with the frames of a story as data URLs. Per frame: how colourful it is (Hasler and Suesstrunk),
+// how much of it holds something, and how different it is from the frame one screen (`apart` frames) earlier.
+export async function readFrames([urls, apart]) {
+  const out = [], seen = [];
+  for (const url of urls) {
+    const img = new Image(); img.src = url; await img.decode();
+    const at = (w, h) => {
+      const c = new OffscreenCanvas(w, h), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data; return Array.from({ length: w * h }, (_, i) => [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+    };
+    const W = 140, H = 88, px = at(W, H), light = px.map((p) => (p[0] + p[1] + p[2]) / 3);
+    const stats = (v) => { const m = v.reduce((a, b) => a + b, 0) / v.length; return [m, Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length)]; };
+    const [rm, rs] = stats(px.map((p) => p[0] - p[1])), [ym, ys] = stats(px.map((p) => (p[0] + p[1]) / 2 - p[2]));
+    let filled = 0; // cells of a 10 by 8 grid with some detail in them
+    for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 10; gx++) {
+      let e = 0;
+      for (let y = gy * 11; y < gy * 11 + 10; y++) for (let x = gx * 14; x < gx * 14 + 13; x++) { const i = y * W + x; e += Math.abs(light[i + 1] - light[i]) + Math.abs(light[i + W] - light[i]); }
+      if (e / 130 > 4) filled++;
+    }
+    const small = at(16, 10).flat(), last = seen[seen.length - apart];
+    out.push({ colour: Math.round(Math.hypot(rs, ys) + 0.3 * Math.hypot(rm, ym)), filled: Math.round(filled / 0.8), change: last ? Math.round(small.reduce((a, v, i) => a + Math.abs(v - last[i]), 0) / small.length) : null });
+    seen.push(small);
+  }
+  return out;
 }
