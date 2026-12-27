@@ -4,7 +4,9 @@
 // prints the two commands that fetch one. PLAYWRIGHT_FROM=/path/to/a/package.json and CHROMIUM=/path/to/chrome override.
 //
 //   node verify.mjs gate <page> [--job new|change|part|fix|audit] [--check]
-//       Runs audit, story and shoot. See scripts/README.md for the evidence and exceptions.
+//       Runs audit, story, shoot and motion. See scripts/README.md for the evidence and exceptions.
+//   node verify.mjs motion <page> [--sel <css> --do tap|hover|scroll] [--phone|--desktop]
+//       Rendered timings, frame gaps, shifts, reveals, reduced motion and alignment at rest.
 //   node verify.mjs map <page>
 //       Start here on a page that exists: its bands in order (heading, words, layout, share of pictures, padding, cards),
 //       the spacing, type, corners and colours really used, and a picture of each band at 1440 (band-NN.png) and 390.
@@ -36,6 +38,8 @@
 //
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
 import { digest, findings, pageVersion, picturesIntact, requirements, sourceVersion, visitProof } from "./proof.mjs";
+import { inspectAlignment } from "./alignment.mjs";
+import { observeMotion, reviewMotion } from "./motion.mjs";
 import { inspectMarkers } from "./markers.mjs";
 import { overflow, covered, inspectLook, noteSeen, readFrames, measureInk } from "./look.mjs";
 import { mapPage } from "./map.mjs";
@@ -50,7 +54,7 @@ const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // healthy numbers
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
-if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
+if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|motion|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
 
 const chromium = findPlaywright();
 function findPlaywright() {
@@ -128,9 +132,10 @@ const PROBE = () => {
   HTMLCanvasElement.prototype.getContext = function (t, ...a) { const c = gc.call(this, t, ...a); if (c && /webgl/.test(t) && !this.__gl) { this.__gl = 1; window.__gl++; } return c; };
 };
 
-async function open(ctxOpts, { probe = false, throttle = 0 } = {}) {
+async function open(ctxOpts, { probe = false, throttle = 0, motion = false } = {}) {
   const ctx = await browser.newContext(ctxOpts);
   if (probe) await ctx.addInitScript(PROBE);
+  if (motion) await ctx.addInitScript(observeMotion);
   const page = await ctx.newPage();
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push("console"));
@@ -361,6 +366,56 @@ async function audit() {
   return must.size ? 1 : 0;
 }
 
+async function playback(base, reduce, name) {
+  const { ctx, page, errors } = await open({ ...base, isMobile: false, reducedMotion: reduce ? "reduce" : "no-preference" }, { motion: true });
+  const selected = cmd === "motion" && opt("sel");
+  if (selected) {
+    const target = page.locator(selected).first();
+    await target.scrollIntoViewIfNeeded();
+    if (opt("do") === "tap") await target.click();
+    else if (opt("do") === "hover") await target.hover();
+  }
+  await page.waitForTimeout(reduce ? 450 : 1200);
+  if (!selected || opt("do") === "scroll") {
+    const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+    const length = selected ? Math.min(max, base.viewport.height * 2) : max;
+    const steps = Math.min(64, Math.ceil(length / (base.viewport.height * .45)));
+    for (let i = 0; i < steps; i++) {
+      await page.mouse.wheel(0, Math.ceil(length / steps));
+      await page.waitForTimeout(95);
+    }
+    if (steps) await page.waitForTimeout(reduce ? 450 : 1200);
+  }
+  const data = await page.evaluate(() => window.__atlasMotion());
+  if (!reduce) {
+    data.alignment = await page.evaluate(inspectAlignment);
+    await picture(page, "motion-" + name + ".jpg");
+  }
+  if (errors.length) results(name, [errors.length + " browser errors"], []);
+  await ctx.close();
+  return data;
+}
+
+async function motion() {
+  const views = {};
+  for (const [name, base] of [["1440", DESK], ["390", PHONE]]) {
+    if (cmd === "motion" && (flag("phone") && name !== "390" || flag("desktop") && name !== "1440")) continue;
+    const normal = await playback(base, false, name);
+    const reduced = await playback(base, true, name);
+    const stats = reviewMotion(normal, reduced, !software);
+    views[name] = { ...stats, alignment: normal.alignment };
+    if (cmd !== "gate") {
+      const set = key => [...new Set(stats.timings.map(t => t[key]))];
+      console.log(name + " durations (ms) " + set("ms").sort((a, b) => a - b).join(", "));
+      console.log(name + " curves " + set("curve").join(" · "));
+    }
+    results(name, [], [...stats.notes, ...normal.alignment]);
+  }
+  writeFileSync(join(OUT, "motion.json"), JSON.stringify({ gpu, views }, null, 2) + "\n");
+  return must.size ? 1 : 0;
+}
+
+
 async function story() {
   const n = Math.max(2, +opt("frames", 24));
   const views = cmd !== "gate" && flag("desktop") ? [["1440", DESK]] : cmd !== "gate" && flag("phone") ? [["390", PHONE]] : [["1440", DESK], ["390", PHONE]];
@@ -458,9 +513,10 @@ const versionOf = () => opt("source") ? sourceVersion(resolve(opt("source")), OU
 function record(tool, version) {
   const files = pictures.splice(0).map(file => ({ file, hash: digest(readFileSync(join(OUT, file))) }));
   proof.steps = proof.steps.filter(s => s.tool !== tool || (tool === "beside" && s.version !== version));
-  proof.steps.push({ tool, version, time: new Date().toISOString(), pictures: files });
+  const data = tool === "motion" ? [{ file: "motion.json", hash: digest(readFileSync(join(OUT, "motion.json"))) }] : [];
+  proof.steps.push({ tool, version, time: new Date().toISOString(), pictures: files, data });
 }
-const checks = { audit, story, shoot };
+const checks = { audit, story, shoot, motion };
 const list = items => (items.length ? items : ["None"]).map(item => "- " + item).join("\n");
 
 async function gate() {
@@ -507,7 +563,7 @@ async function gate() {
   const report = [
     reason && "NO PLAYWRIGHT MCP. " + reason,
     `${passed ? "PASS" : "FAIL"} · ${job === "audit" ? "audit only" : job} · ${stamp} · ${version.slice(0, 10)}`,
-    "audit, story, shoot · " + (software ? "no hardware graphics" : "hardware graphics") + (["new", "change"].includes(job) ? " · " + rounds + " compare rounds" : ""),
+    Object.keys(checks).join(", ") + " · " + (software ? "no hardware graphics" : "hardware graphics") + (["new", "change"].includes(job) ? " · " + rounds + " compare rounds" : ""),
     visit.session && "MCP " + visit.session + " · " + Object.keys(visit.calls).join(", "),
     ...allowed.map(item => "Allowed " + item),
     "\nMUST FIX\n" + list(fixes),

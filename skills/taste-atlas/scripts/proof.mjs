@@ -95,7 +95,7 @@ export function visitProof(url, session) {
 }
 
 export function picturesIntact(out, step) {
-  return step.pictures.length > 0 && step.pictures.every(({ file, hash }) => {
+  return step.pictures.length > 0 && [...step.pictures, ...(step.data || [])].every(({ file, hash }) => {
     const path = resolve(out, file);
     return path.startsWith(out + sep) && existsSync(path) && statSync(path).isFile() && digest(readFileSync(path)) === hash;
   });

@@ -55,7 +55,7 @@ verify gate <url> --check --out <folder>              # just before handover
 
 Every job needs the MCP visit. Open the URL, scroll with the wheel, click, press keys, try a phone size and read the console. The gate reads the latest matching `.playwright-mcp/session-*/session.md`. Use `--session <file>` for another log. For a file served separately to the MCP, give its address with `--mcp-url <url>`. If MCP cannot run, use `--no-mcp "reason"`. The reason heads the report.
 
-`gate` runs `audit`, `story` and `shoot`. Read `gate.txt` and open the pictures. `proof.json` holds the version, tools, picture hashes and MCP call numbers. A fresh pass is required to finish. `--check` fails if the page or evidence changed. Keep the same options for the source and output folders. For dynamic pages or lazy imports, use `--source <project-folder>` throughout. Otherwise the version uses same-origin files loaded by the opening view.
+`gate` runs `audit`, `story`, `shoot` and `motion`. Read `gate.txt` and open the pictures. `proof.json` holds the version, tools, picture hashes and MCP call numbers. A fresh pass is required to finish. `--check` fails if the page or evidence changed. Keep the same options for the source and output folders. For dynamic pages or lazy imports, use `--source <project-folder>` throughout. Otherwise the version uses same-origin files loaded by the opening view.
 
 - **MUST FIX** covers missing checks, browser errors, overflow, unreadable text, overlap at rest, small targets and missing metadata or image alternatives. For a deliberate finding, rerun with `--allow "id=reason"` using its printed ID. Repeat for another finding. The report prints the reasons. Missing proof still fails.
 - **LOOK AT THIS** points out [slop signs](../slop.md), long lines and stretches with little detail or change. Judge them from the pictures. They never fail a run.
@@ -66,6 +66,8 @@ Run any measurement on its own. Use the same `--out` folder for the job.
 
 ```sh
 verify audit <url>                          # scroll, readability and anchors at 390 and 1440
+verify motion <url>                         # timings, alignment and frame gaps on both screens
+verify motion <url> --sel .menu --do tap    # isolate a tap, hover or scroll in a separate output folder
 verify shoot <url> --steps 6                # phone, desktop, full pages, dark, reduced motion, narrow, sideways and zoom
 verify strip <url> --sel .gallery --do hold # flick, hold, idle, tap, scroll or play
 verify perf <url>                           # idle and main-thread cost with 4× CPU throttle
@@ -74,6 +76,7 @@ verify ref <url> --steps 6                  # private reference pictures
 
 `shoot` fails on browser errors or sideways overflow. `perf` reports animation frames at rest, main-thread time, long tasks and memory. Confirm performance on a real phone.
 
+`motion.json` separates played CSS and Web Animations from transition settings on rendered elements (`style`). Look for one-off times and curves, jumps, offsets, shifts, late or overlapping entrances, and movement repeated with reduced motion. Frame gaps estimate missed frames from the browser’s own cadence. Run alone on hardware. Check the pictures for near misses in repeated edges, gaps, sizes, baselines and centring. These are leads for review. A script cannot infer intent or read the timeline inside a canvas.
 
 ## App verification (iOS Simulator)
 

@@ -6,6 +6,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { inspectAlignment } from "../skills/taste-atlas/scripts/alignment.mjs";
+import { observeMotion, reviewMotion } from "../skills/taste-atlas/scripts/motion.mjs";
 import { inspectMarkers } from "../skills/taste-atlas/scripts/markers.mjs";
 import { covered, inspectLook, measureInk, noteSeen, overflow, readFrames } from "../skills/taste-atlas/scripts/look.mjs";
 import { digest, findings, readSession, requirements, sourceVersion, visitProof } from "../skills/taste-atlas/scripts/proof.mjs";
@@ -331,7 +333,7 @@ test("gate checks the pictures and the live revision, never fails on decoration 
   assert.match(good.stdout, /^NO PLAYWRIGHT MCP. Automated fixture[\s\S]*MUST FIX\n- None[\s\S]*LOOK AT THIS[\s\S]*side stripe/);
   assert.equal(gate("--check").status, 0);
   const proof = JSON.parse(readFileSync(join(out, "proof.json")));
-  assert.deepEqual(proof.steps.map(s => s.tool), ["audit", "story", "shoot"]);
+  assert.deepEqual(proof.steps.map(s => s.tool), ["audit", "story", "shoot", "motion"]);
   assert.ok(proof.steps.every(s => s.pictures.length >= 2));
   assert.ok(proof.gate.gpu);
   writeFileSync(css, "article { color: red }");
@@ -405,4 +407,131 @@ test("everyone gets the same Playwright MCP: this repo, the skill's commands and
   const skill = read("skills/taste-atlas/SKILL.md");
   assert.ok(skill.includes("claude " + add) && skill.includes("codex " + add));
   assert.ok(read("README.md").includes("claude " + add));
+});
+
+test("alignment compares repeated boxes and single-line type at rest", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const inspect = async (parent, child, odd = "", extra = "") => {
+    await page.setContent(`<!doctype html><style>main{${parent}}span{${child}}span:nth-child(3){${odd}}${extra}</style>
+      <main>${["Summer", "Behind", "Private", "Winter"].map(s => `<span>${s}</span>`).join("")}</main>`);
+    return page.evaluate(inspectAlignment);
+  };
+  const row = "display:flex;gap:12px", col = row + ";flex-direction:column";
+  const box = "width:70px;height:30px";
+  for (const [layout, style, fault, expected] of [
+    [col, "", "margin-left:1px", /left edge span at \d+,\d+: 1px/],
+    [row, "", "margin-left:3px", /gap before span at \d+,\d+: 3px/],
+    [col, "", "margin-top:4px", /gap before span at \d+,\d+: 4px/],
+    [row, box, "padding-top:2px;box-sizing:border-box", /baseline span at \d+,\d+: 2px/],
+    [row, box, "width:64px", /width span at \d+,\d+: 6px/],
+    [col, box, "height:35px", /height span at \d+,\d+: 5px/],
+  ]) {
+    assert.deepEqual(await inspect(layout, style), []);
+    const hints = await inspect(layout, style, fault);
+    assert.equal(hints.length, 1, hints.join());
+    assert.match(hints[0], expected);
+    assert.doesNotMatch(hints[0], /Private/);
+  }
+  for (const fault of ["margin-left:.5px", "margin-left:7px", "transform:translateX(3px)", "translate:3px",
+      "margin-left:3px;visibility:hidden", "margin-left:3px;opacity:0", "margin-left:3px;animation:pulse 2s infinite"]) {
+    assert.deepEqual(await inspect(col, box, fault, "@keyframes pulse{to{opacity:.9}}"), [], fault);
+  }
+  assert.deepEqual(await inspect(row, "", "font-size:18px"), []);
+  assert.deepEqual(await inspect(row + ";width:200px;flex-wrap:wrap", box, "width:68px"), []);
+  assert.deepEqual(await inspect(row, box, "margin-left:3px", "span:last-child{display:none}"), []);
+  assert.deepEqual(await inspect(col + ";align-items:center", ""), []);
+  assert.deepEqual(await inspect(row, box, "margin-left:3px", "span:last-child{margin-left:5px}"), []);
+  assert.deepEqual(await inspect(row, box, "width:68px", "main{transform:translateY(3px)}"), []);
+  await page.setContent(`<style>main{display:flex}span{font:16px monospace}span:nth-child(3){letter-spacing:1px}</style>
+    <main><span>aa</span><span>aa</span><span>ab</span></main>
+    <main inert><span>aa</span><span>aa</span><span style="padding-top:2px">aa</span></main>
+    <main aria-hidden="true"><span>aa</span><span>aa</span><span style="padding-top:3px">aa</span></main>
+    <main><span>aa</span><span style="padding-top:4px">aa</span></main>`);
+  assert.deepEqual(await page.evaluate(inspectAlignment), []);
+});
+
+test("alignment checks a lone child only with clear centring intent", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const inspect = async (parent, extra = "") => {
+    await page.setContent(`<!doctype html><style>main{width:50px;height:50px;${parent}}i{width:20px;height:20px;display:block}${extra}</style><main><i></i></main>`);
+    return page.evaluate(inspectAlignment);
+  };
+  const grid = "display:grid;place-items:center", flex = "display:flex;align-items:center;justify-content:center";
+  for (const layout of [grid, flex]) {
+    assert.deepEqual(await inspect(layout), []);
+    assert.match((await inspect(layout, "i{margin-left:6px}")).join(), /off centre i at \d+,\d+: 3px right/);
+    assert.match((await inspect(layout, "i{position:relative;top:-2px}")).join(), /off centre i at \d+,\d+: 2px up/);
+  }
+  assert.deepEqual(await inspect("", "i{margin:17px}"), []);
+  assert.deepEqual(await inspect(grid + ";padding-left:6px"), []);
+  assert.deepEqual(await inspect(grid + ";grid-template-columns:46px 4px"), []);
+  assert.deepEqual(await inspect(grid, "i{width:54px;margin-left:4px}"), []);
+  assert.deepEqual(await inspect(flex, "main::before{content:'';width:6px}"), []);
+  assert.deepEqual(await inspect(grid, "i{transform:translateX(2px)}"), []);
+});
+
+test("motion measures playback, repeat choices, endpoints, late and colliding entrances and reduced motion", browserOptions, async t => {
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch({ channel: "chromium", executablePath: process.env.CHROMIUM });
+  t.after(() => browser.close());
+  const capture = async (bad, reduce) => {
+    const page = await browser.newPage({ reducedMotion: reduce ? "reduce" : "no-preference" });
+    await page.addInitScript(observeMotion);
+    await page.goto("data:text/html," + encodeURIComponent(`<!doctype html><style>
+      main { height:130px } i { display:block; transition:color .25s ease-out }
+      i.last { transition:color ${bad ? ".257s ease-in" : ".25s ease-out"} }
+      b { display:block; width:160px; animation: appear .65s linear both }
+      b + b { ${bad ? "position:absolute;top:8px" : ""} }
+      div { animation:appear .24s ${bad ? ".86s" : ".05s"} both }
+      @keyframes appear { from {opacity:0} to {opacity:1} }
+      @keyframes slide { from {transform:translateX(60px)} to {transform:translateX(${bad ? 4 : 0}px)} }
+      p { animation:slide .48s cubic-bezier(.15, .55, .4, 1) both }
+      ${bad ? "" : "@media(prefers-reduced-motion:reduce){ p {animation:none} }"}
+      </style><main><b>First note</b><b>Second note</b><div>Later</div><p>Arrival</p></main>
+      <i class="a">One</i><i class="b">Two</i><i class="c">Three</i><i class="d">Four</i><i class="last">Five</i>
+      <article>Example</article><script>
+      const article = document.querySelector("article");
+      article.animate([{color:"red"},{color:"black"}], { duration:134, easing:"ease-in-out" });
+      let x = 0;
+      function frame(){
+        x++;
+        article.style.transform = "translateX(" + (x + (${bad} && x >= 9 ? 75 : 0)) + "px)";
+        if(x < 22) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      if (${bad}) setTimeout(() => {
+        document.querySelector("main").style.marginTop="130px";
+        const end = performance.now() + 180;
+        while (performance.now() < end) {}
+      }, 530);
+      </script>`));
+    await page.waitForTimeout(1250);
+    const data = await page.evaluate(() => window.__atlasMotion());
+    await page.close();
+    return data;
+  };
+  const [clean, safe, faults, ignored] = await Promise.all([capture(false, false), capture(false, true), capture(true, false), capture(true, true)]);
+  const good = reviewMotion(clean, safe, false), bad = reviewMotion(faults, ignored, true);
+  assert.ok(good.timings.some(e => e.ms === 134 && e.source === "web" && e.curve === "ease-in-out"));
+  assert.ok(good.timings.some(e => e.ms === 480 && e.curve.startsWith("cubic-bezier(")));
+  assert.equal(good.missed, null);
+  const match = /unusual (duration|curve)/;
+  for (const what of ["ends off origin", "late reveal", "reveals overlap", "frame jump", "layout shift", "unchanged with reduced motion", "frame gaps"]) {
+    assert.ok(!good.notes.some(note => note.includes(what)), good.notes.join());
+    assert.ok(bad.notes.some(note => note.includes(what)), what + " missing: " + bad.notes.join());
+  }
+  const transitions = data => ({ ...data, effects: data.effects.filter(e => e.source === "style") });
+  assert.doesNotMatch(reviewMotion(transitions(clean), safe, false).notes.join(), match);
+  const odd = reviewMotion(transitions(faults), ignored, false).notes.join();
+  assert.match(odd, /unusual duration 257ms/);
+  assert.match(odd, /unusual curve ease-in/);
+  const steady = Array(30).fill(1000 / 60);
+  assert.equal(reviewMotion({ ...clean, intervals: steady }, safe, true).missed, 0);
+  assert.doesNotMatch(reviewMotion(faults, ignored, false).notes.join(), /frame gaps/);
 });
