@@ -384,7 +384,7 @@ export default {
     addEventListener("resize", measure);
     function frame(now, dt) {
       if (!active) return;
-      const top = el.getBoundingClientRect().top;
+      const { top, bottom } = el.getBoundingClientRect();
       const was = S; S = stepped ? STILLS[clamp(Math.round(-top / H), 0, STILLS.length - 1)] : clamp(-top / H, 0, LENGTH); fadeTop = clamp((2.2 * top) / H); fadeEnd = 0;
       const t = stepped ? STILL_T : (now - t0) / 1000 + 6, rot = spin(t), awake = S < SCORE.grey[0] + 0.02;
       if (awake) {
@@ -421,7 +421,7 @@ export default {
       average(S > 6.1 && S < SCORE.escape[0] + 0.36 && top <= 0 && top > -(stepped ? STILLS.length - 1 : LENGTH) * H);
       const out = clamp((S - SCORE.escape[0]) / (SCORE.escape[1] - SCORE.escape[0]));
       sh.pause(!awake); flight.inert = S > 5.9; fade(flight, S < 6.15 || (noGL && S === LENGTH) ? 1 : 0);
-      ice.enter(out, S > 6.2);
+      ice.enter(out, S > 6.2, clamp(1 - bottom / H));
       fade(end, smooth(7.45, 7.6, S)); fade(rail, (1 - smooth(5.0, 5.3, S)) * (1 - clamp(focus.f)));
       if (S > 5.9) chap = -1;
     }

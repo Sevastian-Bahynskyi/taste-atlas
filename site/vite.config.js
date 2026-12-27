@@ -1,5 +1,19 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import sirv from "sirv";
 import { defineConfig } from "vite";
+
+// Pages copies these files at deploy time. Serve the originals locally, outside Vite's HTML fallback.
+function serveExamples({ middlewares }) {
+  const mount = (route, folder) => {
+    const files = sirv(fileURLToPath(new URL(`../skills/taste-atlas/${folder}/`, import.meta.url)), { dev: true });
+    middlewares.use(route, (req, res) => files(req, res));
+  };
+  for (const folder of ["builds", "kit", "techniques/recipes"]) mount(`/gallery/skills/taste-atlas/${folder}`, folder);
+  mount("/recipes", "techniques/recipes");
+}
+
+const examples = { name: "atlas-examples", configureServer: serveExamples, configurePreviewServer: serveExamples };
 
 /** Draws the ten grey letters of the first frame (index.html) from the same outlines the hero uses. */
 const firstLetters = {
@@ -25,6 +39,6 @@ const stylesAfterFirstFrame = {
 
 export default defineConfig({
   base: "./", // the site lives in a folder of its host
-  plugins: [firstLetters, stylesAfterFirstFrame],
+  plugins: [examples, firstLetters, stylesAfterFirstFrame],
   build: { target: "es2022", chunkSizeWarningLimit: 1000 },
 });

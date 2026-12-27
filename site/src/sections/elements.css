@@ -1,5 +1,6 @@
 /* Elements section: kinetic heading, the ribbon of 20 live cards, and the full-screen element sheet (X01). */
 #elements { padding-block: var(--sec-top) var(--sec-bottom); overflow-x: clip; --v: 0; --vs: 0; --hw: 100; }
+#elements .open { padding-bottom: max(var(--chrome-top), var(--open-gap)); }
 
 /* ---------- heading: widens with the ribbon's speed ---------- */
 .elements-h { font-variation-settings: "wdth" calc(var(--hw) * .92 + var(--v) * 50), "wght" 900; }

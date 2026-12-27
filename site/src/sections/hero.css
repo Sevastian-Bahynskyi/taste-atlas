@@ -100,7 +100,8 @@ html.skin-on .hero-claim { font-size: clamp(1.625rem, 2.9vw, 3.5rem); font-weigh
   #hero { --foot: 21rem; }
   .hero-steps { display: none; } /* there is no terminal here: the steps are in the install block */
   .hero-hold { height: calc(100svh + 70svh); } .hero-first { min-height: 640px; }
-  .has-site .hero-site i::before { background-image: url("/hero/site.webp"); }
+  .has-site .hero-site i::before { box-sizing: border-box; padding-bottom: 3.25rem; background: #0b0b0c url("/hero/site.webp") center bottom / cover no-repeat content-box border-box; }
+  .hero-out { right: 0; padding-block: 0; line-height: 3.25rem; }
   .hero-n { padding: 3px 4px 4px; max-width: 100%; white-space: normal; text-align: left; font: 600 0.7188rem/1 "Anybody", "Arial Narrow", sans-serif; font-variation-settings: "wdth" 54, "wght" 600; letter-spacing: .02em; }
   .hero-foot { padding-top: 18px; row-gap: 14px; }
   .hero-wall.is-average { gap: 6px; }

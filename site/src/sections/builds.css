@@ -19,10 +19,10 @@
 /* the words: one fixed place on the floor, so your eye never hunts */
 .bd-say { position: absolute; z-index: 2; inset: calc(var(--floor) + 26px) var(--gutter) auto; display: flex; justify-content: space-between; align-items: start; gap: var(--s6); font: 400 var(--fs-body)/1.5 var(--mono); color: var(--b); }
 .bd-stage::after { content: ""; position: absolute; inset: calc(var(--floor) - 90px) 0 0; opacity: var(--say, 1); pointer-events: none; background: radial-gradient(56% 66% at 0 72%, rgb(6 6 7 / .84), transparent), radial-gradient(34% 56% at 100% 60%, rgb(6 6 7 / .66), transparent); }
-.bd-at { display: none; position: relative; max-width: 62ch; } .bd-at p { margin: 0; text-wrap: pretty; } .bd-at b { font-weight: 600; }
+.bd-at { display: none; position: relative; min-width: 0; } .bd-at p { max-width: 62ch; margin: 0; text-wrap: pretty; } .bd-at b { font-weight: 600; }
 [data-stop="shut"] [data-at="shut"], [data-stop="door"] [data-at="door"], [data-stop="end"] [data-at="end"] { display: block; }
 .bd-n { position: absolute; bottom: 100%; margin-bottom: 0; color: var(--light); font-size: var(--fs-label); font-weight: 500; translate: 0 -46px; }
-.bd-name { margin: 0 0 var(--s3); font: 900 min(5.75rem, 6.2vw, 11vh)/.86 var(--display); font-variation-settings: "wdth" 88, "wght" 900; text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
+.bd-name { margin: 0 0 var(--s3); font: 900 min(5.75rem, 6.2vw, 11vh)/.9 var(--display); font-variation-settings: "wdth" 88, "wght" 900; text-transform: uppercase; letter-spacing: -.02em; text-wrap: balance; }
 .bd-acts { display: flex; flex: none; gap: var(--s3); margin: 0; } [data-stop="end"] .bd-acts, [data-stop="shut"] .bd-how { display: none; }
 .bd-how { background: rgb(11 11 12 / .6); }
 

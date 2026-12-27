@@ -24,6 +24,7 @@ export default {
         <nav aria-label="Site index"><ul class="foot-links">
           ${SECTIONS.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join("")}
           <li><a href="./mobile/">Mobile Atlas</a></li><li><a href="${REPO}" target="_blank" rel="noopener">Source on GitHub</a></li>
+          <li><a href="#top">Back to the top</a></li>
         </ul></nav>
         <div class="foot-says">
           ${SHORT ? `<p>This is the short version. On a computer you also get ${MORE.slice(0, -1).join(", ")} and ${MORE.at(-1)}.</p>` : ""}
@@ -31,10 +32,13 @@ export default {
           <p>Learned from reels by Kevin Kopp, Dzianis Kravchu, Arshan Adili, Diego Aranda and others.</p>
           <p class="foot-hint">Type <kbd>slop</kbd> to wreck this page for six seconds, or <kbd>invent</kbd> to paint with light.</p>
         </div>
-        <a class="foot-top" href="#top">Back to the top</a>
       </div>`;
     if (SHORT) {
       mountInstall(el);
+      // Once the footer links take over, leave the command clear all the way to the top.
+      new IntersectionObserver(([entry]) => {
+        el.classList.toggle("has-links", entry.intersectionRatio >= .5);
+      }, { threshold: .5 }).observe(el.querySelector(".foot"));
       document.addEventListener("click", (e) => { if (!e.target.closest?.('a[href="#install"]') || e.metaKey || e.ctrlKey) return; e.preventDefault(); scrollToTarget(el.querySelector(".foot-end")); }, true);
     }
     initEggs();

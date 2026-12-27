@@ -285,7 +285,7 @@ function create(host, map, page) {
       u.uText.value = wordmark(portrait);
     }
     // The ice fills the room between the words; everything stands a little above the middle, with the command below.
-    size = Math.min(1.03, a * (portrait ? 1.6 : 0.62), portrait ? 0.68 : 2); u.uUp.value = portrait ? 0.09 : 0.075;
+    size = Math.min(1.03, a * (portrait ? 1.6 : 0.62), portrait ? 0.68 : 2);
     // Where the camera first stands: near enough that the front face covers the frame, whatever its shape.
     stand = .5 * size + Math.min(.86 * size / (2 * TAN * a), 1.25 * size / (2 * TAN));
     u.uK.value = size; u.uStand.value = stand; u.uTan.value.set(TAN * a, TAN);
@@ -299,8 +299,11 @@ function create(host, map, page) {
   let time = 0, film = 0, x = 0, y = 0, last, lastA;
   const face = new THREE.Quaternion().setFromEuler(new THREE.Euler(.06, -.1, -.035));
   return {
-    draw(dt, approach, thaw, pointer, hit) {
-      if (reduced && !dirty && thaw === last && approach === lastA) return;
+    draw(dt, approach, thaw, pointer, hit, footer) {
+      // As the footer rises, keep the name and the ice centred in the space left above the command.
+      const lift = (portrait ? .09 : .075) - footer / 2;
+      if (reduced && !dirty && thaw === last && approach === lastA && lift === u.uUp.value) return;
+      u.uUp.value = lift;
       last = thaw; lastA = approach; dirty = false;
       if (!reduced) {
         time += dt * (1 - .8 * thaw);
@@ -310,7 +313,7 @@ function create(host, map, page) {
       }
       // First it cracks (uCrack), then it gives way and the camera is thrown back (away).
       const crack = clamp(approach / .52), away = 1 - Math.pow(1 - smooth(clamp((approach - .40) / .60)), 1.6);
-      const k = size * (1 + .13 * thaw);
+      const k = size * (1 + .13 * thaw) * Math.max(.4, 1 - 1.8 * footer);
       camera.position.z = Math.exp(Math.log(stand + .05 * crack) * (1 - away) + Math.log(FAR) * away);
       u.uCrack.value = crack * crack * (3 - 2 * crack); u.uAway.value = smooth(clamp(away * 1.4)); u.uFlat.value = away < .02 ? 1 : 0;
       if (hit) u.uHit.value.set(hit.x, hit.y);
@@ -357,7 +360,7 @@ function create(host, map, page) {
 export function mountIce(host, { page, push, freed, webgl = true }) {
   const hint = host.querySelector(".uni-hold");
   const pointer = { x: 0, y: 0 }, hit = { x: 0, y: 0 };
-  let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0, shown = false;
+  let gl, near = false, loading = false, dropTimer, holding = false, progress = 0, approach = 0, shown = false, footer = 0;
   const free = () => approach >= .97;
   const says = () => { const t = free() ? (progress < 1 ? "Hold to thaw" : latched ? "Press to freeze" : "Release to freeze") : "Hold or scroll to break out"; if (hint.textContent !== t) hint.textContent = t; };
   const release = () => { holding = false; };
@@ -407,7 +410,7 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
       const map = await gallery();
       if (!near) { map.dispose(); return; }
       gl = create(host, map, page);
-      gl.draw(0, Math.max(.01, approach), 0, pointer, hit);
+      gl.draw(0, Math.max(.01, approach), 0, pointer, hit, footer);
       host.prepend(gl.canvas);
       update();
     } catch {
@@ -447,11 +450,11 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
       if (!prev || !progress) host.dataset.cursor = progress ? "" : "Hold";
     }
     says();
-    gl.draw(dt, approach, smooth(progress), pointer, hit);
+    gl.draw(dt, approach, smooth(progress), pointer, hit, footer);
   });
   return {
     /** on: the button is on stage (from the grey page on). value: 0 flat page .. 1 free of the ice. */
-    enter(value, on) { if (value !== approach || on !== shown) { approach = value; shown = on; update(); } },
+    enter(value, on, foot) { footer = foot; if (value !== approach || on !== shown) { approach = value; shown = on; update(); } },
     reset,
   };
 }

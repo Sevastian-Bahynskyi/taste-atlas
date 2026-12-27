@@ -105,10 +105,10 @@ function arrive(el) {
 }
 
 /** Smooth jump to an element / id / y. */
-export function scrollToTarget(target, onDone, offset = 0) {
+export function scrollToTarget(target, onDone) {
   const el = typeof target === "string" ? (target === "top" ? 0 : document.getElementById(target)) : target;
   if (el == null) return false;
-  page.hurry(); whole.then(() => lenis.scrollTo(el, { offset, duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } }));
+  page.hurry(); whole.then(() => lenis.scrollTo(el, { duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } }));
   return true;
 }
 
@@ -121,9 +121,9 @@ function go(kind, index, extra = {}) {
     if (sent || index == null) return; sent = true;
     window.dispatchEvent(new CustomEvent("atlas:focus", { detail: { kind, index, ...extra } }));
   };
-  // the thing asked for, in the middle of the screen, and not the headline above it
+  // The target's scroll margin leaves room for the index.
   const el = document.getElementById(id), land = index != null && el?.querySelector("[data-land]");
-  if (!scrollToTarget(land || id, send, land ? -Math.max(0, (innerHeight - land.offsetHeight) / 2) : 0)) { send(); return; }
+  if (!scrollToTarget(land || id, send)) { send(); return; }
   setTimeout(send, 1700);
 }
 

@@ -2,7 +2,8 @@
 :root { --chrome-ease: var(--e-out); --chrome-z: 40; }
 
 /* ---------- nav pill (Minimal top morph) */
-.chrome-nav { position: fixed; top: 16px; left: var(--gutter); z-index: calc(var(--chrome-z) + 2); pointer-events: none; }
+.chrome-nav { position: fixed; top: 16px; left: var(--gutter); z-index: calc(var(--chrome-z) + 2); pointer-events: none; transition: transform var(--d-ui) var(--chrome-ease); }
+body:has(#footer.has-links) .chrome-nav:not(.is-open, :focus-within) { transform: translateY(calc(-1 * var(--chrome-top))); }
 .chrome-pill {
   pointer-events: auto; display: flex; align-items: center; gap: 2px; height: 3rem; padding: 4px;
   border-radius: 999px; border: 1px solid var(--line);
@@ -166,6 +167,7 @@
   .chrome-search-x { display: block; flex: none; min-height: 2.75rem; margin-right: -8px; padding: 0 12px; border: 0; background: none; color: var(--b); font: 500 1rem/1 var(--mono); }
 }
 /* the page moves focus to the section it scrolled to; a frame round a whole section would say nothing */
-[data-section]:focus { outline: none; }
+[data-land] { scroll-margin-top: var(--chrome-top); }
+[data-section]:focus, [data-land]:focus { outline: none; }
 .chrome-skip { position: fixed; left: var(--gutter); top: 76px; z-index: 60; padding: 12px 18px; border-radius: 999px; background: var(--b); color: var(--k); font: 500 var(--fs-label)/1 var(--mono); }
 .chrome-skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }

@@ -151,7 +151,15 @@ export default {
       copy.textContent = "Copy the words"; dress();
     }
     function dress() { const w = worn(), name = styles[open]?.name; wear.textContent = name === (w ?? HOME) ? (w ? "Take it off" : "You are home") : "Wear it"; wear.disabled = !w && name === HOME; }
-    picks.forEach((b) => b.addEventListener("click", () => { run(false); sheet(+b.dataset.i); const p = PAGES.findIndex((x) => x.name === styles[open].name); if (p >= 0) go(p); if (innerWidth < 900) $(".st-sheet").scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); }));
+    picks.forEach((b) => b.addEventListener("click", () => {
+      run(false); sheet(+b.dataset.i);
+      const p = PAGES.findIndex((x) => x.name === styles[open].name);
+      if (p >= 0) go(p);
+      const panel = $(".st-sheet");
+      if (innerWidth < 900 || panel.getBoundingClientRect().top < parseFloat(getComputedStyle(panel).scrollMarginTop)) {
+        panel.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+      }
+    }));
     copy.addEventListener("click", async () => { if (await copyText(styles[open].words)) copy.textContent = "Copied"; });
     wear.addEventListener("click", () => { const name = styles[open].name; name === worn() || name === HOME ? takeOff({ to: wear }) : wearStyle(name, { from: wear }); });
     addEventListener("atlas:skin", dress);

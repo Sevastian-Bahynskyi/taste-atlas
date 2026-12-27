@@ -97,10 +97,10 @@ export default {
           <p class="hint"><span><b>Drag</b> to spin</span><span class="hint-fine"><b>Click</b> to open</span><span class="hint-touch"><b>Tap</b> to open</span></p>
         </div>
       </header>
-      <div class="elements-bar wrapx">
+      <div class="elements-bar wrapx" data-land>
         <p class="elements-count" aria-live="polite"><b class="elements-count-n">01</b><span>/ ${pad2(N)}</span><span class="elements-count-t"></span></p>
       </div>
-      <div class="elements-barrel" data-land style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
+      <div class="elements-barrel" style="--cw:${cardWidth(innerWidth)}px;--ch:${cardHeight(innerWidth, innerHeight)}px"><div class="elements-face"></div></div>
       <div class="elements-rail wrapx" role="tablist" aria-label="Elements">${els.map((e, i) => `<button type="button" class="elements-tick" role="tab" aria-label="${esc(e.title)}" style="--c:${e.cfg.pal[0]}"><i></i><span aria-hidden="true">${esc(e.cfg.short)}</span></button>`).join("")}</div>`;
 
     const $ = (s) => sec.querySelector(s);

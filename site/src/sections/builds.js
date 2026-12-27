@@ -73,7 +73,9 @@ export default {
     // ---------- the plan: sizes in metres, chosen so the door stands well in this window ----------
     function plan() {
       const { W, H, Hc } = S, tall = W < H * 0.95, low = !tall && H < 520;
-      const floor = H * (low ? 0.9 : tall ? 0.665 : 0.73), top = low ? 16 : tall ? 82 : Math.max(84, H * 0.13), h = tall ? 2.9 : 2.75;
+      // Leave space for a two-line title, the description and both buttons on short phones.
+      const floor = tall ? clamp(H - 264, H * .53, H * .665) : H * (low ? .9 : .73);
+      const top = low ? 16 : tall ? 82 : Math.max(84, H * 0.13), h = tall ? 2.9 : 2.75;
       const px = (floor - top) / h, V = Hc / px, lens = (FAR * 2) / V; // px per metre at the wall
       const PH = EYE + ((h - EYE) * (FAR + BACK)) / FAR, PW = (PH * W) / Hc, cx = low ? 0.2 * W : 0; // low: the door stands right, the words left
       const w = Math.min(tall ? 1.75 : (W / px) * 0.56, (PW * FAR) / (FAR + BACK));

@@ -1,6 +1,6 @@
 /* Elements on a phone: one block of the element's own colour, edge to edge. elements-phone.js sets its tokens (--k … --pop). */
 #elements.eph { padding-block: 92px 0; }
-.eph .open { padding-bottom: var(--s5); } .eph .open-foot { margin-top: var(--s2); } .eph .open-lede { font-size: var(--fs-body); }
+.eph .open-foot { margin-top: var(--s2); } .eph .open-lede { font-size: var(--fs-body); }
 .eph-block { --stage: clamp(220px, calc(100svh - 436px), 460px); padding: 12px 0 calc(var(--s5) + 4px); background: var(--k2); color: var(--b); transition: background-color var(--d-ui) var(--e-out), color var(--d-ui) var(--e-out); }
 .eph .eph-stage { height: var(--stage); margin-inline: 12px; border: 0; border-radius: 16px; transition: background-color var(--d-ui) var(--e-out); }
 .eph-stage > * { transition: opacity .12s linear; } .eph-stage.is-out > * { opacity: 0; }
@@ -68,7 +68,7 @@
 /* on its side: demo left, names and words right */
 @media (min-aspect-ratio: 1/1) {
   #elements.eph { padding-top: 84px; }
-  .eph .open { display: flex; align-items: baseline; gap: var(--s5); padding-bottom: var(--s4); } .eph .open-h { font-size: 40px; }
+  .eph .open { display: flex; align-items: baseline; gap: var(--s5); } .eph .open-h { font-size: 40px; }
   .eph-block { --stage: calc(100svh - 24px); display: grid; grid-template: 1fr auto auto 1fr / 52% minmax(0, 1fr); padding-block: 12px; }
   .eph .eph-stage { grid-row: 1 / 5; } .eph-wheel { grid-area: 2 / 2; margin: 0; padding-left: var(--s2); scroll-padding-left: var(--s2); } .eph-wheel button { font-size: 64px; }
   .eph-line { grid-area: 3 / 2; margin-left: var(--s2); } .eph-acts { grid-area: 4 / 2; margin-left: var(--s2); align-self: start; }
