@@ -1,6 +1,6 @@
 # Make a page
 
-From "make me a website" to something you would show. Work through the steps in order; write down the few lines each one asks for, so you can check yourself against them later.
+From "make me a website" to something you would show. Check first that you have the [Playwright MCP](SKILL.md#before-a-web-job-the-playwright-mcp). Work through the steps in order; write down the few lines each one asks for, so you can check yourself against them later.
 
 ## 1. Know the thing
 
@@ -50,7 +50,7 @@ Write one line per section: *what it is for · what you look at · how it is lai
 
 ## 5. Build the strongest part first
 
-Build the main moment alone, at full size, before anything around it, until you like looking at it. It sets the level.
+Build the main moment alone, at full size, before anything around it, until you like looking at it. It sets the level. Use it in the MCP browser with the mouse, the wheel and the keys: a screenshot doesn't tell you how it answers.
 
 Start from a running piece when one fits (`take.mjs`), then change it until it belongs here: its material, speed, light, the way it answers the hand. Combine pieces. Or write your own; the pieces are a floor, not a menu you must order from.
 
@@ -75,8 +75,8 @@ Follow [bar.md](bar.md): whole scroll on one sheet, next to the best of its kind
 
 - `verify.mjs audit` has no "broken" lines, and every "generic" line is fixed or deliberate.
 - `verify.mjs shoot`: phone, phone on its side, desktop, 320 px, zoom, dark, reduced motion. Nothing overflows, nothing is unreadable.
-- Do each task from step 1 yourself, start to end, on the phone size and with the keyboard.
+- Do each task from step 1 yourself in the MCP browser, start to end: at 390 × 844 (`browser_resize`), then once with the keyboard alone. Send the form empty and with a wrong value too. Then read `browser_console_messages`.
 - It is quick: pictures compressed, heavy scenes start after the first paint and stop off screen; a phone gets a lighter page. iPhones close pages that use too much memory ([limits](mobile/mobile-web.md#memory-the-page-ios-closes)).
 - Title, description, share picture, icon.
 
-Then tell them what you made, how to open it, what is invented or missing, and what you checked.
+Then tell them what you made, how to open it, what is invented or missing, what you checked, and anything you could not check.

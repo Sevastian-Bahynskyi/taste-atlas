@@ -4,9 +4,11 @@ For "improve this", "redesign it", "remove the AI look", "make it wow". You will
 
 ## 0. Keep it safe
 
-Work on a branch or a copy. Run the site and see it work. Write down what must survive: addresses and anchors, form targets, analytics, texts that are legally needed, translations, tests, the content editor's fields. Read how the project does tokens and components; you will use its way.
+Check first that you have the [Playwright MCP](SKILL.md#before-a-web-job-the-playwright-mcp). Work on a branch or a copy. Run the site and see it work. Write down what must survive: addresses and anchors, form targets, analytics, texts that are legally needed, translations, tests, the content editor's fields. Read how the project does tokens and components; you will use its way.
 
 ## 1. Look
+
+First as a visitor, in the MCP browser: open it, scroll to the end with the wheel, open the menu, press what can be pressed, read the console. Then measure:
 
 ```
 node <skill>/scripts/verify.mjs map <page>      every band: what it holds, layout, spacing, pictures; plus a picture of each
@@ -14,14 +16,14 @@ node <skill>/scripts/verify.mjs story <page>    the whole scroll on one sheet, d
 node <skill>/scripts/verify.mjs audit <page>    broken things and slop signs, with places
 ```
 
-Then **open the pictures**. All of them, both sizes. Keep the `story` sheet: it is your "before". Without a browser, read the source and say that you didn't see it.
+Then **open the pictures**. All of them, both sizes. Keep the `story` sheet: it is your "before". If no browser runs at all, read the source and say that you didn't see it.
 
 ## 2. Understand
 
 Write short answers:
 
 - **What is this, and what is good about it?** Read the text for facts the design is hiding: a real number, an odd detail, a strong product. They are usually buried in the fourth paragraph.
-- **Who comes, and what for?** Do the main task yourself on the phone size. Where did you hesitate, search, or scroll past something you needed?
+- **Who comes, and what for?** Do the main task yourself in the MCP browser at 390 × 844. Where did you hesitate, search, or scroll past something you needed?
 - **Does the structure serve them?** Is the first screen about the visitor's question? Is anything missing (price, how it works, who is behind it, where, what happens next)? Said twice? In the wrong order? Which bands could go without anyone noticing? [What each type of page must answer](sites/page-types.md).
 - **What does it look like it is?** Say in one sentence what a stranger would think this company does, and how good they would think it is.
 
@@ -93,7 +95,7 @@ In this order, so that nothing is styled twice: structure and content → system
 node <skill>/scripts/verify.mjs beside <new page> --with <old page>,<a page you admire>
 ```
 
-The old page must look clearly weaker at a glance. If the difference needs explaining, you haven't gone far enough. Then the rounds in [bar.md](bar.md) and step 8 of [make.md](make.md), plus the list from step 0: every form, link and address still works.
+The old page must look clearly weaker at a glance. If the difference needs explaining, you haven't gone far enough. Then the rounds in [bar.md](bar.md) and step 8 of [make.md](make.md), plus the list from step 0: try every form, link and address in the MCP browser.
 
 **An example, start to finish:** [Fernway](builds/fernway/README.md), a plant rental page with every sign in [slop.md](slop.md), before and after.
 

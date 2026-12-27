@@ -23,6 +23,25 @@ Only two things are closed: [signs that nobody made a decision](slop.md), and an
 | an Expo or React Native app | [mobile.md](mobile.md) |
 | ideas | three running pieces that suit their content, and which one you would take |
 
+## Before a web job: the Playwright MCP
+
+You need a browser you can use like a visitor. Look for the tools `browser_navigate`, `browser_click` and `browser_mouse_wheel` (they may carry a prefix, or sit in a list of tools you load first). **If they are missing, get them before you go on.** Don't skip it silently.
+
+```
+claude mcp add playwright -- npx @playwright/mcp@latest --caps=vision --isolated     Claude Code
+codex mcp add playwright -- npx @playwright/mcp@latest --caps=vision --isolated      Codex
+```
+
+Any other agent: a server called `playwright` with the command `npx` and those three arguments. It needs Node 20. `--caps=vision` adds the wheel; without it the page can't be scrolled like a person does.
+
+A new server loads when the session starts. So install it, ask the person to restart and say "continue", and stop there. If nobody can answer, or MCP servers can't run here, work with `verify.mjs` alone and **say so plainly in your last message**: which things you never did by hand.
+
+| Playwright MCP | `scripts/verify.mjs` |
+|---|---|
+| using the page like a visitor: open, scroll, point, click, type, press keys, look, read the console | measuring it the same way every time: whole scroll on one sheet, frames, contrast, overflow, speed |
+
+It opens addresses, not files: run the project's dev server, or `npx serve <folder>`. After a wheel turn wait a moment before you look; the page moves after the call returns.
+
 ## What both pipelines come down to
 
 1. **See it.** Know the thing, the people and the page as it is.
@@ -40,7 +59,7 @@ Only two things are closed: [signs that nobody made a decision](slop.md), and an
 |---|---|
 | [special.md](special.md) | 80 running pieces by what you have to show: collections, objects, places, processes, words, photographs. `node <skill>/scripts/take.mjs <id> <folder>` puts one into the project with everything it needs, ready for your own pictures |
 | `scripts/find.mjs <words>` | search all of it in plain words: `find.mjs show five products` |
-| `scripts/verify.mjs` | your eyes: `map` reads a page that exists, `story` shows the whole scroll on one sheet, `beside` sets your page next to others, `strip` shows a movement frame by frame, `audit` finds broken things and slop, `shoot` and `perf` for the last check ([all tools](scripts/README.md)) |
+| `scripts/verify.mjs` | your measuring eyes, beside the MCP: `map` reads a page that exists, `story` shows the whole scroll on one sheet, `beside` sets your page next to others, `strip` shows a movement frame by frame, `audit` finds broken things and slop, `shoot` and `perf` for the last check ([all tools](scripts/README.md)) |
 | Craft | [3D: light, lens, materials](techniques/scenes.md) · [pictures, and a Blender studio for models](techniques/assets.md) · [drawing in SVG](techniques/svg.md) · [84 shaders and how to mount them](techniques/README.md) · [premium gradients](gradients.md) · [motion over a whole page](techniques/choreography.md) · [the phone](mobile/mobile-web.md) |
 | Looking around | [real sites by the quality they have](references/index.md) · [award winners taken apart](sites/teardowns/README.md) · [115 named styles](styles.md) · [what each type of page must answer](sites/page-types.md) · [where to find more](sources.md) |
 | Starting blocks | [kit](kit/README.md): `scripts/start.mjs <dir>` gives an empty project working menus, forms, dialogs and a basket. Its look is neutral on purpose; yours replaces it. [Finished builds](builds/README.md) with their notes |

@@ -10,6 +10,8 @@ verify.mjs beside <page> --with <url or image>,…      your page over others, s
 verify.mjs strip <page> --sel "<css>" --do scroll     a movement frame by frame (also flick, hold, tap, play, idle)
 ```
 
+Sheets show how it looks. How it feels you learn by using it: each round, go through the page once in the [Playwright MCP](SKILL.md#before-a-web-job-the-playwright-mcp) with the wheel and the pointer.
+
 **Compare with two or three real sites that are the best at the same job**: the same kind of product, or the same kind of show. Pick from [the references](references/index.md), [the teardowns](sites/teardowns/README.md), Awwwards or Godly. If the machine can't reach them, use your browser or a screenshot tool and pass the saved image. If that fails too, use the questions below and be harder on yourself. Never compare with the previous version only: it always wins.
 
 `story` also prints three numbers and names the screens that are empty or look like the one before. What they were on pages people judged:

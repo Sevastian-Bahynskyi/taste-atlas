@@ -32,6 +32,8 @@ node "<skill>/scripts/start-app.mjs" ./my-app                                 # 
 
 ## Browser verification
 
+These are the measurements. Using the page like a visitor is the job of the [Playwright MCP](../SKILL.md#before-a-web-job-the-playwright-mcp); a web job needs both.
+
 `shoot` returns 1 for overflow, browser errors or suspected rendered markers. It prints counts and element coordinates without page text. Check the screenshots and source, correct confirmed problems and rerun. Document false positives. A clean run still needs human or agent visual inspection. Hidden states, canvas, embedded frames and arbitrary language or markup can evade detection.
 
 Captures for web work: showing options side by side, checking a build at phone and desktop width, and recording a live reference to rebuild from (see [`../sources.md`](../sources.md#look-then-rebuild)). Web only; for the app use the simulator. It needs Playwright from your own project (this repository has none): run it where `node_modules/playwright` exists, or set `PLAYWRIGHT_FROM=/path/to/package.json`. `CHROMIUM=/path/to/chrome` picks the browser binary.

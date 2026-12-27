@@ -221,3 +221,12 @@ test("drawn recipes can be found and their files exist", () => {
     for (const f of [...v.files, v.poster]) assert.ok(existsSync(new URL(f, recipes)), v.id + ": " + f);
   assert.match(find("--draw", "lake"), /^day-lake \(svg\)/);
 });
+
+test("everyone gets the same Playwright MCP: this repo, the skill's commands and the README", () => {
+  const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+  const { command, args } = JSON.parse(read(".mcp.json")).mcpServers.playwright;
+  const add = "mcp add playwright -- " + [command, ...args].join(" ");
+  const skill = read("skills/taste-atlas/SKILL.md");
+  assert.ok(skill.includes("claude " + add) && skill.includes("codex " + add));
+  assert.ok(read("README.md").includes("claude " + add));
+});

@@ -81,7 +81,13 @@ mkdir -p ~/.claude/skills
 ln -s ~/.taste-atlas/skills/taste-atlas ~/.claude/skills/taste-atlas
 ```
 
-Other design skills are optional. [Search and source review](skills/taste-atlas/scripts/README.md) run with Node 18+. Browser checks also need Playwright and Chromium.
+For websites it also needs the [Playwright MCP](https://github.com/microsoft/playwright-mcp) (Node 20), so your agent can use the page like a visitor. The skill checks for it and asks, or add it now:
+
+```sh
+claude mcp add playwright -- npx @playwright/mcp@latest --caps=vision --isolated
+```
+
+This repository brings it along in [`.mcp.json`](.mcp.json). Other design skills are optional. [Search and source review](skills/taste-atlas/scripts/README.md) run with Node 18+. The measuring tools also need Playwright and Chromium.
 
 **Upgrading from round 7:** remove the `taste-design`, `taste-audit` and `taste-fix` links; `taste-atlas` does all three jobs now.
 
