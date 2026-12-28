@@ -60,6 +60,7 @@ export function ground(wake, blocks) {
   }
   addEventListener("scroll", () => { if (on) draw(); }, { passive: true });
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { say(); size(); } else canvas.width = canvas.height = 1; }, { rootMargin: "10% 0px" }).observe(root);
-  addEventListener("resize", () => on && size()); say(); document.querySelectorAll("[data-unit]").forEach((e) => e.textContent = world.unit * 1000);
+  new ResizeObserver(() => on && size()).observe(stage);
+  say(); document.querySelectorAll("[data-unit]").forEach((e) => e.textContent = world.unit * 1000);
   return { size, tally: say, frame: () => { if (on) draw(); } };
 }

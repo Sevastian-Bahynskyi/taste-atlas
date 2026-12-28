@@ -33,3 +33,19 @@ a { color: inherit; }
 .tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; } .tools button { min-block-size: 3rem; padding-inline: 1.2rem; border: 2px solid; background: #fff; color: #000; font: inherit; font-size: 1.125rem; cursor: pointer; } .tools button[hidden] { display: none; }
 .foot { position: absolute; inset: auto 0 0; padding: 1.5rem var(--gutter) 1.6rem; display: grid; grid-template-columns: max-content minmax(0, 21rem); align-items: end; gap: 0.8rem 3rem; } .foot p { margin: 0; } .foot p:first-child { font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-variation-settings: "wght" 860, "wdth" 86; } .foot a { text-underline-offset: 0.16em; }
 @media (width < 700px) { .view { max-inline-size: none; inset-block-start: 4rem; } .foot { grid-template-columns: minmax(0, 1fr); } .view .still { font-size: 17.5vw; } .tally { font-size: 1.125rem; margin-block: 0.9rem 0.9rem; max-inline-size: none; } }
+@media (width < 350px) {
+  .roof { flex-wrap: wrap; }
+  .roof nav { white-space: normal; }
+  .roof nav a { margin-inline: 0 0.7rem; }
+  .head { flex-direction: column; justify-content: center; font-size: 0.9375rem; line-height: 1.2; font-variation-settings: "wdth" 65; }
+  .head .t { white-space: nowrap; }
+  .write, .foot a { overflow-wrap: anywhere; }
+  .say { padding: 0.6rem; font-size: 1rem; }
+  .gets { font-size: 14vw; }
+}
+@media (width < 350px), (width < 700px) and (height < 700px) {
+  .set .ground { block-size: auto; min-block-size: 330svh; }
+  .stage { block-size: auto; min-block-size: 100svh; display: grid; align-content: space-between; gap: 10rem; }
+  .view, .foot { position: relative; inset: auto; }
+  .view { margin: 2rem var(--gutter) 0; }
+}

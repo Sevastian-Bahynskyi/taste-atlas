@@ -29,3 +29,9 @@ The old picture showed a single cabin. The new one draws the nine cabins, boat, 
 ## The average
 
 Six designs crop to a headline and a button. The strips line up, then peel away. I checked the scroll in both directions and switched the bakery and dentist between the generic and named pages. With reduced motion all six used to sit on the same spot. At 390 px they now occupy six distinct positions. The verdict stretches its letters with transforms. Its old letter shift no longer appears in the motion report.
+
+## Opening shifts
+
+- [x] Three Seconds Behind. Hold space for the first score while the letters are prepared. The next section no longer flashes in its place. The letters still move as they change weight.
+- [x] It Stands. Load the local diagram code with the stylesheet. The plain grid no longer flashes before the diagram. At 195 CSS pixels the links and pull controls have their own lines. Removed a block and checked that the tower and contact details still fit.
+- [x] Low Water. Set the tide label and measure the shore before starting the renderer. The caption stays in place during startup. The dial still moves when the tide changes.

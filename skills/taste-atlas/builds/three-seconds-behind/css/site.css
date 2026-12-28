@@ -74,6 +74,7 @@ html[data-channel="de"] .both [lang="en"], html[data-channel="en"] .both [lang="
 
 /* the score: one row is one second, always as wide as the page */
 .act, .desk { position: relative; }
+.live #start:not(:has(.score)) { min-height: 100vh; }
 /* no background here: the inks overprint each other and stay clean on the ground */
 .score, .stage { position: relative; isolation: isolate; overflow-x: clip; }
 .row {

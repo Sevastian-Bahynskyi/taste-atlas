@@ -182,6 +182,7 @@ async function startScene() {
   if (scene || starting) return starting;
   return (starting = (async () => {
     await Promise.race([document.fonts.load('800 20px "National Park"', "Low").then(() => document.fonts.ready), new Promise((r) => setTimeout(r, 2500))]);
+    liveWords(); layout(); buttons();
     const small = innerWidth < 760; dpr = +ask.get("dpr") || Math.min(devicePixelRatio || 1, small ? 2 : 1.5);
     const killed = flag() === "1" && !ask.has("hour");       // the browser closed us last time: use the light version
     try { if (plain || ask.has("flat") || killed) throw new Error("flat"); const c = canvas(); scene = await startWater(c, base); flag("1"); c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (scene && !scene.flat) { stopScene(); if (!document.hidden) startScene(); } }); }
