@@ -122,3 +122,172 @@ const prints=[
  {name:'Wild Blue',when:'June 14, 2024',where:'The Crystal Room',city:'Portland, OR',count:125,tag:'First light',copy:"For Wild Blue’s hometown show, we sent a crane soaring over the Columbia River. A split fountain of violet and blue gives every sky a slightly different dawn.",colors:[lapis,ink,red,gold],sky:'linear-gradient(#2c239d 4%,#575ee9 32%,#8d90ff 44%,#ff998c 56%,#ff7b51 67%,#ff6848)',back:sun,mid:clouds,hero:bird,low:hills,fore:garden},
 ]
 
+
+const seaNavy='#09215b',gulf='#133fb3',foam='#a6ffe4',aqua='#19dcda',fishRed='#fe4936',kraken='#ff892a',glow='#ffe96e'
+function lightRays(){
+return g(range(16,i=>{
+let x=-690+rand()*1380,width=32+rand()*80;
+return p(`M${x} -850l${width} 0l${98-x*.31} 571l${width*1.1} 0l${129-x*.84} 910l${-width*1.4} 0Z`,aqua)
+}),'','opacity=".16"')+c(0,0,314,aqua,'','opacity=".12"')+c(0,0,302,'',foam,'opacity=".5" stroke-dasharray="6 10" stroke-width="2"')+c(0,0,267,aqua,'','opacity=".38"')
+}
+function fish(x,y,k,rot){
+let body=p('M-51-14 Q-34 2-23-8 Q-1-26 27-8 L37-3L26-3L37 1 Q2 29-19 9Q-36-2-45 11L-42-2Z',foam)+p('M-20-10 Q-6-4 0 0 L-4-10L4-12 Q-3-31-20-10',aqua)+c(17,-4,4,seaNavy)+p('M-13 9 L-1 19 Q4 20 2 7Z',aqua);
+return g(body,tr(x,y,k,rot));
+}
+function water(){
+let waves=range(42,i=>{
+ let x=-400+2200*rand(),y=rand()*235-60;
+return g(p('M-181-2Q-72-9-33-2L-15-6 Q123-8 158-3L82 0L99 3L-51 8Z',i%3?aqua:foam),tr(x,y,.28+rand()*.84,i%2?7:-6),'opacity="'+(y<80?.4:.18)+'"')
+})
+let school=range(19,i=>fish(575+rand()*406,172+rand()*207,.21+rand()*.51,-22+rand()*25))+range(7,i=>fish(1510+rand()*74,450+rand()*168,-.38-rand()*.42,18))
+return waves+g(school,'','class="drift"')+range(97,i=>{
+ let r=rand()*13+2;
+return g(c(0,0,r,'',foam,stroke(1.7))+c(-r*.34,-r*.45,r*.23,foam),xy(-360+rand()*2130,rand()*984-42),'opacity="'+(.17+rand()*.56)+'"')
+})+stars(73,-300,900)
+}
+function arm(a,k){
+ const list=[],M=(v,t)=>v*t;
+ for(let j=2;j<a.length;j+=6){
+ const [x0,y0,x1,y1,x2,y2,x3,y3]=a.slice(j-2,j+6)
+ for(let t=0;t<1;t+=.037){
+ let u=1-t;
+ const x=u*u*u*x0+3*t*u*u*x1+3*t*t*u*x2+t*t*t*x3, y=u*u*u*y0+3*t*u*u*y1+3*t*t*u*y2+t*t*t*y3
+ const dx=3*u*u*(x1-x0)+6*t*u*(x2-x1)+3*t*t*(x3-x2),dy=3*u*u*(y1-y0)+6*t*u*(y2-y1)+3*t*t*(y3-y2)
+ let l=Math.hypot(dx,dy);
+ const old=list[list.length-1];
+ const distance=old?old.distance+Math.hypot(x-old.x,y-old.y):0;
+ list.push({x,y,nx:-dy/l,ny:dx/l,distance})
+ }}
+ const len=list.at(-1).distance;
+ const ribbon=(from,to,color)=>{
+ const pts=list.map(({x,y,nx,ny,distance})=>{
+ let width=(1-distance/len)**.95 * k;
+ return [`${x+nx*width*from},${y+ny*width*from}`,`${x+nx*width*to},${y+ny*width*to}`];
+ })
+ return p('M'+pts.map(v=>v[0]).concat(pts.reverse().map(v=>v[1])).join(' ')+'Z',color)
+ }
+ let next=84;
+ let dots=list.map(({x,y,nx,ny,distance})=>{
+ let width=(1-distance/len)**.95*k;
+ if(distance<next||Math.abs(width)<6)return '';
+ next+=Math.abs(width)*.61;
+ return g(c(0,0,Math.abs(width)*.245,glow)+c(0,0,Math.abs(width)*.127,fishRed),xy(x+nx*width*.63,y+ny*width*.63))}).join('');
+ return ribbon(-1,1,fishRed)+ribbon(-1,.36,kraken)+ribbon(.24,.34,glow)+ribbon(-.75,-.65,'#ffb32f')+dots
+}
+function octopus(){
+const underArms=[
+ [[10,9,-132,-7,-163,-121,-226,-189,-322,-290,-424,-205,-397,-134,-377,-72,-297,-134,-335,-154],-47],
+ [[70,-5,322,-69,200,-249,344,-272,431,-285,471,-191,416,-171,355,-147,337,-237,391,-224],56],
+ [[36,26,239,60,187,-75,356,-64,521,-50,415,131,375,49],53],
+ [[-52,-3,-160,11,-207,171,-342,142,-552,98,-411,-114,-316,-51,-272,-18,-321,22,-340,-6],49],
+ [[22,33,117,166,337,47,359,206,378,367,186,323,225,239,257,194,312,258,263,259],43],
+ [[-68,24,-176,70,-114,207,-261,258,-448,323,-500,147,-436,150],-46]
+].map(([control,w])=>arm(control,w)).join('')
+let body=p('M-146-50C-232-153-171-339 21-325 C181-322 223-173 150-78 Q115-42 165-9L129 55L47 82Q-33 113-64 61Q-136 13-171 18Q-116-24-146-50',fishRed)+
+p('M-136-44C-245-223-116-342 34-323 C174-305 191-145 127-77Q99-50 120-15Q57 37 25 43Q-30 65-68 23L-141 16Z',kraken)+
+p('M-173-193C-158-313-34-338 65-306 C-45-314-129-261-173-193M-46-298Q28-309 68-275Q-9-293-46-298',glow)+
+p('M102-259C206-169 55-55 99-17Q52-49 90-103C115-131 142-197 102-259',fishRed)+
+range(39,i=>{
+ let x=-128+269*rand(),y=-286+146*rand();
+ if(x*x+(y+183)*(y+183)>120**2)return '';
+ return c(x,y,rand()*5+2,i%5?fishRed:glow)
+})+
+p('M-148-126Q-88-155-53-114 Q-36-83-33-36L-50-58Q-54-106-148-126M-8-111Q57-157 106-114Q110-61 76-32Q20-67-8-111',fishRed)
+function eye(x,y,r){
+return g(c(0,5,r+6,fishRed)+c(0,0,r,glow)+c(1,0,r*.66,seaNavy)+c(8,-11,r*.179,paper)+p('M-35-23Q-6-53 34-23Q-6-43-35-23',seaNavy),xy(x,y))
+}
+body+=eye(-108,-76,39)+eye(28,-76,49)+p('M-77-20 Q-55 2-24-26 Q-51-10-77-20',fishRed)
+return '<g class="soar">'+underArms+body+
+ arm([-34,14,-99,107,-1,205,-113,231,-202,251,-193,137,-136,149,-99,158,-136,192,-142,171],46)+
+ arm([45,8,105,79,79,197,173,199,324,201,240,68,186,106,141,139,203,170,208,135],-52)+
+p('M-60-6Q-16 5-9 61Q17 22 17-11L74-14L104 15Q79 96 21 94Q-2 72-37 86L-91 74Z',kraken)+
+p('M-53 14Q-9 49-46 95 Q-2 59 59 90Q39 36 85 11Q46 25 44 59 Q-11 38-23 62Q-18 25-53 14',fishRed)+c(-44,36,6,glow)+c(38,25,4,glow)+'</g>'
+}
+function kelp(x,y,k,angle,f,shine){
+let d='M0 10 Q-59-22-29-93C-6-142-76-165-8-270 Q-24-193 17-146 Q47-104 15-63 Q-7-39 6 6Z';
+return g(p(d,f)+p('M-5-221Q-17-176 0-144Q14-110-3-78Q6-114-13-152Q-22-193-5-221',shine),tr(x,y,k,angle))
+}
+function seafloor(){
+return range(66,i=>kelp(-90+rand()*1770,876,.2+rand()*.61,rand()*51-23,gulf,aqua))+
+p('M-370 608Q133 586 321 786Q616 722 783 813Q989 861 1270 696Q1660 467 1812 611V1600H-370Z',gulf)
+}
+function coral(x,y,k,a){
+return g(p('M0 77V-48 Q0-79 22-79Q34-79 34-112 M0-12Q-44-13-44-42V-81 M-44-41Q-77-41-77-71 M0 20Q63 20 62-27V-54M60-21Q99-19 99-79','',fishRed,stroke(17))+p('M0 7V-35M-43-35Q-72-35-73-64 M55-8L58-35','',kraken,stroke(6)),tr(x,y,k,a))
+}
+function reef(){
+return range(33,i=>kelp(-100+rand()*1830,890-(i%3)*36,.41+rand()*.66,rand()*70-30,seaNavy,gulf))+
+p('M-380 674Q149 702 306 798Q526 700 790 856Q1185 687 1264 741Q1392 684 1860 700V1800H-380Z',seaNavy)+
+coral(95,772,1.3,11)+coral(357,812,.75,33)+coral(667,830,.69,-7)+coral(1223,794,.8,4)+coral(1399,699,1.36,-12)+
+range(19,i=>kelp(-97+rand()*1550,922,.42+rand()*.56,rand()*63-30,seaNavy,gulf))+
+range(15,i=>fish(rand()*1440,766+rand()*111,.32+rand()*.65,-29))+
+kelp(1115,961,1.02,27,gulf,aqua)+kelp(1143,937,.73,-34,gulf,aqua)+kelp(340,969,.64,13,gulf,aqua)
+}
+prints.push({name:'Low Tide',when:'Sept 21, 2024',where:'Sound Hall',city:'Seattle, WA',count:160,copy:"The band asked us for a monster from the Sound. We gave this giant Pacific octopus a pair of curious eyes and curled eight arms to the rhythm of Low Tide’s bass line.",colors:[aqua,seaNavy,fishRed,kraken],sky:'linear-gradient(#13439d,#1079c5 23%,#258aeb 49%, #293fa7 78%,#103672)',back:lightRays,mid:water,hero:octopus,low:seafloor,fore:reef})
+
+
+const plum='#411057',berry='#970d63',melon='#ff5089',tang='#ff6a3d',lemon='#ffef79',lily='#fab5e3';
+function cosmos(){
+return '<defs>'+grad('moon',[lemon,'#fe975d'])+'</defs>'+c(0,0,275,'url(#moon)')+c(0,0,289,'',lemon,'stroke-width="2"')+c(0,0,322,'',lily,'stroke-width="2" stroke-dasharray="4 12"')+
+range(16,i=>g(p('M-3-289Q-4-329 0-355Q4-320 3-289Z',lemon),'rotate('+(i*22.5)+')'))
+}
+function asteroid(x,y,k){
+return g(p('M0 0 L-250 60 L-6-10Z',lily)+p('M-3-3L-160 39L-21-5Z',lemon)+spark(0,0,.8,11,lemon)+c(0,0,6,paper),tr(x,y,k,-12))
+}
+function space(){
+return stars(202,-400,1210,lemon)+stars(101,0,866,lily)+
+ g(asteroid(728,152,.79)+asteroid(1316,477,1.1)+asteroid(468,110,.48)+asteroid(623,706,.79),'','class="drift"')+
+p('M-256 427 Q377-244 1735 725 Q456-207-256 427M-187 488Q462-271 1684 688Q470-237-187 488',lily,'','opacity=".32"')+
+g(c(0,0,67,melon)+p('M33-58Q-2-42-67-11A67 67 0 0 1 33-58 M58-39Q7-6-61 25L-66 11Q28-21 52-45Z M61 23Q28 68-15 65Z',lemon)+p('M-64-10C-316 131 317-99 41-53 Q158-61 0-2Q-170 53-64-10',paper),tr(681,559,.59,-17))
+}
+function moth(){
+function upper(){
+return p('M2-46C-132-236-302-261-408-247Q-480-177-416-31Q-365 35-303 48Q-82 83 21 7Z',plum)+
+p('M-32-53C-140-213-303-242-402-230 Q-251-198-199-119Q-334-233-411-205C-437-149-438-76-387-51 Q-350-46-344-29Q-254 31-133-6L-74 7Z',melon)+
+p('M-398-206Q-365-210-310-177L-264-134Q-303-154-332-113 Q-382-142-398-206M-415-167Q-383-117-358-112Q-362-42-402-81Q-420-107-415-167',tang)+
+p('M-44-44C-142-170-255-169-326-93Q-239-20-45-21Z',plum)+
+p('M-80-48Q-201-165-310-95Q-236-28-80-48',lemon)+
+g(c(0,0,43,plum)+c(0,0,30,melon)+c(0,0,18,plum)+spark(0,0,.62),xy(-211,-78))+
+p('M-112-87 Q-209-165-298-109 Q-206-198-112-87M-347-158L-308-95L-330-113M-308-189L-276-136L-293-149M-246-183L-235-134L-224-148M-144-160L-151-104L-165-119',plum)+
+p('M-340-207Q-193-183-114-113 Q-238-184-256-181Z M-34-21Q-141 28-320-22Q-205 61-34-21',lemon)+
+range(11,i=>c(-409+i*25,-49+i*16-i*i*.92,i%2?5:7,lily))+
+twirl(-376,-178,.66,-9,lemon)+spark(-349,-142,.39)+spark(-80,-14,.36)
+}
+function lower(){
+return p('M-20 1Q-228-66-316 35Q-406 137-275 171Q-266 226-199 223C-208 277-265 242-304 365Q-252 325-171 315Q-35 276-20 1',plum)+
+p('M-46 12Q-244 11-253 117C-261 206-180 224-122 150Q-153 208-172 209C-134 273-250 286-275 339Q-221 305-191 297Q-50 250-46 12',melon)+
+p('M-260 33C-351 65-351 125-280 143Q-304 112-265 95C-291 67-240 55-260 33M-171 224Q-214 265-215 285Q-161 251-171 224',lemon)+
+p('M-41 4Q-118 194-207 177Q-276 148-211 77Q-148 16-41 4',plum)+
+p('M-83 43Q-161 45-209 96Q-223 159-167 150Q-116 149-83 43',tang)+
+p('M-152 71A37 37 0 1 0-133 121Q-182 130-152 71',lemon)+spark(-143,86,.49,9)+
+p('M-81 144Q-108 259-248 320Q-139 270-81 144',lemon)+
+range(6,i=>c(-91-i*12,207+13*i,6-i*.65,lemon))+spark(-239,164,.44)+spark(-271,101,.36)
+}
+const wings=lower()+upper();
+return '<g class="soar">'+
+g(wings,'','class="flutter"')+g(g(wings,'scale(-1 1)'),'','class="flutter"')+
+p('M-38-11Q-54 101 0 237Q51 89 38-15Z',plum)+
+range(6,i=>g(p('M-25 0Q0 24 25 0L27 12Q0 42-27 12Z',i%2?lemon:lily),tr(0,61+24*i,1.15-i*.13)))+
+p('M0 76Q-60 44-37-64Q0-117 37-64Q60 44 0 76Z',plum)+
+p('M-27-49Q0-68 27-49 Q24 18 0 45Q-25 14-27-49',tang)+
+p('M-11-51Q-83-266-121-219Q-154-186-115-183Q-93-196-104-209Q-125-220-125-199Q-153-206-122-232 Q-78-245-11-51M11-51 Q83-266 121-219Q154-186 115-183Q93-196 104-209Q125-220 125-199Q153-206 122-232 Q78-245 11-51',plum)+
+c(-25,-70,13,plum)+c(25,-70,13,plum)+c(-25,-73,5,lily)+c(25,-73,5,lily)+
+twirl(0,-16,1.15,0,lemon)+'</g>'
+}
+function velvet(){
+let hills=range(16,i=>g(p('M-307 30Q-187-119 0-168Q179-149 304 31V700H-307Z',i%2?berry:'#75195f')+range(12,j=>p(`M${-263+j*45} 0 Q${-125+j*19} -130 0-168 Q${-80+j*17} -130 ${-235+j*45} 0`,plum)),tr(-266+146*i,786+rand()*123,.76+rand())))
+return hills
+}
+function moonflower(x,y,k,a){
+return g(p('M-4-3Q-72 66 8 186H26Q-49 61 10 5Z',plum)+
+range(15,i=>g(p('M0 0Q-28-28-15-51L0-85L15-51Q28-28 0 0',i%2?melon:tang)+p('M0 0L-4-49L0-69L3-42',lemon),'rotate('+(24*i)+')'))+
+c(0,0,42,plum)+p('M-38-2Q-4-34 38-2Q6 31-38-2',lemon)+c(0,-2,18,melon)+c(0,-2,12,plum)+spark(2,-4,.32),tr(x,y,k,a))
+}
+function garden3(){
+return p('M-379 633Q14 575 250 787Q587 684 888 811Q1223 726 1609 581L1936 693V1785H-379Z',plum)+
+range(29,i=>spray(-307+rand()*2000,894,.44+rand()*.63,rand()*70-35,i%3?plum:berry))+
+moonflower(50,637,1.28,7)+moonflower(203,754,.74,-21)+moonflower(457,823,.87,22)+moonflower(551,735,.52,8)+moonflower(1070,791,.82,-24)+moonflower(1273,726,.68,-3)+moonflower(1409,639,1.29,-7)+
+range(17,i=>spray(-120+rand()*1700,940,.37+rand()*.68,rand()*90-40,i%2?berry:plum))+
+stars(39,721,906)
+}
+prints.push({name:'Moon Milk',when:'Mar 6, 2025',where:'The Orbit',city:'Boise, ID',count:90,copy:"Moon Milk wanted a garden that only blooms after dark. We drew a lunar moth with a watchful eye on each wing and printed the pink twice to make it glow.",colors:[melon,plum,tang,lemon],sky:'linear-gradient(#68145f 0%, #b51a73 28%, #f73e76 56%, #f96d56 76%, #ffb050 90%)',back:cosmos,mid:space,hero:moth,low:velvet,fore:garden3})
+

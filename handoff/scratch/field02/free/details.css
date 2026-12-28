@@ -1,0 +1,64 @@
+.panel{touch-action:pan-y;cursor:zoom-in}
+.panel:not(.top){cursor:pointer}
+.panel img{user-select:none;-webkit-user-drag:none}
+h1 svg{position:absolute;display:inline;margin-left:-.085em;margin-top:-.46em;width:.8em;height:.8em}
+.row b{font-variant-numeric:tabular-nums;width:4em;text-align:center}
+@media(hover:hover){
+.panel.left:hover{--x:-34%;--ang:-13deg}
+.panel.right:hover{--x:35%;--ang:15deg}
+.panel.top:hover{--ang:0deg;--s:1.04}
+}
+dialog{background:var(--paper);color:inherit;border:0;padding:clamp(28px,4vw,58px);width:min(94vw,640px);max-width:96vw;max-height:92svh;overscroll-behavior:contain;box-shadow:0 12px 66px #1b111451}
+dialog::backdrop{background:#171411af}
+body:has(dialog[open]){overflow:hidden}
+dialog .close{position:absolute;right:13px;top:13px;z-index:3;font-size:16px}
+dialog h2{font-size:clamp(36px,4.6vw,65px);padding-right:30px}
+dialog h3{margin:1.6em 0 .1em;font-size:1em}
+dialog p{margin:.8em 0 1.3em}
+dialog a{text-decoration:underline;text-underline-offset:3px}
+dialog .cta{font-size:17px}
+#view{width:fit-content;padding:0}
+.sheet{display:flex;align-items:center}
+.sheet .desc{width:min(42vw,400px);padding:56px clamp(22px,3vw,48px)}
+.sheet .art{position:relative;width:min(49vw,57svh);aspect-ratio:2/3;background:#fff}
+.art canvas{display:block;width:100%;height:auto}
+.options{display:flex;gap:.5em;flex-wrap:wrap;margin:1em 0 2em}
+.ink{display:flex;align-items:center;gap:7px;min-height:44px;background:white;border:2px solid;font-weight:800;font-size:15px;padding:5px 9px}
+.ink span{width:1.35em;height:1.35em;background:var(--tone);display:grid;place-items:center;box-shadow:0 0 0 1px #17141156}
+.ink span:after{content:'';height:4px;width:9px;transform:rotate(-45deg) translateY(-2px);border:solid var(--check);border-width:0 0 2px 2px}
+.ink[aria-pressed=false]{text-decoration:line-through;border-style:dashed}
+.ink[aria-pressed=false] span:after{opacity:0}
+#ask p,#draft p{font-size:16px}
+form{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{grid-column:span 2}
+label{font-weight:800;font-size:15px}
+input,textarea,select{width:100%;display:block;background:transparent;border-radius:0;border:1.5px solid var(--ink);padding:.65em;font-weight:500;font-size:16px;margin-top:3px}
+textarea{resize:vertical}
+form button{grid-column:span 2;justify-self:start;margin-top:7px}
+#draft textarea{margin:1em 0;height:12em;font-size:15px}
+#draft div{display:flex;flex-wrap:wrap;gap:16px}
+#send{text-decoration:none}
+@media (max-width:760px){
+#page{padding:0 6%;max-width:530px}
+header{height:80px}
+.links a{display:none}
+.logo{font-size:38px}
+.hero{flex-direction:column;gap:clamp(30px,5svh,55px);padding:clamp(22px,4svh,48px) 0}
+.copy,.gallery{width:100%}
+h1{font-size:min(15.15vw,80px);margin-top:.1em;line-height:1.04}
+.copy p{font-size:clamp(16px,4.2vw,20px);margin:1em 0 1.05em;max-width:23em;letter-spacing:-.02em}
+.copy .cta{padding:.77em 1.2em;gap:1em}
+.panel{width:54%}
+.gallery{gap:26px}
+.sheet{flex-direction:column;padding-top:15px}
+.sheet .art{width:min(64vw,38svh);box-shadow:1px 5px 10px #23141228}
+.sheet .desc{width:min(93vw,420px);padding:22px}
+.sheet .desc p,.sheet h3{font-size:15px;margin:.45em 0}
+.sheet h2{font-size:32px}
+.options{margin:.5em 0 1em}
+dialog{padding:44px 20px 30px}
+dialog .close{right:7px;top:7px}
+dialog h2{font-size:min(10vw,43px)}
+}
+@media(max-width:420px){form label{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

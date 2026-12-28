@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side B — Hand-pulled gig posters</title><meta name="description" content="Screen-printed gig posters designed and pulled by hand in Milwaukee, Wisconsin. Browse three recent editions and get a quote for your band.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3Ccircle cx='10' cy='10' r='5' fill='%23ffdf35'/%3E%3Ccircle cx='10' cy='10' r='1'/%3E%3C/svg%3E">
+<style>
+FONTS
+*{box-sizing:border-box}
+:root{--ink:#191813;--yellow:#ffdf49;--red:#e5371e;--paper:#f8f2de}
+body{margin:0;color:var(--ink);font:500 17px/1.42 dm-sans,sans-serif;background:var(--yellow)}
+body:after{content:'';position:fixed;inset:0;background:url(#tooth#);pointer-events:none;opacity:.054;mix-blend-mode:multiply;z-index:5}
+svg{display:block;width:1em;height:1em;fill:currentColor}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{cursor:pointer;color:inherit;text-decoration:none}
+button{border:none;background:none;padding:0}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2642cd;outline-offset:3px}
+#page{min-height:100svh;display:flex;flex-direction:column;max-width:1800px;margin:auto;padding:0 5.3%}
+header,.links,.row,.cta,.gallery,.hero{display:flex;align-items:center}
+header{height:clamp(82px,13svh,148px);justify-content:space-between;font-weight:800;gap:4%}
+.links{gap:clamp(26px,4vw,82px);font-size:clamp(16px,1.3vw,20px)}
+.links a,.links button{display:flex;align-items:center;gap:7px;min-height:44px}
+.logo{display:flex;align-items:center;gap:.19em;font:400 clamp(42px,4.2vw,72px)/1 shrikhand;letter-spacing:-.065em;white-space:nowrap;transform:rotate(-5deg)}
+.logo svg{height:1em;width:1.04em}
+.hero{margin:auto 0;justify-content:space-between;gap:4%;padding:4vh 0 6vh}
+.copy{width:44%;position:relative}
+h1,h2{font:400 min(8.15vw,15vh,148px)/1 anton,sans-serif;text-transform:uppercase;letter-spacing:-.018em;margin:0}
+h1{font-size:min(7.7vw,15vh,137px);transform:rotate(-3deg) skewX(-5deg);transform-origin:20% 50%;line-height:1.05}
+h1 span{white-space:nowrap}
+h1 i{font-style:normal;color:var(--red)}
+.copy p{font-size:clamp(17px,1.55vw,26px);max-width:21em;line-height:1.38;margin:1.24em 0 1.5em;letter-spacing:-.022em}
+.cta{gap:1.45em;background:var(--ink);color:var(--paper);font-weight:800;padding:1em 1.42em;border-radius:4em;letter-spacing:-.02em;font-size:clamp(17px,1.5vw,25px);transition:.2s}
+.cta:hover{background:#000;text-decoration:none;box-shadow:0 4px 0 var(--red)}
+.cta svg{width:1.2em;height:1.2em}
+.gallery{width:52%;flex-direction:column;gap:clamp(30px,5vh,84px)}
+.prints{width:100%;display:grid;place-items:center;position:relative}
+.panel{grid-area:1/1;position:relative;width:min(55%,39.8svh);aspect-ratio:2/3;z-index:1;transition:transform .65s cubic-bezier(.27,.75,.22,1),filter .65s;--x:0%;--ang:2deg;--s:1;transform:translateX(var(--x)) rotate(var(--ang)) scale(var(--s))}
+.panel.left{--x:-28%;--ang:-11deg;--s:.92}
+.panel.right{--x:29%;--ang:13deg;--s:.91}
+.panel.top{z-index:3}
+.panel img{width:100%;display:block;box-shadow:1px 2px 3px #24100847,3px 6px 12px #24100838,8px 22px 26px -9px #24100855}
+.panel span,header .cta,.tag{display:none}
+.row{gap:1.5em}
+.round{width:2.6em;height:2.6em;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:.18s}
+.round svg{width:1.35em;height:1.35em}
+.round:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row b{font-size:19px}
+#back svg{transform:rotate(180deg)}
+.panel{touch-action:pan-y;cursor:zoom-in}
+.panel:not(.top){cursor:pointer}
+.panel img{user-select:none;-webkit-user-drag:none}
+h1 svg{position:absolute;display:inline;margin-left:-.085em;margin-top:-.46em;width:.8em;height:.8em}
+.row b{font-variant-numeric:tabular-nums;width:4em;text-align:center}
+@media(hover:hover){
+.panel.left:hover{--x:-34%;--ang:-13deg}
+.panel.right:hover{--x:35%;--ang:15deg}
+.panel.top:hover{--ang:0deg;--s:1.04}
+}
+dialog{background:var(--paper);color:inherit;border:0;padding:clamp(28px,4vw,58px);width:min(94vw,640px);max-width:96vw;max-height:92svh;overscroll-behavior:contain;box-shadow:0 12px 66px #1b111451}
+dialog::backdrop{background:#171411af}
+body:has(dialog[open]){overflow:hidden}
+dialog .close{position:absolute;right:13px;top:13px;z-index:3;font-size:16px}
+dialog h2{font-size:clamp(36px,4.6vw,65px);padding-right:30px}
+dialog h3{margin:1.6em 0 .1em;font-size:1em}
+dialog p{margin:.8em 0 1.3em}
+dialog a{text-decoration:underline;text-underline-offset:3px}
+dialog .cta{font-size:17px}
+#view{width:fit-content;padding:0}
+.sheet{display:flex;align-items:center}
+.sheet .desc{width:min(42vw,400px);padding:56px clamp(22px,3vw,48px)}
+.sheet .art{position:relative;width:min(49vw,57svh);aspect-ratio:2/3;background:#fff}
+.art canvas{display:block;width:100%;height:auto}
+.options{display:flex;gap:.5em;flex-wrap:wrap;margin:1em 0 2em}
+.ink{display:flex;align-items:center;gap:7px;min-height:44px;background:white;border:2px solid;font-weight:800;font-size:15px;padding:5px 9px}
+.ink span{width:1.35em;height:1.35em;background:var(--tone);display:grid;place-items:center;box-shadow:0 0 0 1px #17141156}
+.ink span:after{content:'';height:4px;width:9px;transform:rotate(-45deg) translateY(-2px);border:solid var(--check);border-width:0 0 2px 2px}
+.ink[aria-pressed=false]{text-decoration:line-through;border-style:dashed}
+.ink[aria-pressed=false] span:after{opacity:0}
+#ask p,#draft p{font-size:16px}
+form{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{grid-column:span 2}
+label{font-weight:800;font-size:15px}
+input,textarea,select{width:100%;display:block;background:transparent;border-radius:0;border:1.5px solid var(--ink);padding:.65em;font-weight:500;font-size:16px;margin-top:3px}
+textarea{resize:vertical}
+form button{grid-column:span 2;justify-self:start;margin-top:7px}
+#draft textarea{margin:1em 0;height:14em;font-size:15px}
+#draft div{display:flex;flex-wrap:wrap;gap:16px}
+#send{text-decoration:none}
+@media (max-width:760px){
+#page{padding:0 6%;max-width:530px}
+header{height:80px}
+.links a{display:none}
+.logo{font-size:38px}
+.hero{flex-direction:column;gap:clamp(30px,5svh,55px);padding:clamp(22px,4svh,48px) 0}
+.copy,.gallery{width:100%}
+h1{font-size:min(15.15vw,80px);margin-top:.1em;line-height:1.04}
+.copy p{font-size:clamp(16px,4.2vw,20px);margin:1em 0 1.05em;max-width:23em;letter-spacing:-.02em}
+.copy .cta{padding:.77em 1.2em;gap:1em}
+.panel{width:54%}
+.gallery{gap:26px}
+.sheet{flex-direction:column;padding-top:15px}
+.sheet .art{width:min(64vw,38svh);box-shadow:1px 5px 10px #23141228}
+.sheet .desc{width:min(93vw,420px);padding:22px}
+.sheet .desc p,.sheet h3{font-size:15px;margin:.45em 0}
+.sheet h2{font-size:32px}
+.options{margin:.5em 0 1em}
+dialog{padding:44px 20px 30px}
+dialog .close{right:7px;top:7px}
+dialog h2{font-size:min(10vw,43px)}
+}
+@media(max-width:420px){form label{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="ne" viewBox="0 0 24 24"><path d="M4 20L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2.7"/></symbol>
+</svg>
+<div id="page">
+<header>
+<div class="logo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29"/><circle cx="30" cy="30" r="14" fill="var(--yellow)"/><circle cx="30" cy="30" r="3"/><g stroke="var(--yellow)" fill="none" stroke-width="1.5"><path d="M6 30A24 24 0 0 1 30 6M30 54A24 24 0 0 0 54 30M10 30A20 20 0 0 1 30 10M30 50A20 20 0 0 0 50 30"/></g></svg>Side B</div>
+<div class="links"><button id="info" type="button">Studio info</button><a href="mailto:hello@sideb.example">hello@sideb.example<svg><use href="#ne"/></svg></a></div>
+</header>
+<main class="hero">
+<div class="copy">
+<h1><span>Hand-pulled<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M3 47L12 2L22 4L9 48ZM17 55L53 5L63 13L23 58ZM27 67L71 43L77 55L29 72Z"/></svg></span><br><span>gig posters<i>.</i></span></h1>
+<p>Side B is a two-person screen printing studio in Milwaukee, WI. We design and print short runs for bands and venues.</p>
+<button class="cta">Request a quote <svg><use href="#ne"/></svg></button>
+</div>
+<section class="gallery" aria-label="Recent prints">
+<div class="prints">
+<button class="panel top"><img src="#cat#" alt="Bad Luck, a grinning black cat with lightning in its eyes"></button>
+<button class="panel left"><img src="#blue#" alt="Echo Peaks, blue waves in front of a moon"></button>
+<button class="panel right"><img src="#sun#" alt="Daylily, a golden sun and flowers on pink"></button>
+</div>
+<div class="row"><button id="back" class="round" aria-label="Previous print"><svg><use href="#arrow"/></svg></button><b aria-live="polite">01 / 03</b><button id="next" class="round" aria-label="Next print"><svg><use href="#arrow"/></svg></button></div>
+</section>
+</main>
+</div>
+<dialog id="studio" aria-labelledby="aboutTitle">
+<h2 id="aboutTitle">The studio</h2>
+<p>We're Jules and Cal. We share a flatbed press in Milwaukee’s Riverwest neighborhood and pull every poster ourselves, one ink at a time.</p>
+<h3>How much for a run?</h3>
+<p>Fifty 12 × 18 inch posters in two inks start at $300 with print-ready artwork. We can also draw your poster from scratch. Tell us what you have in mind and we’ll price the artwork separately.</p>
+<h3>How soon?</h3>
+<p>Allow two weeks after proof approval. We ship within the US or you can pick up at the studio. For a tight deadline, email <a href="mailto:hello@sideb.example">hello@sideb.example</a>.</p>
+<button class="cta">Request a quote <svg><use href="#ne"/></svg></button>
+</dialog>
+<dialog id="view" aria-labelledby="printName">
+<div class="sheet">
+<div class="art"><canvas width="1200" height="1800" role="img"></canvas></div>
+<div class="desc">
+<h2 id="printName"></h2>
+<p id="edition"></p>
+<h3>See each ink pass</h3>
+Toggle the inks to see what each screen adds to the print.
+<div class="options"></div>
+<button class="cta">Request a quote <svg><use href="#ne"/></svg></button>
+</div></div>
+</dialog>
+<dialog id="ask" aria-labelledby="quoteTitle">
+<h2 id="quoteTitle">Request a quote</h2>
+<p>We’ll prepare an email to hello@sideb.example. Review it here, then send it from your email app.</p>
+<form>
+<label class="wide">Band or project name<input required maxlength="90" name="band" autocomplete="organization" pattern=".*[^ ].*" title="Enter your band or project name"></label>
+<label class="wide">Your email<input required type="email" name="email" maxlength="160" autocomplete="email"></label>
+<label>Number of posters<input type="number" min="1" max="99999" name="qty" value="50" required></label>
+<label>Size<select name="size"><option>12 × 18 in</option><option>18 × 27 in</option><option>Custom / unsure</option></select></label>
+<label class="wide">Project notes (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Show date, artwork, inks, where to ship…"></textarea></label>
+<button type="button" class="cta">Preview email <svg><use href="#arrow"/></svg></button>
+</form>
+</dialog>
+<dialog id="draft" aria-labelledby="readyTitle">
+<h2 id="readyTitle">Your email draft</h2>
+<p>Nothing has been sent yet. Open your email app, or copy this text and send it to <strong>hello@sideb.example</strong>.</p>
+<textarea aria-label="Quote request" readonly></textarea>
+<div><a class="cta" id="send">Open email app <svg><use href="#ne"/></svg></a><button id="edit">Edit details</button></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const prints=[
+['Bad Luck','The Foundry · Edition of 75','Cream stock',[252,241,215],['Red','#ef311a'],['Black','#171714']],
+['Echo Peaks','The Cistern · Edition of 100','Sky blue stock',[130,207,239],['Ivory','#f9edd3'],['Indigo','#14215d']],
+['Daylily','Blue Room · Edition of 50','Pink stock',[249,131,170],['Gold','#ffb91e'],['Wine','#7c1324']]
+]
+let current=0, panels=all(".panel")
+prints.push(prints.splice(1,1)[0])
+panels.push(panels.splice(1,1)[0])
+function move(delta){
+ let old=current
+ current=(old+delta+3)%3
+ panels.forEach((p,i)=>{
+ let pos=(current-i+3)%3
+ p.className='panel '+['top','left','right'][pos]
+ p.setAttribute('aria-label',(pos?'Show ':'View details for ')+prints[i][0])
+ p.style.zIndex=pos===0?3:i===old?2:1
+ })
+ $('.row b').textContent='0'+(current+1)+' / 03'
+}
+move(0)
+$('#back').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+panels.forEach((p,i)=>{
+ p.onclick=()=>current===i?detail(i):move(i-current)
+})
+let start,ignore=false
+$('.prints').addEventListener('touchstart',e=>{ignore=false;start=e.touches[0]},{passive:true})
+$('.prints').addEventListener('touchend',e=>{
+ let x=e.changedTouches[0].clientX-start.clientX
+ if(Math.abs(x)>35&&Math.abs(x)>Math.abs(e.changedTouches[0].clientY-start.clientY)){
+ ignore=true;move(x>0?-1:1)
+ }
+},{passive:true})
+$('.prints').addEventListener('click',e=>{if(ignore&&e.detail)e.stopPropagation();ignore=false},true)
+function openDialog(id){
+ $('dialog[open]')?.close()
+ $(id).showModal()
+ $(id).scrollTop=0
+}
+all('dialog').forEach(d=>{
+ let b=document.createElement('button')
+ b.className='round close'
+ b.setAttribute('aria-label','Close dialog')
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'
+ b.onclick=()=>d.close()
+ d.prepend(b)
+ d.addEventListener('click',e=>{
+ if(e.target!==d)return
+ let r=d.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
+ })
+})
+document.addEventListener('keydown',e=>{
+ if(!$('dialog[open]')&&['ArrowRight','ArrowLeft'].includes(e.key))move(e.key==='ArrowRight'?1:-1)
+})
+$('#info').onclick=()=>openDialog('#studio')
+let source=''
+all('button.cta').forEach(el=>el.onclick=()=>{
+ source=el.closest('#view')?prints[current][0]:''
+ openDialog('#ask')
+})
+$('#edit').onclick=()=>openDialog('#ask')
+$('#draft textarea').onclick=e=>e.target.select()
+function preview(e){
+ e.preventDefault()
+ if (!$("form").reportValidity()) return
+ let values=new FormData($("form"))
+ let band=values.get('band').trim(),notes=values.get('notes').trim()
+ let body=['Hi Side B,','','Could you quote a poster run for '+band+'?','','Quantity: '+values.get('qty'),'Size: '+values.get('size'),'Contact: '+values.get('email')]
+ if(source)body.push('Print reference: '+source)
+ if(notes)body.push('',notes)
+ let message=body.join('\r\n')
+ $('#draft textarea').value=message
+ $('#send').href='mailto:hello@sideb.example?subject='+encodeURIComponent('Gig poster quote for '+band)+'&body='+encodeURIComponent(message)
+ openDialog('#draft')
+}
+$("form button").onclick=preview
+$("form").onsubmit=preview
+$("form").onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")preview(e)}
+function detail(i){
+ let [name,venue,stock,paper,...inks]=prints[i]
+ $('#printName').textContent=name
+ $('#edition').textContent=venue+'. '+stock+', 12 × 18 inches.'
+ let canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+ let img=panels[i].querySelector('img')
+ canvas.setAttribute('aria-label',img.alt)
+ ctx.drawImage(img,0,0)
+ let data=ctx.getImageData(0,0,1200,1800),a=data.data,original=a.slice()
+ $('.options').innerHTML=''
+ let on=[true,true]
+ inks.forEach(([label,color],n)=>{
+ let b=document.createElement('button')
+ b.className='ink'
+ b.setAttribute('aria-pressed',true)
+ b.innerHTML='<span style="--tone:'+color+';--check:'+((i===1||i===2)&&n===0?'black':'white')+'"></span>'+label
+ b.onclick=()=>{
+ on[n]=!on[n];b.setAttribute('aria-pressed',on[n]);a.set(original)
+ for(let j=0;j<a.length;j+=4){
+ let red=a[j],green=a[j+1],blue=a[j+2]
+ let ink=i===0?(green>132?-1:red>130?0:1):i===1?(green<120?1:red>194?0:-1):(red<188?1:blue<97?0:-1)
+ if(ink>=0&&!on[ink]){
+ let t=green-[[49,23],[237,33],[185,19]][i][ink]
+ for(let c=0;c<3;c++)a[j+c]=paper[c]+Math.min(14,Math.max(-14,t))
+ }
+ }
+ ctx.putImageData(data,0,0)
+ }
+ $('.options').append(b)
+ })
+ openDialog('#view')
+}
+</script>
+</body></html>

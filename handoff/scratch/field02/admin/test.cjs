@@ -2,9 +2,9 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const demo=process.argv.includes('--demo');
-const url='file://'+(demo?path.join(__dirname,'test.html'):'/workspace/Side-B-02/Review.html');
+const url='file://'+(demo?path.join(__dirname,'test.html'):path.resolve(__dirname,'../../../Side-B-02/Review.html'));
 (async()=>{
-const browser=await chromium.launch({executablePath:'/workspace/.taste-tools/browser/tmp/chromium'});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/workspace/.taste-tools/browser/tmp/chromium'});
 try{
 const ctx=await browser.newContext({viewport:{width:1440,height:950},offline:true});
 const p=await ctx.newPage(), errors=[];
@@ -20,20 +20,26 @@ for(const id of 'DEFA'){
   await f.evaluate(()=>document.fonts.ready);
   await p.waitForTimeout(demo?100:2600);
   const info=await f.evaluate(()=>({title:document.title,w:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,textLength:document.body.innerText.trim().length,activeImages:[...document.images].filter(el=>el.hasAttribute("src")&&el.complete&&!el.naturalWidth).length,fonts:[...document.fonts].map(x=>x.status)}));
-  console.log(id,info);
+  console.log(id,info.w,'px,',info.activeImages,'broken images. Font status:',info.fonts.join(', '));
   if(!demo){
-    assert(info.textLength>60);
+    assert.equal(info.activeImages,0);
+    assert.equal(info.scrollWidth,info.w);
+    assert(!info.fonts.includes('error'));
+    assert(await f.getByText(/quote/i).first().isVisible());
+    if(id==='A') assert.equal(await f.locator('button.print:visible').count(),3);
+    else assert(await f.locator('#next').isVisible());
     await p.locator('iframe').screenshot({path:__dirname+'/'+id+'-desktop.jpg',quality:90});
     await p.locator('#phone').click();
     await p.waitForTimeout(600);
     const narrow=await f.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,innerHeight]);
     console.log(id,'Phone width / content / height',narrow);
-    assert.equal(narrow[0],390);
+    assert.equal(narrow[0],390);assert.equal(narrow[1],390);
     await p.locator('iframe').screenshot({path:__dirname+'/'+id+'-phone.jpg',quality:90});
     await p.locator('#phone').click();
     const [pop]=await Promise.all([ctx.waitForEvent('page'),p.locator('#full').click()]);
     await pop.waitForLoadState('domcontentloaded');
-    await pop.waitForFunction(()=>document.body?.innerText.trim().length>60);
+    await pop.waitForFunction(()=>/quote/i.test(document.body?.innerText||""));
+    await pop.locator(id==='A'?'button.print':'#next').first().waitFor();
     assert.equal(await pop.title(),info.title);await pop.close();
   }
 }

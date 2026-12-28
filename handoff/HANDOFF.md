@@ -8,7 +8,7 @@ The handoff branch starts at `004a9c32dbd6235596177bbff45e46bb3a347a74`. Every a
 - `Side-B/` contains the first review, individual pages and opening screenshots. `scratch/field01/admin/` holds its protocol, checks and verdict. The first trial is unblinded. A was North, the unassisted baseline. B was West, the short art-direction prompt. C was East, selected Atlas instructions. The judge liked the first impression but found all three too similar in use and none exceptional. No winner was named.
 - `Side-B-02/` holds the second review and a proposed instruction-only patch. A is retained unchanged. The other three labels were shuffled once in advance using the system random generator. Keep that draw. The ballot is manual, with no tracking, storage or automatic submission.
 - `scratch/field02/admin/atlas/` is an exported copy of the newer revision with the candidate applied. `candidate.py` and `Direction-candidate.patch` describe changes to SKILL.md, make.md and bar.md. Only the copy changed. The actual checkout initially ran at 187fe8e, one commit behind the selected source. No candidate was merged.
-- Paths in the research scripts refer to the original /workspace layout. The handoff mirrors the relevant folders. Scripts that rebuild the randomized review need the private key from the original workspace. Finished self-contained pages can be opened without that key. The public handoff excludes node_modules throughout. Existing browser binaries, OS packages and the machine’s npm cache live outside the requested directories.
+- Paths in the research scripts refer to the original /workspace layout. The handoff mirrors the relevant folders. Rebundling directly from the raw builders needs the original private key. The final anonymous pages and hashes also support rebuilding Review.html offline without that key. The public handoff excludes node_modules throughout. Existing browser binaries, OS packages and the machine’s npm cache live outside the requested directories.
 
 ## Decisions, interpretation and scope
 
@@ -67,3 +67,21 @@ Independently build a finished website from this client brief. 'Make me a websit
 ## Checkpoints
 
 The first save captures the interrupted state. All three trial 2 workspaces had artwork or generation scripts, with no finished HTML. Resume those same folders and preserve the original budgets, excluding the gap when the agents were stopped. The initial skill test log records a missing default Playwright browser in one packed-choices test. The browser override used by the other tests did not apply to that test.
+
+### Resuming the same builders
+
+The cloud session was interrupted. The three original builders resumed in their original folders with the messages below. Time accounting is approximate. I counted active time up to interruption and excluded the gap. These were the only additional task messages to those builders before the resumed work.
+
+Night and Light each received the following message.
+
+```text
+Resume the interrupted build in the same folder under your original brief, continuing from existing assets. About 4.5 minutes of active time had elapsed before interruption. You have up to 13 more minutes from now. Finish and verify, then signal completion and stop changing files. Do not edit the repo or reveal the trial label.
+```
+
+Free received the following message.
+
+```text
+Resume the interrupted build in the same folder under your original brief, continuing from existing assets. About 2 minutes of active time had elapsed before interruption. You have up to 13 more minutes from now. Finish and verify, then signal completion and stop changing files. Do not edit the repo or reveal the trial label.
+```
+
+For checkpointing, the finished sources are saved in their original locations under the scratch tree. The lettered copies and combined reviewer are published together at the final checkpoint to avoid giving away the assignment by commit order. The pre-existing trial 2 label key is kept out of the branch. All three raw source folders and the original prompts are here as requested, so avoid browsing those until after the blind review.

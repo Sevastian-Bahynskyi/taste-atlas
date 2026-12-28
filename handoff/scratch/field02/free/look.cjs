@@ -1,0 +1,10 @@
+const {chromium}=require('playwright')
+;(async()=>{
+let b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+let h=await b.newPage({viewport:{width:1366,height:840}})
+await h.setContent(require('fs').readFileSync('index.html','utf8'));await h.evaluate(()=>document.fonts.ready)
+await h.screenshot({path:'screen.jpg',quality:90})
+await h.evaluate(()=>document.querySelector('#page').classList.add('alt'));await h.waitForTimeout(800)
+await h.screenshot({path:'alt.jpg',quality:90})
+await b.close()
+})()

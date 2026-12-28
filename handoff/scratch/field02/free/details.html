@@ -1,0 +1,147 @@
+<dialog id="studio" aria-labelledby="aboutTitle">
+<h2 id="aboutTitle">The studio</h2>
+<p>We're Jules and Cal. We share a flatbed press in Milwaukee’s Riverwest neighborhood and pull every poster ourselves, one ink at a time.</p>
+<h3>How much for a run?</h3>
+<p>Fifty 12 × 18 inch posters in two inks start at $300 with print-ready artwork. We can also draw your poster from scratch. Tell us what you have in mind and we’ll price the artwork separately.</p>
+<h3>How soon?</h3>
+<p>Allow two weeks after proof approval. We ship within the US or you can pick up at the studio. For a tight deadline, email <a href="mailto:hello@sideb.example">hello@sideb.example</a>.</p>
+<button class="cta">Request a quote <svg><use href="#ne"/></svg></button>
+</dialog>
+<dialog id="view" aria-labelledby="printName">
+<div class="sheet">
+<div class="art"><canvas width="1200" height="1800" role="img"></canvas></div>
+<div class="desc">
+<h2 id="printName"></h2>
+<p id="edition"></p>
+<h3>See each ink pass</h3>
+Toggle the inks to see what each screen adds to the print.
+<div class="options"></div>
+<button class="cta">Request a quote <svg><use href="#ne"/></svg></button>
+</div></div>
+</dialog>
+<dialog id="ask" aria-labelledby="quoteTitle">
+<h2 id="quoteTitle">Request a quote</h2>
+<p>We’ll prepare an email to hello@sideb.example. Review it here, then send it from your email app.</p>
+<form>
+<label class="wide">Band or project name<input required maxlength="90" name="band" autocomplete="organization" pattern=".*[^ ].*" title="Enter your band or project name"></label>
+<label class="wide">Your email<input required type="email" name="email" maxlength="160" autocomplete="email"></label>
+<label>Number of posters<input type="number" min="1" max="99999" name="qty" value="50" required></label>
+<label>Size<select name="size"><option>12 × 18 in</option><option>18 × 27 in</option><option>Custom / unsure</option></select></label>
+<label class="wide">Project notes (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Show date, artwork, inks, where to ship…"></textarea></label>
+<button class="cta">Preview email <svg><use href="#arrow"/></svg></button>
+</form>
+</dialog>
+<dialog id="draft" aria-labelledby="readyTitle">
+<h2 id="readyTitle">Your email draft</h2>
+<p>Nothing has been sent yet. Open your email app, or copy this text and send it to <strong>hello@sideb.example</strong>.</p>
+<textarea aria-label="Quote request" readonly></textarea>
+<div><a class="cta" id="send">Open email app <svg><use href="#ne"/></svg></a><button id="edit">Edit details</button></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const prints=[
+['Bad Luck','The Foundry · Edition of 75','Cream stock',[252,241,215],['Red','#ef311a'],['Black','#171714']],
+['Echo Peaks','The Cistern · Edition of 100','Sky blue stock',[130,207,239],['Ivory','#f9edd3'],['Indigo','#14215d']],
+['Daylily','Blue Room · Edition of 50','Pink stock',[249,131,170],['Gold','#ffb91e'],['Wine','#7c1324']]
+]
+let current=0, panels=all('.panel')
+function move(delta){
+ let old=current
+ current=(old+delta+3)%3
+ panels.forEach((p,i)=>{
+ let pos=(i-current+3)%3
+ p.className='panel '+['top','left','right'][pos]
+ p.setAttribute('aria-label',(pos?'Show ':'View details for ')+prints[i][0])
+ p.style.zIndex=pos===0?3:i===old?2:1
+ })
+ $('.row b').textContent='0'+(current+1)+' / 03'
+}
+move(0)
+$('#back').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+panels.forEach((p,i)=>{
+ p.onclick=()=>current===i?detail(i):move(i-current)
+})
+let start,ignore=false
+$('.prints').addEventListener('touchstart',e=>{ignore=false;start=e.touches[0]},{passive:true})
+$('.prints').addEventListener('touchend',e=>{
+ let x=e.changedTouches[0].clientX-start.clientX
+ if(Math.abs(x)>35&&Math.abs(x)>Math.abs(e.changedTouches[0].clientY-start.clientY)){
+ ignore=true;move(x>0?-1:1)
+ }
+},{passive:true})
+$('.prints').addEventListener('click',e=>{if(ignore&&e.detail)e.stopPropagation();ignore=false},true)
+function openDialog(id){
+ $('dialog[open]')?.close()
+ $(id).showModal()
+ $(id).scrollTop=0
+}
+all('dialog').forEach(d=>{
+ let b=document.createElement('button')
+ b.className='round close'
+ b.setAttribute('aria-label','Close dialog')
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'
+ b.onclick=()=>d.close()
+ d.prepend(b)
+ d.addEventListener('click',e=>{
+ if(e.target!==d)return
+ let r=d.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
+ })
+})
+document.addEventListener('keydown',e=>{
+ if(!$('dialog[open]')&&['ArrowRight','ArrowLeft'].includes(e.key))move(e.key==='ArrowRight'?1:-1)
+})
+$('#info').onclick=()=>openDialog('#studio')
+let source=''
+all('button.cta').forEach(el=>el.onclick=()=>{
+ source=el.closest('#view')?prints[current][0]:''
+ openDialog('#ask')
+})
+$('#edit').onclick=()=>openDialog('#ask')
+$('#draft textarea').onclick=e=>e.target.select()
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ let values=new FormData(e.target)
+ let band=values.get('band').trim(),notes=values.get('notes').trim()
+ let body=['Hi Side B,','','Could you quote a poster run for '+band+'?','','Quantity: '+values.get('qty'),'Size: '+values.get('size'),'Contact: '+values.get('email')]
+ if(source)body.push('Print reference: '+source)
+ if(notes)body.push('',notes)
+ let message=body.join('\r\n')
+ $('#draft textarea').value=message
+ $('#send').href='mailto:hello@sideb.example?subject='+encodeURIComponent('Gig poster quote for '+band)+'&body='+encodeURIComponent(message)
+ openDialog('#draft')
+}
+function detail(i){
+ let [name,venue,stock,paper,...inks]=prints[i]
+ $('#printName').textContent=name
+ $('#edition').textContent=venue+'. '+stock+', 12 × 18 inches.'
+ let canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+ let img=panels[i].querySelector('img')
+ canvas.setAttribute('aria-label',img.alt)
+ ctx.drawImage(img,0,0)
+ let data=ctx.getImageData(0,0,1200,1800),a=data.data,original=a.slice()
+ $('.options').innerHTML=''
+ let on=[true,true]
+ inks.forEach(([label,color],n)=>{
+ let b=document.createElement('button')
+ b.className='ink'
+ b.setAttribute('aria-pressed',true)
+ b.innerHTML='<span style="--tone:'+color+';--check:'+((i===1||i===2)&&n===0?'black':'white')+'"></span>'+label
+ b.onclick=()=>{
+ on[n]=!on[n];b.setAttribute('aria-pressed',on[n]);a.set(original)
+ for(let j=0;j<a.length;j+=4){
+ let red=a[j],green=a[j+1],blue=a[j+2]
+ let ink=i===0?(green>132?-1:red>130?0:1):i===1?(green<120?1:red>194?0:-1):(red<188?1:blue<97?0:-1)
+ if(ink>=0&&!on[ink]){
+ let t=green-[[49,23],[237,33],[185,19]][i][ink]
+ for(let c=0;c<3;c++)a[j+c]=paper[c]+Math.min(14,Math.max(-14,t))
+ }
+ }
+ ctx.putImageData(data,0,0)
+ }
+ $('.options').append(b)
+ })
+ openDialog('#view')
+}
+</script>
