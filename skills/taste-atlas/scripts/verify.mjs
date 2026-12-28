@@ -46,7 +46,8 @@ import { mapPage } from "./map.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { setTimeout as wait } from "node:timers/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
@@ -516,23 +517,47 @@ async function beside() {
 // Use a separate output directory for each job. Receipts contain hashes and filenames, never session text.
 const proofFile = join(OUT, "proof.json"), reportFile = join(OUT, "gate.txt");
 const pageKey = digest(/^https?:/.test(target) ? target : resolve(target));
-const previous = existsSync(proofFile) ? JSON.parse(readFileSync(proofFile, "utf8")) : null;
-const proof = previous?.page === pageKey ? previous : { page: pageKey, steps: [] };
-const save = () => writeFileSync(proofFile, JSON.stringify(proof, null, 2) + "\n");
+function readProof() {
+  const previous = existsSync(proofFile) ? JSON.parse(readFileSync(proofFile, "utf8")) : null;
+  return previous?.page === pageKey ? previous : { page: pageKey, steps: [] };
+}
+// Story and beside can run together. Only the brief read, merge and rename must be exclusive.
+async function updateProof(change) {
+  const temp = join(OUT, ".proof.tmp");
+  for (let attempt = 0; ; attempt++) {
+    try { writeFileSync(temp, "", { flag: "wx" }); break; }
+    catch (error) {
+      if (error.code !== "EEXIST" || attempt >= 100) throw error;
+      await wait(20);
+    }
+  }
+  try {
+    const proof = readProof();
+    change(proof);
+    writeFileSync(temp, JSON.stringify(proof, null, 2) + "\n");
+    renameSync(temp, proofFile);
+  } catch (error) {
+    rmSync(temp, { force: true });
+    throw error;
+  }
+}
 const versionOf = () => opt("source") ? sourceVersion(resolve(opt("source")), OUT) : pageVersion(browser, url);
-function record(tool, version) {
+async function record(tool, version) {
   const files = pictures.splice(0).map(file => ({ file, hash: digest(readFileSync(join(OUT, file))) }));
-  proof.steps = proof.steps.filter(s => s.tool !== tool || (tool === "beside" && s.version !== version));
   const data = tool === "motion" ? [{ file: "motion.json", hash: digest(readFileSync(join(OUT, "motion.json"))) }] : [];
-  proof.steps.push({ tool, version, time: new Date().toISOString(), pictures: files, data });
+  await updateProof(proof => {
+    proof.steps = proof.steps.filter(s => s.tool !== tool || (tool === "beside" && s.version !== version));
+    proof.steps.push({ tool, version, time: new Date().toISOString(), pictures: files, data });
+  });
 }
 const checks = { audit, story, shoot, motion };
 const list = items => (items.length ? items : ["None"]).map(item => "- " + item).join("\n");
 
 async function gate() {
-  const job = opt("job", flag("check") ? proof.gate?.job : "new");
   if (flag("check")) {
+    const proof = readProof();
     const last = proof.gate;
+    const job = opt("job", last?.job);
     if (!last || !existsSync(reportFile)) { console.error("No gate report for this page."); return 1; }
     const report = readFileSync(reportFile, "utf8");
     const fresh = last.job === job && digest(report) === last.report && last.version === await versionOf()
@@ -547,6 +572,7 @@ async function gate() {
     console.log(report.trim());
     return last.passed ? 0 : 1;
   }
+  const job = opt("job", "new");
   if (!["new", "change", "part", "fix", "audit"].includes(job)) throw Error("Use --job new, change, part, fix or audit");
   const exceptions = new Map();
   for (const [i, arg] of rest.entries()) if (arg === "--allow") {
@@ -560,15 +586,14 @@ async function gate() {
   const pending = readVisit().missing;
   if (pending?.length) console.warn("Before checks: Playwright MCP needs " + pending.join(", ") + ". Finish the visit on this URL while checks run.");
   const version = await versionOf();
-  delete proof.gate;
-  save();
+  await updateProof(proof => { delete proof.gate; });
   writeFileSync(reportFile, "INCOMPLETE. Checks in progress.\n");
   for (const [tool, run] of Object.entries(checks)) {
     await run();
-    record(tool, version);
+    await record(tool, version);
   }
   const visit = readVisit();
-  const { missing, rounds } = requirements(job, proof.steps, OUT, version, visit);
+  const { missing, rounds } = requirements(job, readProof().steps, OUT, version, visit);
   if (version !== await versionOf()) missing.push("Page changed during the checks. Run gate again.");
   const { allowed, broken } = findings(must, exceptions);
   const fixes = [...missing, ...broken], passed = !fixes.length;
@@ -582,9 +607,10 @@ async function gate() {
     "\nMUST FIX\n" + list(fixes),
     "\nLOOK AT THIS\n" + list([...look]),
   ].filter(Boolean).join("\n") + "\n";
-  proof.gate = { job, version, time: stamp, gpu, visit, rounds, passed, report: digest(report) };
-  writeFileSync(reportFile, report);
-  save();
+  await updateProof(proof => {
+    proof.gate = { job, version, time: stamp, gpu, visit, rounds, passed, report: digest(report) };
+    writeFileSync(reportFile, report);
+  });
   console.log(report.trim());
   return passed ? 0 : 1;
 }
@@ -603,7 +629,7 @@ try {
       copyFileSync(join(OUT, "beside.png"), join(OUT, name));
       pictures.push(name);
     }
-    if (pictures.length || cmd === "perf") { record(cmd, version); save(); }
+    if (pictures.length || cmd === "perf") await record(cmd, version);
   }
 } catch (error) {
   code = 2;

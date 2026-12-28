@@ -76,3 +76,7 @@ Each pair had the same prompt and environment. Four independent GPT-6.3 Astra se
 - [ ] Blind preference. Compare both sites before revealing the key. Pick the one you would keep, or a tie. Give one reason from the first view and one from the task.
 
 The two workshops independently chose similar signs, colours and drawings. The cafés took different approaches to the opening. The gate can catch faults in either version. It cannot say which is more inviting.
+
+## Check records
+
+- [x] Running `story` and `beside` together left both sets of pictures but only one record. Reproduced on Half Tide. The verifier now reads the latest file while saving each result. A rerun kept both records and all three pictures. The regression test also checks that a failed comparison leaves those records intact.

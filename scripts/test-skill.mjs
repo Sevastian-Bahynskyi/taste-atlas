@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
+import { promisify } from "node:util";
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -347,6 +348,26 @@ test("gate checks the pictures and the live revision, never fails on decoration 
   assert.match(fail.stderr, /Before checks: Playwright MCP needs/);
   for (const issue of ["overflow", "browser errors", "compare rounds 0/3", "Playwright MCP needs"]) assert.ok(fail.stdout.includes(issue), issue);
   assert.doesNotMatch(fail.stdout, /private debug text/);
+});
+
+test("story and beside keep both records when they finish in the same folder", browserOptions, async t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-parallel-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const page = join(dir, "page.html"), ref = join(dir, "ref.html"), out = join(dir, "out");
+  writeFileSync(page, "<title>Press</title><h1>Two inks</h1><script></script>");
+  writeFileSync(ref, "<title>Type</title><h1>One ink</h1>");
+  const verify = (tool, ...args) => promisify(execFile)(process.execPath,
+    [script("verify"), tool, page, "--out", out, "--source", dir, ...args], { cwd: dir });
+  await Promise.all([verify("story", "--frames", "2", "--phone"), verify("beside", "--with", ref)]);
+  const read = () => JSON.parse(readFileSync(join(out, "proof.json")));
+  const proof = read();
+  assert.deepEqual(proof.steps.map(s => s.tool).sort(), ["beside", "story"]);
+  for (const step of proof.steps) {
+    assert.ok(step.pictures.length);
+    for (const pic of step.pictures) assert.equal(digest(readFileSync(join(out, pic.file))), pic.hash);
+  }
+  await assert.rejects(verify("beside", "--with", page));
+  assert.deepEqual(read(), proof);
 });
 
 test("change uses an original map, three comparison pictures, the MCP visit and written reasons", browserOptions, t => {
