@@ -63,3 +63,16 @@ Three agents on the same model got the same plain request, a website for a shop 
 Two things slowed the loop. A single saved reference was four times as wide as the page beside it. The comparison now puts ordinary pictures at the same width and keeps wide strips together. The main site spent six minutes checking before revealing that the phone visit used a different query string. The gate now tells you about missing actions up front and checks the log again at the end. Use the same address on both devices.
 
 The tools could verify that the print downloaded. I had to spot the accidental join between wing and lighthouse by eye.
+
+## Two paired trials
+
+- [x] New page. “Make me a website for my café.”
+- [x] Changed page. “Improve this community tool library website. Make it feel like our little workshop and make it much easier to find and reserve a tool on a phone. Keep our opening hours, prices, tool list, reservation method and existing links working.”
+
+Each pair had the same prompt and environment. Four independent GPT-6.3 Astra sessions ran at high reasoning, one at a time, outside the project. Each started with an empty folder or the same Yard 17 file. One session in each pair used Taste Atlas. The other chose its own skills with Taste Atlas excluded. No project instructions were supplied. One workshop session resumed after a usage limit.
+
+- [x] Saved each site unchanged. Randomised the two pairs separately. Kept the picker, reveal, pictures and four working sites local.
+- [x] Independently visited all four at 1440 and 390. Tried the menus, keyboard, hours, failed searches and Saturday hammer requests. Checked the email drafts without sending. Four fresh audits passed.
+- [ ] Blind preference. Compare both sites before revealing the key. Pick the one you would keep, or a tie. Give one reason from the first view and one from the task.
+
+The two workshops independently chose similar signs, colours and drawings. The cafés took different approaches to the opening. The gate can catch faults in either version. It cannot say which is more inviting.
