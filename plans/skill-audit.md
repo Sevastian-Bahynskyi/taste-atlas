@@ -53,3 +53,13 @@ Three agents on the same model got the same plain request, a website for a shop 
 - One win on one subject is a strong hint, not proof. `change.md` has not been tested blind, and nor has a quiet subject that needs no showpiece.
 - The pieces run in Chromium with software graphics. Speed on a real phone is not measured.
 - Taste in the last ten per cent still depends on how many rounds of looking the agent does. The skill can ask for them; it can't do them.
+
+## Small pilot, 28 December 2026
+
+- [x] Built Half Tide, a fictional Wednesday print workshop in Leith. A visitor can line up two plates, take the gannet print and save the date. Kept the working page and browser records local.
+- [x] Compared three distinct versions with RISOTTO Studio, Actual Source and Print Club London. The first page lost the colour after the poster. A ticket carried the ink into the workshop details. Moving the beacon cleared the bird's tail. Sliding the orange plate now brings the beak, crosses and beacon into register together.
+- [x] Tried both ends of the slider and its centre, checked the exported SVG and calendar, and read the console at 1440 and 390. The new-page gate, freshness check and throttled performance run passed. No animation frames ran at rest.
+
+Two things slowed the loop. A single saved reference was four times as wide as the page beside it. The comparison now puts ordinary pictures at the same width and keeps wide strips together. The main site spent six minutes checking before revealing that the phone visit used a different query string. The gate now tells you about missing actions up front and checks the log again at the end. Use the same address on both devices.
+
+The tools could verify that the print downloaded. I had to spot the accidental join between wing and lighthouse by eye.

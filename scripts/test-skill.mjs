@@ -344,6 +344,7 @@ test("gate checks the pictures and the live revision, never fails on decoration 
   writeFileSync(file, '<div style="width:2000px">Overflow</div><script>console.error("private debug text")</script>');
   const fail = gate("--session", join(dir, "missing.md"));
   assert.equal(fail.status, 1, fail.stderr);
+  assert.match(fail.stderr, /Before checks: Playwright MCP needs/);
   for (const issue of ["overflow", "browser errors", "compare rounds 0/3", "Playwright MCP needs"]) assert.ok(fail.stdout.includes(issue), issue);
   assert.doesNotMatch(fail.stdout, /private debug text/);
 });
@@ -367,6 +368,7 @@ test("change uses an original map, three comparison pictures, the MCP visit and 
   const allow = ["390", "1440"].flatMap(view => ["--allow", digest(view + " missing description").slice(0, 8) + "=Private preview"]);
   const report = verify("gate", "--job", "change", "--session", session, "--mcp-url", url, ...allow);
   assert.equal(report.status, 0, report.stdout + report.stderr);
+  assert.doesNotMatch(report.stderr, /Playwright MCP needs/);
   assert.match(report.stdout, /3 compare rounds/);
   assert.match(report.stdout, /Allowed .*Private preview/);
   const proof = JSON.parse(readFileSync(join(out, "proof.json")));

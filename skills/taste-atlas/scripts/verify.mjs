@@ -495,8 +495,18 @@ async function beside() {
   }
   if (strips.length < 2) { console.log("Nothing to compare with. Give a picture you saved."); return 1; }
   const ctx = await browser.newContext({ viewport: { width: 2000, height: 400 } }), page = await ctx.newPage();
-  await page.setContent(`<body style="margin:0;background:#777;font:14px system-ui;color:#fff">${strips.map((s, i) => `<div style="padding:8px 8px 0">${i ? "reference " + i : "this page"}</div><div style="display:flex;gap:6px;padding:4px 8px">${s.shots.map((x) => `<img style="width:${s.shots.length === 1 ? 100 : 24.6}%;object-fit:contain;object-position:top" src="data:image/${x.type};base64,${x.b}">`).join("")}</div>`).join("")}</body>`);
-  if (!await page.evaluate(async () => { await Promise.all([...document.images].map(img => img.decode())); return document.images.length > 4; })) return 1;
+  await page.setContent(`<style>
+    body{margin:8px;background:#777;font:14px system-ui;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    section{min-width:0} section.row{grid-column:1/-1}
+    div{display:flex;gap:8px;margin-top:4px} img{flex:1;min-width:0;object-fit:contain;object-position:top;align-self:start}
+  </style>${strips.map((s, i) => `<section class="${s.shots.length > 1 ? "row" : ""}">${i ? "reference " + i : "this page"}
+    <div>${s.shots.map(x => `<img src="data:image/${x.type};base64,${x.b}">`).join("")}</div></section>`).join("")}`);
+  await page.evaluate(async () => {
+    for (const img of document.images) {
+      await img.decode();
+      if (img.naturalWidth > img.naturalHeight * 2.5) img.closest("section").classList.add("row");
+    }
+  });
   await page.screenshot({ path: join(OUT, "beside.png"), fullPage: true });
   await ctx.close();
   console.log(`${join(OUT, "beside.png")}: this page over ${strips.length - 1} other(s)`);
@@ -546,6 +556,9 @@ async function gate() {
   }
   const reason = opt("no-mcp")?.trim();
   if (flag("no-mcp") && (!reason || reason.startsWith("--") || /[\r\n]/.test(reason))) throw Error("Give a reason for --no-mcp");
+  const readVisit = () => reason ? { reason } : visitProof(opt("mcp-url", url), opt("session"));
+  const pending = readVisit().missing;
+  if (pending?.length) console.warn("Before checks: Playwright MCP needs " + pending.join(", ") + ". Finish the visit on this URL while checks run.");
   const version = await versionOf();
   delete proof.gate;
   save();
@@ -554,7 +567,7 @@ async function gate() {
     await run();
     record(tool, version);
   }
-  const visit = reason ? { reason } : visitProof(opt("mcp-url", url), opt("session"));
+  const visit = readVisit();
   const { missing, rounds } = requirements(job, proof.steps, OUT, version, visit);
   if (version !== await versionOf()) missing.push("Page changed during the checks. Run gate again.");
   const { allowed, broken } = findings(must, exceptions);
