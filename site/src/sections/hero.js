@@ -17,7 +17,7 @@ const WORD = [..."TASTEATLAS"], HOME = "Kinetic Typography";
 const CAST = ["Swiss Style", "Psychedelic", "Art Deco", "Memphis", "Blueprint / Technical", "Cut-paper", "Pixel Art", "Bauhaus", HOME, "Vaporwave"];
 const SEEN = "ta-intro-seen";
 const BEAT = 2400; // ms between two changes at rest
-const AVERAGE_FOR = 0.7, STEP = 0.055, SECOND = 0.62; // s: how long the average stands, the wave's step, the second wave's start
+const AVERAGE_FOR = D.ui, STEP = D.stagger, SECOND = D.move; // s: how long the average stands, the wave's step, the second wave's start
 
 /** "Blueprint / Technical" is a filing name; people say "Blueprint". */
 const say = (name) => name.split(" / ")[0];
@@ -122,7 +122,7 @@ export default {
     el.classList.toggle("is-opening", !skip); // before anything is measured, so nothing fades out first
     shape();
     if (skip) {
-          wall.classList.add("is-instant");
+      wall.classList.add("is-instant");
       CAST.forEach((n, i) => set(i, n, false));
       settle(); first?.remove();
       requestAnimationFrame(() => wall.classList.remove("is-instant"));

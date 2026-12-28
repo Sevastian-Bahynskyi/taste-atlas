@@ -67,27 +67,16 @@ function shardGeometry(seed, { N = 38, half = [0.62, 0.86, 0.5], round = 0.075, 
   g.computeBoundingSphere(); return g;
 }
 
-// Frost maps: a height field of Voronoi crack veins + fine noise -> normal map, and a roughness map (G channel).
-function frostMaps(seed, S = 256) {
-  const r = rng(seed), n3 = noise3(seed + 11), pts = [];
-  for (let i = 0; i < 7; i++) pts.push([r(), r()]);
-  const H = new Float32Array(S * S), R = new Uint8ClampedArray(S * S * 4), Nn = new Uint8ClampedArray(S * S * 4);
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const u = x / S + fbm(n3, x / S * 3, y / S * 3, 4.2, 3) * 0.09, v = y / S + fbm(n3, x / S * 3, y / S * 3, 8.7, 3) * 0.09; let f1 = 9, f2 = 9; // warped, so veins curve
-    for (const [px, py] of pts) for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
-      const d = Math.hypot(u - px - ox, v - py - oy); if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;
-    }
-    const vein = (1 - smooth(clamp((f2 - f1) / 0.008))) * (0.45 + 0.55 * smooth(clamp(fbm(n3, u * 5, v * 5, 6.6, 2) * 2 + 0.5))), grain = fbm(n3, u * 26, v * 26, 0.5, 3), cloud = fbm(n3, u * 4 + 7, v * 4, 2.1, 3);
-    H[y * S + x] = vein * 0.4 + grain * 0.14 + cloud * 0.5;
-    const rough = clamp(0.5 + cloud * 0.55 + vein * 0.35 + grain * 0.15, 0.12, 1);
-    const o = (y * S + x) * 4; R[o] = (1 - clamp((f2 - f1) / 0.034)) * 255; // distance to the crack, so the shader can draw it sharp at any size
-     R[o + 1] = rough * 255; R[o + 2] = 255; R[o + 3] = 255;
-  }
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const h = (xx, yy) => H[((yy + S) % S) * S + ((xx + S) % S)];
-    const dx = (h(x + 1, y) - h(x - 1, y)) * 2.2, dy = (h(x, y + 1) - h(x, y - 1)) * 2.2, l = Math.hypot(dx, dy, 1);
-    const o = (y * S + x) * 4; Nn[o] = (-dx / l * 0.5 + 0.5) * 255; Nn[o + 1] = (dy / l * 0.5 + 0.5) * 255; Nn[o + 2] = (1 / l * 0.5 + 0.5) * 255; Nn[o + 3] = 255;
-  }
+let frost;
+function prepareFrost() {
+  return frost ??= new Promise((resolve, reject) => {
+    const worker = new Worker(new URL("./frost.worker.js", import.meta.url), { type: "module" });
+    worker.onmessage = ({ data }) => resolve(data);
+    worker.onerror = reject;
+  });
+}
+
+function frostMaps({ S, Nn, R }) {
   const mk = (data) => { const { c, x } = canvas(S, S); x.putImageData(new ImageData(data, S, S), 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
   return { normal: mk(Nn), rough: mk(R) };
 }
@@ -224,14 +213,14 @@ const INTERIOR = `
   totalDiffuse += vec3(.44,.8,1.) * (sweep * (.08 + vein * 3.) + .065 * vein);
 `;
 
-function create(host, map, page) {
+function create(host, map, page, pixels) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 40);
   camera.position.z = 6.2;
   const env = studioEnv(renderer);
   scene.environment = env.texture;
-  const maps = frostMaps(7);
+  const maps = frostMaps(pixels);
   const u = {
     uText: { value: null }, uGallery: { value: map }, uTime: { value: 0 }, uEnter: { value: 1 },
     uThaw: { value: 0 }, uFilm: { value: 0 }, uCentre: { value: new THREE.Vector2() }, uSize: { value: 1 },
@@ -407,9 +396,9 @@ export function mountIce(host, { page, push, freed, webgl = true }) {
     if (!webgl || !near || gl || loading) return;
     loading = true;
     try {
-      const map = await gallery();
+      const [map, pixels] = await Promise.all([gallery(), prepareFrost()]);
       if (!near) { map.dispose(); return; }
-      gl = create(host, map, page);
+      gl = create(host, map, page, pixels);
       gl.draw(0, Math.max(.01, approach), 0, pointer, hit, footer);
       host.prepend(gl.canvas);
       update();

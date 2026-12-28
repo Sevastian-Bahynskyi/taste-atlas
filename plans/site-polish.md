@@ -6,18 +6,18 @@ Keep the opening type, black and bone palette, lime controls, accessible navigat
 
 The numbers follow the original desktop map. The original phone tour skipped 5, 9 and 11. Check every change at rest and in the film strip.
 
-- [ ] 1. Keep the letter wall. Check loading, the change to Lomme and the small caption at 390.
+- [x] 1. Keep the letter wall. Shortened the first hold. Checked the Lomme handoff and the phone caption.
 - [x] 2. Replace the six grey copies. Compare the promises, let the visitor switch briefs and keep the opening into the galaxy. Check the shifting verdict line.
-- [ ] 3. Keep the doors. Check black holds, page previews, names, descriptions and returning from a site.
-- [ ] 4. Keep the drum and the touch wheel. Check changing pieces and coming back. Make the control timings agree.
+- [x] 3. Keep the doors. A passing door shows its picture. A stop or a press starts the site. Walked in, pressed Escape, opened How it was made and went to the next door.
+- [x] 4. Keep the drum and the touch wheel. Tried a chip, arrows and changing pieces. The drum paints its first set of cards over several frames off screen.
 - [x] 5. Rebuild the lake. Show all nine cabins, the arrival, sauna, departure and lights. Keep the method and the marked corrections. Make the scene available on phones without keeping it in memory. Repair the pale right card.
-- [ ] 6. Keep the watch shop. Check the switch to Swiss Style and changing the type.
-- [ ] 7. Check opening and releasing a shader. Keep the artwork on its own clock.
-- [ ] 8. Keep the rejected ideas. Check the switch of subject and the reason each one lost.
-- [ ] 9. Keep the reference list. Check the focus state and links.
-- [ ] 10. Check the hold, release, choice of view and copy button.
-- [ ] 11. Keep the galaxy. Check the handoff, labels, keyboard and reduced motion.
-- [ ] 12. Check the last word, menu, command and links while parked at the end.
+- [x] 6. Keep the watch shop. Tried Swiss Style, the arrows and changing the type.
+- [x] 7. Opened a shader and released it. The controls share timings. The artwork keeps its own clock.
+- [x] 8. Changed the subject and checked the reasons for the rejected ideas.
+- [x] 9. Checked the reference list, link focus and destinations.
+- [x] 10. Held and released the gallery, switched views and saw Copied on the prompt button.
+- [x] 11. Checked the flight, chapter links, search, labels and reduced motion. The worker makes the frost pattern off the main thread. The ice canvas still appears at the end.
+- [x] 12. Checked the last word, menu, command and links while parked at the end.
 - [x] Fix Fernway's pale heights and the last lines under the pocket shop basket. Both phone views and fix gates passed.
 
 Use the five shared times for ordinary controls. A different rhythm in a demo can be part of what it shows. Check the final gate, console, comparisons and both story sheets before closing this list.
@@ -35,3 +35,7 @@ Six designs crop to a headline and a button. The strips line up, then peel away.
 - [x] Three Seconds Behind. Hold space for the first score while the letters are prepared. The next section no longer flashes in its place. The letters still move as they change weight.
 - [x] It Stands. Load the local diagram code with the stylesheet. The plain grid no longer flashes before the diagram. At 195 CSS pixels the links and pull controls have their own lines. Removed a block and checked that the tower and contact details still fit.
 - [x] Low Water. Set the tide label and measure the shore before starting the renderer. The caption stays in place during startup. The dial still moves when the tide changes.
+
+## Playback
+
+Reviewed the two story sheets and 18 new scroll strips. The slowest pass caught the Low Water preview starting behind The average. The final gate reported no frame warning at either width on the Apple M5. The 0.013 shift is the deliberate change to a common typeface when the six promises line up. The generic copy is part of the example. Native phone hardware remains untested.

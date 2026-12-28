@@ -44,7 +44,7 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 .skin-pill-t b { font-weight: 700; }
 .skin-pill-off {
   flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 14px; border: 0; border-radius: 999px;
-  background: var(--k); color: var(--b); font: 600 0.8125rem var(--mono); cursor: pointer; transition: transform .15s var(--e-out);
+  background: var(--k); color: var(--b); font: 600 0.8125rem var(--mono); cursor: pointer; transition: transform var(--d-press) var(--e-out);
 }
 .skin-pill-off span + span { display: none; }
 @media (max-width: 760px) {
@@ -63,7 +63,7 @@ html.skin-on :is(.elements-stage) { border-radius: min(var(--radius), 10px) !imp
 .skin-toast {
   position: fixed; top: 22px; left: 50%; z-index: 61; margin: 0; padding: 10px 16px; border-radius: 999px; pointer-events: none;
   background: var(--k); color: var(--b); border: 1px solid var(--line); font: 500 var(--fs-label)/1 var(--mono);
-  opacity: 0; transform: translate(-50%, -8px); transition: opacity .25s var(--e-out), transform .35s var(--e-out);
+  opacity: 0; transform: translate(-50%, -8px); transition: opacity var(--d-hover) var(--e-out), transform var(--d-ui) var(--e-out);
 }
 .skin-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .skin-toast { transition: none; } }

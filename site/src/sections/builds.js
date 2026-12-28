@@ -15,7 +15,7 @@
 //   went; `page` replaces index.html when the way in is another file. Stills: public/doors/<slug>.webp (640 x 1480) and <slug>-wide.webp (1200 x 750), made by scripts/doors.mjs.
 // ?build=<slug> shows any one folder of skills/taste-atlas/builds/ without an entry, for looking at a build while it is made.
 import "./builds.css";
-import { gsap, onFrame, view, reduced, lenis } from "../lib/motion.js";
+import { gsap, onFrame, view, reduced, lenis, D } from "../lib/motion.js";
 import { tile, upload, release } from "../lib/stage.js";
 import { note, leaving } from "../lib/place.js";
 import entries from "../data/builds.json";
@@ -174,16 +174,24 @@ export default {
       enter.href = hit.href = urlOf(b); enter.setAttribute("aria-label", `Walk into ${b.name}`);
       load();
     }
-    function load() { // the running site behind the door you face; a phone gets the still; nothing while the section is away
+    function load() {
       page.replaceChildren(); site.classList.remove("is-on");
-      if (!S.near || S.i < 0) return;
+      if (!S.near || S.i < 0 || !still || asked) return;
       const b = walk[S.i];
-      if (still && !asked) { const im = new Image(); im.alt = ""; im.onload = () => { im.ready = true; S.dirty = true; }; im.src = `doors/${b.slug}${wide()}.webp`; page.append(im); return; } // the same picture, at the screen's own sharpness
+      const im = new Image(); im.alt = ""; im.onload = () => { im.ready = true; S.dirty = true; }; im.src = `doors/${b.slug}${wide()}.webp`; page.append(im);
+    }
+    // The door already has a picture. Start a second site only when someone stops here or walks in.
+    function preview() {
+      if (page.firstElementChild || S.i < 0 || (still && !asked)) return;
+      const b = walk[S.i];
       const f = document.createElement("iframe");
       f.title = b.name; f.src = urlOf(b); f.tabIndex = -1; f.inert = true;
       f.addEventListener("load", () => {
         try { f.contentWindow.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented) step(); }); } catch { /* another origin */ }
-        setTimeout(() => { f.ready = true; S.dirty = true; }, 900); // the still stands in until it has drawn itself
+        const ready = f.contentDocument?.fonts.ready ?? Promise.resolve();
+        ready.then(() => requestAnimationFrame(() => {
+          if (f.isConnected) { f.ready = true; S.dirty = true; }
+        }));
       });
       page.append(f);
     }
@@ -200,18 +208,19 @@ export default {
 
     // Scroll in stops: 0 shut, 1 the first door open, 2 the second … N + 1 looking back. Each holds for a while, and when you
     // rest between two the nearer one comes to you.
-    const hold = (x) => { const f = Math.floor(x); return f + ease(clamp((x - f - 0.16) / 0.68)); }, along = (h) => (h < 1 ? -0.7 + 0.7 * h : h - 1);
+    const hold = (x) => { const f = Math.floor(x); return f + ease(clamp((x - f - 0.09) / 0.82)); }, along = (h) => (h < 1 ? -0.7 + 0.7 * h : h - 1);
     onFrame((now, dt) => {
       if (!S.on) return;
       const mx = pointer.on ? pointer.x : 0, my = pointer.on ? pointer.y : 0;
       if (!still && !reduced && !S.inside && Math.abs(mx - S.mx) + Math.abs(my - S.my) > 0.002) { const k = 1 - Math.exp(-dt / 180); S.mx += (mx - S.mx) * k; S.my += (my - S.my) * k; S.dirty = true; }
       if (!S.inside) {
         const raw = clamp((view.y - S.top) / S.L, 0, N + 1);
-        S.rest = reduced ? 1 : clamp(S.rest + (view.y === S.y ? 0.03 : -0.12)); S.y = view.y;
-        let x = along(lerp(hold(raw), Math.round(raw), ease(S.rest)));
+        S.rest = clamp(S.rest + (view.y === S.y ? dt / 320 : -dt / 90)); S.y = view.y;
+        let x = along(reduced ? Math.round(raw) : lerp(hold(raw), Math.round(raw), ease(S.rest)));
         if (S.fly) x = lerp(S.fly.x, x, S.fly.m);
         const i = clamp(Math.round(x), 0, N - 1); if (i !== S.i) put(i);
         if (x !== S.x) { S.x = x; pictures(); S.dirty = true; pace(dt); }
+        if (S.near && !S.fly && S.rest === 1 && x === i) preview();
       }
       if (S.dirty) show();
     });
@@ -219,10 +228,15 @@ export default {
     stage.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { pointer.on = true; pointer.x = (e.clientX / S.W) * 2 - 1; pointer.y = 1 - (e.clientY / S.Hc) * 2; } });
     stage.addEventListener("pointerleave", () => { pointer.on = false; });
     /** Stand in front of door i, open. The page scrolls there at once; you take your time. */
-    function stand(i, fast) {
+    function stand(i, fast, done) {
+      if (S.fly) gsap.killTweensOf(S.fly);
       lenis.resize(); measure(); S.fly = fast || reduced ? null : { x: S.x, m: 0 };
       lenis.scrollTo(S.top + (i + 1) * S.L, { immediate: true, force: true }); view.y = lenis.scroll; S.rest = 1; S.y = view.y;
-      if (S.fly) gsap.to(S.fly, { m: 1, duration: 0.9, ease: "inOut", onComplete: () => { S.fly = null; } });
+      if (S.fly) gsap.to(S.fly, { m: 1, duration: D.move, ease: "inOut", onComplete: () => {
+        S.fly = null;
+        if (S.on && S.i === i) done?.();
+      } });
+      else done?.();
     }
 
     // ---------- inside ----------
@@ -233,16 +247,17 @@ export default {
     }
     function go(inside, push = true) {
       if (inside === S.inside) return;
+      if (inside) preview();
       const f = page.querySelector("iframe");
       if (inside) {
         stand(S.i, true); S.x = S.i; note(); S.inside = true; lenis.stop(); root.classList.add("is-inside"); site.classList.add("is-on"); alone(true);
         if (f && push) history.pushState({ ...history.state, inside: walk[S.i].slug }, "");
       } else { out.hidden = true; if (f) { f.inert = true; f.tabIndex = -1; } }
-      gsap.to(S, { e: inside ? 1 : 0, mx: 0, my: 0, duration: reduced ? 0 : inside ? 1.25 : 0.85, ease: "inOut", overwrite: true, onUpdate: show, onComplete: () => {
+      gsap.to(S, { e: inside ? 1 : 0, mx: 0, my: 0, duration: reduced ? 0 : inside ? D.scene : D.move, ease: "inOut", overwrite: true, onUpdate: show, onComplete: () => {
         show();
         if (inside && !f) return leave(walk[S.i]);
         if (inside) { f.inert = false; f.tabIndex = 0; out.hidden = false; out.focus({ preventScroll: true }); }
-        else home(true);
+        else { stand(S.i, true); home(true); }
       } });
     }
     /** Back in the corridor, as if you had never gone. */
@@ -272,7 +287,7 @@ export default {
     el.querySelectorAll("[data-how]").forEach((n) => n.addEventListener("click", () => how(list[n.dataset.how], n)));
 
     const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button);
-    const walkIn = (e) => { if (!plain(e)) return; e.preventDefault(); if (S.x < S.i - 0.05) { stand(S.i); gsap.delayedCall(reduced ? 0 : 0.95, () => go(true)); } else go(true); };
+    const walkIn = (e) => { if (!plain(e)) return; e.preventDefault(); if (S.x < S.i - 0.05) stand(S.i, false, () => go(true)); else go(true); };
     enter.addEventListener("click", walkIn); hit.addEventListener("click", walkIn); out.addEventListener("click", step);
     acts.addEventListener("keydown", (e) => e.stopPropagation());
     el.querySelectorAll(".bd-card").forEach((a) => a.addEventListener("click", (e) => { if (plain(e)) leaving(); }));

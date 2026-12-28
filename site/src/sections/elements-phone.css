@@ -3,14 +3,14 @@
 .eph .open-foot { margin-top: var(--s2); } .eph .open-lede { font-size: var(--fs-body); }
 .eph-block { --stage: clamp(220px, calc(100svh - 436px), 460px); padding: 12px 0 calc(var(--s5) + 4px); background: var(--k2); color: var(--b); transition: background-color var(--d-ui) var(--e-out), color var(--d-ui) var(--e-out); }
 .eph .eph-stage { height: var(--stage); margin-inline: 12px; border: 0; border-radius: 16px; transition: background-color var(--d-ui) var(--e-out); }
-.eph-stage > * { transition: opacity .12s linear; } .eph-stage.is-out > * { opacity: 0; }
+.eph-stage > * { transition: opacity var(--d-press) linear; } .eph-stage.is-out > * { opacity: 0; }
 
 /* the wheel: the name at the left edge is the one you are using, the next ones wait outlined and run off the screen */
 .eph-wheel { display: flex; gap: 22px; margin-top: 14px; overflow-x: auto; overflow-y: hidden; padding-inline: var(--gutter); scroll-padding-left: var(--gutter); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .eph-wheel::-webkit-scrollbar { display: none; }
 .eph-wheel.is-held { scroll-snap-type: none; }
 .eph-wheel::after { content: ""; flex: 0 0 calc(100vw - 2 * var(--gutter) - 60px); } /* so the last name reaches the left edge too */
-.eph-wheel button { flex: none; height: 72px; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: normal; font: 900 min(17.2vw, 76px)/1 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.25px var(--b); -webkit-tap-highlight-color: transparent; transition: color .15s linear; }
+.eph-wheel button { flex: none; height: 72px; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: normal; font: 900 min(17.2vw, 76px)/1 var(--display); font-variation-settings: "wdth" 66, "wght" 900; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.25px var(--b); -webkit-tap-highlight-color: transparent; transition: color var(--d-press) linear; }
 .eph-wheel .eph-more { font-variation-settings: "wdth" 66, "wght" 500; }
 .eph-wheel button[aria-selected="true"] { color: var(--b); }
 .eph-line { min-height: 2.9em; margin: 6px var(--gutter) 0; font: 400 14px/1.45 var(--mono); color: var(--b2); text-wrap: pretty; }

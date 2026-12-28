@@ -132,8 +132,13 @@ export default {
       return card;
     };
     els.forEach(render);
-    // a picture that arrives late has to be painted into the canvas copy as well
-    stages.forEach((st, i) => st.addEventListener("load", () => requestAnimationFrame(() => { if (ready) barrel.redrawCard(i); }), true));
+    // A card can finish loading several pictures together. Paint its canvas copy once.
+    const pending = new Set();
+    stages.forEach((st, i) => st.addEventListener("load", () => {
+      if (!ready || pending.has(i)) return;
+      pending.add(i);
+      requestAnimationFrame(() => { pending.delete(i); barrel.redrawCard(i); });
+    }, true));
 
     // ---------- demos: one runs at a time, only on the settled centre card ----------
     // A demo is never reset while its card is hidden: on departure it is paused where it is and the barrel's canvas
@@ -219,7 +224,11 @@ export default {
     const refit = () => {
       barrelEl.style.setProperty("--cw", cardWidth(innerWidth) + "px"); barrelEl.style.setProperty("--ch", cardHeight(innerWidth, innerHeight) + "px");
       fit();
-      requestAnimationFrame(() => requestAnimationFrame(() => { barrel.redraw(); ready = true; }));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (ready) barrel.redraw();
+        else barrel.prime();
+        ready = true;
+      }));
     };
     (document.fonts?.ready ?? Promise.resolve()).then(refit);
     addEventListener("atlas:skin", () => setTimeout(() => (document.fonts?.ready ?? Promise.resolve()).then(refit), 900));

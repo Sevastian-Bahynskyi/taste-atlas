@@ -334,7 +334,22 @@ export function createBarrel(el, { count: N, card, draw, fill = () => "#000000",
   let rt = 0;
   const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { const k = target !== null ? Math.round(target / pitch()) : nearest(); redraw(); pos = target = k * pitch(); glide = null; rect = el.getBoundingClientRect(); }, 150); };
   addEventListener("resize", onResize);
-  function redraw() { paint(); layout(); refresh(tex); }
+  let painting = 0;
+  function redraw() { cancelAnimationFrame(painting); paint(); layout(); refresh(tex); }
+  // Spread the first pass over several frames while the drum is still off screen.
+  function prime() {
+    let i = 0;
+    function batch() {
+      const start = performance.now();
+      do {
+        paintCell(i);
+        ctx.drawImage(cell, ...cellAt(i++));
+      } while (i < N && (inView || performance.now() - start < 4));
+      if (i < N) painting = requestAnimationFrame(batch);
+      else refresh(tex);
+    }
+    batch();
+  }
   // One card, straight into its spot in the GPU texture (a full re-upload of the atlas is ~30 MB). The stage owns the
   // WebGL context; getContext hands back the same one, and stage.js rebinds its own textures for every draw.
   let gl;
@@ -354,6 +369,7 @@ export function createBarrel(el, { count: N, card, draw, fill = () => "#000000",
   return {
     el,
     focus,
+    prime,
     redraw,
     redrawCard,
     get index() { return idx; },
@@ -366,6 +382,6 @@ export function createBarrel(el, { count: N, card, draw, fill = () => "#000000",
       t.pause(v || !inView);
       if (!v && settled) arrive();
     },
-    destroy() { off(); io.disconnect(); ro.disconnect(); t.dispose(); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); removeEventListener("resize", onResize); removeEventListener("scroll", onScroll); glEl.remove(); },
+    destroy() { cancelAnimationFrame(painting); off(); io.disconnect(); ro.disconnect(); t.dispose(); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); removeEventListener("resize", onResize); removeEventListener("scroll", onScroll); glEl.remove(); },
   };
 }

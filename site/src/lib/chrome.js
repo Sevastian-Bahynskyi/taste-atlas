@@ -4,7 +4,7 @@ import "../styles/chrome.css";
 import { platformSwitch } from "./platform.js";
 import { SECTIONS } from "./page.js";
 import { page, whole } from "./whole.js";
-import { gsap, ScrollTrigger, lenis, onFrame, reduced, view } from "./motion.js";
+import { gsap, ScrollTrigger, lenis, onFrame, reduced, view, D } from "./motion.js";
 
 /* ------------------------------------------------------------------ shared data */
 
@@ -95,7 +95,7 @@ export function loadFaces(faces) {
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const typing = (t) => t && t.closest && t.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']");
-const expoInOut = (t) => (t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2);
+const travel = gsap.parseEase("inOut");
 
 /** Focus goes where the page went, or the next Tab would take the page back to the link that was pressed. */
 function arrive(el) {
@@ -108,7 +108,7 @@ function arrive(el) {
 export function scrollToTarget(target, onDone) {
   const el = typeof target === "string" ? (target === "top" ? 0 : document.getElementById(target)) : target;
   if (el == null) return false;
-  page.hurry(); whole.then(() => lenis.scrollTo(el, { duration: reduced ? 0 : 1.5, immediate: reduced, easing: expoInOut, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } }));
+  page.hurry(); whole.then(() => lenis.scrollTo(el, { duration: reduced ? 0 : D.scene, immediate: reduced, easing: travel, force: true, onComplete: () => { arrive(el || document.getElementById("hero")); onDone?.(); } }));
   return true;
 }
 
@@ -124,7 +124,7 @@ function go(kind, index, extra = {}) {
   // The target's scroll margin leaves room for the index.
   const el = document.getElementById(id), land = index != null && el?.querySelector("[data-land]");
   if (!scrollToTarget(land || id, send)) { send(); return; }
-  setTimeout(send, 1700);
+  if (index != null) setTimeout(send, D.scene * 1000 + 100);
 }
 
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+";

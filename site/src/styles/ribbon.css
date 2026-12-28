@@ -10,6 +10,6 @@
 .rb-slot:not(.is-focus) { cursor: pointer; }
 .rb.is-dragging .rb-slot > .rb-card { pointer-events: none; }
 /* chromatic split, bounded, only while moving: lime leads, a bone ghost trails */
-.rb-split { transition: text-shadow .25s cubic-bezier(.2,.8,.2,1); }
+.rb-split { transition: text-shadow var(--d-hover) var(--e-out); }
 .is-moving .rb-split { transition: none; text-shadow: calc(var(--vs) * -11px) 0 0 color-mix(in srgb, var(--pop) 85%, transparent), calc(var(--vs) * 9px) 0 0 color-mix(in srgb, var(--b) 30%, transparent); }
 @media (prefers-reduced-motion: reduce) { .rb-slot { will-change: auto; } .is-moving .rb-split { text-shadow: none; } }

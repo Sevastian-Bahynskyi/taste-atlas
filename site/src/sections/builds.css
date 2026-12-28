@@ -9,8 +9,8 @@
 .bd-more { display: none; } .is-flat .bd-track { display: none; } .is-flat .bd-all { padding-top: var(--sec-top); }
 
 /* the running site: full size behind the opening, cut to it */
-.bd-site { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
-.bd-site.is-on { opacity: 1; visibility: visible; transition: opacity .5s; }
+.bd-site { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--d-ui), visibility 0s var(--d-ui); }
+.bd-site.is-on { opacity: 1; visibility: visible; transition: opacity var(--d-ui); }
 .bd-page { position: absolute; inset: 0; transform-origin: 0 0; background: var(--ground); }
 .bd-page iframe { width: 100%; height: 100%; border: 0; pointer-events: none; background: var(--ground); }
 .bd-page img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }

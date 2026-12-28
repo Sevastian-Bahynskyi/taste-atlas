@@ -141,7 +141,7 @@ export default {
     const nearestStill = (s) => STILLS.reduce((b, v, i) => (Math.abs(v - s) < Math.abs(STILLS[b] - s) ? i : b), 0);
     const yAt = (s) => el.getBoundingClientRect().top + lenis.scroll + (stepped ? nearestStill(s) : s) * H;
     const go = (s, o = {}) => lenis.scrollTo(yAt(s), stepped ? { immediate: true } : { duration: 1.6, ...o });
-    railBtns.forEach((b, i) => b.addEventListener("click", () => go(CH[i].go, { duration: Math.min(5.5, 1.2 + Math.abs(CH[i].go - S) * 0.9) })));
+    railBtns.forEach((b, i) => b.addEventListener("click", () => go(CH[i].go, { duration: Math.min(2.4, .6 + Math.abs(CH[i].go - S) * .32) })));
     // Every "Install" on the page leads to the last screen, where the command is.
     mountInstall(end);
     document.addEventListener("click", (e) => { if (!e.target.closest?.('a[href="#install"]') || e.metaKey || e.ctrlKey) return; e.preventDefault(); scrollToTarget(yAt(LENGTH)); }, true);
