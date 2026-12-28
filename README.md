@@ -7,7 +7,7 @@ Your agent ships the average: the same centred headline, three cards and a purpl
 - **Parts and styles**: the elements of a page with many ways to build each one, named styles, and shaders to start from.
 - **A better version of the site you have:** it looks at every part, decides what to keep, restyle, rebuild or add, removes the AI look and puts something of its own there.
 
-Say “make me a site for my ceramics studio”, “redesign this page, it looks like AI” or “three gallery ideas for a ceramicist, on a phone”. It does the whole job and shows you the result; ask for options or an opinion and it changes nothing. Any language works.
+Say “make me a site for my ceramics studio”, “redesign this page, it looks like AI” or “three gallery ideas for a ceramicist, on a phone”. You don't have to know how to brief a designer. If you leave the look open, it thinks like an art director, shows you two or three small working directions to try, and builds the one you pick. Say “you choose” and it won't stop to ask; describe what you want and it builds that. Ask for options or an opinion and it changes nothing. Any language works.
 
 **See it:** [sevastian-bahynskyi.github.io/taste-atlas](https://sevastian-bahynskyi.github.io/taste-atlas/), with finished sites to walk into. The [Mobile tab](https://sevastian-bahynskyi.github.io/taste-atlas/mobile/) has app flows you can play in the browser. The source is in [`site/`](site/).
 
@@ -55,7 +55,7 @@ skills/taste-atlas/
   mobile/         composing flows, motion and haptics, benchmark apps by element, libraries, slop and craft markers, looking at real apps
   native/         a kit to start an app from, four whole flows, and React Native demos you can run in the lab app, native-lab/
   techniques/     recipes (a Blender studio, 13 SVG drawings, 6 3D scenes, 84 shaders incl. 25 transitions, galleries, showcase), effects catalog, libraries and licences, assets
-  scripts/        search, take a piece, read an existing page, compare, browser checks
+  scripts/        search, take a piece, choose between running directions, read an existing page, compare, browser checks
 native-lab/       Expo app that runs the native/ demos on a phone, the simulator or the web (bun run ios | web)
 data/             refs.json, qualities.json (the reference atlas)
 scripts/          build.mjs (generate), build-library.mjs, build-native.mjs (native index + lab registry), check-structure.mjs (verify)

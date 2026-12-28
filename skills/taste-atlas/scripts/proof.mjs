@@ -42,6 +42,29 @@ export async function pageVersion(browser, url) {
   } finally { await page.close(); }
 }
 
+// What was put to the person. Other words are another direction; spacing or colour in the build is not.
+export const promiseOf = d => digest(JSON.stringify([d.id, d.name, d.promise]));
+export function folderHash(root) {
+  const files = readdirSync(root, { recursive: true }).map(String).filter(f => statSync(join(root, f)).isFile()).sort();
+  return digest(JSON.stringify(files.map(f => [f.split(sep).join("/"), digest(readFileSync(join(root, f)))])));
+}
+// Reads the record choose.mjs keeps. It can tell that somebody decided and that nothing moved since, never whether the choice was good.
+export function decision(out) {
+  const file = join(out, "direction.json");
+  if (!existsSync(file)) return { line: null, missing: null, key: null };
+  const r = JSON.parse(readFileSync(file, "utf8")), key = digest(JSON.stringify([r.kind, r.id, r.promise, r.said, r.keep, r.without, r.sample]));
+  const line = "Direction " + [r.kind === "open" ? "open, offered " + r.offered?.join(", ") : r.name, r.kind === "directed" ? "given in the request" : r.kind !== "open" && r.kind + (r.via === "press" ? " by a press" : ""), r.said && `"${r.said}"`,
+    r.keep && "keep " + r.keep, r.without && "without " + r.without].filter(Boolean).join(" · ");
+  const fail = missing => ({ line, missing, key });
+  if (r.kind === "open") return fail("The direction is still open. Wait for the person's choice.");
+  if (!["picked", "delegated", "directed"].includes(r.kind) || !r.said?.trim()) return fail("The direction has no words from the person.");
+  if (r.kind === "directed") return { line, missing: null, key };
+  if (!existsSync(join(out, "chosen")) || folderHash(join(out, "chosen")) !== r.sample) return fail("The chosen sample was changed or lost. Show the directions again.");
+  const set = join(r.from, "directions.json");
+  if (existsSync(set) && !JSON.parse(readFileSync(set, "utf8")).directions?.some(d => promiseOf(d) === r.promise)) return fail("The direction changed after it was chosen. Show it again.");
+  return { line, missing: null, key };
+}
+
 function samePage(a, b) {
   try {
     const key = value => {

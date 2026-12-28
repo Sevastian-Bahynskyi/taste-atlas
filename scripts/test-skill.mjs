@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { execFile, spawnSync } from "node:child_process";
+import { execFile, spawn, spawnSync } from "node:child_process";
 import { promisify } from "node:util";
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { inspectAlignment } from "../skills/taste-atlas/scripts/alignment.mjs";
 import { observeMotion, reviewMotion } from "../skills/taste-atlas/scripts/motion.mjs";
 import { inspectMarkers } from "../skills/taste-atlas/scripts/markers.mjs";
 import { covered, inspectLook, measureInk, noteSeen, overflow, readFrames } from "../skills/taste-atlas/scripts/look.mjs";
-import { digest, findings, readSession, requirements, sourceVersion, visitProof } from "../skills/taste-atlas/scripts/proof.mjs";
+import { decision, digest, findings, readSession, requirements, sourceVersion, visitProof } from "../skills/taste-atlas/scripts/proof.mjs";
 
 const script = name => fileURLToPath(new URL("../skills/taste-atlas/scripts/" + name + ".mjs", import.meta.url));
 function run(name, ...args) {
@@ -368,6 +368,148 @@ test("story and beside keep both records when they finish in the same folder", b
   }
   await assert.rejects(verify("beside", "--with", page));
   assert.deepEqual(read(), proof);
+});
+
+// Two small directions with a shared module, a stylesheet and a picture.
+function directions(t) {
+  const dir = mkdtempSync(join(tmpdir(), "taste-choose-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const from = join(dir, "directions"), out = join(dir, "job");
+  const set = { ask: "Which one?", recommend: "ink", why: "It fits.", directions: [{ id: "ink", name: "Ink", promise: "Words you can smudge." }, { id: "bell", name: "Bell", promise: "A bell you can ring." }] };
+  const save = () => writeFileSync(join(from, "directions.json"), JSON.stringify(set));
+  for (const d of ["ink", "bell", "shared"]) mkdirSync(join(from, d), { recursive: true });
+  save();
+  writeFileSync(join(from, "shared/dot.svg"), '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9"/></svg>');
+  writeFileSync(join(from, "shared/type.css"), "body { margin: 0; padding: 12px; background: url(dot.svg) }");
+  writeFileSync(join(from, "shared/count.js"), 'export const start = 2;\nexport default function next(n) { return n + 1; }\n');
+  writeFileSync(join(from, "shared/say.js"), 'import next, { start as from } from "./count.js";\nexport function say() { return "heard " + next(from); }\n');
+  for (const d of ["ink", "bell"]) writeFileSync(join(from, d, "index.html"), `<!doctype html><html lang="en"><title>${d}</title><link rel="stylesheet" href="../shared/type.css"><h1>${d}</h1><img src="../shared/dot.svg" alt=""><script type="module">import { say } from "../shared/say.js"; document.querySelector("h1").textContent = "${d} " + say();</script></html>`);
+  return { dir, from, out, set, save, choose: (...args) => run("choose", from, "--out", out, ...args), status: () => run("choose", "--out", out).stdout };
+}
+
+test("a direction counts only with the person's words, and only while it is what they saw", t => {
+  const { from, out, set, save, choose, status } = directions(t);
+  assert.equal(decision(out).line, null); // callers from before there were directions
+  assert.match(status(), /No direction on record/);
+  assert.equal(choose("--pick", "ink").status, 2);
+  assert.equal(choose("--pick", "ink", "--said", " ").status, 2);
+  assert.equal(choose("--pick", "drum", "--said", "The drum").status, 2);
+  assert.equal(decision(out).line, null);
+  assert.equal(choose("--pack", join(out, "../choices.html")).status, 0); // shown, not answered
+  assert.match(decision(out).missing, /still open/);
+
+  assert.equal(choose("--pick", "bell", "--said", "The bell").status, 0);
+  assert.equal(decision(out).missing, null);
+  assert.equal(choose("--pick", "ink", "--said", "No, the ink", "--keep", "the ring of the bell", "--without", "the blue").status, 0);
+  const kept = JSON.parse(readFileSync(join(out, "direction.json")));
+  assert.deepEqual([kept.id, kept.kind, kept.earlier.map(e => e.said)], ["ink", "picked", ["The bell"]]);
+  assert.match(status(), /Ink · picked · "No, the ink" · keep the ring of the bell · without the blue/); // enough for a new session
+  assert.ok(existsSync(join(out, "chosen/ink/index.html")) && existsSync(join(out, "chosen/shared/say.js")) && !existsSync(join(out, "chosen/bell")));
+
+  writeFileSync(join(from, "ink/index.html"), "<h1 style='margin:4px'>ink</h1>"); // spacing
+  assert.equal(decision(out).missing, null);
+  assert.equal(choose("--pack", join(out, "../choices.html")).status, 0); // looking again keeps the answer
+  assert.equal(decision(out).missing, null);
+  set.directions[0].promise = "Words that burn."; save();
+  assert.match(decision(out).missing, /changed after it was chosen/);
+  assert.equal(choose("--pack", join(out, "../choices.html")).status, 0); // a new promise asks again
+  assert.match(decision(out).missing, /still open/);
+  assert.equal(choose("--pick", "ink", "--delegated", "you decide").status, 0);
+  assert.match(decision(out).line, /delegated/);
+  assert.equal(decision(out).missing, null);
+  writeFileSync(join(out, "chosen/ink/index.html"), "<h1>something else</h1>");
+  assert.match(decision(out).missing, /changed or lost/);
+
+  assert.equal(run("choose", "--out", out, "--directed").status, 2);
+  assert.match(run("choose", "--out", out, "--directed", "all black, one huge zipper").stdout, /Direction given in the request · "all black/);
+  assert.equal(decision(out).missing, null);
+  set.directions.pop(); save();
+  assert.match(choose().stderr, /at least two/);
+});
+
+test("a press by the person is saved and ends the wait; a test press or another site is not", async t => {
+  const { from, out } = directions(t);
+  const server = spawn(process.execPath, [script("choose"), from, "--out", out, "--port", "0"]);
+  t.after(() => server.kill());
+  let said = ""; server.stdout.on("data", d => { said += d; });
+  const ended = new Promise(ok => server.on("exit", ok));
+  while (!/Waiting/.test(said)) await new Promise(ok => server.stdout.once("data", ok));
+  const url = said.match(/http:\S+/)[0], origin = url.slice(0, -1);
+  const press = (body, headers = { origin }) => fetch(url + "choice", { method: "POST", headers, body: JSON.stringify(body) }).then(r => r.status);
+  assert.equal(await fetch(url).then(r => r.status), 200);
+  assert.equal(await fetch(url + "ink/index.html").then(r => r.status), 200);
+  assert.equal(await fetch(url + "..%2f..%2fjob%2fdirection.json").then(r => r.status), 404);
+  assert.equal(await press({ id: "ink", reply: "Build Ink" }, { origin: "http://elsewhere.test" }), 400);
+  assert.equal(await press({ id: "drum", reply: "Build Drum" }), 400);
+  assert.equal(await press({ id: "ink", reply: "Build Ink", test: true }), 202);
+  assert.match(decision(out).missing, /still open/);
+  assert.equal(await press({ id: "ink", reply: "Build Ink", note: "bigger" }), 200);
+  assert.equal(await ended, 0);
+  assert.match(decision(out).line, /Ink · picked by a press · "Build Ink. bigger"/);
+  assert.equal(decision(out).missing, null);
+});
+
+test("the packed choices run in a strict host, one direction at a time, with keys and on a phone", browserOptions, async t => {
+  const { dir, choose } = directions(t), file = join(dir, "choices.html");
+  assert.doesNotMatch(choose("--pack", file).stdout, /Not packed/);
+  const strict = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">`;
+  writeFileSync(file, readFileSync(file, "utf8").replace('<meta charset="utf-8">', '<meta charset="utf-8">' + strict));
+  const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM)("playwright");
+  const browser = await chromium.launch(); t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } }), errors = [];
+  page.on("console", m => m.type() === "error" && errors.push(m.text())); page.on("pageerror", e => errors.push(e.message));
+  await page.goto("file://" + file);
+  await page.frameLocator("iframe").getByText("ink heard 3").waitFor(); // the modules were joined
+  await page.getByRole("tab", { name: /Ink/ }).focus();
+  await page.keyboard.press("ArrowRight");
+  await page.frameLocator("iframe").getByText("bell heard 3").waitFor();
+  assert.equal(await page.locator("iframe").count(), 1);
+  assert.equal(await page.getByRole("tab", { selected: true }).innerText(), "Bell");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("button", { name: "Build Bell" }).click();
+  await page.getByLabel(/Anything to keep/).fill("quieter");
+  await page.getByRole("button", { name: "Copy" }).click();
+  await page.getByText("Build Bell. quieter").waitFor(); // words to send when nobody is listening
+  assert.deepEqual(errors, []);
+});
+
+test("the gate waits for an open direction and notices when the choice changes", browserOptions, t => {
+  const { dir, out, choose } = directions(t), file = join(dir, "page.html");
+  writeFileSync(file, '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><meta name="description" content="Bread"><title>Bakery</title><p>Open at seven</p>');
+  const gate = (...args) => run("verify", "gate", file, "--source", file.replace("page.html", "directions"), "--out", out, ...args);
+  const fixture = ["--job", "part", "--no-mcp", "Automated fixture"];
+  assert.doesNotMatch(gate(...fixture).stdout, /Direction/);
+  choose("--pack", join(dir, "choices.html"));
+  const open = gate(...fixture);
+  assert.equal(open.status, 1);
+  assert.match(open.stdout, /MUST FIX\n- The direction is still open/);
+  choose("--pick", "ink", "--said", "The ink");
+  const good = gate(...fixture);
+  assert.equal(good.status, 0, good.stdout + good.stderr);
+  assert.match(good.stdout, /Direction Ink · picked · "The ink"/);
+  assert.equal(gate("--check").status, 0);
+  choose("--pick", "bell", "--said", "The bell after all");
+  assert.match(gate("--check").stderr, /OUT OF DATE/);
+});
+
+test("the shell client keeps one MCP open, passes calls on and reports a failed one", async t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-browser-")), stub = join(dir, "stub.mjs");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(stub, `import { createInterface } from "node:readline"; let n = 0;
+    for await (const line of createInterface({ input: process.stdin })) { const { id, method, params } = JSON.parse(line); if (!id) continue;
+      const result = method === "tools/list" ? { tools: [{ name: "browser_click" }] } : method === "tools/call" ? { content: [{ type: "text", text: "call " + ++n + " " + JSON.stringify(params.arguments) }], isError: params.name === "bad" } : {};
+      console.log(JSON.stringify({ jsonrpc: "2.0", id, result })); }`);
+  const port = String(20000 + process.pid % 20000), env = { ...process.env, BROWSER_MCP: JSON.stringify([process.execPath, stub]) };
+  assert.equal(run("browser").status, 2);
+  assert.match(run("browser", "browser_click", "{}", "--port", port).stderr, /Nothing is running/);
+  const server = spawn(process.execPath, [script("browser"), "serve", dir, "--port", port], { env });
+  t.after(() => server.kill());
+  await new Promise(ok => server.stdout.on("data", d => /ready on .*browser_click/.test(d) && ok()));
+  const good = run("browser", "browser_click", '{"target":"a"}', "browser_click", "--port", port);
+  assert.equal(good.status, 0, good.stderr);
+  assert.match(good.stdout, /call 1 {"target":"a"}[\s\S]*call 2 {}/);
+  assert.equal(run("browser", "bad", "{}", "--port", port).status, 1);
+  assert.equal(await fetch("http://127.0.0.1:" + port, { method: "POST", body: "{}" }).then(r => r.status), 403);
 });
 
 test("change uses an original map, three comparison pictures, the MCP visit and written reasons", browserOptions, t => {

@@ -30,6 +30,25 @@ node "<skill>/scripts/start.mjs" ./site --type shop                           # 
 node "<skill>/scripts/start-app.mjs" ./my-app                                 # copy the React Native kit into an Expo app; never overwrites
 ```
 
+## Directions to choose from
+
+Here `choose` stands for `node "<skill>/scripts/choose.mjs"`. One folder per direction with its own `index.html`, shared files beside them, and `directions.json` with the names, one-sentence promises and your recommendation (the top of `choose.mjs` shows it). `<folder>` below holds them; `--out` is the job folder of `verify.mjs`.
+
+```sh
+choose <folder> --out <job>                       # serves them and waits; run it in the background, it ends when a person presses Build
+choose <folder> --out <job> --pack choices.html   # one file for the host's own preview, a phone or a mail
+choose <folder> --out <job> --pick ink --said "Ink, but keep the drawer" --keep "the drawer" --without "the sound"
+choose <folder> --out <job> --pick ink --delegated "you decide"
+choose --out <job> --directed "all black, one huge zipper"
+choose --out <job>                                # what was decided, for a new session
+```
+
+One direction is alive at a time, so graphics memory and sound stop when you leave it. Try the picker yourself at the `/?test` address: presses there are never saved. The words must be the person's own.
+
+`direction.json` keeps the choice, their words and earlier choices. `chosen/` keeps the sample as they saw it: start the build from it and pass `<job>/chosen/<id>/index.html` to `beside`. The [gate](#browser-verification) fails while a shown set has no answer, when the promise changed after the choice, or when `chosen/` was altered. Editing the build leaves the choice alone. A job without a record passes and says so.
+
+`--pack` joins stylesheets, pictures and modules that are named in full in quotes. It lists files it could not find a use for. Libraries from a CDN stay links.
+
 ## Browser verification
 
 Use the [Playwright MCP](../SKILL.md#before-a-web-job-the-playwright-mcp) to visit the page. Use test data. Session logs include typed text. Keep them and the pictures private.
@@ -54,6 +73,16 @@ verify gate <url> --check --out <folder>              # just before handover
 | `audit` | Inspect an unchanged page. This report only covers the audit. |
 
 Every job needs the MCP visit. Open the URL, scroll with the wheel, click, press keys, try a phone size and read the console. The gate reads the latest matching `.playwright-mcp/session-*/session.md`. Use `--session <file>` for another log. For a file served separately to the MCP, give its address with `--mcp-url <url>`. If MCP cannot run, use `--no-mcp "reason"`. The reason heads the report.
+
+### The Playwright MCP from a shell
+
+When its tools are not loaded in your session, `browser.mjs` runs the same server and keeps the page open between calls. Serve from the folder where you run the gate, so it finds the log.
+
+```sh
+node "<skill>/scripts/browser.mjs" serve . &
+node "<skill>/scripts/browser.mjs" browser_navigate '{"url":"http://localhost:5173/"}' browser_mouse_wheel '{"deltaX":0,"deltaY":800}'
+node "<skill>/scripts/browser.mjs" browser_resize '{"width":390,"height":844}' browser_take_screenshot '{"filename":"phone.png"}' browser_console_messages
+```
 
 `gate` runs `audit`, `story`, `shoot` and `motion`. Read `gate.txt` and open the pictures. `proof.json` holds the version, tools, picture hashes and MCP call numbers. A fresh pass is required to finish. `--check` fails if the page or evidence changed. Keep the same options for the source and output folders. For dynamic pages or lazy imports, use `--source <project-folder>` throughout. Otherwise the version uses same-origin files loaded by the opening view.
 

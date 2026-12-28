@@ -37,7 +37,7 @@
 //       Names stretches with little detail or change.
 //
 // <page> is a file path or an http(s) URL. Output goes to --out (default ./verify/).
-import { digest, findings, pageVersion, picturesIntact, requirements, sourceVersion, visitProof } from "./proof.mjs";
+import { decision, digest, findings, pageVersion, picturesIntact, requirements, sourceVersion, visitProof } from "./proof.mjs";
 import { inspectAlignment } from "./alignment.mjs";
 import { observeMotion, reviewMotion } from "./motion.mjs";
 import { inspectMarkers } from "./markers.mjs";
@@ -560,7 +560,7 @@ async function gate() {
     const job = opt("job", last?.job);
     if (!last || !existsSync(reportFile)) { console.error("No gate report for this page."); return 1; }
     const report = readFileSync(reportFile, "utf8");
-    const fresh = last.job === job && digest(report) === last.report && last.version === await versionOf()
+    const fresh = last.job === job && (last.direction ?? null) === decision(OUT).key && (!last.passed || !decision(OUT).missing) && digest(report) === last.report && last.version === await versionOf()
       && Object.keys(checks).every(tool => proof.steps.some(s => s.tool === tool && s.version === last.version && picturesIntact(OUT, s)))
       && (!last.passed || !requirements(job, proof.steps, OUT, last.version, last.visit).missing.length);
     if (!fresh) {
@@ -594,6 +594,8 @@ async function gate() {
   }
   const visit = readVisit();
   const { missing, rounds } = requirements(job, readProof().steps, OUT, version, visit);
+  const chosen = decision(OUT);
+  if (chosen.missing) missing.push(chosen.missing);
   if (version !== await versionOf()) missing.push("Page changed during the checks. Run gate again.");
   const { allowed, broken } = findings(must, exceptions);
   const fixes = [...missing, ...broken], passed = !fixes.length;
@@ -602,13 +604,14 @@ async function gate() {
     reason && "NO PLAYWRIGHT MCP. " + reason,
     `${passed ? "PASS" : "FAIL"} · ${job === "audit" ? "audit only" : job} · ${stamp} · ${version.slice(0, 10)}`,
     Object.keys(checks).join(", ") + " · " + (software ? "no hardware graphics" : "hardware graphics") + (["new", "change"].includes(job) ? " · " + rounds + " compare rounds" : ""),
+    chosen.line || job === "new" && "Direction not on record",
     visit.session && "MCP " + visit.session + " · " + Object.keys(visit.calls).join(", "),
     ...allowed.map(item => "Allowed " + item),
     "\nMUST FIX\n" + list(fixes),
     "\nLOOK AT THIS\n" + list([...look]),
   ].filter(Boolean).join("\n") + "\n";
   await updateProof(proof => {
-    proof.gate = { job, version, time: stamp, gpu, visit, rounds, passed, report: digest(report) };
+    proof.gate = { job, version, direction: chosen.key, time: stamp, gpu, visit, rounds, passed, report: digest(report) };
     writeFileSync(reportFile, report);
   });
   console.log(report.trim());
