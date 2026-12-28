@@ -85,3 +85,7 @@ Resume the interrupted build in the same folder under your original brief, conti
 ```
 
 For checkpointing, the finished sources are saved in their original locations under the scratch tree. The lettered copies and combined reviewer are published together at the final checkpoint to avoid giving away the assignment by commit order. The pre-existing trial 2 label key is kept out of the branch. All three raw source folders and the original prompts are here as requested, so avoid browsing those until after the blind review.
+
+### Saved builds
+
+The interrupted snapshot is `d15d367`. The first completion was checkpointed in `e5899d7` and the second in `b9c8136`. The third finished within seconds of the second, so their snapshots may share files. This checkpoint freezes all three completed source pages before packaging. The active design windows exclude the interruption. The builders ended before the resumed deadline. One builder cleaned its working directory down to HTML and license notices. Earlier snapshots of intermediate files are retained in the handoff. The final embedded HTML is authoritative for each site.
