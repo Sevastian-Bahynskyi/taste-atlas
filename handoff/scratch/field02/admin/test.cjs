@@ -41,6 +41,15 @@ for(const id of 'DEFA'){
     await pop.waitForFunction(()=>/quote/i.test(document.body?.innerText||""));
     await pop.locator(id==='A'?'button.print':'#next').first().waitFor();
     assert.equal(await pop.title(),info.title);await pop.close();
+    const direct=await ctx.newPage();
+    direct.on('pageerror',err=>errors.push(err.message));
+    direct.on('request',req=>{if(/^https?:/.test(req.url()))errors.push('external request')});
+    await direct.goto(new URL(id+'.html',url).href);
+    await direct.locator(id==='A'?'button.print':'#next').first().waitFor();
+    assert.equal(await direct.title(),info.title);
+    await direct.evaluate(()=>document.fonts.ready);
+    await direct.close();
+    console.log(id,'offline file, sandbox and full tab loaded');
   }
 }
 await p.locator('#brief').click();await p.locator('#resume').click();

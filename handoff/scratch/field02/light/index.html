@@ -24,9 +24,9 @@ main{isolation:isolate}
 #sky{position:absolute;inset:0}
 #frame{position:absolute;inset:var(--inset);border:var(--rim) solid var(--cream);opacity:0;transition:opacity .28s}
 #shadow{position:absolute;inset:var(--inset);background:var(--cream);box-shadow:0 2px 3px #201c5730,4px 18px 34px -6px #2c256a59;opacity:0;transition:opacity .4s}
-.par,.intro,.ambient{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}#world .plane{position:absolute;top:50%;left:50%;width:0;height:0;transform-origin:0 0;transition:transform 1.18s var(--ease),opacity .45s}
+.par{transition:transform .91s var(--out)}.par,.intro,.ambient{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}#world .plane{position:absolute;top:50%;left:50%;width:0;height:0;transform-origin:0 0;transition:transform 1.18s var(--ease),opacity .45s}
 .plane>svg,.plane>div,.plane>div>svg{overflow:visible;position:absolute;top:0;left:0}
-#noise,#dust{pointer-events:none;background-repeat:repeat;opacity:.115}
+#noise,#dust{pointer-events:none;background-repeat:repeat;opacity:.125}
 #dust{position:absolute;inset:0;opacity:.072}
 #world #hero{transition-duration:1.12s;transition-delay:60ms}
 #world #back{transition-duration:1s;transition-delay:.12s}
@@ -35,7 +35,7 @@ main{isolation:isolate}
 #world #word1{transition-delay:75ms}
 #details{opacity:0}
 #details svg{transform:translateY(60px);transition:transform .65s var(--out)}
-#motion:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0f0d4830,transparent 17%,transparent 79%,#0f0d4855 100%);transition:opacity .42s}.out #motion:after{opacity:0}#studio,#quote{display:flex}
+#motion:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0f0d4844,transparent 15%,transparent 78%,#0f0d489e 100%);transition:opacity .42s}.out #motion:after{opacity:0}#studio,#quote{display:flex}
 header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:color .45s .35s}
 header{top:max(env(safe-area-inset-top),var(--edge))}
 header>*,footer>*{pointer-events:auto}
@@ -91,10 +91,10 @@ h1{margin:.19em 0 .23em}
 @keyframes shine{0%,100%{opacity:.93}40%{opacity:1}}
 @keyframes enter{from{transform:translate(-30px,90px) scale(1.09);opacity:0}to{transform:translate(0) scale(1);opacity:1}}
 @keyframes swoop{from{transform:translate(-160px,82px) rotate(5deg)}to{transform:translate(0)}}
-.plane{will-change:transform}#hero .ambient{animation:rise 3.8s ease-in-out infinite alternate}#mid .ambient{animation:breeze 11s ease-in-out infinite alternate}#back .ambient{animation:shine 6.1s ease-in-out infinite alternate}#paper{will-change:transform}#canvas{will-change:clip-path}
-#word0 .intro,#word1 .intro{animation:enter 1.05s var(--out) backwards}
-#word1 .intro{animation-delay:.08s}
-#hero .intro{animation:swoop 1.34s var(--out)}
+.plane{will-change:transform}#hero .ambient{animation:rise 3.8s ease-in-out infinite alternate}#paper{will-change:transform}#canvas{will-change:clip-path}
+.opening #word0 .intro,.opening #word1 .intro{animation:enter 1.05s var(--out) backwards}
+.opening #word1 .intro{animation-delay:.08s}
+.opening #hero .intro{animation:swoop 1.34s var(--out)}
 #wipe{pointer-events:none;z-index:5}
 #wipe>div{position:absolute;inset:-10% -30%;transform:translateX(105%) skewX(-11deg)}
 dialog{background:var(--cream);color:var(--ink);width:min(510px,94vw);max-height:92dvh;border:0;border-radius:28px;padding:42px}
@@ -157,13 +157,48 @@ dialog{padding:36px 22px;max-width:94vw}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+.out #world .ambient{animation:none!important}
+#press{display:flex;align-items:center;margin-left:auto;gap:6px;min-height:36px;border-radius:20px;border:1px solid #16124170;padding:5px 11px 5px 14px;cursor:pointer}
+.out #press{pointer-events:auto}
+#press:hover{border-color:var(--ink);background:#fff6d080}
+#press .replay{margin-right:10px;font-size:13px;font-weight:780;white-space:nowrap}
+#press .swatch{width:20px;height:20px;margin-left:-11px;transition:transform .28s}
+#press:hover .swatch{transform:translateX(1px) scale(1.11)}
+#inks{position:absolute;inset:var(--inset);overflow:hidden}
+#inks>div{background:var(--cream);position:absolute;inset:0;overflow:hidden}
+#inks>div>svg{width:100%;height:100%}
+@media(min-aspect-ratio: 1/1) and (max-width:980px){.run{font-size:12px;gap:3px}#press .swatch{width:16px;height:16px}#press{padding:5px 9px}}
+@media(max-aspect-ratio: 1/1),(max-width:740px) and (min-height:480px){
+#press{margin-left:4px;padding:4px 11px;min-height:32px}
+#press .swatch{width:15px;height:15px}
+#press .replay{font-size:12px}
+.run{font-size:12px;gap:4px}
+}
+@media(max-width:350px){.run{font-size:11px;gap:2px}}
+@media(prefers-reduced-motion:reduce){#press{display:none}}
+
+@keyframes openSheet{from{transform:translateY(45px) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
+dialog[open]{animation:openSheet .39s var(--out)}
+#draft:not([hidden]){animation:openSheet .37s var(--out)}
+#press:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#press:not(:focus-visible):active{transform:translateY(2px)}
+.out .pill{transition-delay:0s,.24s,.24s,0s}
+@media(min-width:730px) and (max-width:950px) and (orientation:landscape){
+#ab{width:39%}.run{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+#press .swatch{display:none}
+.run{font-size:11px}
+#press .replay{margin:0}
+}
 </style>
 </head>
 <body>
 <main id="stage">
 <div id="dust"></div>
 <div id="world">
-<div id="paper"><div id="shadow"></div><div id="canvas"><div id="sky"></div><div id="motion" aria-hidden="true"></div><div id="frame"></div><div id="noise"></div></div></div>
+<div id="paper"><div id="shadow"></div><div id="canvas"><div id="sky"></div><div id="motion" aria-hidden="true"></div><div id="inks"></div><div id="frame"></div><div id="noise"></div></div></div>
 </div>
 <aside id="ab" aria-live="polite"></aside>
 <header><button class="brand" aria-label="Side B, screen-printed gig posters home"><span>Screen-printed gig posters<br>Portland, Oregon</span></button><div class="tools"><button id="studio">Studio</button><button class="pill" id="quote">Request a quote <svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button></div></header>
@@ -174,7 +209,7 @@ dialog{padding:36px 22px;max-width:94vw}
 </footer>
 <div id="wipe"></div>
 </main>
-<dialog id="intro">
+<dialog id="intro" aria-label="About Side B">
 <button class="close round" aria-label="Close"></button>
 <div class="mark"></div>
 <p class="label">Screen-printed gig posters</p>
@@ -183,15 +218,15 @@ dialog{padding:36px 22px;max-width:94vw}
 <p>Already have the art? We can print that, too.</p>
 <button class="pill primary" id="ask">Request a quote ↗</button>
 </dialog>
-<dialog id="booking">
+<dialog id="booking" aria-label="Request a quote">
 <button class="close round" aria-label="Close"></button>
 <div class="label">Side B &nbsp; / &nbsp; Print enquiry</div>
 <form id="request">
 <h2>Request a quote</h2>
-<label>Band name<input id="band" required maxlength="100" placeholder="Your band" autocomplete="organization"></label>
-<label>Quantity<input id="qty" type="number" inputmode="numeric" min="1" step="1" max="9999999" required placeholder="Number of posters"></label>
-<label>Project notes<textarea id="notes" rows="4" required maxlength="1600" placeholder="Tell us about your show, timeline and artwork."></textarea></label>
-<button class="pill primary" type="submit">Preview email <span>→</span></button>
+<label>Band name<input id="band" name="band" required maxlength="100" placeholder="Your band" autocomplete="organization"></label>
+<label>Quantity<input id="qty" name="quantity" type="number" inputmode="numeric" min="1" step="1" max="9999999" required placeholder="Number of posters"></label>
+<label>Project notes<textarea id="notes" name="notes" rows="4" required maxlength="1600" placeholder="Tell us about your show, timeline and artwork."></textarea></label>
+<button class="pill primary" id="preview" type="submit">Preview email <span>→</span></button>
 </form>
 <div hidden id="draft">
 <h2>Your draft</h2>
@@ -222,14 +257,13 @@ return range(density, i=>g(i%5==0?c(0,0,2.4,f):p(star,f),tr(-300+rand()*2040,min
 }
 function bird(){
 const shade='#8182fb',cool='#a9d8ff',deep='#241967',dark='#191147',light='#fff9d6',mid='#494bdc';
-let wingBase='M-10 66 C-164 34-221-108-315-166 Q-368-199-423-275 C-347-241-279-241-228-230 C-98-210-8-134 16-75 Q43-16 51 24Z';
+let wingBase='M-10 66 C-164 34-221-108-315-166 Q-368-199-386-254 C-347-241-279-241-228-230 C-98-210-8-134 16-75 Q43-16 51 24Z';
 function feathers(k){
 let set='';
-for(let i=0;i<12;i++){
- let u=i/11,x=-420+98*u+145*u*u,y=-310+360*u,baseX=-76+80*u,baseY=-164+208*u;
- let left=x-70*u;
- let d=`M${baseX} ${baseY-20} C${baseX-118} ${baseY-95} ${x+123} ${y+47} ${x} ${y} Q${left+48} ${y+76-u*33} ${x+124} ${y+111-u*42} Q${baseX-35} ${baseY+82} ${baseX+25} ${baseY+17}Z`;
- let highlight=`M${x+13} ${y+12} Q${x+72} ${y+63-u*30} ${baseX-55} ${baseY+32} Q${x+69} ${y+51-u*22} ${x+13} ${y+12}`;
+for(let i=0;i<11;i++){
+ let u=i/10,x=-417-48*Math.sin(4*u)+239*u*u,y=-302+372*u,baseX=-140+158*u,baseY=-194+220*u;
+ let d=`M${baseX} ${baseY-11} C${baseX-118} ${baseY-66+80*u} ${x+124} ${y+73-84*u} ${x} ${y} Q${x+38} ${y+68-38*u} ${x+153-33*u} ${y+99-74*u} Q${baseX-37} ${baseY+62} ${baseX+25} ${baseY+26}Z`;
+ let highlight=`M${x+13} ${y+12} Q${x+79} ${y+70-53*u} ${baseX-17} ${baseY+25} Q${x+69} ${y+52-42*u} ${x+13} ${y+12}`;
  set=g(p(d,k?deep:dark)+p(highlight,k?mid:shade),'',stroke(1))+set;
 }
 return set
@@ -247,7 +281,7 @@ return set
 }
 return `<g class="soar">`+
 // far wing
-g(feathers(1)+p(wingBase,mid)+p('M-362-246C-279-227-98-232-24-146Q-178-229-302-211Z',cool)+scallops(-213,-166,.87,shade)+scallops(-164,-160,.66,cool),tr(33,46,.843,35),'class="farwing"')+
+g(feathers(1)+p(wingBase,mid)+p('M-362-246C-279-227-98-232-24-146Q-178-229-302-211Z',cool)+scallops(-213,-166,.87,shade)+scallops(-164,-160,.66,cool),tr(33,47,.80,34),'class="farwing"')+
 // legs
 p('M-106 76 Q-206 165-320 223 L-398 270 L-368 257 L-389 280 L-352 248 L-304 224 Q-198 175-84 91Z',deep)+p('M-136 95 Q-176 173-246 252 L-286 305 L-259 280 L-265 302 L-241 256 Q-171 191-108 107Z',dark)+
 // tail
@@ -271,7 +305,7 @@ p('M331-153L466-191L338-125L340-138Z',dark)+p('M344-143L456-188L331-153L337-140Z
 g(feathers(0)+p(wingBase,shade)+scallops(-196,-179,.94,cool)+scallops(-129,-148,.84,light,1)+p('M-328-229Q-220-220-168-218 C-66-206 28-90 52 3 L33 28 Q-22 47-105-74 L-78-63Q-137-116-168-159L-138-149 Q-226-193-328-229',light)+
 p('M-314-231 Q-144-217-76-147Q-207-214-314-231 M-114-147 Q-32-106 18-31Q-39-95-114-147 M-130-136Q-79-77-41-70Q-81-88-130-136 M-50-47Q-13-5 15-3Q-27-22-50-47',cool)+
 p('M-75-117Q-25-83-7-48Q-33-83-75-117 M-16-98Q3-67 13-65 L-16-98',shade),'','class="wing"')+
-p('M-108 27 Q-51 8-53-16 Q-7-6 28-28 Q64-5 134-60Q99-25 71-23 Q74 19 37 28 L47 15 Q8 57-58 45L-26 35 Q-84 45-108 27',light)+
+p('M-124 69Q-61 83 11 33Q-41 101-124 69',cool)+p('M-121 70Q-69 42-49 57L-63 63Q-17 54-7 32Q-35 42-121 70',shade)+p('M-108 27 Q-51 8-53-16 Q-7-6 28-28 Q64-5 134-60Q99-25 71-23 Q74 19 37 28 L47 15 Q8 57-58 45L-26 35 Q-84 45-108 27',light)+
 p('M-47 41Q24 27 38 6 Q19 35-47 41 M88-26Q127-64 148-79Q131-51 88-26',cool)+
 '</g>'
 }
@@ -287,7 +321,7 @@ let cloud=p('M-28 0C27-2 42-16 84-17C81-34 96-51 119-48C155-119 243-74 238-31C25
 p('M85-19C106-41 125-14 112-9C100-5 97-15 105-16C100-12 106-11 107-14Q111-23 96-22Q82-17 73-16Z M142-37C163-86 225-62 215-28C208-8 177-12 181-31C183-41 193-43 199-36C189-41 184-32 188-26C198-16 214-32 199-47C181-65 155-52 142-37',gold)+
 p('M-86 8 Q72 4 136 9 Q5 14-86 8 M193 10 L308 9L285 12Z',paper)
 return g(cloud,tr(x,y,k,rot)+' scale('+(flip?-1:1)+' 1)')}
-return g(roll(606,247,.71,-6)+roll(1640,284,.94,-6,true)+roll(377,556,1.03,-4)+roll(-240,222,1.13,-6)+roll(1087,536,1.55,-4)+roll(710,462,.39,-4)+roll(242,186,.52,-5)+roll(1689,128,.72,-5,true),'','class="drift"')+stars(109,-480,430)+g(range(8,i=>g(p('M0 0Q15-9 19 1Q29-14 39-10Q24-3 21 6Q10-2 0 0',ink),tr(1170+rand()*200,424+rand()*160,.3+rand()*.45,rand()*35-10))),'','class="drift2"')
+return g(roll(606,247,.71,-6)+roll(1790,281,.94,-6,true)+roll(377,556,1.03,-4)+roll(-240,222,1.13,-6)+roll(1087,536,1.55,-4)+roll(710,462,.39,-4)+roll(242,186,.52,-5)+roll(1689,128,.72,-5,true),'','class="drift"')+stars(93,115,465)+g(range(8,i=>g(p('M0 0Q15-9 19 1Q29-14 39-10Q24-3 21 6Q10-2 0 0',ink),tr(1170+rand()*200,424+rand()*160,.3+rand()*.45,rand()*35-10))),'','class="drift2"')
 }
 function hills(){
 let waves=range(112,i=>{let x=380+rand()*1100,y=680+(rand()-.11)*167,w=8+rand()*126;return p(`M${x} ${y}l${w} -1l${-w*.7} ${rand()*5}Z`,i%5==1?red:paper)})
@@ -307,7 +341,7 @@ let branches=range(6,i=>{
  let s=i%2==0?1:-1,z=1-i/12,h=27*i
  return g(p('M0 0Q13-57 69-85Q28-6 0 0',f)+p('M3-6L53-68Q34-38 3-6',ink),'translate(0 '+(-h)+') scale('+s*z+' '+z+')')
 })
-return g(p('M-6 48Q3-67-4-191L4-191Q7-96 5 38Z',f)+branches,tr(x,y,k,a)+` scale(${fl} 1)`)
+return g(p('M-6 48Q3-67-1-187Q8-97 5 38Z',f)+branches,tr(x,y,k,a)+` scale(${fl} 1)`)
 }
 function flower(x,y,k,a,f,ctr=gold,stem=ink){
 let petals=range(6,i=>g(p('M0 4 C-18-9-33-46-12-47Q6-60 12-46Q36-31 0 4',f)+p('M0 0Q-7-21-2-26Q-1-12 3 0',ctr),`rotate(${i*60})`))
@@ -321,8 +355,8 @@ let foliage=range(42,i=>{
 })
 return foliage+p('M-360 668C120 706 502 870 801 837 Q1371 799 1910 606V1680H-360Z',ink)+
 spray(1238,841,1.25,-42,lapis)+spray(1375,826,1.42,14,lapis)+spray(309,910,1.2,-4,lapis)+spray(100,825,1,-35,lapis)+
-flower(1364,612,1.16,22,red,gold)+flower(1254,686,.72,-13,red)+flower(1437,698,1,39,gold,red)+flower(1107,735,.49,-25,red)+flower(281,726,.77,5,red)+flower(341,811,.59,37,gold)+flower(45,628,1.18,-16,red)+flower(541,817,.71,-21,red)+
-spray(1460,866,1.2,-34,ink)+spray(1296,936,1.29,-7,ink)+spray(219,915,1.73,19,ink)+spray(91,828,1.14,25,ink)+spray(453,931,1.22,29,lapis)+spray(598,950,.96,-19,lapis)+spray(1044,934,.84,17,lapis)+spray(1154,941,1,-21,ink)
+flower(1364,612,1.16,22,red,gold)+flower(1254,686,.72,-13,red)+flower(1437,698,1,39,gold,red)+flower(1107,735,.49,-25,red)+flower(311,698,.84,5,red)+flower(403,777,.63,37,gold)+flower(45,628,1.18,-16,red)+flower(565,744,.78,-21,red)+
+spray(1460,866,1.2,-34,ink)+spray(1296,936,1.29,-7,ink)+spray(219,987,1.29,19,ink)+spray(91,828,1.14,25,ink)+spray(489,956,.98,29,lapis)+spray(598,956,.72,-19,lapis)+spray(1044,934,.84,17,lapis)+spray(1154,941,1,-21,ink)
 }
 const prints=[
  {name:'Wild Blue',when:'June 14, 2024',where:'The Crystal Room',city:'Portland, OR',count:125,tag:'First light',copy:"For Wild Blue’s hometown show, we sent a crane soaring over the Columbia River. A split fountain of violet and blue gives every sky a slightly different dawn.",colors:[lapis,ink,red,gold],sky:'linear-gradient(#2c239d 4%,#575ee9 32%,#8d90ff 44%,#ff998c 56%,#ff7b51 67%,#ff6848)',back:sun,mid:clouds,hero:bird,low:hills,fore:garden},
@@ -406,7 +440,7 @@ body+=eye(-108,-76,39)+eye(28,-76,49)+p('M-77-20 Q-55 2-24-26 Q-51-10-77-20',fis
 return '<g class="soar">'+underArms+body+
  arm([-34,14,-99,107,-1,205,-113,231,-202,251,-193,137,-136,149,-99,158,-136,192,-142,171],46)+
  arm([45,8,105,79,79,197,173,199,324,201,240,68,186,106,141,139,203,170,208,135],-52)+
-p('M-60-6Q-16 5-9 61Q17 22 17-11L74-14L104 15Q79 96 21 94Q-2 72-37 86L-91 74Z',kraken)+
+p('M-106-16Q-85 0-58-11Q-30-13 9-22Q48-10 100-23L130 12Q112 39 85 61Q79 96 21 94Q-2 72-37 86L-101 69L-107 8Z',kraken)+
 p('M-53 14Q-9 49-46 95 Q-2 59 59 90Q39 36 85 11Q46 25 44 59 Q-11 38-23 62Q-18 25-53 14',fishRed)+c(-44,36,6,glow)+c(38,25,4,glow)+'</g>'
 }
 function kelp(x,y,k,angle,f,shine){
@@ -425,7 +459,7 @@ return range(33,i=>kelp(-100+rand()*1830,890-(i%3)*36,.41+rand()*.66,rand()*70-3
 p('M-380 674Q149 702 306 798Q526 700 790 856Q1185 687 1264 741Q1392 684 1860 700V1800H-380Z',seaNavy)+
 coral(95,772,1.3,11)+coral(357,812,.75,33)+coral(667,830,.69,-7)+coral(1223,794,.8,4)+coral(1399,699,1.36,-12)+
 range(19,i=>kelp(-97+rand()*1550,922,.42+rand()*.56,rand()*63-30,seaNavy,gulf))+
-range(15,i=>fish(rand()*1440,766+rand()*111,.32+rand()*.65,-29))+
+range(15,i=>fish(150+rand()*870,734+rand()*89,.32+rand()*.65,-29))+
 kelp(1115,961,1.02,27,gulf,aqua)+kelp(1143,937,.73,-34,gulf,aqua)+kelp(340,969,.64,13,gulf,aqua)
 }
 prints.push({name:'Low Tide',when:'Sept 21, 2024',where:'Sound Hall',city:'Seattle, WA',count:160,copy:"The band asked us for a monster from the Sound. We gave this giant Pacific octopus a pair of curious eyes and curled eight arms to the rhythm of Low Tide’s bass line.",colors:[aqua,seaNavy,fishRed,kraken],sky:'linear-gradient(#13439d,#1079c5 23%,#258aeb 49%, #293fa7 78%,#103672)',back:lightRays,mid:water,hero:octopus,low:seafloor,fore:reef})
@@ -491,7 +525,7 @@ c(0,0,42,plum)+p('M-38-2Q-4-34 38-2Q6 31-38-2',lemon)+c(0,-2,18,melon)+c(0,-2,12
 function garden3(){
 return p('M-379 633Q14 575 250 787Q587 684 888 811Q1223 726 1609 581L1936 693V1785H-379Z',plum)+
 range(29,i=>spray(-307+rand()*2000,894,.44+rand()*.63,rand()*70-35,i%3?plum:berry))+
-moonflower(50,637,1.28,7)+moonflower(203,754,.74,-21)+moonflower(457,823,.87,22)+moonflower(551,735,.52,8)+moonflower(1070,791,.82,-24)+moonflower(1273,726,.68,-3)+moonflower(1409,639,1.29,-7)+
+moonflower(50,637,1.28,7)+moonflower(203,754,.74,-21)+moonflower(457,823,.87,22)+moonflower(551,735,.52,8)+moonflower(969,776,.73,-24)+moonflower(1273,726,.68,-3)+moonflower(1409,639,1.29,-7)+
 range(17,i=>spray(-120+rand()*1700,940,.37+rand()*.68,rand()*90-40,i%2?berry:plum))+
 stars(39,721,906)
 }
@@ -499,7 +533,7 @@ prints.push({name:'Moon Milk',when:'Mar 6, 2025',where:'The Orbit',city:'Boise, 
 
 
 const $=q=>document.querySelector(q);
-let index=0,opened=false,moving=false,px=0,py=0;
+let drawings={},platePos={},index=0,opened=false,moving=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-aspect-ratio: 1/1),(max-width:740px) and (min-height:480px)');
 const svg=(d,w=1,h=1,v='0 0 1 1')=>`<svg width="${w}" height="${h}" viewBox="${v}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${d}</svg>`;
 function icon(d){return svg(p(d,'','currentColor','stroke-width="2.3"'),24,24,'0 0 24 24')}
@@ -534,18 +568,19 @@ return p('M-410 -69Q-190-53 0-67Q163-74 410-62V213H-410Z',prints[index].colors[1
 }
 function scene(){
 seed=392;
-let data=prints[index];
+stopPrint();let data=prints[index];
 $('#num').textContent='0'+(index+1)
 $('#sky').style.background=data.sky
-$('#motion').innerHTML=['back','mid','low','word1','word0','hero','fore','details'].map(name=>{
+$('#motion').classList.toggle('opening',!opened);$('#motion').innerHTML=['back','mid','low','word1','word0','hero','fore','details'].map(name=>{
 const art=name=='details'?details():name.startsWith('word')?title(data.name.toUpperCase().split(' ')[+name[4]],+name[4]):data[name]();
-const [x,y,w,h]=({back:[-600,-616,1200,1210],mid:[-320,-520,2110,1670],low:[-229,223,1910,949],fore:[-181,354,1830,966],hero:[-525,-412,1050,828],word0:[-360,-332,720,481],word1:[-345,-130,690,470],details:[-417,-88,834,300]})[name]
+drawings[name]=art;const [x,y,w,h]=({back:[-600,-616,1200,1210],mid:[-320,-520,2110,1670],low:[-229,223,1910,949],fore:[-181,354,1830,966],hero:[-525,-412,1050,828],word0:[-360,-332,720,481],word1:[-345,-130,690,470],details:[-417,-88,834,300]})[name]
 return '<div class="plane" id="'+name+'"><div class="par"><div class="ambient"><div class="intro">'+svg(art,w,h,x+' '+y+' '+w+' '+h).replace('<svg ','<svg style="position:absolute;left:'+x+'px;top:'+y+'px;overflow:hidden" ')+'</div></div></div></div>'
 }).join('')
-$('#ab').innerHTML=`<div class="label">Gig poster &nbsp; / &nbsp; 0${index+1}</div><h1>${data.name}</h1><p class="caption">${data.where} &nbsp;·&nbsp; ${data.city} &nbsp;·&nbsp; ${data.when}</p><p>${data.copy}</p><div class="run"><strong>18 × 24″</strong> &nbsp;·&nbsp; Edition of ${data.count} ${data.colors.map(cl=>'<span class="swatch" style="background:'+cl+'"></span>').join('')}</div>`
-layout()
+$('#ab').innerHTML=`<div class="label">Gig poster &nbsp; / &nbsp; 0${index+1}</div><h1>${data.name}</h1><p class="caption">${data.where} &nbsp;·&nbsp; ${data.city} &nbsp;·&nbsp; ${data.when}</p><p>${data.copy}</p><div class="run"><strong>18 × 24″</strong> &nbsp;·&nbsp; Edition of ${data.count} <button id="press" aria-label="Replay the ink layers"><span class="replay">Run press</span>${data.colors.map(cl=>'<span class="swatch" style="background:'+cl+'"></span>').join('')}</button></div>`
+$('#press').tabIndex=opened?0:-1;$('#press').onclick=runPrint;layout()
 }
 function place(id,x,y,scale,sy=scale,r=0){
+ if(opened){const d=parseFloat(document.documentElement.style.getPropertyValue('--rim'))/.025/810;platePos[id]='translate('+[x/d,y/d].join(' ')+') rotate('+r+') scale('+[scale/d,sy/d].join(' ')+')'}
  $('#'+id).style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+scale+','+sy+')'
 }
 function layout(){
@@ -557,10 +592,10 @@ const sy=m?(h*.033+(w<620?43:53)+h-(h*.033+(w<620?176:214)))/2-h/2:0
 const sx=m?0:-w*.188;
 for(let [name,v] of [['post-x',sx+'px'],['post-y',sy+'px'],['rim',(pw*.025)+'px'],['inset',(h-ph)/2+'px '+(w-pw)/2+'px']])document.documentElement.style.setProperty('--'+name,v);
 if(opened){
- place('word0',0,-236*d,d*1.03,d*.84)
- place('word1',0,-224*d,d*1.03,d*.84)
+ place('word0',0,-255*d,d*.995,d*.791)
+ place('word1',0,-243*d,d*.995,d*.791)
  place('back',42*d,119*d,d*.834)
- place('hero',0,134*d,d*[.707,.714,.736][index])
+ place('hero',0,143*d,d*[.705,.689,.72][index],d*[.635,.626,.652][index],index==0?-5:0)
  place('mid',-720*d,-400*d,d)
  place('low',-720*d,-433*d,d)
  place('fore',-720*d*.65,-353*d,d*.65,d*.85)
@@ -568,7 +603,7 @@ if(opened){
 }else{
 const wide=w/1440, high=h/900,t=Math.min(wide*1.09,high*1.21);
 if(!m){
- let a=Math.min(wide*.947,high*1.028),titleX=-w*.248,craneX=w*.209;
+ let a=Math.min(wide*.947,high*1.028),titleX=-w*.248,craneX=w*.205;
  place('word0',titleX,-24*high,a)
  place('word1',titleX,-7*high,a)
  place('back',w*.205,-19*high,Math.min(wide*.95,high*.954))
@@ -577,7 +612,7 @@ if(!m){
  place('low',-720*wide,-450*high,wide,high)
  place('fore',-720*wide,-383*high,wide,high*.958)
 }else{
- const x=Math.min(w/810,h/1530),y=high*.71;
+ const x=Math.min(w/810,h/1530);
  const t=Math.min(w/765,h/1880);
  place('word0',0,-h*.23,t)
  place('word1',0,-h*.218,t)
@@ -591,12 +626,19 @@ place('details',0,h*.68,d)
 }}
 function label(){
 $('#action').innerHTML=icon(opened?'M2 8V2H8 M16 2H22V8 M22 16V22H16 M8 22H2V16':'M1 7H7V1 M17 1V7H23 M23 17H17V23 M7 23V17H1')+(opened?'Step inside':'Reveal poster')
-$('#action').setAttribute('aria-expanded',String(opened))
+$('#action').setAttribute('aria-expanded',String(opened));$('#action').setAttribute('aria-controls','ab')
 }
 function toggle(){
  if(moving)return
- opened=!opened
- $('#stage').classList.toggle('out',opened)
+ stopPrint();opened=!opened
+ $('#motion').classList.remove('opening');$('#stage').classList.toggle('out',opened);$('#press').tabIndex=opened?0:-1
+ drift(0,0)
+ if(!reduced.matches){
+ let post=$('#paper')
+ post.animate([{rotate:'0deg'},{rotate:opened?'3deg':'-4deg',offset:.49},{rotate:'0deg'}],{duration:1130,easing:'ease-in-out'})
+ let hero=$('#hero .intro')
+ hero.animate([{scale:'1',rotate:'0deg'},{scale:opened?'1.24':'1.4',offset:.31,rotate:opened?'-10deg':'9deg'},{scale:'1',rotate:'0deg'}],{duration:1060,easing:'cubic-bezier(.49,.05,.22,.98)'})
+ }
  layout()
  setTimeout(label,reduced.matches?0:450)
 }
@@ -642,8 +684,66 @@ $('#openmail').focus()
 $('#edit').onclick=()=>{$('#request').hidden=false;$('#draft').hidden=true;$('#band').focus()}
 addEventListener('resize',layout);
 label()
-scene()
+let printTimers=[];scene()
 
+
+function drift(x,y){
+ if(reduced.matches)return
+ const d=[16,12,8,-14,-13,-31,-54]
+ for(const [i,n] of ['back','mid','low','word1','word0','hero','fore'].entries()){
+  const el=$('#'+n+' .par');
+  el.style.transform='translate3d('+x*d[i]+'px,'+y*d[i]+'px,0) rotate('+(i==5?-x*1.2:0)+'deg)'
+ }
+}
+let last=0;
+window.addEventListener('pointermove',ev=>{
+ if(reduced.matches||opened||moving||ev.pointerType!=='mouse'||ev.timeStamp-last<30)return;
+ last=ev.timeStamp;
+ drift(ev.clientX/innerWidth-.5,ev.clientY/innerHeight-.5);
+})
+document.documentElement.addEventListener('pointerleave',()=>drift(0,0))
+function stopPrint(){
+ for(let tm of printTimers)clearTimeout(tm)
+ printTimers=[];
+ $('#inks').replaceChildren()
+ if($('.replay'))$('.replay').textContent='Run press'
+}
+function runPrint(){
+ if(!opened||moving)return;
+ if(printTimers.length){stopPrint();return}
+ const colors=prints[index].colors
+ let drawing=Object.keys(drawings).map(n=>g(drawings[n],platePos[n])).join('').replace(/<defs>[\s\S]*?<\/defs>/g,'').replace(/clip-path="[^"]*"/g,'')
+ drawing=drawing.replaceAll('url(#sun)',gold).replaceAll('url(#moon)',lemon).replaceAll('url(#sea)',red)
+ const map=new Map()
+ function rgb(color){return [1,3,5].map(i=>parseInt(color.slice(i,i+2),16))}
+ const palette=colors.concat(paper).map(rgb)
+ for(const hex of new Set(drawing.match(/#[a-fA-F0-9]{6}/g))){
+ const a=rgb(hex),dist=palette.map(b=>b.reduce((v,n,i)=>v+(n-a[i])**2,0))
+ map.set(hex,dist.indexOf(Math.min(...dist)))
+ }
+ const zone=$('#inks')
+ let veil=document.createElement('div')
+ zone.appendChild(veil)
+ veil.animate([{opacity:0},{opacity:1}],{duration:160,fill:'both'})
+ $('.replay').textContent='Stop press'
+ const order=[3,2,0,1]
+ for(let step=0;step<4;step++){
+ const markup=drawing.replace(/#[a-fA-F0-9]{6}/g,hex=>{
+  const id=map.get(hex)
+  return id===4||order.indexOf(id)>step?paper:colors[id]
+ })
+ const layer=document.createElement('div')
+ layer.innerHTML=svg(markup,'100%','100%','-405 -540 810 1080')
+ printTimers.push(setTimeout(()=>{
+ zone.appendChild(layer);$('#press').querySelectorAll('.swatch')[order[step]].animate([{transform:'scale(1)'},{transform:'scale(1.33) translateY(-4px)'},{transform:'scale(1)'}],{duration:500})
+ layer.animate([{clipPath:'inset(0 0 101% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:480,easing:'cubic-bezier(.5,.02,.2,1)',fill:'both'})
+ },175+step*570))
+ }
+ printTimers.push(setTimeout(()=>{
+ zone.animate([{clipPath:'inset(0% 0 0 0)'},{clipPath:'inset(100% 0 0 0)'}],{duration:450,easing:'ease-in-out'})
+ },2500))
+ printTimers.push(setTimeout(stopPrint,2950))
+}
 
 </script>
 </body>

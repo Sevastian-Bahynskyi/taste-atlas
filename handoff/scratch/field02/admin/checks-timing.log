@@ -1,0 +1,53 @@
+✔ lookup works outside the repo, gives short results and honours verdicts (5061.186378ms)
+✔ app lookup returns React Native demos with their file (363.387185ms)
+✔ app lookup returns whole flows, unjudged until someone judges them (158.07779ms)
+✔ app queries reach mobile pages even without a demo (511.386792ms)
+✔ source hints cover CSS, JSX, Tailwind and native styles without printing code (140.401056ms)
+✔ finish hints and counts stay inside native files and omit source values (463.834547ms)
+✔ rendered CSS detects decoration while keeping data marks and ordinary controls (1926.597842ms)
+✔ the look audit separates broken pages from generic ones and passes a sound page (6695.246784ms)
+✔ the audit knows text that fades on leaving, and large text under a fixed label (933.167832ms)
+✔ the story numbers tell a full colourful screen from an empty grey one (988.04984ms)
+✔ reading size, tap area, metadata and line length stay separate (526.967186ms)
+✔ rotating steps, collapsed answers and the bottom edge before the last stop (980.080766ms)
+✔ only completed calls on this page count, without copying typed input (3.71692ms)
+✔ distinct edits with pictures count as rounds, and an exception is specific to one finding (19.414926ms)
+✔ gate checks the pictures and the live revision, never fails on decoration alone (82281.761047ms)
+✔ story and beside keep both records when they finish in the same folder (22843.282468ms)
+✔ a direction counts only with the person's words, and only while it is what they saw (1821.032817ms)
+✔ a press by the person is saved and ends the wait; a test press or another site is not (389.046085ms)
+✔ the packed choices run in a strict host, one direction at a time, with keys and on a phone (1355.459228ms)
+✔ the gate waits for an open direction and notices when the choice changes (46135.948608ms)
+✔ the shell client keeps one MCP open, passes calls on and reports a failed one (1747.65778ms)
+✔ change uses an original map, three comparison pictures, the MCP visit and written reasons (49538.556375ms)
+✔ ordinary words find something to show (3327.723381ms)
+✔ every piece on the menu can be taken, with all its files (21319.499693ms)
+✔ drawn recipes can be found and their files exist (66.269653ms)
+✔ everyone gets the same Playwright MCP: this repo, the skill's commands and the README (0.874813ms)
+✔ alignment compares repeated boxes and single-line type at rest (1143.75014ms)
+✔ alignment checks a lone child only with clear centring intent (732.703673ms)
+✖ motion measures playback, repeat choices, endpoints, late and colliding entrances and reduced motion (1946.516634ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254120.291232
+
+✖ failing tests:
+
+test at scripts/test-skill.mjs:644:1
+✖ motion measures playback, repeat choices, endpoints, late and colliding entrances and reduced motion (1946.516634ms)
+  AssertionError [ERR_ASSERTION]: frame jump missing: reveals overlap b with b,ends off origin p 4px,late reveal div 883ms hidden in view,layout shift 0.047 at 750ms body,unchanged with reduced motion: p,frame gaps: about 18 missed frames, longest 167ms
+      at TestContext.<anonymous> (file:///workspace/scratch/field02/admin/atlas/scripts/test-skill.mjs:692:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

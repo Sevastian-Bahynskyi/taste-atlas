@@ -1,0 +1,37 @@
+✔ lookup works outside the repo, gives short results and honours verdicts (4998.902554ms)
+✔ app lookup returns React Native demos with their file (375.294504ms)
+✔ app lookup returns whole flows, unjudged until someone judges them (438.035453ms)
+✔ app queries reach mobile pages even without a demo (1526.629441ms)
+✔ source hints cover CSS, JSX, Tailwind and native styles without printing code (593.723756ms)
+✔ finish hints and counts stay inside native files and omit source values (1174.288374ms)
+✔ rendered CSS detects decoration while keeping data marks and ordinary controls (4625.393019ms)
+✔ the look audit separates broken pages from generic ones and passes a sound page (5527.269059ms)
+✔ the audit knows text that fades on leaving, and large text under a fixed label (511.927733ms)
+✔ the story numbers tell a full colourful screen from an empty grey one (943.237262ms)
+✔ reading size, tap area, metadata and line length stay separate (867.638835ms)
+✔ rotating steps, collapsed answers and the bottom edge before the last stop (474.319475ms)
+✔ only completed calls on this page count, without copying typed input (1.90477ms)
+✔ distinct edits with pictures count as rounds, and an exception is specific to one finding (35.803276ms)
+✔ gate checks the pictures and the live revision, never fails on decoration alone (69322.649006ms)
+✔ story and beside keep both records when they finish in the same folder (20852.042693ms)
+✔ a direction counts only with the person's words, and only while it is what they saw (4719.855357ms)
+✔ a press by the person is saved and ends the wait; a test press or another site is not (254.237374ms)
+✔ the packed choices run in a strict host, one direction at a time, with keys and on a phone (1163.040588ms)
+✔ the gate waits for an open direction and notices when the choice changes (43912.30929ms)
+✔ the shell client keeps one MCP open, passes calls on and reports a failed one (1121.240048ms)
+✔ change uses an original map, three comparison pictures, the MCP visit and written reasons (48811.798158ms)
+✔ ordinary words find something to show (2594.618474ms)
+✔ every piece on the menu can be taken, with all its files (20434.324898ms)
+✔ drawn recipes can be found and their files exist (343.784133ms)
+✔ everyone gets the same Playwright MCP: this repo, the skill's commands and the README (2.632846ms)
+✔ alignment compares repeated boxes and single-line type at rest (977.40582ms)
+✔ alignment checks a lone child only with clear centring intent (465.55374ms)
+✔ motion measures playback, repeat choices, endpoints, late and colliding entrances and reduced motion (2065.031712ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239522.309355

@@ -15,11 +15,26 @@ for(const width of [1366,390]){
  p.on('pageerror',e=>errors.push(e.message));
  p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push('External request')});
  await p.goto(review);
- for(const id of process.argv[2]||'DEF'){
+ for(const id of process.argv[2]||'DEFA'){
   try{
     if(await p.locator('[data-id='+id+']').getAttribute('aria-pressed')!=='true')
       await activate(p.locator('[data-id='+id+']'));
     const f=p.frameLocator('iframe[title="Site '+id+'"]'), loc=selector=>f.locator(selector).first();
+    if(id==='A'){
+      await activate(loc('button.print'));
+      await loc('dialog#viewer').waitFor();
+      const names=[];
+      for(let i=0;i<4;i++){
+        names.push(await loc('#viewer #band').innerText());
+        if(i!==3)await activate(f.getByRole('button',{name:'Next print'}));
+      }
+      assert.equal(new Set(names).size,3);
+      assert.equal(names[0],names[3]);
+      await activate(f.getByRole('button',{name:'Close preview'}));
+      assert.equal(errors.length,0,errors.join(', '));
+      console.log(id,width,'all three prints and return OK');
+      continue;
+    }
     await loc('#next').waitFor();
     await loc('body').evaluate(()=>document.fonts.ready);
     await p.waitForTimeout(1450);
@@ -56,7 +71,7 @@ for(const width of [1366,390]){
       await checkPrint(n);
       await p.waitForTimeout(1080);
     }
-    await activate(p.locator('#restart'));
+    await activate(p.locator(touch?'[data-id='+id+']':'#restart'));
     await loc('#next').waitFor();
     await checkPrint(1);
     assert.equal(errors.length,0,errors.join(', '));
