@@ -8,21 +8,22 @@ a { text-underline-offset: 4px; }
 
 .chrome-home { width: auto !important; } .chrome-home .chrome-logo { transform: none; }
 .chrome-btn { text-decoration: none; }
+.chrome-nav.is-finished:not(:focus-within) { transform: translateY(calc(-1 * var(--chrome-top))); }
 
 /* ---- the four apps, side by side, behind one word */
 [data-flow="f-night-berth"] { --ground: #151d42; --ink: #f4a93b; --text: #f3e3c3; --mark: #e4572e; }
 [data-flow="f-post-a-card"] { --ground: #2336cf; --ink: #fff3dc; --text: #fff3dc; --mark: #ff5533; }
-[data-flow="f-dawn-list"] { --ground: #fcd5a4; --ink: #e2452b; --text: #10272b; --mark: #10272b; }
+[data-flow="f-dawn-list"] { --ground: #fcd5a4; --ink: #bb351c; --text: #10272b; --mark: #10272b; }
 [data-flow="f-off-the-wall"] { --ground: #0a6b48; --ink: #ff9fcb; --text: #f6f3df; --mark: #ffd23e; }
 .four { --foot: 9.5rem; position: relative; }
-#start { height: calc(100svh + 74vh); }
+@media (min-width: 900px) and (min-height: 560px) and (aspect-ratio > 1/1) and (prefers-reduced-motion: no-preference) { #start { height: 124svh; } }
 .four-row { position: relative; height: calc(100svh - var(--foot)); min-height: 380px; overflow: hidden; background: var(--k); }
 .four-pin { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; background: var(--k); }
-#start .four-row { height: calc(100% - var(--foot) * (1 - var(--lift, 0))); }
+#start .four-row { height: calc(100% - var(--foot) * max(0, 1 - var(--lift, 0) * 3)); }
 .col { position: absolute; top: 0; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); cursor: pointer; }
 .col-word { position: absolute; left: 0; top: clamp(72px, 11svh, 120px); padding-inline: var(--gutter); font-family: var(--display); line-height: .74; text-transform: uppercase; text-align: left; white-space: nowrap; pointer-events: none; }
 .col-word span { display: inline-block; }
-.col-phone { position: absolute; left: 50%; top: 36%; height: 88%; aspect-ratio: 504 / 1096; overflow: hidden; border-radius: 13% / 6%; background: var(--k3); box-shadow: 0 0 0 6px #0b0b0c, 0 40px 60px -20px rgb(0 0 0 / .5); translate: -50% 0; transition: translate var(--d-move) var(--e-out); }
+.col-phone { position: absolute; left: 50%; top: 36%; height: 88%; aspect-ratio: 504 / 1096; overflow: hidden; border-radius: 13% / 6%; background: var(--k3); box-shadow: 0 0 0 6px #0b0b0c, 0 40px 60px -20px rgb(0 0 0 / .5); translate: -50% 0; transition: translate var(--d-ui) var(--e-out); }
 .col-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .col-name { position: absolute; left: 0; bottom: 0; padding: 8px 14px 10px; background: var(--k); color: var(--b); font: 500 var(--fs-label)/1.2 var(--mono); transition: background-color var(--d-hover), color var(--d-hover); }
 @media (hover: hover) { .col:hover .col-phone { translate: -50% -5%; } .col:hover .col-name { background: var(--pop); color: var(--on-pop); } }
@@ -30,11 +31,15 @@ a { text-underline-offset: 4px; }
 .col:focus-visible { outline: 4px solid var(--b); outline-offset: -8px; z-index: 1; }
 #start .col-name { opacity: calc(1 - var(--lift, 0) * 3); }
 #start .col-phone { opacity: calc(1 - (var(--lift, 0) - .62) * 4); }
+#start .col:first-child .col-phone { opacity: calc(1 - (var(--lift, 0) - .85) * 7); }
 .four-foot { display: grid; grid-template-columns: minmax(0, 46rem) auto auto; justify-content: space-between; align-items: center; column-gap: var(--s7); height: var(--foot); }
 #start .four-foot { position: absolute; left: 0; right: 0; bottom: 0; opacity: calc(1 - var(--lift, 0) * 4); }
 .four-foot p { margin: 0; color: var(--b2); font-size: var(--fs-body); text-wrap: pretty; }
 .fin { --foot: 11rem; margin-top: 0; }
-.fin .four-foot { display: grid; grid-template-columns: 1fr; justify-items: center; }
+.fin .four-row { height: calc(100svh - var(--foot) - 5.25rem); }
+.fin .col-word { top: 5svh; }
+.fin .four-foot { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.fin .take-cmd { overflow-wrap: anywhere; }
 .fin .take { cursor: default; justify-self: stretch; margin-inline: auto; } .fin .take-then { margin-top: var(--s2); }
 .fin .col-phone { top: 40%; }
 
@@ -69,6 +74,8 @@ a { text-underline-offset: 4px; }
 .is-map .trip-list > li, .is-map .trip-head { position: absolute; left: 0; top: 0; width: var(--w); }
 .is-map .trip-head { width: min(36vw, 620px); }
 .is-map .node p { position: absolute; left: calc(100% + 34px); bottom: 5%; width: 100%; padding: 6px 0; opacity: var(--say, 1); }
+.is-map[data-flow="f-night-berth"] .node p,
+.is-map[data-flow="f-post-a-card"] .is-wrong p { width: max-content; max-width: 100%; padding: 6px 10px; margin-left: -10px; background: var(--ground); }
 .is-map .node:not(.is-wrong) p { bottom: calc(50% + 76px); }
 .is-map .trip-feel { margin-top: 104px; }
 .is-map .trip-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s5) var(--gutter) 28px; } .is-map .trip-foot p { padding: 8px 14px 10px; margin-left: -14px; border-radius: var(--r1); background: var(--ground); opacity: 0; transition: opacity var(--d-ui); } .is-map.is-end .trip-foot p { opacity: 1; }
@@ -149,7 +156,7 @@ dialog::backdrop { background: none; }
   #jump div { display: flex; flex-wrap: wrap; gap: 8px; }
   #jump button { min-height: 2.25rem; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--r2); font-size: 0.8125rem; }
   #jump button:hover { border-color: var(--b2); }
-  #jump [aria-current] { background: var(--b); color: var(--k); }
+  #jump [aria-current="true"] { background: var(--b); color: var(--k); }
   #source { display: inline-block; margin-top: 18px; padding-block: 10px; font-size: 0.875rem; }
   .bar { position: static; grid-column: 2; grid-row: 3; display: flex; gap: 8px; margin-top: 16px; }
   .bar button { border: 1px solid var(--line); }
@@ -163,7 +170,7 @@ dialog::backdrop { background: none; }
   dialog[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
   dialog { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   .phone { min-height: 0; }
-  .notes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .notes { display: none; }
   .bar { display: flex; align-items: center; gap: 2px; padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); touch-action: none; }
   #close span { display: none; }
   #now { padding-inline: 6px; font-size: .8125rem; line-height: 1.2; white-space: normal; text-wrap: balance; }
@@ -174,27 +181,41 @@ dialog::backdrop { background: none; }
   .screen::after { content: "Turn the phone upright to play."; position: absolute; inset: 0; display: grid; place-items: center; background: var(--k2); font: 500 var(--fs-body)/1.45 var(--mono); }
 }
 /* em, so larger text counts as a smaller window */
-@media (max-width: 77.5em) { .col-name { padding: 6px 8px 8px; font-size: clamp(11px, 1.4vw, .75rem); white-space: nowrap; } .four-foot { grid-template-columns: minmax(0, 1fr) auto; } .four-foot .hint { display: none; } }
+@media (max-width: 77.5em) { .col-name { padding: 6px 8px 8px; font-size: var(--fs-note); text-align: left; text-wrap: balance; } .four-foot { grid-template-columns: minmax(0, 1fr) auto; } .four-foot .hint { display: none; } }
 /* a phone on its side, or a very low window: nothing is held in place, the page just scrolls */
 @media (max-height: 559px) { #start { height: auto; } .four-pin { position: static; height: auto; min-height: 0; } .four-row, #start .four-row { height: 100svh; min-height: 320px; } #start .four-foot, .four-foot { position: static; height: auto; padding-block: var(--s5); opacity: 1; } }
 @media (max-width: 699px), (max-aspect-ratio: 1/1) {
   /* four tiles on one screen; the word runs behind the upper two */
   .four, .fin { --foot: 15rem; }
   #start { height: auto; } .four-pin { position: static; height: auto; } .four-row, #start .four-row { position: relative; display: grid; grid-template: 1fr 1fr / 1fr 1fr; height: calc(100svh - var(--foot)); min-height: 440px; }
-  .col { position: relative; height: auto; } .col-word { top: 76px; } .col:nth-child(n + 3) .col-word { display: none; }
+  .col { position: relative; height: auto; } .col-word { top: 84px; } .col:nth-child(n + 3) .col-word { display: none; }
   .col-phone, .fin .col-phone { top: 50%; height: auto; width: 62%; } .col:nth-child(n + 3) .col-phone { top: 12%; }
   .fin .col-word { top: 24px; } .fin .col-phone { top: 34%; }
-  .col-name { padding: 6px 8px 8px; font-size: .6875rem; white-space: nowrap; }
-  #start .four-foot { position: static; opacity: 1; } .four-foot, .fin .four-foot { grid-template-columns: 1fr; align-content: center; justify-items: start; row-gap: var(--s4); height: auto; min-height: var(--foot); padding-block: var(--s5); }
+  .col-name { max-width: 100%; }
+  #start .col:nth-child(-n + 2) .col-phone { top: max(50%, 132px); }
+  #start .four-foot { position: static; opacity: 1; } .four-foot, .fin .four-foot { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; row-gap: var(--s4); height: auto; min-height: var(--foot); padding-block: var(--s5); }
 }
 @media (max-width: 699px) {
   :root { --shot: 52vw; }
   .chrome-nav.is-top .chrome-btn { display: none; }
   .four-foot .go { justify-self: stretch; justify-content: center; }
-  .trip:not(.is-map) { padding-block: var(--s8); } .trip-head h2 { font-size: 13vw; }
+  .trip:not(.is-map) { padding-block: var(--chrome-top) var(--s8); } .trip-head h2 { font-size: 13vw; }
   .trip-foot { gap: var(--s2); flex-wrap: wrap; } .trip-foot .btn { padding-inline: 16px; }
   #screens .head { grid-template-columns: 1fr; } .move { grid-area: auto; } .arrows { display: none; } #screens h2 { font-size: 13vw; }
   #shelf li { width: 44vw; } #shelf.all { gap: 26px 12px; } #shelf.all span { font-size: .75rem; padding-inline: 2px; overflow-wrap: anywhere; }
   .tools { flex-wrap: wrap; } .tools input, .tools select { flex: 1 0 100%; } .tools p { margin: 0; }
   #page > footer { flex-direction: column; }
+}
+/* At 200% zoom the platform switch already has a link home. */
+@media (max-width: 299px) {
+  :root { --gutter: 12px; --shot: min(80vw, 190px); }
+  .chrome-nav.is-top, .chrome-home, #now { display: none; }
+  .platform-switch { left: var(--gutter); }
+  .platform-switch a { flex: 1; }
+  .bar { padding-inline: 0; gap: 0; }
+  .bar button { flex: 1; min-width: 0; }
+  .node p { overflow-wrap: anywhere; }
+  #shelf li { width: var(--shot); }
+  #shelf.all { grid-template-columns: minmax(0, 1fr); }
+  .fin .take-copy { min-width: 0; padding-inline: 8px; }
 }

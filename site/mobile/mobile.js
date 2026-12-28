@@ -27,12 +27,17 @@ const press = `<i class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path
 // ---- the way around: the pill, and the switch in the other corner, which steps aside after the first screen.
 const platform = platformSwitch("mobile");
 $(".chrome-nav").after(platform);
-new IntersectionObserver(([e]) => { platform.classList.toggle("is-away", !e.isIntersecting); $(".chrome-nav").classList.toggle("is-top", e.isIntersecting); }, { rootMargin: "-40% 0px 0px" }).observe($("#start"));
+const nav = $(".chrome-nav");
+new IntersectionObserver(([e]) => { platform.classList.toggle("is-away", e.intersectionRatio < .35); nav.classList.toggle("is-top", e.intersectionRatio >= .35); }, { threshold: .35 }).observe($("#start"));
+new IntersectionObserver(([e]) => nav.classList.toggle("is-finished", e.intersectionRatio >= .15), { threshold: .15 }).observe($("#finish"));
 
 // ---- first and last screen: the four apps, START and FINISH.
 const last = (flow) => flow.screens.at(-1).id, first = (flow) => flow.screens[0].id;
-const column = (flow, word, at) => `<button class="col" data-flow="${flow.id}" data-open="${flow.id}" data-at="${at}" data-shots="${escape(JSON.stringify(flow.screens.map((s) => poster(flow, s.id))))}" aria-label="${escape(flow.name)}. Use it from ${escape(flow.screens.find((s) => s.id === at).name)}">
+const column = (flow, word, at) => {
+  const shots = flow.screens.map((s) => ({ id: s.id, src: poster(flow, s.id), label: `${flow.name}. Use it from ${s.name}` }));
+  return `<button class="col" data-flow="${flow.id}" data-open="${flow.id}" data-at="${at}" data-shots="${escape(JSON.stringify(shots))}" aria-label="${escape(shots.find((s) => s.id === at).label)}">
   <span class="col-word" aria-hidden="true"><span>${word}</span></span><span class="col-phone"><img alt="" src="${poster(flow, at)}"></span><span class="col-name">${escape(flow.name)}</span></button>`;
+};
 $("#start .four-row").innerHTML = flows.map((f) => column(f, "Start", first(f))).join("");
 $("#finish .four-row").innerHTML = flows.map((f) => column(f, "Finish", last(f))).join("");
 four($("#start"), { opens: true }); four($("#finish"));
@@ -85,7 +90,7 @@ function render() {
     || `<li class="none">Nothing by that name. <button class="btn" type="button" id="clear">Show all ${all.length}</button></li>`;
   more.textContent = open ? "Only the picks" : `All ${all.length} screens`;
   more.setAttribute("aria-expanded", open);
-  $("#screens .head p").textContent = open ? "Everything worth keeping, the picks first." : "One interaction each, done properly. These are the picks.";
+  $("#screens .head p").textContent = open ? "Search by name or choose a part of the interface." : "Try one interaction at a time.";
   shelf.scrollLeft = 0; columns(); arrows();
 }
 const arrows = strip(shelf, [...document.querySelectorAll(".arrows button")]);
@@ -129,15 +134,19 @@ function play(next, screenId) {
   const fresh = !dialog.open;
   if (fresh) { dialog.showModal(); fit(); }
   load();
-  if (fresh) grow(card()).then(() => { if (dialog.open && !leaving) document.documentElement.classList.add("playing"); });
+  if (fresh) grow(card()).then(() => { if (dialog.open && !leaving && !shutting) document.documentElement.classList.add("playing"); });
 }
 
 /** The screen that belongs to what is playing: the one that was pressed, unless Next was used. */
-const card = () => (opener?.dataset?.open === item.id && opener.isConnected ? opener : document.querySelector(`#flows [data-open="${item.id}"], #shelf [data-open="${item.id}"]`));
+const card = () => {
+  if (opener?.dataset?.open === item.id && opener.isConnected) return opener;
+  if (item.screens) return $(`#flows [data-open="${item.id}"][data-at="${at || first(item)}"]`);
+  return $(`#shelf [data-open="${item.id}"]`);
+};
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 /** The pressed screen grows into the phone, and on the way out the phone goes back into its place on the page. */
 function grow(from, out) {
-  const img = from?.querySelector("img"), a = img?.getBoundingClientRect(), phone = $(".phone"), b = screen.getBoundingClientRect(), p = phone.getBoundingClientRect();
+  const img = from?.querySelector(".col-phone, img"), a = img?.getBoundingClientRect(), phone = $(".phone"), b = screen.getBoundingClientRect(), p = phone.getBoundingClientRect();
   const t = { duration: calm.matches ? 0 : out ? 300 : 460, easing: out ? "cubic-bezier(.5, 0, .3, 1)" : "cubic-bezier(.2, .8, .2, 1)", direction: out ? "reverse" : "normal", fill: "both" };
   const rest = [...dialog.querySelectorAll(".shade, .notes, .bar")].map((n) => n.animate([{ opacity: 0 }, { opacity: 1 }], t));
   const near = a && a.width && a.bottom > 0 && a.top < innerHeight && a.right > 0 && a.left < innerWidth, s = near ? a.width / b.width : 0.92;
@@ -159,7 +168,12 @@ function ink(id) {
 }
 
 /** The chips follow the app: they say which screen is in front now. */
-function now(id) { if (!item.screens?.some((s) => s.id === id)) return; ink(id); for (const b of document.querySelectorAll("#jump button")) b.toggleAttribute("aria-current", b.dataset.jump === id); }
+function now(id) {
+  const buttons = [...document.querySelectorAll("#jump button")];
+  if (!buttons.some((b) => b.dataset.jump === id)) return;
+  ink(id);
+  for (const b of buttons) b.setAttribute("aria-current", String(b.dataset.jump === id));
+}
 
 function load() {
   stop();
@@ -175,7 +189,7 @@ function load() {
   status.setAttribute("role", "status");
   status.textContent = "Loading";
   cover.append(status);
-  let empty;
+  let empty, firstScreen = true;
   ink(at);
   const slow = setTimeout(() => { status.textContent = "Still loading. The first one takes the longest."; }, 7000);
   const late = setTimeout(() => fail(), 40000);
@@ -192,7 +206,11 @@ function load() {
     if (e.data?.type === "lab:ready") ready();
     if (e.data?.type === "lab:failed") fail();
     if (e.data?.type === "lab:depth") depth = e.data.depth;
-    if (e.data?.type === "lab:screen") now(e.data.screen);
+    if (e.data?.type === "lab:screen") {
+      // The lab reports the parent screen for a state such as a declined card.
+      now(firstScreen && at ? at : e.data.screen);
+      firstScreen = false;
+    }
   };
   frame.onload = () => {
     let doc = null;
@@ -208,7 +226,7 @@ function load() {
 }
 
 let leaving = false; // Close always leaves; only the browser's own Back walks through a flow
-function close() { if (pushed) { leaving = true; history.back(); } else shut(url()); }
+function close() { if (leaving || shutting) return; if (pushed) { leaving = true; history.back(); } else shut(url()); }
 let shutting = false;
 async function shut(clean) {
   if (clean) history.replaceState(null, "", clean);
@@ -242,11 +260,16 @@ function fromLink(back) {
   const query = new URLSearchParams(location.search), found = find(query.get("demo"));
   if (!found) return query.has("demo") && history.replaceState(null, "", url());
   const screens = found.screens ? [...found.screens, ...found.states] : [];
-  list = found.screens ? flows : found.star ? picks : all;
+  if (!found.screens && !shown.includes(found)) {
+    tools.hidden = false;
+    input.value = select.value = "";
+    search();
+  }
+  list = found.screens ? flows : shown;
   pushed = back === true;
   play(found, screens.some((s) => s.id === query.get("at")) ? query.get("at") : undefined);
 }
-const step = (by) => open(list[(list.findIndex((d) => d.id === item.id) + by + list.length) % list.length]);
+const step = (by) => !leaving && !shutting && open(list[(list.findIndex((d) => d.id === item.id) + by + list.length) % list.length]);
 
 addEventListener("click", (e) => {
   const button = e.target.closest?.("button");
@@ -256,7 +279,7 @@ addEventListener("click", (e) => {
   if (id) open(find(id), screenId, id.startsWith("f-") ? flows : shown);
   if (jump) open(item, jump);
   if ("retry" in button.dataset) load();
-  if (button.id === "clear") { input.value = select.value = ""; search(); }
+  if (button.id === "clear") { input.value = select.value = ""; search(); input.focus(); }
 });
 $("#close").onclick = close;
 $("#reset").onclick = load;

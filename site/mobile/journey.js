@@ -114,7 +114,8 @@ export function journey(el, flow) {
   const show = (e) => {
     const n = nodes.find((n) => n.shot === e.target); if (!on || !n || (e.type === "focusin" && !e.target.matches(":focus-visible"))) return;
     pin.scrollLeft = pin.scrollTop = 0;
-    const i = stops.findIndex((s) => s.n.includes(n)); if (Math.round(wanted()) !== i) scrollTo({ top: top + ((i + 0.05) / (stops.length - 0.55)) * room, behavior: "instant" });
+    const i = stops.findIndex((s) => s.n.includes(n));
+    if (scrollY < top || scrollY > top + room || wanted() < i || wanted() > i + 0.3) scrollTo({ top: top + ((i + 0.05) / (stops.length - 0.55)) * room, behavior: "instant" });
     at = wanted(); draw(at);
   };
   map.addEventListener("focusin", show); map.addEventListener("trip:show", show);
