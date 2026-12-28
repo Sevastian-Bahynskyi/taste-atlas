@@ -10,4 +10,6 @@ The page should let a developer open a working React Native screen, try a failur
 - [x] Single screens. Tried arrows, touch drag, search, filters, empty results and reset. Checked focus on return and a direct link outside the picks.
 - [x] Finish and footer. Checked the destinations and pressed Copy command at 390 px. The button read Copied and returned to Copy command.
 
-The desktop shift of 0.36 follows a single 400 px wheel step as the first phone takes over. The same movement splits into small steps on a slow scroll. The idle trace shows no such jump. The embedded lab still warns about two animations setting opacity. Neither browser tour logged an error.
+The desktop shift of 0.36 follows a single 400 px wheel step as the first phone takes over. The same movement splits into small steps on a slow scroll. The idle trace shows no such jump.
+
+- [x] Night train. The entering price card and the blind used to animate the same opacity. Moved the fade to a wrapper and exported the lab again. Checked the first night, berth, refused card, ticket, reset and close. Both browser consoles were clear at 1440 and 390.

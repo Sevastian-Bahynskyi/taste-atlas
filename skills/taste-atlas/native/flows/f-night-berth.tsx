@@ -168,15 +168,17 @@ function OnTheSill(): ReactElement {
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {screen === "ticket" ? null : (
-        <Animated.View entering={FadeIn.duration(300)} style={[{ position: "absolute", left: 0, top: 0, width: 116, height: 66 }, card]}>
-          <Svg width={132} height={74} style={{ position: "absolute", left: -6, top: 0 }}>
-            <Path d="M2 67C30 62 100 62 130 68C110 73 30 74 2 67Z" fill="#000" opacity={0.42} /><Path d="M16 3L118 6L128 66L6 66Z" fill="#c9b795" /><Path d="M12 4L114 4L122 67L4 67Z" fill="#fdf4e1" /><Path d="M12 4L114 4L114.500 8L11.600 8Z" fill="#fff" /><Path d="M80 4L114 4L122 67L98 67Z" fill="#f0d8a8" opacity={0.45} />
-          </Svg>
-          <View style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingTop: 5 }}>
-            {full ? <Text maxFontSizeMultiplier={1.15} style={s.price}>Full</Text> : (
-              <><Text maxFontSizeMultiplier={1.15} style={s.from}>{bed && screen !== "nights" ? tierOf(bed).name.toLowerCase() : "from"}</Text><Text maxFontSizeMultiplier={1.15} style={s.price}>€{bed && screen !== "nights" ? money(n, bed) : n.from}</Text></>
-            )}
-          </View>
+        <Animated.View entering={FadeIn.duration(300)} style={StyleSheet.absoluteFill}>
+          <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: 116, height: 66 }, card]}>
+            <Svg width={132} height={74} style={{ position: "absolute", left: -6, top: 0 }}>
+              <Path d="M2 67C30 62 100 62 130 68C110 73 30 74 2 67Z" fill="#000" opacity={0.42} /><Path d="M16 3L118 6L128 66L6 66Z" fill="#c9b795" /><Path d="M12 4L114 4L122 67L4 67Z" fill="#fdf4e1" /><Path d="M12 4L114 4L114.500 8L11.600 8Z" fill="#fff" /><Path d="M80 4L114 4L122 67L98 67Z" fill="#f0d8a8" opacity={0.45} />
+            </Svg>
+            <View style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingTop: 5 }}>
+              {full ? <Text maxFontSizeMultiplier={1.15} style={s.price}>Full</Text> : (
+                <><Text maxFontSizeMultiplier={1.15} style={s.from}>{bed && screen !== "nights" ? tierOf(bed).name.toLowerCase() : "from"}</Text><Text maxFontSizeMultiplier={1.15} style={s.price}>€{bed && screen !== "nights" ? money(n, bed) : n.from}</Text></>
+              )}
+            </View>
+          </Animated.View>
         </Animated.View>
       )}
       {number ? (
