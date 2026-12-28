@@ -1,6 +1,5 @@
 // The average, in three beats.
-//   1. Six people asked an agent for a website. Six pages, side by side, each under its brief. Scrolling slides them onto
-//      each other and they line up to the pixel, because they are one page; then that page grows to the full screen.
+//   1. Crop six designs to their headline and button. Stack the strips and peel them back to the same promise.
 //   2. The blob over it: a living hole in the dead grey page. Inside is a galaxy, and on it the same business in a named
 //      style (Kinetic Typography). Hold and it swallows the page; keep holding and you fall through the galaxy into the
 //      universe further down, one continuous dive. The bar at the foot swaps the brief: grey changes one noun, the
@@ -22,12 +21,12 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 /* Slop tells, pinned to the grey page. ax/ay: point on the anchor (0..1); dx/dy: label offset from it (px). */
 /* m: the same note on a phone, where the page is one column and each label gets its own line of air in it. */
 const NOTES = [
-  { at: "nav", ax: 1, ay: 0.5, dx: 64, dy: 52, m: { ax: 0.18, ay: 1, dx: 24, dy: 46 }, text: "Glass pill nav. Blur as decoration." },
-  { at: "eyebrow", ax: 0, ay: 0.5, dx: -96, dy: -46, m: { ax: 0.04, ay: 0, dx: 28, dy: -18 }, text: "Eyebrow label. Centred everything." },
-  { at: "grad", ax: 1, ay: 0.55, dx: 96, dy: 44, m: { ax: 0.5, ay: 0.96, dx: -24, dy: 40 }, text: "Gradient text. Emphasis on autopilot." },
-  { at: "purple", ax: 0, ay: 0.6, dx: -112, dy: 64, m: { ax: 0.08, ay: 0, dx: 24, dy: -18 }, text: "The same button for a bakery and a monk." },
-  { at: "cards", ax: 0.92, ay: 0, dx: 40, dy: -46, m: { ax: 0.88, ay: 0, dx: -24, dy: -22 }, text: "Three identical cards. Why three?" },
-  { at: "badge", ax: 1, ay: 0.5, dx: 96, dy: -30, m: { ax: 1, ay: 0.5, dx: 64, dy: -36 }, text: "“AI-powered”. A badge, not a reason." },
+  { at: "nav", ax: 1, ay: 0.5, dx: 64, dy: 52, m: { ax: 0.18, ay: 1, dx: 24, dy: 46 }, text: "Glass menu." },
+  { at: "eyebrow", ax: 0, ay: 0.5, dx: -96, dy: -46, m: { ax: 0.04, ay: 0, dx: 28, dy: -18 }, text: "A badge above the title." },
+  { at: "grad", ax: 1, ay: 0.55, dx: 96, dy: 44, m: { ax: 0.5, ay: 0.96, dx: -24, dy: 40 }, text: "A promise to do what?" },
+  { at: "purple", ax: 0, ay: 0.6, dx: -112, dy: 64, m: { ax: 0.08, ay: 0, dx: 24, dy: -18 }, text: "Get started with what?" },
+  { at: "cards", ax: 0.92, ay: 0, dx: 40, dy: -46, m: { ax: 0.88, ay: 0, dx: -24, dy: -22 }, text: "Three matching cards." },
+  { at: "badge", ax: 1, ay: 0.5, dx: 96, dy: -30, m: { ax: 1, ay: 0.5, dx: 64, dy: -36 }, text: "Another AI badge." },
 ];
 
 const ICON = {
@@ -38,7 +37,68 @@ const ICON = {
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
 };
 
-/** The page every brief gets. A word marked w() is all that differs between them. note: mark the tells for the leaders. */
+const DESIGNS = {
+  bakery: (w) => `
+    <div class="average-mast"><strong>${w.brand}.</strong>Our story　　 Bakes　　 Visit</div>
+    <svg class="average-loaf" viewBox="0 0 200 240" fill="none" stroke="currentColor">
+      <path d="M1 239V100a99 99 0 1 1 198 0v139Z" fill="#eac296" stroke="none"/>
+      <g transform="rotate(-32 100 130)" stroke-width="2">
+        <path fill="#ad4620" d="M9 143C1 93 38 74 105 74c44 0 94 18 86 69-3 20-30 38-92 38-58 0-86-16-90-38Z"/>
+        <path fill="#dc793b" d="M11 132c-1-42 46-73 91-73s87 31 88 71c-29 31-140 32-179 2Z"/>
+        <path d="M30 154q69 26 141-1M48 167q51 12 95-1" stroke="#e89751"/>
+        <g fill="#ffda91" stroke="#8e391d">
+          <path d="M71 66Q20 83 37 130q-4-35 34-64Z"/>
+          <path d="M112 59Q60 75 71 137q5-47 41-78Z"/>
+          <path d="M147 73q-38 7-35 65 8-41 35-65Z"/>
+          <path d="M173 94q-23 4-24 36 7-22 24-36Z"/>
+        </g>
+        <path d="M19 123q37 44 156 14M22 112q40 41 156 15" stroke="#ffc873" stroke-width="4" stroke-dasharray="1 9"/>
+      </g>
+    </svg><div class="average-seal">Baked<br>daily</div><small>Artisan sourdough</small>`,
+  lighthouse: (w) => `
+    <div class="average-mast"><strong>◢ ${w.brand}</strong>[ 01 ]　 Signal　　 [ 02 ]　 Access</div>
+    <svg class="average-beam" viewBox="0 0 200 240" fill="none" stroke="currentColor">
+      <defs><linearGradient id="average-light"><stop stop-color="#ceff00"/><stop offset="1" stop-color="#ceff00" stop-opacity="0"/></linearGradient></defs>
+      <circle cx="92" cy="111" r="87"/><circle cx="92" cy="111" r="77" stroke-dasharray="1 4" stroke-width="4"/>
+      <path d="M92 0v240M0 111h200M0 0l200 240" opacity=".4"/>
+      <path d="M92 91 200 19v69Z" fill="url(#average-light)" stroke="none"/>
+      <path d="M48 204h88l-14-14-12-83H74l-12 83Z" fill="#121611" stroke-width="2"/>
+      <path d="m72 123 38-13 3 19-44 15zm-6 44 50-17 3 18-56 20zM67 107h50v-5H67zm6-25 19-14 19 14Z" fill="currentColor"/>
+      <path d="M78 83v19m28 0V83M53 210h78M74 216h36M92 68V55"/>
+      <circle cx="92" cy="92" r="5" fill="#edffb2"/>
+    </svg><small>54°12′ N　 01°38′ W</small>`,
+  dentist: (w) => `
+    <div class="average-mast"><strong>✣ ${w.brand}</strong>Services　　About　　Contact</div>
+    <div class="average-tooth">
+      <svg viewBox="0 0 120 130">
+        <defs><radialGradient id="average-enamel" cx=".3" cy=".2" r=".82">
+          <stop stop-color="white"/><stop offset=".48" stop-color="#f8ffff"/><stop offset=".87" stop-color="#9bd1ff"/><stop offset="1" stop-color="#edffff"/>
+        </radialGradient></defs>
+        <path fill="url(#average-enamel)" d="M58 16C-4-16 0 45 13 61c8 11 8 58 22 58 10 0 11-43 24-43s13 43 23 43c16 0 14-47 23-58 13-16 17-77-47-45Z"/>
+        <path fill="#9dd4fa" d="M37 18q18-4 38 9-9 5-38-9"/>
+      </svg>✦
+    </div>
+    <div class="average-score">4.9 ★</div>
+    <div class="average-smile">Smile index　↗ <i></i></div>`,
+  ferry: (w) => `
+    <div class="average-mast"><strong>≋ ${w.brand}</strong>Features　　 Pricing　　 Sign in</div>
+    <small>✦　Introducing Ferry AI　→</small><div class="average-orbit"></div>`,
+  swordsmith: () => `
+    <div class="average-mast">Custom blades　　 The forge <strong>Menu　☰</strong></div>
+    <div class="average-cast">FORGE</div><div class="average-slip">Your order<br><b>One blade</b>Steel　　　$480<br>Handle　　 $20<b>Total　　 $500</b></div>
+    <div class="average-hills"></div>`,
+  monastery: (w) => `
+    <div class="average-mast"><strong>❋ ${w.brand}</strong>Solutions　　 Pricing　　 About</div>
+    <div class="average-metrics">${[["bolt", "10x", "Faster prayer"], ["team", "50k+", "Happy monks"], ["plug", "99.9%", "Uptime"]].map(([icon, num, caption]) => `<div>${ICON[icon]}<strong>${num}</strong>${caption}</div>`).join("")}</div>`,
+};
+
+function specimen({ id, w }) {
+  return `<div class="average-page average-${id}" aria-hidden="true">
+    <div class="average-decor">${DESIGNS[id](w)}</div>
+    <div class="average-pitch"><div>Built for<br><em>what’s next</em></div><b>Get started</b></div>
+  </div>`;
+}
+
 function slopPage(b, note = false) {
   const w = (k) => `<span class="average-w" data-w="${k}">${b.w[k]}</span>`;
   const tell = (k) => (note ? ` data-note="${k}"` : "");
@@ -52,9 +112,9 @@ function slopPage(b, note = false) {
       </nav>
       <div class="average-s-hero">
         <span class="average-s-pill"${tell("eyebrow")}><b>${ICON.spark}New</b>Now with AI <em>&rarr;</em></span>
-        <p class="average-s-h1">Supercharge your<br><span class="average-s-grad"${tell("grad")}>${w("h1")}</span></p>
+        <p class="average-s-h1">Built for<br><span class="average-s-grad"${tell("grad")}>what’s next</span></p>
         <p class="average-s-sub">The all-in-one platform that helps ${w("who")} do more, faster, together.</p>
-        <div class="average-s-ctas"><span class="average-s-btn"${tell("purple")}>Get started free</span><span class="average-s-ghost">${ICON.play}Watch demo</span></div>
+        <div class="average-s-ctas"><span class="average-s-btn"${tell("purple")}>Get started</span><span class="average-s-ghost">${ICON.play}Watch demo</span></div>
         <p class="average-s-trust">Trusted by 10,000+ ${w("who")} worldwide</p>
       </div>
       <div class="average-s-cards"${tell("cards")}>
@@ -111,23 +171,24 @@ export default {
       <header class="open wrapx">
         <h2 class="open-h" aria-label="The average looks like this."><span class="open-l" aria-hidden="true"><span>The average</span></span><span class="open-l open-r" aria-hidden="true"><span><em>looks</em> like this.</span></span></h2>
         <div class="open-foot">
-          <p class="open-lede">A bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. Ask an agent for all six and you get something like this.</p>
+          <p class="open-lede">A bakery, a lighthouse, a dentist, a ferry, a swordsmith and a monastery. Ask an agent for a website for each. Read the headlines.</p>
         </div>
       </header>
 
       <div class="average-six">
         <div class="average-six-stage">
           <p class="average-six-a" aria-hidden="true">Six briefs.</p>
-          <div class="average-pages" role="img" aria-label="Six landing pages for six different businesses. All six are the same page; only one noun changes.">
-            ${BRIEFS.map((b) => `<div class="average-page" aria-hidden="true"><div class="average-slop">${slopPage(b)}</div></div>`).join("")}
+          <div class="average-pages" role="img" aria-label="Six designs, one promise. Built for what’s next. Get started.">
+            ${reduced ? "" : `<div class="average-proof average-slop" aria-hidden="true">${slopPage(first)}</div>`}
+            ${BRIEFS.map(specimen).join("")}
           </div>
-          <div class="average-asks" aria-hidden="true">${BRIEFS.map((b) => `<p><span>“A website for a </span><b>${b.id}</b><span>.”</span></p>`).join("")}</div>
-          <p class="average-six-b" aria-hidden="true">One page.</p>
+          <div class="average-asks">${BRIEFS.map((b) => `<p><b>${b.id}</b> <span>${b.sign}</span></p>`).join("")}</div>
+          <p class="average-six-b" aria-hidden="true">One promise.</p>
         </div>
       </div>
 
       <div class="average-on">
-        <div class="average-exhibit" data-cursor="Hold" role="img" aria-label="The page all six got, in grey. Under the blob a galaxy opens, and the same business is rebuilt on it in a named style, Kinetic Typography.">
+        <div class="average-exhibit" data-cursor="Hold" role="img" aria-label="The same promise, in grey. Under the blob a galaxy opens, and the same business is rebuilt on it in a named style, Kinetic Typography.">
           <div class="average-slop" aria-hidden="true">${slopPage(first, true)}</div>
           <svg class="average-leaders" aria-hidden="true"></svg>
           <ul class="average-notes" aria-label="What makes it generic">
@@ -165,66 +226,86 @@ export default {
 
 /* ------------------------------------------------------------------ six briefs, one page */
 
-// Each page is laid out at the size of the real one below and only transformed, so when it reaches full size it is the
-// exhibit, pixel for pixel, and the stage can step aside without a seam. p: 0 the grid · 0.1-0.48 they gather ·
-// 0.48-0.66 the nouns run through the one page · 0.66-1 it grows to the screen.
 function six(el, wake) {
   const track = el.querySelector(".average-six"), stage = el.querySelector(".average-six-stage");
   const pages = [...el.querySelectorAll(".average-page")], asks = [...el.querySelectorAll(".average-asks p")];
   const above = el.querySelector(".average-six-a"), below = el.querySelector(".average-six-b");
-  const N = pages.length, ease = gsap.parseEase("inOut"), out = gsap.parseEase("out"), c01 = gsap.utils.clamp(0, 1);
-  let W = 1, H = 1, cells = [], mid = {}, part = 1, lastP = -1; // part: how much of each page's height the grid shows
+  const proof = el.querySelector(".average-proof"), ease = gsap.parseEase("inOut");
+  const move = (item, x, y, k = 1) => { item.style.transform = `translate(${x}px, ${y}px) scale(${k})`; };
+  let cells, centre, cut;
+  const title = proof?.querySelector(".average-s-h1"), cta = proof?.querySelector(".average-s-ctas .average-s-btn");
 
   function measure() {
-    W = stage.clientWidth; H = reduced ? innerHeight : stage.clientHeight;
-    if (reduced) pages.forEach((el) => { el.style.height = H + "px"; }); // no pinned screen to be as tall as
-    const cols = W < 760 ? 2 : 3, rowsN = N / cols, gut = parseFloat(getComputedStyle(el.querySelector(".open")).paddingLeft);
-    const top = reduced ? 0 : 84, gap = W < 760 ? 14 : 28, cap = W < 760 ? 30 : 38, row = W < 760 ? 18 : 30; // cap: room for the words over a page; row: the air between two rows
-    part = W < 760 ? 0.6 : 1;
-    // the biggest page that fits the grid both ways; then the grid is centred in what is left
-    const k = Math.min((W - 2 * gut - (cols - 1) * gap) / cols / W, reduced ? 1 : ((H - top - 20 - (rowsN - 1) * row) / rowsN - cap - 8) / H / part);
-    const w = W * k, h = H * k * part, gx = Math.min(gap * 3, cols > 1 ? (W - 2 * gut - cols * w) / (cols - 1) : 0);
-    const x0 = (W - cols * w - (cols - 1) * gx) / 2, y0 = top + (reduced ? 0 : Math.max(0, (H - top - rowsN * (h + cap) - (rowsN - 1) * row) / 2));
-    cells = pages.map((_, i) => ({ x: x0 + (i % cols) * (w + gx), y: y0 + Math.floor(i / cols) * (h + cap + row) + cap, k }));
-    const mk = W < 760 ? 0.6 : 0.5;
-    mid = { x: W * (1 - mk) / 2, y: H * (1 - mk) / 2 + 26, k: mk };
-    stage.style.setProperty("--ask-w", w.toFixed(0) + "px");
-    if (reduced) stage.style.height = (cells.at(-1).y + h).toFixed(0) + "px";
-    lastP = -1;
+    const W = stage.clientWidth, H = reduced ? innerHeight : stage.clientHeight;
+    const gut = parseFloat(getComputedStyle(el.querySelector(".open")).paddingLeft);
+    const cols = reduced && W < 300 ? 1 : H > W ? 2 : 3, rows = pages.length / cols;
+    const top = reduced ? 0 : 84, gap = cols === 2 || H < 560 ? 14 : 24, label = W < 300 && cols === 2 ? 66 : W < 960 || H < 628 || cols === 2 ? 49 : 34;
+    const ratio = cols === 2 ? .98 : .64;
+    const w = Math.min((W - 2 * gut + gap) / cols - gap, reduced ? W : Math.max(100, ((H - top) / rows - label - gap) / ratio));
+    const h = w * ratio, row = h + label + gap;
+    const x0 = (W - cols * w - (cols - 1) * gap) / 2;
+    const y0 = reduced ? 0 : top + (H - top - row * rows + gap) / 2;
+    stage.style.setProperty("--page-w", w + "px");
+    stage.style.setProperty("--page-h", h + "px");
+    stage.classList.toggle("is-tall", cols === 2);
+    if (reduced) stage.style.height = (row * rows - gap) + "px";
+    cells = pages.map((page, i) => {
+      const x = x0 + i % cols * (w + gap), y = y0 + Math.floor(i / cols) * row + label;
+      const pitch = page.querySelector(".average-pitch");
+      move(asks[i], x, y - label);
+      if (reduced) move(page, x, y);
+      return { x, y, w, h, left: pitch.offsetLeft, top: pitch.offsetTop, width: w * .54, height: w * .38 };
+    });
+    if (reduced) return;
+    const width = Math.min(W * .8, (H - top) * .74, 640), height = width * 38 / 54;
+    centre = { W, H, tall: cols === 2, x: (W - width) / 2, y: (H + top - height) / 2, width, height };
+    above.style.bottom = H - centre.y + 16 + "px";
+    below.style.top = centre.y + height + 24 + "px";
+    const size = parseFloat(getComputedStyle(title).fontSize) * 54 / 7.2;
+    const cy = title.offsetTop + title.offsetHeight / 2 + size * .09;
+    cut = { cy, size, depth: proof.offsetHeight - H, dx: (W - cta.offsetWidth) / 2 - cta.offsetLeft, dy: cy + size * .166 - cta.offsetTop - cta.offsetHeight / 2 };
   }
 
   function apply(p) {
-    if (p === lastP) return;
-    lastP = p;
-    const grow = ease(c01((p - 0.66) / 0.34));
-    const flick = p >= 0.48 && p < 0.66 ? Math.floor((p - 0.48) / 0.18 * N) : -1; // which noun is on top while it waits
-    let landed = 0;
-    pages.forEach((el, i) => {
-      const t = ease(c01((p - 0.1 - i * 0.028) / 0.24)), a = cells[i];
-      if (t >= 1) landed++;
-      let x = a.x + (mid.x - a.x) * t, y = a.y + (mid.y - a.y) * t, k = a.k + (mid.k - a.k) * t;
-      x += (0 - x) * grow; y += (0 - y) * grow; k += (1 - k) * grow;
-      el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${k.toFixed(5)})`;
-      el.style.clipPath = grow >= 1 ? "" : `inset(0 0 ${((1 - part) * (1 - t) * 100).toFixed(2)}% 0 round ${((1 - grow) * 10 / k).toFixed(1)}px)`;
-      el.style.setProperty("--edge", (1 - grow).toFixed(3)); // the sheet's edge, gone by the time it is the screen
-      const top = p >= 0.66 ? i === N - 1 : flick >= 0 ? i === flick : true;
-      el.style.visibility = top ? "" : "hidden";
-      const c = asks[i];
-      c.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) translateY(-100%)`;
-      c.style.opacity = (1 - c01(t * 3)).toFixed(3);
-    });
-    // the two lines close in on the stack as it completes, and leave as the page grows
-    const say = out(c01((p - 0.36) / 0.14)), go = c01((p - 0.66) / 0.1);
-    above.style.transform = `translateY(${((1 - say) * -60).toFixed(1)}px)`; below.style.transform = `translateY(${((1 - say) * 60).toFixed(1)}px)`;
-    above.style.opacity = below.style.opacity = (say * (1 - go)).toFixed(3);
+    const crop = sstep(.10, .29, p), open = sstep(.77, 1, p);
+    const captions = sstep(.49, .57, p) * (1 - sstep(.77, .83, p));
+    above.style.opacity = below.style.opacity = captions;
+    stage.classList.toggle("is-aligned", p >= .56);
     stage.style.visibility = p >= 1 ? "hidden" : "";
     wake(p >= 1);
+    pages.forEach((page, i) => {
+      const c = cells[i], align = ease(Math.max(0, Math.min(1, (p - .30 - i * .013) / .19)));
+      const peel = sstep(.57, .67, p - (pages.length - 1 - i) * .018);
+      const w = c.w * .94, k = 1 + crop * (w / c.width - 1) + align * (centre.width - w) / c.width;
+      const x = c.x + c.w / 2, y = c.y + c.h / 2;
+      const cx = x + (centre.x + centre.width / 2 - x) * align;
+      const cy = y + (centre.y + centre.height / 2 - y) * (align + (centre.tall ? (1 - align) * crop * .2 : 0));
+      const left = c.left * crop, right = c.w - (c.w - c.left - c.width) * crop;
+      const top = c.top * crop, bottom = c.h - (c.h - c.top - c.height) * crop;
+      move(page, cx - (left + right) * k / 2, cy - (top + bottom) * k / 2, k);
+      page.style.clipPath = `polygon(${left + c.width * Math.min(1, peel * 1.18)}px ${top}px,${right}px ${top}px,${right}px ${bottom}px,${left + c.width * Math.max(0, peel * 1.18 - .18)}px ${bottom}px)`;
+      page.style.visibility = peel >= 1 ? "hidden" : "";
+      asks[i].style.opacity = page.firstElementChild.style.opacity = 1 - sstep(.11, .23, p);
+    });
+    proof.style.visibility = p < .55 || p >= 1 ? "hidden" : "";
+    if (p < .55 || p >= 1) return;
+    const k = centre.width / cut.size * (1 - open) + open;
+    const mid = centre.y + centre.height / 2, trim = cut.size * 19 / 54;
+    move(proof, centre.W * (1 - k) / 2, (mid - cut.cy * centre.width / cut.size) * (1 - open), k);
+    proof.style.clipPath = `inset(${(cut.cy - trim) * (1 - open)}px ${(centre.W - cut.size) * .5 * (1 - open)}px ${cut.depth + (centre.H - cut.cy - trim) * (1 - open)}px)`;
+    proof.style.setProperty("--add", sstep(.61, .94, open));
+    const travel = 1 - sstep(0, .8, open);
+    move(cta, cut.dx * travel, cut.dy * travel);
   }
 
-  if (reduced) { track.classList.add("is-still"); wake(true); }
+  if (reduced) {
+    track.classList.add("is-still");
+    measure(); wake(true);
+    addEventListener("resize", measure);
+    return;
+  }
   measure(); apply(0);
-  const st = reduced ? null : ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", onUpdate: (s) => apply(s.progress), onRefresh: (s) => { measure(); apply(s.progress); } });
-  if (!st) addEventListener("resize", () => { measure(); apply(0); });
+  ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", onUpdate: (s) => apply(s.progress), onRefresh: (s) => { measure(); apply(s.progress); } });
 }
 
 /* ------------------------------------------------------------------ the blob */
@@ -462,7 +543,7 @@ function torch(el) {
     const b = BRIEFS.find((x) => x.id === chip.dataset.id);
     chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
     const words = [...slop.querySelectorAll(".average-w")];
-    words.forEach((w) => { w.textContent = b.w[w.dataset.w]; });
+    el.querySelectorAll(".average-w").forEach((w) => { w.textContent = b.w[w.dataset.w]; });
     if (!reduced) gsap.fromTo(words, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: D.ui, ease: "out", stagger: 0.03, overwrite: true, clearProps: "transform,opacity" });
     named.innerHTML = namedPage(b);
     inStrip(chip);
@@ -752,7 +833,6 @@ function torch(el) {
 function statement(el) {
   const box = el.querySelector(".average-say");
   const lines = [...box.querySelectorAll(".average-say-line")];
-  const chars = lines.map((l) => [...l.children]);
   if (reduced) return;
 
   // Lines drift against each other with scroll position; letters stretch with scroll speed.
@@ -762,7 +842,20 @@ function statement(el) {
 
   let on = false;
   new IntersectionObserver(([e]) => { on = e.isIntersecting; }, { rootMargin: "80px" }).observe(box);
-  const all = chars.flat().map((g, i, arr) => ({ g, v: 0, lv: -1, lag: i / arr.length }));
+  const chars = lines.map((l, i) => {
+    const row = [...l.children].map((g) => ({ g, v: 0, lv: -1 }));
+    return i === 1 ? row.reverse() : row;
+  });
+  const all = chars.flat();
+  all.forEach((c, i) => { c.lag = i / all.length; });
+  function measure() {
+    chars.forEach((row, i) => {
+      for (const c of row) c.width = c.g.offsetWidth * (i === 1 ? -1 : 1);
+    });
+  }
+  measure();
+  document.fonts.ready.then(measure);
+  addEventListener("resize", measure);
   let sv = 0, sk = 0, lsk = 0;
   onFrame((now, dt) => {
     if (!on) return;
@@ -773,14 +866,18 @@ function statement(el) {
     const wsk = Math.max(-1, Math.min(1, vel / 30));
     sk += (wsk - sk) * 0.12;
     if (Math.abs(sk - lsk) > 0.004) { lsk = sk; for (const l of lines) l.style.setProperty("--sk", (-sk * 9).toFixed(2) + "deg"); }
-    for (const c of all) {
-      // Letters further along the line answer later, so the stretch ripples through the words.
-      const tau = (sv > c.v ? 40 : 260) + c.lag * 220;
-      c.v += (sv - c.v) * (1 - Math.exp(-Math.max(dt, 1) / tau));
-      if (Math.abs(c.v - c.lv) < 0.006) continue;
-      c.lv = c.v;
-      c.g.style.fontVariationSettings = `"wdth" ${(50 + 100 * c.v).toFixed(1)}, "wght" ${(900 - 120 * c.v).toFixed(0)}`;
-      c.g.style.transform = `scaleY(${(1 - 0.14 * c.v).toFixed(3)})`;
+    for (const row of chars) {
+      let offset = 0;
+      for (const c of row) {
+        const tau = (sv > c.v ? 40 : 260) + c.lag * 220;
+        c.v += (sv - c.v) * (1 - Math.exp(-Math.max(dt, 1) / tau));
+        const stretch = .56 * c.v;
+        const shift = offset + c.width * stretch / 2;
+        offset += c.width * stretch;
+        if (Math.abs(c.v - c.lv) < .003 && Math.abs(shift - c.shift) < .2) continue;
+        c.lv = c.v; c.shift = shift;
+        c.g.style.transform = `translateX(${shift.toFixed(2)}px) scale(${(1 + stretch).toFixed(3)}, ${(1 - .14 * c.v).toFixed(3)})`;
+      }
     }
   });
 }

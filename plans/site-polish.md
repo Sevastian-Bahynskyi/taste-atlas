@@ -7,7 +7,7 @@ Keep the opening type, black and bone palette, lime controls, accessible navigat
 The numbers follow the original desktop map. The original phone tour skipped 5, 9 and 11. Check every change at rest and in the film strip.
 
 - [ ] 1. Keep the letter wall. Check loading, the change to Lomme and the small caption at 390.
-- [ ] 2. Replace the six grey copies. Compare the promises, let the visitor switch briefs and keep the opening into the galaxy. Check the shifting verdict line.
+- [x] 2. Replace the six grey copies. Compare the promises, let the visitor switch briefs and keep the opening into the galaxy. Check the shifting verdict line.
 - [ ] 3. Keep the doors. Check black holds, page previews, names, descriptions and returning from a site.
 - [ ] 4. Keep the drum and the touch wheel. Check changing pieces and coming back. Make the control timings agree.
 - [x] 5. Rebuild the lake. Show all nine cabins, the arrival, sauna, departure and lights. Keep the method and the marked corrections. Make the scene available on phones without keeping it in memory. Repair the pale right card.
@@ -25,3 +25,7 @@ Use the five shared times for ordinary controls. A different rhythm in a demo ca
 ## Lake checks
 
 The old picture showed a single cabin. The new one draws the nine cabins, boat, sauna and their reflections from the same clock. A comparison with Son Daven and Ridgeline led to more separation between type and terrain. I checked the seven stops, the scene at 1440 and 390, the narrow and landscape layouts and the end of the page. The canvas count inside the lake goes back to zero after leaving. The 195 px layout keeps the walkthrough text and the final interactive lake. Phone checks used Chromium emulation.
+
+## The average
+
+Six designs crop to a headline and a button. The strips line up, then peel away. I checked the scroll in both directions and switched the bakery and dentist between the generic and named pages. With reduced motion all six used to sit on the same spot. At 390 px they now occupy six distinct positions. The verdict stretches its letters with transforms. Its old letter shift no longer appears in the motion report.
