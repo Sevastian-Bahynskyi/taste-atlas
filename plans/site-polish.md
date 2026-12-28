@@ -1,0 +1,27 @@
+# Taste Atlas polish
+
+Keep the opening type, black and bone palette, lime controls, accessible navigation, search, section links, specimen links, demo states and install command. A developer should be able to try a piece before taking it. Mobile Atlas has its own [list](mobile-polish.md).
+
+## Desktop and phone
+
+The numbers follow the original desktop map. The original phone tour skipped 5, 9 and 11. Check every change at rest and in the film strip.
+
+- [ ] 1. Keep the letter wall. Check loading, the change to Lomme and the small caption at 390.
+- [ ] 2. Replace the six grey copies. Compare the promises, let the visitor switch briefs and keep the opening into the galaxy. Check the shifting verdict line.
+- [ ] 3. Keep the doors. Check black holds, page previews, names, descriptions and returning from a site.
+- [ ] 4. Keep the drum and the touch wheel. Check changing pieces and coming back. Make the control timings agree.
+- [x] 5. Rebuild the lake. Show all nine cabins, the arrival, sauna, departure and lights. Keep the method and the marked corrections. Make the scene available on phones without keeping it in memory. Repair the pale right card.
+- [ ] 6. Keep the watch shop. Check the switch to Swiss Style and changing the type.
+- [ ] 7. Check opening and releasing a shader. Keep the artwork on its own clock.
+- [ ] 8. Keep the rejected ideas. Check the switch of subject and the reason each one lost.
+- [ ] 9. Keep the reference list. Check the focus state and links.
+- [ ] 10. Check the hold, release, choice of view and copy button.
+- [ ] 11. Keep the galaxy. Check the handoff, labels, keyboard and reduced motion.
+- [ ] 12. Check the last word, menu, command and links while parked at the end.
+- [x] Fix Fernway's pale heights and the last lines under the pocket shop basket. Both phone views and fix gates passed.
+
+Use the five shared times for ordinary controls. A different rhythm in a demo can be part of what it shows. Check the final gate, console, comparisons and both story sheets before closing this list.
+
+## Lake checks
+
+The old picture showed a single cabin. The new one draws the nine cabins, boat, sauna and their reflections from the same clock. A comparison with Son Daven and Ridgeline led to more separation between type and terrain. I checked the seven stops, the scene at 1440 and 390, the narrow and landscape layouts and the end of the page. The canvas count inside the lake goes back to zero after leaving. The 195 px layout keeps the walkthrough text and the final interactive lake. Phone checks used Chromium emulation.
