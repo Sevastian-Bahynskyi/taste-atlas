@@ -1,0 +1,48 @@
+/* Hand-written: styles of r11-grain-palettes, scoped to .t-r11-grain-palettes. Uses grain-gradient.css for the still. */
+.t-r11-grain-palettes { background: #0b0a0d; }
+.t-r11-grain-palettes .host { outline: none; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; container-type: size;
+  --ink: #f4f1ec; --ink2: color-mix(in oklab, #f4f1ec 62%, transparent); --line: color-mix(in oklab, #f4f1ec 22%, transparent); --chip: color-mix(in oklab, #0b0a0d 30%, transparent);
+  color: var(--ink); font-family: "Geist", system-ui, sans-serif; }
+.t-r11-grain-palettes .host.pale { --ink: #1c1a20; --ink2: color-mix(in oklab, #1c1a20 60%, transparent); --line: color-mix(in oklab, #1c1a20 20%, transparent); --chip: color-mix(in oklab, #ffffff 35%, transparent); }
+.t-r11-grain-palettes .host > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.t-r11-grain-palettes .still { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.t-r11-grain-palettes .host.css .still { opacity: 1; }
+.t-r11-grain-palettes .host.css > canvas { visibility: hidden; }
+
+.t-r11-grain-palettes .top { position: absolute; left: max(16px, 3.2cqw); right: max(16px, 3.2cqw); top: max(14px, 3cqh); display: flex; justify-content: space-between; align-items: baseline;
+  font: 500 11px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); pointer-events: none; }
+.t-r11-grain-palettes .top b { color: var(--ink); font-weight: 600; }
+.t-r11-grain-palettes .name { position: absolute; left: max(16px, 3.2cqw); top: max(40px, 11cqh); max-width: 62cqw; pointer-events: none; }
+.t-r11-grain-palettes .host.low .name { top: auto; bottom: max(92px, 24cqh); }
+.t-r11-grain-palettes .name h2 { margin: 0; font: 400 clamp(34px, 8.4cqw, 112px)/.92 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; }
+.t-r11-grain-palettes .name h2.in { animation: r11gp-in .8s cubic-bezier(.2, .8, .2, 1) both; }
+.t-r11-grain-palettes .name p { margin: .7em 0 0; font: 500 11px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+@keyframes r11gp-in { from { opacity: 0; transform: translateY(.18em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+.t-r11-grain-palettes .foot { position: absolute; left: max(16px, 3.2cqw); right: max(16px, 3.2cqw); bottom: max(14px, 3cqh); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.t-r11-grain-palettes .stops { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; flex-wrap: wrap; }
+.t-r11-grain-palettes .stops li { display: flex; align-items: center; gap: 7px; font: 500 10px/1.25 "Geist Mono", ui-monospace, monospace; color: var(--ink2); }
+.t-r11-grain-palettes .stops i { width: 18px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.t-r11-grain-palettes .ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.t-r11-grain-palettes .seg { display: flex; padding: 3px; border-radius: 999px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.t-r11-grain-palettes button { appearance: none; border: 0; background: none; color: var(--ink2); font: 500 11px/1 "Geist", system-ui, sans-serif; cursor: pointer;
+  transition: color .2s, background-color .2s, transform .15s cubic-bezier(.2, .8, .2, 1); -webkit-tap-highlight-color: transparent; }
+.t-r11-grain-palettes .seg button { padding: 7px 11px; border-radius: 999px; }
+.t-r11-grain-palettes .seg button[aria-pressed="true"] { color: var(--ink); background: color-mix(in oklab, var(--ink) 14%, transparent); }
+.t-r11-grain-palettes .arrows { display: flex; gap: 6px; }
+.t-r11-grain-palettes .arrows button { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--chip); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.t-r11-grain-palettes .arrows svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.t-r11-grain-palettes button:active { transform: scale(.94); }
+.t-r11-grain-palettes button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .t-r11-grain-palettes button:hover { color: var(--ink); } }
+
+@container (max-width: 620px) {
+  .t-r11-grain-palettes .foot { flex-direction: column; align-items: stretch; }
+  .t-r11-grain-palettes .stops { gap: 9px; }
+  .t-r11-grain-palettes .stops span { display: none; }
+  .t-r11-grain-palettes .ctl { justify-content: space-between; }
+  .t-r11-grain-palettes .seg button { padding: 6px 9px; font-size: 10px; }
+  .t-r11-grain-palettes .name { max-width: 86cqw; }
+}
+@container (max-height: 380px) { .t-r11-grain-palettes .stops { display: none; } .t-r11-grain-palettes .name p { display: none; } }
+@media (prefers-reduced-motion: reduce) { .t-r11-grain-palettes .name h2.in { animation: none; } .t-r11-grain-palettes .still { transition: none; } }

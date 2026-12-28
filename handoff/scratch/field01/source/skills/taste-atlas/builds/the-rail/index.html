@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Race days at the rail: The Rail, Withers Green</title>
+<meta name="description" content="A racecourse seen from the fence. Four race days, eleven horses each, and they run only while you move. Dates, runners, the going, trains and the finish.">
+<meta name="theme-color" content="#35c45a">
+<meta property="og:title" content="The Rail, Withers Green">
+<meta property="og:description" content="Eleven horses run while you move past the fence. Stop, and they stand still.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A racehorse in black ink on flat green, cut into slices by a white fence">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rail-numbers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/rail.css">
+<script>document.documentElement.className = "js"</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#days">Skip to the race days</a>
+
+<header class="top">
+  <a class="mark" href="#start">The Rail</a>
+  <p class="left" aria-hidden="true"><b>8</b> <span>furlongs to go</span></p>
+  <nav aria-label="Main">
+    <a href="#days"><span class="more">Race </span>days</a>
+    <a href="#going">The going</a>
+    <a href="#stand">Tickets</a>
+  </nav>
+</header>
+
+<main>
+  <section class="open" id="start">
+    <h1>They run when you do.</h1>
+    <div class="rail" data-scene="open" tabindex="0" role="group" aria-label="The fence, with horses behind it. Left and right arrow keys move it.">
+      <div class="print"></div><div class="fence"><div class="bars"></div></div>
+    </div>
+    <div class="foot">
+      <p>A racecourse, seen from the fence. Scroll, and the bars go by. Stop, and the horses stand still.</p>
+      <button type="button" class="lift" aria-pressed="false">Lift the fence</button>
+    </div>
+  </section>
+
+  <section class="race" id="race" aria-label="The race">
+    <div class="hold">
+      <div class="rail" data-scene="race" tabindex="0" role="group" aria-label="The race, seen through the fence. Left and right arrow keys move it.">
+        <div class="print"></div><div class="fence"><div class="bars"></div></div>
+      </div>
+      <div class="boards">
+        <p class="board">One mile, eleven horses. They come past you from the left.</p>
+        <p class="board">From here you never see a whole horse. You see a cap, a nose, a number.</p>
+        <p class="board">They are gone in eleven seconds. You can take longer.</p>
+      </div>
+      <div class="say">
+        <h2>Without the fence</h2>
+        <p>This picture has not moved since you came. It is six drawings of a stride, cut into slices and laid side by side. The fence hides most of them. Your movement does the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="still" id="still">
+    <div class="hold">
+      <canvas class="plate" aria-hidden="true"></canvas>
+      <div class="say">
+        <h2>One stride, six drawings</h2>
+        <p>A racehorse takes about <a href="https://doi.org/10.2460/ajvr.1987.48.05.880">two and a half strides a second</a>, and each one covers <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8859998/">more than seven metres</a>.</p>
+      </div>
+      <ol class="six">
+        <li>One hind foot lands</li><li>The other hind foot</li><li>One forefoot</li><li>The leading forefoot</li><li>The last foot leaves</li><li>No foot on the ground</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="going" id="going">
+    <div class="words">
+      <h2>How soft is the ground?</h2>
+      <p>Racing people call it the going. It decides which horse is happy, and which shoes you should wear. Move the slats, or pick one.</p>
+      <div class="picks" role="group" aria-label="The going">
+        <button type="button" aria-pressed="false">Firm</button>
+        <button type="button" aria-pressed="true">Good</button>
+        <button type="button" aria-pressed="false">Soft</button>
+      </div>
+      <dl class="means">
+        <div><dt>Firm</dt><dd>A hoof marks the grass and no more. The race is loud and fast. Any shoes will do.</dd></div>
+        <div><dt>Good</dt><dd>A hoof goes in as deep as your thumbnail. Most horses like this best. Any shoes will do.</dd></div>
+        <div><dt>Soft</dt><dd>The whole foot goes in, and some of the turf comes over the fence. Wear boots.</dd></div>
+      </dl>
+    </div>
+    <div class="slats" tabindex="0" role="group" aria-label="Three kinds of ground behind one set of slats. Up and down arrow keys move them."><canvas></canvas><div class="louvre"></div></div>
+  </section>
+
+  <section class="days" id="days">
+    <div class="top-line">
+      <h2>Four race days</h2>
+      <p>Each day has its own runners and its own colours. All four fields hang on the same eleven pegs. Pick a day, and the fence moves over by one slice.</p>
+    </div>
+    <form class="pick-day">
+      <fieldset><legend class="vh">Choose a race day</legend>
+          <label><input type="radio" name="day" value="d1" checked><span><b>Fri 11 June</b> First Cut</span></label>
+          <label><input type="radio" name="day" value="d2"><span><b>Sat 10 July</b> The Long Evening</span></label>
+          <label><input type="radio" name="day" value="d3"><span><b>Sat 21 Aug</b> Dry Ground</span></label>
+          <label><input type="radio" name="day" value="d4"><span><b>Sun 26 Sept</b> Last Swallow</span></label>
+      </fieldset>
+    </form>
+    <div class="pegs" aria-hidden="true"><canvas></canvas><div class="fence"><div class="bars"></div></div></div>
+    <div class="card">
+      <p class="how">Nobody takes bets here. Pick a horse to follow, and the photo at the end will tell you how it ran.</p>
+        <article class="day" id="d1" data-date="2027-06-11" data-short="Fri 11 June" data-long="Friday 11 June" data-name="First Cut" data-gate="11.30" data-first="12.00" data-home="18.16">
+          <h3>First Cut, Friday 11 June</h3>
+          <p>The hay is in and the evenings are long. Gates 11.30, first race 12.00.</p>
+          <ol class="runners">
+            <li data-silk="#ff4b2b plain #ff4b2b #ffd62e #ffd62e" data-finish="9" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">1</b><span class="name">Left at the Gate</span><span class="note">Slow to start, then sorry about it</span></button></li>
+            <li data-silk="#ffd62e hoops #ff4b2b #ffd62e #ff4b2b" data-finish="2" data-by="a head"><button type="button" aria-pressed="false"><b class="no">2</b><span class="name">Second Post</span><span class="note">Runs best behind somebody</span></button></li>
+            <li data-silk="#ff4b2b spots #ffffff #ffffff #ff4b2b" data-finish="6" data-by="a short head"><button type="button" aria-pressed="false"><b class="no">3</b><span class="name">Hold My Hat</span><span class="note">Pulls hard for half a mile</span></button></li>
+            <li data-silk="#ff4b2b sash #ffffff #ff4b2b #ffffff" data-finish="1" data-by=""><button type="button" aria-pressed="false"><b class="no">4</b><span class="name">Late for Lunch</span><span class="note">Comes with one long run</span></button></li>
+            <li data-silk="#ffd62e halves #ffffff #ffffff #ffd62e" data-finish="5" data-by="a head"><button type="button" aria-pressed="false"><b class="no">5</b><span class="name">Polite Cough</span><span class="note">Sits in the middle and waits</span></button></li>
+            <li data-silk="#ffd62e chevron #ff4b2b #ff4b2b #ffffff" data-finish="8" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">6</b><span class="name">Tin Whistle</span><span class="note">First out, every time</span></button></li>
+            <li data-silk="#ff4b2b diamond #ffd62e #ffd62e #ff4b2b" data-finish="3" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">7</b><span class="name">Small Thunder</span><span class="note">Hates mud, loves a crowd</span></button></li>
+            <li data-silk="#ffd62e stripes #ff4b2b #ff4b2b #ffd62e" data-finish="10" data-by="a head"><button type="button" aria-pressed="false"><b class="no">8</b><span class="name">Borrowed Boots</span><span class="note">First race on this course</span></button></li>
+            <li data-silk="#ffd62e plain #ffd62e #ff4b2b #ffffff" data-finish="4" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">9</b><span class="name">No Relation</span><span class="note">Often mistaken for number five</span></button></li>
+            <li data-silk="#ff4b2b hoops #ffffff #ffffff #ffd62e" data-finish="7" data-by="a length"><button type="button" aria-pressed="false"><b class="no">10</b><span class="name">Wet Paint</span><span class="note">Nobody gets close</span></button></li>
+            <li data-silk="#ffffff sash #ffd62e #ffd62e #ffffff" data-finish="11" data-by="a length"><button type="button" aria-pressed="false"><b class="no">11</b><span class="name">Ask Again Later</span><span class="note">Finishes when it is ready</span></button></li>
+          </ol>
+        </article>
+        <article class="day" id="d2" data-date="2027-07-10" data-short="Sat 10 July" data-long="Saturday 10 July" data-name="The Long Evening" data-gate="16.15" data-first="17.00" data-home="21.46">
+          <h3>The Long Evening, Saturday 10 July</h3>
+          <p>First race at five. The last one runs into the sunset. Gates 16.15, first race 17.00.</p>
+          <ol class="runners">
+            <li data-silk="#2b3dff plain #2b3dff #ffa3d6 #ffa3d6" data-finish="3" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">1</b><span class="name">Open Window</span><span class="note">Likes room on the outside</span></button></li>
+            <li data-silk="#2b3dff spots #ffffff #ffffff #2b3dff" data-finish="1" data-by=""><button type="button" aria-pressed="false"><b class="no">2</b><span class="name">Quiet Carriage</span><span class="note">You only notice it at the end</span></button></li>
+            <li data-silk="#ffa3d6 halves #2b3dff #2b3dff #ffa3d6" data-finish="7" data-by="a head"><button type="button" aria-pressed="false"><b class="no">3</b><span class="name">Salt and Vinegar</span><span class="note">Sharp from the start</span></button></li>
+            <li data-silk="#2b3dff sash #ffa3d6 #2b3dff #ffffff" data-finish="2" data-by="a short head"><button type="button" aria-pressed="false"><b class="no">4</b><span class="name">Nearly There</span><span class="note">Second four times this year</span></button></li>
+            <li data-silk="#ffa3d6 chevron #ffffff #ffa3d6 #ffffff" data-finish="9" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">5</b><span class="name">Plan B</span><span class="note">Changes its mind at the bend</span></button></li>
+            <li data-silk="#ffa3d6 diamond #2b3dff #2b3dff #2b3dff" data-finish="5" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">6</b><span class="name">Good Question</span><span class="note">Has beaten better horses once</span></button></li>
+            <li data-silk="#2b3dff diamond #ffffff #ffffff #2b3dff" data-finish="4" data-by="a head"><button type="button" aria-pressed="false"><b class="no">7</b><span class="name">Long Shadow</span><span class="note">Best after eight in the evening</span></button></li>
+            <li data-silk="#ffa3d6 stripes #2b3dff #ffa3d6 #2b3dff" data-finish="8" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">8</b><span class="name">Eleven Cousins</span><span class="note">Brings its own supporters</span></button></li>
+            <li data-silk="#ffffff plain #ffffff #2b3dff #ffa3d6" data-finish="10" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">9</b><span class="name">Swift Half</span><span class="note">Quick over a short distance</span></button></li>
+            <li data-silk="#2b3dff hoops #ffa3d6 #ffa3d6 #ffffff" data-finish="6" data-by="a length"><button type="button" aria-pressed="false"><b class="no">10</b><span class="name">Keep the Change</span><span class="note">Generous with its lead</span></button></li>
+            <li data-silk="#ffa3d6 plain #ffa3d6 #ffffff #2b3dff" data-finish="11" data-by="a length"><button type="button" aria-pressed="false"><b class="no">11</b><span class="name">Moth Season</span><span class="note">Runs towards the light</span></button></li>
+          </ol>
+        </article>
+        <article class="day" id="d3" data-date="2027-08-21" data-short="Sat 21 Aug" data-long="Saturday 21 August" data-name="Dry Ground" data-gate="11.30" data-first="12.00" data-home="18.16">
+          <h3>Dry Ground, Saturday 21 August</h3>
+          <p>Loud hooves, straw hats, not much shade. Gates 11.30, first race 12.00.</p>
+          <ol class="runners">
+            <li data-silk="#ff8a1c plain #ff8a1c #6a2be0 #6a2be0" data-finish="4" data-by="a head"><button type="button" aria-pressed="false"><b class="no">1</b><span class="name">Loose Change</span><span class="note">You hear it before you see it</span></button></li>
+            <li data-silk="#6a2be0 hoops #ffffff #ff8a1c #6a2be0" data-finish="6" data-by="a length"><button type="button" aria-pressed="false"><b class="no">2</b><span class="name">Warm Bonnet</span><span class="note">Took its first race in May</span></button></li>
+            <li data-silk="#ffffff diamond #ff8a1c #ffffff #ff8a1c" data-finish="10" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">3</b><span class="name">Paper Kite</span><span class="note">Light, and blown about a little</span></button></li>
+            <li data-silk="#ff8a1c halves #ffffff #ffffff #ff8a1c" data-finish="2" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">4</b><span class="name">Two Sugars</span><span class="note">Stirred up before the start</span></button></li>
+            <li data-silk="#6a2be0 sash #ff8a1c #ff8a1c #6a2be0" data-finish="1" data-by=""><button type="button" aria-pressed="false"><b class="no">5</b><span class="name">Runaway Tent</span><span class="note">Hard to stop once it goes</span></button></li>
+            <li data-silk="#ff8a1c stripes #ffffff #6a2be0 #ff8a1c" data-finish="5" data-by="a short head"><button type="button" aria-pressed="false"><b class="no">6</b><span class="name">Stubble Field</span><span class="note">Local, trained four miles away</span></button></li>
+            <li data-silk="#ff8a1c spots #6a2be0 #ff8a1c #ffffff" data-finish="8" data-by="a head"><button type="button" aria-pressed="false"><b class="no">7</b><span class="name">Count to Ten</span><span class="note">Waits, then waits a bit more</span></button></li>
+            <li data-silk="#6a2be0 plain #6a2be0 #ffffff #ff8a1c" data-finish="3" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">8</b><span class="name">Not My Dog</span><span class="note">Answers to nobody</span></button></li>
+            <li data-silk="#ff8a1c chevron #6a2be0 #ff8a1c #6a2be0" data-finish="7" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">9</b><span class="name">Brass Button</span><span class="note">Neat, and rarely out of place</span></button></li>
+            <li data-silk="#ff8a1c hoops #6a2be0 #ff8a1c #6a2be0" data-finish="9" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">10</b><span class="name">Heavy Kettle</span><span class="note">Slow to boil</span></button></li>
+            <li data-silk="#6a2be0 diamond #ffffff #ff8a1c #ffffff" data-finish="11" data-by="a length"><button type="button" aria-pressed="false"><b class="no">11</b><span class="name">Hay Fever</span><span class="note">Wants to be home by August</span></button></li>
+          </ol>
+        </article>
+        <article class="day" id="d4" data-date="2027-09-26" data-short="Sun 26 Sept" data-long="Sunday 26 September" data-name="Last Swallow" data-gate="10.30" data-first="11.15" data-home="17.16">
+          <h3>Last Swallow, Sunday 26 September</h3>
+          <p>The last day of the year. Bring a coat. Gates 10.30, first race 11.15.</p>
+          <ol class="runners">
+            <li data-silk="#9c1038 plain #9c1038 #a6e3ff #a6e3ff" data-finish="5" data-by="a head"><button type="button" aria-pressed="false"><b class="no">1</b><span class="name">Odd Sock</span><span class="note">Never runs the same race twice</span></button></li>
+            <li data-silk="#a6e3ff hoops #9c1038 #a6e3ff #9c1038" data-finish="3" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">2</b><span class="name">Conker King</span><span class="note">Hard, round and in season</span></button></li>
+            <li data-silk="#a6e3ff stripes #ffffff #9c1038 #ffffff" data-finish="7" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">3</b><span class="name">First Frost</span><span class="note">Better when it is cold</span></button></li>
+            <li data-silk="#9c1038 diamond #ffffff #9c1038 #ffffff" data-finish="1" data-by=""><button type="button" aria-pressed="false"><b class="no">4</b><span class="name">Windfall</span><span class="note">Dropped into this race by luck</span></button></li>
+            <li data-silk="#a6e3ff sash #ffffff #ffffff #9c1038" data-finish="2" data-by="a nose"><button type="button" aria-pressed="false"><b class="no">5</b><span class="name">Back by Six</span><span class="note">Goes home the quick way</span></button></li>
+            <li data-silk="#ffffff halves #a6e3ff #a6e3ff #9c1038" data-finish="9" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">6</b><span class="name">Lost Glove</span><span class="note">Its brother ran in June</span></button></li>
+            <li data-silk="#9c1038 chevron #a6e3ff #9c1038 #a6e3ff" data-finish="10" data-by="a length"><button type="button" aria-pressed="false"><b class="no">7</b><span class="name">Damp Match</span><span class="note">Takes some lighting</span></button></li>
+            <li data-silk="#a6e3ff plain #a6e3ff #ffffff #ffffff" data-finish="4" data-by="a length"><button type="button" aria-pressed="false"><b class="no">8</b><span class="name">Fog on the Line</span><span class="note">Appears suddenly</span></button></li>
+            <li data-silk="#9c1038 spots #ffffff #9c1038 #a6e3ff" data-finish="8" data-by="a head"><button type="button" aria-pressed="false"><b class="no">9</b><span class="name">Old Penny</span><span class="note">Eleven years old and still keen</span></button></li>
+            <li data-silk="#9c1038 stripes #a6e3ff #a6e3ff #9c1038" data-finish="6" data-by="a neck"><button type="button" aria-pressed="false"><b class="no">10</b><span class="name">Home Time</span><span class="note">Knows where the gate is</span></button></li>
+            <li data-silk="#a6e3ff diamond #9c1038 #9c1038 #ffffff" data-finish="11" data-by="half a length"><button type="button" aria-pressed="false"><b class="no">11</b><span class="name">Winter Coat</span><span class="note">Already growing one</span></button></li>
+          </ol>
+        </article>
+    </div>
+  </section>
+
+  <section class="stand" id="stand">
+    <div class="advice">
+      <h2>How to stand at the rail</h2>
+      <p>Come to the last two hundred metres. Put your elbows on the top bar. You will feel it in the ground first, then hear it, and then it is past you.</p>
+      <p>The rail is nine hundred metres long and nobody owns a place on it. Keep your hands, hats and dogs on your own side.</p>
+      <dl class="facts">
+        <div><dt>At the rail</dt><dd>£14, under 18 free</dd></div>
+        <div><dt>By train</dt><dd>Withers Green Halt, then nine minutes on foot, downhill</dd></div>
+        <div><dt>By car</dt><dd>The top field, £5. It closes when it is wet</dd></div>
+        <div><dt>With a wheelchair</dt><dd>A flat path and a lower rail by the post</dd></div>
+      </dl>
+    </div>
+    <form class="get" novalidate>
+      <div class="ticket">
+          <p class="head"><b>The Rail</b> <span>Withers Green</span> <span class="admits">Admits one</span></p>
+        <div class="window" tabindex="0" role="group" aria-label="The ticket window. Left and right arrow keys pull the card."><canvas></canvas><div class="fence"><div class="bars"></div></div></div>
+        <div class="pull" role="group" aria-label="What the ticket shows">
+          <button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Gate</button><button type="button" aria-pressed="false">Home</button>
+        </div>
+        <p class="reads" aria-live="polite">Friday 11 June, First Cut. One person.</p>
+      </div>
+      <div class="ask">
+        <label>Day
+          <select name="when"></select>
+        </label>
+        <div class="count"><span id="many">People</span>
+          <button type="button" aria-label="One fewer">−</button><output aria-labelledby="many">1</output><button type="button" aria-label="One more">+</button>
+        </div>
+        <button type="submit" class="go">Keep this ticket, £14</button>
+        <p class="note" role="status">This is an example. No ticket is sold, and nothing you choose leaves this page.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="finish" id="finish">
+    <div class="hold">
+      <h2>The finish</h2>
+      <p class="why">The camera at the post is a fence with one gap, and the gap never moves. The film runs past it. So from right to left you see time: first the nose, then the tail. What stands still becomes a line, and so does a hoof that stands on it.</p>
+      <div class="film" tabindex="0" role="group" aria-label="The photo finish. It develops as you scroll. Left and right arrow keys move the film."><div class="strip"><canvas></canvas></div><div class="slit"></div></div>
+      <ol class="result" aria-label="Result"></ol>
+      <noscript><p>The photo is made by a script, and scripts are off. The race days above are complete without it.</p></noscript>
+      <p class="yours" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="end" id="end">
+  <h2 class="last">Now you can stop.</h2>
+  <div class="rail" tabindex="0" role="group" aria-label="The fence at the end of the page. A horse stands behind it. Left and right arrow keys move it.">
+    <div class="print"></div><div class="fence"><div class="bars"></div></div>
+  </div>
+  <div class="small">
+    <p>The Rail is an invented racecourse and this page is an example. There are no races, no tickets and no bets.</p>
+    <p><a href="#start">Run it again</a> <a href="#days">Another race day</a></p>
+  </div>
+</footer>
+<script src="../way-back.js" defer></script>
+</body>
+</html>

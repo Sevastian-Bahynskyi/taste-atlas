@@ -1,0 +1,20 @@
+{
+ "note": "Shared picture kit for lenses, transitions, carousels and galleries. 640x800 WebP, generated (Gemini 3 Pro Image), no real people, no brands. Pick by tag; see the atlas's techniques/recipes/inputs.json for what each shader suits.",
+ "photos": [
+  {"id": "portrait-1", "tags": ["portrait", "photo", "dark"], "alt": "Woman with dark curly hair, studio light"},
+  {"id": "portrait-2", "tags": ["portrait", "photo", "dark"], "alt": "Bearded man in a cream sweater, studio light"},
+  {"id": "portrait-3", "tags": ["portrait", "photo", "warm"], "alt": "Older woman laughing on a city street"},
+  {"id": "portrait-4", "tags": ["portrait", "photo", "bold"], "alt": "Person in a blue jacket against an orange wall"},
+  {"id": "product-1", "tags": ["product", "photo", "warm"], "alt": "Ceramic bottle with a brass cap on travertine"},
+  {"id": "product-2", "tags": ["product", "photo", "warm"], "alt": "Sage headphones on travertine"},
+  {"id": "product-3", "tags": ["product", "photo", "bold"], "alt": "Glossy red sneaker floating on blue"},
+  {"id": "arch-1", "tags": ["architecture", "photo", "bold"], "alt": "Curved white balconies against blue sky"},
+  {"id": "arch-2", "tags": ["architecture", "photo", "dark"], "alt": "Concrete stairwell cut by sunlight"},
+  {"id": "arch-3", "tags": ["night", "architecture", "photo", "dark"], "alt": "Rainy street at night with neon reflections"},
+  {"id": "nature-1", "tags": ["landscape", "photo", "soft"], "alt": "Pink sand dunes at dawn"},
+  {"id": "nature-2", "tags": ["landscape", "photo", "soft"], "alt": "Misty pine valley at dawn"},
+  {"id": "texture-1", "tags": ["flowers", "photo", "warm"], "alt": "Tulips and ranunculus on dark green"},
+  {"id": "texture-2", "tags": ["water", "landscape", "photo"], "alt": "Turquoise water with sunlight caustics"}
+ ],
+ "pairs": [["portrait-1", "portrait-2"], ["product-1", "product-2"], ["arch-1", "arch-2"], ["nature-1", "nature-2"]]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.style.colorScheme=localStorage.theme||""}catch{}</script>
+<link rel="stylesheet" href="/kit/kit.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main class="lost">
+  <a class="wordmark" href="/">TODO Name</a>
+  <div class="stack" style="--gap:var(--space-5)">
+    <h1>This page is not here</h1>
+    <p class="lede" id="why">The address may be old, or one letter off.</p>
+    <a class="btn" href="/"><span>Go to the front page</span></a>
+  </div>
+  <!-- the three places people most often want; real links, never a joke alone -->
+  <nav class="cluster" style="--gap:var(--space-5)" aria-label="Popular pages"><a href="/">TODO First</a><a href="/">TODO Second</a><a href="/">TODO Third</a></nav>
+</main>
+<script>
+// say what was asked for, so a typo can be seen
+const path = decodeURIComponent(location.pathname);
+if (path.length < 80) document.getElementById("why").textContent = `Nothing lives at ${path}. The address may be old, or one letter off.`;
+</script>
+</body>
+</html>

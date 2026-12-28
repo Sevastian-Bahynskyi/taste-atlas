@@ -1,0 +1,81 @@
+/* Havelod. One garden you walk through, from low sun to lanterns. Pictures carry the colour; the page adds paper and fat italic
+   letters. Red is what you press or pick, blue is water. */
+@font-face { font-family: Shrikhand; src: url(../fonts/shrikhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url(../fonts/albert-sans.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  color-scheme: light; /* the page has its own evening */
+  --pink: #ffe3e8; --white: #fff8f5; --ink: #0f3b2b; --deep: #07231a; --red: #c9181a; --sun: #ffb81f; --blue: #1f63bd; --plum: #6a1f55;
+  --paper: var(--white); --accent: var(--red);
+  --font-display: Shrikhand, "Cooper Black", Georgia, serif; --font-text: "Albert Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.015em; --display-leading: 0.98; --radius-control: 99em;
+  --base-min: 1.125; --base-max: 1.25;
+  --side: max(1rem, env(safe-area-inset-left), min(4vw, 5rem));
+  --blend: 13vh; /* how far two places run into each other */
+}
+html { scrollbar-gutter: auto; background: var(--deep); scroll-padding-top: 4.5rem; }
+body { font-weight: 500; background: none; overflow-x: clip; }
+h2 { font-size: clamp(2.5rem, 11.4vw, 5rem); text-wrap: balance; }
+@media (min-width: 56.01rem) { h2 { font-size: clamp(2.8rem, 5vw, 6.5rem); } }
+h3 { font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.1; }
+p { text-wrap: pretty; }
+.btn { --btn-h: 3.5rem; --btn-font: var(--font-display); --btn-size: 1.3rem; --btn-weight: 400; }
+.btn { text-shadow: none; }
+.btn[data-variant="quiet"] { --btn-bg: var(--white); --btn-ink: var(--ink); }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 8px var(--white); }
+html:not(.js) .js-only { display: none !important; }
+[hidden] { display: none !important; }
+.js .scene:not(.near) i { background-image: none !important; } /* fetched when you come near (walk.js) */
+
+/* ---- A place ----
+   A picture of ground with things standing on it by their place in the garden: --x --y --w --h in the picture's own units.
+   Each place runs into the one before it, so there is no edge anywhere on the way to the gate. */
+.scene { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--ink); }
+.scene > * { grid-area: 1 / 1; position: relative; }
+.scene + .scene { margin-top: calc(-1 * var(--blend)); }
+.scene::before { content: ""; grid-area: 1 / 1; position: absolute; inset: 0; z-index: -2; background: var(--lawn) 50% 0 / var(--tile, 24rem); }
+/* a picture narrower than the page also fades into the lawn at its sides */
+:is(.both, .ripe, .gifts) > .plot > :is(picture, .days) { --l: linear-gradient(90deg, #0000, #000 7%, #000 93%, #0000), linear-gradient(#0000, #000 var(--blend), #000 94%, #0000); -webkit-mask: var(--l); -webkit-mask-composite: source-in; mask: var(--l); mask-composite: intersect; }
+.scene + .scene::before, .scene + .wall > .plot > picture { -webkit-mask-image: linear-gradient(#0000, #000 var(--blend)); mask-image: linear-gradient(#0000, #000 var(--blend)); }
+.plot { align-self: start; z-index: -1; aspect-ratio: var(--fw) / var(--fh); width: var(--across, 100%); justify-self: center; }
+.plot picture, .plot picture img { display: block; width: 100%; height: 100%; }
+.plot > :is(picture, .days) { position: absolute; inset: 0; }
+.at { position: absolute; left: calc((var(--x) - var(--fx)) / var(--fw) * 100%); top: calc((var(--y) - var(--fy)) / var(--fh) * 100%); width: calc(var(--w) / var(--fw) * 100%); height: calc(var(--h) / var(--fh) * 100%); }
+.words { align-self: start; padding: calc(var(--blend) + 1rem) var(--side) 0; }
+.words { pointer-events: none; } .words > * { pointer-events: auto; } .first .words > * { width: fit-content; }
+.words p { text-shadow: 0 0 10px #a9e35acc, 0 0 22px #a9e35a; font-size: clamp(1.125rem, 4.6vw, 1.375rem); line-height: 1.4; font-weight: 600; max-width: 27em; margin-block-start: 0.8rem; }
+
+/* Paper: tags, labels, answers. By daylight the small words lie on it too, because grass is too busy to read on. */
+:is(.first, .wall, .both) > .words > p:not(.actions, .answer) { text-shadow: none; background: var(--white); padding: 0.7rem 1.05rem; border-radius: 0.3rem; box-shadow: 0 2px 3px #0a2a1255, 0 8px 18px #0a2a1240; }
+.answer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; min-height: 2.9rem; }
+.answer .said:not(:empty) { text-shadow: none; background: var(--white); color: var(--ink); padding: 0.55rem 0.95rem; border-radius: 0.3rem; box-shadow: 0 2px 3px #0a2a1255, 0 8px 18px #0a2a1240; }
+.undo { min-height: 44px; padding: 0 0.9rem; border-radius: 99em; background: var(--ink); color: var(--white); font-weight: 700; }
+
+.top { position: fixed; z-index: 20; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: max(0.5rem, env(safe-area-inset-top)) var(--side) 0; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.top a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: var(--white); }
+.top .name { font: 1.6rem var(--font-display); justify-self: start; text-shadow: 0 1px 2px #07231a, 0 0 14px #07231acc; }
+.top nav { grid-column: 3; justify-self: end; display: flex; gap: 0.3rem; }
+.top nav a { white-space: nowrap; padding: 0 0.9rem; border-radius: 99em; background: #07231ad9; font-weight: 700; }
+@media (hover: hover) { .top nav a:hover { background: var(--red); } .undo:hover { background: var(--red); } }
+.hour { grid-column: 2; display: flex; gap: 0.6rem; align-items: baseline; padding: 0.45rem 1rem; border-radius: 0.3rem; background: var(--white); color: var(--ink); font-weight: 700; box-shadow: 0 2px 4px #07231a55; white-space: nowrap; }
+.hour time { font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 56rem) { .top { grid-template-columns: auto 1fr; } .top nav { display: none; } .hour { justify-self: end; } }
+
+/* ---- Beds, the can and the water ---- */
+.bed { pointer-events: none; }
+.bed canvas, .bed img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bed img.rise { opacity: 0; transform-origin: 50% 88%; }
+.press { cursor: pointer; }
+.stake { width: auto; height: auto; min-height: 44px; display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; font-size: min(clamp(0.95rem, 1.25vw, 1.15rem), 4.6vw); font-weight: 600; z-index: 2; transform: translateY(-50%); }
+.stake::before { content: ""; position: absolute; inset: 50% -0.62em; margin-block: -0.92em; z-index: -1; background: var(--white); border-radius: 0.2rem; box-shadow: 0 2px 3px #0a2a1266, 0 5px 12px #0a2a1240; }
+.stake b { font-weight: 800; }
+.stake[aria-disabled] { cursor: default; }
+@media (hover: hover) { .stake:not([aria-disabled]):hover::before, .press:hover + .stake::before { background: var(--sun); } }
+/* .can sits where the hand holds it; its parts hang around that point, so turning round keeps the hand in place */
+.can { position: absolute; z-index: 3; pointer-events: none; width: calc(var(--size) / var(--fw) * 100%); aspect-ratio: 100 / 92; left: calc((var(--x) - var(--fx)) / var(--fw) * 100%); top: calc((var(--y) - var(--fy)) / var(--fh) * 100%); }
+.can i { position: absolute; left: -60%; top: -60%; width: 100%; height: 100%; background: url(../pictures/can.webp) 0 0 / 300% 300%; transform-origin: 60% 60%; transition: transform 0.18s; }
+.can-body { pointer-events: auto; cursor: grab; touch-action: none; clip-path: inset(18% 0 0); transform: translateY(calc(var(--up) * -4%)) scaleX(var(--side)); }
+.can.held .can-body { cursor: grabbing; }
+.can .can-shade { background-image: url(../pictures/can-shadow.webp); opacity: calc(1 - var(--up) * 0.4); transform: translate(calc(2% + var(--up) * 9%), calc(2% + var(--up) * 16%)) scaleX(var(--side)); }
+.can canvas { position: absolute; width: 62%; }

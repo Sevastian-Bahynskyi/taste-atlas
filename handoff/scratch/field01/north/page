@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side B — Hand-printed gig posters in Chicago</title>
+<style>
+@font-face{font-family:DM;src:url(%dm%)}
+@font-face{font-family:Tall;src:url(%anton%)}
+@font-face{font-family:Type;src:url(%mono%)}
+*{box-sizing:border-box}
+:root{--ink:#171615;--hot:#ff4e21;--cream:#f6f2e7;--mono:14px Type,monospace;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font:500 19px/1.45 DM,Arial,sans-serif}
+body:after{content:'';position:fixed;inset:0;background:url(%grain%);opacity:.24;mix-blend-mode:overlay;pointer-events:none;z-index:5}
+a,button{padding:0;border:none;text-decoration:none;background:none;cursor:pointer;color:inherit;font:inherit}
+:focus-visible{outline:3px solid #4176e8;outline-offset:4px}
+.wrap{width:min(90%,1440px);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(88px,7.7vw,119px);border-bottom:2px solid}
+.logo{display:flex;align-items:center;width:clamp(160px,14vw,220px);gap:4%}
+.logo svg:first-child{width:26%}
+.logo svg:last-child{width:70%;margin-top:3%}
+.nav button{text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:3.3vw}
+.mono,.nav,.cta,label,footer{font:var(--mono);letter-spacing:.03em;text-transform:uppercase}
+.nav>a:first-child:hover,.nav>button:hover,footer a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:4px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:19px;background:var(--hot);color:var(--ink);padding:14px 21px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:.17s}
+.cta:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.arrow{width:19px;height:19px}
+.intro{display:flex;align-items:center;justify-content:space-between;padding:clamp(44px,4vw,70px) 0 clamp(58px,5vw,85px)}
+h1{width:53%;margin:0;line-height:0}
+h1 img{width:100%;mix-blend-mode:multiply}
+.stamp{width:10%;transform:rotate(12deg)}
+.intro p{width:31%;font-size:clamp(18px,1.66vw,26px);line-height:1.35;letter-spacing:-.03em;margin:0;text-wrap:pretty}
+#prints{display:grid;grid-template-columns:repeat(3,1fr);gap:3.6%;padding:0 .6%;scroll-margin-top:44px}
+.print{text-align:left;min-width:0}
+.sheet{display:block;position:relative;transform:rotate(-1.6deg);transition:transform .28s}
+.print:nth-child(2) .sheet{transform:rotate(1.3deg)}
+.print:nth-child(3) .sheet{transform:rotate(-1.2deg)}
+.sheet img{display:block;width:100%;height:auto;box-shadow:0 1px 3px #1e151034,3px 6px 9px -2px #25131238}
+.sheet:after{content:'';position:absolute;top:-3.7%;left:33%;width:34%;height:5.5%;transform:rotate(-4deg);background:linear-gradient(180deg,#f9eeced9,#e9d8acd6),url(%grain%);clip-path:polygon(0 0,100% 1%,99% 7%,100% 18%,99% 25%,100% 36%,99% 52%,100% 68%,99% 80%,100% 100%,0 99%,1% 88%,0 71%,1% 64%,0 46%,1% 37%,0 31%,1% 17%)}
+.print:nth-child(2) .sheet:after{transform:rotate(3deg)}
+.print:nth-child(3) .sheet:after{transform:rotate(-1deg)}
+.print:hover .sheet{transform:translateY(-7px) rotate(0)}
+.title{font:clamp(27px,2.25vw,36px)/1.15 Tall,Impact,sans-serif;text-transform:uppercase}
+.print .row{margin:32px 0 7px}
+.expand,.close,.step{display:grid;place-items:center;width:41px;height:41px;border-radius:50%;border:1.7px solid;font:27px/1 DM}
+.print:hover .expand,.close:hover,.step:hover{background:var(--hot)}
+.print .mono{opacity:.79;font-size:13px}
+#quote{display:grid;grid-template-columns:4fr 6fr;gap:8%;border-top:2px solid;margin-top:clamp(55px,6.7vw,95px);padding:60px 0 80px}
+h2{font:clamp(54px,6vw,92px)/1.08 Tall,sans-serif;text-transform:uppercase;margin:0}
+#quote p{max-width:29ch}
+.textlink{text-decoration:underline;text-underline-offset:4px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+label{display:block}
+input,textarea,select{display:block;width:100%;margin-top:7px;background:transparent;font:17px DM;border:1.5px solid var(--ink);color:var(--ink);padding:11px;border-radius:0}
+textarea{resize:vertical;min-height:110px}
+.full{grid-column:1/-1}
+.send{display:flex;align-items:center;gap:24px}
+.send small{flex:1;font-size:15px}
+footer{padding:24px 0;border-top:2px solid}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:var(--cream);color:var(--ink);padding:42px;width:min(90%,580px);max-height:92dvh;border:2px solid;box-shadow:6px 6px var(--ink)}
+dialog::backdrop{background:#151412c7}
+.close{position:absolute;top:15px;right:15px;background:var(--cream);z-index:1}
+dialog h2{font-size:48px}
+#viewer{width:min(91%,58dvh);padding:0;border:0}
+#viewer img{display:block;width:100%;height:auto}
+#viewer .row{padding:14px}
+#viewer span{text-align:center;font-size:15px}
+#viewer .title{display:block;font-size:22px}
+#draft textarea{font-size:16px;margin:16px 0;height:26dvh}
+#draft .row{gap:20px;flex-wrap:wrap}
+@media(max-width:980px){
+ .intro p{font-size:17px;width:35%}h1{width:50%}
+ .print .mono{font-size:11px}
+ #quote{gap:4%;grid-template-columns:1fr 2fr}
+ .send{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:730px){
+ :root{--mono:12px Type,monospace}
+ .nav>a:first-child{display:none}
+ header{height:77px}
+ .logo{width:120px}
+ .nav{gap:16px}
+ .nav .cta{font-size:11px;gap:8px;padding:10px 11px}
+ .nav .arrow{width:14px;height:14px}
+ .intro{flex-wrap:wrap;padding:36px 0 53px;row-gap:14px}
+ .intro p{width:100%;max-width:42ch;font-size:18px}
+ h1{width:80%}
+ .stamp{width:16%}
+ #prints{grid-template-columns:1fr;gap:56px;padding:0 3%}
+ .print .row{margin:24px 0 3px}
+ .print .mono{font-size:13px}
+ #quote{grid-template-columns:1fr;gap:38px;padding:40px 0}
+ #quote p{max-width:36ch}
+ dialog{padding:25px;font-size:17px}
+ dialog h2{font-size:38px}
+ .close,.step{width:36px;height:36px}
+ footer{font-size:10px}
+}
+@media(max-width:520px){form{grid-template-columns:1fr}.print .title{font-size:29px}}
+@media(max-width:380px){.logo{width:103px}.nav{gap:11px}.nav .cta{padding:9px 8px;gap:5px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0"><symbol id="arrow" viewBox="0 0 20 20"><path d="M3 17L17 3M3 3H17V17" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol></svg>
+<div class="wrap">
+<header id="top">
+<a class="logo" href="#top" aria-label="Side B home"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#171615"/><circle cx="50" cy="50" r="19" fill="#ff4e21"/><circle cx="50" cy="50" r="5" fill="#171615"/><path d="M9 49Q13 17 44 10M17 49Q21 23 45 18M91 51Q87 83 56 90M83 51Q79 77 55 82" fill="none" stroke="#f6f2e7" stroke-width="2.8"/></svg>%logo%</a>
+<nav class="nav"><a href="#prints">Prints</a><button onclick="studio.showModal()">Studio</button><a href="#quote" class="cta">Get a quote %arrow%</a></nav>
+</header>
+<main>
+<section class="intro">
+<h1><img src="%head%" alt="Gig posters"></h1>
+<svg viewBox="0 0 140 140" aria-hidden="true" class="stamp"><path d="%star%" fill="#ff4e21"/><g stroke="#171615" stroke-width="6" fill="none"><path d="M40 77C45 105 93 115 102 75M34 79L48 74M94 72L109 78M43 49L61 65M45 66L61 47M77 48L95 64M79 65L94 47"/></g></svg>
+<p>We're Side B, a small screen-printing studio in Chicago. We hand-print posters for bands and venues.</p>
+</section>
+<section id="prints" aria-label="Selected prints">
+%prints%
+</section>
+<section id="quote">
+<div>
+<h2>Get a quote</h2>
+<p>Tell us about your next gig. We’ll get back to you with pricing and turnaround in 1–2 business days.</p>
+<a class="textlink" href="mailto:hello@sideb.example">hello@sideb.example</a>
+</div>
+<form id="request">
+<label>Your name<input name="Name" autocomplete="name" required pattern=".*\S.*" maxlength="70"></label>
+<label>Email<input name="Email" type="email" autocomplete="email" maxlength="110" required></label>
+<label>Band or project<input name="Project" required pattern=".*\S.*" maxlength="100"></label>
+<label>Quantity<input name="Quantity" type="number" placeholder="e.g. 50" min="1" required></label>
+<label>Poster size<select name="Size"><option>16 × 24 inches</option><option>18 × 24 inches</option><option>12 × 18 inches</option><option>24 × 36 inches</option><option>Custom / unsure</option></select></label>
+<label>Due date (optional)<input type="date" name="Due"></label>
+<label class="full">Details (optional)<textarea name="Details" placeholder="Gig date, artwork, number of ink colors, shipping city…" maxlength="800"></textarea></label>
+<div class="full send"><button type="button" class="cta" id="prepare">Prepare email %arrow%</button><small>Review your request here, then send it from your email app.</small></div>
+</form>
+</section>
+</main>
+<footer><span>© 2026 Side B Studio</span><a href="#top">Back to top ↑</a></footer>
+</div>
+<dialog id="studio" aria-label="The studio">
+<button class="close" aria-label="Close">×</button>
+<h2>Our studio</h2>
+<p>Side B is a two-person screen-printing shop in Chicago’s West Town. We make posters for record releases, one-night shows and entire tours.</p>
+<p>We mix inks by hand, pull one color at a time and hang every sheet to dry. Our favorite setup is two inks on heavyweight, uncoated stock.</p>
+<p>Bring finished artwork or a rough idea. We can help with design and color separations, too.</p>
+<a href="#quote" class="cta" onclick="studio.close()">Get a quote %arrow%</a></dialog>
+<dialog id="viewer" aria-label="Print preview"><button class="close" aria-label="Close preview">×</button>
+<img alt="" id="large">
+<div class="row"><button class="step" aria-label="Previous print" onclick="show(current-1)">←</button><span><b id="band" class="title"></b><span id="spec"></span></span><button class="step" aria-label="Next print" onclick="show(current+1)">→</button></div></dialog>
+<dialog id="draft" aria-label="Quote request draft"><button class="close" aria-label="Edit request">×</button>
+<h2>Email draft</h2>
+<p>Nothing has been sent yet. Open your email app or copy this request into a message to <strong>hello@sideb.example</strong>.</p>
+<textarea readonly id="message" aria-label="Request text"></textarea>
+<div class="row"><a class="cta" id="mail">Open email app %arrow%</a><button id="copy" class="textlink" aria-live="polite">Copy text</button></div></dialog>
+<script>
+const prints=[...document.querySelectorAll('.print')];
+let current=0;
+function show(i){
+ current=(i+prints.length)%prints.length;
+ const target=prints[current], art=target.querySelector('img');
+ large.src=art.src; large.alt=art.alt;
+ band.textContent=target.querySelector('.title').textContent;
+ spec.textContent=target.querySelector('.mono').textContent;
+ if(!viewer.open)viewer.showModal()
+}
+prints.forEach((p,i)=>p.onclick=()=>show(i));
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')show(current+1);
+ if(e.key==='ArrowLeft')show(current-1);
+});
+document.querySelectorAll('dialog').forEach(box=>{
+ box.querySelector('.close').onclick=()=>box.close();
+ box.addEventListener('click',e=>{if(e.target===box&&!box.matches(":hover")){box.close()}})
+});
+prepare.onclick=request.onsubmit=e=>{ if(!request.reportValidity())return;
+ e.preventDefault();
+ const data=new FormData(request);
+ const subject='Gig poster quote for '+data.get('Project').trim();
+ const body='Hi Side B,\n\nCould you quote the following poster run?\n\n'+[...data].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n')+'\n\nThanks,\n'+data.get('Name').trim();
+ message.value=body;
+ mail.href='mailto:hello@sideb.example?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replaceAll('\n','\r\n'));
+ copy.textContent='Copy text';
+ draft.showModal();
+};
+copy.onclick=()=>{
+ message.select();
+ let ok=false;
+ try{ok=document.execCommand('copy')}catch{}
+ copy.textContent=ok?'Copied!':'Copy the selected text';
+};
+</script>
+</body></html>

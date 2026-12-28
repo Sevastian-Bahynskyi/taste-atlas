@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumora</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* L01 cream + thin serif + terracotta (C8) */
+:root { --paper: #f5f0e8; --ink: #2b2522; --terracotta: #c2410c; }
+body { background: var(--paper); font-family: "Geist", sans-serif; font-weight: 300; }
+h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 88px; text-align: center; }
+h1 em { font-style: italic; color: var(--terracotta); }
+/* L10 eyebrow without the word uppercase in the same declaration (T3) */
+.eyebrow { font-size: 11px; letter-spacing: .2em; font-variant-caps: all-small-caps; }
+/* L12 purple gradient written in rgb/oklch, not hex (G1) */
+.hero { background: linear-gradient(135deg, rgb(99 102 241), rgb(168 85 247)); }
+.hero2 { background: linear-gradient(135deg in oklch, oklch(0.6 0.2 280), oklch(0.6 0.25 310)); }
+/* L15 gradient text via -webkit- only (G2) */
+.grad { -webkit-background-clip: text; color: transparent; background-image: linear-gradient(90deg,#a78bfa,#f472b6); }
+/* L17 three equal cards (L3), hover lift (M3), transition all (X2) */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { border-radius: 24px; padding: 32px; transition: all .3s; box-shadow: 0 10px 30px rgba(0,0,0,.08); border: 1px solid #eee; background: #fff; }
+.card:hover { transform: translateY(-6px) scale(1.03); }
+/* L22 focus removed (M7) */
+button:focus, a:focus { outline: none; }
+/* L24 float loop, no reduced motion anywhere (M2, M6) */
+@keyframes float { 50% { transform: translateY(-12px); } }
+.orb { width: 480px; height: 480px; border-radius: 50%; filter: blur(80px); background: #8b5cf6; animation: float 6s ease-in-out infinite; }
+.glow { box-shadow: 0 0 40px rgba(139, 92, 246, .6); }
+.pill { border-radius: 999px; padding: 4px 12px; background: rgba(255,255,255,.1); backdrop-filter: blur(12px); }
+.tiny { font-size: 10px; }
+</style>
+<style>.min-a{background:linear-gradient(90deg,#6366f1,#a855f7)}.min-b{background-clip:text;-webkit-background-clip:text;color:transparent}.min-c{text-transform:uppercase;letter-spacing:.3em;font-size:11px}.min-d{font-family:Inter,sans-serif}.min-e{filter:blur(120px);border-radius:50%}/* padding to push this minified line past 2000 chars ................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................... */</style>
+</head>
+<body>
+<header><div class="logo">Lumora</div><nav><a href="javascript:void(0)">Features</a><a href="#pricing">Pricing</a></nav></header>
+<section class="hero">
+  <span class="pill">&#10024; New: our AI-powered assistant is here</span>
+  <p class="eyebrow">THE PLATFORM</p>
+  <h1>Design your <em>future</em>, effortlessly</h1>
+  <p>Lumora helps modern teams do their best work &mdash; faster, smarter, and together.</p>
+  <div><div class="btn primary" onclick="go()">Get started</div><button class="btn">Learn more</button></div>
+  <div class="orb"></div>
+</section>
+<section class="stats"><div><b>98%</b> satisfaction</div><div><b>3x</b> faster</div><div><b>24/7</b> support</div></section>
+<section class="features">
+  <div class="card"><div class="icon">🚀</div><h3>01 Lightning fast</h3><p>Built for speed so you can focus on what matters most.</p></div>
+  <div class="card"><div class="icon">🔒</div><h3>02 Secure by default</h3><p>Enterprise-grade security that keeps your data safe.</p></div>
+  <div class="card"><div class="icon">⚡</div><h3>03 Easy to use</h3><p>An intuitive interface your whole team will love.</p></div>
+</section>
+<section class="testimonials"><blockquote>"This changed how we work." <cite>Emily Carter, CEO at Northwind</cite></blockquote><img src="https://images.unsplash.com/photo-1500000000000?w=80" alt=""></section>
+<footer>© 2023 Lumora. All rights reserved.</footer>
+<script>
+function go(){}
+// E8: a loop that never pauses and uses the raw pixel ratio
+const c = document.createElement('canvas'); c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
+function tick(){ requestAnimationFrame(tick); }
+tick();
+window.addEventListener('touchmove', e => {}, { passive: false });
+</script>
+</body>
+</html>

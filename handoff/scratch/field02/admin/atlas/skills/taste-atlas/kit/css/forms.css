@@ -1,0 +1,83 @@
+@layer kit.parts {
+  .field { display: grid; gap: 0.45em; align-content: start; }
+  .field > label, .field > legend, .label { font-weight: 600; font-size: max(1rem, var(--step-0) * 0.95); line-height: 1.3; }
+  .field > legend { margin-block-end: 0.45em; }
+  .field > .btn-group { min-block-size: 2.875rem; }
+  .field-hint { font-size: var(--step--1); line-height: 1.45; color: var(--color-muted); margin-block-start: -0.2em; }
+  .optional { font-weight: 400; color: var(--color-muted); }
+
+  .input {
+    inline-size: 100%;
+    min-block-size: 2.875rem;
+    padding: 0.55em 0.8em;
+    font-size: max(1rem, var(--step-0) * 0.95);      /* under 16 px iOS zooms the page on focus */
+    line-height: 1.35;
+    color: var(--color-text);
+    background: var(--field-bg, var(--color-raised));
+    border: max(1px, var(--line)) solid var(--color-outline);
+    border-radius: var(--radius-control);
+    transition: border-color var(--dur-1), box-shadow var(--dur-1);
+  }
+  .input::placeholder { color: var(--color-muted); opacity: 1; }
+  @media (hover: hover) { .input:hover { border-color: var(--color-text); } }
+  .input:focus-visible { outline: none; border-color: var(--color-text); box-shadow: 0 0 0 max(1px, var(--line)) var(--color-text); }
+  @media (forced-colors: active) { .input:focus-visible { outline: 2px solid; } }
+  .input[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: 0 0 0 max(1px, var(--line)) var(--color-danger); }
+  .input:disabled { color: var(--color-muted); background: var(--color-sunken); border-style: dashed; }
+  .input:read-only:not(select) { background: transparent; }
+  textarea.input { field-sizing: content; min-block-size: 6lh; max-block-size: 16lh; resize: vertical; }
+  .input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+  .input[data-code] { font-family: var(--font-mono); letter-spacing: 0.5em; font-size: var(--step-1); inline-size: 11ch; }
+
+  /* a select that opens in the kit's own style where the browser allows it, and in the system's everywhere else */
+  select.input { appearance: none; padding-inline-end: 2.4em; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 0.36em 0.36em; background-position: calc(100% - 1.2em) 52%, calc(100% - 0.86em) 52%; background-repeat: no-repeat; }
+  [dir="rtl"] select.input { background-position: 0.86em 52%, 1.2em 52%; }
+  @supports (appearance: base-select) {
+    select.input, select.input::picker(select) { appearance: base-select; }
+    select.input { background-image: none; padding-inline-end: 0.8em; align-items: center; }
+    select.input::picker-icon { transition: rotate var(--dur-2) var(--ease-out); }
+    select.input:open::picker-icon { rotate: 180deg; }
+    select.input::picker(select) { margin-block-start: 6px; padding: 5px; border: max(1px, var(--line)) solid var(--color-rule); border-radius: var(--radius-m); background: var(--color-raised); color: var(--color-text); box-shadow: var(--shadow-3); }
+    select.input option { min-block-size: 2.5rem; align-items: center; padding-inline: 0.6em; border-radius: max(var(--radius-m) - 5px, min(var(--radius-m), 2px)); }
+    select.input option:is(:hover, :focus-visible) { background: var(--color-sunken); outline: none; }
+    select.input option:checked { font-weight: 650; }
+  }
+
+  /* checkbox, radio, switch: real inputs, painted; the whole label is the target */
+  .check { display: grid; grid-template-columns: auto 1fr; gap: 0.1em 0.7em; align-items: start; min-block-size: 2.75rem; padding-block: 0.55em; cursor: pointer; line-height: 1.4; }
+  .check > input { appearance: none; inline-size: 1.35rem; block-size: 1.35rem; margin-block-start: 0.02em; border: max(1.5px, var(--line)) solid var(--color-outline); border-radius: min(var(--radius-s), 0.4rem); background: var(--field-bg, var(--color-raised)); display: grid; place-content: center; transition: background-color var(--dur-1), border-color var(--dur-1); }
+  .check > input[type="radio"] { border-radius: 50%; }
+  .check > input::before { content: ""; inline-size: 0.8rem; block-size: 0.8rem; background: var(--color-on-accent); clip-path: polygon(14% 47%, 5% 58%, 40% 90%, 96% 21%, 85% 11%, 38% 68%); scale: 0; transition: scale var(--dur-2) var(--spring); }
+  .check > input[type="radio"]::before { clip-path: circle(32%); }
+  .check > input:checked { background: var(--color-accent); border-color: var(--color-accent); }
+  .check > input:checked::before { scale: 1; }
+  .check > input:is(:disabled) { opacity: 0.5; }
+  .check > .field-hint { grid-column: 2; margin: 0; }
+  .check > input[role="switch"] { inline-size: 2.6rem; block-size: 1.55rem; border-radius: 99em; justify-content: start; padding-inline: 0.2rem; margin-block-start: -0.08em; }
+  .check > input[role="switch"]::before { clip-path: none; scale: 1; inline-size: 1.05rem; block-size: 1.05rem; border-radius: 50%; background: var(--color-outline); transition: translate var(--dur-2) var(--spring), background-color var(--dur-1); }
+  .check > input[role="switch"]:checked::before { background: var(--color-on-accent); translate: 1rem 0; }
+  [dir="rtl"] .check > input[role="switch"]:checked::before { translate: -1rem 0; }
+  @media (forced-colors: active) { .check > input { forced-color-adjust: none; } }
+
+  .range { appearance: none; inline-size: 100%; block-size: 2.75rem; background: linear-gradient(var(--color-outline) 0 0) 50% / 100% max(2px, var(--line)) no-repeat; cursor: pointer; }
+  .range::-webkit-slider-thumb { appearance: none; inline-size: 1.5rem; block-size: 1.5rem; border-radius: max(var(--radius-s), 3px); background: var(--color-text); }
+  .range::-moz-range-thumb { border: 0; inline-size: 1.5rem; block-size: 1.5rem; border-radius: max(var(--radius-s), 3px); background: var(--color-text); }
+
+  /* − 2 + : a number small enough to tap */
+  .stepper { display: grid; grid-template-columns: auto minmax(2.5rem, 1fr) auto; align-items: stretch; border: max(1px, var(--line)) solid var(--color-outline); border-radius: var(--radius-control); background: var(--field-bg, var(--color-raised)); overflow: clip; }
+  .stepper > input { border: 0; background: none; text-align: center; min-inline-size: 0; inline-size: 100%; appearance: textfield; }
+  .stepper > input::-webkit-inner-spin-button { appearance: none; }
+  .stepper > button { inline-size: 2.875rem; min-block-size: 2.75rem; display: grid; place-items: center; font-size: 1.25em; }
+  .stepper > button:active { background: var(--color-sunken); }
+  .stepper > button:disabled { color: var(--color-muted); opacity: 0.5; }
+
+  /* errors: in place, in words, with the fix. The mark is a shape, so colour is not the only signal */
+  .field-error { font-size: var(--step--1); line-height: 1.4; font-weight: 600; color: var(--color-danger); }
+  .field-error:empty { display: none; }
+  .field-error::before { content: "↑ " / ""; }
+  .form-summary { padding: var(--space-4) var(--space-5); border: max(2px, var(--line)) solid var(--color-danger); border-radius: var(--radius-m); }
+  .form-summary > :first-child { font-weight: 650; }
+  .form-summary ul { padding-inline-start: 1.2em; margin-block-start: 0.4em; }
+  .shake { animation: kit-shake 380ms var(--ease-out); }
+  @keyframes kit-shake { 20%, 60% { translate: calc(-6px * var(--travel)) 0; } 40%, 80% { translate: calc(6px * var(--travel)) 0; } }
+}

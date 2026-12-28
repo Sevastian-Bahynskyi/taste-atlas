@@ -1,0 +1,21 @@
+.d-glass { background: #111113; font-family: "Inter Tight", Geist, system-ui, sans-serif; color: #f2f2f4; -webkit-font-smoothing: antialiased; }
+.d-glass .g-room { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 22px; }
+/* tablet: thin aluminium edge, black glass bezel, concentric screen corners */
+.d-glass .g-dev { position: relative; padding: 14px; border-radius: 38px; background: #050505;
+  box-shadow: 0 0 0 1px #3a3a3d, 0 0 0 2.5px #1c1c1e, 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04) inset; }
+.d-glass .g-dev::after { content: ""; position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #16161a; box-shadow: inset 0 0 0 1px #222; }
+.d-glass .g-scr { position: relative; border-radius: 24px; overflow: hidden; background: #000; isolation: isolate; }
+.d-glass .g-cv { display: block; position: absolute; inset: 0; }
+.d-glass .g-scroller { scrollbar-width: none; }
+.d-glass .g-scroller::-webkit-scrollbar { display: none; }
+.d-glass .g-hit { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.d-glass .g-h { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: auto; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 30px; -webkit-tap-highlight-color: transparent; }
+.d-glass .g-h.pan { z-index: 0; border-radius: 0; cursor: grab; }
+.d-glass .g-h.pan:active { cursor: grabbing; }
+.d-glass .g-h:focus-visible { outline: 2px solid rgba(255,255,255,.85); outline-offset: 2px; }
+.d-glass .g-val { position: absolute; left: 0; top: 0; font: 600 14px "Inter Tight", sans-serif; font-variant-numeric: tabular-nums; color: #fff; pointer-events: none; z-index: 3; }
+.d-glass .g-seg { position: absolute; top: 16px; right: 16px; display: flex; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.07); z-index: 60; }
+.d-glass .g-seg .thumb { position: absolute; top: 3px; bottom: 3px; left: 0; border-radius: 9px; background: rgba(255,255,255,.14); }
+.d-glass .g-seg button { position: relative; font: 550 13px "Inter Tight", sans-serif; color: #a3a3a8; background: none; border: 0; padding: 6px 14px; border-radius: 9px; cursor: pointer; }
+.d-glass .g-seg button[aria-selected="true"] { color: #fff; }
+.d-glass .g-seg button:focus-visible { outline: 2px solid #fff; }

@@ -1,0 +1,55 @@
+✔ lookup works outside the repo, gives short results and honours verdicts (817.050735ms)
+✔ app lookup returns React Native demos with their file (321.149208ms)
+✔ app lookup returns whole flows, unjudged until someone judges them (139.533406ms)
+✔ app queries reach mobile pages even without a demo (495.08862ms)
+✔ source hints cover CSS, JSX, Tailwind and native styles without printing code (174.829592ms)
+✔ finish hints and counts stay inside native files and omit source values (364.023311ms)
+✔ rendered CSS detects decoration while keeping data marks and ordinary controls (1111.327754ms)
+✔ the look audit separates broken pages from generic ones and passes a sound page (2916.170908ms)
+✔ the audit knows text that fades on leaving, and large text under a fixed label (225.680542ms)
+✔ the story numbers tell a full colourful screen from an empty grey one (305.394423ms)
+✔ reading size, tap area, metadata and line length stay separate (290.746388ms)
+✔ rotating steps, collapsed answers and the bottom edge before the last stop (291.53158ms)
+✔ only completed calls on this page count, without copying typed input (1.689509ms)
+✔ distinct edits with pictures count as rounds, and an exception is specific to one finding (9.769923ms)
+✔ gate checks the pictures and the live revision, never fails on decoration alone (55954.836482ms)
+✔ story and beside keep both records when they finish in the same folder (18073.913681ms)
+✔ a direction counts only with the person's words, and only while it is what they saw (2117.627158ms)
+✔ a press by the person is saved and ends the wait; a test press or another site is not (235.838748ms)
+✖ the packed choices run in a strict host, one direction at a time, with keys and on a phone (122.196869ms)
+✔ the gate waits for an open direction and notices when the choice changes (31675.928044ms)
+✔ the shell client keeps one MCP open, passes calls on and reports a failed one (713.218305ms)
+✔ change uses an original map, three comparison pictures, the MCP visit and written reasons (34195.480875ms)
+✔ ordinary words find something to show (753.254875ms)
+✔ every piece on the menu can be taken, with all its files (9859.15861ms)
+✔ drawn recipes can be found and their files exist (76.071408ms)
+✔ everyone gets the same Playwright MCP: this repo, the skill's commands and the README (1.027232ms)
+✔ alignment compares repeated boxes and single-line type at rest (418.612675ms)
+✔ alignment checks a lone child only with clear centring intent (401.474608ms)
+✔ motion measures playback, repeat choices, endpoints, late and colliding entrances and reduced motion (1927.230703ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164174.795648
+
+✖ failing tests:
+
+test at scripts/test-skill.mjs:452:1
+✖ the packed choices run in a strict host, one direction at a time, with keys and on a phone (122.196869ms)
+  browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+  ╔════════════════════════════════════════════════════════════╗
+  ║ Looks like Playwright was just installed or updated.       ║
+  ║ Please run the following command to download new browsers: ║
+  ║                                                            ║
+  ║     npx playwright install                                 ║
+  ║                                                            ║
+  ║ <3 Playwright Team                                         ║
+  ╚════════════════════════════════════════════════════════════╝
+      at TestContext.<anonymous> (/workspace/scratch/field02/admin/atlas/scripts/test-skill.mjs:458:34) {
+    name: 'Error',
+    log: []
+  }

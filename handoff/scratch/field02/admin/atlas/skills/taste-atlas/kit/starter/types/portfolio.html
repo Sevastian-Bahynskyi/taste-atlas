@@ -1,0 +1,13 @@
+<!-- css: buttons header overlays footer | js: header dialog reveal split transitions media pointer | nav: work:Work, about:About, act:Contact -->
+<!-- The work is the navigation. Six projects or fewer; each opens its own page and its picture flies there (data-carry). -->
+<section class="first page" id="top"><h1 class="hero-size enter" style="max-inline-size:12ch">TODO Who you are and what you make</h1></section>
+<section class="page" id="work">
+  <!-- Uneven on purpose: the best project gets the width. Change --from and --span per project, never one grid of equal cards. -->
+  <div class="cols wide" style="--gap:var(--space-8) var(--space-5)">
+    <a href="/work/one" data-carry class="bare" style="--span:12"><div class="frame" style="--shape:21/9"></div><h2>TODO Project</h2><p class="muted">TODO What it is, your part, year</p></a>
+    <a href="/work/two" data-carry class="bare" style="--span:5" data-reveal="clip"><div class="frame" style="--shape:4/5"></div><h2>TODO Project</h2><p class="muted">TODO</p></a>
+    <a href="/work/three" data-carry class="bare" style="--from:7;--span:6" data-reveal="clip"><div class="frame" style="--shape:4/3"></div><h2>TODO Project</h2><p class="muted">TODO</p></a>
+  </div>
+</section>
+<section class="section page" id="about"><div class="cols"><h2 data-split="lines" style="--span:4">TODO About</h2><div class="prose" style="--from:6;--span:6"><p>TODO How you work, in the first person.</p><p>TODO What you say no to.</p></div></div></section>
+<section class="section page" id="act" data-surface="accent"><h2 class="hero-size"><a href="mailto:TODO@example.com">TODO@example.com</a></h2><p class="lede">TODO When you are free, and how fast you answer.</p></section>

@@ -1,0 +1,507 @@
+{
+ "flows": [
+  {
+   "id": "f-night-berth",
+   "name": "From your pillow",
+   "job": "Browse, choose, pay, keep the ticket",
+   "feel": "Lie down and look out: swipe the night's weather past your window, move your eye from bunk to bunk, and drag the paid ticket from Copenhagen's lamps to pink Alps",
+   "file": "flows/f-night-berth.tsx",
+   "screens": [
+    {
+     "id": "nights",
+     "name": "Pick a night"
+    },
+    {
+     "id": "berth",
+     "name": "Pick a bed"
+    },
+    {
+     "id": "pay",
+     "name": "Pay while the blind sinks"
+    },
+    {
+     "id": "ticket",
+     "name": "The whole night, to drag"
+    },
+    {
+     "id": "morning",
+     "name": "07:15, the Alps"
+    }
+   ],
+   "states": [
+    {
+     "id": "full",
+     "name": "No bed that night",
+     "after": "nights"
+    },
+    {
+     "id": "taken",
+     "name": "Somebody was faster",
+     "after": "berth"
+    },
+    {
+     "id": "declined",
+     "name": "Card refused",
+     "after": "pay"
+    },
+    {
+     "id": "expired",
+     "name": "The hold ran out",
+     "after": "pay"
+    }
+   ]
+  },
+  {
+   "id": "f-post-a-card",
+   "name": "A postcard, on paper",
+   "job": "Make something and send it",
+   "feel": "Pick a two-ink print, turn it over to write, push it through the slot, and if there is no signal watch it wait in your bag until it goes",
+   "file": "flows/f-post-a-card.tsx",
+   "screens": [
+    {
+     "id": "front",
+     "name": "Choose a front"
+    },
+    {
+     "id": "write",
+     "name": "Turn it over and write"
+    },
+    {
+     "id": "send",
+     "name": "Through the slot"
+    },
+    {
+     "id": "posted",
+     "name": "Postmarked"
+    }
+   ],
+   "states": [
+    {
+     "id": "address",
+     "name": "An address that won't arrive",
+     "after": "write"
+    },
+    {
+     "id": "bag",
+     "name": "No signal, kept in the bag",
+     "after": "send"
+    },
+    {
+     "id": "box",
+     "name": "In the box, you can still stop it",
+     "after": "send"
+    }
+   ]
+  },
+  {
+   "id": "f-dawn-list",
+   "name": "The first bird on your list",
+   "job": "First run to first result",
+   "feel": "Five dark birds on a wire before sunrise. One sings and its breath hangs in the cold air as notes; the sun comes up, shows you who it was, and it lands on your list",
+   "file": "flows/f-dawn-list.tsx",
+   "screens": [
+    {
+     "id": "now",
+     "name": "Who sings at this hour"
+    },
+    {
+     "id": "listen",
+     "name": "Ten seconds of song"
+    },
+    {
+     "id": "match",
+     "name": "Your recording and the blackbird's song"
+    },
+    {
+     "id": "list",
+     "name": "One bird on the wire"
+    }
+   ],
+   "states": [
+    {
+     "id": "ask",
+     "name": "Asked when needed",
+     "after": "now"
+    },
+    {
+     "id": "looks",
+     "name": "No microphone",
+     "after": "now"
+    },
+    {
+     "id": "short",
+     "name": "Too little to tell",
+     "after": "listen"
+    }
+   ]
+  },
+  {
+   "id": "f-off-the-wall",
+   "name": "Leaving the climbing hall",
+   "job": "Change, pause or cancel a subscription",
+   "feel": "Your visits hang on a real wall as holds with the day on a strip of tape. Freeze and ice grows over them, cancel and they fall past the whole screen, change your mind and they are bolted back on one by one",
+   "file": "flows/f-off-the-wall.tsx",
+   "screens": [
+    {
+     "id": "plan",
+     "name": "What you have"
+    },
+    {
+     "id": "swap",
+     "name": "What would cost less"
+    },
+    {
+     "id": "freeze",
+     "name": "Pause, and see the ice grow"
+    },
+    {
+     "id": "leave",
+     "name": "What stops, and when"
+    },
+    {
+     "id": "left",
+     "name": "Done, with a way back"
+    }
+   ],
+   "states": [
+    {
+     "id": "failed",
+     "name": "The hall didn't answer",
+     "after": "leave"
+    },
+    {
+     "id": "frozen",
+     "name": "Frozen until spring",
+     "after": "freeze"
+    }
+   ]
+  }
+ ],
+ "demos": [
+  {
+   "id": "n-pending-flight",
+   "name": "Follow a pending payment",
+   "element": "tab-bar",
+   "feel": "The pending mark lifts off the payment, arcs into Activity and stays on the tab until you open the matching entry.",
+   "file": "demos/tab-bar/n-pending-flight.tsx",
+   "star": true
+  },
+  {
+   "id": "n-sleeve-player",
+   "name": "Record sleeve to Now Playing",
+   "element": "tab-bar",
+   "feel": "The sleeve stays in your hand as the small player leaves the tab bar. Drag down to file it away while the track keeps time.",
+   "file": "demos/tab-bar/n-sleeve-player.tsx",
+   "star": false
+  },
+  {
+   "id": "n-stretchy-header",
+   "name": "Stretchy photo header with a title that hands over",
+   "element": "headers-search",
+   "feel": "Pull down and the photo grows from its top edge; scroll up and it drifts slower than the text, then a frosted bar takes the title as the big one slides under it",
+   "file": "demos/headers-search/n-stretchy-header.tsx",
+   "star": false
+  },
+  {
+   "id": "n-night-arc",
+   "name": "One arc for the whole night",
+   "element": "forms-inputs",
+   "feel": "Drag the moon past midnight or move the sun around to morning. The violet arc links them, and each quarter hour clicks into the duration at its centre.",
+   "file": "demos/forms-inputs/n-night-arc.tsx",
+   "star": true
+  },
+  {
+   "id": "n-sunline",
+   "name": "Set a reminder by moving the sun",
+   "element": "forms-inputs",
+   "feel": "Slide along a day of sunlight. A white block throws its shadow away from your finger and the light changes as it crosses noon.",
+   "file": "demos/forms-inputs/n-sunline.tsx",
+   "star": true
+  },
+  {
+   "id": "n-tidal-glass",
+   "name": "Tide glass",
+   "element": "forms-inputs",
+   "feel": "Slide a lens across an engraved sea. Its edge bends and splits the lines, then flows into the high tide marker.",
+   "file": "demos/forms-inputs/n-tidal-glass.tsx",
+   "star": true
+  },
+  {
+   "id": "n-drop-task",
+   "name": "Drop a task into the day",
+   "element": "lists-sections",
+   "feel": "Pull the plus into the running order. A gap follows your hand, then becomes an editor at the exact drop point.",
+   "file": "demos/lists-sections/n-drop-task.tsx",
+   "star": true
+  },
+  {
+   "id": "n-aura-poster",
+   "name": "A headphone poster in three planes",
+   "element": "cards-galleries",
+   "feel": "Pick a finish. The headphones turn in the light, lifting off the giant letters behind them while the controls stay still.",
+   "file": "demos/cards-galleries/n-aura-poster.tsx",
+   "star": true
+  },
+  {
+   "id": "n-foil-century",
+   "name": "Century ride in stamped foil",
+   "element": "cards-galleries",
+   "feel": "Tilt a finisher’s print under a light. The wheel catches a moving rainbow while the stock stays black.",
+   "file": "demos/cards-galleries/n-foil-century.tsx",
+   "star": true
+  },
+  {
+   "id": "n-wallet-stack",
+   "name": "Wallet stack: a pass rises, the rest tuck away",
+   "element": "cards-galleries",
+   "feel": "Each pass shows its top strip; tap one and it lifts to the top as the others sink into a pile, drag it down and it settles back into the stack",
+   "file": "demos/cards-galleries/n-wallet-stack.tsx",
+   "star": false
+  },
+  {
+   "id": "n-confirm-letters",
+   "name": "One more look before sending",
+   "element": "sheets-modals",
+   "feel": "The tray grows around a transfer. The first three letters hold still as Continue turns into Confirm. A receipt folds back to the wallet.",
+   "file": "demos/sheets-modals/n-confirm-letters.tsx",
+   "star": true
+  },
+  {
+   "id": "n-detent-sheet",
+   "name": "Map sheet with three heights and flick projection",
+   "element": "sheets-modals",
+   "feel": "The sheet sticks to your finger, stretches a little past the top and bottom, and a flick carries it to the height it was heading for with a light tick; at full height the map dims behind it",
+   "file": "demos/sheets-modals/n-detent-sheet.tsx",
+   "star": false
+  },
+  {
+   "id": "n-morph-tray",
+   "name": "Button that grows into a tray, one height per step",
+   "element": "sheets-modals",
+   "feel": "The pill swells into a white tray from where it sits; each step resizes the tray and slides its content the way you are going, and the last step folds back into the pill",
+   "file": "demos/sheets-modals/n-morph-tray.tsx",
+   "star": false
+  },
+  {
+   "id": "n-voice-tide",
+   "name": "Six seconds of surf",
+   "element": "haptics-sound",
+   "feel": "A ribbed shell opens on bass and trembles on the high notes. Pause to freeze the simulated field recording.",
+   "file": "demos/haptics-sound/n-voice-tide.tsx",
+   "star": false
+  },
+  {
+   "id": "n-windup",
+   "name": "Catch the morning sun",
+   "element": "haptics-sound",
+   "feel": "Light gathers into a heavy sun as you hold. Release early and the rays rewind. Finish and a check lands with a burst.",
+   "file": "demos/haptics-sound/n-windup.tsx",
+   "star": true
+  },
+  {
+   "id": "n-flight-board",
+   "name": "One flight, three lock screens",
+   "element": "live-activities-widgets",
+   "feel": "The plane clears the runway and carries the progress line across the route. Gate and boarding group give way to time left, then the baggage belt.",
+   "file": "demos/live-activities-widgets/n-flight-board.tsx",
+   "star": true
+  },
+  {
+   "id": "n-contact-sheet",
+   "name": "Pinch a print back into its cell",
+   "element": "camera-media",
+   "feel": "An illustrated landscape leaves its exact slot. Swipe it up or pinch it smaller and it drops back into the same place.",
+   "file": "demos/camera-media/n-contact-sheet.tsx",
+   "star": true
+  },
+  {
+   "id": "n-margin-light",
+   "name": "Working light in the margins",
+   "element": "ai-chat",
+   "feel": "Ink moves around the edge of a meeting note while the assistant picks out assignments. It goes quiet as soon as the list is ready.",
+   "file": "demos/ai-chat/n-margin-light.tsx",
+   "star": false
+  },
+  {
+   "id": "n-studio-notes",
+   "name": "Ask the studio notebook",
+   "element": "ai-chat",
+   "feel": "Your words lift from the composer into the conversation. A reading label opens into a reply whose lines stay put as the words arrive.",
+   "file": "demos/ai-chat/n-studio-notes.tsx",
+   "star": true
+  },
+  {
+   "id": "n-dust-print",
+   "name": "Dust off a test print",
+   "element": "transitions",
+   "feel": "An unwanted print breaks up from one edge. The ink lifts in specks of different weights for 700 ms. Undo settles the same grains back into place.",
+   "file": "demos/transitions/n-dust-print.tsx",
+   "star": true
+  },
+  {
+   "id": "n-favourite-cut",
+   "name": "Favourite with a match cut",
+   "element": "transitions",
+   "feel": "The lamp pops above the saved tab, hangs for 50 ms and falls behind its edge. A purple heart picks up the impact.",
+   "file": "demos/transitions/n-favourite-cut.tsx",
+   "star": true
+  },
+  {
+   "id": "n-folio-curl",
+   "name": "A fold in the folio",
+   "element": "transitions",
+   "feel": "Drag the lower corner. The sheet curls around a cylinder, showing a trace of the print on its reverse and a shadow on the next page. Stop halfway to compare.",
+   "file": "demos/transitions/n-folio-curl.tsx",
+   "star": false
+  },
+  {
+   "id": "n-departure-flaps",
+   "name": "Departure board in orbit",
+   "element": "numbers-data",
+   "feel": "White split flaps turn on a centre hinge. Choose another flight and the entire board rolls over a globe.",
+   "file": "demos/numbers-data/n-departure-flaps.tsx",
+   "star": false
+  },
+  {
+   "id": "n-rolling-balance",
+   "name": "Balance whose digits roll, separators slide",
+   "element": "numbers-data",
+   "feel": "Each digit spins on its own reel to the new value, rightmost first; a new thousands digit slides in and pushes the comma, while the change drifts up and fades",
+   "file": "demos/numbers-data/n-rolling-balance.tsx",
+   "star": false
+  },
+  {
+   "id": "n-first-flight",
+   "name": "Board a focus session by replying",
+   "element": "onboarding",
+   "feel": "Your replies choose a flight length and the light outside the window. The same plane lifts off as your first focus timer begins.",
+   "file": "demos/onboarding/n-first-flight.tsx",
+   "star": true
+  },
+  {
+   "id": "n-habit-preview",
+   "name": "First run that builds your home screen as you answer",
+   "element": "onboarding",
+   "feel": "One question, a handful of answers; each tap slides a row into a live preview of tomorrow's home screen above, and the button counts what you're starting with",
+   "file": "demos/onboarding/n-habit-preview.tsx",
+   "star": false
+  },
+  {
+   "id": "n-permission-prime",
+   "name": "Notification priming that shows the real alert",
+   "element": "onboarding",
+   "feel": "Just after you save your first train, a lock-screen alert for that exact train drops into view; you choose which alerts you want, then the system question comes",
+   "file": "demos/onboarding/n-permission-prime.tsx",
+   "star": false
+  },
+  {
+   "id": "n-want-ticket",
+   "name": "Print your own cost per use",
+   "element": "onboarding",
+   "feel": "Edit an item, its price and expected uses on the first screen. A receipt feeds out of the slot with the maths for that exact item.",
+   "file": "demos/onboarding/n-want-ticket.tsx",
+   "star": true
+  },
+  {
+   "id": "n-close-shelf",
+   "name": "Leave the library",
+   "element": "paywalls",
+   "feel": "Cancel renewal and a dated bookmark slips into your shelf. Delete a profile separately, with the scope visible. Undo either choice.",
+   "file": "demos/paywalls/n-close-shelf.tsx",
+   "star": true
+  },
+  {
+   "id": "n-stamped-pass",
+   "name": "A receipt for the whole trip",
+   "element": "paywalls",
+   "feel": "One paper slip lists everything in the pass. Try the unlock and a heavy ink stamp lands on the total, jolting the paper beneath it.",
+   "file": "demos/paywalls/n-stamped-pass.tsx",
+   "star": false
+  },
+  {
+   "id": "n-trial-timeline",
+   "name": "Paywall with a trial timeline and plain prices",
+   "element": "paywalls",
+   "feel": "A line draws down through Today, the reminder day and the billing day; two plan cards with the real monthly cost, a button that says exactly what it starts, and a close button from the first frame",
+   "file": "demos/paywalls/n-trial-timeline.tsx",
+   "star": false
+  },
+  {
+   "id": "n-dusk-field",
+   "name": "Drifting dusk colour field with grain (Skia)",
+   "element": "backgrounds",
+   "feel": "Teal, apricot and rose light drift past each other so slowly you notice it only after a while; a fine grain keeps it from looking like a stock gradient",
+   "file": "demos/backgrounds/n-dusk-field.tsx",
+   "star": false
+  },
+  {
+   "id": "n-flower-focus",
+   "name": "A print behind frosted glass",
+   "element": "backgrounds",
+   "feel": "The caption pulls a graduated blur up through the flower. The upper petals stay sharp.",
+   "file": "demos/backgrounds/n-flower-focus.tsx",
+   "star": true
+  },
+  {
+   "id": "n-grain-coast",
+   "name": "Three hours on the Baltic",
+   "element": "backgrounds",
+   "feel": "Drag the sun down to the sea. The sky mixes in OKLab, the light breaks on waves and a fixed layer of grain holds the print together.",
+   "file": "demos/backgrounds/n-grain-coast.tsx",
+   "star": true
+  },
+  {
+   "id": "n-stream-reply",
+   "name": "Streaming reply where words fade up",
+   "element": "type-motion",
+   "feel": "The answer types itself in, each fresh word rising from faint to full ink over a quarter second, the bubble easing taller as lines arrive; Stop becomes Copy and Retry when it ends",
+   "file": "demos/type-motion/n-stream-reply.tsx",
+   "star": false
+  }
+ ],
+ "apps": [
+  {
+   "name": "Duolingo · a mouth that follows the words",
+   "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128"
+  },
+  {
+   "name": "Shop · a save that lands in the tab",
+   "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316"
+  },
+  {
+   "name": "Callie · a letter that curls under your finger",
+   "url": "https://apps.apple.com/us/app/callie-food-self-care-pet/id6480029953"
+  },
+  {
+   "name": "Lumy · the short window around sunset",
+   "url": "https://apps.apple.com/us/app/lumy/id908905093"
+  },
+  {
+   "name": "Sunlitt · a time picker set in the sky",
+   "url": "https://apps.apple.com/us/app/sunlitt-sun-tracker-seeker/id1628751457"
+  },
+  {
+   "name": "Tiimo · a plan you can watch shrink",
+   "url": "https://apps.apple.com/us/app/tiimo-to-do-list-planner/id1480220328"
+  },
+  {
+   "name": "The Outsiders · trace a readiness score to its inputs",
+   "url": "https://apps.apple.com/us/app/the-outsiders-fitness-tracker/id6751584800"
+  },
+  {
+   "name": "Headspace · a short list for this hour",
+   "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008"
+  },
+  {
+   "name": "Granola · one tap into a meeting note",
+   "url": "https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409"
+  },
+  {
+   "name": "Sky Guide · point at a star and move through time",
+   "url": "https://apps.apple.com/us/app/sky-guide/id576588894"
+  }
+ ],
+ "total": {
+  "apps": 42
+ }
+}

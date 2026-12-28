@@ -1,0 +1,49 @@
+/* REGATTA. A summer ferry: sky blue, navy, tomato. Fat round letters, soft corners, pills, springs. */
+@import url("https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400..700&display=swap");
+@layer kit.skin {
+  :root {
+    --paper: oklch(0.935 0.034 232);
+    --ink: oklch(0.29 0.105 266);
+    --accent: oklch(0.575 0.205 31);
+    --paper-dark: oklch(0.225 0.075 266);
+    --ink-dark: oklch(0.94 0.035 232);
+    --accent-dark: oklch(0.73 0.165 34);
+    --font-display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+    --font-text: "Figtree", system-ui, sans-serif;
+    --display-aspect: 0.523; --text-aspect: 0.5;     /* x-height ÷ em of the two fonts */
+    --display-weight: 400;
+    --radius: 20px;
+    --line: 1.5px;
+    --density: 1.08;
+    --scale: 1.3;
+    --lift: 1;
+    --tempo: 1.15;
+    --display-tracking: -0.02em; --display-leading: 0.98; --radius-control: 99em; --ease-move: var(--spring);
+
+    --a-sky: light-dark(oklch(0.86 0.075 232), oklch(0.31 0.1 266)); --a-haze: light-dark(oklch(0.92 0.045 232), oklch(0.36 0.1 266)); --a-glow: light-dark(oklch(0.9 0.13 92), oklch(0.93 0.09 92));
+    --a-far: light-dark(oklch(0.75 0.09 240), oklch(0.4 0.11 262)); --a-mid: light-dark(oklch(0.69 0.11 246), oklch(0.45 0.12 262)); --a-land: light-dark(oklch(0.49 0.155 262), oklch(0.27 0.09 268)); --a-near: light-dark(oklch(0.4 0.145 264), oklch(0.21 0.075 268));
+    --a-sea: light-dark(oklch(0.655 0.13 250), oklch(0.37 0.12 264)); --a-foam: light-dark(oklch(0.86 0.075 232), oklch(0.55 0.12 256)); --a-cut: oklch(0.88 0.075 78); --a-cabin: white; --a-hull: light-dark(var(--ink), oklch(0.5 0.17 264)); --a-pop: var(--color-accent); --a-ink: var(--ink);
+    --a-gull: transparent; --a-line: light-dark(var(--ink), white); --a-shoal: light-dark(oklch(0.8 0.09 232), oklch(0.45 0.12 258)); --a-contour: light-dark(oklch(0.56 0.12 252), oklch(0.62 0.1 250));
+  }
+  .header { --header-bg: transparent; margin-block-end: calc(var(--header-h) * -1); padding-block-start: 0.6rem; margin-block-start: -0.6rem; }
+  .header[data-stuck] { box-shadow: none; }
+  .header-row { background: color-mix(in oklab, var(--color-raised) 92%, transparent); border-radius: 99em; padding-inline: 1.5rem 0.5rem; box-shadow: var(--shadow-2); }
+  /* the picture is the page: words sit in the sky, the card floats on the water */
+  .hero { padding-block-start: 0; row-gap: 0; }
+  .page > .hero-art { grid-row: 1 / 3; border-end-start-radius: calc(var(--radius) * 3); border-end-end-radius: calc(var(--radius) * 3); block-size: auto; min-block-size: max(44rem, 100svh); }
+  .hero-ferry { inset-inline-start: 36%; inset-block-end: 33%; inline-size: clamp(14rem, 36%, 40rem); }
+  @media (width < 48rem) { .hero-scene { block-size: 82%; } .hero-ferry { inline-size: 78%; inset-inline-start: 14%; inset-block-end: 41%; } }
+  .page > .hero-title { grid-column: content; grid-row: 1; z-index: 1; margin-block-start: calc(var(--header-h) + var(--space-8)); max-inline-size: none; justify-self: center; text-align: center; font-size: clamp(3.1rem, 9.2vw, 9.5rem); line-height: 0.9; max-inline-size: 11ch; }
+  .page > .hero-text { grid-row: 2; z-index: 1; justify-self: center; align-self: end; margin-block: var(--space-10) 5.75rem; inline-size: min(100%, 46rem); background: var(--color-raised); border-radius: calc(var(--radius) * 1.75); padding: var(--space-5); box-shadow: var(--shadow-3); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .hero-text .lede { font-size: var(--step-0); flex: 1 1 17rem; }
+  .hero-board { grid-row: 3; margin-block-start: var(--space-7); background: var(--color-raised); border-radius: calc(var(--radius) * 1.75); padding: var(--space-5) var(--space-6) var(--space-3); }
+  .board tr:last-child > * { border: 0; }
+  .stops { border: 0; }
+  .log { --clock: 31cqi; }
+  .isle .frame { border-radius: calc(var(--radius) * 2); }
+  .plan { border: 0; background: var(--color-raised); } .plan[data-pick] { background: var(--color-text); }
+  .table-wrap:has(.compare) { background: var(--color-raised); --color-bg: var(--color-raised); border-radius: calc(var(--radius) * 1.75); padding: var(--space-3) var(--space-5); }
+  .window > video { mix-blend-mode: luminosity; opacity: 0.85; }
+  .window { background: oklch(0.62 0.14 248); }
+  .footer { border-start-start-radius: calc(var(--radius) * 3); border-start-end-radius: calc(var(--radius) * 3); }
+}

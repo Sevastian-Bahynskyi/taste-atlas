@@ -1,0 +1,2 @@
+# 01 · Founder feedback before reveal
+No winner named. None judged exceptional. All three looked really good at first glance. The initial wow faded while using the sites. No exceptional animation or memorable experience. Styles and ideas were too similar. One of these alongside two genuinely different directions would improve the choice but would still leave the individual experiences short. No perceived reason to use Atlas from this comparison.

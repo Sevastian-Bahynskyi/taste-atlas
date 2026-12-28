@@ -1,0 +1,37 @@
+.d-work-in-orbit { --ink: #161615; --sub: #6d6c68; background: #f1f1ef; color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; }
+.d-work-in-orbit .gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.d-work-in-orbit .scroller { z-index: 2; scrollbar-width: none; cursor: grab; touch-action: none; }
+.d-work-in-orbit .scroller:active { cursor: grabbing; }
+.d-work-in-orbit .scroller::-webkit-scrollbar { display: none; }
+.d-work-in-orbit .head { position: absolute; left: 32px; top: 26px; z-index: 3; display: flex; gap: 14px; align-items: baseline; pointer-events: none; }
+.d-work-in-orbit .head .h1 { font: 600 16px/1 "Inter Tight", sans-serif; letter-spacing: -0.01em; }
+.d-work-in-orbit .head .h2 { font: 400 13px/1 "Inter Tight", sans-serif; color: var(--sub); }
+.d-work-in-orbit .index { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); z-index: 4; width: 236px; transition: opacity .3s ease-out; }
+.d-work-in-orbit.is-open .index { opacity: 0; pointer-events: none; }
+.d-work-in-orbit .index ol { list-style: none; margin: 0; padding: 0; }
+.d-work-in-orbit .index button { display: flex; justify-content: space-between; gap: 12px; width: 100%; background: none; border: 0; padding: 5px 10px; border-radius: 6px; font: 400 13px/1.3 "Inter Tight", sans-serif; color: var(--sub); text-align: left; cursor: pointer; transition: color .2s ease-out, background-color .15s ease-out; }
+.d-work-in-orbit .index button .y { font: 400 12px/1.3 "Inter Tight", sans-serif; font-variant-numeric: tabular-nums; }
+.d-work-in-orbit .index button:hover { color: var(--ink); background: rgba(0,0,0,.04); }
+.d-work-in-orbit .index button[aria-current] { color: var(--ink); font-weight: 600; }
+.d-work-in-orbit .index button:focus-visible, .d-work-in-orbit .detail button:focus-visible, .d-work-in-orbit .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.d-work-in-orbit .count { position: absolute; left: 32px; bottom: 26px; z-index: 3; pointer-events: none; font: 300 44px/1 Archivo, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.d-work-in-orbit .count .of { font-size: 16px; color: var(--sub); letter-spacing: 0; margin-left: 2px; }
+.d-work-in-orbit .hint { position: absolute; right: 28px; bottom: 28px; z-index: 3; pointer-events: none; font: 400 12px "Inter Tight", sans-serif; color: var(--sub); transition: opacity .3s; }
+.d-work-in-orbit.is-open .hint { opacity: 0; }
+.d-work-in-orbit .detail { position: absolute; right: 44px; top: 50%; width: min(320px, 28%); z-index: 5; transform: translate(24px, -50%); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .35s ease-out, transform .5s cubic-bezier(.2,.9,.2,1), visibility .35s; }
+.d-work-in-orbit .detail.on { opacity: 1; transform: translate(0, -50%); visibility: visible; pointer-events: auto; transition-delay: .12s; }
+.d-work-in-orbit .detail .meta { margin: 0 0 10px; font: 500 13px "Inter Tight", sans-serif; color: var(--sub); }
+.d-work-in-orbit .detail .title { margin: 0 0 14px; font: 600 36px/1.04 "Inter Tight", sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+.d-work-in-orbit .detail .desc { margin: 0 0 22px; font: 400 15px/1.5 "Inter Tight", sans-serif; color: #3b3a37; text-wrap: pretty; }
+.d-work-in-orbit .detail .acts { display: flex; gap: 8px; }
+.d-work-in-orbit .detail button { font: 600 14px/1 "Inter Tight", sans-serif; border-radius: 999px; padding: 12px 16px; cursor: pointer; border: 0; transition: background-color .15s ease-out, transform .15s ease-out; }
+.d-work-in-orbit .detail .primary { background: var(--ink); color: #f6f6f4; }
+.d-work-in-orbit .detail .primary:hover { background: #33322f; }
+.d-work-in-orbit .detail .close { background: rgba(0,0,0,.06); color: var(--ink); }
+.d-work-in-orbit .detail .close:hover { background: rgba(0,0,0,.1); }
+.d-work-in-orbit .detail button:active { transform: scale(.98); }
+.d-work-in-orbit .seg { position: absolute; top: 18px; right: 20px; z-index: 6; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,.06); }
+.d-work-in-orbit .seg button { font: 500 12px/1 "Inter Tight", sans-serif; color: #3b3a37; background: transparent; border: 0; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background-color .15s ease-out; }
+.d-work-in-orbit .seg button:hover { background: rgba(0,0,0,.05); }
+.d-work-in-orbit .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }

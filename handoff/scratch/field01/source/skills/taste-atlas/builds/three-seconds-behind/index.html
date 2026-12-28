@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interpreters for conferences: Three Seconds Behind</title>
+<meta name="description" content="A team of simultaneous interpreters. One voice speaks German, the other says it in English three seconds later. Booths, day prices, briefing and dates.">
+<meta name="theme-color" content="#ffe45c">
+<meta property="og:title" content="Three Seconds Behind, simultaneous interpreters">
+<meta property="og:description" content="One voice speaks. The other says the same in another language, three seconds late.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="German words in magenta and English words in green, printed over each other on yellow">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/science-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+// "live" is the late, moving version. Without it both texts stand side by side.
+document.documentElement.classList.add("js");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("live");
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#price">Skip to the prices</a>
+
+<header class="top">
+  <a class="mark" href="#start"><span>Three Seconds</span> <span>Behind</span></a>
+  <fieldset class="channel">
+    <legend>Channel</legend>
+    <label><input type="radio" name="channel" value="both" checked><span>Both</span></label>
+    <label><input type="radio" name="channel" value="de"><span>Deutsch</span></label>
+    <label><input type="radio" name="channel" value="en"><span>English</span></label>
+  </fieldset>
+  <nav aria-label="Main">
+    <a href="#price">Price</a>
+    <a href="#brief">Briefing</a>
+    <a href="#date"><span class="more">Ask for a date</span><span class="less">Date</span></a>
+  </nav>
+</header>
+
+<main>
+  <!-- Every score is written once, here, as two whole texts. Each span is one second of speech.
+       js/score.js reads the spans and sets them as the overprint; screen readers keep these two paragraphs. -->
+  <section class="act" id="start" data-act="open">
+    <h1 class="what">Simultaneous interpreters for your conference</h1>
+    <div class="both">
+      <p data-voice="speaker" lang="de"><span>Guten <b>Morgen.</b></span> <span>Alles, was ich auf</span> <span><b>Deutsch</b> sage,</span> <span>kommt bei Ihnen</span> <span><b>drei</b> Sekunden</span> <span>später auf Englisch an.</span> <span>Jede Zeile hier</span> <span>ist eine <b>Sekunde.</b></span> <span>Wenn Sie scrollen,</span> <span>rede ich.</span> <span>Wenn Sie anhalten,</span> <span><b>schweige</b> ich.</span></p>
+      <p data-voice="interpreter" lang="en"><span>Good <b>morning.</b></span> <span>Everything I say</span> <span>in <b>German</b></span> <span>reaches you</span> <span><b>three</b> seconds</span> <span>later in English.</span> <span>Every line here</span> <span>is one <b>second.</b></span> <span>When you scroll,</span> <span>then I talk.</span> <span>When you stop,</span> <span>then I am <b>silent.</b></span></p>
+    </div>
+  </section>
+
+  <section class="who" data-ground="teal" aria-labelledby="h-who">
+    <h2 id="h-who" data-fit><span>We are the</span> <span>green voice</span></h2>
+    <div class="three">
+      <p>We are interpreters. We sit in a glass booth at the back of your conference, listen in one language and speak in another at the same time.</p>
+      <p class="still-only">The pink text is the speaker, the green text is the interpreter. One line is one second, so green begins three lines later.</p>
+      <p class="live-only">Your scrolling moves the pink speaker. Green repeats every word three seconds later by the clock. Stop, and green finishes what it has heard. Rush on, and green has to hurry.</p>
+      <p>Three seconds is not our invention. Two researchers measured 10,864 of these delays and <a href="https://doi.org/10.1080/0907676X.2018.1553199">the average was 3.03 seconds</a>. This page shows what we do in that time.</p>
+    </div>
+  </section>
+
+  <section class="act" data-act="verb" aria-labelledby="h-verb">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-verb">We wait for the verb</h2>
+        <p>German can keep the verb for the very end. Until it comes, nobody knows what the board did. The interpreter has two words, and has to hold them.</p>
+      </div>
+      <div class="both" data-pocket=".63 0 .36" data-track=".95">
+        <p data-voice="speaker" lang="de"><span data-at="0 .6">Der <b>Vorstand</b> hat</span> <span data-at="0 .6">den Vorschlag,</span> <span>über den wir seit</span> <span>drei Wochen</span> <span>jeden Abend bis</span> <span>Mitternacht</span> <span>gestritten</span> <span>haben, gestern</span> <span><b>abgelehnt.</b></span></p>
+        <p data-voice="interpreter" lang="en"><span data-kind="hold" data-until="8">The board</span> <span data-size=".27" data-need="8" data-lag=".5">rejected</span> <span data-need="8" data-lag="1.1">the proposal yesterday,</span> <span data-need="8" data-lag="1.5">the one we have argued over</span> <span data-need="8" data-lag="1.9">until midnight every night</span> <span data-need="8" data-lag="2.3">for three weeks.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" data-act="number" aria-labelledby="h-number" data-ground="blue">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-number">We hold the number</h2>
+        <p>German says seven-and-twenty for 27. So the seven comes first, and the interpreter leaves a hole in front of it. The colleague in the same booth <a href="https://aiic.ch/faq">writes numbers and names down</a>, because a number cannot be guessed again.</p>
+        <form class="ask" id="number-form">
+          <label for="number">Give the speaker a number</label>
+          <div><input id="number" name="number" inputmode="numeric" autocomplete="off" value="27,843" maxlength="7"><button type="submit">Say it</button></div>
+          <p class="hint" id="number-hint" role="status"></p>
+        </form>
+      </div>
+      <div class="stage" id="number-stage" aria-hidden="true"></div>
+      <p class="plain"><span lang="de">siebenundzwanzigtausendachthundertdreiundvierzig</span> twenty-seven thousand eight hundred and forty-three</p>
+    </div>
+  </section>
+
+  <section class="act" data-act="joke" aria-labelledby="h-joke">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-joke">We find another joke</h2>
+        <p>This one is a pun. A <i lang="de">Wanderin</i> is a hiker, a <i lang="de">Mandarine</i> is a tangerine, and a <i lang="de">Wanderine</i> is both, but only in German. The room will laugh in three seconds. It needs a reason.</p>
+      </div>
+      <div class="both" data-pocket="0 1 .37" data-flip="4" data-track=".95">
+        <p data-voice="speaker" lang="de"><span>Was ist <b>orange</b></span> <span data-at=".39 .61">und läuft durch</span> <span data-at=".39 .61">den Wald?</span> <span>Eine <b>Wanderine.</b></span> <span data-kind="laugh">Hahahaha</span> <span data-kind="laugh" data-size="1.5x">Hahahahaha</span> <span data-kind="laugh">Hahahahahaha</span></p>
+        <p data-voice="interpreter" lang="en"><span>What is <b>orange</b></span> <span aria-hidden="true" data-kind="think" data-need="3" data-lag=".6">a hiker? a tangerine?</span> <span data-need="3" data-lag="2.2">and sounds like</span> <span data-need="3" data-lag="3">a parrot?</span> <span data-need="4" data-lag="3">A <b>carrot.</b></span> <span data-kind="laugh" data-need="4" data-lag="4">Hahahaha</span> <span data-kind="laugh" data-size="1.5x" data-need="5">Hahahahaha</span> <span data-kind="laugh" data-need="6">Hahahahahaha</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" data-act="filler" aria-labelledby="h-filler">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-filler">We drop what is not there</h2>
+        <p>People need time to think, so they fill it with words. The speaker takes seven seconds to say three words. The interpreter waits, and says three words.</p>
+      </div>
+      <div class="both" data-pocket="0 0 .34" data-flip="0" data-rows="9" data-track="1">
+        <p data-voice="speaker" lang="de"><span data-at=".36 .64">Ja, also, ähm,</span> <span data-at=".36 .64">wie soll ich sagen,</span> <span data-at=".36 .64">im Grunde genommen</span> <span data-at=".36 .64"><b>sind wir</b> eigentlich,</span> <span data-at=".36 .64">wenn man so will,</span> <span data-at=".36 .64">gewissermaßen</span> <span data-at=".36 .64"><b>fertig.</b></span></p>
+        <p data-voice="interpreter" lang="en" data-from="end"><span data-size=".2" data-need="6" data-lag="1.5">We are done.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" data-act="turn" aria-labelledby="h-turn" data-ground="navy">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-turn">Now you do it</h2>
+        <p id="turn-text" role="status">The speaker says two sentences in eight seconds. You decide when the English starts. Too early, and you have to guess. Too late, and you lose something.</p>
+      </div>
+      <div class="stage" id="turn-stage" aria-hidden="true"></div>
+      <button type="button" id="turn-go" class="live-only">Start the speaker</button>
+      <div class="outcomes">
+        <p lang="de">Ich möchte Ihnen an dieser Stelle ausdrücklich widersprechen. Es waren nicht neunzig Gäste, sondern neunzehn.</p>
+        <dl>
+          <dt>Start after 1 second</dt><dd>I would like to thank you very much. Correction: to disagree. There were not ninety guests but nineteen.</dd>
+          <dt>Start after 4 seconds</dt><dd>I would like to firmly disagree. There were not ninety guests but nineteen.</dd>
+          <dt>Start after 8 seconds</dt><dd>I disagree. There were fewer.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" data-act="relay" id="languages" aria-labelledby="h-relay" data-ground="magenta">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-relay">We pass it on</h2>
+        <p>We listen in five languages. German and English go straight across. Everything else goes through English, so it takes three seconds twice. This is called relay, and we tell you before you book it.</p>
+        <fieldset class="picker live-only" id="relay-pick">
+          <legend>Who is speaking?</legend>
+          <label><input type="radio" name="relay" value="de" checked><span lang="de">Deutsch</span></label>
+          <label><input type="radio" name="relay" value="en"><span>English</span></label>
+          <label><input type="radio" name="relay" value="fr"><span lang="fr">Français</span></label>
+          <label><input type="radio" name="relay" value="es"><span lang="es">Español</span></label>
+          <label><input type="radio" name="relay" value="it"><span lang="it">Italiano</span></label>
+        </fieldset>
+      </div>
+      <div class="stage" id="relay-stage" aria-hidden="true"></div>
+      <ul class="tongues">
+        <li lang="de">Wir hören Ihnen zu.</li><li lang="en">We are listening.</li><li lang="fr">Nous vous écoutons.</li><li lang="es">Les escuchamos.</li><li lang="it">Vi ascoltiamo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="act" data-act="swap" aria-labelledby="h-swap">
+    <div class="scene">
+      <div class="say">
+        <h2 id="h-swap">We change voices</h2>
+        <p>Nobody can do this for long. That is why there are always two of us in a booth, and why <a href="https://aiic.ch/faq">we take turns every 20 to 30 minutes</a>. It happens between two words. You should not notice.</p>
+      </div>
+      <div class="both" data-pocket=".63 1 .36" data-flip="3" data-track=".95">
+        <p data-voice="speaker" lang="de"><span>Und <b>während</b> ich</span> <span data-at="0 .6">rede und rede</span> <span data-at="0 .6">und rede,</span> <span><b>wechselt</b> hinten</span> <span>in der Kabine</span> <span>die <b>Stimme.</b></span></p>
+        <p data-voice="interpreter" lang="en"><span>And <b>while</b> I</span> <span>talk and talk</span> <span>and talk,</span> <span data-by="two">the voice in the</span> <span data-by="two">booth at the back</span> <span data-by="two"><b>changes.</b></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- From here on you are the speaker: English comes first, German follows. -->
+  <section class="desk" id="price">
+    <div class="both head" data-now=".96">
+      <h2 data-voice="speaker" lang="en"><span>What a day costs</span></h2>
+      <p data-voice="interpreter" lang="de" data-from="0"><span data-need="0">Was ein Tag kostet</span></p>
+    </div>
+    <form class="plan" id="plan">
+      <fieldset class="picker many">
+        <legend>We need</legend>
+        <label><input type="checkbox" name="lang" value="de" checked><span>German</span></label>
+        <label><input type="checkbox" name="lang" value="en" checked><span>English</span></label>
+        <label><input type="checkbox" name="lang" value="fr"><span>French</span></label>
+        <label><input type="checkbox" name="lang" value="es"><span>Spanish</span></label>
+        <label><input type="checkbox" name="lang" value="it"><span>Italian</span></label>
+      </fieldset>
+      <div class="pair">
+        <label for="from">from <select id="from" name="from"><option>08:00</option><option>08:30</option><option selected>09:00</option><option>09:30</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option></select></label>
+        <label for="hours">for <input id="hours" name="hours" type="number" inputmode="numeric" min="1" max="10" value="6"> hours</label>
+        <label for="guests">with <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="2000" value="80"> headsets.</label>
+      </div>
+    </form>
+    <div class="bill" hidden>
+      <div class="stage" id="total" aria-hidden="true"></div>
+      <p class="sum" id="sum" role="status"></p>
+    </div>
+    <div class="why">
+      <table class="rates">
+        <caption>Our prices, without tax</caption>
+        <tbody>
+          <tr data-rate="voice" data-cost="940"><td>€940</td><th scope="row">one interpreter, one day</th></tr>
+          <tr data-rate="booth" data-cost="620"><td>€620</td><th scope="row">one booth with two desks</th></tr>
+          <tr data-rate="tech" data-cost="480"><td>€480</td><th scope="row">one technician</th></tr>
+          <tr data-rate="set" data-cost="4.5"><td>€4.50</td><th scope="row">one headset for a guest</th></tr>
+        </tbody>
+      </table>
+      <p>You pay for a day, and the day includes the reading we do before it. Two languages share one booth, because we work in both directions. From three languages on, <a href="https://aiic.org/document/4395/Checklist%20for%20simultaneous%20interpretation%20equipment%20-%20ENG.pdf">each language gets its own booth</a>. Over seven hours a third interpreter joins each booth.</p>
+    </div>
+    <div class="day" hidden>
+      <h3>Who speaks when</h3>
+      <p class="hint" id="shifts-note"></p>
+      <p class="sr" id="shifts"></p>
+      <div class="stage" id="shift-stage" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="desk blue" id="brief" data-ground="blue">
+    <div class="both head" data-now=".96">
+      <h2 data-voice="speaker" lang="en"><span>How to brief us</span></h2>
+      <p data-voice="interpreter" lang="de" data-from="0"><span data-need="0">Was wir vorher brauchen</span></p>
+    </div>
+    <p class="lead">We can only be three seconds late if we are a week early.</p>
+    <dl class="needs">
+      <div><dt>Slides</dt><dd>One week before. Unfinished ones are fine.</dd></div>
+      <div><dt>Names</dt><dd>With a note on how to say them. Write it the way it sounds.</dd></div>
+      <div><dt>Numbers</dt><dd>Mark the three that must not go wrong.</dd></div>
+      <div><dt>Jokes</dt><dd>Yes, those too. Give us more than three seconds and yours may survive.</dd></div>
+      <div><dt>Voices</dt><dd>Ten minutes with each speaker, to hear how fast they talk.</dd></div>
+      <div><dt>A view</dt><dd>The booth stands at the back of the room and looks at the screen, <a href="https://aiic.org/document/4395/Checklist%20for%20simultaneous%20interpretation%20equipment%20-%20ENG.pdf">not more than 30 metres away</a>.</dd></div>
+    </dl>
+  </section>
+
+  <section class="desk" id="date">
+    <div class="both head" data-now=".96">
+      <h2 data-voice="speaker" lang="en"><span>Ask for a date</span></h2>
+      <p data-voice="interpreter" lang="de" data-from="0"><span data-need="0">Einen Termin anfragen</span></p>
+    </div>
+    <!-- The form is the letter: you fill the English one, the German one follows. -->
+    <div class="halves">
+      <form id="ask">
+        <p>Hello,</p>
+        <p><label for="day">we need interpreters on</label> <input id="day" name="day" type="date" aria-describedby="day-err"></p>
+        <p class="err" id="day-err" role="alert"></p>
+        <p id="ask-plan"></p>
+        <p><label for="event">The event:</label> <input id="event" name="event" type="text" maxlength="60" placeholder="annual meeting" autocomplete="off"></p>
+        <p>Are you free?</p>
+        <p><label for="who">Kind regards,</label> <input id="who" name="who" type="text" maxlength="60" placeholder="your name" autocomplete="name"></p>
+        <div class="send"><button type="submit" id="copy">Copy both letters</button>
+        <p class="hint" id="copy-note" role="status">This team is invented, so nothing is sent. The letter is yours.</p></div>
+      </form>
+      <div class="letter" data-ground="teal"><p id="letter" lang="de"></p></div>
+      <noscript><p>The letter is written by a script, and scripts are off.</p></noscript>
+    </div>
+  </section>
+
+  <section class="act" data-act="end" aria-labelledby="h-end">
+    <div class="scene">
+      <h2 class="sr" id="h-end">The end of the speech</h2>
+      <div class="both" data-track=".8">
+        <p data-voice="speaker" lang="de"><span>Das war <b>alles</b></span> <span>von mir.</span> <span><b>Vielen</b> Dank.</span> <span>Ich muss los.</span></p>
+        <p data-voice="interpreter" lang="en"><span>That was <b>all</b></span> <span>from me.</span> <span><b>Thank</b> you.</span> <span>I have to go.</span> <span data-need="3" data-lag="4">The speaker</span> <span data-need="3" data-lag="5">has left.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mine" id="end" data-ground="teal">
+  <p class="last"><span>These three</span> <span>seconds</span> <span>are mine.</span></p>
+  <div class="stage" id="mine-stage" aria-hidden="true"></div>
+  <div class="small">
+    <p>Three Seconds Behind is an invented team and this page is an example. Nothing can be booked. The facts with links are real.</p>
+    <p><a href="#start">Hear it again</a> <a href="#date">Ask for a date</a></p>
+  </div>
+</footer>
+<script src="../way-back.js" defer></script>
+</body>
+</html>

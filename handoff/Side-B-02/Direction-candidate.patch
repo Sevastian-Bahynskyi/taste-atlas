@@ -1,0 +1,79 @@
+--- a/skills/taste-atlas/SKILL.md
++++ b/skills/taste-atlas/SKILL.md
+@@ -43,7 +43,7 @@
+ 1. **See it.** Know the thing, the people and the page as it is.
+ 2. **Want it.** Find the picture that makes a stranger want this. A clever idea about something nobody wants to look at has lost already.
+ 3. **Give every screen something to look at**, made for this page, rich enough to stand close to.
+-4. **Add something people will tell a friend about**, and carry its idea into the price list, the smallest control and the last screen.
++4. **Give people something to tell a friend about.** Let the identity hold the page together. A gesture can earn its place once.
+ 5. **Look, compare with the best, fix the biggest gap, again** ([bar.md](bar.md)). Most of the time should go here.
+ 
+ ## What is in the box
+--- a/skills/taste-atlas/make.md
++++ b/skills/taste-atlas/make.md
+@@ -10,20 +10,15 @@
+ 
+ ## 2. Find the picture that makes people want it
+ 
+-An ordinary request leaves the best decisions open. Make them before you open an example or [the list of pieces](special.md).
++Sketch the answer another agent would give. Name the likely picture, layout, motifs and first action. Keep it as a rival to beat.
+ 
+-**Your first idea is everybody's first idea.** Three agents separately designed a kite shop and all chose a wind slider on a beach. The winner took it further in every picture. Leave it behind, or do the same.
++For an open brief, try two or three ways of seeing the subject. Start one from a detail in the work itself. Look outside its industry for another. What could a visitor discover here that a still picture could never show?
+ 
+-Look for several ways in that change what a visitor sees, does and feels. What here is worth a minute of looking? What do the regulars know? What would someone notice who had never seen a website? Two ideas with the same first gesture are one idea.
++Write a short brief for each. What part of this business shapes the type, colour and pictures? Describe the opening composition, what someone does, what changes as they do it and the moment it lands. Which part needs the most convincing art? Try that part early. Change medium if it looks cheap.
+ 
+-For the best two or three, write the brief a great art director would have sent. Keep it private and under 150 words each.
++Compare the ideas side by side before polishing. Cover the names. If two tell the same story in the same pictures, keep the stronger. If both resemble your predicted answer, change what the visitor explores and how they see it, then sketch again. Changing the palette or swapping a click for a drag barely changes the experience.
+ 
+-- What fills the first two seconds, and why do I want to be there or have it?
+-- Which material, light, printed thing or voice of the subject gives the type, colour, pictures and words?
+-- What changes under the visitor's hand? What does it leave behind, and how do you take it back?
+-- How does the idea do the dullest task, and work as a small control? What is it on the last screen? How does it sit under a thumb?
+-
+-Hide the opening and put a competitor's name on the rest. If it still works, the idea stops too early. Watch for [familiar defaults](slop.md). Then look for help with making it, by what it does: `find.mjs hold to clear`.
++Try the strongest moment at real size on a phone. Can a newcomer discover it without coaching? Would they want to do it again? A quiet site can surprise through what it reveals. Respect requests for stillness. Check [familiar defaults](slop.md) and find [working pieces](special.md) when useful.
+ 
+ ### Let them choose by trying
+ 
+@@ -33,7 +28,7 @@
+ | says how it should look or work | Build that and invent where it leaves room. Record their words with `--directed`. |
+ | hands you the decision | Pick, record their words with `--delegated`, go on. |
+ 
+-Build one deciding moment of each at the quality you mean to deliver, for desktop and phone: real type, a finished picture, one action with a visible result. Make it smaller before you make it rougher. Each has its own composition. Share pictures, models and dull parts, so the ones not chosen still pay for something.
++Build one deciding moment of each at the quality you mean to deliver, for desktop and phone: real type, a finished picture, one action with a visible result. Make it smaller before you make it rougher. Each has its own composition. Share code and assets where they leave the directions distinct.
+ 
+ Show them with [`choose.mjs`](scripts/README.md#directions-to-choose-from). Say which you would take and why, then stop. A press or a reply is an answer. Silence is not. They may take one, join two or ask for others. Keep what they liked and what they ruled out. Ask again only if the answer changes something they saw. The rest is yours.
+ 
+@@ -47,7 +42,7 @@
+ 
+ ## 4. Lay out the whole page
+ 
+-Write one line per section: its purpose, what draws the eye, the layout, what moves, and what the chosen idea does there.
++Write one line per section: its purpose, what draws the eye and what changes from the previous view.
+ 
+ - What would someone miss if this section were gone?
+ - Give the collection a display worth exploring. [Find a running piece](special.md) or let each item have its own light and setting.
+@@ -59,7 +54,7 @@
+ 
+ Start from the chosen sample's code; `choose.mjs` keeps a copy in `chosen/`. Without one, build the main moment alone at full size. Use it in the browser and adjust material, speed, light and response until you like it.
+ 
+-Bring the rest up to that level. Take one everyday control all the way in the same material: press, answer, undo, failure. Use the project's stack. In an empty folder start with HTML, CSS and modules or `scripts/start.mjs`.
++Bring the rest up to that level. Test one everyday control through action, feedback, undo and failure. Use the project's stack. In an empty folder start with HTML, CSS and modules or `scripts/start.mjs`.
+ 
+ ## 6. The second pass, close up
+ 
+--- a/skills/taste-atlas/bar.md
++++ b/skills/taste-atlas/bar.md
+@@ -9,7 +9,9 @@
+ node <skill>/scripts/verify.mjs beside <url> --with <reference>,<reference> --out <folder>
+ ```
+ 
+-Open the sheets. Use the page in the [MCP browser](SKILL.md#before-a-web-job-the-playwright-mcp). For a movement, open the frames from `verify.mjs strip <url> --sel "<css>" --do scroll`.
++Open the sheets. Use the page in the [MCP browser](SKILL.md#before-a-web-job-the-playwright-mcp). Try the action the design depends on before polishing. Record the full view before, during and after it on desktop and phone. For movement inside one element, use `verify.mjs strip <url> --sel "<css>" --do tap` (or `flick`, `hold`, `play`, `scroll`). The gate scrolls. A click elsewhere tells you nothing about this moment.
++
++Watch it at normal speed. Try going back and interrupting it. Does the visitor gain anything over a direct cut? If the still wins, rethink the action or cut it. Keep the task easy with reduced motion.
+ 
+ Choose two or three real sites that excel at the same job from the [references](references/index.md), [teardowns](sites/teardowns/README.md), Awwwards or Godly. If a site won't load, pass a saved picture. Include the old version when changing a page.
+ 

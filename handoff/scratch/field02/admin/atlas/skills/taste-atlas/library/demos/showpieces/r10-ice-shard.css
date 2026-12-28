@@ -1,0 +1,38 @@
+/* Hand-written: styles of r10-ice-shard, scoped to .t-r10-ice-shard. */
+.t-r10-ice-shard { background: #e9e7e1; }
+.t-r10-ice-shard .host { cursor: none; outline: none; user-select: none; -webkit-user-select: none; touch-action: pan-y; font-family: "Geist", system-ui, sans-serif; color: #141311; }
+.t-r10-ice-shard .ui, .t-r10-ice-shard .foot { position: absolute; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 2;
+  font: 600 10.5px/1 "Geist", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.t-r10-ice-shard .ui { top: 20px; }
+.t-r10-ice-shard .ui .mid { display: flex; gap: 22px; } .t-r10-ice-shard .ui i { font-style: normal; }
+.t-r10-ice-shard .foot { bottom: 20px; }
+.t-r10-ice-shard .seg { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: #fff8; backdrop-filter: blur(8px); box-shadow: 0 1px 0 #fff inset, 0 6px 20px #0001; }
+.t-r10-ice-shard .seg b { padding: 8px 18px; border-radius: 99px; font-weight: 600; transition: background .5s, color .5s; }
+.t-r10-ice-shard .seg b.on { background: #141311; color: #f4f2ee; }
+.t-r10-ice-shard .hint, .t-r10-ice-shard .where { min-width: 0; flex: 1; } .t-r10-ice-shard .hint { text-align: right; }
+.t-r10-ice-shard .cap { position: absolute; left: 50%; bottom: 10%; z-index: 2; pointer-events: none; display: grid; gap: 4px; justify-items: center; color: #f6f3ff; text-align: center;
+  opacity: 0; transform: translate(-50%, 14px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.t-r10-ice-shard .host.open .cap { opacity: 1; transform: translate(-50%, 0); }
+.t-r10-ice-shard .cap em { font: 600 10px "Geist Mono", monospace; font-style: normal; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.t-r10-ice-shard .cap strong { font: 700 clamp(22px, 3.2vw, 40px)/1 "Geist", sans-serif; letter-spacing: -.035em; }
+.t-r10-ice-shard .cap small { font: 500 12px "Geist", sans-serif; opacity: .7; }
+.t-r10-ice-shard .cur { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; z-index: 3; pointer-events: none; will-change: transform; }
+.t-r10-ice-shard .cur svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+.t-r10-ice-shard .cur circle { fill: none; stroke-width: 1.5; }
+.t-r10-ice-shard .cur .tr { stroke: #14131133; fill: #ffffff14; transition: stroke .4s; }
+.t-r10-ice-shard .cur .pg { stroke: #141311; stroke-linecap: round; }
+.t-r10-ice-shard .cur i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #141311; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.t-r10-ice-shard .cur span { position: absolute; left: 76px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 600 11px/1.25 "Geist", sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: opacity .4s; }
+.t-r10-ice-shard .holding .cur i { transform: scale(1.8); }
+.t-r10-ice-shard .open .cur .pg, .t-r10-ice-shard .open .cur i { stroke: #f6f3ff; background: #f6f3ff; }
+.t-r10-ice-shard .open .cur .tr { stroke: #f6f3ff55; }
+.t-r10-ice-shard .open .cur span { opacity: 0; }
+.t-r10-ice-shard .open .ui, .t-r10-ice-shard .open .foot .where, .t-r10-ice-shard .open .foot .hint { color: #f6f3ff; transition: color .6s; }
+.t-r10-ice-shard .small .ui .mid, .t-r10-ice-shard .small .where, .t-r10-ice-shard .small .hint { display: none; }
+.t-r10-ice-shard .small .ui, .t-r10-ice-shard .small .foot { left: 14px; right: 14px; } .t-r10-ice-shard .small .ui { top: 12px; } .t-r10-ice-shard .small .foot { bottom: 12px; justify-content: center; }
+.t-r10-ice-shard .small .seg b { padding: 6px 13px; }
+.t-r10-ice-shard .small .cur span { font-size: 9.5px; left: 70px; }
+@media (hover: none) { .t-r10-ice-shard .host { cursor: auto; } }
+.t-r10-ice-shard .deep .cur .pg, .t-r10-ice-shard .deep .cur span { stroke: #f6f3ff; color: #f6f3ff; } .t-r10-ice-shard .deep .cur i { background: #f6f3ff; }
+.t-r10-ice-shard .deep .cur .tr { stroke: #f6f3ff55; } .t-r10-ice-shard .cur span { color: #141311; transition: color .4s, opacity .4s; }
+.t-r10-ice-shard .small .cap { bottom: 50px; white-space: nowrap; } .t-r10-ice-shard .small .cap strong { font-size: 20px; } .t-r10-ice-shard .small .cap em { font-size: 8.5px; }

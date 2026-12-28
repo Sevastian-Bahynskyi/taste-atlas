@@ -1,0 +1,11 @@
+/* The sheet for the shed door: one page, black ink, room for four drawing pins. Loaded for printing only. */
+@page { size: A4; margin: 14mm; }
+body > :not(.note) { display: none !important; }
+html, body { background: #fff; }
+.note { display: grid !important; gap: 6mm; color: #000; font-family: var(--font-text); }
+.note header { display: flex; justify-content: space-between; align-items: end; gap: 10mm; border-bottom: 1mm solid #000; padding-bottom: 3mm; }
+.note .name { font: 17pt var(--font-display); margin: 0; order: 2; } .note h2 { font: 33pt/1 var(--font-display); margin: 0; }
+.note > img { width: 100%; height: auto; }
+.note table { width: 100%; border-collapse: collapse; font-size: 17pt; } .note th { text-align: left; width: 45mm; font-weight: 700; } .note :is(th, td) { border-bottom: 0.35mm solid #000; height: 11.5mm; padding: 0; vertical-align: middle; }
+.note > div { display: grid; grid-template-columns: 36mm 1fr; gap: 7mm; align-items: center; break-inside: avoid; } .note svg { width: 36mm; height: 36mm; }
+.note div p { font-size: 12.5pt; line-height: 1.4; margin: 0; } .note div strong { display: block; font: 17pt var(--font-display); font-weight: 400; } .note .written { display: block; font-weight: 700; margin-top: 2mm; overflow-wrap: anywhere; }

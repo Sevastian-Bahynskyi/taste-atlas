@@ -1,0 +1,53 @@
+@layer kit.layout {
+  /* PAGE GRID. Children sit in the content column; .wide steps out, .full bleeds, .start / .end bleed on one side.
+     Works at any depth: a .full child can be a .page again. */
+  .page {
+    --side: minmax(var(--gutter), 1fr);
+    display: grid;
+    grid-template-columns:
+      [full-start] var(--side)
+      [wide-start] minmax(0, 6rem)
+      [content-start] min(100% - var(--gutter) * 2, var(--width)) [content-end]
+      minmax(0, 6rem) [wide-end]
+      var(--side) [full-end];
+  }
+  .page > * { grid-column: content; }
+  .page > .wide { grid-column: wide; }
+  .page > .full { grid-column: full; }
+  .page > .start { grid-column: full-start / content-end; }
+  .page > .end { grid-column: content-start / full-end; }
+  .page > .full > figcaption { padding-inline: var(--gutter); margin-block-start: 0.7em; }
+  .section { padding-block: var(--space-10); row-gap: var(--space-5); }
+
+  /* STACK and CLUSTER: the parent owns the gaps. */
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--gap, var(--space-4)); }
+  .stack > :where(form, table, fieldset, .cols, .split, .tiles, .table-wrap, .fill) { justify-self: stretch; }
+  .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--space-3)); }
+  .cluster[data-spread] { justify-content: space-between; }
+
+  /* TWELVE COLUMNS from 48rem up, one below. Set --from and --span on children: free composition without media queries. */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap, var(--space-5)); }
+  @media (width >= 48rem) {
+    .cols { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .cols > * { grid-column: var(--from, auto) / span var(--span, 12); }
+  }
+
+  /* SPLIT: two parts that stack by themselves when the smaller one would drop under --min. */
+  .split { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-7)); }
+  .split > * { flex: 1 1 var(--min, 20rem); min-inline-size: min(100%, var(--min, 20rem)); }
+  .split > .grow { flex-grow: 2; }
+
+  /* TILES: as many columns as fit. */
+  .tiles { display: grid; gap: var(--gap, var(--space-5)); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 16rem)), 1fr)); }
+
+  /* FRAME: media with a fixed shape and no layout shift. */
+  .frame { aspect-ratio: var(--shape, 4 / 3); overflow: clip; border-radius: var(--radius-l); background: var(--color-sunken); }
+  .frame > :is(img, video, svg, canvas, picture) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  /* NEST: inner radius = outer radius − gap. Give --r and --pad, the children follow. */
+  .nest { --r: var(--radius-l); --pad: var(--space-2); border-radius: var(--r); padding: var(--pad); }
+  .nest > * { border-radius: max(var(--r) - var(--pad), min(var(--r), 3px)); }
+
+  .surface { background: var(--color-raised); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: var(--space-5); }
+  .query { container-type: inline-size; }
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "low-water",
+    "name": "Low Water",
+    "for": "An inn on a tidal island",
+    "idea": "The sea comes in over the page, and you can only book the hours when the road is dry.",
+    "ground": "#d9d2c9",
+    "light": "#0f7d6a",
+    "brief": "Build the site of Low Water, an inn on a tidal island. A guest must see when the road is dry and book a way over, a way back and a room. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "Every word lies at a height in metres, and one sea level covers them in order."
+      ],
+      [
+        "Turned down",
+        "A tide clock above a normal page, because any harbour office could have it."
+      ],
+      [
+        "What was hard",
+        "Foam turned flat sand white until it followed the water's edge."
+      ]
+    ]
+  },
+  {
+    "slug": "the-rail",
+    "name": "The Rail",
+    "for": "A racecourse seen from the fence",
+    "idea": "Eleven horses gallop behind a white fence, and only while you move. Stop, and they stand still.",
+    "ground": "#35c45a",
+    "light": "#35c45a",
+    "brief": "Build The Rail, a racecourse seen from the fence. Visitors want the race days, the runners, the going, a ticket and the train home. Showpiece, with practical parts that work. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "At the rail you only see slices of a horse, and your eye makes the gallop. So the fence is the machine: six drawings cut into slices, and bars that move when you do."
+      ],
+      [
+        "Turned down",
+        "A running horse behind painted bars, because it would run without them. Odds and a bet slip, because you can follow a horse without paying."
+      ],
+      [
+        "What was hard",
+        "The legs went soft, because two drawings showed in every gap. The gap is now a little more than one slice, and the fence stops where the first horse is clear."
+      ]
+    ]
+  },
+  {
+    "slug": "weak-layer",
+    "name": "Weak Layer",
+    "for": "An avalanche school",
+    "idea": "The page is the snow. One thin line in it does not hold.",
+    "ground": "#1b5078",
+    "light": "#7fc0ee",
+    "brief": "Build the site of an avalanche school: courses, dates and a booking. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "Every section is a layer of one winter. You read your way down, then all of it slides away on 3 mm of frost. Scroll back and the frost was there, with its label."
+      ],
+      [
+        "Turned down",
+        "Blocks that fall towards you. That is a threat, and this school does not sell fear."
+      ],
+      [
+        "What was hard",
+        "Making the slide look like snow. A small solver works out the fall of 158 blocks once, and the page plays it forwards and backwards."
+      ]
+    ]
+  },
+  {
+    "slug": "both-sides",
+    "name": "Both Sides",
+    "for": "Software for contracts",
+    "idea": "Half of the page is theirs, half is yours. Pull the border and it gives way somewhere else.",
+    "ground": "#1b2cff",
+    "light": "#ffb9d6",
+    "brief": "Build the site of software in which two sides write one contract. The visitor can haggle with the page over the price. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "In a contract one side gives what the other wins. So the two colours change places but never size, while you pull."
+      ],
+      [
+        "Turned down",
+        "A chat that haggles. It must pretend to think, and its limits stay hidden."
+      ],
+      [
+        "What was hard",
+        "Keeping both halves equal in every frame. The page measures the curve it has drawn and shows the number."
+      ]
+    ]
+  },
+  {
+    "slug": "it-stands",
+    "name": "It Stands",
+    "for": "Structural engineers",
+    "idea": "Every block of text holds up the one above it. Pull one out and the load finds another way.",
+    "ground": "#ffffff",
+    "light": "#d9dde2",
+    "brief": "Build the site of a small office of structural engineers: what they do, what it costs, how to write to them. Black on white, no pictures. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "The layout is worked out like a building. Type is bold where it carries, and thin lines show where the weight goes."
+      ],
+      [
+        "Turned down",
+        "Letting the page collapse. Staying up is what engineers sell."
+      ],
+      [
+        "What was hard",
+        "Lines of type that keep their exact width while their weight changes. Each line finds its own letter width, many times a second."
+      ]
+    ]
+  },
+  {
+    "slug": "in-your-pocket",
+    "name": "In Your Pocket",
+    "for": "A magic shop",
+    "idea": "The shop has lost a rabbit. You look at it from the first second and do not see it.",
+    "ground": "#ea2a1e",
+    "light": "#ff6a5c",
+    "brief": "Build the site of a magic shop: twenty-four things with prices, and a basket. One trick over the whole visit. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "The lamp of the shop is cut in the shape of a rabbit and hangs upside down. Every white shine on the page is that rabbit, until the lamp is turned."
+      ],
+      [
+        "Turned down",
+        "A card trick that guesses your card. It works only if you follow the steps, and it needs luck or a lie."
+      ],
+      [
+        "What was hard",
+        "Turning every shine at once on a phone. Each picture has a small map of where it mirrors the lamp, so the page draws the shine itself."
+      ]
+    ]
+  },
+  {
+    "slug": "three-seconds-behind",
+    "name": "Three Seconds Behind",
+    "for": "A team of simultaneous interpreters",
+    "idea": "One voice speaks German. The other says it in English, three seconds late, printed over the first.",
+    "ground": "#ffe45c",
+    "light": "#ffe45c",
+    "brief": "Build Three Seconds Behind, a team of conference interpreters. Visitors want to know what the team does, which languages, what a day costs, how to brief them and how to ask for a date. A site of type only that is still a showpiece. Use the taste-atlas skill.",
+    "walk": true,
+    "made": [
+      [
+        "The idea that won",
+        "An interpreter listens to one sentence while saying another. So both voices stand in the same place, in two inks, and every line is one second."
+      ],
+      [
+        "Turned down",
+        "Two columns, because that was a text page with an effect. A slider for the delay, because pressing a button at the right moment teaches more."
+      ],
+      [
+        "What was hard",
+        "The verb first landed below the window, where nobody saw it. Now it lands on top of the German one, three lines high."
+      ]
+    ]
+  },
+  {
+    "slug": "nordschacht",
+    "name": "Nordschacht",
+    "for": "A concert hall in a salt mine",
+    "idea": "The hall has no light of its own. Every visitor carries a lamp down, and the wall glows with the audience.",
+    "ground": "#e9d3c4",
+    "light": "#ffb06b",
+    "brief": "Build the site of Nordschacht, a 480-seat concert hall in a worked-out salt mine, 312 metres down, reached by the miners' lift. People must understand the place, feel it, choose a concert and book a lift time. Make it a showpiece with real-time 3D. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "One number carries the site: 12 lifts of 40 people make 480 seats, so the wall has 480 blocks of salt. The same wall is the first picture, the seat plan and the booking."
+      ],
+      [
+        "Turned down",
+        "A depth counter you scroll down, because every mine and ocean site has one. A forced ride in the lift, because it makes people wait."
+      ],
+      [
+        "What was hard",
+        "The salt first looked like marble, then like meat. Straight grey beds, square edges and light that reaches near white in the thin places made it salt."
+      ]
+    ]
+  },
+  {
+    "slug": "lomme",
+    "name": "Lomme",
+    "for": "A lantern and its nine spare parts",
+    "idea": "The lantern throws its own parts on the wall as drawings, so you can find the one you broke.",
+    "ground": "#f0a9ae",
+    "light": "#ff6f61",
+    "brief": "Build the shop of Lomme, a small lantern with nine replaceable parts, each sold as a spare for ten years. Visitors must want it, trust that it can be repaired, choose a colour, and buy the lantern or one part. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "Take the globe off and the lantern is a point of light. Hang a part in front of it and the wall shows its drawing, so you can find the one you broke."
+      ],
+      [
+        "Turned down",
+        "A torch that follows the cursor, because any torch could have it. A night of camping, because it is a mood without a job."
+      ],
+      [
+        "What was hard",
+        "The model, the shadow, the drawing and the price had to agree. One file holds every millimetre, and everything is drawn from it."
+      ]
+    ]
+  },
+  {
+    "slug": "leaven",
+    "name": "Leaven",
+    "for": "Software that plans a bakery’s night",
+    "idea": "One night read backwards: set the opening time, every dough falls into place behind it, and one loaf un-bakes as you scroll.",
+    "ground": "#a9d2ee",
+    "light": "#86ccff",
+    "brief": "Build the site of Leaven, software that plans a bakery's night: from the opening time and tomorrow's orders back to when each dough is mixed, shaped and baked in the ovens there are. A bakery owner on a phone at four in the afternoon must get it in ten seconds, try it without an account, see the price and start. No WebGL. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "The site is one bakery night read backwards. You set the opening time, and every dough falls into place behind it. At the end one loaf un-bakes under your thumb, down to its leaven."
+      ],
+      [
+        "Turned down",
+        "Order slips on a rail, because any kitchen app could have them."
+      ],
+      [
+        "What was hard",
+        "Crust drawn as vectors looked like balloons. It is now rendered once, offline, and shipped as pictures, so it stays light on a phone."
+      ]
+    ]
+  },
+  {
+    "slug": "havelod",
+    "name": "Havelod",
+    "for": "An app for a shared garden",
+    "idea": "The page is the same garden as the app that runs in it. Pour here, and the soil turns wet on the phones too.",
+    "ground": "#74cc5c",
+    "light": "#74dc58",
+    "brief": "Build Havelod, the app a shared allotment garden uses to decide who waters, what is ripe and what is free to take, and its one-page site. A neighbour of 71 and a father of two use it standing in wet grass with one hand. The site must make one member send the link to the others. Use the taste-atlas skill.",
+    "walk": false,
+    "made": [
+      [
+        "The idea that won",
+        "One garden seen from above, from low sun to lanterns. You water it on the page or on the phones, and it is the same water."
+      ],
+      [
+        "Turned down",
+        "Seed packets as cards, because a list has no place in it. A chat with the garden, because nobody types with wet hands."
+      ],
+      [
+        "What was hard",
+        "Every bed exists dry, wet and picked, rendered from one camera. The page keeps the app's own rules, so the two never disagree."
+      ]
+    ]
+  }
+]

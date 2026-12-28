@@ -1,0 +1,1175 @@
+[
+ {
+  "title": "Light and auras",
+  "text": "Fields of light with a shape, drifting noise and moving grain.",
+  "items": [
+   {
+    "id": "aura-horizon",
+    "name": "Horizon aura",
+    "blurb": "An arc of light low on the screen, drifting, with grain and vignette.",
+    "shader": "aura",
+    "mood": "calm",
+    "label": [
+     "This month",
+     "9.624",
+     "Saved"
+    ]
+   },
+   {
+    "id": "aura-ring",
+    "name": "Ring aura",
+    "blurb": "The light closes into a ring with a dark core around a number.",
+    "shader": "aura",
+    "mood": "warning",
+    "label": [
+     "This month",
+     "\u22126.937",
+     "Over"
+    ]
+   },
+   {
+    "id": "aura-blush",
+    "name": "Ring aura, soft",
+    "blurb": "The same ring in blush and plum.",
+    "shader": "aura",
+    "mood": "blush",
+    "label": [
+     "Today",
+     "2 of 2",
+     "Done"
+    ]
+   },
+   {
+    "id": "aura-morning",
+    "name": "Pale aura",
+    "blurb": "A light, warm palette for light themes.",
+    "shader": "aura",
+    "mood": "morning",
+    "label": [
+     "Good morning",
+     "Day 12",
+     "Streak"
+    ],
+    "dark": true
+   },
+   {
+    "id": "aura-moods",
+    "name": "Aura that changes mood",
+    "blurb": "Colours and shape morph between states.",
+    "shader": "aura",
+    "moods": [
+     "calm",
+     "warm",
+     "warning"
+    ]
+   },
+   {
+    "id": "heat-number",
+    "name": "Heat number on aura",
+    "blurb": "A dark core behind the digits, digits filled with flowing heat colours.",
+    "shader": "heat-number",
+    "mood": "blush",
+    "heatText": "1.573"
+   },
+   {
+    "id": "thermal-number",
+    "name": "Thermal number",
+    "blurb": "Heat-camera digits that burn in. Tap to replay.",
+    "shader": "thermal-number",
+    "thermalText": "1.573"
+   },
+   {
+    "id": "living-halo",
+    "name": "Living halo",
+    "blurb": "A ring of light that wobbles and shifts colour.",
+    "shader": "living-halo"
+   },
+   {
+    "id": "two-lights",
+    "name": "Two lights meeting",
+    "blurb": "Two coloured lights drift together and flash white.",
+    "shader": "two-lights"
+   },
+   {
+    "id": "caustics",
+    "name": "Water caustics",
+    "blurb": "Light on the bottom of a pool.",
+    "shader": "caustics"
+   }
+  ]
+ },
+ {
+  "title": "Print textures",
+  "text": "Colour fields turned into dots, dither, ink and letters.",
+  "items": [
+   {
+    "id": "ordered-dither",
+    "name": "Ordered dither",
+    "blurb": "Two inks with a Bayer pattern.",
+    "shader": "ordered-dither"
+   },
+   {
+    "id": "halftone",
+    "name": "Halftone",
+    "blurb": "Two dot screens at different angles on paper.",
+    "shader": "halftone"
+   },
+   {
+    "id": "risograph",
+    "name": "Risograph",
+    "blurb": "Two inks out of register, with speckle.",
+    "shader": "risograph"
+   },
+   {
+    "id": "ascii",
+    "name": "ASCII field",
+    "blurb": "A moving colour field drawn in letters.",
+    "jsAscii": true
+   },
+   {
+    "id": "pixel-mosaic",
+    "name": "Pixel mosaic",
+    "blurb": "A drifting gradient in big soft pixels.",
+    "shader": "pixel-mosaic"
+   }
+  ]
+ },
+ {
+  "title": "Glass and optics",
+  "text": "Seen through a lens, ribbed glass, a prism or a soap film.",
+  "items": [
+   {
+    "id": "liquid-glass-lens",
+    "name": "Liquid glass lens",
+    "blurb": "Refraction and colour fringes. Follows the pointer.",
+    "shader": "liquid-glass-lens",
+    "pointer": true
+   },
+   {
+    "id": "fluted-glass",
+    "name": "Fluted glass",
+    "blurb": "A field behind ribbed glass.",
+    "shader": "fluted-glass"
+   },
+   {
+    "id": "chromatic-edge",
+    "name": "Chromatic edge",
+    "blurb": "Edges split into red, green and blue.",
+    "shader": "chromatic-edge"
+   },
+   {
+    "id": "iridescent-film",
+    "name": "Iridescent film",
+    "blurb": "Pearl with soap-bubble colours.",
+    "shader": "iridescent-film",
+    "pointer": true
+   },
+   {
+    "id": "torch",
+    "name": "Torch",
+    "blurb": "Colour shows only under the pointer.",
+    "shader": "torch",
+    "pointer": true
+   }
+  ]
+ },
+ {
+  "title": "Film, screens and lenses",
+  "text": "Looks borrowed from cameras and old screens.",
+  "items": [
+   {
+    "id": "glitch",
+    "name": "Glitch",
+    "blurb": "RGB split and slices that jump for a moment.",
+    "shader": "glitch",
+    "text": {
+     "lines": [
+      [
+       "SIGNAL",
+       190,
+       "#ffffff",
+       0.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "crt-screen",
+    "name": "CRT screen",
+    "blurb": "Curved glass, scanlines, phosphor glow.",
+    "shader": "crt-screen",
+    "text": {
+     "lines": [
+      [
+       "READY.",
+       150,
+       "#ffb347",
+       0.42
+      ],
+      [
+       "> run effects",
+       64,
+       "#ffd28a",
+       0.66
+      ]
+     ],
+     "bg": [
+      "#100a04",
+      "#1c1006"
+     ]
+    }
+   },
+   {
+    "id": "vhs-tape",
+    "name": "VHS tape",
+    "blurb": "Tracking noise, colour bleed, jitter.",
+    "shader": "vhs-tape",
+    "text": {
+     "lines": [
+      [
+       "PLAY ▶",
+       170,
+       "#ffffff",
+       0.5
+      ]
+     ],
+     "bg": [
+      "#ff7a59",
+      "#8a3ffc",
+      "#1b1340"
+     ]
+    }
+   },
+   {
+    "id": "light-leak",
+    "name": "Light leak",
+    "blurb": "Warm film leaks with halation and heavy grain.",
+    "shader": "light-leak"
+   },
+   {
+    "id": "anamorphic-flare",
+    "name": "Anamorphic flare",
+    "blurb": "A blue horizontal streak, like cinema lenses.",
+    "shader": "anamorphic-flare"
+   },
+   {
+    "id": "bokeh",
+    "name": "Bokeh",
+    "blurb": "Out-of-focus lights drifting.",
+    "shader": "bokeh"
+   }
+  ]
+ },
+ {
+  "title": "Particles",
+  "text": "Many small things moving together.",
+  "items": [
+   {
+    "id": "star-warp",
+    "name": "Star warp",
+    "blurb": "Stars streaking out from the centre.",
+    "shader": "star-warp"
+   },
+   {
+    "id": "dust-motes",
+    "name": "Dust in light",
+    "blurb": "Floating dust motes catching light, with depth.",
+    "shader": "dust-motes"
+   },
+   {
+    "id": "constellation",
+    "name": "Constellation",
+    "blurb": "Drifting points joined by fine lines when close.",
+    "js": "constellation"
+   },
+   {
+    "id": "meteors",
+    "name": "Meteors",
+    "blurb": "Thin streaks falling across a dark card.",
+    "css": "meteors",
+    "html": "<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b class=\"fxlbl\">Launch week</b>"
+   },
+   {
+    "id": "sparkles",
+    "name": "Sparkles",
+    "blurb": "Tiny stars that twinkle around a word.",
+    "css": "sparklesbg",
+    "html": "<div class=\"sparkles\"><i></i><i></i><i></i><i></i><i></i><i></i><b>Magic</b></div>"
+   },
+   {
+    "id": "confetti",
+    "name": "Confetti burst",
+    "blurb": "A celebration burst. Tap to fire again.",
+    "js": "confetti"
+   }
+  ]
+ },
+ {
+  "title": "Patterns from maths",
+  "text": "Noise and geometry turned into images.",
+  "items": [
+   {
+    "id": "voronoi-cells",
+    "name": "Voronoi cells",
+    "blurb": "Moving cells like stained glass or foam.",
+    "shader": "voronoi-cells"
+   },
+   {
+    "id": "flow",
+    "name": "Flow field",
+    "blurb": "Thousands of threads following an invisible current.",
+    "js": "flow"
+   },
+   {
+    "id": "topographic",
+    "name": "Topographic lines",
+    "blurb": "Contour lines of a slowly moving landscape.",
+    "shader": "topographic"
+   },
+   {
+    "id": "moire",
+    "name": "Moiré",
+    "blurb": "Two ring patterns interfering.",
+    "shader": "moire"
+   }
+  ]
+ },
+ {
+  "title": "Fluids and elements",
+  "text": "Smoke, ink, fire, water.",
+  "items": [
+   {
+    "id": "smoke",
+    "name": "Smoke",
+    "blurb": "Soft white smoke curling on black.",
+    "shader": "smoke"
+   },
+   {
+    "id": "ink-in-water",
+    "name": "Ink in water",
+    "blurb": "Blue and magenta ink spreading on paper-white.",
+    "shader": "ink-in-water"
+   },
+   {
+    "id": "ripple",
+    "name": "Water ripple",
+    "blurb": "Rings spreading from the pointer.",
+    "shader": "ripple",
+    "pointer": true
+   },
+   {
+    "id": "watercolor",
+    "name": "Watercolour",
+    "blurb": "Pigment pools with darker dried edges on paper.",
+    "shader": "watercolor"
+   }
+  ]
+ },
+ {
+  "title": "Depth and 3D",
+  "text": "Space, perspective, rotating forms.",
+  "items": [
+   {
+    "id": "globe",
+    "name": "Dot globe",
+    "blurb": "A rotating sphere of dots.",
+    "js": "globe"
+   },
+   {
+    "id": "dotgrid",
+    "name": "Dot grid that reacts",
+    "blurb": "Dots push away and light up near the pointer.",
+    "js": "dotgrid"
+   }
+  ]
+ },
+ {
+  "title": "Lines and borders",
+  "text": "Light running along edges and paths.",
+  "items": [
+   {
+    "id": "beam",
+    "name": "Border beam",
+    "blurb": "A short beam of light travelling round a card.",
+    "css": "beambg",
+    "html": "<div class=\"beamcard\"><b>New</b><small>Border beam</small></div>"
+   },
+   {
+    "id": "spot",
+    "name": "Spotlight cards",
+    "blurb": "Borders and surfaces light up near the pointer.",
+    "js": "spot",
+    "css": "spotbg",
+    "html": "<div class=\"spotgrid\"><div class=\"spotcard\">Sync</div><div class=\"spotcard\">Share</div><div class=\"spotcard\">Plan</div><div class=\"spotcard\">Play</div></div>"
+   },
+   {
+    "id": "paths",
+    "name": "Animated beam",
+    "blurb": "Light travelling along lines that connect things.",
+    "css": "pathsbg",
+    "html": "<svg class=\"paths\" viewBox=\"0 0 300 200\" aria-hidden=\"true\"><defs><linearGradient id=\"pb\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#7cf\"/><stop offset=\"1\" stop-color=\"#f6a\"/></linearGradient></defs><path d=\"M40 40 C140 40 160 100 150 100\"/><path d=\"M40 160 C140 160 160 100 150 100\"/><path d=\"M150 100 C200 100 220 60 260 60\"/><path d=\"M150 100 C200 100 220 140 260 140\"/><path class=\"run\" d=\"M40 40 C140 40 160 100 150 100\"/><path class=\"run d2\" d=\"M40 160 C140 160 160 100 150 100\"/><path class=\"run d3\" d=\"M150 100 C200 100 220 60 260 60\"/><path class=\"run d4\" d=\"M150 100 C200 100 220 140 260 140\"/><circle cx=\"40\" cy=\"40\" r=\"10\"/><circle cx=\"40\" cy=\"160\" r=\"10\"/><circle cx=\"150\" cy=\"100\" r=\"14\"/><circle cx=\"260\" cy=\"60\" r=\"10\"/><circle cx=\"260\" cy=\"140\" r=\"10\"/></svg>"
+   },
+   {
+    "id": "gridglow",
+    "name": "Glowing grid",
+    "blurb": "A faint grid with lights running along its lines.",
+    "css": "gridglow",
+    "html": "<i></i><i></i><i></i><b class=\"fxlbl dark\">Build faster</b>"
+   },
+   {
+    "id": "radar",
+    "name": "Radar sweep",
+    "blurb": "A sweeping beam with fading blips.",
+    "css": "radarbg",
+    "html": "<div class=\"radar\"><i></i><b style=\"top:30%;left:62%\"></b><b style=\"top:66%;left:34%;animation-delay:-1.4s\"></b></div>"
+   }
+  ]
+ },
+ {
+  "title": "Type in motion",
+  "text": "Effects on words.",
+  "items": [
+   {
+    "id": "scramble",
+    "name": "Text scramble",
+    "blurb": "Letters decode into words.",
+    "js": "scramble",
+    "css": "typebg",
+    "html": "<div class=\"scr\"></div>"
+   },
+   {
+    "id": "flap",
+    "name": "Split-flap board",
+    "blurb": "An airport board flipping to new words.",
+    "js": "flap",
+    "css": "flapbg",
+    "html": "<div class=\"flap\"></div>"
+   },
+   {
+    "id": "varfont",
+    "name": "Breathing type",
+    "blurb": "A variable font growing wider and bolder.",
+    "css": "typebg",
+    "html": "<div class=\"vf\">Breathe</div>"
+   },
+   {
+    "id": "stroke",
+    "name": "Outline reveal",
+    "blurb": "Letters drawn as an outline, then filled.",
+    "css": "typebg",
+    "html": "<svg class=\"stroke\" viewBox=\"0 0 400 120\" aria-hidden=\"true\"><text x=\"200\" y=\"88\" text-anchor=\"middle\">Hello</text></svg>"
+   },
+   {
+    "id": "wave",
+    "name": "Wave text",
+    "blurb": "Letters rising one after another.",
+    "css": "typebg",
+    "html": "<div class=\"wave\"><span style=\"--i:0\">M</span><span style=\"--i:1\">o</span><span style=\"--i:2\">v</span><span style=\"--i:3\">i</span><span style=\"--i:4\">n</span><span style=\"--i:5\">g</span><span style=\"--i:6\">&nbsp;</span><span style=\"--i:7\">w</span><span style=\"--i:8\">o</span><span style=\"--i:9\">r</span><span style=\"--i:10\">d</span><span style=\"--i:11\">s</span></div>"
+   },
+   {
+    "id": "boil",
+    "name": "Hand-drawn boil",
+    "blurb": "A wobbly line, redrawn a few times a second.",
+    "js": "boil",
+    "css": "boilbg",
+    "html": "<svg class=\"boil\" viewBox=\"0 0 300 160\" aria-hidden=\"true\"><defs><filter id=\"boilf\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.03\" numOctaves=\"2\" seed=\"1\"/><feDisplacementMap in=\"SourceGraphic\" scale=\"6\"/></filter></defs><g filter=\"url(#boilf)\"><circle cx=\"150\" cy=\"80\" r=\"52\"/><path d=\"M95 140 Q150 112 205 140\"/><text x=\"150\" y=\"92\" text-anchor=\"middle\">hi!</text></g></svg>"
+   }
+  ]
+ },
+ {
+  "title": "Transitions",
+  "text": "Ways one image turns into another.",
+  "items": [
+   {
+    "id": "burning-dissolve",
+    "name": "Burning dissolve",
+    "blurb": "Noise eats one image to reveal the next, with a glowing edge.",
+    "shader": "burning-dissolve"
+   }
+  ]
+ },
+ {
+  "title": "Surfaces",
+  "text": "What a card or background is made of.",
+  "items": [
+   {
+    "id": "glass",
+    "name": "Frosted glass, done right",
+    "blurb": "Blur, fine noise, a bright top edge, over moving colour.",
+    "css": "glassbg",
+    "html": "<div class=\"blobs\"><i></i><i></i><i></i></div><div class=\"glass\"><b>Frosted</b><small>blur + grain + edge light</small></div>"
+   },
+   {
+    "id": "clay",
+    "name": "Soft clay",
+    "blurb": "Puffy 3D shapes from inner and outer shadows.",
+    "css": "claybg",
+    "html": "<div class=\"clay\">Play</div><div class=\"clay round\"></div>"
+   },
+   {
+    "id": "emboss",
+    "name": "Embossed paper",
+    "blurb": "Letters pressed into paper.",
+    "css": "embossbg",
+    "html": "<div class=\"emboss\">Pressed</div>"
+   },
+   {
+    "id": "shimmer",
+    "name": "Shimmer loading",
+    "blurb": "A soft light sweeping over placeholders.",
+    "css": "shimbg",
+    "html": "<div class=\"shim\"><i style=\"width:60%\"></i><i></i><i style=\"width:80%\"></i><i style=\"width:45%\"></i></div>"
+   }
+  ]
+ },
+ {
+  "title": "Premium gradients",
+  "text": "Light on a ground, a light ramp in OKLCH, film grain and dither: the rules in gradients.md, 18 palettes in js/grain-palettes.js.",
+  "items": [
+   {
+    "id": "grain-ember",
+    "name": "Ember",
+    "blurb": "A lit edge from a corner: firm toward the dark, a long tail into colour, a near-white core.",
+    "shader": "grain-light",
+    "pointer": true,
+    "uniforms": {
+     "C0": [
+      0.14,
+      0.02,
+      40
+     ],
+     "C1": [
+      0.33,
+      0.1,
+      32
+     ],
+     "C2": [
+      0.6,
+      0.2,
+      38
+     ],
+     "C3": [
+      0.8,
+      0.15,
+      62
+     ],
+     "C4": [
+      0.97,
+      0.04,
+      95
+     ],
+     "SHAPE": 0,
+     "ANGLE": -24,
+     "RAYS": 0.5
+    }
+   },
+   {
+    "id": "grain-rose",
+    "name": "Rose horizon",
+    "blurb": "A limb from below: the rim lit from behind, the glow spilling up.",
+    "shader": "grain-light",
+    "pointer": true,
+    "uniforms": {
+     "C0": [
+      0.13,
+      0.025,
+      5
+     ],
+     "C1": [
+      0.35,
+      0.12,
+      8
+     ],
+     "C2": [
+      0.6,
+      0.21,
+      6
+     ],
+     "C3": [
+      0.82,
+      0.1,
+      355
+     ],
+     "C4": [
+      0.97,
+      0.015,
+      350
+     ],
+     "SHAPE": 1,
+     "RAYS": 0
+    }
+   },
+   {
+    "id": "grain-eclipse",
+    "name": "Eclipse",
+    "blurb": "A ring with a split at its brightest edge, like a lens.",
+    "shader": "grain-light",
+    "pointer": true,
+    "uniforms": {
+     "C0": [
+      0.1,
+      0.015,
+      265
+     ],
+     "C1": [
+      0.28,
+      0.1,
+      268
+     ],
+     "C2": [
+      0.52,
+      0.18,
+      262
+     ],
+     "C3": [
+      0.78,
+      0.1,
+      225
+     ],
+     "C4": [
+      0.97,
+      0.02,
+      200
+     ],
+     "SHAPE": 2,
+     "RAYS": 0,
+     "DISP": 1
+    }
+   },
+   {
+    "id": "grain-oil-slick",
+    "name": "Oil slick",
+    "blurb": "Silk folds whose hue walks warm as they brighten.",
+    "shader": "grain-silk",
+    "pointer": true,
+    "uniforms": {
+     "C0": [
+      0.12,
+      0.02,
+      280
+     ],
+     "C1": [
+      0.3,
+      0.1,
+      280
+     ],
+     "C2": [
+      0.55,
+      0.16,
+      330
+     ],
+     "C3": [
+      0.78,
+      0.13,
+      20
+     ],
+     "C4": [
+      0.96,
+      0.03,
+      70
+     ],
+     "DISP": 1,
+     "ANGLE": 35
+    }
+   },
+   {
+    "id": "grain-dusk",
+    "name": "Dusk",
+    "blurb": "Two hues split by lightness: cool in the shadow, warm in the light.",
+    "shader": "grain-light",
+    "pointer": true,
+    "uniforms": {
+     "C0": [
+      0.13,
+      0.03,
+      265
+     ],
+     "C1": [
+      0.3,
+      0.08,
+      258
+     ],
+     "C2": [
+      0.56,
+      0.16,
+      42
+     ],
+     "C3": [
+      0.78,
+      0.15,
+      58
+     ],
+     "C4": [
+      0.96,
+      0.04,
+      85
+     ],
+     "SHAPE": 0,
+     "ANGLE": -30,
+     "RAYS": 0.4
+    }
+   },
+   {
+    "id": "grain-porcelain",
+    "name": "Porcelain",
+    "blurb": "A pale smooth blend with one firm S-fold and a quiet corner.",
+    "shader": "grain-mesh",
+    "pointer": true,
+    "uniforms": {
+     "C0": [
+      0.97,
+      0.012,
+      250
+     ],
+     "C1": [
+      0.84,
+      0.08,
+      232
+     ],
+     "C2": [
+      0.68,
+      0.15,
+      262
+     ],
+     "C3": [
+      0.9,
+      0.06,
+      300
+     ],
+     "C4": [
+      0.62,
+      0.17,
+      255
+     ],
+     "LIFT": 0.5
+    }
+   }
+  ]
+ },
+ {
+  "title": "Transitions: paper, print and folds",
+  "text": "One image becomes the next as if it were printed, folded or torn. From gl-transitions (MIT; the page curl is BSD-3).",
+  "items": [
+   {
+    "id": "tr-book-flip",
+    "name": "Book page turn",
+    "blurb": "The right half turns over on the spine like a page.",
+    "shader": "tr-book-flip",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-inverted-page-curl",
+    "name": "Page curl",
+    "blurb": "The image curls away from a corner like a sheet of paper.",
+    "shader": "tr-inverted-page-curl",
+    "transition": true,
+    "source": "gl-transitions · BSD-3-Clause"
+   },
+   {
+    "id": "tr-paper-tear",
+    "name": "Paper tear",
+    "blurb": "The image tears along a ragged line and the halves pull apart.",
+    "shader": "tr-paper-tear",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-stipple-dissolve",
+    "name": "Stipple dissolve",
+    "blurb": "The image breaks into pen stipple on paper and re-forms.",
+    "shader": "tr-stipple-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-sketch-dissolve",
+    "name": "Pencil sketch",
+    "blurb": "The old image fades to paper while the new one is drawn in pencil.",
+    "shader": "tr-sketch-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Transitions: lens, light and film",
+  "text": "Changes borrowed from cameras, projectors and glass. From gl-transitions (MIT).",
+  "items": [
+   {
+    "id": "tr-bokeh-dissolve",
+    "name": "Bokeh dissolve",
+    "blurb": "Focus falls away into bokeh discs and returns on the next image.",
+    "shader": "tr-bokeh-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-cross-zoom",
+    "name": "Cross zoom",
+    "blurb": "A crossfade through a strong zoom blur.",
+    "shader": "tr-cross-zoom",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-lens-push",
+    "name": "Wide-lens push",
+    "blurb": "The next image pushes in as if through a wide-angle lens.",
+    "shader": "tr-lens-push",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-split-diopter",
+    "name": "Split diopter",
+    "blurb": "A lens seam slides across, one side sharp and one soft.",
+    "shader": "tr-split-diopter",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-reeded-glass",
+    "name": "Reeded glass pass",
+    "blurb": "A pane of reeded glass slides across and changes the image behind.",
+    "shader": "tr-reeded-glass",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-slit-scan",
+    "name": "Slit-scan",
+    "blurb": "A bright slit sweeps across and freezes the change.",
+    "shader": "tr-slit-scan",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Transitions: liquid, ink and smoke",
+  "text": "Fluid changes: ink, paint, water, smoke, dust. From gl-transitions (MIT).",
+  "items": [
+   {
+    "id": "tr-billow-wipe",
+    "name": "Billow wipe",
+    "blurb": "The next image flows over like one fluid rolling over another.",
+    "shader": "tr-billow-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-flow-dissolve",
+    "name": "Flow dissolve",
+    "blurb": "Both images ride a current; the front winds into curls.",
+    "shader": "tr-flow-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-ink-bleed",
+    "name": "Ink bleed",
+    "blurb": "The next image spreads like ink drops blooming in water.",
+    "shader": "tr-ink-bleed",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-marbling-dissolve",
+    "name": "Paper marbling",
+    "blurb": "Ink bands are raked into zigzags and combed into the next image.",
+    "shader": "tr-marbling-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-unstir",
+    "name": "Unstir",
+    "blurb": "The image whirls into marbled curls and settles as the next one.",
+    "shader": "tr-unstir",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-viscous-fingers",
+    "name": "Viscous fingers",
+    "blurb": "The next image pushes in like air into oil, in branching fingers.",
+    "shader": "tr-viscous-fingers",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-watercolor-dissolve",
+    "name": "Watercolour wash",
+    "blurb": "The image washes off wet paper and the next is painted in.",
+    "shader": "tr-watercolor-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-paint-dissolve",
+    "name": "Paint strokes",
+    "blurb": "The next image is painted over in layers of brush strokes.",
+    "shader": "tr-paint-dissolve",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-brush-wipe",
+    "name": "Brush wipe",
+    "blurb": "Broad brush strokes sweep back and forth and paint in the next image.",
+    "shader": "tr-brush-wipe",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-condensation",
+    "name": "Condensation",
+    "blurb": "Breath fogs glass in front of the image and wipes clear on the next.",
+    "shader": "tr-condensation",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-soak",
+    "name": "Paper soak",
+    "blurb": "A drop soaks into the image like water into paper.",
+    "shader": "tr-soak",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-vaporize",
+    "name": "Vaporize",
+    "blurb": "The image goes up in smoke from one side.",
+    "shader": "tr-vaporize",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-disintegrate",
+    "name": "Disintegrate",
+    "blurb": "The image crumbles into dust blown away by the wind.",
+    "shader": "tr-disintegrate",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   },
+   {
+    "id": "tr-tonal-hills",
+    "name": "Tonal hills",
+    "blurb": "The image slumps into layered flat hills of its own colours.",
+    "shader": "tr-tonal-hills",
+    "transition": true,
+    "source": "gl-transitions · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Gradients and backdrops (imported)",
+  "text": "Moving fields of colour and light. From Paper Shaders (Apache-2.0) and shaders.com (MIT); palettes re-lit with the atlas ramps where the defaults broke gradients.md.",
+  "items": [
+   {
+    "id": "paper-mesh-gradient",
+    "name": "Mesh gradient, peach",
+    "blurb": "Colour spots drift along their own paths, bent by a soft swirl.",
+    "shader": "paper-mesh-gradient",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-static-mesh-gradient",
+    "name": "Still mesh, sea",
+    "blurb": "A still four-colour mesh with waves, deep blue to pale.",
+    "shader": "paper-static-mesh-gradient",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-static-radial-gradient",
+    "name": "Corner light, ember",
+    "blurb": "A radial light from the lower right on a tinted near-black.",
+    "shader": "paper-static-radial-gradient",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-god-rays",
+    "name": "God rays, gold",
+    "blurb": "Warm rays rise from below with a soft bloom.",
+    "shader": "paper-god-rays",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-color-panels",
+    "name": "Colour panels",
+    "blurb": "Translucent panels turn in 3D in an ember palette.",
+    "shader": "paper-color-panels",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-warp",
+    "name": "Warp, live ink",
+    "blurb": "Checks folded by a slow swirl into marbled ink.",
+    "shader": "paper-warp",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-warp-nectar",
+    "name": "Warp, nectar",
+    "blurb": "Honey-coloured stripes folded by a slow swirl.",
+    "shader": "paper-warp-nectar",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-flowing-gradient",
+    "name": "Flowing gradient, dusk",
+    "blurb": "Liquid silk bands: cool blue in the shadows, warm orange in the light.",
+    "shader": "sc-flowing-gradient",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-studio-background",
+    "name": "Studio backdrop",
+    "blurb": "A grey cove lit by soft studio lights.",
+    "shader": "sc-studio-background",
+    "source": "shaders.com · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Materials and surfaces (imported)",
+  "text": "What a surface is made of: metal, cloth, stone, smoke. From Paper Shaders (Apache-2.0) and shaders.com (MIT).",
+  "items": [
+   {
+    "id": "paper-liquid-metal",
+    "name": "Liquid metal badge",
+    "blurb": "A chrome diamond with flowing reflections and a red/blue split at its edges.",
+    "shader": "paper-liquid-metal",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-liquid-metal-backdrop",
+    "name": "Liquid metal field",
+    "blurb": "The same chrome filling the frame.",
+    "shader": "paper-liquid-metal-backdrop",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-gem-smoke",
+    "name": "Gem smoke",
+    "blurb": "Smoke curls inside and around a cut-gem outline on pale stone.",
+    "shader": "paper-gem-smoke",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-smoke-ring",
+    "name": "Smoke ring",
+    "blurb": "A ring of white smoke turning slowly on black.",
+    "shader": "paper-smoke-ring",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-neuro-noise",
+    "name": "Neuro threads",
+    "blurb": "Fine glowing threads like nerves, warm on near-black.",
+    "shader": "paper-neuro-noise",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-satin",
+    "name": "Satin",
+    "blurb": "Draped satin with soft folds, a sheen and fine thread grain.",
+    "shader": "sc-satin",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-marble",
+    "name": "Marble",
+    "blurb": "Warm marble veins slowly moving.",
+    "shader": "sc-marble",
+    "source": "shaders.com · MIT"
+   }
+  ]
+ },
+ {
+  "title": "Image treatments (imported)",
+  "text": "Effects applied to a picture (TX). From Paper Shaders (Apache-2.0) and shaders.com (MIT).",
+  "items": [
+   {
+    "id": "paper-paper-texture",
+    "name": "Printed on paper",
+    "blurb": "The image printed on paper with fibres, folds, wrinkles and drops.",
+    "shader": "paper-paper-texture",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-halftone-cmyk",
+    "name": "CMYK halftone",
+    "blurb": "Four ink screens with grain, like a printed page.",
+    "shader": "paper-halftone-cmyk",
+    "image": "B",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-halftone-dots",
+    "name": "Gooey halftone",
+    "blurb": "One ink in soft hex dots that melt together.",
+    "shader": "paper-halftone-dots",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   }
+  ]
+ },
+ {
+  "title": "Optics and distortion (imported)",
+  "text": "The image seen through glass, bent or folded. From Paper Shaders (Apache-2.0) and shaders.com (MIT).",
+  "items": [
+   {
+    "id": "paper-lens-distortion",
+    "name": "Prism lens",
+    "blurb": "The image through a fisheye ring of prisms with colour dispersion.",
+    "shader": "paper-lens-distortion",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-water",
+    "name": "Under water",
+    "blurb": "The image under a moving water surface with caustics.",
+    "shader": "paper-water",
+    "image": "B",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "paper-fluted-glass",
+    "name": "Fluted glass over an image",
+    "blurb": "The image behind ribbed glass with shadows and highlights.",
+    "shader": "paper-fluted-glass",
+    "image": "A",
+    "source": "Paper Shaders · Apache-2.0"
+   },
+   {
+    "id": "sc-spherize",
+    "name": "Spherize",
+    "blurb": "The image mapped onto a lit sphere.",
+    "shader": "sc-spherize",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-wave-distortion",
+    "name": "Wave distortion",
+    "blurb": "The image sways on a slow wave.",
+    "shader": "sc-wave-distortion",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   },
+   {
+    "id": "sc-flow-field",
+    "name": "Flow field",
+    "blurb": "Fluid-like distortion with constant smooth motion.",
+    "shader": "sc-flow-field",
+    "image": "A",
+    "source": "shaders.com · MIT"
+   }
+  ]
+ }
+]

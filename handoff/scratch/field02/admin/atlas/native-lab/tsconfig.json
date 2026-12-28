@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "typeRoots": [
+      "./node_modules/@types"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "../skills/taste-atlas/native/demos/**/*.tsx",
+    "../skills/taste-atlas/native/flows/**/*.tsx"
+  ]
+}

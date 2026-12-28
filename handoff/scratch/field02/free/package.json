@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/bagel-fat-one": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/bowlby-one-sc": "^6.0.0",
+    "@fontsource/chango": "^6.0.0",
+    "@fontsource/damion": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@fontsource/dm-sans": "^6.0.0",
+    "@fontsource/lilita-one": "^6.0.0",
+    "@fontsource/righteous": "^6.0.0",
+    "@fontsource/rock-salt": "^6.0.0",
+    "@fontsource/shrikhand": "^6.0.0",
+    "@fontsource/ultra": "^6.0.0"
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Farve &amp; Søn: try it on the wall</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --wall:#7d9a8c; --on:#111; --dim:0 }
+  * { box-sizing:border-box; margin:0 }
+  html { background:#f4f4f1; color:#161616; font:500 17px/1.35 "Familjen Grotesk",system-ui,sans-serif; -webkit-text-size-adjust:100% }
+  button { font:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent } :focus-visible { outline:3px solid #161616; outline-offset:3px }
+  .app { position:fixed; inset:0; overflow:hidden; display:grid; grid-template-rows:minmax(0,54fr) minmax(330px,46fr); background:#f4f4f1 }
+  .room { position:relative; overflow:hidden; background:var(--wall); transition:background-color .28s } .room svg { position:absolute; inset:0; width:100%; height:100% }
+  .evening { opacity:0; transition:opacity .6s } .is-evening .evening { opacity:1 } .day { transition:opacity .6s } .is-evening .day { opacity:0 } .is-evening .name { color:#fff }
+  .light { position:absolute; right:14px; top:calc(env(safe-area-inset-top) + 10px); min-height:44px; padding:0 18px; border-radius:22px; background:#fffffff0; font-weight:650 }
+  .name { position:absolute; left:20px; top:calc(env(safe-area-inset-top) + 10px); color:var(--on); transition:color .28s; right:140px } .name h1 { font-size:clamp(36px,11.4vw,48px); line-height:.92; letter-spacing:-.045em; font-weight:700 } .name p { margin-top:8px }
+
+  /* The fan is a picture of a scroll position. The scroller on top is real: throw it, catch it, snap it, arrow through it. */
+  .fan { position:relative; background:#f4f4f1; overflow:hidden; isolation:isolate; box-shadow:0 -1px #00000014 }
+  .strips { position:absolute; left:50%; top:26px; width:0; height:0 }
+  .strip { position:absolute; left:-46px; top:0; width:92px; height:452px; border-radius:10px 10px 8px 8px; transform-origin:46px 470px; box-shadow:0 1px 0 #ffffff80 inset, -2px 2px 7px #0002; will-change:transform; overflow:hidden; background:#fff }
+  .strip i { display:block; height:calc(100% - 0px); background:var(--c) } .strip b { position:absolute; left:10px; top:10px; font-size:14px; font-weight:650; color:var(--t) }
+  .track { position:absolute; inset:0; overflow-x:scroll; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; touch-action:pan-x; scrollbar-width:none; display:flex; z-index:200; outline-offset:-6px } .track::-webkit-scrollbar { display:none }
+  .track span { flex:0 0 58px; scroll-snap-align:center } .track::before,.track::after { content:""; flex:0 0 calc(50% - 29px) }
+  .buy { position:absolute; left:14px; right:14px; bottom:calc(max(env(safe-area-inset-bottom),14px) + 2px); min-height:58px; border-radius:29px; background:#161616; color:#fff; font-weight:650; z-index:201; display:flex; align-items:center; justify-content:space-between; padding:0 24px; transition:scale .12s } .buy:active { scale:.98 }
+  @media (prefers-reduced-motion:reduce) { *,*::before { transition-duration:.01s !important } }
+  @media (min-width:700px) { .app { left:50%; right:auto; width:430px; translate:-50% 0 } }
+</style>
+</head>
+<body>
+<div class="app" id="demo">
+  <div class="room">
+    <svg viewBox="0 0 390 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="corner" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient><radialGradient id="lamp" cx="306" cy="226" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd58a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb457" stop-opacity=".34"/><stop offset="1" stop-color="#ffb457" stop-opacity="0"/></radialGradient></defs>
+      <rect width="390" height="460" fill="url(#corner)"/>
+      <g class="day"><path d="M112 96L228 126V330L112 356Z" fill="#fff" opacity=".3"/><path d="M168 108v240M112 222l116 2" stroke="var(--wall)" stroke-width="9" opacity=".75"/></g>
+      <rect y="372" width="390" height="14" fill="#fff" opacity=".88"/><rect y="386" width="390" height="74" fill="#c99d6b"/><path d="M0 410H390M0 436H390M70 386v24M230 386v24M140 410v26M320 410v26M50 436v24M250 436v24" stroke="#a97f50" stroke-width="2"/>
+      <g><path d="M250 420Q250 424 260 424H352" stroke="#0003" stroke-width="8" stroke-linecap="round"/><path d="M304 250V420M284 422h42" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><path d="M284 198H326L342 252H268Z" fill="#f6efe0"/></g>
+      <g><path d="M30 330q0-34 32-34h110q32 0 32 34v66H30z" fill="#e9552f"/><path d="M16 344q0-16 16-16t16 16v30h138v-30q0-16 16-16t16 16v58H16z" fill="#d2451f"/><path d="M48 366q0-10 10-10h118q10 0 10 10v18H48z" fill="#f26a45"/><path d="M32 402v16M202 402v16" stroke="#1b1b1b" stroke-width="6"/><path d="M62 324l34-7 8 34-34 8z" fill="#f4f0e4"/></g>
+      <g><path d="M232 418l-6-34h40l-6 34z" fill="#fff"/><path d="M246 384C240 350 222 340 214 344 214 362 230 376 246 384ZM246 384C246 346 256 326 268 322 274 344 262 370 246 384ZM246 384C238 340 240 318 248 304 258 324 256 356 246 384Z" fill="#20493a"/></g>
+      <g class="evening"><rect width="390" height="460" fill="#0a1030" opacity=".5"/><rect width="390" height="460" fill="url(#lamp)" style="mix-blend-mode:screen"/><path d="M284 198H326L342 252H268Z" fill="#ffe3a8"/></g>
+    </svg>
+    <div class="name" aria-live="polite"><h1></h1><p></p></div>
+    <button class="light" aria-pressed="false">Evening</button>
+  </div>
+  <div class="fan">
+    <div class="strips" aria-hidden="true"></div>
+    <div class="track" tabindex="0" role="slider" aria-label="Wall colour" aria-valuemin="1"></div>
+    <button class="buy"><span>Order a test pot</span><span>45 kr</span></button>
+  </div>
+</div>
+<script type="module">
+  import { mount } from "./pattern.js";
+  mount(document.getElementById("demo"));
+</script>
+</body>
+</html>

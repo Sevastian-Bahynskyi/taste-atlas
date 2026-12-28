@@ -1,0 +1,384 @@
+{
+ "refs": [
+  {
+   "title": "Igloo Inc: dust hologram landing",
+   "url": "https://www.igloo.inc/",
+   "by": "Abeto (dev) with Bureaux (design)",
+   "why": "One cold material carries the page; the cursor blows the 3D scene into dust.",
+   "elements": [
+    "hero",
+    "states-empty-404-loaders"
+   ],
+   "technique": "three.js scene, GPU fluid pushes particles, scroll cuts camera",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Mecha Corporation: isometric robot street",
+   "url": "https://mechacorp.ai/",
+   "by": "unknown (not credited on the page)",
+   "why": "A fixed isometric night street where the 3D objects are the interface.",
+   "elements": [
+    "navigation-web",
+    "hero"
+   ],
+   "technique": "Orthographic camera, raycast hover draws labels, type matches iso angle",
+   "builtWithClaude": false
+  },
+  {
+   "title": "6G Studio: free-fall avatar and helix of work",
+   "url": "https://6g-studio.com/",
+   "by": "Evan Fasquelle (direction) for 6G Studio; code by Claude Code",
+   "why": "A 3D avatar falls while client work orbits him in a helix.",
+   "elements": [
+    "hero",
+    "cards-galleries"
+   ],
+   "technique": "glTF avatar, card planes on a helix, scroll-driven rotation",
+   "builtWithClaude": true
+  },
+  {
+   "title": "Why Zero: draw a zero to begin",
+   "url": "https://why.zero.university/",
+   "by": "BUNQ LABS for Zero University",
+   "why": "The entry is a gesture: draw a zero while a ring shows your progress.",
+   "elements": [
+    "onboarding",
+    "cursor-pointer",
+    "steps-how-it-works"
+   ],
+   "technique": "Closed-loop stroke test, ring progress, frost shader on success",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Outpace Studios: work on a curved wall",
+   "url": "https://outpacestudios.com/",
+   "by": "Outpace Studios",
+   "why": "The whole case-study index is one ribbon of cards bent around you.",
+   "elements": [
+    "cards-galleries"
+   ],
+   "technique": "Cards on an arc in perspective, scroll lerps offset",
+   "builtWithClaude": false
+  },
+  {
+   "title": "ERA Residence: editorial real-estate story",
+   "url": "https://www.era-residence.com/",
+   "by": "The First The Last",
+   "why": "Opens through an arch that widens to the full render; type set like a magazine.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "hero"
+   ],
+   "technique": "Clip-path arch scaled by scroll, text on a circular path",
+   "builtWithClaude": false
+  },
+  {
+   "title": "The Line: wordmark as the stage",
+   "url": "https://thelinestudio.com/",
+   "by": "The Line (animation studio, London)",
+   "why": "A screen-wide stencil wordmark sits in front of film footage as a hero layer.",
+   "elements": [
+    "hero",
+    "logos-brand-marks",
+    "type-motion"
+   ],
+   "technique": "Full-bleed video, giant SVG wordmark, scroll-scrubbed card settle",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Oryzo AI: a cork coaster sold like a launch",
+   "url": "https://oryzo.ai/",
+   "by": "Lusion",
+   "why": "A parody product shot like a flagship launch; scroll turns the coaster.",
+   "elements": [
+    "hero",
+    "scroll-and-pointer-effects"
+   ],
+   "technique": "Pinned sections, scroll drives rotation and camera, GSAP timelines",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Immersive Garden: plaster relief home",
+   "url": "https://immersive-g.com/",
+   "by": "Immersive Garden",
+   "why": "A plaster bas-relief background whose depth comes from light following the mouse.",
+   "elements": [
+    "backgrounds",
+    "cursor-pointer"
+   ],
+   "technique": "Height or normal-mapped plane lit by a pointer-following light",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Apple AirPods Pro 3 page",
+   "url": "https://www.apple.com/airpods-pro/",
+   "by": "Apple",
+   "why": "A recurring iridescent ring shows the feature; every number gets its own calm moment.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "numbers-data",
+    "steps-how-it-works"
+   ],
+   "technique": "Pinned scroll-scrubbed video, large type revealed per chapter",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Apple iMac: seven colours, one product",
+   "url": "https://www.apple.com/imac/",
+   "by": "Apple",
+   "why": "A colour picker retints the product and its whole world.",
+   "elements": [
+    "toggles-segmented",
+    "backgrounds"
+   ],
+   "technique": "Variant picker sets CSS custom properties, swaps colour-matched images",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Apple Liquid Glass (iOS 26 onward)",
+   "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+   "by": "Apple Human Interface Design",
+   "why": "The owner's benchmark: glass lives only on the controls layer, floating over content.",
+   "elements": [
+    "tab-bar",
+    "buttons-controls",
+    "sheets-modals"
+   ],
+   "technique": "System components adopt it; custom views use glassEffect()",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Family (iOS wallet): fly, don't teleport",
+   "url": "https://benji.org/family-values",
+   "by": "Benji Taylor and the Family team (Avara)",
+   "why": "Controls that explain themselves: Continue morphs into Confirm, a pending spinner travels to the tab bar.",
+   "elements": [
+    "transitions",
+    "buttons-controls",
+    "forms-inputs"
+   ],
+   "technique": "Shared-element transitions, text morph, spring-driven trays",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Flighty: flight state you read at a glance",
+   "url": "https://flighty.com/",
+   "by": "Flighty (Ryan Jones and team)",
+   "why": "Every card says what is happening now, with the new time beside the old.",
+   "elements": [
+    "numbers-data",
+    "states-empty-404-loaders",
+    "forms-inputs"
+   ],
+   "technique": "State machine per item, plain labels, ActivityKit Live Activity",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Vaul: a drawer that behaves like iOS",
+   "url": "https://vaul.emilkowal.ski/",
+   "by": "Emil Kowalski",
+   "why": "The web's closest match to an iOS sheet: follows your finger, dismisses on velocity.",
+   "elements": [
+    "sheets-modals"
+   ],
+   "technique": "Drag maps to translateY, release velocity decides snap or dismiss",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Apple Music: time-synced lyrics",
+   "url": "https://www.apple.com/apple-music/",
+   "by": "Apple",
+   "why": "Lyrics scroll on their own beat; the current line is large, others blur.",
+   "elements": [
+    "type-motion"
+   ],
+   "technique": "Timed words, distance-based blur and opacity, auto-scroll",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Daylight: a page lit by sunlight",
+   "url": "https://daylightcomputer.com/",
+   "by": "Daylight Computer Co.",
+   "why": "Dappled leaf shadows move slowly, so the promise is felt before it is read.",
+   "elements": [
+    "backgrounds"
+   ],
+   "technique": "Blurred SVG leaf shapes as a slow multiply overlay",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Pear: a classical-painting world for an SEO agency",
+   "url": "https://pear.no/",
+   "by": "Kryntix Studio (per the studio's reel) for Pear, Oslo",
+   "why": "A dry SEO offer told as a Renaissance painting; curtain and clouds are the transitions.",
+   "elements": [
+    "backgrounds",
+    "hero"
+   ],
+   "technique": "Generated painterly footage scrubbed by scroll position",
+   "builtWithClaude": true
+  },
+  {
+   "title": "Meridian Calibre 01: a watch taken apart by the scroll",
+   "url": "https://meridian-mu-brown.vercel.app/",
+   "by": "TayqQ (fictional brand, portfolio piece)",
+   "why": "Scroll explodes a gold watch into labelled parts, then reassembles it.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "steps-how-it-works"
+   ],
+   "technique": "One three.js canvas, ScrollTrigger moves named meshes",
+   "builtWithClaude": true
+  },
+  {
+   "title": "Getty: Tracing Art, a painting's life on a timeline",
+   "url": "https://www.getty.edu/tracingart/",
+   "by": "Resn for the Getty Research Institute",
+   "why": "A painting is pulled forward while a year scrubber moves along its timeline.",
+   "elements": [
+    "scroll-and-pointer-effects",
+    "steps-how-it-works"
+   ],
+   "technique": "Floating planes at depths, scroll maps to timeline index",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Ponpon Mania: an interactive comic as a homepage",
+   "url": "https://ponpon-mania.com/",
+   "by": "Patrick Heng",
+   "why": "A fully illustrated world in one flat style that breathes and parallaxes in layers.",
+   "elements": [
+    "hero"
+   ],
+   "technique": "Layered illustration with depth parallax and idle motion",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Anime.js: a mechanical engine as the homepage",
+   "url": "https://animejs.com/",
+   "by": "Julian Garnier",
+   "why": "The library sells itself by animating an engine beside the editor that drives it.",
+   "elements": [
+    "hero",
+    "scroll-and-pointer-effects"
+   ],
+   "technique": "Scroll-synced timelines, SVG leader labels, stroke-dasharray gauges",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Terminal Industries: a movie-trailer homepage for yard software",
+   "url": "https://terminal-industries.com/",
+   "by": "REJOUICE",
+   "why": "Logistics B2B shot like a film; a calculator updates live as you move sliders.",
+   "elements": [
+    "hero"
+   ],
+   "technique": "Graded video hero, SVG annotation boxes, live calculator",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Active Theory: glass spine, projects in orbit",
+   "url": "https://activetheory.net/",
+   "by": "Active Theory",
+   "why": "A glass ribbon with real lensing runs down a forest while the work spirals around it.",
+   "elements": [
+    "hero"
+   ],
+   "technique": "Refraction shader on a ribbon mesh, scroll-driven camera path",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Phantom: an infinite wall of work you drag",
+   "url": "https://phantom.land/",
+   "by": "Phantom",
+   "why": "The homepage is an endless grid of tiles you drag with inertia.",
+   "elements": [
+    "cards-galleries"
+   ],
+   "technique": "Modulo-wrapping grid, drag plus wheel velocity with friction, WebGL planes",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Bruno Simon: drive a toy car through the portfolio",
+   "url": "https://bruno-simon.com/",
+   "by": "Bruno Simon",
+   "why": "You drive a toy car through a diorama; the projects are places in it.",
+   "elements": [
+    "hero",
+    "states-empty-404-loaders"
+   ],
+   "technique": "three.js baked lighting, simple vehicle physics, zone-triggered panels",
+   "builtWithClaude": false
+  },
+  {
+   "title": "visionOS: glass windows in your room",
+   "url": "https://www.apple.com/apple-vision-pro/",
+   "by": "Apple",
+   "why": "The origin of Liquid Glass: app windows are glass panes floating in your room.",
+   "elements": [
+    "sheets-modals"
+   ],
+   "technique": "Glass samples the environment; web: backdrop-filter plus edge highlight",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Shopify Editions Winter '26: The Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "by": "Shopify Design",
+   "why": "A 150-plus-feature release turned into a Renaissance gallery of masked portraits.",
+   "elements": [
+    "backgrounds",
+    "type-motion"
+   ],
+   "technique": "Art-directed collage, giant display type, scroll-driven torn-paper masks",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Ridgeline: real terrain, built by Claude through the Webflow MCP",
+   "url": "https://topography.webflow.io/",
+   "by": "Filip Zrnzevic (personal project)",
+   "why": "A strict editorial system: one orange accent, built by Claude through the Webflow MCP.",
+   "elements": [
+    "backgrounds",
+    "numbers-data"
+   ],
+   "technique": "SRTM heightmap, contour-line fragment shader, scroll-driven camera",
+   "builtWithClaude": true
+  },
+  {
+   "title": "Things 3: the Magic Plus button",
+   "url": "https://culturedcode.com/things/",
+   "by": "Cultured Code",
+   "why": "A draggable plus button opens a gap exactly where the new to-do will land.",
+   "elements": [
+    "buttons-controls"
+   ],
+   "technique": "Drag proxy, list items spring apart, shared-element expand, haptics",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Dynamic Island and Live Activities",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+   "by": "Apple",
+   "why": "The OS answer to showing state without opening anything: one shape morphing.",
+   "elements": [
+    "states-empty-404-loaders",
+    "buttons-controls"
+   ],
+   "technique": "ActivityKit Live Activity with compact, minimal, expanded presentations",
+   "builtWithClaude": false
+  },
+  {
+   "title": "Sunseto: keep today's sun for tonight (Meng To, Claude-built)",
+   "url": "https://sunset.mengto.here.now/",
+   "by": "Meng To (fictional brand, demo for a tutorial)",
+   "why": "A solar offer told through light: the time of day is the product promise.",
+   "elements": [
+    "onboarding",
+    "backgrounds"
+   ],
+   "technique": "three.js baked lighting, scroll drives camera and light intensity",
+   "builtWithClaude": true
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Mobile Atlas · Taste Atlas</title>
+<meta name="description" content="Whole app flows and single screens in React Native, playable in the browser, with the code.">
+<link rel="canonical" href="https://sevastian-bahynskyi.github.io/taste-atlas/mobile/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sevastian-bahynskyi.github.io/taste-atlas/mobile/">
+<meta property="og:title" content="Mobile Atlas: whole app flows you can play in the browser">
+<meta property="og:description" content="A free skill that helps AI coding tools build phone apps with taste. Play the flows, read the code.">
+<meta property="og:image" content="https://sevastian-bahynskyi.github.io/taste-atlas/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath fill='%23f1eee6' d='M6 7h20v5h-7.5v14h-5V12H6z'/%3E%3Crect x='21' y='21' width='5' height='5' fill='%23c8ff2e'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="page">
+  <header class="chrome-nav is-docked">
+    <nav class="chrome-pill" aria-label="This page">
+      <a class="chrome-home" href="../" aria-label="Taste Atlas"><span class="chrome-logo" aria-hidden="true">Taste Atlas</span></a>
+      <a class="chrome-btn" href="#flows">Flows</a>
+      <a class="chrome-btn" href="#screens">Screens</a>
+    </nav>
+  </header>
+  <main>
+    <section class="four" id="start">
+      <h1 class="sr">Start to finish: four apps you can use here</h1>
+      <div class="four-pin">
+      <div class="four-row"></div>
+      <div class="four-foot wrapx">
+        <p>Try four React Native apps built with Taste Atlas. Book a night train, get your ticket or see what happens if your card is refused. The skill is free.</p>
+        <p class="hint"><span><b class="hint-fine">Press</b><b class="hint-touch">Tap</b> any screen to use it from there</span></p>
+        <button type="button" class="btn go" data-install>Copy install command</button>
+      </div>
+      </div>
+    </section>
+    <noscript><p class="wrapx">These apps run in the browser and need JavaScript. <a href="https://github.com/Sevastian-Bahynskyi/taste-atlas/tree/main/skills/taste-atlas/native/flows">Their code can be read on GitHub</a>.</p></noscript>
+    <div id="flows"></div>
+    <section id="screens" aria-labelledby="screens-title">
+      <div class="head wrapx">
+        <h2 id="screens-title">Single screens</h2>
+        <p></p>
+        <div class="move"><button class="btn" id="more" aria-expanded="false" aria-controls="shelf"></button><span class="arrows"><button type="button" aria-label="Back along the row">←</button><button type="button" aria-label="Further along the row">→</button></span></div>
+      </div>
+      <form class="tools wrapx" role="search" hidden>
+        <input type="search" aria-label="Search screens" placeholder="Search" autocomplete="off" enterkeyhint="search">
+        <select aria-label="Part of the interface"></select>
+        <p id="count" role="status"></p>
+      </form>
+      <ul id="shelf" class="wrapx"></ul>
+      <p id="rest" class="wrapx"></p>
+    </section>
+    <section class="four fin" id="finish" aria-label="Install">
+      <div class="four-row"></div>
+      <div class="four-foot wrapx">
+        <div class="take">
+          <div class="take-bar"><pre class="take-cmd"><code></code></pre><button type="button" class="btn go take-copy" data-install>Copy command</button></div>
+          <p class="take-then"><span>Run it with Node 22. Then ask your coding tool to</span> <b>build an app to share a rowing boat.</b></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrapx"><a href="../">Web Atlas</a><a href="../native/" target="_blank" rel="noopener">Every screen in one lab ↗</a><a href="https://github.com/Sevastian-Bahynskyi/taste-atlas" target="_blank" rel="noopener">Source on GitHub ↗</a></footer>
+</div>
+<dialog aria-labelledby="name">
+  <div class="shade"></div>
+  <div class="phone"><div class="screen"><p class="clock" aria-hidden="true">9:41<svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"/><rect x="2.5" y="2.5" width="19" height="8" rx="2.2" fill="currentColor"/><path d="M25 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor"/></svg></p></div></div>
+  <div class="notes">
+    <p class="label" id="kind"></p>
+    <h2 id="name"></h2>
+    <p id="feel"></p>
+    <div id="jump"></div>
+    <a id="source" target="_blank" rel="noopener">Open the code ↗</a>
+  </div>
+  <div class="bar">
+    <button id="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Close</span></button>
+    <p id="now" aria-hidden="true"></p>
+    <button id="reset" aria-label="Start again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1 1-1 4"/></svg></button>
+    <button id="back" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button id="forward" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+</dialog>
+<i id="safe" aria-hidden="true"></i>
+<script type="module" src="./mobile.js"></script>
+</body></html>

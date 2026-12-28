@@ -1,0 +1,1 @@
+require('./record.cjs')('A',async({p,w,move,click})=>{await move(170,460,800);await w(200);await click('.print');await w(350);await p.keyboard.press('ArrowRight');await w(650);await p.keyboard.press('Escape')})

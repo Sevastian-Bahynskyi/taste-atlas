@@ -1,0 +1,89 @@
+@layer kit.base {
+  html {
+    font-family: var(--font-text);
+    font-size: 100%;
+    font-size-adjust: var(--text-aspect);
+    line-height: var(--text-leading);
+    color: var(--color-text);
+    background: var(--color-bg);
+    accent-color: var(--color-accent);
+    scrollbar-color: var(--color-outline) transparent;
+    scroll-padding-block-start: calc(var(--header-h) + var(--space-4));
+    hanging-punctuation: first allow-end last;
+    text-rendering: optimizeLegibility;
+    font-synthesis: style;             /* never a smeared fake bold */
+    overflow-x: clip;
+  }
+  body { font-size: var(--step-0); }
+  [data-scheme], [data-surface] { color: var(--color-text); background-color: var(--color-bg); }
+
+  h1, h2, h3, h4, .display {
+    font-family: var(--font-display);
+    font-size-adjust: var(--display-aspect);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-width);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+    text-transform: var(--display-case);
+    text-wrap: balance;
+    overflow-wrap: break-word;         /* Geschwindigkeitsbegrenzung at 320 px */
+    hyphens: manual;
+  }
+  @media (width < 30rem) { h1, h2, .display { hyphens: auto; hyphenate-limit-chars: 10 4 4; } }
+  h1 { font-size: var(--step-5); }
+  h2 { font-size: var(--step-4); }
+  h3 { font-size: var(--step-2); line-height: calc(var(--display-leading) + 0.08); }
+  h4 { font-size: var(--step-1); line-height: calc(var(--display-leading) + 0.14); }
+  .hero-size { font-size: var(--step-hero); }
+  p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+  p { max-inline-size: var(--measure); }
+  .lede { font-size: var(--step-1); line-height: 1.4; text-wrap: pretty; max-inline-size: 38ch; }
+  .small { font-size: var(--step--1); line-height: 1.5; }
+  .muted { color: var(--color-muted); }
+  strong, b { font-weight: 650; }
+
+  a:where(:not([class])), .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: max(1px, 0.055em);
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: auto;
+    transition: text-decoration-color var(--dur-1), text-underline-offset var(--dur-2) var(--ease-out);
+  }
+  @media (hover: hover) { a:where(:not([class])):hover, .link:hover { text-decoration-color: currentColor; text-underline-offset: 0.28em; } }
+
+  .bare { text-decoration: none; }              /* a whole card or picture as one link */
+
+  /* Digits line up wherever they are compared, and stay proportional in running text. */
+  table, time, output, input, [data-num] { font-variant-numeric: tabular-nums lining-nums; }
+  abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.2em; }
+  code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.9em; font-size-adjust: none; font-variant-ligatures: none; }
+  kbd { border: var(--line) solid var(--color-outline); border-radius: var(--radius-s); padding: 0.1em 0.4em; }
+  hr { border: 0; border-block-start: var(--line) solid var(--color-rule); }
+  ::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+  :focus-visible { outline: max(2px, var(--line)) solid var(--color-focus); outline-offset: 3px; }
+  :focus:not(:focus-visible) { outline: none; }
+
+  .sr-only:not(:focus, :active, :focus-within) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: fixed; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); z-index: var(--z-toast); background: var(--color-text); color: var(--color-bg); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }
+
+  /* PROSE: long reading text. Vertical rhythm belongs to the parent, so blocks can move freely. */
+  .prose { max-inline-size: var(--measure); hyphens: auto; hyphenate-limit-chars: 9 4 4; }
+  .prose > * + * { margin-block-start: 1.15em; }
+  .prose > :is(h2, h3, h4) { hyphens: manual; }
+  .prose > * + :is(h2, h3, h4) { margin-block-start: 1.9em; }
+  .prose > :is(h2, h3, h4) + * { margin-block-start: 0.55em; }
+  .prose h2 { font-size: var(--step-3); }
+  .prose h3 { font-size: var(--step-1); }
+  .prose :is(ul, ol) { padding-inline-start: 1.25em; }
+  .prose li + li { margin-block-start: 0.35em; }
+  .prose li::marker { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .prose blockquote { font-size: 1.2em; line-height: 1.4; padding-inline-start: 1.25em; text-indent: -0.42em; }
+  .prose blockquote cite { display: block; margin-block-start: 0.6em; text-indent: 0; font-size: var(--step--1); font-style: normal; color: var(--color-muted); }
+  .prose pre { overflow-x: auto; padding: var(--space-4); background: var(--color-sunken); border-radius: var(--radius-m); tab-size: 2; hyphens: none; }
+  .prose :not(pre) > code { background: var(--color-sunken); padding: 0.12em 0.32em; border-radius: var(--radius-s); overflow-wrap: anywhere; }
+  .prose figure { margin-block: 2em; }
+  .prose figcaption { margin-block-start: 0.7em; font-size: var(--step--1); color: var(--color-muted); }
+  .prose sup { font-size: 0.7em; line-height: 0; }
+}

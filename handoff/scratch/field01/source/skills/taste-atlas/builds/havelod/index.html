@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who waters tonight? An app for shared gardens. Havelod</title>
+<meta name="description" content="Havelod tells everyone in a shared garden whose evening it is, what is ripe and what is free to take. Water the garden in this page, then send it to the others.">
+<!-- Chat apps want full addresses here. When the page moves, change these three. -->
+<meta property="og:url" content="https://sevastian-bahynskyi.github.io/taste-atlas/gallery/skills/taste-atlas/builds/havelod/">
+<meta property="og:image" content="https://sevastian-bahynskyi.github.io/taste-atlas/gallery/skills/taste-atlas/builds/havelod/share.jpg">
+<meta name="twitter:image" content="https://sevastian-bahynskyi.github.io/taste-atlas/gallery/skills/taste-atlas/builds/havelod/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red watering can pours over a bed of courgettes. Beside it the words: Who waters tonight?">
+<meta property="og:title" content="Who waters tonight?">
+<meta property="og:description" content="The app for a garden that several households share. Try it, then send it to the others.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12351c">
+<link rel="icon" href="pictures/icon.png" type="image/png">
+<link rel="preload" href="pictures/glass-tall-dry.webp" as="image" media="(max-width: 56rem)" fetchpriority="high">
+<link rel="preload" href="pictures/glass-dry.webp" as="image" media="(min-width: 56.01rem)" fetchpriority="high">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer kit.tokens, kit.reset, kit.base, kit.layout, kit.parts, kit.motion;</style>
+<link rel="stylesheet" href="../../kit/css/tokens.css">
+<link rel="stylesheet" href="../../kit/css/reset.css">
+<link rel="stylesheet" href="../../kit/css/base.css">
+<link rel="stylesheet" href="../../kit/css/buttons.css">
+<link rel="stylesheet" href="../../kit/css/forms.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/places.css">
+<link rel="stylesheet" href="css/paper.css" media="print">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="js/walk.js"></script>
+</head>
+<body>
+<a class="skip sr-only" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="name" href="#top" aria-label="Havelod, to the top">Havelod</a>
+  <p class="hour js-only"><time class="clock" datetime="19:20">19:20</time> <span class="left">Five dry beds</span></p>
+  <nav aria-label="Page"><a href="#try">Try it</a><a href="#ask">Questions</a><a href="#send">Send it</a></nav>
+</header>
+
+<main id="main">
+
+<!-- 19:20. Dry soil, a red can, and a question. -->
+<section class="scene first" id="top" data-hour="19:20">
+  <div class="plot"><picture>
+    <source media="(max-width: 56rem)" srcset="pictures/glass-tall-dry.webp" width="1120" height="2240">
+    <img src="pictures/glass-dry.webp" width="1968" height="1410" fetchpriority="high" alt="A shared garden from above in low evening sun: a glasshouse with tomatoes, a bed of courgettes and one of carrots, a tap, a blue barrel and two pairs of boots. The soil is pale and cracked and the leaves hang.">
+  </picture></div>
+  <div class="words">
+    <h1><span>Who</span> <span>waters</span> <span>tonight?</span></h1>
+    <p>One garden, six households, and an app that knows whose evening it is, what is ripe and what is free to take.</p>
+    <p class="actions"><a class="btn" id="water" href="#turns">Try it</a><a class="btn" data-variant="quiet" href="#send">Send it on</a></p>
+    <p class="hint js-only">Press a bed, or drag the can.</p>
+  </div>
+</section>
+
+<!-- 20:00. The turns hang on the shed. -->
+<section class="scene wall" id="turns" data-hour="20:00">
+  <div class="plot"><picture>
+    <source media="(max-width: 56rem)" srcset="pictures/wall-tall-none.webp" width="1170" height="1620">
+    <img src="pictures/wall-none.webp" width="2100" height="1278" loading="lazy" alt="The long plum-coloured wall of the shed with seven hooks, and the boots of six households in the grass.">
+  </picture>
+    <h2>Every evening has a hook</h2>
+    <ol class="hooks">
+      <li style="--n:0"><i></i><button type="button"><span>Tonight 13</span><strong>Emre</strong><small>with Leyla and Can</small></button></li>
+      <li style="--n:1"><i></i><button type="button"><span>Friday 14</span><strong>Aase</strong><small>plot 3</small></button></li>
+      <li style="--n:2" class="rain"><i></i><p><span>Saturday 15</span><strong>Rain</strong><small>9 mm, stay in</small></p></li>
+      <li style="--n:3"><i></i><button type="button"><span>Sunday 16</span><strong>Ruth</strong><small>plot 1</small></button></li>
+      <li style="--n:4"><i></i><button type="button"><span>Monday 17</span><strong>Oksana</strong><small>with Danylo</small></button></li>
+      <li style="--n:5"><i></i><button type="button"><span>Tuesday 18</span><strong>Bent</strong><small>with Inger</small></button></li>
+      <li style="--n:6" class="free"><i></i><button type="button"><span>Wednesday 19</span><strong>Nobody yet</strong><small>take it</small></button></li>
+    </ol>
+  </div>
+  <div class="words">
+    <p>A can on the hook means somebody comes. Can’t make it? Take yours down and the others see an empty hook. Saturday is the blue one: rain does it.</p>
+    <p class="answer js-only"><span class="said" role="status">Press a hook. Tonight’s is yours.</span> <button class="undo" type="button" hidden>Undo</button></p>
+  </div>
+</section>
+
+<!-- 20:25. The garden itself between two running phones. -->
+<section class="scene both" id="try" data-hour="20:25">
+  <div class="plot"><picture><img src="pictures/beds-dry.webp" width="1800" height="1300" loading="lazy" alt="Four more beds: beetroot and climbing beans on pale, dry soil, red cabbage and dahlias on dark, wet soil."></picture></div>
+  <div class="words">
+    <h2>Two phones, one garden</h2>
+    <p>You are Emre. Water the ground and both phones turn wet. Pick up the can on your phone and the ground turns wet.</p>
+  </div>
+  <figure class="phone aase">
+    <div class="screen"><img src="shots/home-aase.webp" width="702" height="1440" alt="The app on Aase’s phone: the garden from above. Emre waters tonight." loading="lazy" decoding="async"><iframe title="The app on Aase’s phone" data-src="app/index.html?me=aase&amp;appearance=light"></iframe></div>
+    <figcaption class="aase-sees"><img src="pictures/aase.webp" width="300" height="300" alt="" loading="lazy"><p><b>Aase, plot 3</b><span>Emre waters tonight.</span></p></figcaption>
+  </figure>
+  <p class="aase-sees strip"><img src="pictures/aase.webp" width="300" height="300" alt="" loading="lazy"><b>Five dry beds</b><span>Emre waters tonight.</span><em>Aase’s phone</em></p>
+  <figure class="phone emre">
+    <div class="screen"><img src="shots/home-emre.webp" width="702" height="1440" alt="The app on Emre’s phone: the garden from above, and a red button that says Pick up the can." loading="lazy" decoding="async"><iframe title="The app on Emre’s phone. Try it" data-src="app/index.html?me=emre&amp;appearance=light"></iframe></div>
+    <figcaption><img src="pictures/tomatoes.webp" width="300" height="300" alt="" loading="lazy"><p><b>Emre, plot 7</b><span>This phone is yours.</span></p></figcaption>
+  </figure>
+  <noscript><p class="words">The app needs JavaScript. The pictures show its first screen.</p></noscript>
+</section>
+
+<!-- 20:50. What the same beds gave tonight, and what it is on Sunday. -->
+<section class="scene ripe" id="ripe" data-hour="20:50" data-day="0">
+  <div class="plot"><div class="days">
+    <picture><source media="(max-width: 56rem)" srcset="pictures/cloth-tall-0.webp" width="1050" height="2310"><img src="pictures/cloth-0.webp" width="1800" height="1140" loading="lazy" alt="Tonight’s harvest on a pink cloth in the grass: courgettes, tomatoes, beetroots, bundles of beans and dahlias."></picture>
+    <picture class="js-only"><source media="(max-width: 56rem)" data-srcset="pictures/cloth-tall-1.webp"><img data-src="pictures/cloth-1.webp" alt=""></picture>
+    <picture class="js-only"><source media="(max-width: 56rem)" data-srcset="pictures/cloth-tall-2.webp"><img data-src="pictures/cloth-2.webp" alt=""></picture>
+    <picture class="js-only"><source media="(max-width: 56rem)" data-srcset="pictures/cloth-tall-3.webp"><img data-src="pictures/cloth-3.webp" alt=""></picture>
+  </div>
+    <ul class="heaps">
+      <li class="heap" data-crop="courgette"><i></i><button type="button"><b>5 courgettes</b></button></li>
+      <li class="heap" data-crop="tomato"><i></i><button type="button"><b>14 tomatoes</b></button></li>
+      <li class="heap" data-crop="beetroot"><i></i><button type="button"><b>8 beetroots</b></button></li>
+      <li class="heap" data-crop="bean"><i></i><button type="button"><b>6 handfuls of beans</b></button></li>
+      <li class="heap" data-crop="dahlia"><i></i><button type="button"><b>9 dahlias</b></button></li>
+    </ul>
+  </div>
+  <div class="words">
+    <h2>Ripe is a matter of days</h2>
+    <fieldset class="js-only"><legend class="sr-only">When do you come?</legend>
+      <label><input type="radio" name="day" checked><span>Tonight</span></label><label><input type="radio" name="day"><span>Friday</span></label><label><input type="radio" name="day"><span>Saturday</span></label><label><input type="radio" name="day"><span>Sunday</span></label>
+    </fieldset>
+    <p class="day-words" role="status">This is what the garden gives tonight. The number in the app is how many are ready, and whoever picks counts it down for everyone.</p>
+    <p class="answer js-only"><span class="said" role="status"></span> <button class="undo" type="button" hidden>Undo</button></p>
+  </div>
+  <p class="leave">Leave the carrots for two weeks and the red cabbage until October.</p>
+</section>
+
+<!-- 21:20. Things to take. -->
+<section class="scene gifts" id="table" data-hour="21:20">
+  <div class="plot"><picture>
+    <source media="(max-width: 56rem)" srcset="pictures/table-tall-x.webp" width="1020" height="2220">
+    <img src="pictures/table-x.webp" width="1800" height="1150" loading="lazy" alt="A table with a yellow checked oilcloth and white plates.">
+  </picture>
+    <ul class="plates">
+      <li class="plate" style="--n:0"><div class="food"></div><button type="button"><strong>Redcurrant jelly</strong><small>3 jars, till Sunday</small><em>from Thilde</em><span>Take one</span></button></li>
+      <li class="plate" style="--n:1"><div class="food"></div><button type="button"><strong>Early apples</strong><small>11 apples, till Friday</small><em>from Bent</em><span>Take one</span></button></li>
+      <li class="plate" style="--n:2"><div class="food"></div><button type="button"><strong>Lettuce</strong><small>2 heads, till tonight</small><em>from Ruth</em><span>Take one</span></button></li>
+      <li class="plate none js-only" style="--n:3"><div class="food"></div><button type="button"><strong></strong><small></small><em></em><span>Take one</span></button></li>
+      <li class="plate none js-only" style="--n:4"><div class="food"></div><button type="button"><strong></strong><small></small><em></em><span>Take one</span></button></li>
+    </ul>
+  </div>
+  <div class="words">
+    <h2>Free to take</h2>
+    <p>Too much of something? Put it on the table by the gate. Everyone sees what is there, how much is left and until when.</p>
+    <p class="answer js-only"><span class="said" role="status">Take something. It is gone from the phones too.</span> <button class="undo" type="button" hidden>Undo</button></p>
+    <p class="more"></p>
+  </div>
+</section>
+
+<!-- Dusk. What the others will say when the link arrives. -->
+<section class="scene ask" id="ask" data-hour="21:40">
+  <div class="words">
+    <h2>What the others will ask</h2>
+    <article>
+      <h3>“I am 71 and I don’t do apps.”</h3>
+      <p>It opens on your garden, with one red button. The letters grow as large as your phone allows. And there is a paper version for the shed door, at the gate.</p>
+      <img src="shots/large.webp" width="702" height="1440" alt="The app with the largest letters: a heading on two lines, and the whole garden below it." loading="lazy" decoding="async">
+    </article>
+    <article>
+      <h3>“There is no signal behind the shed.”</h3>
+      <p>Water anyway. The phone keeps it, says so, and tells the others when you are back at the gate.</p>
+      <img src="shots/offline.webp" width="702" height="1440" alt="The app without a signal: the beds are watered, and a note says that one thing waits on this phone." loading="lazy" decoding="async">
+    </article>
+    <dl>
+      <div><dt>“Do I need an account?”</dt><dd>No. The link knows the garden. You press your own name once.</dd></div>
+      <div><dt>“Who pays?”</dt><dd>Nobody, up to twelve households. Larger gardens pay 90 kr. a year out of the common kitty.</dd></div>
+      <div><dt>“Who sees what I do?”</dt><dd>The households in your garden. It shows who came with the can, never who didn’t.</dd></div>
+      <div><dt>“What if I press the wrong thing?”</dt><dd>Press Undo. Everything can be undone.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 22:00. The gate: name them, light the lanterns, send it. -->
+<section class="scene gate" id="send" data-hour="22:00">
+  <div class="words">
+    <h2>Send it to the others</h2>
+    <form>
+      <div class="js-only"><label for="names">Who is in your garden?</label>
+      <input id="names" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-describedby="names-hint"><p id="names-hint">First names, with commas. Everyone gets a lantern. The names stay in this page.</p></div>
+      <label for="message">The message is written. Change what you like.</label>
+      <textarea id="message" rows="6">Hi all. I found this for our garden. It says who waters tonight, what is ripe and what is free to take. You press your name, and that is all there is to it. Have a look:</textarea>
+      <p class="link" id="address"></p>
+      <div class="actions">
+        <button class="btn js-only" type="submit" id="share">Send it</button>
+        <button class="btn js-only" data-variant="quiet" type="button" id="copy">Copy</button>
+        <a class="btn" data-variant="quiet" id="mail" href="mailto:?subject=For%20the%20garden">By e-mail</a>
+      </div>
+      <p role="status" id="sent"></p>
+    </form>
+    <div class="sheet js-only">
+      <svg class="code" role="img" aria-label="QR code for this page"></svg>
+      <div><h3>For the shed door</h3><p>A sheet with the code, the address and a week to fill in by hand.</p>
+      <button class="btn" data-variant="quiet" type="button" id="print">Print it</button></div>
+    </div>
+  </div>
+  <div class="plot"><picture>
+    <source media="(max-width: 56rem)" srcset="pictures/gate-tall-night.webp" width="1164" height="2520">
+    <img src="pictures/gate-night.webp" width="1824" height="1200" loading="lazy" alt="The white garden gate at ten in the evening, between two hedges. Six jam jars with candles hang on a string.">
+  </picture>
+    <ul class="jars" aria-label="Lanterns"><li class="jar lit" style="--n:0"><i></i><span>You</span></li><li class="jar" style="--n:1"><i></i><span></span></li><li class="jar" style="--n:2"><i></i><span></span></li><li class="jar" style="--n:3"><i></i><span></span></li><li class="jar" style="--n:4"><i></i><span></span></li><li class="jar" style="--n:5"><i></i><span></span></li></ul>
+  </div>
+  <footer>
+    <p class="big">See you <span>at the tap.</span></p>
+    <p>Havelod is Danish for the patch of garden you look after. The app, Svaleager and its six households are made up: a finished exercise from Taste Atlas, not a shop. The form sends nothing by itself.</p>
+    <p class="links"><a href="app/index.html">Open the app on its own</a><a href="#top">Back to the top</a></p>
+  </footer>
+</section>
+</main>
+
+<!-- Only on paper: css/paper.css -->
+<section class="note" aria-hidden="true">
+  <header><p class="name">Havelod</p><h2>Who waters this week?</h2></header>
+  <img src="pictures/paper.png" width="2000" height="620" alt="">
+  <table><tbody><tr><th>Monday</th><td></td></tr><tr><th>Tuesday</th><td></td></tr><tr><th>Wednesday</th><td></td></tr><tr><th>Thursday</th><td></td></tr><tr><th>Friday</th><td></td></tr><tr><th>Saturday</th><td></td></tr><tr><th>Sunday</th><td></td></tr></tbody></table>
+  <div><svg class="code"></svg><p><strong>Or on your phone</strong>Havelod shows whose evening it is, what is ripe and what is free to take. Point the camera at the square, or type the address. No account, no password. Press your name.<span class="written"></span></p></div>
+</section>
+<script src="../way-back.js" defer></script>
+</body>
+</html>

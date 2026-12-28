@@ -1,0 +1,29 @@
+@layer kit.parts {
+  /* Tables stay tables. A wide one scrolls inside .table-wrap with its first column pinned; the wrap is focusable for keyboards. */
+  .table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+  .table { inline-size: 100%; font-size: max(0.9375rem, var(--step-0) * 0.94); line-height: 1.35; }
+  .table caption { text-align: start; padding-block-end: var(--space-3); font-weight: 600; }
+  .table :is(th, td) { padding: 0.8em 1em 0.8em 0; border-block-end: var(--line) solid var(--color-rule); vertical-align: baseline; }
+  .table thead th { font-size: var(--step--1); font-weight: 600; color: var(--color-muted); border-block-end-color: var(--color-outline); }
+  .table tbody th { font-weight: 600; }
+  .table [data-num] { text-align: end; }
+  @media (hover: hover) { .table[data-hover] tbody tr:hover > * { background: var(--color-sunken); } }
+
+  .compare { min-inline-size: 40rem; }
+  .compare :is(th, td):first-child { position: sticky; inset-inline-start: 0; background: var(--color-bg); z-index: 1; inline-size: 30%; }
+  .compare :is(th, td):not(:first-child) { text-align: center; padding-inline: 0.75em; }
+  .compare thead th { font-size: var(--step-0); color: var(--color-text); }
+  .compare [data-pick] { background: var(--color-sunken); }
+  .compare tbody th[scope="rowgroup"] { padding-block-start: var(--space-6); font-size: var(--step-1); font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); }
+
+  /* PLANS: rows line up across cards (subgrid): name, price, note, action, list */
+  .plans { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: var(--space-4); align-content: start; padding: var(--space-5); border: max(1px, var(--line)) solid var(--color-rule); border-radius: var(--radius-l); }
+  .plan[data-pick] { background: var(--color-text); color: var(--color-bg); border-color: transparent; --color-muted: color-mix(in oklab, var(--color-bg) 78%, var(--color-text)); --color-rule: color-mix(in oklab, var(--color-bg) 30%, var(--color-text)); }
+  .plan[data-pick] .btn { --btn-bg: var(--color-bg); --btn-ink: var(--color-text); }
+  .plan[data-pick] :focus-visible { outline-color: var(--color-bg); }
+  .price { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-4); line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: lining-nums; }
+  .price > small { font: 500 var(--step--1) / 1.3 var(--font-text); letter-spacing: 0; color: var(--color-muted); }
+  .ticks { display: grid; gap: 0.6em; align-content: start; font-size: max(1rem, var(--step-0) * 0.95); line-height: 1.4; }
+  .ticks > li { border-block-start: var(--line) solid var(--color-rule); padding-block-start: 0.6em; }
+}

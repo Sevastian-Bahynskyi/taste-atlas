@@ -1,0 +1,49 @@
+/* Show work: one room, the size of the screen. The cards are drawn on the page's canvas (z-index 1), the words lie over it. */
+.show { --ink: #0b0b0c; --soft: #0b0b0cb8; --stay: 0; position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: var(--ink); --focus: var(--ink); }
+.show[data-ink="light"] { --ink: #f1eee6; --soft: #f1eee6c4; }
+.show :focus-visible { outline-color: var(--ink); }
+.show > :not(.sr) { position: absolute; z-index: 2; }
+.show-hit { inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.show-hit:focus-visible { outline: 3px solid var(--ink); outline-offset: -10px; border-radius: var(--r2); }
+.is-drag .show-hit { cursor: grabbing !important; }
+
+/* the words stand on the room's own colour, so a card passing behind never makes them hard to read */
+.show-head { inset: 0 0 auto; padding: calc(var(--chrome-top) + 12px) var(--gutter) var(--s8); pointer-events: none; background: linear-gradient(var(--ground) calc(100% - var(--s8) - 4px), transparent); }
+.show-head h2 { margin: 0; font: 900 var(--fs-room)/.92 var(--display); font-variation-settings: "wdth" 80, "wght" 900; letter-spacing: -.018em; text-transform: uppercase; }
+.show-head p { margin: var(--s3) 0 0; max-width: 80ch; font: 400 var(--fs-body)/1.5 var(--mono); color: var(--soft); }
+.show-foot { inset: auto 0 0; display: flex; align-items: end; justify-content: space-between; gap: var(--s5) var(--s7); padding: var(--s9) var(--gutter) var(--s6); pointer-events: none; background: linear-gradient(transparent, var(--ground) 62%); }
+.show-foot button, .show-held button { pointer-events: auto; }
+.show-line { margin: 0 0 var(--s4); max-width: 44ch; min-height: 2.9em; display: flex; align-items: end; font: 500 var(--fs-lede)/1.45 var(--mono); text-wrap: pretty; }
+.show-does { display: flex; gap: var(--s2); }
+.show button:not(.show-hit) { position: relative; min-height: 3rem; padding: 0 20px; border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent); border-radius: 999px; background: var(--ground); color: var(--ink); font: 500 0.875rem/1 var(--mono); white-space: nowrap; cursor: pointer; transition: transform var(--d-press) var(--e-out), border-color var(--d-hover); }
+.show button:not(.show-hit):hover { border-color: var(--ink); } .show button:not(.show-hit):active { transform: scale(.97); }
+.show-tabs { display: flex; gap: var(--s1); }
+.show .show-tabs button { overflow: hidden; border-color: transparent; padding: 0 16px; }
+.show .show-tabs [aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.show-tabs [aria-pressed="true"]::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 8px; height: 2px; background: currentColor; transform: scaleX(var(--stay)); transform-origin: left; }
+
+.show-tag { left: 0; top: 0; margin: 0; padding: 7px 11px; border-radius: 6px; background: var(--ink); color: var(--ground); font: 500 var(--fs-label)/1 var(--mono); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--d-press); } .show-tag.is-on { opacity: 1; }
+.show-held { inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: var(--s4) var(--s6); padding: var(--s5) var(--gutter) var(--s6); pointer-events: none; } .show-held[hidden] { display: none; }
+.show-held p { margin: 0; font: 400 var(--fs-body)/1.3 var(--mono); color: var(--soft); } .show-held b { margin-right: .3em; color: var(--ink); font: 800 var(--fs-h3)/1 var(--display); font-variation-settings: "wdth" 80, "wght" 800; } .show-held div { display: flex; gap: var(--s2); }
+.show-head, .show-foot { transition: opacity var(--d-ui) var(--e-out), visibility 0s; }
+.is-held :is(.show-head, .show-foot) { opacity: 0; visibility: hidden; transition: opacity var(--d-hover), visibility 0s var(--d-hover); }
+.show:not(.is-drawn), .show.no-gl { background: var(--ground); } /* once the canvas draws the room, the box must be clear: the canvas lies behind it */
+.show.no-gl { height: auto; min-height: 0; padding-bottom: 150px; } .show.no-gl :is(.show-hit, .show-tabs) { display: none; }
+
+@media (max-width: 1000px) {
+  .show-foot { flex-direction: column-reverse; align-items: stretch; gap: var(--s4); padding-bottom: var(--s5); }
+  .show-tabs { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; pointer-events: auto; } .show-tabs::-webkit-scrollbar { display: none; }
+  .show-foot { background: linear-gradient(transparent, var(--ground) var(--s9)); } .show-line { min-height: 2.9em; margin-bottom: var(--s3); }
+}
+@media (max-width: 700px) {
+  .show-head h2 { font-size: 11.6vw; } .show-head p { font-size: 0.875rem; }
+  .show-tabs { gap: 0; } .show .show-tabs button { flex: 1 0 auto; padding: 0 9px; font-size: 0.8125rem; }
+  .show-does button { flex: 1; }
+  .show-held { flex-direction: column; gap: var(--s4); padding-bottom: var(--s5); }
+}
+/* a phone on its side: one line of words, one line of buttons */
+@media (max-height: 480px) {
+  .show { min-height: 0; } .show-head { padding: 70px var(--gutter) var(--s5); } .show-head h2 { font-size: 1.625rem; } .show-head p, .show-line { display: none; }
+  .show-foot { flex-direction: row; align-items: center; padding: var(--s6) var(--gutter) var(--s3); } .show-tabs { order: 2; margin: 0; padding: 0; } .show button:not(.show-hit) { min-height: 2.75rem; padding: 0 13px; }
+  .show-held { flex-direction: row; padding-block: var(--s3); }
+}

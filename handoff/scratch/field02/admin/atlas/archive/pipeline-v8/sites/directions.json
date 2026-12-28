@@ -1,0 +1,2754 @@
+{
+ "_about": "Hand-kept data for scripts/directions.mjs. Style names must match a heading in ../styles/*.md; lib ids must exist in ../library/index.json. scripts/directions.mjs --check verifies both, plus text contrast.",
+ "subjects": [
+  {
+   "id": "craft",
+   "words": "ceramic pottery potter clay kiln glass glassblow wood woodwork carpenter furniture leather textile weav knit candle craft maker joinery upholster basket repair restor",
+   "near": [
+    "Japandi / Quiet Minimal",
+    "Folk / Elemental Folk",
+    "Mid-century Modern"
+   ],
+   "side": [
+    "Risograph",
+    "Blueprint / Technical",
+    "Grid-heavy Swiss Revival"
+   ],
+   "far": [
+    "Industrial Minimal",
+    "Kinetic Typography",
+    "Brutalism"
+   ],
+   "things": [
+    "test tiles, swatches and offcuts pinned in rows",
+    "the marks the tool leaves",
+    "the shelf, rack or kiln everything waits on",
+    "the same object at four stages of being made"
+   ],
+   "structures": [
+    "one-object",
+    "contact-sheet",
+    "line",
+    "ledger",
+    "one-day",
+    "sheets",
+    "counter",
+    "specimen",
+    "rooms"
+   ]
+  },
+  {
+   "id": "food",
+   "words": "restaurant cafe coffee bakery baker bread bar wine beer brew food kitchen pizza burger ramen chocolate cheese tea grocer spice sauce catering chef butcher ice-cream gelato honey",
+   "near": [
+    "70s Retro",
+    "Hand-drawn Doodle",
+    "Folk / Elemental Folk"
+   ],
+   "side": [
+    "Poster Screen",
+    "Newspaper / Broadsheet",
+    "Halftone Print"
+   ],
+   "far": [
+    "Swiss Style",
+    "Data-art",
+    "Constructivism"
+   ],
+   "things": [
+    "the order ticket and the way staff abbreviate",
+    "the counter, seen from the customer's side",
+    "one ingredient cut open",
+    "the hours of the day: what is ready at 7, at 12, at 22"
+   ],
+   "structures": [
+    "one-object",
+    "one-day",
+    "counter",
+    "front-page",
+    "line",
+    "ledger",
+    "sheets",
+    "rooms"
+   ]
+  },
+  {
+   "id": "fashion",
+   "words": "fashion clothing clothes streetwear sneaker shoe apparel jewel jewellery jewelry bag lookbook boutique tailor beauty makeup cosmetic skincare perfume fragrance hair salon dress suit shirt knitwear",
+   "near": [
+    "Dark Luxury",
+    "Photocopy / Xerox",
+    "Poster Screen"
+   ],
+   "side": [
+    "Micrographics",
+    "Type Collage",
+    "Japandi / Quiet Minimal"
+   ],
+   "far": [
+    "Newspaper / Broadsheet",
+    "Blueprint / Technical",
+    "Brutalism"
+   ],
+   "things": [
+    "labels, care tags and size runs",
+    "the garment laid flat, as a pattern",
+    "the material at 1:1 scale",
+    "what is in the bag the day it is worn"
+   ],
+   "structures": [
+    "one-object",
+    "contact-sheet",
+    "ledger",
+    "counter",
+    "specimen",
+    "rooms",
+    "one-screen",
+    "sheets"
+   ]
+  },
+  {
+   "id": "music",
+   "words": "music band record label dj club festival concert vinyl album synth podcast radio audio",
+   "near": [
+    "Swiss Punk",
+    "Kinetic Typography",
+    "Photocopy / Xerox"
+   ],
+   "side": [
+    "Dither / 1-bit",
+    "Risograph",
+    "Instrument / Gadget UI"
+   ],
+   "far": [
+    "Swiss Style",
+    "Newspaper / Broadsheet"
+   ],
+   "things": [
+    "the running order taped to the desk",
+    "a sleeve, its spine and its inner",
+    "the level meter during the loudest bar",
+    "the set as a length of time"
+   ],
+   "structures": [
+    "one-object",
+    "contact-sheet",
+    "ledger",
+    "one-screen",
+    "one-day",
+    "sheets",
+    "front-page"
+   ]
+  },
+  {
+   "id": "finance",
+   "words": "bank finance fintech invest insurance accounting tax payroll invoice wallet card trading pension mortgage money budget",
+   "near": [
+    "Swiss Style",
+    "Neo-grotesk Minimal",
+    "Newspaper / Broadsheet"
+   ],
+   "side": [
+    "Boarding Pass / Ticket",
+    "Mid-century Modern",
+    "Data-art"
+   ],
+   "far": [
+    "Risograph",
+    "Cut-paper",
+    "Hand-drawn Doodle"
+   ],
+   "things": [
+    "the receipt, the statement, the ledger line",
+    "one month of money, day by day",
+    "the coin, the seal, the guilloche",
+    "the question people are embarrassed to ask"
+   ],
+   "structures": [
+    "ledger",
+    "working-demo",
+    "before-after",
+    "one-day",
+    "front-page",
+    "line",
+    "specimen",
+    "sheets"
+   ]
+  },
+  {
+   "id": "saas",
+   "words": "saas software app platform dashboard crm tool productivity project scheduling analytics workflow b2b startup ai agent assistant automation notes calendar email support helpdesk",
+   "near": [
+    "Neo-grotesk Minimal",
+    "Swiss Style",
+    "Bento Grid"
+   ],
+   "side": [
+    "Instrument / Gadget UI",
+    "Newspaper / Broadsheet",
+    "Hand-drawn Doodle"
+   ],
+   "far": [
+    "Risograph",
+    "Mid-century Modern",
+    "Poster Screen"
+   ],
+   "things": [
+    "the real screen at the moment it saves someone",
+    "the paper, sticky note or spreadsheet it replaces",
+    "one task followed from start to finish",
+    "the words customers use for the problem"
+   ],
+   "structures": [
+    "working-demo",
+    "before-after",
+    "ledger",
+    "one-day",
+    "line",
+    "sheets",
+    "front-page",
+    "specimen"
+   ]
+  },
+  {
+   "id": "dev",
+   "words": "developer api cli code devtool infrastructure database hosting deploy sdk open-source opensource security observability compiler terminal framework library",
+   "near": [
+    "Blueprint / Technical",
+    "Micrographics",
+    "Neo-grotesk Minimal"
+   ],
+   "side": [
+    "Dither / 1-bit",
+    "Swiss Style",
+    "Pixel Art"
+   ],
+   "far": [
+    "Newspaper / Broadsheet",
+    "Risograph",
+    "Bauhaus"
+   ],
+   "things": [
+    "the log line that matters",
+    "the diff before and after",
+    "the diagram people draw on a whiteboard",
+    "one request travelling through the system"
+   ],
+   "structures": [
+    "working-demo",
+    "ledger",
+    "line",
+    "specimen",
+    "before-after",
+    "plan",
+    "front-page"
+   ]
+  },
+  {
+   "id": "health",
+   "words": "health therapy clinic doctor dentist medical hospital mental wellness yoga meditation sleep fitness gym nurse care pharma biotech vet physio midwife",
+   "near": [
+    "Organic / Biophilic",
+    "Japandi / Quiet Minimal",
+    "Swiss Style"
+   ],
+   "side": [
+    "Cut-paper",
+    "Mid-century Modern",
+    "Data-art"
+   ],
+   "far": [
+    "Newspaper / Broadsheet",
+    "Bauhaus",
+    "Hand-drawn Doodle"
+   ],
+   "things": [
+    "the first visit, minute by minute",
+    "the body as a simple drawing",
+    "what is in the room and what each thing is for",
+    "the sentence people hope to hear"
+   ],
+   "structures": [
+    "line",
+    "one-day",
+    "sheets",
+    "plan",
+    "ledger",
+    "rooms",
+    "front-page",
+    "before-after"
+   ]
+  },
+  {
+   "id": "kids",
+   "words": "kids children child toy school nursery kindergarten learning education classroom game puzzle playground family parent",
+   "near": [
+    "Cut-paper",
+    "Bauhaus",
+    "Hand-drawn Doodle"
+   ],
+   "side": [
+    "Pixel Art",
+    "Risograph",
+    "Isometric"
+   ],
+   "far": [
+    "Swiss Style",
+    "Blueprint / Technical",
+    "Newspaper / Broadsheet"
+   ],
+   "things": [
+    "three shapes that can become anything",
+    "the view from one metre above the floor",
+    "the rules of a game that fits on a card",
+    "what is left on the table afterwards"
+   ],
+   "structures": [
+    "rooms",
+    "line",
+    "one-screen",
+    "sheets",
+    "one-day",
+    "one-object",
+    "plan"
+   ]
+  },
+  {
+   "id": "place",
+   "words": "hotel resort hostel travel tour villa cabin camp architecture architect interior real-estate property building landscape garden museum gallery venue city island trail farm vineyard",
+   "near": [
+    "Art Deco",
+    "Organic / Biophilic",
+    "Grid-heavy Swiss Revival"
+   ],
+   "side": [
+    "Blueprint / Technical",
+    "Cut-paper",
+    "Boarding Pass / Ticket"
+   ],
+   "far": [
+    "Kinetic Typography",
+    "Risograph",
+    "Newspaper / Broadsheet"
+   ],
+   "things": [
+    "the light at four hours of one day",
+    "the key, the map, the register",
+    "the walk from the gate to the door",
+    "the plan and the section drawing"
+   ],
+   "structures": [
+    "one-day",
+    "rooms",
+    "plan",
+    "line",
+    "ledger",
+    "one-object",
+    "sheets",
+    "front-page"
+   ]
+  },
+  {
+   "id": "hardware",
+   "words": "hardware gadget device camera drone robot watch speaker headphone keyboard bike bicycle car motorcycle ev battery sensor printer lamp tool-maker engineering aerospace boat ship",
+   "near": [
+    "Industrial Minimal",
+    "Blueprint / Technical",
+    "Swiss Style"
+   ],
+   "side": [
+    "Poster Screen",
+    "Micrographics",
+    "Instrument / Gadget UI"
+   ],
+   "far": [
+    "Mid-century Modern",
+    "Risograph",
+    "Newspaper / Broadsheet"
+   ],
+   "things": [
+    "the exploded view and the smallest part in it",
+    "the one control people touch most",
+    "the test rig and its marks",
+    "the thing at 1:1 on the screen"
+   ],
+   "structures": [
+    "one-object",
+    "specimen",
+    "before-after",
+    "ledger",
+    "line",
+    "counter",
+    "one-screen",
+    "plan"
+   ]
+  },
+  {
+   "id": "studio",
+   "words": "portfolio studio agency designer photographer illustrator freelance developer-portfolio animator director film motion creative artist tattoo",
+   "near": [
+    "Grid-heavy Swiss Revival",
+    "Neo-grotesk Minimal",
+    "Kinetic Typography"
+   ],
+   "side": [
+    "Photocopy / Xerox",
+    "Micrographics",
+    "Newspaper / Broadsheet"
+   ],
+   "far": [
+    "Mid-century Modern",
+    "Boarding Pass / Ticket",
+    "Blueprint / Technical"
+   ],
+   "things": [
+    "the desk at the end of a project",
+    "the rejected versions",
+    "how the files are named",
+    "one habit visible in every piece of work"
+   ],
+   "structures": [
+    "contact-sheet",
+    "ledger",
+    "one-screen",
+    "sheets",
+    "front-page",
+    "specimen"
+   ]
+  },
+  {
+   "id": "editorial",
+   "words": "magazine publication journal newsletter blog book bookshop library publisher essay report news writer author poetry archive",
+   "near": [
+    "Newspaper / Broadsheet",
+    "Swiss Style",
+    "Editorial Serif"
+   ],
+   "side": [
+    "Type Collage",
+    "Risograph",
+    "Data-art"
+   ],
+   "far": [
+    "Dither / 1-bit",
+    "Kinetic Typography",
+    "Bauhaus"
+   ],
+   "things": [
+    "the margin and what gets written in it",
+    "the contents page",
+    "one paragraph worth stopping for",
+    "the pile, the spine, the shelf"
+   ],
+   "structures": [
+    "front-page",
+    "contact-sheet",
+    "ledger",
+    "sheets",
+    "one-screen",
+    "line",
+    "specimen"
+   ]
+  },
+  {
+   "id": "civic",
+   "words": "charity nonprofit ngo foundation campaign climate environment community union government civic council volunteer ocean wildlife conservation sustainability energy water",
+   "near": [
+    "Constructivism",
+    "Swiss Style",
+    "Data-art"
+   ],
+   "side": [
+    "Cut-paper",
+    "Newspaper / Broadsheet",
+    "Mid-century Modern"
+   ],
+   "far": [
+    "Boarding Pass / Ticket",
+    "Kinetic Typography",
+    "Micrographics"
+   ],
+   "things": [
+    "one number at human scale",
+    "the map, the count, the petition sheet",
+    "one person's day before and after",
+    "the object people carry on the day"
+   ],
+   "structures": [
+    "line",
+    "plan",
+    "front-page",
+    "ledger",
+    "before-after",
+    "one-day",
+    "sheets",
+    "rooms"
+   ]
+  },
+  {
+   "id": "event",
+   "words": "event conference meetup exhibition summit workshop wedding party race marathon ticket launch match tournament",
+   "near": [
+    "Kinetic Typography",
+    "Swiss Style",
+    "Risograph"
+   ],
+   "side": [
+    "Boarding Pass / Ticket",
+    "Constructivism",
+    "Sticker / Badge"
+   ],
+   "far": [
+    "Newspaper / Broadsheet",
+    "Data-art",
+    "Cut-paper"
+   ],
+   "things": [
+    "the lanyard, the stamp, the wristband",
+    "the schedule as a map of the day",
+    "the queue outside and what people say in it",
+    "what is still on the floor afterwards"
+   ],
+   "structures": [
+    "one-day",
+    "plan",
+    "counter",
+    "front-page",
+    "one-screen",
+    "ledger",
+    "sheets",
+    "line"
+   ]
+  },
+  {
+   "id": "science",
+   "words": "science research lab university space astronomy physics chemistry biology genome climate-science data weather ocean-science institute academic",
+   "near": [
+    "Data-art",
+    "Blueprint / Technical",
+    "Swiss Style"
+   ],
+   "side": [
+    "Mid-century Modern",
+    "Retro-futurism",
+    "Newspaper / Broadsheet"
+   ],
+   "far": [
+    "Risograph",
+    "Cut-paper",
+    "Dither / 1-bit"
+   ],
+   "things": [
+    "the instrument and its scale",
+    "one sample followed from field to chart",
+    "the notebook page",
+    "the size of the thing next to a hand"
+   ],
+   "structures": [
+    "specimen",
+    "line",
+    "plan",
+    "ledger",
+    "front-page",
+    "one-day",
+    "one-object"
+   ]
+  }
+ ],
+ "general": {
+  "id": "general",
+  "near": [
+   "Swiss Style",
+   "Neo-grotesk Minimal",
+   "Mid-century Modern"
+  ],
+  "side": [
+   "Newspaper / Broadsheet",
+   "Risograph",
+   "Data-art"
+  ],
+  "far": [
+   "Kinetic Typography",
+   "Cut-paper",
+   "Blueprint / Technical"
+  ],
+  "things": [
+   "the object someone holds while using it",
+   "the document it produces",
+   "the place it happens",
+   "the verb customers use for it"
+  ],
+  "structures": [
+   "line",
+   "ledger",
+   "sheets",
+   "front-page",
+   "one-day",
+   "before-after",
+   "rooms",
+   "plan",
+   "specimen"
+  ]
+ },
+ "styles": {
+  "Japandi / Quiet Minimal": {
+   "type": [
+    "mincho",
+    "humanist"
+   ],
+   "colours": [
+    "Moss and bone, swapped",
+    "Ice and iron",
+    "Salmon sheet"
+   ]
+  },
+  "Folk / Elemental Folk": {
+   "type": [
+    "slab",
+    "oldstyle"
+   ],
+   "colours": [
+    "Pistachio counter",
+    "Mustard and petrol",
+    "Two inks that overprint"
+   ]
+  },
+  "Mid-century Modern": {
+   "type": [
+    "geometric",
+    "slab"
+   ],
+   "colours": [
+    "Mustard and petrol",
+    "Sky enamel",
+    "Pistachio counter",
+    "Ice and iron"
+   ]
+  },
+  "Risograph": {
+   "type": [
+    "heavy",
+    "grotesk"
+   ],
+   "colours": [
+    "Two inks that overprint",
+    "One wet ink",
+    "Tomato room"
+   ]
+  },
+  "Blueprint / Technical": {
+   "type": [
+    "mono",
+    "technical"
+   ],
+   "colours": [
+    "Blueprint negative",
+    "One wet ink",
+    "Workshop orange"
+   ]
+  },
+  "Grid-heavy Swiss Revival": {
+   "type": [
+    "grotesk"
+   ],
+   "colours": [
+    "Colour from the work",
+    "Signal on concrete",
+    "Ice and iron"
+   ]
+  },
+  "Industrial Minimal": {
+   "type": [
+    "technical",
+    "mono"
+   ],
+   "colours": [
+    "Workshop orange",
+    "Signal on concrete",
+    "Black, and one photograph"
+   ]
+  },
+  "Kinetic Typography": {
+   "type": [
+    "variable",
+    "condensed"
+   ],
+   "colours": [
+    "Night shift",
+    "Tomato room",
+    "Playing field",
+    "Oxblood and pale mint"
+   ]
+  },
+  "Brutalism": {
+   "type": [
+    "grotesk",
+    "mono"
+   ],
+   "colours": [
+    "Signal on concrete",
+    "Colour from the work",
+    "One wet ink"
+   ]
+  },
+  "70s Retro": {
+   "type": [
+    "fatserif"
+   ],
+   "colours": [
+    "Mustard and petrol",
+    "Tomato room",
+    "Rooms of flat colour"
+   ]
+  },
+  "Hand-drawn Doodle": {
+   "type": [
+    "friendly"
+   ],
+   "colours": [
+    "Workshop orange",
+    "One wet ink",
+    "Pistachio counter"
+   ]
+  },
+  "Poster Screen": {
+   "type": [
+    "condensed"
+   ],
+   "colours": [
+    "Tomato room",
+    "Night shift",
+    "Playing field",
+    "Mustard and petrol"
+   ]
+  },
+  "Newspaper / Broadsheet": {
+   "type": [
+    "news"
+   ],
+   "colours": [
+    "Press sheet",
+    "Colour from the work"
+   ]
+  },
+  "Halftone Print": {
+   "type": [
+    "heavy"
+   ],
+   "colours": [
+    "Rooms of flat colour",
+    "Two inks that overprint",
+    "Sky enamel"
+   ]
+  },
+  "Swiss Style": {
+   "type": [
+    "grotesk"
+   ],
+   "colours": [
+    "Signal on concrete",
+    "Colour from the work",
+    "Sky enamel",
+    "Playing field",
+    "Tomato room"
+   ]
+  },
+  "Data-art": {
+   "type": [
+    "technical",
+    "humanist"
+   ],
+   "colours": [
+    "Ice and iron",
+    "Deep water, warm lamp",
+    "One wet ink"
+   ]
+  },
+  "Constructivism": {
+   "type": [
+    "condensed"
+   ],
+   "colours": [
+    "Tomato room",
+    "Press sheet"
+   ]
+  },
+  "Dark Luxury": {
+   "type": [
+    "didone"
+   ],
+   "colours": [
+    "Bottle green and brass",
+    "Black, and one photograph",
+    "Oxblood and pale mint"
+   ]
+  },
+  "Photocopy / Xerox": {
+   "type": [
+    "typewriter",
+    "grotesk"
+   ],
+   "colours": [
+    "Colour from the work",
+    "Signal on concrete"
+   ]
+  },
+  "Micrographics": {
+   "type": [
+    "mono",
+    "technical"
+   ],
+   "colours": [
+    "Signal on concrete",
+    "Night shift",
+    "Workshop orange"
+   ]
+  },
+  "Type Collage": {
+   "type": [
+    "heavy",
+    "fatserif"
+   ],
+   "colours": [
+    "Rooms of flat colour",
+    "Two inks that overprint",
+    "Tomato room"
+   ]
+  },
+  "Swiss Punk": {
+   "type": [
+    "grotesk"
+   ],
+   "colours": [
+    "Tomato room",
+    "Signal on concrete",
+    "Rooms of flat colour"
+   ]
+  },
+  "Dither / 1-bit": {
+   "type": [
+    "pixel",
+    "mono"
+   ],
+   "colours": [
+    "Night shift",
+    "Playing field",
+    "Black, and one photograph"
+   ]
+  },
+  "Instrument / Gadget UI": {
+   "type": [
+    "mono",
+    "technical"
+   ],
+   "colours": [
+    "Workshop orange",
+    "Night shift",
+    "Signal on concrete"
+   ]
+  },
+  "Neo-grotesk Minimal": {
+   "type": [
+    "grotesk"
+   ],
+   "colours": [
+    "Colour from the work",
+    "Ice and iron",
+    "Black, and one photograph"
+   ]
+  },
+  "Boarding Pass / Ticket": {
+   "type": [
+    "technical",
+    "mono"
+   ],
+   "colours": [
+    "Salmon sheet",
+    "Sky enamel",
+    "Workshop orange"
+   ]
+  },
+  "Cut-paper": {
+   "type": [
+    "friendly",
+    "heavy"
+   ],
+   "colours": [
+    "Sky enamel",
+    "Mustard and petrol",
+    "Pistachio counter",
+    "Salmon sheet"
+   ]
+  },
+  "Bento Grid": {
+   "type": [
+    "grotesk",
+    "humanist"
+   ],
+   "colours": [
+    "Ice and iron",
+    "Colour from the work"
+   ]
+  },
+  "Pixel Art": {
+   "type": [
+    "pixel"
+   ],
+   "colours": [
+    "Night shift",
+    "Sky enamel",
+    "Playing field"
+   ]
+  },
+  "Bauhaus": {
+   "type": [
+    "geometric"
+   ],
+   "colours": [
+    "Sky enamel",
+    "Rooms of flat colour",
+    "Signal on concrete"
+   ]
+  },
+  "Organic / Biophilic": {
+   "type": [
+    "oldstyle",
+    "humanist"
+   ],
+   "colours": [
+    "Moss and bone, swapped",
+    "Bottle green and brass"
+   ]
+  },
+  "Isometric": {
+   "type": [
+    "humanist",
+    "geometric"
+   ],
+   "colours": [
+    "Sky enamel",
+    "Salmon sheet",
+    "Ice and iron"
+   ]
+  },
+  "Art Deco": {
+   "type": [
+    "deco"
+   ],
+   "colours": [
+    "Bottle green and brass",
+    "Salmon sheet",
+    "Mustard and petrol"
+   ]
+  },
+  "Editorial Serif": {
+   "type": [
+    "oldstyle"
+   ],
+   "colours": [
+    "Ice and iron",
+    "Moss and bone, swapped"
+   ]
+  },
+  "Sticker / Badge": {
+   "type": [
+    "heavy"
+   ],
+   "colours": [
+    "Rooms of flat colour",
+    "Playing field"
+   ]
+  },
+  "Retro-futurism": {
+   "type": [
+    "wide"
+   ],
+   "colours": [
+    "Mustard and petrol",
+    "Deep water, warm lamp"
+   ]
+  }
+ },
+ "type": [
+  {
+   "cls": "grotesk",
+   "display": "Schibsted Grotesk 700",
+   "text": "Schibsted Grotesk 400",
+   "source": "Google Fonts",
+   "note": "one family; all hierarchy from a 7 : 1 size jump"
+  },
+  {
+   "cls": "grotesk",
+   "display": "Familjen Grotesk 600",
+   "text": "Source Serif 4 400",
+   "source": "Google Fonts",
+   "note": "odd grotesk details at size, a sober serif for reading"
+  },
+  {
+   "cls": "grotesk",
+   "display": "Switzer 600",
+   "text": "Switzer 400",
+   "source": "Fontshare",
+   "note": "tight at −0.04 em; let numerals be the ornament"
+  },
+  {
+   "cls": "grotesk",
+   "display": "Darker Grotesque 800",
+   "text": "Libre Franklin 400",
+   "source": "Google Fonts",
+   "note": "tiny x-height: set it huge, 1.4× what you expect"
+  },
+  {
+   "cls": "condensed",
+   "display": "Sofia Sans Extra Condensed 800",
+   "text": "Sofia Sans 400",
+   "source": "Google Fonts",
+   "note": "capitals at 20 vw and up, line-height 0.8"
+  },
+  {
+   "cls": "condensed",
+   "display": "League Gothic 400",
+   "text": "Libre Franklin 400",
+   "source": "Google Fonts",
+   "note": "one line edge to edge; never two in a row"
+  },
+  {
+   "cls": "condensed",
+   "display": "Saira Extra Condensed 700",
+   "text": "Saira 400",
+   "source": "Google Fonts",
+   "note": "squared curves suit numbers and machinery"
+  },
+  {
+   "cls": "condensed",
+   "display": "Tanker 400",
+   "text": "Supreme 400",
+   "source": "Fontshare",
+   "note": "solid block capitals; only for five words or fewer"
+  },
+  {
+   "cls": "variable",
+   "display": "Anybody 100 to 900 (width axis)",
+   "text": "Archivo 400",
+   "source": "Google Fonts",
+   "note": "animate width 50 to 150, never colour as well"
+  },
+  {
+   "cls": "variable",
+   "display": "Big Shoulders 900",
+   "text": "Public Sans 400",
+   "source": "Google Fonts",
+   "note": "weight and scale move, letterforms stay put"
+  },
+  {
+   "cls": "technical",
+   "display": "Chivo 700",
+   "text": "Chivo Mono 400",
+   "source": "Google Fonts",
+   "note": "mono for measured values only"
+  },
+  {
+   "cls": "technical",
+   "display": "Red Hat Display 700",
+   "text": "Red Hat Mono 400",
+   "source": "Google Fonts",
+   "note": "mono for labels, never for paragraphs"
+  },
+  {
+   "cls": "technical",
+   "display": "Technor 600",
+   "text": "Switzer 400",
+   "source": "Fontshare",
+   "note": "engineered shapes; keep it under 12 words a screen"
+  },
+  {
+   "cls": "mono",
+   "display": "Martian Mono 600 (wide)",
+   "text": "Martian Mono 300 (narrow)",
+   "source": "Google Fonts",
+   "note": "one mono, width axis does the hierarchy; 60 characters a line at most"
+  },
+  {
+   "cls": "mono",
+   "display": "Sometype Mono 700",
+   "text": "Rethink Sans 400",
+   "source": "Google Fonts",
+   "note": "mono headlines small and dense, sans for reading"
+  },
+  {
+   "cls": "mono",
+   "display": "Azeret Mono 600",
+   "text": "Epilogue 400",
+   "source": "Google Fonts",
+   "note": "wide mono; works large, unlike most"
+  },
+  {
+   "cls": "typewriter",
+   "display": "Courier Prime 700",
+   "text": "Courier Prime 400",
+   "source": "Google Fonts",
+   "note": "one size, position does the work"
+  },
+  {
+   "cls": "typewriter",
+   "display": "Special Elite 400",
+   "text": "Archivo 400",
+   "source": "Google Fonts",
+   "note": "distressed type for headings only"
+  },
+  {
+   "cls": "pixel",
+   "display": "Silkscreen 400",
+   "text": "Spline Sans Mono 400",
+   "source": "Google Fonts",
+   "note": "sizes in whole multiples of 8 px or it blurs"
+  },
+  {
+   "cls": "pixel",
+   "display": "Pixelify Sans 600",
+   "text": "Atkinson Hyperlegible Next 400",
+   "source": "Google Fonts",
+   "note": "pixel face at two sizes, no more"
+  },
+  {
+   "cls": "heavy",
+   "display": "Dela Gothic One 400",
+   "text": "Gabarito 400",
+   "source": "Google Fonts",
+   "note": "dense black shapes; give them a flat ground"
+  },
+  {
+   "cls": "heavy",
+   "display": "Bowlby One 400",
+   "text": "Rubik 400",
+   "source": "Google Fonts",
+   "note": "three words, enormous; body stays plain"
+  },
+  {
+   "cls": "heavy",
+   "display": "Chubbo 700",
+   "text": "Supreme 400",
+   "source": "Fontshare",
+   "note": "soft and heavy without being childish"
+  },
+  {
+   "cls": "friendly",
+   "display": "Grandstander 700",
+   "text": "Figtree 400",
+   "source": "Google Fonts",
+   "note": "hand-lettered rhythm that still reads small"
+  },
+  {
+   "cls": "friendly",
+   "display": "Pally 700",
+   "text": "Author 400",
+   "source": "Fontshare",
+   "note": "rounded headings, dry body copy to balance"
+  },
+  {
+   "cls": "geometric",
+   "display": "Jost 700",
+   "text": "Jost 400",
+   "source": "Google Fonts",
+   "note": "lowercase only, big circles in the o and a"
+  },
+  {
+   "cls": "geometric",
+   "display": "Josefin Sans 700",
+   "text": "Besley 400",
+   "source": "Google Fonts",
+   "note": "low x-height sans against a sturdy slab"
+  },
+  {
+   "cls": "slab",
+   "display": "Zilla Slab 700",
+   "text": "Zilla Slab 400",
+   "source": "Google Fonts",
+   "note": "set tight at size; the slabs become a rhythm"
+  },
+  {
+   "cls": "slab",
+   "display": "Bespoke Slab 700",
+   "text": "Ranade 400",
+   "source": "Fontshare",
+   "note": "angular slab for names of things"
+  },
+  {
+   "cls": "fatserif",
+   "display": "Caprasimo 400",
+   "text": "Rethink Sans 400",
+   "source": "Google Fonts",
+   "note": "heavy soft serif, line-height 0.95, flat colour"
+  },
+  {
+   "cls": "fatserif",
+   "display": "Gloock 400",
+   "text": "Hanken Grotesk 400",
+   "source": "Google Fonts",
+   "note": "dark, sharp serif; avoid italics entirely"
+  },
+  {
+   "cls": "oldstyle",
+   "display": "Young Serif 400",
+   "text": "Rethink Sans 400",
+   "source": "Google Fonts",
+   "note": "one weight only, so use size"
+  },
+  {
+   "cls": "oldstyle",
+   "display": "Recia 600",
+   "text": "Author 400",
+   "source": "Fontshare",
+   "note": "sculpted old-style shapes, good at 40 to 80 px"
+  },
+  {
+   "cls": "oldstyle",
+   "display": "Vollkorn 700",
+   "text": "Alegreya Sans 400",
+   "source": "Google Fonts",
+   "note": "bookish and sturdy; lower-case numerals"
+  },
+  {
+   "cls": "news",
+   "display": "Old Standard TT 700",
+   "text": "STIX Two Text 400",
+   "source": "Google Fonts",
+   "note": "column rules, small capitals, real datelines"
+  },
+  {
+   "cls": "news",
+   "display": "Libre Caslon Condensed 700",
+   "text": "Libre Franklin 400",
+   "source": "Google Fonts",
+   "note": "headlines in three decks, strict columns"
+  },
+  {
+   "cls": "didone",
+   "display": "Bodoni Moda 500",
+   "text": "Hanken Grotesk 400",
+   "source": "Google Fonts",
+   "note": "only above 56 px; hairlines vanish below"
+  },
+  {
+   "cls": "didone",
+   "display": "Boska 700",
+   "text": "Switzer 400",
+   "source": "Fontshare",
+   "note": "sharp and dark; one line per screen"
+  },
+  {
+   "cls": "deco",
+   "display": "Federo 400",
+   "text": "Ysabeau 400",
+   "source": "Google Fonts",
+   "note": "capitals, generously spaced, symmetrical"
+  },
+  {
+   "cls": "deco",
+   "display": "Limelight 400",
+   "text": "Josefin Sans 400",
+   "source": "Google Fonts",
+   "note": "one word at a time, like a sign"
+  },
+  {
+   "cls": "mincho",
+   "display": "Shippori Mincho 600",
+   "text": "Zen Kaku Gothic New 400",
+   "source": "Google Fonts",
+   "note": "large margins; Latin and Japanese both work"
+  },
+  {
+   "cls": "mincho",
+   "display": "Kaisei Tokumin 700",
+   "text": "Zen Kaku Gothic New 400",
+   "source": "Google Fonts",
+   "note": "brush-like corners, small sizes, much space"
+  },
+  {
+   "cls": "humanist",
+   "display": "Atkinson Hyperlegible Next 700",
+   "text": "Atkinson Hyperlegible Next 400",
+   "source": "Google Fonts",
+   "note": "legibility as the visible style"
+  },
+  {
+   "cls": "humanist",
+   "display": "Alegreya Sans 800",
+   "text": "Alegreya 400",
+   "source": "Google Fonts",
+   "note": "calligraphic sans over its own serif"
+  },
+  {
+   "cls": "humanist",
+   "display": "Author 600",
+   "text": "Sentient 400",
+   "source": "Fontshare",
+   "note": "quiet pair for long reading"
+  },
+  {
+   "cls": "wide",
+   "display": "Panchang 700",
+   "text": "Supreme 400",
+   "source": "Fontshare",
+   "note": "very wide: one or two words, never a sentence"
+  },
+  {
+   "cls": "wide",
+   "display": "Krona One 400",
+   "text": "Red Hat Text 400",
+   "source": "Google Fonts",
+   "note": "wide and flat; pair with tall narrow images"
+  }
+ ],
+ "colour": [
+  {
+   "name": "One wet ink",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.975,
+     0.004,
+     250
+    ],
+    "ink": [
+     0.3,
+     0.13,
+     264
+    ],
+    "main": [
+     0.5,
+     0.21,
+     262
+    ],
+    "accent": null
+   },
+   "rule": "everything printed in one blue; photos too, as duotone"
+  },
+  {
+   "name": "Signal on concrete",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.9,
+     0.003,
+     100
+    ],
+    "ink": [
+     0.19,
+     0.005,
+     100
+    ],
+    "main": [
+     0.6,
+     0.22,
+     29
+    ],
+    "accent": null
+   },
+   "rule": "grey does the work; red marks the one thing to press"
+  },
+  {
+   "name": "Press sheet",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.945,
+     0.007,
+     95
+    ],
+    "ink": [
+     0.2,
+     0.008,
+     80
+    ],
+    "main": [
+     0.5,
+     0.19,
+     27
+    ],
+    "accent": null
+   },
+   "rule": "black and grey columns, red only for what changed today"
+  },
+  {
+   "name": "Two inks that overprint",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.965,
+     0.012,
+     95
+    ],
+    "ink": [
+     0.28,
+     0.09,
+     255
+    ],
+    "main": [
+     0.72,
+     0.19,
+     38
+    ],
+    "accent": [
+     0.86,
+     0.16,
+     95
+    ]
+   },
+   "rule": "overlap inks with multiply; the third colour is the overlap"
+  },
+  {
+   "name": "Moss and bone, swapped",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.92,
+     0.02,
+     110
+    ],
+    "ink": [
+     0.27,
+     0.035,
+     140
+    ],
+    "main": [
+     0.45,
+     0.075,
+     140
+    ],
+    "accent": null
+   },
+   "rule": "two colours trade places at every hinge; nothing else"
+  },
+  {
+   "name": "Ice and iron",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.955,
+     0.012,
+     215
+    ],
+    "ink": [
+     0.24,
+     0.025,
+     235
+    ],
+    "main": [
+     0.48,
+     0.1,
+     225
+    ],
+    "accent": [
+     0.8,
+     0.15,
+     75
+    ]
+   },
+   "rule": "cold neutrals, one warm mark per screen"
+  },
+  {
+   "name": "Colour from the work",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.985,
+     0.0,
+     0
+    ],
+    "ink": [
+     0.18,
+     0.0,
+     0
+    ],
+    "main": [
+     0.18,
+     0.0,
+     0
+    ],
+    "accent": null
+   },
+   "rule": "no brand colour at all: only the content is coloured"
+  },
+  {
+   "name": "Pistachio counter",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.93,
+     0.05,
+     130
+    ],
+    "ink": [
+     0.25,
+     0.05,
+     20
+    ],
+    "main": [
+     0.5,
+     0.17,
+     20
+    ],
+    "accent": [
+     0.97,
+     0.01,
+     100
+    ]
+   },
+   "rule": "green walls, dark cherry type, white tiles"
+  },
+  {
+   "name": "Workshop orange",
+   "ground": "light",
+   "roles": {
+    "ground": [
+     0.94,
+     0.004,
+     240
+    ],
+    "ink": [
+     0.18,
+     0.01,
+     240
+    ],
+    "main": [
+     0.7,
+     0.19,
+     48
+    ],
+    "accent": null
+   },
+   "rule": "orange only on parts you can move"
+  },
+  {
+   "name": "Rooms of flat colour",
+   "ground": "colour",
+   "roles": {
+    "ground": [
+     0.87,
+     0.17,
+     95
+    ],
+    "ink": [
+     0.2,
+     0.03,
+     60
+    ],
+    "main": [
+     0.62,
+     0.23,
+     350
+    ],
+    "accent": [
+     0.83,
+     0.11,
+     210
+    ]
+   },
+   "rule": "one flat ground per section, one constant button colour"
+  },
+  {
+   "name": "Tomato room",
+   "ground": "colour",
+   "roles": {
+    "ground": [
+     0.72,
+     0.175,
+     36
+    ],
+    "ink": [
+     0.15,
+     0.03,
+     30
+    ],
+    "main": [
+     0.97,
+     0.015,
+     90
+    ],
+    "accent": [
+     0.87,
+     0.16,
+     92
+    ]
+   },
+   "rule": "the whole page is one red; type is black or white, never both in a block"
+  },
+  {
+   "name": "Sky enamel",
+   "ground": "colour",
+   "roles": {
+    "ground": [
+     0.8,
+     0.095,
+     230
+    ],
+    "ink": [
+     0.22,
+     0.06,
+     262
+    ],
+    "main": [
+     0.99,
+     0.005,
+     230
+    ],
+    "accent": [
+     0.62,
+     0.22,
+     28
+    ]
+   },
+   "rule": "flat sky ground, white shapes, one red object"
+  },
+  {
+   "name": "Playing field",
+   "ground": "colour",
+   "roles": {
+    "ground": [
+     0.78,
+     0.18,
+     140
+    ],
+    "ink": [
+     0.19,
+     0.04,
+     145
+    ],
+    "main": [
+     0.98,
+     0.01,
+     140
+    ],
+    "accent": [
+     0.74,
+     0.16,
+     350
+    ]
+   },
+   "rule": "green ground with white line-markings as the grid"
+  },
+  {
+   "name": "Salmon sheet",
+   "ground": "colour",
+   "roles": {
+    "ground": [
+     0.88,
+     0.055,
+     38
+    ],
+    "ink": [
+     0.25,
+     0.04,
+     300
+    ],
+    "main": [
+     0.42,
+     0.09,
+     190
+    ],
+    "accent": null
+   },
+   "rule": "one pink sheet edge to edge, dark teal for links"
+  },
+  {
+   "name": "Mustard and petrol",
+   "ground": "colour",
+   "roles": {
+    "ground": [
+     0.8,
+     0.145,
+     82
+    ],
+    "ink": [
+     0.25,
+     0.045,
+     215
+    ],
+    "main": [
+     0.36,
+     0.065,
+     215
+    ],
+    "accent": [
+     0.97,
+     0.02,
+     90
+    ]
+   },
+   "rule": "two heavy flats meeting at hard edges"
+  },
+  {
+   "name": "Night shift",
+   "ground": "dark",
+   "roles": {
+    "ground": [
+     0.17,
+     0.01,
+     150
+    ],
+    "ink": [
+     0.95,
+     0.01,
+     130
+    ],
+    "main": [
+     0.88,
+     0.2,
+     125
+    ],
+    "accent": null
+   },
+   "rule": "near black, one acid mark, thin rules at 20 % ink"
+  },
+  {
+   "name": "Bottle green and brass",
+   "ground": "dark",
+   "roles": {
+    "ground": [
+     0.25,
+     0.045,
+     165
+    ],
+    "ink": [
+     0.93,
+     0.02,
+     100
+    ],
+    "main": [
+     0.79,
+     0.1,
+     86
+    ],
+    "accent": null
+   },
+   "rule": "metal colour only on hairlines and numerals"
+  },
+  {
+   "name": "Deep water, warm lamp",
+   "ground": "dark",
+   "roles": {
+    "ground": [
+     0.23,
+     0.05,
+     240
+    ],
+    "ink": [
+     0.95,
+     0.012,
+     220
+    ],
+    "main": [
+     0.82,
+     0.13,
+     75
+    ],
+    "accent": null
+   },
+   "rule": "ground darkens as you go down; the lamp colour follows attention"
+  },
+  {
+   "name": "Black, and one photograph",
+   "ground": "dark",
+   "roles": {
+    "ground": [
+     0.14,
+     0.0,
+     0
+    ],
+    "ink": [
+     0.94,
+     0.0,
+     0
+    ],
+    "main": [
+     0.94,
+     0.0,
+     0
+    ],
+    "accent": null
+   },
+   "rule": "no colour in the interface; every hue comes from one picture"
+  },
+  {
+   "name": "Oxblood and pale mint",
+   "ground": "dark",
+   "roles": {
+    "ground": [
+     0.27,
+     0.085,
+     18
+    ],
+    "ink": [
+     0.94,
+     0.03,
+     165
+    ],
+    "main": [
+     0.86,
+     0.095,
+     165
+    ],
+    "accent": null
+   },
+   "rule": "two colours that vibrate; keep type large"
+  },
+  {
+   "name": "Blueprint negative",
+   "ground": "dark",
+   "roles": {
+    "ground": [
+     0.33,
+     0.1,
+     250
+    ],
+    "ink": [
+     0.96,
+     0.012,
+     230
+    ],
+    "main": [
+     0.88,
+     0.09,
+     210
+    ],
+    "accent": [
+     0.83,
+     0.15,
+     80
+    ]
+   },
+   "rule": "lines are light, notes are yellow, nothing is filled"
+  }
+ ],
+ "structure": [
+  {
+   "id": "one-object",
+   "name": "One object, never off screen",
+   "how": "a single thing stays in frame from first to last screen while the world, the scale or its state changes around it",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "object pinned in the top 55 svh, words in the lower part",
+   "signatures": [
+    "exploded",
+    "inside",
+    "xray",
+    "dial",
+    "press-hold"
+   ],
+   "openings": [
+    "lands",
+    "detail",
+    "loader-grid",
+    "ghost"
+   ]
+  },
+  {
+   "id": "contact-sheet",
+   "name": "Contact sheet",
+   "how": "everything at once in ragged rows; opening one dims the rest and moves it into a reading column",
+   "levels": [
+    "quiet",
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "two columns, tap opens a full-screen strip",
+   "signatures": [
+    "dim",
+    "wall",
+    "sort",
+    "ink-gap"
+   ],
+   "openings": [
+    "list",
+    "ghost",
+    "loader-grid"
+   ]
+  },
+  {
+   "id": "rooms",
+   "name": "Rooms",
+   "how": "five or six full-screen places, each with its own ground and one job; the caption stays where it was",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "same rooms, one screen each, caption fixed at the bottom",
+   "signatures": [
+    "blind",
+    "inside",
+    "xray",
+    "clock"
+   ],
+   "openings": [
+    "detail",
+    "silent-film",
+    "word-breaks",
+    "ghost"
+   ]
+  },
+  {
+   "id": "line",
+   "name": "Follow the line",
+   "how": "one drawn line (thread, route, pour, cable) runs the length of the page and every stop sits on it",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "line hugs one edge, stops are full width",
+   "signatures": [
+    "line-draw",
+    "dial",
+    "press-hold"
+   ],
+   "openings": [
+    "fact",
+    "word-breaks",
+    "detail",
+    "loader-grid"
+   ]
+  },
+  {
+   "id": "working-demo",
+   "name": "The page is the tool",
+   "how": "the first screen is the thing working on real content; later sections are the same surface in later states",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "phone": "demo cropped to one control, not shrunk",
+   "signatures": [
+    "divider",
+    "dial",
+    "sort",
+    "strike"
+   ],
+   "openings": [
+    "finished",
+    "fact"
+   ]
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger",
+   "how": "a single full-width table is the page; rows open in place and are the only navigation",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "phone": "rows become two lines; opening pushes, no modal",
+   "signatures": [
+    "dim",
+    "sort",
+    "departures",
+    "strike"
+   ],
+   "openings": [
+    "list",
+    "fact",
+    "now",
+    "finished"
+   ]
+  },
+  {
+   "id": "one-day",
+   "name": "One day",
+   "how": "sections are hours; light, prices, people or tasks change with the clock and start at the visitor's own time",
+   "levels": [
+    "quiet",
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "a time rail at the bottom, swipe between hours",
+   "signatures": [
+    "clock",
+    "dial",
+    "blind"
+   ],
+   "openings": [
+    "now",
+    "silent-film",
+    "fact"
+   ]
+  },
+  {
+   "id": "front-page",
+   "name": "Front page",
+   "how": "a dated issue: lead story, second story, small notices; the offer is written as news",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "phone": "one column, order by importance, dateline kept",
+   "signatures": [
+    "reading-line",
+    "strike",
+    "departures",
+    "ink-gap",
+    "book"
+   ],
+   "openings": [
+    "fact",
+    "now",
+    "finished"
+   ]
+  },
+  {
+   "id": "sheets",
+   "name": "A pile of sheets",
+   "how": "each section is a sheet of paper laid over the last, edges visible; the last one is signed",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "phone": "same pile, sheets overlap by 24 px",
+   "signatures": [
+    "stack",
+    "deal",
+    "strike",
+    "book"
+   ],
+   "openings": [
+    "fact",
+    "finished",
+    "word-breaks"
+   ]
+  },
+  {
+   "id": "plan",
+   "name": "The plan",
+   "how": "a plan drawing is the home page; you enter sections through it and always see where you are on a small copy",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "plan becomes a pannable map with a list under it",
+   "signatures": [
+    "line-draw",
+    "xray",
+    "dial",
+    "clock"
+   ],
+   "openings": [
+    "loader-grid",
+    "detail",
+    "now",
+    "fact"
+   ]
+  },
+  {
+   "id": "before-after",
+   "name": "Before | after",
+   "how": "the page is split down the middle: the old way and this way run in parallel until the old side runs out",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "phone": "alternating full-width pairs with a drag divider",
+   "signatures": [
+    "divider",
+    "sort",
+    "dial"
+   ],
+   "openings": [
+    "finished",
+    "fact",
+    "word-breaks"
+   ]
+  },
+  {
+   "id": "counter",
+   "name": "The counter",
+   "how": "a shop counter or notice board: goods, prices and today's state on one surface, no marketing sections",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "phone": "price list first, picture second",
+   "signatures": [
+    "departures",
+    "deal",
+    "dim",
+    "strike"
+   ],
+   "openings": [
+    "now",
+    "list",
+    "finished"
+   ]
+  },
+  {
+   "id": "one-screen",
+   "name": "One screen, no scroll",
+   "how": "everything happens inside one viewport; the wheel or a swipe turns, sorts or steps it",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "same single screen in svh, swipe steps it",
+   "signatures": [
+    "wall",
+    "dial",
+    "sort",
+    "press-hold",
+    "listen",
+    "dim"
+   ],
+   "openings": [
+    "loader-grid",
+    "list",
+    "ghost"
+   ]
+  },
+  {
+   "id": "specimen",
+   "name": "Specimen sheet",
+   "how": "one thing at 1:1 scale, then its parts, each measured and named, like a plate in a manual",
+   "levels": [
+    "quiet",
+    "distinctive",
+    "showpiece"
+   ],
+   "phone": "1:1 crop you pan, then parts as a list",
+   "signatures": [
+    "exploded",
+    "xray",
+    "dial",
+    "ink-gap",
+    "dim"
+   ],
+   "openings": [
+    "detail",
+    "fact",
+    "loader-grid",
+    "lands"
+   ]
+  }
+ ],
+ "signature": [
+  {
+   "id": "exploded",
+   "name": "It comes apart",
+   "how": "scroll separates the thing along one axis; labels follow the parts; it closes again before the button",
+   "trigger": "scroll",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "showcase-taken-apart"
+   ],
+   "phone": "vertical axis, three parts at a time",
+   "fields": [
+    "hardware",
+    "craft",
+    "fashion",
+    "food",
+    "science",
+    "dev"
+   ]
+  },
+  {
+   "id": "line-draw",
+   "name": "The line draws itself",
+   "how": "a thick path grows with the scroll and brakes where there is something to read",
+   "trigger": "scroll",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-waypoint-traveller",
+    "r4-tilted-route-map"
+   ],
+   "phone": "same, line on one edge"
+  },
+  {
+   "id": "inside",
+   "name": "Go inside it",
+   "how": "the object opens, the camera enters, and its inside becomes the next section's ground",
+   "trigger": "scroll",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-layered-zoom-through",
+    "r4-zoom-through-grid"
+   ],
+   "phone": "keep it; it is a transform",
+   "fields": [
+    "hardware",
+    "place",
+    "kids",
+    "craft",
+    "food",
+    "music"
+   ]
+  },
+  {
+   "id": "sort",
+   "name": "Everything re-sorts",
+   "how": "the same items fly between three arrangements (by time, by kind, by price) and stay readable in each",
+   "trigger": "scroll",
+   "levels": [
+    "quiet",
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-layout-formations",
+    "r4-flip-grid-list"
+   ],
+   "phone": "two arrangements, no pin"
+  },
+  {
+   "id": "stack",
+   "name": "Sheets land on each other",
+   "how": "each sheet arrives tilted, straightens and leaves one edge showing",
+   "trigger": "scroll",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-stacking-cards-depth"
+   ],
+   "phone": "same"
+  },
+  {
+   "id": "blind",
+   "name": "Next one covers from below",
+   "how": "picture changes like a blind behind a caption that never moves",
+   "trigger": "scroll",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-expand-to-full-bleed"
+   ],
+   "phone": "same"
+  },
+  {
+   "id": "reading-line",
+   "name": "Read at scroll speed",
+   "how": "one paragraph lights up word by word under the reader's own scroll",
+   "trigger": "scroll",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-scroll-reading-line"
+   ],
+   "phone": "same"
+  },
+  {
+   "id": "book",
+   "name": "The page turns",
+   "how": "a real spread bends and turns with the scroll; you can hold it half-way",
+   "trigger": "scroll",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-page-turn-book"
+   ],
+   "phone": "single leaf, swipe",
+   "fields": [
+    "editorial",
+    "fashion",
+    "food",
+    "studio",
+    "craft"
+   ]
+  },
+  {
+   "id": "xray",
+   "name": "The pointer shows the inside",
+   "how": "moving across the picture reveals its drawing, structure or older state, and it heals behind you",
+   "trigger": "pointer",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-xray-blueprint",
+    "idea-before-after-hero"
+   ],
+   "phone": "drag with a finger; a slow automatic sweep first",
+   "fields": [
+    "place",
+    "hardware",
+    "craft",
+    "studio",
+    "science",
+    "dev",
+    "fashion"
+   ]
+  },
+  {
+   "id": "ink-gap",
+   "name": "Words make room",
+   "how": "letters or items part around the pointer and close again; neighbours by distance squared",
+   "trigger": "pointer",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-axis-specimen"
+   ],
+   "phone": "runs once by itself as the line enters",
+   "fields": [
+    "editorial",
+    "studio",
+    "event",
+    "music",
+    "general"
+   ]
+  },
+  {
+   "id": "dim",
+   "name": "The rest steps back",
+   "how": "touching one item dims every unrelated one in 0.25 s; relations become visible without boxes",
+   "trigger": "pointer",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-flip-grid-list"
+   ],
+   "phone": "tap to hold, tap away to release"
+  },
+  {
+   "id": "wall",
+   "name": "A wall you pull past you",
+   "how": "the collection is one surface you drag; it bends with speed and settles on an item",
+   "trigger": "drag",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-curved-shop-wall",
+    "phantom-land"
+   ],
+   "phone": "native: it is a swipe"
+  },
+  {
+   "id": "divider",
+   "name": "Pull the divider",
+   "how": "one handle turns the sketch into the thing, the old way into the new",
+   "trigger": "drag",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "idea-before-after-hero"
+   ],
+   "phone": "same, 48 px handle"
+  },
+  {
+   "id": "deal",
+   "name": "A hand of cards",
+   "how": "options lie crooked like a dealt hand; the one you pick straightens, the others make room",
+   "trigger": "drag",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-throw-stack",
+    "r4-deck-unfold"
+   ],
+   "phone": "thumb-reachable fan at the bottom"
+  },
+  {
+   "id": "dial",
+   "name": "One real control",
+   "how": "a dial, slider or switch taken from the subject changes the whole page: hour, doneness, load, tempo",
+   "trigger": "drag",
+   "levels": [
+    "quiet",
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-b-desk-day-night"
+   ],
+   "phone": "full-width control in the thumb zone"
+  },
+  {
+   "id": "press-hold",
+   "name": "Hold to do the thing",
+   "how": "press and hold performs the subject's own verb (pour, print, expose, tune) and leaves a result you keep",
+   "trigger": "hold",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-coin-flick"
+   ],
+   "phone": "best on the phone; 600 ms, visible progress, a plain button beside it",
+   "fields": [
+    "music",
+    "hardware",
+    "food",
+    "craft",
+    "kids",
+    "science",
+    "event"
+   ]
+  },
+  {
+   "id": "listen",
+   "name": "It answers while held",
+   "how": "hold to hear, light up or run it; let go and it stops at once",
+   "trigger": "hold",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "calm"
+   ],
+   "phone": "same, captions shown",
+   "fields": [
+    "music",
+    "hardware",
+    "kids"
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "It is this hour",
+   "how": "light, stock and copy follow the real local time; scrubbing the clock shows the rest of the day",
+   "trigger": "time",
+   "levels": [
+    "quiet",
+    "distinctive",
+    "showpiece"
+   ],
+   "lib": [
+    "r4-b-desk-day-night",
+    "sunlitt"
+   ],
+   "phone": "same"
+  },
+  {
+   "id": "strike",
+   "name": "Set like type, struck once",
+   "how": "the headline is printed, stamped or folded in one physical beat under a second, then never moves again",
+   "trigger": "time",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-split-mask-lines",
+    "r4-squash-drop"
+   ],
+   "phone": "same"
+  },
+  {
+   "id": "departures",
+   "name": "The board updates",
+   "how": "one line of the page flips to its next true value every few seconds: next slot, next train, today's batch",
+   "trigger": "time",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ],
+   "lib": [
+    "r4-scroll-drum"
+   ],
+   "phone": "same"
+  }
+ ],
+ "opening": [
+  {
+   "id": "finished",
+   "name": "Already finished",
+   "how": "headline, offer and button complete in the first paint; one thing underneath starts working while you read",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ]
+  },
+  {
+   "id": "lands",
+   "name": "The object lands",
+   "how": "empty ground, then the object arrives in under 1 s with weight and covers part of the name",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Too close",
+   "how": "start on a crop so close it is abstract, pull back once to show what it was",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ]
+  },
+  {
+   "id": "loader-grid",
+   "name": "The loader becomes the layout",
+   "how": "the first line drawn (circle, rule, frame) stays and turns out to be the grid the page hangs on",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "It shows you how",
+   "how": "before you touch anything, an invisible hand performs the signature once, slowly",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ]
+  },
+  {
+   "id": "fact",
+   "name": "The fact first",
+   "how": "open on one true, specific number or sentence at full width; the name comes second",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ]
+  },
+  {
+   "id": "now",
+   "name": "What is true right now",
+   "how": "date, hour, place and today's state set as the headline",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ]
+  },
+  {
+   "id": "list",
+   "name": "Straight to the list",
+   "how": "no hero: the collection itself starts at the top edge, name and button in one line above",
+   "levels": [
+    "quiet",
+    "distinctive"
+   ]
+  },
+  {
+   "id": "word-breaks",
+   "name": "A word does what it says",
+   "how": "the headline sets normally, then one word performs its meaning and stays changed",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ]
+  },
+  {
+   "id": "silent-film",
+   "name": "Four seconds of film",
+   "how": "one fixed shot of the real thing with small movement; four words, no cuts",
+   "levels": [
+    "distinctive",
+    "showpiece"
+   ]
+  }
+ ],
+ "clash": [
+  [
+   "Newspaper / Broadsheet",
+   "exploded"
+  ],
+  [
+   "Newspaper / Broadsheet",
+   "lands"
+  ],
+  [
+   "Newspaper / Broadsheet",
+   "silent-film"
+  ],
+  [
+   "Newspaper / Broadsheet",
+   "inside"
+  ],
+  [
+   "Newspaper / Broadsheet",
+   "press-hold"
+  ],
+  [
+   "Newspaper / Broadsheet",
+   "wall"
+  ],
+  [
+   "Pixel Art",
+   "silent-film"
+  ],
+  [
+   "Pixel Art",
+   "detail"
+  ],
+  [
+   "Pixel Art",
+   "xray"
+  ],
+  [
+   "Dither / 1-bit",
+   "exploded"
+  ],
+  [
+   "Hand-drawn Doodle",
+   "silent-film"
+  ],
+  [
+   "Hand-drawn Doodle",
+   "loader-grid"
+  ],
+  [
+   "Hand-drawn Doodle",
+   "wall"
+  ],
+  [
+   "Cut-paper",
+   "silent-film"
+  ],
+  [
+   "Cut-paper",
+   "departures"
+  ],
+  [
+   "Risograph",
+   "silent-film"
+  ],
+  [
+   "Risograph",
+   "clock"
+  ],
+  [
+   "Data-art",
+   "silent-film"
+  ],
+  [
+   "Japandi / Quiet Minimal",
+   "strike"
+  ],
+  [
+   "Japandi / Quiet Minimal",
+   "word-breaks"
+  ],
+  [
+   "Japandi / Quiet Minimal",
+   "deal"
+  ],
+  [
+   "Japandi / Quiet Minimal",
+   "departures"
+  ],
+  [
+   "Dark Luxury",
+   "deal"
+  ],
+  [
+   "Dark Luxury",
+   "departures"
+  ],
+  [
+   "Dark Luxury",
+   "word-breaks"
+  ],
+  [
+   "Art Deco",
+   "word-breaks"
+  ],
+  [
+   "Art Deco",
+   "deal"
+  ],
+  [
+   "Brutalism",
+   "silent-film"
+  ],
+  [
+   "Brutalism",
+   "press-hold"
+  ],
+  [
+   "Kinetic Typography",
+   "reading-line"
+  ],
+  [
+   "Kinetic Typography",
+   "one-object"
+  ],
+  [
+   "Kinetic Typography",
+   "contact-sheet"
+  ],
+  [
+   "Editorial Serif",
+   "word-breaks"
+  ],
+  [
+   "detail",
+   "ink-gap"
+  ],
+  [
+   "fact",
+   "strike"
+  ],
+  [
+   "ghost",
+   "clock"
+  ],
+  [
+   "ghost",
+   "sort"
+  ],
+  [
+   "ghost",
+   "blind"
+  ],
+  [
+   "ghost",
+   "inside"
+  ],
+  [
+   "ghost",
+   "dim"
+  ],
+  [
+   "now",
+   "clock"
+  ],
+  [
+   "word-breaks",
+   "book"
+  ],
+  [
+   "word-breaks",
+   "strike"
+  ],
+  [
+   "lands",
+   "press-hold"
+  ],
+  [
+   "loader-grid",
+   "sort"
+  ],
+  [
+   "finished",
+   "departures"
+  ]
+ ]
+}

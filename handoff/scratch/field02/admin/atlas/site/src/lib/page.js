@@ -1,0 +1,13 @@
+// What the page shows, in order: [id, name in the menu, in the short version?]. Touch devices get the short version: a
+// section that is off there is never mounted, so it costs no memory and is missing from the menu and the search too.
+export const ALL = [
+  ["average", "The average", true], ["builds", "Whole sites", true], ["elements", "Elements", true], ["works", "One job", true],
+  ["styles", "Styles", true], ["shaders", "Shaders", true], ["thinks", "How it thinks", true],
+  ["refs", "Places to look", false], ["ways", "Show work", true], ["universe", "The universe", false],
+];
+// Both are read once at load: turning a phone must not rebuild the page.
+/** A phone, upright or on its side: decides layout. */
+export const PHONE = matchMedia("(max-width: 700px), (pointer: coarse) and (max-height: 500px)").matches;
+/** Phones and tablets: decides how much there is. iOS closes a page that takes too much memory. */
+export const SHORT = PHONE || matchMedia("(pointer: coarse)").matches;
+export const SECTIONS = ALL.filter(([, , short]) => short || !SHORT);

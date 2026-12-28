@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side B — Portland Gig Posters</title>
+<style>
+@font-face{font-family:DM;src:url(FONT1)}
+@font-face{font-family:DM;src:url(FONT2);font-weight:700}
+@font-face{font-family:Fra;src:url(FONT3);font-weight:900}
+@font-face{font-family:Mono;src:url(FONT4)}
+*{box-sizing:border-box}
+:root{--ink:#181816;--paper:#f6f1e4;--red:#ff542f;--sun:#ffdf41;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:18px/1.4 DM,sans-serif;background:var(--paper)}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;background:url(GRAIN);mix-blend-mode:overlay;opacity:.42}
+a,button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #827cff;outline-offset:6px}
+button,input,textarea{-webkit-tap-highlight-color:transparent}
+p,h1,h2,h3{margin:0}
+svg,img{display:block;width:100%}
+svg{fill:currentColor}
+.icon{width:1.35em;height:1.35em;stroke:currentColor;fill:none;stroke-width:2}
+.shell{width:min(88%,1430px);margin:auto}
+header,nav,.brand,.pill,.row,.metadata{display:flex;align-items:center}
+header,.row,.metadata{justify-content:space-between}
+header{height:clamp(90px,8.35vw,130px)}
+.brand{gap:14px}
+.brand svg{width:80px}
+.mono{font:14px/1.33 Mono,monospace;text-transform:uppercase;letter-spacing:-.03em}
+nav{gap:3vw;font-weight:bold}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.2em}
+.pill{display:inline-flex;justify-content:center;gap:1.04em;padding:.95em 1.55em;border-radius:4em;line-height:1;font-weight:bold;color:var(--paper);background:var(--ink);transition:.2s}
+.pill:hover{transform:translateY(-3px);box-shadow:0 4px var(--red)}
+.hero{display:grid;grid-template-columns:49fr 51fr;align-items:center;padding:5.2% 0 8.3%;isolation:isolate}
+main{overflow:hidden}
+.heroText{position:relative;z-index:2;pointer-events:none}
+.heroText>*{pointer-events:all}
+h1{width:97%;transform:rotate(-5deg) skewX(-5deg);position:relative;left:-2%;margin:1% 0 4%}
+.rays{position:absolute;width:15%;right:-6%;top:-19%;transform:skewX(5deg)}
+.heroText p{font-size:clamp(26px,2.7vw,46px);line-height:1.1;letter-spacing:-.055em;font-weight:700;margin-bottom:7.8%}
+.heroText .pill{background:var(--red);color:var(--ink)}
+.heroText .pill:hover{box-shadow:0 4px var(--ink)}
+.stack{position:relative;width:59%;margin:auto;aspect-ratio:12/17;transform:translateX(3%)}
+.print{position:absolute;inset:0;box-shadow:-1px 2px 3px #24170651,-4px 6px 12px #2417063f,-11px 22px 26px #331e061f;transition:transform .4s ease,z-index .4s steps(1,end);cursor:pointer}
+.print[data-n="0"]{transform:translateY(-1%) rotate(6deg);z-index:3}
+.print[data-n="1"]{transform:translate(-23%,2%) rotate(-12deg);z-index:2}
+.print[data-n="2"]{transform:translate(24%,1%) rotate(15deg);z-index:1}
+.sticker{position:absolute;z-index:4;width:38%;right:-32%;bottom:-1%;filter:drop-shadow(-2px 4px 3px #24170642);transform:rotate(12deg);transition:transform .3s ease-out}
+.stack:hover .sticker{transform:rotate(-8deg)}
+.sticker svg{overflow:visible}
+#prints{color:var(--paper);background:var(--ink);padding:5.3% 0 7.5%;position:relative}
+#prints:before{content:'';position:absolute;inset:-9px 0 auto;height:10px;background:url(EDGE);background-size:auto 100%}
+h2{font:900 clamp(54px,6.6vw,104px)/1 Fra,Georgia;letter-spacing:-.061em;word-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3.3%;margin-top:5%}
+.work{text-align:left}
+.work img{transition:.3s}
+.work:hover img{transform:translateY(-9px) rotate(1deg)}
+.metadata{margin-top:1.2em}
+h3{font-size:clamp(23px,2.1vw,34px);letter-spacing:-.045em}
+.work p{color:#d8d1c1}
+.round{border-radius:50%;border:1.6px solid currentColor;width:2.6em;height:2.6em;display:inline-grid;place-items:center;transition:.22s}
+.work:hover .round,.round:hover{background:var(--sun);color:var(--ink)}
+#about{display:grid;grid-template-columns:43% 51%;align-items:center;justify-content:space-between;padding:8% 0}
+#about p{max-width:31em;font-size:clamp(18px,1.56vw,26px);margin:1.5em 0;letter-spacing:-.02em}
+#about .ill{width:91%;transform:rotate(-12deg)}
+footer{background:var(--red);font-weight:bold;padding:2.5% 0}
+footer a{display:flex;gap:.45em}
+dialog{background:var(--paper) url(GRAIN);background-blend-mode:soft-light;padding:0;color:var(--ink);border:none;overflow:auto;max-height:92dvh;width:min(640px,92vw)}
+dialog::backdrop{background:#121212cf}
+html:has(dialog[open]){overflow:hidden}
+.content{padding:42px}
+dialog h2{font-size:clamp(38px,4.2vw,58px);letter-spacing:-.07em}
+dialog p{margin:1em 0;font-size:16px}
+.exit{position:absolute;right:18px;top:18px;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+label{font-weight:bold;font-size:16px;display:block}
+input,textarea{width:100%;margin-top:.45em;background:#fff9ed;font:16px DM;padding:.73em;border:1.4px solid;border-radius:4px;color:var(--ink)}
+textarea{min-height:6em;resize:vertical}
+.wide{grid-column:1/-1}
+form .pill{margin-top:1.5em}
+#draft{height:13em}
+.minor{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+#zoom{width:100%;max-width:none;max-height:none;height:100dvh;background:transparent;color:var(--paper)}
+#zoom::backdrop{background:#111110f7}
+.detail{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;gap:16px;padding:38px 0 20px}
+.detail img{object-fit:contain;min-height:0;width:min(92vw,730px)}
+.detail .row{width:min(92vw,510px);text-align:center;gap:5px}
+.detail p{margin:0}
+#live{position:absolute;clip-path:inset(100%)}
+[hidden]{display:none}
+@media(min-width:1650px){.hero{padding:85px 0 138px}}
+@media(max-width:1020px){
+body{font-size:16px}
+.shell{width:90%}
+.mono{font-size:12px}
+.brand svg{width:65px}
+.pill{padding:.86em 1.2em}
+.hero{padding:7% 0 12%}
+h1{margin-bottom:6%}
+.heroText p{font-size:2.95vw}
+}
+@media(max-width:720px){
+header{height:75px}
+nav{gap:5vw;font-size:15px}
+.brand span{display:none}
+.brand svg{width:58px}
+.hero{display:flex;flex-direction:column;text-align:center;padding:8% 0 18%;gap:12vw}
+.heroText{width:100%}
+h1{width:75%;max-width:355px;margin:auto auto 3%;left:-.5%}
+.heroText p{font-size:clamp(23px,5.6vw,30px);margin-bottom:5%}
+.stack{width:57%;max-width:315px;transform:translateX(-2%)}
+.sticker{right:-28%}
+#prints{padding:12% 0}
+#prints .row{flex-wrap:wrap;gap:12px}#prints h2{font-size:min(11vw,56px)}#prints .mono{font-size:10px}.grid{grid-template-columns:1fr;gap:38px;margin-top:8%}
+#prints .shell{width:min(85%,450px)}
+#about{display:flex;flex-direction:column;gap:39px;padding:14% 0 12%;width:85%;max-width:450px}
+#about .ill{width:74%}
+footer{padding:26px 0;font-size:15px}
+.content{padding:54px 22px 30px}
+.fields{grid-template-columns:1fr}
+#zoom .exit{background:var(--ink);top:10px;right:10px}
+.detail{padding-top:60px}
+}
+@media(max-width:390px){nav{gap:3.3vw}.pill{gap:.65em}.brand svg{width:49px}.detail p{font-size:14px}h2{font-size:47px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<path id="up" d="M4 20L20 4H5M20 4V19"/>
+<path id="right" d="M2 12H21M12 3L21 12L12 21"/>
+<path id="close" d="M4 4L20 20M4 20L20 4"/>
+<g id="disc">
+<path d="M52 24L-16 29L39 35V44L-34 51L40 52V69L-7 76H65"/>
+<circle cx="64" cy="50" r="48"/>
+<g stroke="var(--paper)" stroke-width="1.8" fill="none">
+<path d="M24 50A40 40 0 0 1 61 10M32 46A32 32 0 0 1 52 20M104 50A40 40 0 0 1 74 89M96 54A32 32 0 0 1 78 79"/>
+</g>
+<circle fill="var(--paper)" cx="64" cy="50" r="21"/>
+<circle cx="64" cy="50" r="6"/>
+</g>
+</defs>
+</svg>
+<header class="shell">
+<a class="brand" href="#" aria-label="Side B home"><svg viewBox="-35 0 148 100"><use href="#disc"/></svg><span class="mono">Screen Printing Studio<br>Portland, Oregon</span></a>
+<nav><a href="#prints">Prints</a><a href="#about">About</a><button class="pill quote">Get a quote ICONup</button></nav>
+</header>
+<main>
+<section class="hero shell">
+<div class="heroText">
+<h1><img src="LOGO" alt="Side B"><svg class="rays" viewBox="0 0 100 100"><path d="M2 68L11 0L25 3L12 68 M25 71L69 13L80 26L32 78 M42 87L96 67L98 84L44 97"/></svg></h1>
+<p>Hand-pulled gig posters<br>for bands on tour.</p>
+<a class="pill" href="#prints">See the prints ICONdown</a>
+</div>
+<button class="stack" aria-label="Show next poster">
+<span class="sticker">
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="99" fill="var(--sun)"/>
+<path id="ring" d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1 -146 0" fill="none"/>
+<text font-family="DM" font-weight="700" font-size="21" letter-spacing="2"><textPath href="#ring" textLength="453">FLIP THROUGH ✦ FLIP THROUGH ✦ </textPath></text>
+<g transform="rotate(-25 100 100)">
+<ellipse cx="81" cy="81" rx="8" ry="20"/><ellipse cx="119" cy="81" rx="8" ry="20"/>
+<path d="M53 109C60 169 140 169 147 109C126 158 74 158 53 109M44 120 Q46 99 64 105 Q52 107 44 120 M156 120 Q154 99 136 105 Q148 107 156 120"/>
+</g></svg>
+</span>
+</button>
+<span id="live" aria-live="polite"></span>
+</section>
+<section id="prints">
+<div class="shell"><div class="row"><h2>Gig posters</h2><span class="mono">Selected work<br>2025 — 2026</span></div>
+<div class="grid"></div></div>
+</section>
+<section id="about" class="shell">
+<svg class="ill" viewBox="-39 -16 170 130" aria-hidden="true">
+<path d="M56 -13L64 -6L93 -10L91 3L122 1L110 22L128 32L112 47L130 63L111 72L119 97L95 94L91 111L70 98L45 114L37 96L14 107L18 90L-15 93L3 74L-37 59L-14 40L-31 13L7 12L15 -12L36 0Z" fill="var(--red)"/>
+<use href="#disc"/>
+</svg>
+<div><h2>The studio</h2>
+<p>Side B is a two-person screen-printing studio in Portland, Oregon. We draw, print and hand-number gig posters for bands playing everything from basement shows to sold-out tours.</p>
+<p>Bring finished artwork or a rough idea. We’ll help you pick the paper, mix the inks and get the prints to your merch table.</p>
+<button class="pill quote">Request a quote ICONup</button>
+</div>
+</section>
+</main>
+<footer><div class="shell row"><a href="mailto:hello@sideb.example">hello@sideb.example ICONup</a><a href="#">Back to top ↑</a></div></footer>
+<dialog id="quote" aria-labelledby="quoteTitle">
+<button class="exit round" aria-label="Close">ICONclose</button>
+<div class="content">
+<form>
+<h2 id="quoteTitle">Get a quote</h2>
+<p>Tell us about the gig. You’ll get an email draft to review and send to hello@sideb.example.</p>
+<div class="fields">
+<label>Band name<input required maxlength="80" name="Band" autocomplete="organization"></label>
+<label>Your email<input type="email" required maxlength="150" name="Contact" autocomplete="email"></label>
+<label>Print quantity<input required name="Quantity" type="number" min="1" max="99999" placeholder="e.g. 100"></label>
+<label>Needed by (optional)<input name="Deadline" type="date"></label>
+<label class="wide">Project notes (optional)<textarea name="Notes" placeholder="Venue, poster size, colors, artwork or ideas…" maxlength="900"></textarea></label>
+</div>
+<button type="button" class="pill">Prepare email ICONright</button>
+</form>
+<div id="review" hidden>
+<h2>Quote request</h2>
+<p>Send your draft to <b>hello@sideb.example</b>. Open it in your email app or copy the text below.</p>
+<textarea id="draft" aria-label="Draft text" readonly></textarea>
+<button id="edit" class="minor">Edit details</button>
+<p><a class="pill" id="mail">Open email app ICONup</a></p>
+</div>
+</div>
+</dialog>
+<dialog id="zoom" aria-labelledby="caption">
+<button class="exit round" aria-label="Close">ICONclose</button>
+<div class="detail">
+<img alt="">
+<div class="row">
+<button class="round" aria-label="Previous print" id="prior">ICONleft</button>
+<div aria-live="polite"><h3 id="caption"></h3><p id="spec"></p></div>
+<button class="round" aria-label="Next print" id="next">ICONright</button>
+</div></div>
+</dialog>
+<script>
+const $=q=>document.querySelector(q), quote=$('#quote'),zoom=$('#zoom');
+const prints=[
+['Night Swim','Revolution Hall','Cream and black cat fishing in a red pond','SWIM'],
+['Soft Static','The Get Down','An eye radiating pink and blue ripples','SOFT'],
+['Honey Buzz','The Aladdin','Black moth with pink flowers on yellow','HONEY']
+];
+let idx=0,busy=false;
+const deck=$('.stack'), sheets=[];
+prints.forEach(([band,venue,alt,img],i)=>{
+ const sheet=new Image();
+ sheet.src=img;sheet.alt=band;sheet.className='print';sheet.dataset.n=i;
+ deck.append(sheet);sheets.push(sheet);
+ const b=document.createElement('button');
+ b.className='work';
+ b.setAttribute('aria-label','View '+band);
+ b.innerHTML='<img alt="'+alt+'"><div class="metadata"><div><h3>'+band+'</h3><p>'+venue+'</p></div><span class="round">ICONup</span></div>';
+ b.firstChild.src=img;b.onclick=()=>{show(i);zoom.showModal()};
+ $('.grid').append(b)
+});
+deck.onclick=()=>{
+ if(busy)return;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const card=sheets.find(s=>s.dataset.n==0);
+ busy=true;
+ if (!reduce)card.animate([
+ {transform:'translateY(-1%) rotate(6deg)',zIndex:3},
+ {transform:'translate(81%,8%) rotate(21deg)',offset:.45,zIndex:3},
+ {transform:'translate(81%,8%) rotate(21deg)',offset:.46,zIndex:0},
+ {transform:'translate(24%,1%) rotate(15deg)',zIndex:0}
+ ],{duration:570,easing:'ease-in-out'});
+ sheets.forEach(s=>s.dataset.n=(Number(s.dataset.n)+2)%3);
+ $('#live').textContent=sheets.find(s=>s.dataset.n==0).alt;
+ setTimeout(()=>busy=false,reduce?0:580)
+};
+function show(n){
+ idx=(n+3)%3;
+ const [name,venue,desc,src]=prints[idx];
+ $('.detail img').src=src;$('.detail img').alt=desc;
+ $('#caption').textContent=name;
+ $('#spec').textContent=venue+' · 12 × 17″'
+}
+$('#next').onclick=()=>show(idx+1);
+$('#prior').onclick=()=>show(idx-1);
+zoom.onkeydown=e=>{if(e.key=='ArrowLeft')show(idx-1);if(e.key=='ArrowRight')show(idx+1)};
+document.querySelectorAll('.exit').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('.quote').forEach(b=>b.onclick=()=>quote.showModal());
+const form=$('form');
+const toggle=review=>{form.hidden=review;$('#review').hidden=!review;quote.setAttribute('aria-labelledby',review?'review':'quoteTitle');quote.scrollTop=0;$(review?'#mail':'form input').focus()};
+form.querySelector('button').onclick=e=>{if(!form.reportValidity())return;
+ e.preventDefault();
+ const data=new FormData(form);
+ const body='Hello Side B,\n\nCould you quote a run of gig posters for us?\n\n'+[...data].filter(([k,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n')+'\n\nThanks!';
+ $('#draft').value=body;
+ $('#mail').href='mailto:hello@sideb.example?subject='+encodeURIComponent('Gig poster quote — '+data.get('Band'))+'&body='+encodeURIComponent(body);
+ toggle(true)
+};
+$('#draft').onclick=e=>e.target.select();
+$('#edit').onclick=()=>toggle(false);
+</script>
+</body></html>
