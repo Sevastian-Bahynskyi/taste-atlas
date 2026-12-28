@@ -19,3 +19,7 @@ for label in payload:
     print(label,'review and standalone HTML match')
 assert (sites/'A.html').read_bytes()==(workspace/'Side-B'/'A.html').read_bytes()
 print('A matches the first trial byte for byte')
+sources = [hashlib.sha256(f.read_bytes()).hexdigest() for f in admin.parent.glob('*/index.html')]
+assert len(sources) == 3 and len(set(expected.values())) == 4
+assert set(sources) == {expected[label] for label in 'DEF'}
+print('Every final raw build included once')

@@ -1,6 +1,6 @@
 # Side B handoff
 
-The handoff branch starts at `004a9c32dbd6235596177bbff45e46bb3a347a74`. Every addition is under `handoff/`. Main is unchanged. For a blind review, open only `Side-B-02/Review.html` once available. The prompts and raw builder folders below contain spoilers about the treatments. The trial 2 label key is kept separately on the original machine. Do not publish or reveal it.
+The handoff branch starts at `004a9c32dbd6235596177bbff45e46bb3a347a74`. Every addition is under `handoff/`. Main is unchanged. For a blind review, download [Side-B-02/Review.html](Side-B-02/Review.html) and open it locally in a browser. That single file works offline. Stop reading here until you have judged the sites. The prompts and raw builder folders below contain spoilers about the treatments. The trial 2 label key is kept separately on the original machine. Do not publish or reveal it.
 
 ## Read this after judging
 
@@ -88,4 +88,26 @@ For checkpointing, the finished sources are saved in their original locations un
 
 ### Saved builds
 
-The interrupted snapshot is `d15d367`. The first completion was checkpointed in `e5899d7` and the second in `b9c8136`. The third finished within seconds of the second, so their snapshots may share files. This checkpoint freezes all three completed source pages before packaging. The active design windows exclude the interruption. The builders ended before the resumed deadline. One builder cleaned its working directory down to HTML and license notices. Earlier snapshots of intermediate files are retained in the handoff. The final embedded HTML is authoritative for each site.
+The interrupted snapshot is `d15d367`. The first completion was checkpointed in `e5899d7` and the second in `b9c8136`. The third finished within seconds of the second. Its final files were already present in the second snapshot. The separate third checkpoint, `8861586`, records completion after the builder reported its final verification. This checkpoint freezes all three completed source pages before packaging. The active design windows exclude the interruption. The builders ended before the resumed deadline. One builder cleaned its working directory down to HTML and license notices. Earlier snapshots of intermediate files are retained in the handoff. The final embedded HTML is authoritative for each site.
+
+### Running the checks
+
+From the handoff root, run `python3 scratch/field02/admin/check-integrity.py` to validate the saved standalone entries and A against the original. The review and all four pages are offline HTML. The review supports a direct hash for each label, the phone-width control, replay and a copyable local ballot. It never submits a vote to the repo.
+
+For browser verification use Node with Playwright available, a local headless Chromium with file access and Python 3. Set `CHROMIUM` to its executable. Run `bash scratch/field02/admin/verify-review.sh` in a disposable copy to rebuild from the saved pages and repeat the browser checks. The browser scripts generate screenshots in the admin directory. The trial uses an emulated narrow viewport and touch events. No physical phone was used. No mail is sent.
+
+The separate Atlas test suite ran from `scratch/field02/admin/atlas`. Its packed-choice test invokes Playwright with the default executable. This machine used the same installed headless Chromium for that default path by setting an isolated `PLAYWRIGHT_BROWSERS_PATH` with a symlink at Playwright’s expected headless-shell location. The other tests use `CHROMIUM` and `PLAYWRIGHT_FROM` set to the absolute site/package.json path. No tests were edited to obtain a pass.
+
+The archived candidate completed the full test suite with 29 passing, none skipped. The three logs `checks.log`, `checks-timing.log` and `checks-resumed.log` preserve the browser lookup failure, an intermittent failure to detect a synthetic animation frame jump and the successful full rerun. A separate single-test rerun had also missed an endpoint under concurrent rendering. Those measurements are sensitive to scheduling. The repository build scripts ran in a disposable export of the base revision, with output in `structure.log`. Structure validation passed there, in the handoff checkout and in the candidate copy.
+
+### Review files
+
+The four standalone pages and the copies inside the review were compared byte for byte. The three new entries match the three finished source files as a set. A still matches the first trial. Rebuilding the review in this branch with no label key produced identical HTML.
+
+The reviewer offers a full tab for each site. Select the current letter again to replay it. Switching entries discards in-page form fields. The ballot only creates text in the browser. The screenshot `scratch/field02/admin/ballot.png` contains automated test inputs. No human verdict has been entered for trial 2.
+
+One builder could only test in a sandboxed iframe using the machine's system Chromium, which blocked local file navigation. The independent review pass used the installed headless Chromium with file access for all four standalone sites, the sandbox and the full-tab control. Testing covered synthetic form data including punctuation in the band name and notes. All eight empty requests stopped. All eight valid quote links preserved the destination, quantity, band and notes. No external email client was launched.
+
+The captured stills document interaction states. They do not measure smoothness on a person's device. Software rendering can drop frames, and the graphics fallback on a device without WebGL uses simpler artwork. The scripts and images in the admin folder are for verification. The page to give the judge is `Side-B-02/Review.html` alone.
+
+The completed browser run is in `scratch/field02/admin/review-results.log`. At desktop width and with touch emulation, every page cycled through the three prints and returned to the first. Each new site passed the interaction, reversal and replay checks. At 390 px, all four pages fit the available width. The reviewer toolbar fit the 11 tested widths from 320 to 1280 px. I inspected the captured openings and interaction states on both layouts. The pages are frozen as submitted. No later trial, skill edit or verdict followed.

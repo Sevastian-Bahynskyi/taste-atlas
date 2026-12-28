@@ -1,0 +1,41 @@
+Bundle size 13274184
+D review and standalone HTML match
+E review and standalone HTML match
+F review and standalone HTML match
+A review and standalone HTML match
+A matches the first trial byte for byte
+D 1440 px, 0 broken images. Font status: loaded, loaded, loaded, loaded
+D Phone width / content / height [ 390, 390, 844 ]
+D offline file, sandbox and full tab loaded
+E 1440 px, 0 broken images. Font status: loaded
+E Phone width / content / height [ 390, 390, 844 ]
+E offline file, sandbox and full tab loaded
+F 1440 px, 0 broken images. Font status: loaded, loaded
+F Phone width / content / height [ 390, 390, 844 ]
+F offline file, sandbox and full tab loaded
+A 1440 px, 0 broken images. Font status: loaded, loaded, loaded
+A Phone width / content / height [ 390, 390, 844 ]
+A offline file, sandbox and full tab loaded
+Ballot and toolbar OK. Errors []
+D 1366 empty stopped, draft address and quantity, band and notes OK
+E 1366 empty stopped, draft address and quantity, band and notes OK
+F 1366 empty stopped, draft address and quantity, band and notes OK
+A 1366 empty stopped, draft address and quantity, band and notes OK
+D 390 empty stopped, draft address and quantity, band and notes OK
+E 390 empty stopped, draft address and quantity, band and notes OK
+F 390 empty stopped, draft address and quantity, band and notes OK
+A 390 empty stopped, draft address and quantity, band and notes OK
+D 1366 action, reversal, all three prints and replay OK
+E 1366 action, reversal, all three prints and replay OK
+F 1366 action, reversal, all three prints and replay OK
+A 1366 all three prints and return OK
+D 390 action, reversal, all three prints and replay OK
+E 390 action, reversal, all three prints and replay OK
+F 390 action, reversal, all three prints and replay OK
+A 390 all three prints and return OK
+D review and standalone HTML match
+E review and standalone HTML match
+F review and standalone HTML match
+A review and standalone HTML match
+A matches the first trial byte for byte
+Every final raw build included once

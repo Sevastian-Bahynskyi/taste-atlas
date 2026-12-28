@@ -19,7 +19,15 @@ for(const width of [1366,390]){
   try{
     if(await p.locator('[data-id='+id+']').getAttribute('aria-pressed')!=='true')
       await activate(p.locator('[data-id='+id+']'));
-    const f=p.frameLocator('iframe[title="Site '+id+'"]'), loc=selector=>f.locator(selector).first();
+    const currentFrame=async()=>{
+      await p.waitForSelector('iframe[title="Site '+id+'"]');
+      const frame=p.frames().find(frame=>frame.parentFrame()===p.mainFrame());
+      assert(frame);
+      await frame.waitForLoadState('domcontentloaded');
+      return frame;
+    };
+    let f=await currentFrame();
+    const loc=selector=>f.locator(selector).first();
     if(id==='A'){
       await activate(loc('button.print'));
       await loc('dialog#viewer').waitFor();
@@ -62,6 +70,21 @@ for(const width of [1366,390]){
     const after=await shot('end');
     assert(!before.equals(after)&&!during.equals(before));
     assert.equal(await control.getAttribute(attr),String(initial!=='true'));
+    if(await loc('#press').isVisible()){
+      await activate(loc('#press'));
+      await loc('#press .replay').filter({hasText:/Stop press/i}).waitFor();
+      await p.waitForTimeout(1000);
+      await shot('replay');
+      await loc('#press .replay').filter({hasText:/Run press/i}).waitFor();
+    }
+    if(await loc('#split').isVisible()){
+      const ink=loc('button.ink');
+      const color=await ink.getAttribute('aria-label');
+      await activate(ink);
+      assert.notEqual(await ink.getAttribute('aria-label'),color);
+      await p.waitForTimeout(440);
+      await shot('replay');
+    }
     await activate(control);
     await p.waitForTimeout(1450);
     assert.equal(await control.getAttribute(attr),initial);
@@ -72,6 +95,7 @@ for(const width of [1366,390]){
       await p.waitForTimeout(1080);
     }
     await activate(p.locator(touch?'[data-id='+id+']':'#restart'));
+    f=await currentFrame();
     await loc('#next').waitFor();
     await checkPrint(1);
     assert.equal(errors.length,0,errors.join(', '));
