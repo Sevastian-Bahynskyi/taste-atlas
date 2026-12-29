@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "data": "node scripts/data.mjs",
+    "predev": "node scripts/special-sites.mjs",
     "dev": "vite --port 5191 --strictPort",
+    "prebuild": "node scripts/special-sites.mjs",
     "build": "node scripts/data.mjs && vite build && vite build mobile --config vite.config.js --outDir ../dist/mobile"
   },
   "dependencies": {

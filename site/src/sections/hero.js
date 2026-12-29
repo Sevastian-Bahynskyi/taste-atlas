@@ -45,7 +45,7 @@ export default {
             <p class="hero-sub">A free folder of design knowledge for Claude Code, Codex, Cursor and other AI coding tools. With it they build whole websites and apps that look like somebody meant them.</p>
             <div class="hero-ctas">
               ${SHORT ? `<a class="btn go hero-install" href="#install">Install</a>` : `<button type="button" class="btn go hero-install" title="${INSTALL}">Copy install command</button>`}
-              <a class="btn" href="#builds">${SHORT ? "See builds" : "See what comes out"}</a>
+              <a class="btn" href="#builds">See the sites</a>
             </div>
           </div>
         </div>

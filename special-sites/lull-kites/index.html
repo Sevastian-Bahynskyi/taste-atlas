@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lull Kites: six kites sewn by hand in Blokhus, Denmark</title>
+<meta name="claude:search" content="A shop website for an invented maker of handmade kites in Denmark. See six kites fly over a beach, find out which wind each one needs, and write an order.">
+<meta name="description" content="Six kites, sewn by hand in a shed behind the dunes in Blokhus, Denmark. From 290 kr, with line and a bag. Slide the wind up and see which ones fly.">
+<meta property="og:title" content="Lull Kites">
+<meta property="og:description" content="Six kites, sewn by hand in a shed behind the dunes in Blokhus, Denmark.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="theme-color" content="#2f6fc4">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.fly .still{display:block}.windbox,.step,#repair .tear{display:none}.kite h2{font-size:13vw}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#order">Skip to prices and ordering</a>
+
+<header class="bar">
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M22 30C19 45 4 33 2 49" stroke="currentColor" fill="none" stroke-width="2"/><path fill="#ffdb42" d="M46 2 17 7l5 23 25-8Z"/><path fill="#ff502c" d="m46 2-17 16 18 4Z"/><path fill="currentColor" d="M46 2 17 7l12 11Zm-17 16-7 12 25-8Z"/><path fill="#ff502c" d="m10 33 4 6 7 3-2-7-6 4Z"/></svg>
+    <b>Lull</b> Kites
+  </a>
+  <nav aria-label="Page">
+    <a href="#tern">The six kites</a>
+    <a href="#shed">The shed</a>
+    <a href="#repair">Repairs</a>
+    <button class="hear" aria-label="Hear the wind" title="Hear the wind" type="button" aria-pressed="false">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 11v6h4l6 5V6L7 11Z" fill="currentColor" stroke="none"/><path class="mute" d="m18 11 6 6m0-6-6 6"/><path class="sound" d="M17 10q4 4 0 8m4-12q8 8 0 16"/></svg>
+    </button>
+    <a class="go" href="#order">Order<span class="count" hidden></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+  </nav>
+</header>
+
+<main>
+<div class="fly" id="top">
+  <span class="kite-tag" aria-hidden="true" hidden></span>
+  <div class="back" aria-hidden="true"><div class="pin">
+    <i class="sky" data-sky="hero"></i><i class="sky" data-sky="tern"></i><i class="sky" data-sky="heron"></i><i class="sky" data-sky="mol"></i><i class="sky" data-sky="skate"></i><i class="sky" data-sky="dragon"></i><i class="sky" data-sky="box"></i>
+    <picture class="beach"><source media="(max-aspect-ratio: 9/10)" srcset="img/beach-s.webp"><img src="img/beach.webp" width="2400" height="900" alt=""></picture>
+    <canvas class="coast" aria-hidden="true"></canvas>
+  </div></div>
+
+  <section class="scene hero" id="hero">
+    <picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/still/hero-tall.webp"><img src="img/still/hero.webp" alt="All six kites in the air over the beach, around four cloth letters that spell LULL"></picture>
+    <div class="front-text">
+      <div class="hello">
+        <h1><span class="vh">Lull Kites. </span>Handmade kites<br>from Blokhus, Denmark.</h1>
+        <a class="meet" href="#tern"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v17M3 11l8 8 8-8"/></svg>Meet the six</a>
+      </div>
+      <div class="windbox">
+        <div class="reading">
+          <label for="wind"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3M1 12h24a4 4 0 1 0-4-4M7 16h10a3 3 0 1 1-3 3"/></svg>Pull to change the wind</label>
+          <output for="wind"><b>5.2</b> m/s</output>
+        </div>
+        <div class="slide">
+          <svg class="line" aria-hidden="true"><path class="cord"/><path class="loose"/></svg>
+          <div class="marks" aria-hidden="true"></div>
+          <svg class="reel" viewBox="-34 -34 68 68" aria-hidden="true">
+            <circle r="30" fill="#932015" cy="2"/><circle r="30" fill="#ed4420"/>
+            <circle r="25" fill="#92241d" stroke="#ff9662"/><circle r="22.5" stroke="#ffebba" stroke-width="3" fill="none"/>
+            <circle r="19.8" fill="#fa542b" stroke="#a5210b" stroke-width="2"/>
+            <g fill="#98201a" stroke="#ff9262" stroke-width="1.2"><path id="hole" d="M-9-11Q0-18 9-11L4-6Q0-8-4-6Z"/><use href="#hole" transform="rotate(90)"/><use href="#hole" transform="rotate(180)"/><use href="#hole" transform="rotate(270)"/></g>
+            <circle r="5" fill="#fff5da"/><circle r="2" fill="#152047"/>
+            <circle cx="15" cy="-14" r="6.5" fill="#96271e"/><circle cx="15" cy="-16" r="5.6" fill="#17254d"/><circle cx="15" cy="-16" r="2.4" fill="#fff5da"/>
+          </svg>
+          <input id="wind" type="range" min="0" max="8" step="0.1" value="5.2" aria-describedby="windsays">
+        </div>
+        <p class="says" id="windsays" aria-live="polite"><span class="who">All six are up.</span> <span class="sign">Twigs never stop moving.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene kite" id="tern" style="--name:#bd1d18">
+    <h2 style="--wd:62">Tern</h2>
+    <img class="still" src="img/still/tern.webp" loading="lazy" alt="Tern, a white delta kite with a black cap, black wing tips and a forked tail">
+    <div class="side left"><div class="label">
+      <p class="what">A light delta for almost no wind</p>
+      <dl><dt>Size</dt><dd>2.1 m wide</dd><dt>Wind</dt><dd>from 1.5 m/s <small>Smoke drifts, the leaves hang still.</small></dd></dl>
+      <div class="buy"><span class="price">690 kr</span><button class="btn" type="button" data-add="tern">I want the Tern</button></div>
+    </div></div>
+  </section>
+  <section class="scene kite" id="heron" style="--name:#c34a06">
+    <h2 style="--wd:74">Heron</h2>
+    <img class="still" src="img/still/heron.webp" loading="lazy" alt="Heron, a grey bird kite with wide feathered wings and orange legs">
+    <div class="side right"><div class="label">
+      <p class="what">A big bird with slow, flapping wings</p>
+      <dl><dt>Size</dt><dd>2.8 m wide</dd><dt>Wind</dt><dd>from 2.5 m/s <small>You feel it on your face.</small></dd></dl>
+      <div class="buy"><span class="price">1,480 kr</span><button class="btn" type="button" data-add="heron">I want the Heron</button></div>
+    </div></div>
+  </section>
+  <section class="scene kite" id="mol" style="--name:#ffffff">
+    <h2 style="--wd:86">Mol</h2>
+    <img class="still" src="img/still/mol.webp" loading="lazy" alt="Mol, a small yellow and red diamond kite with a sleeping face and a tail of bows">
+    <div class="side left"><div class="label">
+      <p class="what">A small diamond. The first kite for a child</p>
+      <dl><dt>Size</dt><dd>0.8 m wide</dd><dt>Wind</dt><dd>from 3 m/s <small>Leaves rustle.</small></dd></dl>
+      <div class="buy"><span class="price">290 kr</span><button class="btn" type="button" data-add="mol">I want the Mol</button></div>
+    </div></div>
+  </section>
+  <section class="scene kite" id="skate" style="--name:#4a0f3f">
+    <h2 style="--wd:96">Skate</h2>
+    <img class="still" src="img/still/skate.webp" loading="lazy" alt="Skate, a flat pink ray kite with a yellow rim, spots and a long striped tail">
+    <div class="side right"><div class="label">
+      <p class="what">A flat ray with a long tail</p>
+      <dl><dt>Size</dt><dd>1.6 m wide</dd><dt>Wind</dt><dd>from 3 m/s <small>Leaves rustle.</small></dd></dl>
+      <div class="buy"><span class="price">840 kr</span><button class="btn" type="button" data-add="skate">I want the Skate</button></div>
+    </div></div>
+  </section>
+  <section class="scene kite" id="dragon" style="--name:#ffd21c">
+    <h2 style="--wd:112">Dragon</h2>
+    <img class="still" src="img/still/dragon.webp" loading="lazy" alt="Dragon, a train of 24 discs running from green to red behind a face with teeth">
+    <div class="side left"><div class="label">
+      <p class="what">A train of 24 discs behind one set of teeth</p>
+      <dl><dt>Size</dt><dd>9 m long</dd><dt>Wind</dt><dd>from 4 m/s <small>Small flags stand out straight.</small></dd></dl>
+      <div class="buy"><span class="price">2,900 kr</span><button class="btn" type="button" data-add="dragon">I want the Dragon</button></div>
+    </div></div>
+  </section>
+  <section class="scene kite" id="box" style="--name:#17245a">
+    <h2 style="--wd:150">Box</h2>
+    <img class="still" src="img/still/box.webp" loading="lazy" alt="Box, a box kite with red, cream and navy cells on wooden sticks">
+    <div class="side right"><div class="label">
+      <p class="what">A classic box kite, for when it really blows</p>
+      <dl><dt>Size</dt><dd>1.1 m</dd><dt>Wind</dt><dd>from 5 m/s <small>Twigs never stop moving.</small></dd></dl>
+      <div class="buy"><span class="price">760 kr</span><button class="btn" type="button" data-add="box">I want the Box</button></div>
+    </div></div>
+  </section>
+
+  <div class="front" aria-hidden="true"><div class="pin"><canvas id="air"></canvas></div></div>
+</div>
+
+<section class="shed" id="shed">
+  <picture><source media="(max-width: 760px)" srcset="img/bench-s.webp"><img src="img/bench.webp" width="2200" height="1375" loading="lazy" alt="The bench in the shed: rolls of kite cloth on a shelf, thread, shears, a Mol against the wall and a Skate being hemmed"></picture>
+  <h2>I sew them one at a&nbsp;time</h2>
+</section>
+
+<section class="kit">
+  <img src="img/kit.webp" srcset="img/kit-s.webp 900w, img/kit.webp 1600w" sizes="(max-width: 860px) 100vw, 62vw" width="1600" height="1200" loading="lazy" alt="A yellow drawstring bag, a red reel wound with white line and a Mol on the bench">
+  <div>
+    <h2>Every kite comes with line and a&nbsp;bag</h2>
+    <p>So there is nothing else to buy. Sewing takes about two weeks, then I post it to you.</p>
+    <p>I sew in a shed behind the dunes in Blokhus, on the west coast of Denmark. The beach is on the other side.</p>
+  </div>
+</section>
+
+<section class="repair" id="repair">
+  <div class="words">
+    <h2>I repair my own kites for&nbsp;free</h2>
+    <p class="how">Fences, thorns, dogs. Go on, sew this one up: pull the needle along the tear.</p>
+  </div>
+  <div class="tear">
+    <canvas id="tear" aria-hidden="true"></canvas>
+    <input id="needle" type="range" min="0" max="100" step="1" value="0" aria-label="Pull the needle along the tear">
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="lay" id="lay">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/flat-tall.webp" width="1200" height="1800"><img src="img/flat-wide.webp" srcset="img/flat-wide-s.webp 1300w, img/flat-wide.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="All six kites laid out on the sand, seen from above, to the same scale"></picture>
+    <h2>Which one is yours?</h2>
+    <p class="metre">One metre</p>
+  </div>
+  <form class="letter" id="letter" novalidate>
+    <div class="list">
+      <h3>The six, with line and a bag</h3>
+      <ul id="rows">
+        <li data-id="mol"><span><b>Mol</b><small>A small diamond, the first kite for a child</small><small>0.8 m wide, wind from 3 m/s</small></span><span class="kr">290 kr</span><span class="step"><button type="button" data-d="-1" aria-label="One Mol fewer">−</button><output aria-label="How many Mol">0</output><button type="button" data-d="1" aria-label="One Mol more">+</button></span></li>
+        <li data-id="tern"><span><b>Tern</b><small>A light delta for almost no wind</small><small>2.1 m wide, wind from 1.5 m/s</small></span><span class="kr">690 kr</span><span class="step"><button type="button" data-d="-1" aria-label="One Tern fewer">−</button><output aria-label="How many Tern">0</output><button type="button" data-d="1" aria-label="One Tern more">+</button></span></li>
+        <li data-id="box"><span><b>Box</b><small>A classic box kite, for when it really blows</small><small>1.1 m, wind from 5 m/s</small></span><span class="kr">760 kr</span><span class="step"><button type="button" data-d="-1" aria-label="One Box fewer">−</button><output aria-label="How many Box">0</output><button type="button" data-d="1" aria-label="One Box more">+</button></span></li>
+        <li data-id="skate"><span><b>Skate</b><small>A flat ray with a long tail</small><small>1.6 m wide, wind from 3 m/s</small></span><span class="kr">840 kr</span><span class="step"><button type="button" data-d="-1" aria-label="One Skate fewer">−</button><output aria-label="How many Skate">0</output><button type="button" data-d="1" aria-label="One Skate more">+</button></span></li>
+        <li data-id="heron"><span><b>Heron</b><small>A big bird with slow, flapping wings</small><small>2.8 m wide, wind from 2.5 m/s</small></span><span class="kr">1,480 kr</span><span class="step"><button type="button" data-d="-1" aria-label="One Heron fewer">−</button><output aria-label="How many Heron">0</output><button type="button" data-d="1" aria-label="One Heron more">+</button></span></li>
+        <li data-id="dragon"><span><b>Dragon</b><small>A train of 24 discs behind one set of teeth</small><small>9 m long, wind from 4 m/s</small></span><span class="kr">2,900 kr</span><span class="step"><button type="button" data-d="-1" aria-label="One Dragon fewer">−</button><output aria-label="How many Dragon">0</output><button type="button" data-d="1" aria-label="One Dragon more">+</button></span></li>
+      </ul>
+      <p class="sum"><span>Kites</span><output id="total">0 kr</output></p>
+    </div>
+    <div class="paper">
+      <p class="to"><span>To</span> <a href="mailto:hello@lullkites.example">hello@lullkites.example</a></p>
+      <p class="to"><span>Subject</span> <span id="subject">A kite, please</span></p>
+      <div class="body">
+        <p>Hello,</p>
+        <p id="want"></p>
+        <p>Please post it to:</p>
+        <label>Your name<input name="name" autocomplete="name"></label>
+        <label>Address and country<textarea name="address" rows="3" autocomplete="street-address"></textarea></label>
+        <label>Anything else? <textarea name="note" rows="2" placeholder="It is for her birthday on the 4th."></textarea></label>
+        <p>Please tell me what the postage costs and how to pay.</p>
+      </div>
+      <div class="send">
+        <button class="btn" type="submit">Open it in my mail</button>
+        <button class="quiet" type="button" id="copy">Copy the letter</button>
+      </div>
+      <p class="done" id="done" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="lull">
+  <picture class="dusk"><source media="(max-aspect-ratio: 9/10)" srcset="img/beach-duskp.webp" width="1200" height="1500"><img src="img/beach-dusk.webp" width="2400" height="1200" loading="lazy" alt="Evening on the beach. The wind has dropped and the four cloth letters, LULL, lie on the sand. There is light in the shed."></picture>
+  <div class="last">
+    <p class="big">A lull is when the wind takes a&nbsp;break.</p>
+    <p>Good time to write a letter: <a href="mailto:hello@lullkites.example">hello@lullkites.example</a></p>
+    <p class="small">Lull Kites, Blokhus, Denmark. <a href="#top">Back up into the wind</a></p>
+  </div>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

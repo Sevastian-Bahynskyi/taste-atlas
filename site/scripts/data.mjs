@@ -3,11 +3,10 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir } from "node:os";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
-const atlasRepo = process.env.ATLAS ?? join(homedir(), "Developer/personal/taste-atlas");
+const atlasRepo = process.env.ATLAS ?? join(root, "..");
 const skill = join(atlasRepo, "skills/taste-atlas");
 const read = (p) => readFileSync(join(skill, p), "utf8");
 
@@ -91,7 +90,7 @@ const parts = {
   starters: list("kit/starter/types", /\.html$/).length,            // page types to start from
   appParts: list("native/kit", /\.tsx$/).length,                    // React Native kit components
   screens: native.filter((d) => ["loved", "good"].includes(d.status)).length,
-  builds: list("builds", /^[a-z0-9-]+$/).filter((d) => existsSync(join(skill, "builds", d, "index.html"))).length,
+  builds: JSON.parse(readFileSync(join(root, "src/data/builds.json"), "utf8")).length,
 };
 
 const ways = elements.reduce((n, e) => n + e.ways.length, 0);

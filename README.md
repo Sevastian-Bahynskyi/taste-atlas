@@ -11,11 +11,14 @@ Say “make me a site for my ceramics studio”, “redesign this page, it looks
 
 **See it:** [sevastian-bahynskyi.github.io/taste-atlas](https://sevastian-bahynskyi.github.io/taste-atlas/), with finished sites to walk into. The [Mobile tab](https://sevastian-bahynskyi.github.io/taste-atlas/mobile/) has app flows you can play in the browser. The source is in [`site/`](site/).
 
+Taste Atlas V5 is on `main`. The [previous version](https://github.com/Sevastian-Bahynskyi/taste-atlas/tree/legacy/pre-v5) is available on `legacy/pre-v5`.
+
 ## Where to go
 
 | Job | Go to |
 |---|---|
 | The entry point the agent reads first | [`skills/taste-atlas/SKILL.md`](skills/taste-atlas/SKILL.md) |
+| Choosing a creative direction and checking the details | [Creative brief](skills/taste-atlas/brief.md), [small parts](skills/taste-atlas/small-parts.md) |
 | Making a page, from request to finished | [`make.md`](skills/taste-atlas/make.md) |
 | Changing a page that exists: improve, redesign, remove the AI look | [`change.md`](skills/taste-atlas/change.md) |
 | 80 running pieces by what you have to show | [`special.md`](skills/taste-atlas/special.md) |
@@ -23,6 +26,7 @@ Say “make me a site for my ceramics studio”, “redesign this page, it looks
 | Signs that nobody decided | [`slop.md`](skills/taste-atlas/slop.md) |
 | A base to start from | [web kit](skills/taste-atlas/kit/README.md), [React Native kit](skills/taste-atlas/native/kit/README.md) |
 | Drawing, 3D and motion in code | [a Blender studio](skills/taste-atlas/techniques/assets.md#a-model-of-your-own), [SVG](skills/taste-atlas/techniques/svg.md), [3D scenes](skills/taste-atlas/techniques/scenes.md), [choreography](skills/taste-atlas/techniques/choreography.md) |
+| The seven sites in the [corridor](https://sevastian-bahynskyi.github.io/taste-atlas/#builds) | [Selected sites](special-sites/), [door order and descriptions](site/src/data/builds.json) |
 | Finished examples, brief to page | [`builds/`](skills/taste-atlas/builds/README.md) |
 | Ways to build an element | [`elements/`](skills/taste-atlas/elements/README.md) |
 | Named styles | [`styles.md`](skills/taste-atlas/styles.md) |

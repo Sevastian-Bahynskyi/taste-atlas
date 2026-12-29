@@ -4,7 +4,6 @@
 import "./thinks.css";
 import { gsap, Flip, lenis, reduced } from "../lib/motion.js";
 import { leaving } from "../lib/place.js";
-import { urlOf } from "./builds.js";
 import { briefs } from "./thinks-ideas.js";
 
 const photos = import.meta.glob("../assets/kit/texture-2.webp", { import: "default", eager: true });
@@ -44,7 +43,7 @@ export default {
       const b = BRIEFS[i]; chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
       list.innerHTML = b.ideas.map((x) => `<li class="${x.won ? "is-won" : "is-out"}"><div class="tk-sheet" aria-hidden="true">${x.won ? `<img src="ideas/${b.slug}.webp" width="1440" height="900" alt=""><img class="tk-other" src="ideas/${b.slug}-x.webp" width="1440" height="900" alt="">` : x.page}${x.won ? "" : CROSS}</div>
         <p class="tk-idea">${x.idea}</p><p class="tk-out">${x.out}</p></li>`).join("");
-      table.dataset.step = 0; name(b.name); go.textContent = "Put another name on it"; enter.href = urlOf(b); say.textContent = "";
+      table.dataset.step = 0; name(b.name); go.textContent = "Put another name on it"; enter.href = `gallery/skills/taste-atlas/builds/${b.slug}/${b.page ?? ""}`; say.textContent = "";
       if (!reduced) tl = gsap.timeline().fromTo(list.children, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "out", stagger: 0.08, clearProps: "transform,opacity" });
     }
     function swap() {

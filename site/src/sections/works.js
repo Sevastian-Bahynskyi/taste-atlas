@@ -15,7 +15,7 @@ const FILES = "https://github.com/Sevastian-Bahynskyi/taste-atlas/blob/main/skil
 const STEPS = [
   { name: "The ask", say: "“A site for nine cabins on a mountain lake.” The first draft could be any lodge.", hour: 13 },
   { name: "Ten facts", say: "First it collects what only this place has: hours, temperatures, one boat. Four of them turn out to be the site.", read: ["Making a page", "make.md"], hour: 13 },
-  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", read: ["Finding the picture", "make.md#2-find-the-picture-that-makes-people-want-it"], hour: 13 },
+  { name: "One idea", say: "Three directions in plain words. Two are refused, with the reason. You can overrule it.", read: ["Writing the brief", "brief.md"], hour: 13 },
   { name: "The day", say: "Each colour is an hour. Each strip lasts as long as that part of the story.", read: ["Motion over a whole page", "techniques/choreography.md"], hour: 13 },
   { name: "The hard part first", say: "First the lake, drawn in code. The boat, the steam and the lights keep time. The words come last.", read: ["The code of the lake", "../../site/src/sections/lake.js"], hour: 13 },
   { name: "Look, mark, fix", say: "It takes its own screenshots and marks them up. Three faults at noon, three fixes.", read: ["Look, compare, fix", "bar.md"], hour: 12.6 },

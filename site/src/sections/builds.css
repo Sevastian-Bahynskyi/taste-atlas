@@ -6,7 +6,7 @@
 .bd-gl { position: absolute; inset: 0; }
 .bd-svh { position: absolute; width: 0; height: 100vh; height: 100svh; visibility: hidden; }
 .bd-hit { position: absolute; z-index: 2; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-.bd-more { display: none; } .is-flat .bd-track { display: none; } .is-flat .bd-all { padding-top: var(--sec-top); }
+.is-flat .bd-track { display: none; } .is-flat .bd-all { padding-top: var(--sec-top); }
 
 /* the running site: full size behind the opening, cut to it */
 .bd-site { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--d-ui), visibility 0s var(--d-ui); }
@@ -35,7 +35,7 @@
 
 /* all of them, small, ajar: the leaves open a little further under your hand */
 .bd-all { position: relative; background: #08080a; padding-block: var(--s8) var(--sec-bottom); }
-.bd-all ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s8) var(--s6); }
+.bd-all ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s8) var(--s6); }
 .bd-card { display: block; color: var(--b); text-decoration: none; }
 .bd-door { position: relative; display: block; aspect-ratio: 5 / 8; perspective: 620px; border: 6px solid #1b1b1e; border-bottom: 0; background: var(--ground); box-shadow: 0 0 0 1px color-mix(in srgb, var(--light) 60%, transparent), 0 0 60px -8px color-mix(in srgb, var(--light) 55%, transparent); }
 .bd-door img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
@@ -43,7 +43,7 @@
 .bd-door i + i { inset: 0 0 0 50%; transform-origin: 100% 50%; transform: rotateY(73deg); background: linear-gradient(-90deg, #17171a, #26262a); border: 0; border-left: 1px solid var(--light); }
 .bd-card:is(:hover, :focus-visible) i { transform: rotateY(-96deg); } .bd-card:is(:hover, :focus-visible) i + i { transform: rotateY(96deg); }
 .bd-door::after { content: ""; position: absolute; left: -30%; right: -30%; top: 100%; height: 74px; background: linear-gradient(color-mix(in srgb, var(--light) 62%, transparent), transparent); clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); pointer-events: none; }
-.bd-card b { position: relative; display: block; margin-top: 88px; font: 900 var(--fs-h3)/.95 var(--display); font-variation-settings: "wdth" 74, "wght" 900; text-transform: uppercase; }
+.bd-card b { position: relative; display: block; margin-top: 88px; font: 900 clamp(1.25rem, 2.15vw, var(--fs-h3))/.95 var(--display); font-variation-settings: "wdth" 74, "wght" 900; text-transform: uppercase; }
 .bd-all p { margin: var(--s2) 0 var(--s3); font: 400 var(--fs-body)/1.45 var(--mono); color: var(--b2); }
 .bd-link { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--b); font: 500 var(--fs-label)/1.4 var(--mono); text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 @media (hover: none) { .bd-door i { transform: rotateY(-74deg); } .bd-door i + i { transform: rotateY(74deg); } }
@@ -58,6 +58,7 @@
 .bd-sheet h4 { margin: 0 0 var(--s2); font: 600 var(--fs-body)/1.4 var(--mono); color: var(--light); } .bd-sheet p { margin: 0; max-width: 60ch; }
 .bd-brief { font-size: var(--fs-lede); } .bd-row { display: flex; flex-wrap: wrap; gap: var(--s3); } section + .bd-row, .bd-brief + .bd-row { margin-top: var(--s4); }
 
+@media (min-width: 761px) and (max-width: 1150px) { .bd-all ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* upright: the words take the lower third, the button the whole width */
 @media (max-width: 760px), (max-aspect-ratio: 95/100) {
   #builds { --step: 72vh; --step: 72svh; }
@@ -65,7 +66,6 @@
   .bd-stage::after { background: linear-gradient(transparent, rgb(6 6 7 / .84) 40%); }
   .bd-name { font-size: min(5.25rem, 10.6vw); margin-bottom: var(--s2); } .bd-n { display: none; }
   .bd-acts { margin-top: var(--s3); } .bd-acts .btn { flex: 1; justify-content: center; padding-inline: 12px; white-space: nowrap; }
-  .bd-every, section:not(.is-flat) .is-walked { display: none; } .bd-more { display: inline; } /* less on a phone: not the doors you just walked past */
   .bd-all ul { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 40%), 1fr)); gap: var(--s7) var(--s5); } .bd-card b { margin-top: 62px; font-size: 1.375rem; } .bd-door::after { height: 3.25rem; }
 }
 /* a phone on its side: the door stands right, the words left of it */

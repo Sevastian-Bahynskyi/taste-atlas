@@ -1,7 +1,6 @@
 // The corridor of the finished builds: two walls, doors on alternate sides, a polished floor. Each pixel follows one ray
 // (and once more off the floor). A lamp and the lit page stand behind every door, so what the leaves let through is the light.
 // Metres. x across, y up, z along. "Local" to a door: x = distance from its wall, y = up, z = to the right as you face it.
-#define DOORS 5
 uniform vec4 DOOR[DOORS]; // wall (-1 or 1), z, angle of the leaves, 0
 uniform vec4 TINT[DOORS]; // its light (linear), and which picture is behind it: 1 = PA, 2 = PB, 0 = none loaded
 uniform vec4 DIM;         // half the corridor's width, door height, door width, how far behind the wall the page stands

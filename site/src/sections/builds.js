@@ -1,37 +1,20 @@
-// Whole builds: complete sites made with the skill, each behind its own door in one dark corridor.
-//
-// You stand in front of a shut door with light under it. Scrolling opens it; behind it runs the real site. Scroll on and you
-// turn round while walking, so the next door comes from the other side of the corridor and is already opening when the last
-// one leaves. The walk passes the entries marked "walk" (five at most, see DOORS in corridor.frag). At the end you look
-// back at all the light, and every build stands in one row to pick from.
-//
-// The room is one ray-traced picture on the page's shared canvas (shaders-site/corridor.frag). A phone never holds a second
-// site inside this one: it shows the still, and walking in opens the build itself.
-//
-// Everything comes from src/data/builds.json (index.js leaves the section out while the file is empty):
-//   { "slug": "leaven", "name": "Leaven", "for": "Software that plans a bakery's night", "idea": "One sentence.", "ground": "#a9d2ee", "light": "#86ccff",
-//     "walk": true, "brief": "Build …", "made": [["Turned down", "…"], …] }
-//   ground is the build's own page colour, light what falls through its door; brief is what the agent was asked, made how it
-//   went; `page` replaces index.html when the way in is another file. Stills: public/doors/<slug>.webp (640 x 1480) and <slug>-wide.webp (1200 x 750), made by scripts/doors.mjs.
-// ?build=<slug> shows any one folder of skills/taste-atlas/builds/ without an entry, for looking at a build while it is made.
 import "./builds.css";
 import { gsap, onFrame, view, reduced, lenis, D } from "../lib/motion.js";
-import { tile, upload, release } from "../lib/stage.js";
+import { tile, upload, release, variant } from "../lib/stage.js";
 import { note, leaving } from "../lib/place.js";
 import entries from "../data/builds.json";
 import { copyFrom } from "../lib/copy.js";
 
-const asked = new URLSearchParams(location.search).get("build");
-export const list = asked && /^[a-z0-9-]+$/.test(asked)
-  ? [{ ...(entries.find((b) => b.slug === asked) ?? { slug: asked, name: asked.replace(/-/g, " "), for: "Not listed yet", idea: "Opened by its folder name.", ground: "#d9e2ea" }), walk: true }]
-  : entries;
-const walk = list.filter((b) => b.walk).slice(0, 5), N = walk.length;
+const slug = new URLSearchParams(location.search).get("build");
+const asked = entries.find(b => b.slug === slug);
+const walk = asked ? [asked] : entries;
+const N = walk.length;
+const corridor = variant("special-corridor", "corridor", shader => `#define DOORS ${N}\n${shader}`);
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const NUM = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-export const urlOf = (b) => new URL(`gallery/skills/taste-atlas/builds/${b.slug}/${b.page ?? ""}`, document.baseURI).href;
-const codeOf = (b) => `https://github.com/sevastian-bahynskyi/taste-atlas/tree/main/skills/taste-atlas/builds/${b.slug}`;
+const urlOf = b => new URL(`special-sites/${b.slug}/`, document.baseURI).href;
+const codeOf = b => `https://github.com/Sevastian-Bahynskyi/taste-atlas/tree/main/special-sites/${b.slug}`;
 const linear = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
 const lightOf = (b) => b.light ?? b.ground;
 
@@ -51,16 +34,16 @@ export default {
         <div class="bd-site"><div class="bd-page"></div></div>
         <a class="bd-hit" draggable="false" tabindex="-1" aria-hidden="true" data-cursor="Walk in"></a>
         <div class="bd-say">
-          <div class="bd-at" data-at="shut"><h2 class="bd-name">Whole sites.</h2><p>There is one behind every door. An agent made each of them from one brief and this skill.</p></div>
+          <div class="bd-at" data-at="shut"><h2 class="bd-name">Whole sites.</h2><p>A selection from our design trials, made with and without Taste Atlas. Open a door to try one.</p></div>
           <div class="bd-at" data-at="door"><p class="bd-n"></p><h3 class="bd-name"></h3><p><b class="bd-for"></b> <span class="bd-idea"></span></p></div>
-          <div class="bd-at" data-at="end"><p class="bd-n">The way you came</p><h3 class="bd-name">Any door.</h3><p>${list.length > N ? `<span class="bd-every">All ${NUM[list.length]?.toLowerCase() ?? list.length} stand below.</span><span class="bd-more">The other ${NUM[list.length - N]?.toLowerCase() ?? list.length - N} stand below.</span>` : "They stand below."}</p></div>
+          <div class="bd-at" data-at="end"><p class="bd-n">The way you came</p><h3 class="bd-name">Any door.</h3><p>Choose a site below to go straight in.</p></div>
           <p class="bd-acts"><a class="btn go bd-in">Walk in</a><button type="button" class="btn bd-how">How it was made</button></p>
         </div>
         <i class="bd-svh"></i>
         <button type="button" class="bd-out" hidden><span aria-hidden="true">←</span> Taste Atlas</button>
       </div></div>
-      <div class="bd-all wrapx"><h3 class="sr">All the doors</h3><ul>${list.map((b, i) => `
-        <li${b.walk ? ' class="is-walked"' : ""} style="--ground:${b.ground};--light:${lightOf(b)}"><a class="bd-card" href="${esc(urlOf(b))}" data-i="${i}" data-cursor="Walk in"><span class="bd-door" aria-hidden="true"><img src="doors/${b.slug}.webp" alt="" loading="lazy" decoding="async" width="640" height="1480"><i></i><i></i></span><b>${esc(b.name)}</b></a>
+      <div class="bd-all wrapx"><h3 class="sr">All the doors</h3><ul>${walk.map((b, i) => `
+        <li style="--ground:${b.ground};--light:${lightOf(b)}"><a class="bd-card" href="${esc(urlOf(b))}" data-i="${i}" data-cursor="Walk in"><span class="bd-door" aria-hidden="true"><img src="doors/${b.slug}.webp" alt="" loading="lazy" decoding="async" width="640" height="1480"><i></i><i></i></span><b>${esc(b.name)}</b></a>
           <p>${esc(b.for)}</p><button type="button" class="bd-link" data-how="${i}">How it was made<span class="sr">: ${esc(b.name)}</span></button></li>`).join("")}</ul></div>
       <dialog class="bd-sheet" data-lenis-prevent aria-labelledby="bd-sheet-t"></dialog>`;
     const $ = (q) => el.querySelector(q);
@@ -107,11 +90,11 @@ export default {
     }
 
     // ---------- the picture ----------
-    const doorsU = new Float32Array(20), tint = new Float32Array(20), crop = new Float32Array(4), pics = {}; // pics: slug -> image, only near ones
+    const doorsU = new Float32Array(N * 4), tint = new Float32Array(N * 4), crop = new Float32Array(4), pics = {}; // pics: slug -> image, only near ones
     let numbers = null;
     /** The numbers on the leaves, one square each. */
     function numerals() {
-      const c = numbers ?? document.createElement("canvas"), q = 512; c.width = q * 5; c.height = q; const g = c.getContext("2d");
+      const c = numbers ?? document.createElement("canvas"), q = Math.min(512, Math.floor(2048 / N)); c.width = q * N; c.height = q; const g = c.getContext("2d");
       g.fillStyle = "#fff"; g.font = `900 ${q * 1.02}px Anybody`; g.textAlign = "center"; g.textBaseline = "alphabetic"; try { g.fontVariationSettings = '"wdth" 100, "wght" 900'; } catch {}
       for (let i = 0; i < N; i++) g.fillText(String(i + 1), q * (i + 0.5), q * 0.88);
       return c;
@@ -133,7 +116,7 @@ export default {
       walk.forEach((b, i) => { const im = pics[b.slug + wide()]; if (im?.ok && Math.abs(S.x - i) < 1.02) t[slot(i) ? "PB" : "PA"] = upload(im, { mipmap: true }); });
       return t;
     }
-    const gl = tile(room, "corridor", {
+    const gl = tile(room, corridor, {
       fps: still ? 1 : 24, scale: 0.999, textures: () => textures(),
       uniforms: () => {
         const c = camera();
@@ -274,7 +257,7 @@ export default {
     function how(b, from) {
       sheet.style.setProperty("--light", lightOf(b));
       sheet.innerHTML = `<div class="bd-sheet-in"><header><h3 id="bd-sheet-t">${esc(b.name)}</h3><button type="button" class="x bd-shut" autofocus>Close</button></header>
-        <section><h4>What the agent was asked</h4><p class="bd-brief">${esc(b.brief ?? "Not written down yet.")}</p><p class="bd-row"><button type="button" class="btn go bd-copy">Copy the brief</button></p></section>
+        <section><h4>The brief in short</h4><p class="bd-brief">${esc(b.brief ?? "Not written down yet.")}</p><p class="bd-row"><button type="button" class="btn go bd-copy">Copy brief</button></p></section>
         ${(b.made ?? []).map(([t, d]) => `<section><h4>${esc(t)}</h4><p>${esc(d)}</p></section>`).join("")}
         <p class="bd-row"><a class="btn" href="${codeOf(b)}" target="_blank" rel="noopener">Read the code</a><a class="btn" href="${esc(urlOf(b))}" target="_blank" rel="noopener">Open in a tab</a></p></div>`;
       const copy = sheet.querySelector(".bd-copy"); copy.addEventListener("click", () => copyFrom(copy, b.brief));
@@ -284,7 +267,7 @@ export default {
     }
     sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
     $(".bd-how").addEventListener("click", (e) => how(walk[S.i], e.currentTarget));
-    el.querySelectorAll("[data-how]").forEach((n) => n.addEventListener("click", () => how(list[n.dataset.how], n)));
+    el.querySelectorAll("[data-how]").forEach((n) => n.addEventListener("click", () => how(walk[n.dataset.how], n)));
 
     const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button);
     const walkIn = (e) => { if (!plain(e)) return; e.preventDefault(); if (S.x < S.i - 0.05) stand(S.i, false, () => go(true)); else go(true); };
