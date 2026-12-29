@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side B — Screen-printed gig posters</title>
+<meta name="description" content="Side B is an independent screen printing studio in Portland, Oregon. Explore the gig posters and request a print quote for your band.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<style>
+@font-face{font-family:Tight;font-weight:100 900;src:url('data:font/woff2;base64,EMBED(node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2)') format('woff2')}
+@font-face{font-family:Ink;font-weight:400;src:url('data:font/woff2;base64,EMBED(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)') format('woff2')}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--spot:#daff19;--ink:#f4f3ef;--pad:clamp(23px,3.8vw,78px)}
+html,body{height:100%;margin:0;color:var(--ink);background:#101010;overscroll-behavior:none;font:500 16px/1.1 Tight,Arial,sans-serif;overflow:hidden}
+body{isolation:isolate}
+button,input,textarea,select{font:inherit;color:inherit;outline-offset:5px;border:none;padding:0}
+button,a{background:none;text-decoration:none;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .22s,color .22s,transform .3s cubic-bezier(.15,.55,.3,1)}
+button:active,a:active{transform:scale(.94)}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor}
+svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55}
+p,h1,h2,h3{margin:0}
+#room{width:100%;height:100svh;height:100dvh;position:relative;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;isolation:isolate}
+#room:before,#room:after{position:absolute;inset:0;content:"";z-index:-3;pointer-events:none}
+#room:before{background:radial-gradient(ellipse at 50% 25%,#343436 0%,#202022 35%,#141416 63%,#0d0d0f 88%)}
+#room:after{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.065'/%3E%3C/svg%3E");z-index:-2}
+header,footer{display:flex;align-items:center;justify-content:space-between;margin:0 var(--pad);position:relative;pointer-events:none;z-index:5}
+header{height:clamp(79px,12.5vh,145px)}
+header>*,footer>*{pointer-events:all}
+.brand{font:400 clamp(38px,3.3vw,60px)/1 Ink,sans-serif;letter-spacing:-.043em;width:max-content;transform:skewX(-11deg) scaleX(1.05);transform-origin:left center;white-space:nowrap;position:relative;color:inherit}
+.brand em{font:700 .31em/1 Tight,sans-serif;position:absolute;top:.12em;right:-1.17em;letter-spacing:-.03em}
+.brand span{margin-left:.1em}
+.heading{text-align:center;font-size:clamp(14px,1.14vw,20px);line-height:1.22;font-weight:500;letter-spacing:-.012em;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.heading small{display:block;font:inherit;color:#aaa9a8}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:22px;border-radius:100px;padding:0 23px;height:clamp(46px,6.1vh,60px);font-size:clamp(15px,1.13vw,20px);font-weight:550;letter-spacing:-.015em;white-space:nowrap}
+.light{background:var(--ink);color:#141414}
+.light:hover,.light:focus-visible{background:var(--spot)}
+.light:focus-visible{outline-color:white}
+.pill svg{width:20px;height:20px;stroke-width:1.9;transition:transform .28s}
+.light:hover svg{transform:translate(2px,-2px)}
+main{position:relative;min-height:0;pointer-events:none}
+#stage{z-index:1;position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none;cursor:grab;outline:none}
+#stage:active{cursor:grabbing}
+#stage:focus-visible{outline:1px dashed #fff8;outline-offset:-10px}
+#cursor{z-index:4;display:flex;gap:8px;align-items:center;justify-content:center;padding:11px 16px;color:#161616;background:#fbfaf7;border-radius:60px;font-size:15px;font-weight:550;position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s,scale .25s;scale:.75;transform-origin:top left;will-change:translate}
+#cursor.on{opacity:1;scale:1}
+#cursor svg{height:18px;width:18px}
+#hint{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#b9b8b8;bottom:-6px;left:50%;transform:translate(-50%,0);transition:opacity .3s;white-space:nowrap;user-select:none;opacity:0}
+#hint svg{width:19px;height:18px}
+footer{height:clamp(100px,15vh,177px);padding-bottom:clamp(10px,1.5vh,32px)}
+#info{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#name{font-size:clamp(24px,2.1vw,38px);font-weight:510;letter-spacing:-.037em;line-height:1.1}
+#spec{font-size:clamp(14px,1.04vw,18px);letter-spacing:.015em;font-weight:450;color:#afafae;display:flex;align-items:center;gap:11px}
+#spec i{width:3px;height:3px;border-radius:50%;background:#999}
+#pager,#layers{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:clamp(19px,2.1vw,46px);transition:opacity .35s,visibility .35s;user-select:none}
+.round{width:clamp(46px,6vh,62px);aspect-ratio:1;border:1px solid #fff5;border-radius:50%;display:grid;place-items:center}
+.round svg{width:49%;height:auto;stroke-width:1.6}
+.round:hover,.split:hover{background:#fff;color:#161616}
+#pager .count{display:flex;gap:10px;align-items:baseline;color:#a6a6a6;font-weight:460;font-size:clamp(16px,1.2vw,22px);font-variant-numeric:tabular-nums}
+.count b{color:#fff;font-weight:560}
+.count i{font-style:normal;color:#696969}
+.split{border:1px solid #fff5;gap:12px;padding:0 21px}
+.swatches{position:relative;display:flex;align-items:center;isolation:isolate;flex-shrink:0}
+.swatches i{width:19px;height:19px;display:block;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 1px #222;transition:background .3s,transform .4s}
+.swatches i:first-child{margin-left:0;background:var(--spot);z-index:2}
+.swatches i:nth-child(2){background:#fcfbed;z-index:1}
+.swatches i:nth-child(3){background:#111;border:1px solid #888}
+.split:hover .swatches i:first-child,.open .swatches i:first-child{transform:translateX(-3px)}
+.split:hover .swatches i:last-child,.open .swatches i:last-child{transform:translateX(3px)}
+#layers,.open #pager{opacity:0;visibility:hidden}
+.open #layers{opacity:1;visibility:visible}
+#layers{font-size:14px;gap:24px;white-space:nowrap}
+.ink{display:flex;align-items:center;gap:9px}
+.ink i{width:15px;aspect-ratio:1;border-radius:50%;border:1px solid #666}
+.open #hint{opacity:1}
+dialog{background:#181818;color:var(--ink);border:1px solid #ffffff24;border-radius:26px;width:min(516px,94%);padding:clamp(23px,4vw,36px);max-height:94vh;max-height:94dvh;box-shadow:0 20px 80px #0006;overscroll-behavior:contain}
+dialog::backdrop{background:#060606b8;backdrop-filter:blur(18px)}
+dialog[open]{animation:open .34s cubic-bezier(.16,.88,.25,1)}
+@keyframes open{from{transform:translateY(28px) scale(.97);opacity:0}}
+dialog h2{font-size:clamp(30px,3.3vw,42px);font-weight:500;letter-spacing:-.05em;line-height:1.17}
+#close{position:absolute;top:23px;right:23px;width:39px}
+form,#draft{margin-top:24px}
+dialog p{font-size:15px;line-height:1.45;color:#c1c0c2}
+dialog label{display:block;font-weight:500;font-size:15px;letter-spacing:0;margin:20px 0 0}
+dialog input,dialog textarea{background:#262626;width:100%;margin-top:9px;resize:vertical;border-radius:10px;padding:14px 16px;font-weight:420;border:1px solid #ffffff25;font-size:16px;line-height:1.35}
+dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--spot)}
+dialog textarea{min-height:105px;max-height:225px}
+dialog ::placeholder{color:#969596}
+dialog .pill{width:100%;margin-top:24px;justify-content:space-between;height:52px;font-size:16px}
+#edit{display:block;margin:21px auto 0;border-bottom:1px solid #aaa;padding-bottom:2px}
+#emailText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font:440 16px/1.45 Tight,sans-serif;margin:19px 0 0;padding:16px;background:#282828;color:#efeff0;border-radius:12px}
+#copy{border:1px solid #646464;margin-top:12px}
+#copy:hover{background:#303030}
+[hidden]{display:none!important}
+@media(max-width:850px){
+#layers{font-size:12px;gap:14px}
+.ink{gap:5px}
+.ink i{width:13px}
+}
+@media(max-width:700px){
+header{height:clamp(76px,10.5dvh,102px)}
+.heading{font-size:13px;letter-spacing:0}
+.brand{font-size:36px}
+.pill{gap:11px;padding:0 17px;font-size:15px;height:44px}
+.pill svg{width:17px}
+footer{height:clamp(143px,19vh,200px);padding:7px 0 max(16px,4.1vh,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-content:space-between}
+#pager,#layers{grid-column:1/-1;grid-row:2;position:static;transform:none;gap:30px}
+#layers{font-size:14px;gap:16px}
+#name{font-size:23px}
+#info{gap:6px}
+#spec{font-size:14px;gap:8px}
+.swatches i{width:17px;height:17px}
+#hint{bottom:0}
+}
+@media(max-width:540px){
+.heading{position:static;transform:none;text-align:left;left:auto;margin-right:auto;margin-left:34px;font-size:12px}
+#spec{font-size:13px}
+}
+@media(max-width:405px){
+:root{--pad:18px}
+.pill{font-size:14px;padding:0 14px;gap:8px}
+.brand{font-size:33px}
+.heading{font-size:11px;margin-left:30px}
+#layers{font-size:13px;gap:11px}
+#close{top:18px;right:17px;width:36px}
+}
+@media(max-width:365px){.heading{display:none}.swatches i{width:15px;height:15px}.split{padding:0 12px}.pill{font-size:14px}}
+@media(max-height:590px) and (orientation:landscape){
+header{height:57px}
+.brand{font-size:30px}
+.heading{font-size:12px}
+footer{display:flex;height:62px;padding:0}
+#pager,#layers{position:absolute;left:50%;transform:translateX(-50%);gap:12px}
+.round,.pill{height:36px;font-size:13px}
+.round{width:36px}
+#name{font-size:19px}
+#spec{font-size:12px}
+#info{gap:4px}
+#layers{font-size:11px}
+#hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="room">
+<header>
+<div class="brand" aria-label="Side B">SIDE<span>B</span><em>®</em></div>
+<h1 class="heading">Gig poster studio<small>Portland, Oregon</small></h1>
+<button class="pill light" id="quote">Request a quote<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l15-15M5 4.5h14.5V19"/></svg></button>
+</header>
+<main><div id="hint"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 12h26M8 5l-7 7 7 7M20 5l7 7-7 7"/></svg>Drag to align</div></main>
+<canvas id="stage" tabindex="0" role="group" aria-label="Three screen-printed gig posters. Drag or use left and right arrow keys to browse. Tap the center print or press Enter to separate its three inks."></canvas>
+<div id="cursor"><svg viewBox="0 0 24 24"><path d="M1 12h22M8 5l-7 7 7 7M16 5l7 7-7 7"/></svg><span>Drag</span></div>
+<footer>
+<div aria-live="polite" id="info"><h2 id="name">Nocturne</h2><p id="spec">18 × 24″ <i></i>Edition of 150</p></div>
+<div id="pager">
+<button class="round" id="prev" aria-label="Previous print"><svg viewBox="0 0 24 24"><path d="M22 12H2M11 3l-9 9 9 9"/></svg></button>
+<div class="count"><b id="num">01</b><i>/</i>03</div>
+<button class="round" id="next" aria-label="Next print"><svg viewBox="0 0 24 24"><path d="M2 12h20M13 3l9 9-9 9"/></svg></button>
+</div>
+<div id="layers"><span class="ink"><i></i>Citron</span><span class="ink"><i></i>Ivory</span><span class="ink"><i></i>Carbon</span></div>
+<button id="split" class="pill split" aria-pressed="false"><span class="swatches"><i></i><i></i><i></i></span><span id="label">Split inks</span></button>
+</footer>
+</div>
+<dialog id="contact" aria-labelledby="modalName">
+<button class="round" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4.5L4 20"/></svg></button>
+<h2 id="modalName">Request a quote</h2>
+<form id="request">
+<p>Tell us about the gig. You’ll review your email before sending it to the studio.</p>
+<label>Band name<input id="band" required maxlength="100" placeholder="Your band" autocomplete="organization" pattern=".*\S.*"></label>
+<label>Quantity<input id="qty" required type="number" step="1" min="1" max="999999" inputmode="numeric" placeholder="Number of posters"></label>
+<label>Project notes<textarea id="notes" required maxlength="1200" placeholder="Show date, size, ink colors, artwork or ideas…" rows="4"></textarea></label>
+<button class="pill light" type="submit" id="review">Review email<svg viewBox="0 0 24 24"><path d="M2 12h20M13 3l9 9-9 9"/></svg></button>
+</form>
+<section id="draft" hidden>
+<p>To hello@sideb.example<br>Send from your email app or copy the text below.</p>
+<div id="emailText"></div>
+<a id="mail" class="pill light">Open email app<svg viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19"/></svg></a>
+<button id="copy" class="pill">Copy draft</button>
+<button id="edit">Edit details</button>
+</section>
+</dialog>
+<script>SCRIPT</script>
+</body></html>

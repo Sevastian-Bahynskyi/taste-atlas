@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yowl, a record label in Leeds</title>
+<meta name="description" content="Yowl is a small independent record label in Leeds. We release music other people find a bit much. Grab a letter and it sings.">
+<meta name="theme-color" content="#bc9ccc">
+<style>/*CSS*/</style>
+</head>
+<body data-sp="0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<clipPath id="lipU" clipPathUnits="objectBoundingBox"><path d="M0,.5C.0,.22 .10,.05 .28,.03C.40,.015 .46,.06 .5,.10C.54,.06 .60,.015 .72,.03C.90,.05 1,.22 1,.5C.86,.55 .66,.49 .5,.55C.34,.49 .14,.55 0,.5Z"/></clipPath>
+<clipPath id="lipD" clipPathUnits="objectBoundingBox"><path d="M0,.5C.14,.55 .34,.49 .5,.55C.66,.49 .86,.55 1,.5C1,.83 .80,.995 .5,.995C.2,.995 0,.83 0,.5Z"/></clipPath>
+<clipPath id="lipM" clipPathUnits="objectBoundingBox"><path d="M.02,.5C.06,.06 .3,.04 .5,.10C.7,.04 .94,.06 .98,.5C.94,.94 .7,.98 .5,.98C.3,.98 .06,.94 .02,.5Z"/></clipPath>
+</defs></svg>
+
+<section id="stage" aria-label="The choir">
+  <canvas id="skin" aria-hidden="true"></canvas>
+  <h1 class="sr">Yowl</h1>
+  <div id="grips" role="group" aria-label="Four singing letters. Hold Space to make one sing, arrow keys to change the note and the vowel."></div>
+  <p id="now"><b class="n"></b> <span class="a"></span> <span class="t"></span></p>
+  <p id="hint" role="status"></p>
+  <button id="mute" type="button" aria-pressed="false"><svg viewBox="0 0 48 40" aria-hidden="true"><path class="o" d="M4 20C8 6 18 5 24 9C30 5 40 6 44 20C40 35 32 37 24 37C16 37 8 35 4 20Z"/><path class="i" d="M11 20C14 13 20 13 24 15C28 13 34 13 37 20C33 29 29 30 24 30C19 30 15 29 11 20Z"/><path class="z" d="M8 20C15 23 20 18 24 21C28 18 33 23 40 20"/></svg><span>Mute</span></button>
+  <nav id="bar" aria-label="Releases and orders">
+    <div id="tabs" role="group" aria-label="Change the choir"></div>
+    <div id="act"><button class="lips" id="orderMain" type="button" data-order>Order</button>
+    <div class="jump"><a class="hum" href="#releases">Releases</a><a class="hum" href="#demos">Demos</a></div></div>
+  </nav>
+</section>
+
+<main>
+  <section id="releases" tabindex="-1">
+    <div class="say"><p>Yowl is a small independent record label in Leeds. We release music other people find a bit much.</p></div>
+    <div id="rels"></div>
+  </section>
+  <section id="demos" tabindex="-1">
+    <div class="in">
+      <div class="lead"><h2>Send us<br>a demo</h2>
+      <p>We listen to everything on the first Monday of the month.</p>
+      <p class="next">Next one: <b id="monday"></b></p></div>
+      <form id="demoForm" novalidate>
+        <label for="dn">Your name, or the band’s</label><input id="dn" name="name" autocomplete="name" required>
+        <label for="dl">Link to the music</label><input id="dl" name="link" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" required>
+        <label for="dd">Describe it badly</label><textarea id="dd" name="desc" rows="4" required></textarea>
+        <p class="err" role="alert"></p>
+        <button class="lips big" type="submit">Write the email</button>
+      </form>
+      <div class="mail" id="demoMail" hidden></div>
+    </div>
+  </section>
+  <footer><div><b>Yowl</b><span>Leeds</span><a class="hum" href="mailto:hello@yowl.example">hello@yowl.example</a><a class="hum" href="#stage">Back to the choir</a></div></footer>
+</main>
+
+<div id="tongue" role="dialog" aria-modal="true" aria-labelledby="tt" hidden>
+  <div class="shade"></div>
+  <div class="lick"><div class="gum" aria-hidden="true"></div>
+    <div class="body">
+      <div class="top"><h2 id="tt">Order</h2><button class="blunt" type="button" id="shut">Close</button></div>
+      <form id="orderForm" novalidate>
+        <div id="lines"></div>
+        <p id="sum" aria-live="polite"></p>
+        <div class="who"><label for="on">Your name</label><input id="on" name="name" autocomplete="name">
+        <div id="addr"><label for="oa">UK address for the post</label><textarea id="oa" name="addr" rows="3" autocomplete="street-address"></textarea></div></div>
+        <p class="err" role="alert"></p>
+        <button class="lips big" type="submit">Write the order email</button>
+        <p class="small">Nothing is paid here. The order goes to hello@yowl.example when you send it.</p>
+      </form>
+      <div class="mail" id="orderMail" hidden></div>
+    </div>
+  </div>
+</div>
+<noscript><p style="position:fixed;inset:auto 0 0;background:#fff;color:#000;padding:20px;font:700 20px sans-serif;margin:0">The choir needs JavaScript. To order, email hello@yowl.example: LP £22, tape £9, download £7, UK post £4.</p></noscript>
+<script>/*JS*/</script>
+</body>
+</html>

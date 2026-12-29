@@ -1,0 +1,6 @@
+import{createRequire}from'module';const pw=createRequire('/Users/seva/Developer/personal/Anna/it-takes-2/package.json')('playwright');
+const b=await pw.chromium.launch();const p=await b.newPage({viewport:{width:1100,height:690}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+process.cwd()+'/site/index.html#t');await p.waitForTimeout(500);
+await p.evaluate(()=>{window.requestAnimationFrame=()=>0});const st=async(n,name)=>{await p.evaluate(n=>{for(let i=0;i<n;i++){FT.tick(1/60);FT.camera(1/60)}FT.draw()},n);await p.screenshot({path:`shots/sq-${name}.png`});return p.evaluate(()=>[FT.s.mode,+FT.s.ang.toFixed(3)])};
+await p.evaluate(()=>dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'})));let i=0;const log=[];for(const n of[10,10,14,20,30]){log.push(await st(n,String(i++).padStart(2,'0')))}
+await p.evaluate(()=>dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowRight'})));for(const n of[16,18,8,10,20])log.push(await st(n,String(i++).padStart(2,'0')));
+let g=0;while(g++<2000&&await p.evaluate(()=>{FT.tick(1/60);return FT.s.mode!='back'}));for(const n of[12,18,18,24,30,40])log.push(await st(n,String(i++).padStart(2,'0')));console.log(JSON.stringify(log));await b.close();

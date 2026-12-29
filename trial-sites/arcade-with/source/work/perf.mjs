@@ -1,0 +1,8 @@
+import {createRequire} from 'module';
+const {chromium}=createRequire('/Users/seva/Developer/personal/Anna/it-takes-2/package.json')('playwright');
+const b=await chromium.launch({args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});
+for(const [w,h,d] of [[1440,900,2],[390,844,3],[1920,1080,1]]){const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:d});const p=await x.newPage();const t0=Date.now();await p.goto('file://'+process.cwd()+'/dev.html');await p.waitForFunction(()=>document.documentElement.classList.contains('ready'));console.log(w,h,'ready ms',Date.now()-t0);await p.waitForTimeout(1500);
+const fps=()=>p.evaluate(()=>new Promise(r=>{let n=0,t=performance.now(),l=t,mx=0;const f=q=>{n++;mx=Math.max(mx,q-l);l=q;if(q-t>2000)r([(n/(q-t)*1000).toFixed(0)+'fps',mx.toFixed(0)+'max',__ft.S.ms.toFixed(1)+'ms js']);else requestAnimationFrame(f)};requestAnimationFrame(f)}));
+console.log('idle',await fps());await p.evaluate(()=>{__ft.S.push=.37;__ft.S.pushT=1e9;__ft.S.next=1e9});console.log('tip',await fps());await p.evaluate(()=>{__ft.S.push=0;__ft.S.next=0});await p.waitForTimeout(3000);await p.evaluate(()=>__ft.startFlood(__ft.machines[0]));await p.waitForTimeout(3000);console.log('geese',await fps());
+await p.evaluate(()=>{__ft.endFlood(true)});await p.waitForTimeout(3500);await p.evaluate(()=>__ft.startFlood(__ft.machines.find(m=>m.id==='moth')));await p.waitForTimeout(16000);console.log(await p.evaluate(()=>[document.querySelector('#said').textContent,__ft.S.flood&&__ft.S.flood.phase,JSON.stringify(__ft.S.flood&&__ft.S.flood.moths.map(m=>m.x.toFixed(2)))]));await x.close();}
+await b.close();

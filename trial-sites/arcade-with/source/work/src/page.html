@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full Tilt, arcade bar, 40 Barrow Street, Glasgow</title>
+<meta name="description" content="An arcade bar under the railway in Glasgow where nothing is bolted down. Six machines, tokens 50p, drinks from £5.80. Grab the building and tip it.">
+<meta name="theme-color" content="#C5E08B">
+<meta property="og:title" content="Full Tilt: the best bad idea of your week">
+<meta property="og:description" content="Arcade bar under the railway, 40 Barrow Street, Glasgow. Nothing in this building is bolted down.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(16 32 40)'%3E%3Crect x='12' y='8' width='40' height='46' fill='%23F4432C' stroke='%231E1240' stroke-width='5'/%3E%3Cpath d='M17 13h30v10H17z' fill='%23FFC629'/%3E%3Cpath d='M17 26h30v10H17z' fill='%23FF5CA0'/%3E%3Cpath d='M17 39h30v10H17z' fill='%232450E0'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#hours">Skip to hours and address</a>
+<main>
+<div id="walk">
+  <section id="stage" aria-label="The bar, cut open from the side">
+    <h1 class="sr">Full Tilt, an arcade bar under the railway at 40 Barrow Street, Glasgow</h1>
+    <canvas id="pic" role="img" aria-label="A brick building sawn in half on a sunny day. Six arcade machines on the top floor, a long bar in the middle with a bride, a diver, two judges and a giraffe's head, and a party room below. The name stands on the roof in loose letters in front of a train."></canvas>
+    <div id="riders"></div>
+    <div id="word" class="ctl"><p id="said" class="said" role="status" aria-live="polite"></p><button type="button" id="stop" hidden></button></div>
+    <p id="live" class="sr" aria-live="polite"></p>
+    <div id="hint" aria-hidden="true"><b>Grab the building.</b> <span>Nothing in it is bolted down.</span></div>
+    <div id="pads" class="ctl" hidden>
+      <button type="button" class="fat" style="--c:#D93119;--d:#8E1A0A;--t:#FFF9EC"><span class="cap">Gary<kbd>A</kbd></span></button>
+      <button type="button" class="fat" style="--c:#FFF9EC;--d:#B9AEDB;--t:#1E1240"><span class="cap">Wool<kbd>D</kbd></span></button>
+      <button type="button" class="fat" style="--c:#4F78FF;--d:#1B3CB4;--t:#1E1240"><span class="cap">Dusty<kbd>J</kbd></span></button>
+      <button type="button" class="fat" style="--c:#FFC629;--d:#B97F00;--t:#1E1240"><span class="cap">Porch<kbd>L</kbd></span></button>
+    </div>
+  </section>
+</div>
+<section id="hours" aria-labelledby="hh">
+  <div class="soil">
+    <div><h2 id="hh"><span id="open">Hours</span></h2><p class="where"><button type="button" id="addr" class="ln"><span>40 Barrow Street, Glasgow</span></button> <span class="under">under the railway<span class="egg">, over the egg</span></span></p></div>
+    <p class="mailp"><button type="button" id="mail" class="ln"><span>hello@fulltilt.example</span></button></p>
+  </div>
+  <div class="layer l1" data-d="2,3,4"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 16Q90 2 210 14T460 10T700 18T960 8T1205 16V40H-5Z"/><path class="e" d="M-5 16Q90 2 210 14T460 10T700 18T960 8T1205 16"/></svg><h3>Tuesday to Thursday <small class="now"></small></h3><p>5 to midnight</p><i data-dig="joy"></i></div>
+  <div class="layer l2" data-d="5,6"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 8Q120 22 260 10T540 16T800 8T1010 18T1205 9V40H-5Z"/><path class="e" d="M-5 8Q120 22 260 10T540 16T800 8T1010 18T1205 9"/></svg><h3>Friday and Saturday <small class="now"></small></h3><p>3 to 2am</p><i data-dig="mole"></i></div>
+  <div class="layer l3" data-d="0"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 14Q140 4 300 16T620 8T900 17T1205 10V40H-5Z"/><path class="e" d="M-5 14Q140 4 300 16T620 8T900 17T1205 10"/></svg><h3>Sunday <small class="now"></small></h3><p>2 to 10</p><i data-dig="hat"></i></div>
+  <div class="layer l4" data-d="1"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 18L80 6L190 15L300 4L460 18L610 8L760 17L900 5L1040 16L1205 7V40H-5Z"/><path class="e" d="M-5 18L80 6L190 15L300 4L460 18L610 8L760 17L900 5L1040 16L1205 7"/></svg><h3>Monday <small class="now"></small></h3><p>Closed</p><i data-dig="bones"></i></div>
+</section>
+</main>
+<div id="deck">
+  <nav id="nav" aria-label="Floors"><a href="#stage" data-go=".25"><span>Machines</span></a><a href="#stage" data-go=".51"><span>Drinks</span></a><a href="#stage" data-go=".755"><span>Party room</span></a><a href="#hours" data-go="2"><span>Hours</span></a></nav>
+  <div class="mid"><button type="button" id="tip" class="fat"><span class="cap">Tip it</span></button></div>
+  <button type="button" id="noise" aria-pressed="false"><span>Noise off</span></button>
+  <div class="plate"><i></i><i></i><i></i><i></i><button type="button" class="fat" id="bookbtn" data-book="" style="--c:#D93119;--d:#8E1A0A;--t:#FFF9EC"><span class="cap">Book</span></button></div>
+</div>
+<dialog id="book" aria-labelledby="bt">
+  <form id="bform" novalidate>
+    <header><h2 id="bt">Book</h2><p>Nailed to the floor.</p><button type="button" id="bx" aria-label="Close booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+    <div class="cols"><div class="ask">
+      <fieldset id="f-what"><legend>What for?</legend><div class="two">
+        <label class="big"><input type="radio" name="what" value="table"><span><svg viewBox="0 0 120 70" aria-hidden="true"><g stroke="#1E1240" stroke-width="3.4" stroke-linejoin="round"><path fill="#C5E08B" d="M14 26h92l-4 11H18z"/><path fill="#8A4B2D" d="M28 37h8l-3 29h-6zM84 37h8l1 29h-6z"/><path fill="#FFC629" d="M48 4h13l-2 22h-9z"/><path fill="#FF5CA0" d="M70 9h12l-2 17h-8z"/></g></svg><b>A table</b><em>up to eight people, free</em></span></label>
+        <label class="big"><input type="radio" name="what" value="machine"><span><svg viewBox="0 0 120 70" aria-hidden="true"><g stroke="#1E1240" stroke-width="3.4" stroke-linejoin="round"><path fill="#2450E0" d="M38 4h42v62H38z"/><path fill="#C5E08B" d="M44 12h30v22H44z"/><path fill="#FFC629" d="M34 40h50l4 8H30z"/><circle cx="48" cy="42" r="4" fill="#F4432C"/><circle cx="64" cy="43" r="3" fill="#FF5CA0"/></g></svg><b>A machine</b><em>for a party, £40 an hour with tokens</em></span></label></div>
+        <div id="mopts" hidden><div class="games"><label><input type="radio" name="game" value="any" checked><span>Any of them</span></label><label><input type="radio" name="game" value="geese"><span>Tunnel of Geese</span></label><label><input type="radio" name="game" value="moth"><span>Moth Derby</span></label><label><input type="radio" name="game" value="lobster"><span>Lobster Mayor</span></label><label><input type="radio" name="game" value="bus"><span>Night Bus</span></label><label><input type="radio" name="game" value="judge"><span>Judge and Fury</span></label><label><input type="radio" name="game" value="dentist"><span>Dentist!</span></label></div>
+        <div class="step"><button type="button" id="hm" aria-label="One hour less">−</button><output id="hrs">2 hours, £80</output><button type="button" id="hp" aria-label="One hour more">+</button></div></div></fieldset>
+      <fieldset id="f-date"><legend>Which day?</legend><div class="wk" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="days"></div><p class="note">Mondays are boarded up.</p></fieldset>
+      <fieldset id="f-time"><legend>What time?</legend><div id="times"></div><p class="note" id="tnote"></p></fieldset>
+      <fieldset id="f-ppl"><legend>How many of you?</legend><div id="stools"></div><div class="step"><button type="button" id="pm" aria-label="One person fewer">−</button><input id="ppl" type="text" inputmode="numeric" value="4" aria-label="Number of people"><button type="button" id="pp" aria-label="One person more">+</button></div><p class="note" id="pnote"></p></fieldset>
+      <fieldset id="f-name"><legend><label for="name">Your name</label></legend><div class="field"><input id="name" type="text" autocomplete="name" placeholder="Morag Fairlie" aria-describedby="nerr" enterkeyhint="done"></div><p class="err" id="nerr" role="alert"></p></fieldset>
+    </div>
+    <aside><h3>Your email to us</h3><p class="to">To: hello@fulltilt.example</p><p id="lsub"></p><pre id="lbody"></pre>
+      <div class="sendrow"><button type="submit" class="fat" id="send" style="--c:#D93119;--d:#8E1A0A;--t:#FFF9EC"><span class="cap"><span>Choose a table or a machine</span></span></button><button type="button" id="copyit" class="ln"><span>Copy the email instead</span></button></div>
+      <p id="after" hidden>Your email should be open now. Press send in it, and it is with us. Nothing opened? Copy it instead.</p>
+    </aside></div>
+  </form>
+</dialog>
+<script>/*MATTER*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soft Landing, a circus school in Port Averly</title>
+<meta name="description" content="Trapeze, tightrope, juggling and clowning for kids from 5 and adults of any age. Book a trial class.">
+<meta name="theme-color" content="#FF9EC4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF9EC4'/%3E%3Ccircle cx='16' cy='17' r='10' fill='%23F23A1D'/%3E%3Ccircle cx='12.500' cy='13' r='2.600' fill='%23FFF3DC'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#trial">Skip to booking</a>
+<canvas id="tent" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Soft Landing, back to the top">Soft<br>Landing</a>
+  <fieldset class="seg who" aria-label="Show times for">
+    <label><input type="radio" name="who" value="kid"><span>Kids</span></label>
+    <label><input type="radio" name="who" value="adult" checked><span>Adults</span></label>
+  </fieldset>
+  <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500z"/><path class="w" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+  <a class="btn small" href="#trial" id="navbook" aria-label="Book a trial">Book<span>&nbsp;a trial</span></a>
+</header>
+
+<nav class="alt" aria-label="Heights">
+  <ol>
+    <li><a href="#trapeze"><b>9 m</b> <span>Trapeze</span></a></li>
+    <li><a href="#tightrope"><b>5 m</b> <span>Tightrope</span></a></li>
+    <li><a href="#juggling"><b>2.5 m</b> <span>Juggling</span></a></li>
+    <li><a href="#clowning"><b>0 m</b> <span>Clowning</span></a></li>
+    <li><a href="#trial"><b>&minus;2 m</b> <span>Foam pit</span></a></li>
+  </ol>
+</nav>
+<output class="fall" id="fall" aria-hidden="true"></output>
+
+<main id="top">
+  <section class="hero" data-st="0">
+    <h1>Soft Landing</h1>
+    <div class="hero-in">
+      <p class="lead">Circus school for kids from five and adults of any age. Trapeze, tightrope, juggling and clowning, from the ceiling down.</p>
+      <div class="hero-act">
+        <button class="btn hold" type="button" data-hold><span class="l1">Hold to swing</span><span class="l2">Let go!</span><i></i></button>
+        <p class="hint">Let go and you fall all the way to the trial class.<br><a href="#trapeze">Or climb down slowly</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cls right" id="trapeze" data-st="1" data-c="trapeze" style="--z:#FFCB2E">
+    <div class="pin"><div class="panel">
+      <h2>Trapeze</h2>
+      <p class="say">Hardly anybody lets go on the first day.</p>
+      <p>You climb the ladder, clip into two safety lines, take the bar and step off. By the end of the trial most people are hanging by their knees, upside down, above four thousand foam cubes.</p>
+      <dl class="facts"></dl>
+      <div class="acts"><a class="btn" href="#trial" data-pick="trapeze">Try trapeze</a><button class="btn ghost hold" type="button" data-hold><span class="l1">Hold to swing</span><span class="l2">Let go!</span><i></i></button></div>
+      <p class="who-line">Taught by Adaeze Brandt. That is her on the bar.</p>
+    </div></div>
+  </section>
+
+  <section class="cls left dark" id="tightrope" data-st="2" data-c="tightrope" style="--z:#2742E6">
+    <div class="pin"><div class="panel">
+      <h2>Tightrope</h2>
+      <p class="say">Look at the far end, never at your feet.</p>
+      <p>You start at knee height, 40 cm up, holding a coach's hand. The five metre wire comes months later, in a harness, and only if you ask for it.</p>
+      <dl class="facts"></dl>
+      <div class="acts"><a class="btn" href="#trial" data-pick="tightrope">Try tightrope</a>
+        <div class="polebox"><label for="pole">Keep Florin up</label><input id="pole" type="range" min="-100" max="100" value="0" step="1" aria-label="Tilt the balance pole"><output id="walked">Tilt his pole</output></div></div>
+      <p class="who-line">Taught by Florin Vask. The tutu is his own.</p>
+    </div></div>
+  </section>
+
+  <section class="cls right" id="juggling" data-st="3" data-c="juggling" style="--z:#FF8A24">
+    <div class="pin"><div class="panel">
+      <h2>Juggling</h2>
+      <p class="say">Everybody drops. We clap at a hundred.</p>
+      <p>Scarves first, because scarves are slow. Then one ball, then two, then the third one that ruins everything. Adults usually get three going within the hour. Kids get there quicker and gloat.</p>
+      <dl class="facts"></dl>
+      <div class="acts"><a class="btn" href="#trial" data-pick="juggling">Try juggling</a><button class="btn ghost" type="button" id="more"><span>Throw Hedda one more</span></button></div>
+      <p class="who-line" id="jugline" aria-live="polite">Taught by Hedda Rao, 71, currently on three.</p>
+    </div></div>
+  </section>
+
+  <section class="cls left" id="clowning" data-st="4" data-c="clowning" style="--z:#2FC48D">
+    <div class="pin"><div class="panel">
+      <h2>Clowning</h2>
+      <p class="say">The only class where falling over is homework.</p>
+      <p>Learn to fall without hurting yourself, walk into a door, lose a fight with a chair, and hold a silence until the whole room cracks. No make-up needed. Noses are provided.</p>
+      <dl class="facts"></dl>
+      <div class="acts"><a class="btn" href="#trial" data-pick="clowning">Try clowning</a><button class="btn ghost" type="button" id="nose"><span>Press the nose</span></button></div>
+      <p class="who-line" id="noseline" aria-live="polite">Taught by Pim Okker. Do not press the nose.</p>
+    </div></div>
+  </section>
+
+  <section class="trial" id="trial" data-st="5">
+    <div class="card" id="card">
+      <form id="form" novalidate>
+        <p class="landed" id="landed">Soft landing.</p>
+        <h2 tabindex="-1" id="trialh">Book a trial class</h2>
+        <fieldset class="f"><legend>Who is it for?</legend>
+          <div class="seg big"><label><input type="radio" name="who2" value="kid"><span>My kid</span></label><label><input type="radio" name="who2" value="adult" checked><span>Me</span></label></div>
+        </fieldset>
+        <fieldset class="f"><legend>Which class?</legend><div class="tiles" id="tiles"></div></fieldset>
+        <fieldset class="f"><legend>Which day?</legend><div class="days" id="days"></div></fieldset>
+        <div class="f two">
+          <label class="t"><span id="nlab">Your name</span><input id="name" autocomplete="name" required></label>
+          <label class="t age" id="agebox" hidden><span>Age</span><input id="age" inputmode="numeric" maxlength="2"></label>
+          <label class="t" id="parbox" hidden><span>Your name</span><input id="parent" autocomplete="name"></label>
+        </div>
+        <label class="t f"><span>Anything the coach should know? <em>Optional</em></span><input id="note" placeholder="Old knee injury, scared of heights, left-handed"></label>
+        <p class="err" id="err" role="alert"></p>
+        <div class="go"><button class="btn wide" type="submit">Write my email</button><p id="sum"></p></div>
+      </form>
+      <div class="draft" id="draft" hidden>
+        <h2 tabindex="-1" id="drafth">Your email is ready</h2>
+        <p>Nothing has been sent yet. Send it from your own mail and we answer within one working day.</p>
+        <dl class="env"><div><dt>To</dt><dd id="to">hello@circus.example</dd></div><div><dt>Subject</dt><dd id="subj"></dd></div></dl>
+        <label class="t"><span>Message, change anything you like</span><textarea id="body" rows="10"></textarea></label>
+        <div class="go"><a class="btn wide" id="mail" href="mailto:hello@circus.example">Open in my mail app</a><button class="btn ghost" type="button" id="copy">Copy the email</button></div>
+        <p class="note" id="cnote" aria-live="polite">If your mail app does not open, copy the email and paste it into a new message.</p>
+        <button class="lnk" type="button" id="back">Change the booking</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ground">
+    <section class="week" aria-labelledby="weekh">
+      <div class="wk-h"><h2 id="weekh">The whole week</h2><p>Pick a slot and it goes straight into your booking. A trial is <b>&euro;12</b> for kids and <b>&euro;18</b> for adults, paid at the door.</p></div>
+      <div class="grid" id="grid"></div>
+      <p class="term">If you like it, a twelve week term with one class a week is &euro;156 for kids and &euro;204 for adults. Your trial fee comes off the first term.</p>
+    </section>
+    <section class="ask" aria-labelledby="askh">
+      <h2 id="askh">Before you jump</h2>
+      <div class="qa">
+        <div><h3>What do we wear?</h3><p>Leggings or joggers that cover the knees, a top that stays put upside down, and socks. Tie long hair up and leave jewellery at home. We lend everything else.</p></div>
+        <div><h3>Is it safe?</h3><p>Anyone higher than a kitchen chair is on a safety line held by a coach, over the pit or thick mats. We check every rope each morning. An outside inspector does it twice a year.</p></div>
+        <div><h3>Do I need to be strong?</h3><p>No. Strong turns up around week six. Our oldest beginner started at 68 and now corrects Florin.</p></div>
+        <div><h3>I am scared of heights</h3><p>Then start at zero metres, with the clowns, or on the low wire. Plenty of our flyers began the same way.</p></div>
+        <div><h3>Can parents stay?</h3><p>Yes. There is a balcony with coffee and a good view. Kids under eight need an adult in the building.</p></div>
+        <div><h3>What if the class is full?</h3><p>We take eight people per class and two coaches. If your day is gone we write back with the next free one, and you decide.</p></div>
+      </div>
+    </section>
+  </div>
+  <footer id="foot">
+      <p class="bye">See you <br>down here.</p>
+      <div class="fcols">
+        <p><b>The Old Tram Shed</b><br>14 Halter Street<br>Port Averly</p>
+        <p>Tram 6 to Halter Street.<br>Doors open twenty minutes<br>before each class.</p>
+        <p><a href="mailto:hello@circus.example">hello@circus.example</a><br><button class="lnk" type="button" id="climb">Climb back up to the trapeze</button></p>
+      </div>
+  </footer>
+</main>
+<script>/*JS*/</script>
+</body>
+</html>

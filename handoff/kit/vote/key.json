@@ -1,0 +1,22 @@
+{
+ "arcade": {
+  "A": "arcade-1",
+  "B": "arcade-2"
+ },
+ "physio": {
+  "A": "physio-1",
+  "B": "physio-2"
+ },
+ "label": {
+  "A": "label-1",
+  "B": "label-2"
+ },
+ "circus": {
+  "A": "circus-2",
+  "B": "circus-1"
+ },
+ "books": {
+  "A": "books-2",
+  "B": "books-1"
+ }
+}

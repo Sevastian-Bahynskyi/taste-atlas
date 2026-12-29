@@ -1,0 +1,19 @@
+NO PLAYWRIGHT MCP. not available in this job
+PASS · new · 2026-12-29T07:01:29.596Z · 006b58db59
+audit, story, shoot, motion · hardware graphics · 6 compare rounds
+Direction given in the request · "Go wild with it. You choose the direction."
+
+MUST FIX
+- None
+
+LOOK AT THIS
+- 390 2 × purple gradient: div at 0,1688; span at 201,6467
+- 390 2 × row of equal cards with no picture: div at 16,5539; div at 20,8051
+- 390 14 font sizes under 40 px
+- 1440 2 × purple gradient: div at 0,1800; span at 427,6362
+- 1440 1 × row of equal cards with no picture: div at 886,5222
+- 1440 14 font sizes under 40 px
+- 1440 unusual duration 1150ms on path, 600ms on g.ev, 50ms on path.grin
+- 1440 unusual curve cubic-bezier(0.3, 0.9, 0.4, 1) on header.away, cubic-bezier(0.35, 0, 0.2, 1) on path, cubic-bezier(0.5, 0, 0.3, 1.5) on g.ns
+- 390 unusual duration 1150ms on path, 600ms on g.ev, 50ms on path.grin
+- 390 unusual curve cubic-bezier(0.3, 0.9, 0.4, 1) on header.away, cubic-bezier(0.35, 0, 0.2, 1) on path, cubic-bezier(0.5, 0, 0.3, 1.5) on g.ns

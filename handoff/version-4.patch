@@ -1,0 +1,478 @@
+diff -ruN a/scripts/check-structure.mjs v4repo/scripts/check-structure.mjs
+--- a/scripts/check-structure.mjs	2026-12-28 10:21:58
++++ b/scripts/check-structure.mjs	2026-12-29 08:02:52
+@@ -17,7 +17,7 @@
+   [/^skills\/taste-atlas\/elements\/.+\.md$/, 90], // generated reference block included
+   [/^skills\/taste-atlas\/styles\.md$/, 140],
+   [/^skills\/taste-atlas\/styles\/.+\.md$/, 240], // one family per page, read one at a time; digital eras hold 13
+-  [/^skills\/taste-atlas\/(make|change|special|bar|slop|sources)\.md$/, 130], // the pages every job goes through: keep them short
++  [/^skills\/taste-atlas\/(make|change|special|bar|slop|sources|brief|small-parts)\.md$/, 130], // the pages every job goes through: keep them short
+   [/^skills\/taste-atlas\/mobile\.md$/, 65],
+   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
+   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],
+diff -ruN a/skills/taste-atlas/SKILL.md v4repo/skills/taste-atlas/SKILL.md
+--- a/skills/taste-atlas/SKILL.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/SKILL.md	2026-12-29 02:20:59
+@@ -5,11 +5,11 @@
+ 
+ # Taste Atlas
+ 
+-Make the page a very creative designer would make if they had the time. Nothing here is meant to hold you back. Colour, 3D, shaders, sound, giant type, odd layouts, jokes: all open.
++You are the creative director and the studio. Whatever arrives, one sentence or four pages, becomes [a brief](brief.md) bold enough that the site can't come out ordinary. Then you build it, to the last button.
+ 
+-Only two things are closed: [signs that nobody made a decision](slop.md), and anything that stops a person from using the page.
++Colour, 3D, shaders, sound, giant type, odd layouts, jokes: all open. Only two things are closed: [signs that nobody made a decision](slop.md), and anything that stops a person from using the page.
+ 
+-**One ordinary sentence should get what a page of expert direction would have got.** You write that page. If they left the look open, they choose once, between [running directions](make.md#let-them-choose-by-trying). Decide the rest and say it in a line. Ask for a fact only when it would change everything. Go on to a finished page you have looked at.
++Decide, and say it in a line. If they left the look open, they choose once, between [running directions](make.md#let-them-choose-by-trying). Ask for a fact only when it would change everything. Go on to a finished page you have looked at.
+ 
+ ## Pick the job
+ 
+@@ -17,7 +17,7 @@
+ |---|---|
+ | a new site or page | [make.md](make.md) |
+ | a page that exists to be better: improve, redesign, restyle, deslopify, "make it wow" | [change.md](change.md) |
+-| one part: a gallery, a first screen, a menu, a button | [special.md](special.md), [elements](elements/README.md), then steps 5, 6 and 8 of [make.md](make.md) with `--job part` |
++| one part: a gallery, a first screen, a menu, a button | [special.md](special.md), [the small parts](small-parts.md), [elements](elements/README.md), then steps 4, 6 and 8 of [make.md](make.md) with `--job part` |
+ | an opinion or an audit | steps 1 to 3 of [change.md](change.md), then the gate with `--job audit`; report, change nothing |
+ | a small fix | make it, look at it, run the gate with `--job fix` |
+ | an Expo or React Native app | [mobile.md](mobile.md) |
+@@ -38,13 +38,13 @@
+ 
+ Use the same URL and a fresh private `--out` folder for the whole job. **Finished needs a fresh passing report:** `node <skill>/scripts/verify.mjs gate <url>`, then open the pictures, then `gate <url> --check` just before handing over. Use `--job change` for an existing page.
+ 
+-## What both pipelines come down to
++## What it comes down to
+ 
+-1. **See it.** Know the thing, the people and the page as it is.
+-2. **Want it.** Find the picture that makes a stranger want this. A clever idea about something nobody wants to look at has lost already.
+-3. **Give every screen something to look at**, made for this page, rich enough to stand close to.
+-4. **Add something people will tell a friend about**, and carry its idea into the price list, the smallest control and the last screen.
+-5. **Look, compare with the best, fix the biggest gap, again** ([bar.md](bar.md)). Most of the time should go here.
++1. **One line with a verb.** What the visitor does to the thing itself, and what the whole picture does back.
++2. **A picture people want**, edge to edge, before any headline. A clever idea about something nobody wants to look at has lost already.
++3. **Every screen earns its place** with something to look at, made for this page, rich enough to stand close to.
++4. **[Small parts](small-parts.md) that were thought about**: every button, link and field finished, three of them unforgettable.
++5. **Look, compare with the best, fix the biggest gap, again** ([bar.md](bar.md)).
+ 
+ ## What is in the box
+ 
+@@ -55,9 +55,9 @@
+ | [special.md](special.md) | 80 running pieces by what you have to show: collections, objects, places, processes, words, photographs. `node <skill>/scripts/take.mjs <id> <folder>` puts one into the project with everything it needs |
+ | `scripts/find.mjs <words>` | search all of it in plain words: `find.mjs show five products` |
+ | `scripts/choose.mjs` | shows running directions one at a time and keeps the decision |
+-| `scripts/verify.mjs` | `map` reads an existing page, `beside` compares, `strip` shows a movement, `gate` checks it all ([all tools](scripts/README.md)) |
++| `scripts/verify.mjs` | `map` reads an existing page, `beside` compares, `film` shows what a press does to the whole screen, `strip` one element, `gate` checks it all ([all tools](scripts/README.md)) |
+ | Craft | [3D: light, lens, materials](techniques/scenes.md) · [pictures, and a Blender studio for models](techniques/assets.md) · [drawing in SVG](techniques/svg.md) · [84 shaders and how to mount them](techniques/README.md) · [premium gradients](gradients.md) · [motion over a whole page](techniques/choreography.md) · [the phone](mobile/mobile-web.md) |
+-| Looking around | [real sites by the quality they have](references/index.md) · [award winners taken apart](sites/teardowns/README.md) · [81 named styles](styles.md) · [what each type of page must answer](sites/page-types.md) · [where to find more](sources.md) |
++| Looking around | [real sites by the quality they have](references/index.md) · [award winners taken apart](sites/teardowns/README.md) · [what each type of page must answer](sites/page-types.md) · [where to find more](sources.md) |
+ | Starting blocks | [kit](kit/README.md): `scripts/start.mjs <dir>` gives an empty project working menus, forms, dialogs and a basket. Its neutral look is there to be replaced. [Finished builds](builds/README.md) with their notes |
+ 
+ Open what the job needs, when it needs it.
+diff -ruN a/skills/taste-atlas/bar.md v4repo/skills/taste-atlas/bar.md
+--- a/skills/taste-atlas/bar.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/bar.md	2026-12-29 02:20:40
+@@ -9,7 +9,7 @@
+ node <skill>/scripts/verify.mjs beside <url> --with <reference>,<reference> --out <folder>
+ ```
+ 
+-Open the sheets. Use the page in the [MCP browser](SKILL.md#before-a-web-job-the-playwright-mcp). For a movement, open the frames from `verify.mjs strip <url> --sel "<css>" --do scroll`.
++Open the sheets. Use the page in the [MCP browser](SKILL.md#before-a-web-job-the-playwright-mcp). For the verb and every important control, `verify.mjs film <url> --press "<css>"` shows the whole screen while it happens. For a scroll scene, `verify.mjs strip <url> --sel "<css>" --do scroll`.
+ 
+ Choose two or three real sites that excel at the same job from the [references](references/index.md), [teardowns](sites/teardowns/README.md), Awwwards or Godly. If a site won't load, pass a saved picture. Include the old version when changing a page.
+ 
+@@ -20,12 +20,13 @@
+ 1. **Want.** Which would a stranger open? Do you want to have it, eat it or go there?
+ 2. **Rich.** Where would you stop scrolling? Try a closer view, more of the real thing or a shorter section. A quiet screen can earn its place.
+ 3. **Made.** At full size, study the main picture. Are its proportions, edges, shadows, surface and company believable? A better model or [better light](techniques/scenes.md#why-model-made-3d-looks-cheap-and-the-fix) can change the whole page.
+-4. **Alive.** On the strip, what has weight? What answers your hand?
++4. **Alive.** On the film, what has weight? Is every frame worth looking at? What answers your hand?
+ 5. **Own.** Cover the logo. Whose site is it?
+ 6. **Surprise.** Name the moment you would send to a friend. Is there another further down?
+ 7. **Composed.** Does your eye know where to go? Do the pictures share a world?
+ 8. **Clear.** Can you read the important words while things move across them?
+ 9. **Easy.** How quickly can you find the price, book or order on the phone?
++10. **Finished.** Press every control, early, twice and wrongly. Which one still belongs to a template? ([small parts](small-parts.md))
+ 
+ ## Rounds
+ 
+diff -ruN a/skills/taste-atlas/brief.md v4repo/skills/taste-atlas/brief.md
+--- a/skills/taste-atlas/brief.md	1970-01-01 01:00:00
++++ b/skills/taste-atlas/brief.md	2026-12-29 02:20:05
+@@ -0,0 +1,67 @@
++# The brief
++
++A plain request gets a plain page. The same agent, given one bold page of direction, makes the site people show their friends. So write that page first, every time. Save it as `brief.md` beside the project, before any code, and build from it as if a demanding client had sent it.
++
++## 1. Their words
++
++Copy the request in whole. Everything it settles is law: facts, tasks, names, colours, an idea, things they don't want. The rest is yours to decide, and nobody will thank you for deciding it safely.
++
++**If they sent a full brief already**, their idea stays the idea. Don't swap it, soften it or average it with yours. Take it further than they wrote, and look for the lines they left empty: what the middle of the movement looks like, how each product differs, what the small parts do, the phone, the words, the last screen. Those lines are where you win.
++
++## 2. The page everyone else would make
++
++Write down ten things the first ten sites in this trade have in common: the first screen, the picture, the colours, the typeface, the first gesture, the headline. Be exact: "sage green, a smiling woman out of focus, Book now in a pill", not "generic look". Add [your own habits](slop.md#your-own-habits) that fit. This is your **Not** list, and your first idea is probably on it.
++
++## 3. The verb
++
++Sites people remember can be told in one line, and the line has a verb in it that the visitor does **to the thing itself**.
++
++- A notary: you *untie* the red tape from the house you're buying.
++- A poster printer: you're standing inside the poster, and you *step out* of it.
++- The same printer: you *pull* the print apart into its inks.
++
++Write eight lines in that shape: "You ___ the ___, and ___." Look in different places for them:
++
++- an expression people use about this, taken at its word
++- the thing from the inside, or at the wrong size
++- the step in the making nobody sees, put in the visitor's hand
++- the exact second it is needed, or the second after
++- what regulars do with their hands without thinking
++
++Strike a line if a business in another trade could use it, if it names a technique (3D, shader, particles, scroll) instead of a thing, if it is a slider for the weather, the hour or the amount, or if you can't picture its middle. Of the ones left, take the one whose picture you'd hang on a wall and whose verb says something true about the business.
++
++## 4. Write it
++
++Every line gets an answer. One or two sentences each, in things you can see, never in adjectives.
++
++```
++Client      their words, whole
++Must        each fact, task and wish, one per line, to tick off at the end
++World       where the visitor is, in a sentence you could hand to an illustrator
++First look  what fills the screen, edge to edge, in the first two seconds, and what in it is worth a close look
++Verb        You ___, and the whole view ___. What shows them they can. The middle frame. Where it ends. How it goes back
++Each one    how every product, service or room gets its own version of that picture, its own colours, its own small event
++Dull task   how price, booking or ordering happens in this world, in as few steps as on a plain page
++Later       the thing further down nobody expects, and the last screen
++Look        two typefaces and four to six colours, each taken from something in the world
++Small       the three controls that get an idea of their own, and what each one tells people
++Phone       what the picture and the verb become under a thumb
++Heat        a number, and why
++Not         the list from step 2
++```
++
++## Heat
++
++Heat is how much of the page the idea takes over. It never means how good the page is: at 2 the picture, the type and the small parts are as fine as at 9.
++
++| Heat | The page |
++|---|---|
++| **1 to 3** | A site everyone knows how to use, made so well they notice. The idea lives in the main picture and in one small act, a choice, a field, an opening. Short movements, no waiting. |
++| **4 to 7** | The verb changes the whole first screen. Every section is its own scene. In between it scrolls like a site. |
++| **8 to 10** | The site is the place. Moving through it is the navigation, and one screen may be all there is. Facts stay one press away. |
++
++Take the number from their words. Without any: people who are worried, ill, grieving or in a hurry get 2 to 4; people choosing with pleasure 5 to 7; something made to be shown around, or "go wild", 8 to 10.
++
++## Read it back
++
++Read it as someone who has never heard of the business. Do you see one picture, or a list of features? Would you tell a friend the line with the verb? Put a competitor's name on it: does it still fit? Rewrite until the answers are right. An hour of building can't save a dull page of direction.
+diff -ruN a/skills/taste-atlas/builds/README.md v4repo/skills/taste-atlas/builds/README.md
+--- a/skills/taste-atlas/builds/README.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/builds/README.md	2026-12-29 02:20:59
+@@ -1,6 +1,6 @@
+ # Finished builds
+ 
+-Complete pieces made with this skill. Read one to see how a brief became an idea and a page. Take the method, not the look: yours comes from [your own subject](../make.md#2-find-the-picture-that-makes-people-want-it).
++Complete pieces made with this skill. Read one to see how a brief became an idea and a page. Take the method, not the look: yours comes from [your own subject](../make.md#2-write-the-brief).
+ 
+ | Build | Brief | Idea | Worth learning |
+ |---|---|---|---|
+diff -ruN a/skills/taste-atlas/change.md v4repo/skills/taste-atlas/change.md
+--- a/skills/taste-atlas/change.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/change.md	2026-12-29 02:20:40
+@@ -45,7 +45,7 @@
+ |---|---|
+ | Polish, tidy, update | Keep the look. Improve weak sections, pictures, spacing, type and states. |
+ | Remove the AI look | Replace [generic choices](slop.md) with decisions from the subject. Look hardest at the opening. |
+-| Redesign, make it wow, improve without limits | Steps 2 to 4 of [make.md](make.md), with [directions to choose from](make.md#let-them-choose-by-trying) if the look is open. Keep the facts and functions. |
++| Redesign, make it wow, improve without limits | Steps 2 to 6 of [make.md](make.md), brief first, with [directions to choose from](make.md#let-them-choose-by-trying) if the look is open. Keep the facts and functions. |
+ 
+ Preserve a known brand's name, logo and recognisable colour.
+ 
+diff -ruN a/skills/taste-atlas/make.md v4repo/skills/taste-atlas/make.md
+--- a/skills/taste-atlas/make.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/make.md	2026-12-29 02:20:40
+@@ -1,76 +1,84 @@
+ # Make a page
+ 
+-Check the [Playwright MCP](SKILL.md#before-a-web-job-the-playwright-mcp) first. Work in order.
++Work in order. Each step leaves something you can look at. Check the [browser](SKILL.md#before-a-web-job-the-playwright-mcp) first.
+ 
+ ## 1. Know the thing
+ 
+ Find details a competitor couldn't claim: materials, numbers, places, insiders' words, what happens at a particular hour. Use the project and real sources. Mark missing facts. Invent customers, reviews or numbers only for a fictional business.
+ 
+-Who comes here? Write down their tasks, from finding the price to placing an order, and the questions [this type of page](sites/page-types.md) has to answer.
++Who comes here, in what state of mind, to do what? [This type of page](sites/page-types.md) has questions it must answer.
+ 
+-## 2. Find the picture that makes people want it
++## 2. Write the brief
+ 
+-An ordinary request leaves the best decisions open. Make them before you open an example or [the list of pieces](special.md).
++Write `brief.md` the way [the brief](brief.md) says. Don't open an example, a list of pieces or an editor before it is done. It is the most valuable quarter of an hour of the job.
+ 
+-**Your first idea is everybody's first idea.** Three agents separately designed a kite shop and all chose a wind slider on a beach. The winner took it further in every picture. Leave it behind, or do the same.
+-
+-Look for several ways in that change what a visitor sees, does and feels. What here is worth a minute of looking? What do the regulars know? What would someone notice who had never seen a website? Two ideas with the same first gesture are one idea.
+-
+-For the best two or three, write the brief a great art director would have sent. Keep it private and under 150 words each.
+-
+-- What fills the first two seconds, and why do I want to be there or have it?
+-- Which material, light, printed thing or voice of the subject gives the type, colour, pictures and words?
+-- What changes under the visitor's hand? What does it leave behind, and how do you take it back?
+-- How does the idea do the dullest task, and work as a small control? What is it on the last screen? How does it sit under a thumb?
+-
+-Hide the opening and put a competitor's name on the rest. If it still works, the idea stops too early. Watch for [familiar defaults](slop.md). Then look for help with making it, by what it does: `find.mjs hold to clear`.
+-
+ ### Let them choose by trying
+ 
+ | The request | Do this |
+ |---|---|
+-| leaves the look open | Show two or three directions. Stop for one answer. |
+-| says how it should look or work | Build that and invent where it leaves room. Record their words with `--directed`. |
++| leaves the look open | Two or three briefs, two or three directions. Stop for one answer. |
++| says how it should look or work | Build that and take it further. Record their words with `--directed`. |
+ | hands you the decision | Pick, record their words with `--delegated`, go on. |
+ 
+-Build one deciding moment of each at the quality you mean to deliver, for desktop and phone: real type, a finished picture, one action with a visible result. Make it smaller before you make it rougher. Each has its own composition. Share pictures, models and dull parts, so the ones not chosen still pay for something.
++Build the first look and the verb of each at the quality you mean to deliver, for desktop and phone. Make it smaller before you make it rougher. Two directions with the same verb are one direction. Share pictures, models and dull parts.
+ 
+-Show them with [`choose.mjs`](scripts/README.md#directions-to-choose-from). Say which you would take and why, then stop. A press or a reply is an answer. Silence is not. They may take one, join two or ask for others. Keep what they liked and what they ruled out. Ask again only if the answer changes something they saw. The rest is yours.
++Show them with [`choose.mjs`](scripts/README.md#directions-to-choose-from). Say which you would take and why, then stop. A press or a reply is an answer. Silence is not. They may take one, join two or ask for others. Keep what they liked and what they ruled out. The rest is yours.
+ 
+ ## 3. Get the pictures
+ 
+-Every section needs a good one. Crop existing material with intent and grade it to one light. Make what is missing.
++The pictures decide most of it. Choose the medium you can do superbly for this subject, not the one that sounds impressive.
+ 
+-- [Model and light the object](techniques/scenes.md) in three.js or photograph it in the [Blender studio](techniques/assets.md#a-model-of-your-own). Bake the light if you can.
+-- [Draw it in SVG](techniques/svg.md) if that suits it. Keep one consistent world. Check [sizes and licences](techniques/assets.md).
+-- Study the main object at full size. Give it company for scale. If you wouldn't buy it, keep working.
++| Medium | When | How it gets good |
++|---|---|---|
++| **Photographs from an image model** | real things, food, rooms, people, animals, and your host can make them | One shoot: same lens, light and ground in every prompt, the ground in the section's exact colour so the thing stands in the page. Ask for the whole list at once. Name the odd true detail a stylist would add |
++| **Their own photographs** | they have any | Crop hard, grade to one light, make one of them huge |
++| **Flat illustration in SVG** | worlds, creatures, plants, weather, things in motion | Measured outlines, five to seven strong colours, four or more layers in depth, a second and third level of detail, light from one side ([how](techniques/svg.md)). Judge it 1400 px wide |
++| **Printed matter** | posters, labels, books, tickets, old trades | Halftone, engraving, overprint and wood type, computed by a script into bitmaps |
++| **Type as the picture** | names, words, sound, news | Letters cut, warped, stacked, built from the thing itself. One word, enormous |
++| **3D** | the object is the point and turning it tells you something | [Real proportions, real materials, baked light](techniques/scenes.md), or the [Blender studio](techniques/assets.md#a-model-of-your-own). If it looks like a toy, it is out |
+ 
+-## 4. Lay out the whole page
++Make the main picture first, at full size, and look at it alone. Would somebody want it on their wall, or want the thing in it? If it still looks cheap after two tries, change the medium, not the details. Check [sizes and licences](techniques/assets.md).
+ 
+-Write one line per section: its purpose, what draws the eye, the layout, what moves, and what the chosen idea does there.
++## 4. Build the first look and the verb, alone
+ 
+-- What would someone miss if this section were gone?
+-- Give the collection a display worth exploring. [Find a running piece](special.md) or let each item have its own light and setting.
+-- Let people try the claim: put the plant in the room, sew up the tear.
+-- Plan a surprise in the middle and a last screen worth reaching. Keep prices, hours, ordering and contact easy to find.
+-- Compose the phone version for a thumb.
++Nothing else exists yet: one screen, the real picture, the real type, the one action. Then film it and look at every frame as if it were a poster.
+ 
+-## 5. Build the strongest part first
++```sh
++node <skill>/scripts/verify.mjs film <url> --press "<css>" --out <folder>     # also --drag "<css>" --by 300,0 · --key ArrowRight · nothing = the arrival
++```
+ 
+-Start from the chosen sample's code; `choose.mjs` keeps a copy in `chosen/`. Without one, build the main moment alone at full size. Use it in the browser and adjust material, speed, light and response until you like it.
++- It answers within a tenth of a second, under the pointer or thumb.
++- The big thing moves first, its parts follow and overlap, the words come last. Everything has weight and one kind of curve.
++- The middle frame is as good as the two ends.
++- A whole view changes in 600 to 1,400 ms. Then it stops. It can be interrupted, repeated and taken back.
++- People see that they can: a control with the verb on it, and once, on arrival, a small move that shows it.
++- Mouse, thumb and keyboard all do it. With reduced motion the two ends still appear.
+ 
+-Bring the rest up to that level. Take one everyday control all the way in the same material: press, answer, undo, failure. Use the project's stack. In an empty folder start with HTML, CSS and modules or `scripts/start.mjs`.
++Stay here until you would show it to someone. Everything after this only has to live up to it. More on [movement](techniques/choreography.md).
+ 
+-## 6. The second pass, close up
++## 5. The rest of the page
+ 
+-Go section by section at full size through type, spacing and light. Look for awkward last words and loose groups. Try the controls while busy, empty, wrong and done. Give [movement](techniques/choreography.md) weight.
++Few screens, each one a picture. For every section write one line: what fills it, the one thing to read, what people can do. A section with no answer to the first goes.
+ 
++- Each product, service or room gets its own version of the world: own colour, own scene, own small event.
++- Neighbours differ in layout, ground and scale. Something enormous stands beside something small.
++- Let people try the claim: put the plant in the room, sew up the tear.
++- Few words, the way a person who works there talks. Prices, hours and contact as easy to find as on a plain page.
++- The surprise further down and the last screen come from the brief, and get the same care as the first.
++- The phone is its own composition.
++
++Look for help with making by what it does: `find.mjs hold to clear`, [running pieces](special.md), `scripts/start.mjs` for an empty project. A piece you take has to end up looking as if it grew here.
++
++## 6. The small parts
++
++Go through [the small parts](small-parts.md), one by one, with the list in `brief.md`. This is the step that gets skipped when time runs short, and people notice first. Keep a quarter of the time for it.
++
+ ## 7. Compare and fix
+ 
+-Use [the bar](bar.md) for three rounds or more, with the chosen sample as one of the references. Fix the biggest difference each time.
++Use [the bar](bar.md) for three rounds or more. Read `brief.md` again before each round: the page has to keep every promise in it. Fix the biggest gap each time.
+ 
+ ## 8. Make sure it works
+ 
+-Do the tasks from step 1 on a phone and with the keyboard alone. Try empty and wrong values. Open what you send as the person who gets it. Read the console. Check the share picture, icon and [phone memory](mobile/mobile-web.md#memory-the-page-ios-closes).
++Tick off every line under Must. Do the tasks on a phone and with the keyboard alone. Try empty and wrong values. Open what you send as the person who gets it. Read the console. Check the share picture, icon and [phone memory](mobile/mobile-web.md#memory-the-page-ios-closes).
+ 
+-Run the [gate](scripts/README.md#browser-verification). Look at the pictures, resolve the findings and check the report is still fresh. Give the address, what you made, anything invented or missing, what is still weak and what you could and couldn't check.
++Run the [gate](scripts/README.md#browser-verification). Look at the pictures, resolve the findings and check the report is still fresh. Give the address, the line with the verb, anything invented or missing, what is still weak and what you could and couldn't check.
+diff -ruN a/skills/taste-atlas/scripts/README.md v4repo/skills/taste-atlas/scripts/README.md
+--- a/skills/taste-atlas/scripts/README.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/scripts/README.md	2026-12-29 02:20:59
+@@ -99,6 +99,7 @@
+ verify motion <url> --sel .menu --do tap    # isolate a tap, hover or scroll in a separate output folder
+ verify shoot <url> --steps 6                # phone, desktop, full pages, dark, reduced motion, narrow, sideways and zoom
+ verify strip <url> --sel .gallery --do hold # flick, hold, idle, tap, scroll or play
++verify film <url> --press "#open"           # the whole screen while it happens; --drag ".knob" --by 300,0, --key ArrowRight, --at 0.4; no action = the arrival
+ verify perf <url>                           # idle and main-thread cost with 4× CPU throttle
+ verify ref <url> --steps 6                  # private reference pictures
+ ```
+diff -ruN a/skills/taste-atlas/scripts/verify.mjs v4repo/skills/taste-atlas/scripts/verify.mjs
+--- a/skills/taste-atlas/scripts/verify.mjs	2026-12-28 10:21:58
++++ b/skills/taste-atlas/scripts/verify.mjs	2026-12-29 02:19:15
+@@ -28,6 +28,10 @@
+ //       400 ms, release (must not fling); idle = no input (must stop); tap = click the element;
+ //       scroll = scroll the page through the element in steps (scroll-driven effects); play = from page load, no input
+ //       (auto-play-once effects).
++//   node verify.mjs film <page> [--press <css>[,<css>…] | --drag <css> --by 300,0 | --key ArrowRight] [--at 0.4] [--times 0,120,…]
++//       The WHOLE screen at both sizes while something happens, as one sheet: the arrival when you give no action, or what
++//       a press, a drag or a key does to the picture. Several presses run one after the other and only the last is filmed.
++//       --at scrolls to that share of the page first. strip shows one element; film shows what it does to everything else.
+ //
+ //   node verify.mjs audit <page>
+ //       Checks the page at 390 and 1440. Only broken lines fail. Long lines and style hints are for review.
+@@ -55,7 +59,7 @@
+ const [cmd, target, ...rest] = process.argv.slice(2);
+ const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
+ const flag = (k) => rest.includes("--" + k);
+-if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|motion|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
++if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|motion|strip|film|perf|ref <page> [options]  (see the header)"); process.exit(2); }
+ 
+ const chromium = findPlaywright();
+ function findPlaywright() {
+@@ -618,7 +622,49 @@
+   return passed ? 0 : 1;
+ }
+ 
+-const run = { gate, ...checks, perf, strip, map, beside, ref: async () => (await ref(), 0) };
++async function film() {
++  const press = (opt("press", "") || "").split(",").map((x) => x.trim()).filter(Boolean);
++  const grab = opt("drag"), by = opt("by", "300,0").split(",").map(Number), key = opt("key");
++  const acts = press.length || grab || key;
++  const times = opt("times", acts ? "0,120,240,400,600,850,1200,2000" : "0,200,450,800,1200,1800,2600,4000").split(",").map(Number);
++  const rows = [];
++  for (const [view, base] of [["desktop", DESK], ["phone", PHONE]]) {
++    const { ctx, page } = await open({ ...base, deviceScaleFactor: 1 });
++    const frames = [];
++    const place = async (css) => { const el = page.locator(css).first(); await el.scrollIntoViewIfNeeded({ timeout: 4000 }); await page.waitForTimeout(300); return el; };
++    try {
++      if (acts) await page.waitForTimeout(3000);
++      if (opt("at")) { await page.evaluate((k) => scrollTo({ top: k * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }), +opt("at")); await page.waitForTimeout(900); }
++      for (const css of press.slice(0, -1)) { await (await place(css)).click({ timeout: 4000 }); await page.waitForTimeout(2200); }
++      const last = press.at(-1) || grab, el = last && await place(last);
++      const shot = async (t) => frames.push({ t, b: (await page.screenshot({ type: "jpeg", quality: 72 })).toString("base64") });
++      if (acts) await shot("before");
++      const t0 = Date.now();
++      let going;
++      if (press.length) going = el.click({ timeout: 4000 });
++      else if (key) going = page.keyboard.press(key);
++      else if (grab) going = (async () => {
++        const b = await el.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
++        await page.mouse.move(x, y); await page.mouse.down();
++        for (let i = 1; i <= 24; i++) { await page.mouse.move(x + by[0] * i / 24, y + by[1] * i / 24); await page.waitForTimeout(22); }
++        await page.mouse.up();
++      })();
++      for (const t of times) { const rest = t - (Date.now() - t0); if (rest > 0) await page.waitForTimeout(rest); await shot(Date.now() - t0 + " ms"); }
++      await going;
++    } catch (e) { console.log(view + ": " + e.message.split("\n")[0]); }
++    await ctx.close();
++    rows.push({ view, frames });
++  }
++  const c2 = await browser.newContext({ viewport: { width: 1860, height: 600 } }), p2 = await c2.newPage();
++  await p2.setContent(`<body style="margin:0;padding:6px;background:#777;color:#fff;font:12px system-ui">` + rows.map(({ view, frames }) => `<div style="display:grid;grid-template-columns:repeat(${view === "phone" ? 9 : 3},1fr);gap:6px;margin-bottom:10px">${frames.map((f) => `<figure style="margin:0"><img src="data:image/jpeg;base64,${f.b}" style="width:100%;display:block"><figcaption>${view} ${f.t}</figcaption></figure>`).join("")}</div>`).join(""));
++  const name = `film-${(press.at(-1) || grab || key || "arrival").replace(/[^a-z0-9]+/gi, "_")}.png`;
++  await picture(p2, name, { fullPage: true });
++  await c2.close();
++  console.log(`${name}: ${rows.map((r) => r.frames.length + " " + r.view).join(", ")} frames`);
++  return rows.every((r) => r.frames.length) ? 0 : 1;
++}
++
++const run = { gate, ...checks, perf, strip, film, map, beside, ref: async () => (await ref(), 0) };
+ let code = 2;
+ try {
+   if (!Object.hasOwn(run, cmd)) throw Error("Unknown command");
+diff -ruN a/skills/taste-atlas/sites/page-types.md v4repo/skills/taste-atlas/sites/page-types.md
+--- a/skills/taste-atlas/sites/page-types.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/sites/page-types.md	2026-12-29 02:20:59
+@@ -46,7 +46,7 @@
+ | many good things of equal weight | an index: a list that is the navigation |
+ | very little yet | one screen: a sentence, a date, one field |
+ 
+-When the brief is open, offer two versions from different rows, not two looks of one ([make a page](../make.md#2-find-the-picture-that-makes-people-want-it)).
++When the brief is open, offer two versions from different rows, not two looks of one ([make a page](../make.md#let-them-choose-by-trying)).
+ 
+ ## How the examples were checked
+ 
+diff -ruN a/skills/taste-atlas/slop.md v4repo/skills/taste-atlas/slop.md
+--- a/skills/taste-atlas/slop.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/slop.md	2026-12-29 02:20:40
+@@ -48,6 +48,7 @@
+ - the order as a slightly tilted sheet of paper, with the sum on it
+ - the first scene again at dusk as the last screen
+ - the typefaces Anybody and Familjen Grotesk
++- red tape, a bow or a ribbon as the thing you undo, and a poster you step out of: they belong to the sites they came from
+ 
+ None is bad, and any of them may be right. But the next page that has four of them is a template again. Keep the one that belongs to the subject and find something else for the rest.
+ 
+diff -ruN a/skills/taste-atlas/small-parts.md v4repo/skills/taste-atlas/small-parts.md
+--- a/skills/taste-atlas/small-parts.md	1970-01-01 01:00:00
++++ b/skills/taste-atlas/small-parts.md	2026-12-29 02:20:05
+@@ -0,0 +1,35 @@
++# The small parts
++
++People touch buttons, links and fields more than anything else on the page. Left plain, they say a template starts here. Finished, they are what makes someone call a site thoughtful.
++
++Build each one plain and working first. Then list every control in `brief.md` and ask of each: **what could this do for the visitor here, and what would it be in this world?** Write one of three answers beside it.
++
++- **Plain.** It works, and more would get in the way.
++- **Dressed.** The site's own material, shape and movement in every state: rest, hover, press, focus, chosen, empty, wrong, busy, done.
++- **Its own idea**, for the three to five that matter most: the main action, the choice people make, the dullest field. It has to tell people something. On a site about tape, opening hours are lengths of tape and an appointment is the piece you cut from it.
++
++## What finished means
++
++The left column is what a template gives you. Each part needs what's on the right, in your site's look.
++
++| Part | Finished |
++|---|---|
++| **Main button** | Says the result, and changes with the choices: "Book Tuesday 14:10, £38". Gives under the finger at once. Never grey and silent: pressed too early, it takes people to what is missing. Busy and done have their own words, and done leaves something to keep. |
++| **Link** | An underline somebody drew. Shows on hover where it goes: further down, another page, a phone call. An email address or number copies in one press, says so, and can still be selected by hand. |
++| **Field** | Label always in sight, a real example inside. Right keyboard, `autocomplete`, spaces and formats forgiven and tidied. Speaks after you leave it, says how to fix it, keeps what you typed. Shows when it is right. |
++| **Choice** | Up to eight options are shown as the things themselves with the difference and the price, not hidden in a native select. More than that: type to find. The chosen one is clear without colour. Arrow keys work. |
++| **Day and time** | Free ones only, closed ones say why, the next free one is offered first. You can see how long it takes. |
++| **Amount** | Hold to repeat, type it straight in, the limit explains itself, the total rolls to the new sum in digits of equal width. |
++| **Slider, switch, tick** | Named stops, the value where you look, the whole row pressable, a mark that is drawn and not popped in. |
++| **Menu** | Knows where you are. Gets out of the way and comes back. On a phone it sits near the thumb, closes with Escape or a press outside, and hands focus back. |
++| **Price, hours, address** | What's included, opened in place. "Open now, until 17:30", worked out from the clock, with today marked. Address copies and opens a map. |
++| **Things in a row** | The whole card presses. Drag with weight, arrows, keys, and a sign of how many there are. What you open grows from where it was and goes back there. |
++| **Summary, message, receipt** | Every line in it can be pressed to change it. Undo instead of "are you sure?". |
++| **Window over the page** | Opens from what was pressed. Escape, outside press, drag down on a phone. The page behind stays put. |
++| **The page itself** | Selected text, focus ring, page title, icon and share picture belong to the world. A cursor only where it tells you what a press will do. Pictures arrive in their own colour, not from white. |
++
++See how the best ones behave before you draw yours: [elements](elements/README.md), React Bits, 21st.dev. Take the states they thought of, not the look.
++
++## Then use them badly
++
++Film each important one with `verify.mjs film <url> --press "<css>"` and look at every frame. Grab where the picture tells you to grab, not where the handle is. Drag it, double-click it, let go halfway, press it again while it moves, tab through, type nonsense, come back after a mistake. Pictures must not come loose under the pointer (`draggable="false"`, `user-select: none` on what is dragged).
+diff -ruN a/skills/taste-atlas/techniques/choreography.md v4repo/skills/taste-atlas/techniques/choreography.md
+--- a/skills/taste-atlas/techniques/choreography.md	2026-12-28 10:21:58
++++ b/skills/taste-atlas/techniques/choreography.md	2026-12-29 02:20:59
+@@ -1,6 +1,6 @@
+ # Choreography: how the pieces move together
+ 
+-One page is one performance. This is how to plan it, time it and check it. What happens on each screen comes from the [layout of the page](../make.md#4-lay-out-the-whole-page); small controls are in the [kit](../kit/README.md); things to move are in [SVG](svg.md), [scenes](scenes.md) and [the library](../library/README.md).
++One page is one performance. This is how to plan it, time it and check it. What happens on each screen comes from the [layout of the page](../make.md#5-the-rest-of-the-page); small controls are in the [kit](../kit/README.md); things to move are in [SVG](svg.md), [scenes](scenes.md) and [the library](../library/README.md).
+ 
+ **See it:** [`recipes/personalities.html`](recipes/personalities.html) plays the same first screen seven ways with its timing sheet. The numbers live in [`recipes/personalities.js`](recipes/personalities.js) and nowhere else.
+ 

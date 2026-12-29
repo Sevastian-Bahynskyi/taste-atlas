@@ -1,0 +1,10 @@
+import fs from'fs';import{createRequire}from'module';const rq=createRequire(new URL('./pkg/package.json',import.meta.url));const es=rq('esbuild');
+const F='pkg/node_modules/@fontsource/',b=(p)=>fs.readFileSync(F+p).toString('base64');
+const ff=(n,w,p)=>`@font-face{font-family:"${n}";font-weight:${w};font-display:block;src:url(data:font/woff2;base64,${b(p)}) format("woff2")}`;
+const fonts=ff('Londrina Solid',400,'londrina-solid/files/londrina-solid-latin-400-normal.woff2')+ff('Londrina Solid',900,'londrina-solid/files/londrina-solid-latin-900-normal.woff2')+ff('Andika',400,'andika/files/andika-latin-400-normal.woff2')+ff('Andika',700,'andika/files/andika-latin-700-normal.woff2');
+const src=fs.readdirSync('src').filter(f=>f.endsWith('.js')).sort().map(f=>fs.readFileSync('src/'+f,'utf8')).join('\n');
+const js=(await es.transform('(()=>{'+src+(process.argv[2]=='final'?'':'\nif(location.hash=="#t")window.FT={get s(){return{mode,ang,quiet,fallen,view,fl:FLOODS.length,crit:CRIT.length,deckH,topH,cam}},play,init,E:()=>({ENT,FK,HT,MC,DR,LAY,LAMPS,BALL}),setView,tick,draw,camera,b2w,w2s}')+'})()',{minify:true,legalComments:'none',target:'es2020',charset:'utf8'})).code;
+let pl=(await es.transform(fs.readFileSync('pkg/node_modules/planck/dist/planck.min.js','utf8').replace(/\/\/# sourceMapping.*/,''),{minify:true,legalComments:'none'})).code;
+const css=(h)=>h.replace(/\/\*(?!FONTS|PLANCK|APP)[^*]*\*\//g,'');
+let h=css(fs.readFileSync('src/index.html','utf8'));h=h.replace('/*FONTS*/',()=>fonts).replace('/*PLANCK*/',()=>pl.replace(/<\/script/g,'<\\/script')).replace('/*APP*/',()=>js.replace(/<\/script/g,'<\\/script'));
+fs.writeFileSync('site/index.html',h);console.log((h.length/1024|0)+' KB');

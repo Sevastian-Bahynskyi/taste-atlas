@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Full Tilt, arcade bar under the railway, Glasgow</title>
+<meta name="description" content="Full Tilt is an arcade bar under the railway at 40 Barrow Street, Glasgow. Six machines, tokens 50p, and nothing bolted down.">
+<meta name="theme-color" content="#bfe2f8">
+<style>/*FONTS*/
+:root{--ink:#211a4d;--tom:#f3422b;--tomD:#b3230f;--pis:#b4d887;--pisD:#6d9c47;--cob:#2350d2;--cobD:#17389c;--yolk:#ffc424;--yolkD:#c97a00;--pink:#ff5ca4;--pinkD:#b81d63;--cream:#fff3da;--white:#fffdf5;--sky:#bfe2f8;--d:"Londrina Solid","Arial Narrow",Impact,sans-serif;--b:Andika,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font:18px/1.45 var(--b);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#c.g{cursor:grabbing!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:6px}
+header{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) clamp(14px,3vw,44px) 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:2}
+header::before{content:"";position:absolute;inset:0;background:var(--sky);border-bottom:5px solid var(--ink);z-index:-1;transform:translateY(-110%);transition:transform .35s}body:not([data-view=all]) header::before{transform:none}
+header button{pointer-events:auto;background:none;border:0;padding:8px 10px;font:900 clamp(21px,2vw,29px)/1 var(--d);transform-origin:50% 50%;min-height:44px;will-change:transform;white-space:nowrap}
+header button:hover,nav button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px;text-decoration-color:var(--tom)}
+header nav{display:flex;gap:clamp(0px,1.6vw,26px)}
+#home{color:var(--tomD);padding-left:0}
+#snd{font-weight:400}
+#deck{position:fixed;left:0;right:0;bottom:0;padding:8px clamp(14px,3vw,44px) max(9px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto auto;gap:14px clamp(14px,2.2vw,34px);align-items:center;color:var(--cream);background:var(--cobD);z-index:2;pointer-events:none}body:not([data-view=all]) #deck{box-shadow:0 -5px 0 var(--ink)}
+#deck button{pointer-events:auto}
+#say{margin:0;font-size:clamp(17px,1.6vw,23px);line-height:1.35;max-width:46em;min-height:2.7em;display:flex;align-items:center;text-wrap:pretty}
+#say.in{animation:say .35s both}@keyframes say{from{opacity:0;translate:0 8px}}
+#more{list-style:none;margin:6px 0 0;padding:0;font-size:16px;display:grid;gap:1px}#more:empty{display:none}#more li{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:baseline}#more b{font:900 21px/1.25 var(--d)}#more i{font:700 17px/1.25 var(--b);color:var(--yolk)}
+/* arcade buttons */
+.ab{--c:var(--tom);--s:var(--tomD);--h:14px;position:relative;border:0;background:none;padding:0 0 calc(var(--h) + 6px);font:900 30px/1 var(--d);color:var(--white);user-select:none;-webkit-user-select:none;touch-action:manipulation;text-decoration:none;display:inline-block;text-align:center}
+.ab::before{content:"";position:absolute;left:-7px;right:-7px;bottom:-1px;height:calc(100% - var(--h) - 4px);border-radius:999px;background:var(--ink)}
+.ab::after{content:"";position:absolute;left:0;right:0;top:10px;bottom:5px;border-radius:999px;background:var(--s);border:4px solid var(--ink)}
+.ab>span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 34px;border-radius:999px;background:var(--c);border:4px solid var(--ink);box-shadow:inset 0 7px 0 rgba(255,255,255,.38);transition:transform .22s cubic-bezier(.2,2.2,.4,1),box-shadow .1s}
+.ab:hover>span{transform:translateY(-2px)}
+.ab:active>span,.ab.dn>span{transform:translateY(var(--h));box-shadow:inset 0 3px 0 rgba(255,255,255,.2);transition-duration:.05s}
+.ab:focus-visible{outline-color:var(--yolk);border-radius:999px}
+.y{--c:var(--yolk);--s:var(--yolkD);color:var(--ink)}.k{--c:var(--pink);--s:var(--pinkD);color:var(--ink)}.g{--c:var(--pis);--s:var(--pisD);color:var(--ink)}.w{--c:var(--white);--s:#c9b98c;color:var(--ink)}.b{--c:#86aef5;--s:var(--cob);color:var(--ink)}
+#tips{display:flex;gap:22px}#tips .ab>span{padding:0;width:74px}#tips svg{width:34px;height:34px}
+.nailed{position:relative;padding:7px 38px 3px;background:var(--cream);border:4px solid var(--ink);border-radius:5px;pointer-events:auto}
+.nail{position:absolute;width:15px;height:15px;border-radius:50%;background:#c9d3e2;border:3px solid var(--ink)}.nail::after{content:"";position:absolute;left:1px;right:1px;top:3px;height:3px;background:var(--ink);rotate:35deg}
+.nail:nth-of-type(1){left:7px;top:7px}.nail:nth-of-type(2){right:7px;top:7px}.nail:nth-of-type(3){left:7px;bottom:7px}.nail:nth-of-type(4){right:7px;bottom:7px}
+#derby{position:fixed;left:0;right:0;bottom:calc(var(--dk,120px) + 10px);display:flex;justify-content:center;gap:clamp(10px,3vw,44px);z-index:3;padding:0 12px}
+#derby .ab>span{flex-direction:column;gap:2px;min-height:92px;width:clamp(78px,12vw,150px);padding:0 4px;font-size:clamp(17px,1.9vw,25px);border-radius:46px}#derby .ab::after,#derby .ab::before{border-radius:46px}#derby small{font:400 16px/1 var(--d)}@media(hover:none){#derby small{display:none}}@media(max-width:480px){#derby .ab>span{font-size:14.5px;min-height:78px;width:80px;padding:0}#derby{gap:14px}}#derby .won>span{outline:7px solid var(--tom)}
+/* booking: level, large, calm */
+#book{position:fixed;z-index:5;right:clamp(10px,3vw,44px);bottom:18px;width:min(860px,calc(100vw - 20px));max-height:calc(100dvh - 36px);display:flex;background:var(--white);border:5px solid var(--ink);border-radius:8px;animation:drop .42s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(105%)}}
+#book>.nail{width:22px;height:22px;z-index:3;animation:nail .12s both}#book>.nail:nth-of-type(1){animation-delay:.3s;left:9px;top:9px}#book>.nail:nth-of-type(2){animation-delay:.41s;right:9px;top:9px}#book>.nail:nth-of-type(3){animation-delay:.52s;left:9px;bottom:9px}#book>.nail:nth-of-type(4){animation-delay:.63s;right:9px;bottom:9px}#book>.nail::after{top:6px}
+@keyframes nail{from{transform:scale(2.6);opacity:0}}
+#book{padding:34px 0}#sheet{overflow:auto;width:100%;padding:4px clamp(20px,4vw,44px) 8px;overscroll-behavior:contain}
+#book h2{font:900 clamp(34px,4vw,48px)/1 var(--d);margin:0;outline:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 8px 16px 0}
+#shut,.txt{background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding:10px 6px;min-height:44px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend,label.l,.l{display:block;font-weight:700;font-size:19px;padding:0;margin:0 0 8px}.l i{font-style:normal;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;display:block}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.opt span{display:block;border:3px solid var(--ink);border-radius:8px;padding:13px 16px 13px 50px;line-height:1.3;min-height:78px;background:var(--white)}.opt b{display:block;font-size:20px}
+.opt span::before{content:"";position:absolute;left:16px;top:19px;width:22px;height:22px;border:3px solid var(--ink);border-radius:50%;background:var(--white)}.opt input:checked+span{background:var(--pis)}.opt input:checked+span::before{background:radial-gradient(var(--ink) 42%,var(--white) 46%)}.opt input:focus-visible+span{outline:4px solid var(--cob);outline-offset:3px}
+#machrow{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 34px;margin-top:20px}.grid>.date{grid-row:span 3}
+select,input[type=text]{width:100%;height:62px;border:3px solid var(--ink);border-radius:8px;background:var(--white);padding:0 16px;font-size:20px;appearance:none;-webkit-appearance:none}
+select{background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M2 2l8 9 8-9' fill='none' stroke='%23211a4d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center no-repeat;padding-right:46px}select:disabled{opacity:1;color:#6b6788;border-color:#8f8ba8}
+#book :focus-visible{outline:4px solid var(--cob);outline-offset:3px}#bt:focus-visible,#lt:focus-visible{outline:0!important}
+.step{display:grid;grid-template-columns:62px 1fr 62px;border:3px solid var(--ink);border-radius:8px;height:62px;align-items:center;text-align:center;font-size:22px;font-weight:700}.step button{height:100%;border:0;background:none;font:700 30px/1 var(--b)}.step button:disabled{color:#a7a3ba;cursor:default}
+.mon{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px}.mon button{width:48px;height:48px;border:0;background:none;font:700 26px/1 var(--b)}.mon button:disabled{color:#b8b4c8}
+.wk,#days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.wk{font-size:15px;margin-bottom:2px}.wk s{color:#6b6788}
+#days button{height:48px;border:3px solid transparent;background:none;border-radius:8px;font-size:19px;padding:0}#days button:not(:disabled):hover{border-color:var(--ink)}#days button:disabled{color:#8b87a0;text-decoration:line-through;cursor:default}#days button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--ink)}
+.e{color:var(--tomD);font-weight:700;font-size:17px;min-height:0;margin:4px 0 0}.e:empty{display:none}[aria-invalid=true]{border-color:var(--tomD)!important;border-width:4px!important}
+.end{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;flex-wrap:wrap}.end p{margin:0}
+#letter dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:19px}#letter dt{color:#5a5580}#letter dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#body{width:100%;border:3px solid var(--ink);border-radius:8px;background:var(--cream);padding:16px 18px;margin:14px 0 0;resize:none;line-height:1.5;font-size:18px;display:block;overflow:hidden}
+#plays{position:fixed;left:14px;top:70px;z-index:4}#plays button:focus-visible{position:fixed;left:14px;top:74px;clip-path:none;width:auto;height:auto;padding:12px 18px;background:var(--white);border:4px solid var(--ink);font:900 24px/1 var(--d)}
+#plays button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0}
+@media(max-width:760px),(max-aspect-ratio:92/100){
+ #deck{grid-template-columns:auto 1fr;gap:10px 16px;padding-top:12px}#words{grid-column:1/-1}#say{font-size:17px;min-height:2.75em}#deck .nailed{justify-self:end;padding:11px 30px 6px}#tips{gap:18px}#tips .ab>span{width:64px;min-height:58px}.nailed .ab{font-size:28px}.nailed .ab>span{min-height:56px;padding:0 24px}
+ header{padding-left:12px;padding-right:12px}header button{padding:8px 6px;font-size:21px}#snd{position:absolute;right:10px;top:calc(100% - 4px);font-size:17px}body:not([data-view=all]) #snd{display:none}
+ #book{right:8px;left:8px;width:auto;bottom:8px;max-height:calc(100dvh - 16px)}#sheet{padding:2px 16px 8px}.two,.grid,#machrow{grid-template-columns:1fr}.two{gap:10px}.opt span{min-height:0}.grid>.date{grid-row:auto}.end .ab{width:calc(100% - 14px);margin:0 7px}.end .ab>span{padding:0 12px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#deck{padding-top:6px;padding-bottom:6px}#say{font-size:15px;min-height:0}.ab{--h:8px}.ab>span{min-height:42px!important}.nailed{padding:6px 28px 3px}header{padding-top:2px}#derby .ab>span{min-height:58px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1 class="sr">Full Tilt, an arcade bar under the railway at 40 Barrow Street, Glasgow</h1>
+<canvas id="c" role="img" aria-label="A picture-book drawing of the whole bar cut open from the side: machines on the top floor, the bar in the middle, the party room below. Drag it, or hold the left and right arrow keys, to tip the building."></canvas>
+<header><button id="home" class="lean" type="button">Full Tilt</button>
+<nav aria-label="Look closer"><button class="lean" type="button" data-v="games" aria-pressed="false">Games</button><button class="lean" type="button" data-v="drinks" aria-pressed="false">Drinks</button><button class="lean" type="button" data-v="hours" aria-pressed="false">Hours</button><button class="lean" type="button" data-v="find" aria-pressed="false">Find us</button><button class="lean" type="button" id="snd" aria-pressed="false">Sound off</button></nav></header>
+<div id="plays" role="group" aria-label="Start a machine"><button type="button">Start Tunnel of Geese</button><button type="button">Start Moth Derby</button><button type="button">Start Lobster Mayor</button><button type="button">Start Night Bus</button><button type="button">Start Judge and Fury</button><button type="button">Start Dentist!</button></div>
+<div id="derby" hidden role="group" aria-label="Moth Derby, four players"><button type="button" class="ab k"><span>Cardigan<small>key Q</small></span></button><button type="button" class="ab w"><span>Lampshade<small>key V</small></span></button><button type="button" class="ab b"><span>Big Wool<small>key M</small></span></button><button type="button" class="ab y"><span>Gary<small>key P</small></span></button></div>
+<footer id="deck"><div id="words"><p id="say" aria-live="polite"></p><ul id="more"></ul></div>
+<div id="tips" role="group" aria-label="Tip the building"><button type="button" class="ab y" data-tip="-1" aria-label="Hold to tip the building left"><span><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8C17 6 9 12 7 24M2 17l5 8 9-4"/></svg></span></button><button type="button" class="ab y" data-tip="1" aria-label="Hold to tip the building right"><span><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8c10-2 18 4 20 16M32 17l-5 8-9-4"/></svg></span></button></div>
+<div class="nailed"><i class="nail"></i><i class="nail"></i><i class="nail"></i><i class="nail"></i><button type="button" class="ab" id="bookbtn"><span>Book</span></button></div></footer>
+<section id="book" role="dialog" aria-labelledby="bt" hidden><i class="nail"></i><i class="nail"></i><i class="nail"></i><i class="nail"></i><div id="sheet">
+<form id="form" novalidate><div class="top"><h2 id="bt" tabindex="-1">Book something level</h2><button type="button" id="shut">Close</button></div>
+<fieldset><legend>What would you like?</legend><div class="two"><label class="opt"><input type="radio" name="what" value="table" checked><span><b>A table</b>Free, for up to eight</span></label><label class="opt"><input type="radio" name="what" value="machine"><span><b>A machine for a party</b>£40 an hour, with tokens</span></label></div></fieldset>
+<div id="machrow" hidden><div><label class="l" for="mach">Which machine?</label><select id="mach"></select></div><div role="group" aria-labelledby="hl"><span class="l" id="hl">For how long?</span><div class="step"><button type="button" id="lessh" aria-label="One hour less">−</button><output id="hrs">1 hour</output><button type="button" id="moreh" aria-label="One hour more">+</button></div></div></div>
+<div class="grid"><fieldset class="date"><legend>Date</legend><div class="mon"><button type="button" id="prev" aria-label="Previous month">‹</button><span id="mon" aria-live="polite"></span><button type="button" id="next" aria-label="Next month">›</button></div><div class="wk" aria-hidden="true"><s>Mon</s><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="days"></div><p class="e" id="e-date" role="alert"></p></fieldset>
+<div><label class="l" for="time">Time</label><select id="time" aria-describedby="e-time"></select><p class="e" id="e-time" role="alert"></p></div>
+<div role="group" aria-labelledby="pl"><span class="l" id="pl">People <i>(<span id="upto">up to eight</span>)</i></span><div class="step"><button type="button" id="fewer" aria-label="One person fewer">−</button><output id="ppl">2</output><button type="button" id="more1" aria-label="One person more">+</button></div></div>
+<div><label class="l" for="name">Name</label><input type="text" id="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><p class="e" id="e-name" role="alert"></p></div></div>
+<div class="end"><p id="cost" aria-live="polite"></p><button type="submit" class="ab"><span>Write the email</span></button></div></form>
+<div id="letter" hidden><div class="top"><h2 id="lt" tabindex="-1">Your email is ready</h2><button type="button" class="txt" id="edit">Change it</button></div><p style="margin:0 0 14px">Nothing is booked until you send it.</p><dl><dt>To</dt><dd>hello@fulltilt.example</dd><dt>Subject</dt><dd id="subj"></dd></dl><textarea id="body" readonly aria-label="The email"></textarea>
+<div class="end"><a class="ab" id="mail" href="mailto:hello@fulltilt.example"><span>Open in my email</span></a><button type="button" class="ab g" id="copy"><span>Copy it</span></button></div><p id="copied" role="status" style="margin:14px 0 0"></p></div>
+</div></section>
+<section class="sr"><h2>Drinks</h2><ul><li>Swan Dive, gin and elderflower, £9</li><li>Sticky Button, bourbon and cherry, £9.50</li><li>Extra Life, rum and ginger, £8.50</li><li>Sober Moth, no alcohol, £6</li><li>House lager, £5.80</li></ul><h2>Games</h2><p>Tunnel of Geese, Moth Derby (four players), Lobster Mayor (pinball), Night Bus, Judge and Fury, Dentist! Tokens are 50p.</p><h2>Hours</h2><p>Tuesday to Thursday 5 to midnight. Friday and Saturday 3 to 2am. Sunday 2 to 10. Closed Monday.</p><h2>Address</h2><p>40 Barrow Street, Glasgow, under the railway.</p></section>
+<script>/*PLANCK*/</script><script>/*APP*/</script></body></html>

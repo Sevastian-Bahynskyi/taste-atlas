@@ -1,0 +1,6 @@
+import { createRequire } from "node:module"; import path from "node:path";
+const { chromium } = createRequire("/Users/seva/Developer/personal/Anna/it-takes-2/package.json")("playwright");
+const W=path.resolve(new URL("..",import.meta.url).pathname); const b=await chromium.launch();
+for(const [w,h] of [[1280,720],[1024,768],[1920,1080],[820,1180],[360,640]]){ const p=await b.newPage({viewport:{width:w,height:h}}); await p.goto("file://"+path.resolve(W,"../site/index.html")); await p.waitForTimeout(2300);
+ for(const id of ["top","juggling","tightrope","trapeze","clowning","trial"]){ await p.evaluate(i=>document.getElementById(i).scrollIntoView({behavior:"instant"}),id); await p.waitForTimeout(id==="top"?100:1500); await p.screenshot({path:`${W}/shots/z-${w}-${id}.png`}); } console.log(w,await p.evaluate(()=>document.documentElement.scrollWidth)); await p.close(); }
+const p=await b.newPage({viewport:{width:1200,height:630}}); await p.goto("file://"+path.resolve(W,"../site/index.html")); await p.addStyleTag({content:".side,header{display:none!important}"}); await p.waitForTimeout(3000); await p.evaluate(()=>{ heroTurn.a=heroTurn.t=139; heroTurn.w=0; heroTurn.draw(); }); await p.waitForTimeout(200); await p.screenshot({path:W+"/share.jpg",type:"jpeg",quality:78}); await b.close();

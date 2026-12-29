@@ -1,0 +1,38 @@
+export const DOCS={
+ house:{line:'I appoint the person named above to act for me in the sale of the property, and I sign this deed by my own hand.',tile:'House abroad',sit:'Buying or selling a home abroad',doc:'Power of attorney',fee:110,min:40,
+  what:'Someone you trust signs for you at the notary there, so you don’t fly out for one signature.',
+  bring:['Your passport','Proof of address from the last three months','The draft your lawyer abroad sent you, not signed','Full name and address of the person who will act for you'],
+  spec:{k:[.5,.475],h:[.203,.793],v:[.186,.874]},
+  alt:'A small whitewashed Mediterranean house with blue shutters and a lemon tree'},
+ bouquet:{line:'I declare that I am not married to anyone, and that I know of no reason why this wedding should not go ahead.',tile:'Wedding abroad',sit:'Getting married in another country',doc:'Single-status declaration',fee:85,min:30,
+  what:'You swear in front of me that you’re free to marry. Town halls want it fresh, so come within three months of the day.',
+  bring:['Your passport','Proof of address from the last three months','Divorce order or death certificate, if you were married before','Your partner’s full name and the place of the wedding'],
+  spec:{k:[.487,.672],h:[.405,.569],shade:.16,tail:[.15,.235]},
+  alt:'A wedding bouquet of white roses, ranunculus and olive leaves'},
+ suitcase:{line:'I am the parent of the child named above. I agree to this journey, on these dates, with this adult.',tile:'Child’s trip',sit:'A child travelling without both parents',doc:'Travel consent',fee:70,min:30,
+  what:'The parent who stays at home says yes on paper, and the border officer can believe it.',
+  bring:['Passport of the parent who stays at home','The child’s passport and full birth certificate','Flight dates and the address over there','Full name of the adult travelling along'],
+  spec:{k:[.487,.735],h:[.156,.834],v:[.60,.902],tail:[.16,.205]},
+  alt:'A child’s teal suitcase with a worn teddy bear sitting on it'},
+ books:{line:'I declare that these certificates are my own, and that nothing in them has been changed.',tile:'Job abroad',sit:'Taking a job in another country',doc:'Certified copies',fee:75,min:30,
+  what:'Degree, licence, police check: I hold each copy against the original and certify it. The price is for the first one.',
+  bring:['Your passport','Every original, even the one in the frame on the wall','The list your employer or the ministry sent you'],
+  spec:{k:[.495,.555],h:[.166,.826],v:[.345,.861]},
+  alt:'A stack of old textbooks with a stethoscope on top'},
+ register:{line:'I sign for the company, and I declare that its directors have given me the power to do so.',tile:'Company abroad',sit:'Opening a branch or a bank account',doc:'Company papers',fee:160,min:60,
+  what:'I check the register at Companies House and certify who may sign for the company.',
+  bring:['Passports of everyone who signs','The company number','The board minute that names who signs','The bank’s forms, not signed'],
+  spec:{k:[.5,.625],h:[.183,.785],v:[.136,.866],tail:[.16,.225]},
+  alt:'A mint green cash register from the 1950s'},
+ cake:{line:'I declare that I am the person who draws this pension, and that I am here today.',tile:'Proof of life',sit:'A pension abroad asks if you’re still here',doc:'Life certificate',fee:40,min:15,
+  what:'You walk in, I look at you, I sign that you’re alive. Once a year, a quarter of an hour.',
+  bring:['Your passport','The pension office’s form, not signed','Yourself, in person'],
+  spec:{k:[.495,.525],h:[.209,.777],sag:.012},
+  alt:'A white birthday cake crowded with burning candles'}
+};
+export const EXTRAS=[
+ {id:'apostille',name:'Apostille from the Foreign Office',note:'Their fee is £45, mine for sending and chasing it is £30.',fee:75},
+ {id:'second',name:'A second person signs too',note:'Same document, same visit.',fee:25},
+ {id:'copy',name:'One more certified copy',note:'Useful if you also need one for your own drawer.',fee:15},
+ {id:'home',name:'I come to you',note:'Home, hospital or office, inside Bristol.',fee:60}
+];

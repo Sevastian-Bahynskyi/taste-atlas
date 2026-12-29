@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plain Sunday: bookkeeping for freelancers, Bristol</title>
+<meta name="description" content="Ines Halloran sorts receipts, chases unpaid invoices and files VAT and tax returns for freelancers, from Bristol. Monthly prices from £45.">
+<meta name="theme-color" content="#cfdfec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23d7e4ef'/%3E%3Crect x='19' width='6' height='32' fill='%23eba128'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#do">Skip to what I do</a>
+<div class="room" aria-hidden="true"><i></i></div>
+<div class="page">
+<div class="stripe" id="stripe" aria-hidden="true"></div>
+<header class="top">
+  <a class="mark" href="#top" data-st="line">Plain Sunday</a>
+  <nav aria-label="Main"><a href="#do" data-st="line">What I do</a><a href="#prices" data-st="line">Prices</a><a href="#start" data-st="line">Three questions</a></nav>
+</header>
+<main>
+<section class="hero" id="top">
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <div class="head">
+    <h1>Your books, <br>smoothed out.</h1>
+    <p class="who">Bookkeeping for freelancers, by Ines Halloran in Bristol.</p>
+  </div>
+  <div class="year" id="year"></div>
+  <div class="hem" id="hem"></div>
+  <div class="under">
+    <button class="btn main" id="shake" type="button" data-st="box"><span>Shake out the creases</span></button>
+    <p class="hint" id="hint"><span class="l">or take the hem and pull</span><span class="s">or pull the hem</span></p>
+  </div>
+  <p class="sr" role="status" id="say"></p>
+</section>
+
+<section class="do" id="do">
+  <div class="row lead"><h2>Send it as it is.<br>I’ll put it in order.</h2><p class="side">On this side of the line, your part.</p></div>
+  <div class="row job"><div><h3>I sort your receipts</h3><p>Take photos of them with your phone and send them in any order. I read each one and put it in the right month.</p></div><p class="side">Take the photos.</p></div>
+  <div class="row job"><div><h3>I chase unpaid invoices</h3><p>I write to the people who owe you, politely, and I write again. You don’t have to be the one who asks.</p></div><p class="side">Tell me who hasn’t paid.</p></div>
+  <div class="row job"><div><h3>I file your VAT and your tax return</h3><p>I fill them in and show you what they say in plain English. When you’re happy, I send them.</p></div><p class="side">Read it. Say yes.</p></div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="row lead"><h2>What it costs</h2><p class="side">Each month</p></div>
+  <dl>
+    <div class="row price"><dt><b>Light</b><span>Up to 25 transactions</span></dt><dd>£45</dd></div>
+    <div class="row price"><dt><b>Steady</b><span>Up to 100 transactions, with VAT</span></dt><dd>£85</dd></div>
+    <div class="row price"><dt><b>Full</b><span>Unlimited transactions, with invoice chasing</span></dt><dd>£140</dd></div>
+    <div class="row price once"><dt><b>Catching up a missed year</b><span>However it looks now</span></dt><dd>£220<small>once</small></dd></div>
+  </dl>
+  <p class="foot">A transaction is any money in or out: a train ticket, a paid invoice.</p>
+</section>
+
+<section class="start" id="start">
+  <div class="row lead"><h2>Three questions,<br>then an email you can send</h2><p class="side">None of these is a test.</p></div>
+  <form class="ask" id="ask" novalidate>
+    <div class="qs">
+      <div class="q"><label for="q-name">What’s your name?</label>
+        <div class="field" data-st="box"><input id="q-name" name="name" autocomplete="name" maxlength="80"></div><p class="err" id="e-name"></p></div>
+      <div class="q"><label for="q-work">What’s your work?</label>
+        <div class="field" data-st="box"><input id="q-work" name="work" autocomplete="off" maxlength="120" aria-describedby="h-work"></div><p class="help" id="h-work">A word or two, like illustrator or sound engineer.</p><p class="err" id="e-work"></p></div>
+      <fieldset class="q"><legend>How far behind are you?</legend>
+        <div class="opts">
+          <label class="opt" data-st="box"><input type="radio" name="behind" value="I’m up to date"><span>I’m up to date</span></label>
+          <label class="opt" data-st="box"><input type="radio" name="behind" value="A few months"><span>A few months</span></label>
+          <label class="opt" data-st="box"><input type="radio" name="behind" value="About a year"><span>About a year</span></label>
+          <label class="opt" data-st="box"><input type="radio" name="behind" value="More than a year"><span>More than a year</span></label>
+          <label class="opt" data-st="box"><input type="radio" name="behind" value="I’d rather not say"><span>I’d rather not say</span></label>
+        </div><p class="err" id="e-behind"></p></fieldset>
+    </div>
+    <div class="letter" aria-labelledby="lt">
+      <h3 id="lt">Your email</h3>
+      <p class="meta"><span>To</span> hello@plainsunday.example</p>
+      <p class="meta"><span>Subject</span> <span id="m-sub"></span></p>
+      <div class="body" id="m-body"></div>
+      <div class="acts">
+        <a class="btn main" id="open" href="mailto:hello@plainsunday.example" data-st="box"><span>Open this in your email app</span></a>
+        <button class="btn" id="copy" type="button" data-st="box"><span>Copy the email</span></button>
+      </div>
+      <p class="after" id="after" role="status">Nothing is sent until you press send.</p>
+    </div>
+  </form>
+</section>
+</main>
+<footer class="end">
+  <canvas id="fold" aria-hidden="true"></canvas>
+  <p class="sr">P.S. It can wait until Monday.</p>
+  <p class="sign">Plain Sunday<br>Ines Halloran, Bristol<br><a href="mailto:hello@plainsunday.example" data-st="line">hello@plainsunday.example</a></p>
+</footer>
+</div>
+<script type="text/plain" id="map">/*MAP*/</script>
+<script type="text/plain" id="pic-a">/*PA*/</script><script type="text/plain" id="pic-b">/*PB*/</script><script type="text/plain" id="pic-c">/*PC*/</script><script type="text/plain" id="pic-d">/*PD*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

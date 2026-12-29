@@ -1,0 +1,74 @@
+<a class="skip" href="#start">Go to the three questions</a>
+<main id="top">
+<section class="hero" id="hero" aria-label="Plain Sunday">
+  <div class="floorstripe"></div>
+  <canvas id="sheet" aria-hidden="true"></canvas>
+  <header class="top"><a class="word" href="#top">Plain Sunday</a><nav aria-label="Page"><a class="ln" href="#do">What I do</a><a class="ln" href="#prices">Prices</a><a class="ln" href="#start">Three questions</a></nav></header>
+  <h1>Your books, <br>smoothed out.</h1>
+  <p class="lede">Bookkeeping for freelancers, by Ines&nbsp;Halloran in&nbsp;Bristol. <span class="nb">From £45 a month.</span></p>
+  <ol class="year vh" id="year" aria-label="The year woven into the sheet"></ol>
+  <div class="hem" id="hem"></div>
+  <button class="tab" id="tab" aria-label="Pull the hem to shake the sheet smooth"><i></i><b>Pull</b></button>
+  <div class="act"><button class="bt pale" id="shake"><span>Shake it smooth</span></button><p class="hint" id="hint">or take the hem in your hand</p><a class="ln next" href="#start">Go to the <br>three questions</a></div>
+  <p class="vh" role="status" id="said"></p>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="do" id="do">
+  <svg class="yarn" id="yarn" aria-hidden="true"><defs><mask id="pullthrough" maskUnits="userSpaceOnUse"><path id="yarnm"/></mask></defs><g mask="url(#pullthrough)"><path class="under"/><path class="over"/></g></svg>
+  <div class="sun" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="two"><h2>What I do</h2></div>
+  <article class="two job j1">
+    <div class="pic"><img src="img:emb_phone.webp" width="1120" height="1040" alt="Embroidered phone with a crooked photo of a train ticket to Leeds" draggable="false">
+      <dl class="lines"><div><dt>train to Leeds</dt><dd>Travel, 48.20</dd></div><div><dt>domain names</dt><dd>Website, 23.98</dd></div><div><dt>what was this?</dt><dd>I ask you, once</dd></div></dl></div>
+    <div class="say"><h3>Sort your receipts</h3><p>Take a photo on your phone and send it. Crooked, blurry, three in one picture: all fine. I read each one, name it and put it in its month.</p></div>
+  </article>
+  <article class="two job j2">
+    <div class="pic"><img src="img:emb_letter.webp" width="1280" height="940" alt="Embroidered envelope, invoice 031, marked paid" draggable="false"></div>
+    <div class="say"><h3>Chase unpaid invoices</h3><p>I write to the client, politely, and I keep writing until the money is in. You never have to send the awkward one.</p></div>
+  </article>
+  <article class="two job j3">
+    <div class="pic"><img src="img:emb_form.webp" width="1040" height="1200" alt="Embroidered form with four VAT quarters and the tax return ticked" draggable="false"></div>
+    <div class="say"><h3>File VAT and the tax return</h3><p>I fill them in, you read them, and they go off when you say yes. Then I tell you what to set aside, as one figure.</p></div>
+  </article>
+</section>
+
+<section class="prices" id="prices">
+  <div class="sun" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="two"><h2>What it costs</h2></div>
+  <div class="pile">
+    <picture><source media="(max-width:759px)" srcset="img:pile2.webp" width="860" height="2110"><img src="img:pile.webp" width="1440" height="1480" alt="A pile of folded linen: a thin pale layer for Light, a blue one for Steady and a deep one in ink for Full" draggable="false"></picture>
+    <article class="p1"><div class="nm"><h3>Light</h3><p class="amt">£45 <span>a month</span></p></div><div class="inc"><p>Up to 25 transactions</p><a class="ln" href="#start" data-plan="Light">Put Light in my email</a></div></article>
+    <article class="p2"><div class="nm"><h3>Steady</h3><p class="amt">£85 <span>a month</span></p></div><div class="inc"><p>Up to 100 transactions, <br>with VAT</p><a class="ln" href="#start" data-plan="Steady">Put Steady in my email</a></div></article>
+    <article class="p3"><div class="nm"><h3>Full</h3><p class="amt">£140 <span>a month</span></p></div><div class="inc"><p>Unlimited transactions, <br>with invoice chasing</p><a class="ln" href="#start" data-plan="Full">Put Full in my email</a></div></article>
+  </div>
+  <div class="two missed">
+    <div class="pic"><img src="img:heap.webp" width="1400" height="1000" alt="One cloth still lying in a heap" draggable="false"></div>
+    <div class="say"><h3>A missed year</h3><p class="amt">£220 <span>once</span></p><p>I go through it from the beginning and fold it in with the rest. After that you pay by the month, like everyone else.</p></div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <form class="two" id="ask" novalidate>
+    <div class="qs">
+      <h2>Three questions</h2>
+      <div class="q"><label for="name">Your name</label><span class="fd"><input id="name" name="name" autocomplete="name" autocapitalize="words" placeholder="Sam Okafor" maxlength="80"></span><p class="err" id="e-name" hidden></p></div>
+      <div class="q"><label for="work">Your work</label><span class="fd"><input id="work" name="work" autocomplete="organization-title" placeholder="Illustrator, mostly book covers" maxlength="140"></span><p class="err" id="e-work" hidden></p></div>
+      <fieldset class="q"><legend>How far behind are you?</legend><div class="strips" id="strips"></div><p class="after" id="after" aria-live="polite">Pick the strip that looks like yours.</p></fieldset>
+    </div>
+    <div class="mail">
+      <h3>Your email to me</h3>
+      <div class="sheet2"><p class="to"><span>To</span> hello@plainsunday.example</p><p class="to"><span>Subject</span> <b id="subj"></b></p><label class="vh" for="msg">The email. You can change it.</label><textarea id="msg" spellcheck="true"></textarea></div>
+      <button type="button" class="ln again" id="again" hidden>Write it again from my answers</button>
+      <div class="go"><a class="bt" id="open" href="mailto:hello@plainsunday.example"><span>Open it in my email app</span></a><button type="button" class="bt line" id="copy"><span>Copy the email</span></button></div>
+      <p class="note" id="note" role="status">This page sends nothing. You read it, change what you like and press send yourself.</p>
+    </div>
+  </form>
+</section>
+
+<footer class="end">
+  <div class="cloth"><div class="two"><div><p class="big">Nothing here needs you before Monday.</p><p class="who">Ines Halloran, bookkeeper for freelancers, Bristol<br><button class="ln mailme" id="mailme" type="button" title="Copies the address">hello@plainsunday.example</button> <span class="did" id="did" role="status"></span></p></div><div class="back"><a class="ln" href="#top">Back to the sheet</a></div></div></div>
+  <div class="tail" aria-hidden="true"></div>
+</footer>
+</main>

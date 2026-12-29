@@ -1,0 +1,56 @@
+<script>
+// thread by thread: every stitch is a short round line with its own light
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const K=2; // picture px per unit
+function mk(w,h){const c=document.createElement('canvas');c.width=w*K;c.height=h*K;const x=c.getContext('2d');x.scale(K,K);x.lineCap='round';return x;}
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const sh=(c,f)=>{const r=hex(c).map(v=>Math.max(0,Math.min(255,f>0?v+(255-v)*f:v*(1+f))));return `rgb(${r.map(Math.round)})`;};
+function stitch(x,ax,ay,bx,by,col,w,lum){const L=Math.hypot(bx-ax,by-ay);if(L<.6)return;const an=Math.atan2(by-ay,bx-ax);const li=lum+.10*Math.cos(2*(an+.9))+(R()-.5)*.10;
+ x.strokeStyle='rgba(8,24,54,.30)';x.lineWidth=w;x.beginPath();x.moveTo(ax+.9,ay+1.2);x.lineTo(bx+.9,by+1.2);x.stroke();
+ const g=x.createLinearGradient(ax,ay,bx,by);g.addColorStop(0,sh(col,-.34+li*.4));g.addColorStop(.22,sh(col,-.05+li));g.addColorStop(.5,sh(col,.10+li));g.addColorStop(.78,sh(col,-.05+li));g.addColorStop(1,sh(col,-.36+li*.4));x.strokeStyle=g;x.lineWidth=w;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke();
+ const nx=-Math.sin(an)*w*.2,ny=Math.cos(an)*w*.2,s=ny>0?-1:1;x.strokeStyle=`rgba(255,255,255,${.16+.14*R()})`;x.lineWidth=w*.22;x.beginPath();x.moveTo(ax+(bx-ax)*.16+nx*s,ay+(by-ay)*.16+ny*s);x.lineTo(ax+(bx-ax)*.84+nx*s,ay+(by-ay)*.84+ny*s);x.stroke();}
+// fill a shape with rows of thread at an angle; len = longest stitch (0 = satin, edge to edge)
+function fill(x,path,box,ang,col,{sp=1.75,w=2.05,len=26,lum=0,hole}={}){const [bx,by,bw,bh]=box,cx=bx+bw/2,cy=by+bh/2,D=Math.hypot(bw,bh)/2+4,c=Math.cos(ang),s=Math.sin(ang);let row=0;const probe=mk(1,1);probe.setTransform(1,0,0,1,0,0);const inn=(X,Y)=>probe.isPointInPath(path,X,Y)&&!(hole&&probe.isPointInPath(hole,X,Y));
+ for(let v=-D;v<D;v+=sp,row++){let st=null;const f=t=>[cx+c*t-s*v,cy+s*t+c*v];for(let t=-D;t<=D;t+=.7){const[p,q]=f(t),I=inn(p,q);if(I&&st===null)st=t;if((!I||t+.7>D)&&st!==null){const e=t-.7;if(e-st>1){if(!len){const j=()=>(R()-.5)*1.1;const a=f(st+j()),b=f(e+j());stitch(x,a[0],a[1],b[0],b[1],col,w,lum);}else{const off=((row*.382)%1)*len;let a=st;let n=Math.ceil((st+D-off)/len)*len-D+off;while(a<e-.2){const b=Math.min(e,Math.max(n,a+2.5));const P=f(a+(a===st?(R()-.5)*1:0)),Q=f(b+(b===e?(R()-.5)*1:0));stitch(x,P[0],P[1],Q[0],Q[1],col,w,lum);a=b;n+=len;}}}st=null;}}}}
+// satin edge along points
+function edge(x,pts,closed,wid,col,o={}){const P=pts.slice();if(closed)P.push(P[0]);for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L;for(let t=0;t<L;t+=1.55){const X=a[0]+dx*t,Y=a[1]+dy*t,j=(R()-.5)*.7,k=.8;stitch(x,X-dy*(wid/2+j)-dx*k,Y+dx*(wid/2+j)-dy*k,X+dy*(wid/2+j)+dx*k,Y-dx*(wid/2+j)+dy*k,col,1.95,o.lum||0);}}}
+function run(x,pts,col,l=9,gap=5,w=2.8){let acc=0;for(let i=0;i<pts.length-1;i++){}const S=[0];for(let i=1;i<pts.length;i++)S.push(S[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const at=d=>{let i=1;while(i<S.length-1&&S[i]<d)i++;const t=(d-S[i-1])/(S[i]-S[i-1]||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t];};for(let d=0;d+l<=S[S.length-1];d+=l+gap){const a=at(d),b=at(d+l);stitch(x,a[0],a[1],b[0],b[1],col,w,.04);}}
+const rr=(x,y,w,h,r)=>{const n=[];const arc=(cx,cy,a0)=>{for(let i=0;i<=6;i++){const a=a0+i/6*Math.PI/2;n.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}};arc(x+w-r,y+r,-Math.PI/2);arc(x+w-r,y+h-r,0);arc(x+r,y+h-r,Math.PI/2);arc(x+r,y+r,Math.PI);return n;};
+const rot=(p,a,cx,cy)=>p.map(([x,y])=>[cx+(x-cx)*Math.cos(a)-(y-cy)*Math.sin(a),cy+(x-cx)*Math.sin(a)+(y-cy)*Math.cos(a)]);
+const pa=p=>{const q=new Path2D();p.forEach((v,i)=>i?q.lineTo(...v):q.moveTo(...v));q.closePath();return q;};const bb=p=>{const X=p.map(v=>v[0]),Y=p.map(v=>v[1]);const a=Math.min(...X),b=Math.min(...Y);return[a,b,Math.max(...X)-a,Math.max(...Y)-b];};
+const F=(x,p,ang,col,o)=>fill(x,pa(p),bb(p),ang,col,o);
+// lettering in satin: the glyph is the shape, filled with short level threads
+function word(x,t,px,X,Y,col,a=0,face='Hedvig Letters Serif',o={}){const m=mk(1,1);const c=document.createElement('canvas');const S=3;m.font=`${px}px "${face}"`;const w=m.measureText(t).width;c.width=(w+8)*S;c.height=px*1.5*S;const g=c.getContext('2d',{willReadFrequently:true});g.scale(S,S);g.font=`${px}px "${face}"`;g.fillText(t,4,px*1.1);const d=g.getImageData(0,0,c.width,c.height).data,on=(u,v)=>{const i=((v*S|0)*c.width+(u*S|0))*4;return d[i+3]>120;};const ca=Math.cos(a),sa=Math.sin(a),T=(u,v)=>[X+(u-4)*ca-(v-px*1.1)*sa,Y+(u-4)*sa+(v-px*1.1)*ca];const sl=.35;
+ for(let v=0;v<px*1.5;v+=o.sp||1.25){let st=null;for(let u=0;u<w+8;u+=.33){const I=on(u,v);if(I&&st===null)st=u;if(!I&&st!==null){const A=T(st-.5,v+sl),B=T(u+.3,v-sl);if(u-st>.7)stitch(x,A[0],A[1],B[0],B[1],col,o.w||1.5,o.lum||0);st=null;}}}return w;}
+const INK='#1b2f55',DEEP='#13213b',WHITE='#eef4f9',PALE='#c3d6e8',MID='#6d92b8',STEEL='#4a6d96';
+const line=(a,b,n=24)=>Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);
+const bez=(p,n=60)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]];});
+function phone(){const x=mk(560,520),a=-.13,cx=250,cy=262;const body=rot(rr(130,24,244,470,34),a,cx,cy),scr=rot(rr(146,62,212,376,8),a,cx,cy);
+ F(x,body,a+.9,DEEP,{len:30});F(x,scr,a+.05,MID,{len:34});
+ // the table in the photo, darker corner
+ const tk=rot(rot(rr(120,176,300,128,6),.30,270,240),0,cx,cy);const clip=mk(560,520);F(clip,tk,.30+1.35,WHITE,{len:0,lum:.03});
+ const X=clip;word(X,'LEEDS',44,163,218,INK,.30,'Hedvig Letters Sans');word(X,'48.20',30,300,262+16,STEEL,.30,'Hedvig Letters Sans');run(X,rot(line([140,276],[260,276]),.30,270,240),STEEL,7,4,2);run(X,rot(line([140,290],[230,290]),.30,270,240),STEEL,7,4,2);
+ // only what the lens sees
+ const m=document.createElement('canvas');m.width=x.canvas.width;m.height=x.canvas.height;const mx=m.getContext('2d');mx.scale(K,K);mx.fill(pa(scr));mx.globalCompositeOperation='source-in';mx.setTransform(1,0,0,1,0,0);mx.drawImage(clip.canvas,0,0);
+ x.save();x.setTransform(1,0,0,1,0,0);x.shadowColor='rgba(10,26,56,.55)';x.shadowBlur=14;x.shadowOffsetX=8;x.shadowOffsetY=10;x.drawImage(m,0,0);x.restore();
+ edge(x,scr,true,5,STEEL,{lum:-.1});edge(x,body,true,8,INK,{lum:.06});
+ const sb=rot(rr(230,449,44,30,14),a,cx,cy);F(x,sb,a,PALE,{len:0});
+ return x;}
+function letter(){const x=mk(640,470),a=.07,cx=320,cy=250;const B=rot([[70,110],[560,110],[560,410],[70,410]],a,cx,cy);F(x,B,a+.02,WHITE,{len:30});
+ const fl=rot([[70,110],[560,110],[334,282],[296,282]],a,cx,cy);x.save();x.shadowColor='rgba(10,26,56,.45)';x.shadowBlur=16;x.shadowOffsetY=10;x.shadowOffsetX=5;x.fillStyle=PALE;x.fill(pa(fl));x.restore();F(x,fl,a+Math.PI/2,PALE,{len:0,lum:.05});
+ edge(x,rot([[70,110],[296,282],[334,282],[560,110]],a,cx,cy),false,5,MID);edge(x,B,true,7,STEEL);
+ const w=rot([[122,322],[318,322],[318,374],[122,374]],a,cx,cy);word(x,'Invoice 031',42,...rot([[108,378]],a,cx,cy)[0],INK,a);
+ word(x,'paid',58,...rot([[424,378]],a,cx,cy)[0],STEEL,a);edge(x,rot(line([430,392],[528,392],1),a,cx,cy),false,5,STEEL);
+ return x;}
+function form(){const x=mk(520,600),a=-.045,cx=260,cy=300;const pg=rot([[56,40],[464,40],[464,560],[56,560]],a,cx,cy);const back=rot(pg,.075,cx,cy);F(x,back,a+1.6,PALE,{len:28,lum:-.05});edge(x,back,true,5,MID);
+ x.save();x.shadowColor='rgba(10,26,56,.42)';x.shadowBlur=16;x.shadowOffsetX=7;x.shadowOffsetY=9;x.fillStyle=WHITE;x.fill(pa(pg));x.restore();F(x,pg,a+1.571,WHITE,{len:32});edge(x,pg,true,7,STEEL);
+ const T=(p)=>rot([p],a,cx,cy)[0];word(x,'VAT',74,...T([92,128]),INK,a);
+ const rows=[['Jan to Mar',188],['Apr to Jun',240],['Jul to Sep',292],['Oct to Dec',344]];for(const[t,y]of rows){word(x,t,31,...T([92,y]),STEEL,a,'Hedvig Letters Sans');edge(x,rot([[374,y-13],[388,y+2],[418,y-34]],a,cx,cy),false,8.5,INK);}
+ edge(x,rot(line([92,388],[428,388],1),a,cx,cy),false,4,MID);word(x,'Tax return',52,...T([92,462]),INK,a);word(x,'the whole year',31,...T([92,510]),STEEL,a,'Hedvig Letters Sans');edge(x,rot([[366,466],[386,490],[430,436]],a,cx,cy),false,12,INK);
+ return x;}
+(async()=>{for(const[n,f]of[['Hedvig Letters Serif','serif'],['Hedvig Letters Sans','sans']]){const ff=new FontFace(n,`url(node_modules/@fontsource/hedvig-letters-${f}/files/hedvig-letters-${f}-latin-400-normal.woff2)`);await ff.load();document.fonts.add(ff);}
+window.__out={_phone:phone().canvas.toDataURL(),_letter:letter().canvas.toDataURL(),_form:form().canvas.toDataURL()};
+// weave tile, transparent, repeats
+const n=108,s=256/n,c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),im=x.createImageData(512,512);const h=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v);},ns=(u,p,k)=>{u=((u%p)+p)%p;const i=Math.floor(u),f=u-i,g=f*f*(3-2*f);return h(i,k)*(1-g)+h((i+1)%p,k)*g;};
+for(let j=0;j<512;j++)for(let i=0;i<512;i++){const u=i/2/s,v=j/2/s,a=Math.floor(u),b=Math.floor(v),fu=u-a-.5,fv=v-b-.5,par=(a+b)&1,ac=par?fv:fu,al=par?fu:fv,id=par?b+300:a,r=par?u:v;const sl=h(id,7)>.45?Math.max(0,(ns(r/108*9,9,id)-.72)/.28):0;let l=(h(id,3)-.5)*.13+(ns(r/108*22,22,id+50)-.5)*.10+sl*.16+(1-ac*ac*2.6)*(.62+.38*Math.cos(al*3.1416))*.30-.21;const o=(j*512+i)*4,A=Math.min(1,Math.abs(l));im.data[o]=im.data[o+1]=im.data[o+2]=l>0?255:0;if(l<=0){im.data[o]=16;im.data[o+1]=40;im.data[o+2]=84;}im.data[o+3]=255*A*.8;}
+x.putImageData(im,0,0);window.__out._weave=c.toDataURL();})().catch(e=>window.__out='ERR '+(e.stack||e));
+</script>

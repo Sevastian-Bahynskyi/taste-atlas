@@ -1,0 +1,3 @@
+import {createRequire} from 'module';
+const pw=createRequire('/Users/seva/Developer/personal/Anna/it-takes-2/package.json')('playwright');
+for(const n of ['webkit','firefox']){try{const b=await pw[n].launch();const p=await b.newPage({viewport:{width:1280,height:800}});p.on('pageerror',e=>console.log(n,'ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(n,m.text()));await p.goto('file://'+process.cwd()+'/dev.html');await p.waitForTimeout(3000);await p.evaluate(()=>{__ft.S.push=.37;__ft.S.pushT=1e9});await p.waitForTimeout(2500);await p.screenshot({path:`s-${n}.png`});await b.close();console.log(n,'ok')}catch(e){console.log(n,'not here:',e.message.split('\n')[0])}}

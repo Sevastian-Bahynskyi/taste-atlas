@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penhale Physiotherapy, Carrow Bridge</title>
+<meta name="description" content="Judith Penhale, physiotherapist in Carrow Bridge. Necks, shoulders, elbows, backs, hips, knees and ankles. First appointment 50 minutes, £68.">
+<meta name="theme-color" content="#c6d5dc">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#cost">Skip to prices</a>
+
+<section class="hero" id="top" aria-labelledby="h1">
+  <header class="bar">
+    <a class="name" href="#top">Penhale Physiotherapy</a>
+    <nav aria-label="Main">
+      <a href="#cost">What it costs</a>
+      <a href="#first">The first visit</a>
+      <a href="#find">Where I am</a>
+      <a class="navbook" href="#book">Book</a>
+    </nav>
+  </header>
+
+  <div class="stage" id="stage"><canvas id="fig" role="img" aria-label="A blue paper figure with brass pins at its joints, seen from the side. Use the list of joints and the slider beside it to move it."></canvas></div>
+
+  <h1 id="h1">Show me where it&nbsp;hurts.</h1>
+
+  <div class="lead">
+    <p>I’m Judith Penhale, a physiotherapist in Carrow Bridge. Take hold of the figure and move the part that bothers you to where it&nbsp;stops.</p>
+    <p class="act"><a class="tab" href="#book">Book a first appointment</a><span class="price">50 minutes, £68</span></p>
+  </div>
+
+  <div class="treat">
+    <h2 id="treatH">What I treat</h2>
+    <ul class="joints" id="joints" aria-labelledby="treatH"></ul>
+    <noscript><p>Neck, shoulder, elbow and wrist, lower back, hip, knee, ankle and foot. To book, write to hello@physio.example.</p></noscript>
+    <div class="reading" id="reading">
+      <p class="stop" id="stop" aria-live="polite"></p>
+      <label class="slide"><span class="vh" id="slideL">How far it moves</span><input type="range" id="range" aria-labelledby="slideL"></label>
+      <p class="see" id="see"></p>
+      <p class="usual" id="usual"></p>
+      <p><a class="line" href="#book" id="bookFor"></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cost" id="cost" aria-labelledby="costH">
+  <div class="costtop">
+    <h2 id="costH">What it costs</h2>
+    <table>
+      <caption class="vh">Prices</caption>
+      <tbody>
+        <tr><th scope="row">First appointment</th><td>50 minutes</td><td class="p">£68</td></tr>
+        <tr><th scope="row">Every visit after that</th><td>35 minutes</td><td class="p">£52</td></tr>
+        <tr><th scope="row">At your home, within five miles</th><td>50 minutes</td><td class="p">£84</td></tr>
+        <tr><th scope="row">Letter to your GP or insurer</th><td></td><td class="p">no charge</td></tr>
+      </tbody>
+    </table>
+    <div class="terms">
+      <p>You pay after each visit, by card or cash. There are no packages to buy in advance.</p>
+      <p>Moving or cancelling is free until 24 hours before. After that it is half the price of the visit.</p>
+    </div>
+  </div>
+  <div class="course">
+    <p class="courseline" id="courseline"></p>
+    <ol class="row" id="row"></ol>
+    <p class="small" id="courseNote">This is what is usual, not a promise. If you are better sooner, you stop sooner.</p>
+  </div>
+</section>
+
+<section class="first" id="first" aria-labelledby="firstH">
+  <h2 id="firstH">The first visit, minute by&nbsp;minute</h2>
+  <img class="hands" src="{{hands}}" width="1536" height="1024" alt="Two hands supporting a man’s raised arm, one under the elbow and one on the shoulder.">
+  <ol class="ruler">
+    <li style="--m:10"><b>10 minutes</b><span>You tell me what happened and what you would like to do again.</span></li>
+    <li style="--m:15"><b>15 minutes</b><span>You move, I watch. Then I test the joint with my hands and say what I think it is.</span></li>
+    <li style="--m:15"><b>15 minutes</b><span>The first treatment, on the table or on your feet.</span></li>
+    <li style="--m:10"><b>10 minutes</b><span>Two or three exercises, practised once, written down for you.</span></li>
+  </ol>
+  <div class="who">
+    <img src="{{judith}}" width="1024" height="1536" alt="Judith Penhale sitting on a wooden stool in her treatment room, a blue paper figure on the wall behind her.">
+    <div class="whotext">
+      <p class="big">Most people arrive worried they have broken something for good. They&nbsp;rarely&nbsp;have.</p>
+      <p>I have been a physiotherapist for thirty years, twelve of them on a hospital orthopaedic ward. I opened this room in 2014 because I wanted to see the same person from the first visit to the last.</p>
+      <dl>
+        <dt>Referral</dt><dd>You don’t need one.</dd>
+        <dt>What to wear</dt><dd>Shorts for a hip, knee or ankle. A vest or loose top for a neck, shoulder or back.</dd>
+        <dt>What to bring</dt><dd>Scan reports or hospital letters, if you have them.</dd>
+        <dt>Not here</dt><dd>I don’t treat children under twelve or pelvic floor problems. Write anyway and I will tell you who does.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="room" aria-label="The treatment room">
+  <img src="{{room}}" width="1536" height="1024" alt="The treatment room: a blue table with a white sheet, wooden wall bars, a stool and a tall window." loading="lazy">
+  <p>One room, one patient at a time, and nobody waiting outside the&nbsp;door.</p>
+</section>
+
+<section class="book" id="book" aria-labelledby="bookH">
+  <form id="form" novalidate>
+    <h2 id="bookH">Book a first appointment</h2>
+    <p class="how">Answer three things and I’ll have an email ready for you to send. I reply the same working day with a time.</p>
+
+    <fieldset>
+      <legend>What hurts?</legend>
+      <div class="chips" id="fJoint"></div>
+      <div class="sidew" id="fSideW" role="group" aria-labelledby="sideL"><p id="sideL">Which side?</p><div class="chips" id="fSide"></div></div>
+      <p class="go" id="fGo"><a class="line" href="#stage"></a></p>
+      <label class="tick" id="fShowWrap"><input type="checkbox" id="fShow"><canvas id="formfig" aria-hidden="true"></canvas><span id="fShowT"></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>When could you come? <small>Choose as many as you like</small></legend>
+      <div class="when" id="when"></div>
+    </fieldset>
+
+    <fieldset class="last">
+      <legend class="vh">About you</legend>
+      <label class="f"><span>Your name</span><input id="fName" type="text" autocomplete="name" aria-describedby="nameErr"><em id="nameErr" hidden>Please add your name, so I know who is writing.</em></label>
+      <label class="f"><span><span id="noteL">Anything I should know </span><small id="noteS">if you like</small></span><textarea id="fNote" rows="3"></textarea></label>
+    </fieldset>
+  </form>
+
+  <div class="letterwrap">
+    <article class="letter" aria-label="Your email draft">
+      <dl><dt>To</dt><dd>hello@physio.example</dd><dt>Subject</dt><dd id="lSub"></dd></dl>
+      <div id="lBody"></div>
+    </article>
+    <p class="act"><a class="tab" id="open" href="mailto:hello@physio.example">Open this as an email</a><button class="line" type="button" id="copy">Copy the text</button></p>
+    <p class="status" id="status" role="status">Nothing is sent from this page. You read the draft and send it yourself.</p>
+  </div>
+</section>
+
+<section class="find" id="find" aria-labelledby="findH">
+  <img src="{{door}}" width="1024" height="1536" alt="A blue front door in a stone house, one step up, with a handrail." loading="lazy">
+  <div class="findtext">
+    <h2 id="findH">The blue door on Chapel&nbsp;Row</h2>
+    <div class="cols">
+      <p>9 Chapel Row<br>Carrow Bridge<br><a href="mailto:hello@physio.example">hello@physio.example</a></p>
+      <p>Monday, Tuesday, Thursday<br>8 am to 6 pm<br>Friday, 8 am to 1 pm</p>
+      <p>Two steps up, with a rail. If steps are hard for you, tell me and I will come to your home for the price of a normal first visit.</p>
+    </div>
+    <div class="urgent">
+      <h3>Please don’t wait for me if</h3>
+      <ul>
+        <li>your back pain comes with numbness between the legs, or trouble with your bladder or bowels</li>
+        <li>you can’t put weight on a leg after a fall</li>
+        <li>your calf is hot and swollen, or you have pain in your chest</li>
+      </ul>
+      <p>Go to A&amp;E or call 999. If you are unsure, call 111.</p>
+    </div>
+    <p class="end">Penhale Physiotherapy</p>
+  </div>
+</section>
+<script>/*JS*/</script>
+</body>
+</html>

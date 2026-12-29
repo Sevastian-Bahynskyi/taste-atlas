@@ -1,0 +1,6 @@
+<canvas id=c width=1400 height=1000></canvas><script src=cloth.js></script><script>
+(async()=>{const s=new Float32Array(await (await fetch('r2.f32')).arrayBuffer()),folds=new Float32Array(s.length);for(let i=0;i<s.length/3;i++){folds[i*3]=s[i*3]-i%720;folds[i*3+1]=s[i*3+1]-Math.floor(i/720);folds[i*3+2]=s[i*3+2]}
+const cv=document.getElementById('c');const C=Cloth(cv,{folds,scale:1,keep:true,shadow:4096});const im=new Image();im.src='light2.png';await im.decode();C.light(im);
+C.S.view=[70,20,630,450];C.S.cam=[380,-500,900];C.S.W=[-900,0,80,360];C.S.R=[1,0,0,0];C.S.stripe=[330,9,0,0];C.S.pitch=1.35;C.S.gobo=[0,0,1,0];C.S.floor=.62;C.S.baked=1;C.S.albedo=.84;C.fit();C.mesh(0,720,480);
+C.setLM(C.lightM(C.SUN,[60,720,-30,480,0,75]));C.draw();window.__out=cv.toDataURL('image/png');})().catch(e=>window.__out='ERR '+(e.stack||e));
+</script>

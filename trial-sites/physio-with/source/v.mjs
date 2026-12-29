@@ -1,0 +1,10 @@
+import {createRequire} from 'node:module';
+const {chromium}=createRequire('/Users/seva/Developer/personal/Anna/it-takes-2/package.json')('playwright');
+const b=await chromium.launch({args:['--use-angle=metal','--enable-gpu']}); const U=process.argv[2];
+const shot=async(n,vp,f,o={})=>{const c=await b.newContext({viewport:vp,...o});const p=await c.newPage();p.on('pageerror',e=>console.log(n,e.message));await p.goto(U);await p.waitForTimeout(700);if(f)await f(p);await p.screenshot({path:`shots/v-${n}.png`});console.log(n,'overflow',await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth));await c.close()};
+const to=(s,b='start',go)=>async p=>{if(go){await p.click('.sign[data-id=neck] button');await p.waitForTimeout(1500)}await p.evaluate(([s,b])=>document.querySelector(s).scrollIntoView({behavior:'instant',block:b}),[s,b]);await p.waitForTimeout(1300)};
+await shot('yard-w',{width:1440,height:900},to('.yard','end'));await shot('yard-s',{width:1440,height:900},to('.yard','end',1));
+await shot('yard-p',{width:390,height:844},to('.yard','end'));await shot('side',{width:844,height:390});await shot('z',{width:195,height:422});
+await shot('side2',{width:844,height:390},async p=>{await p.click('.sign[data-id=knee] button');await p.waitForTimeout(2500)});
+await shot('days',{width:1440,height:900},to('#days'));await shot('tab',{width:820,height:1180});await shot('tab2',{width:820,height:1180},async p=>{await p.click('.sign[data-id=back] button');await p.waitForTimeout(2500)});
+await b.close();

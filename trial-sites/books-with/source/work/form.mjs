@@ -1,0 +1,10 @@
+import {launch} from './pw.mjs';const[,,out,w,h]=process.argv;const b=await launch();const c=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:1,hasTouch:+w<700,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();p.on('pageerror',e=>console.log('PE',e.stack.slice(0,900)));p.on('console',m=>console.log(m.text().slice(0,300)));
+await p.goto('file://'+process.cwd()+'/../site/index.html');await p.waitForTimeout(1300);
+await p.locator('#prices').scrollIntoViewIfNeeded();await p.evaluate(()=>{const r=document.querySelector('.pile').getBoundingClientRect();scrollBy({top:r.top-140,behavior:'instant'})});await p.waitForTimeout(500);await p.screenshot({path:out+'-1prices.png'});
+await p.click('[data-plan=Steady]');await p.waitForTimeout(1600);await p.screenshot({path:out+'-2start.png'});
+await p.click('#open');await p.waitForTimeout(900);await p.screenshot({path:out+'-3early.png'});console.log('focus',await p.evaluate(()=>document.activeElement.id));
+await p.keyboard.type('  Noor   Haddad ');await p.keyboard.press('Enter');await p.keyboard.type('Translator, Arabic and French.');await p.click('#copy');await p.waitForTimeout(400);console.log('focus',await p.evaluate(()=>document.activeElement.name+' '+document.querySelector('#after').textContent));
+await p.keyboard.press('ArrowDown');await p.waitForTimeout(1600);await p.screenshot({path:out+'-4strip.png'});await p.click('.strip:nth-child(5)');await p.waitForTimeout(1500);
+await p.click('#copy');await p.waitForTimeout(300);console.log(JSON.stringify(await p.evaluate(()=>navigator.clipboard.readText().catch(e=>'x'+e))));console.log(await p.getAttribute('#open','href'));
+await p.screenshot({path:out+'-5shut.png'});await p.click('#msg');await p.keyboard.type('PS hello ');await p.fill('#name','Noor H');await p.waitForTimeout(200);console.log('own kept',await p.evaluate(()=>document.querySelector('#msg').value.includes('PS hello')),'again visible',await p.isVisible('#again'));await p.click('#again');console.log((await p.inputValue('#msg')).slice(0,60));
+await b.close();

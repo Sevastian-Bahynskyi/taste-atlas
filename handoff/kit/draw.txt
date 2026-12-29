@@ -1,0 +1,6 @@
+Drawn 2026-12-29T02:20:59 from three lists (calm, everyday, wild)
+practice, calm: a physiotherapist
+practice, wild: an arcade bar
+short: a hearing clinic | a bicycle repair shop | a circus school
+detailed: a bookkeeper for freelancers | a cheese shop | a record label
+spare: an ice cream maker | an escape room

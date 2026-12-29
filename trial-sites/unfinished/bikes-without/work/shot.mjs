@@ -1,0 +1,3 @@
+import { createRequire } from 'module';
+const { chromium } = createRequire('/Users/seva/Developer/personal/Anna/it-takes-2/package.json')('playwright');
+export async function open(w, h, o = {}) { const b = await chromium.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }); const c = await b.newContext({ viewport: { width: w, height: h }, ...o }); const p = await c.newPage(); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.type(), m.text().slice(0, 300))); p.on('pageerror', (e) => console.log('ERR', e.message)); return { b, p, c }; }

@@ -1,0 +1,3 @@
+# film.sh out cols files...
+out=$1;cols=$2;shift 2;n=$#;in="";for f in "$@";do in="$in -i s-$f.png";done
+rows=$(( (n+cols-1)/cols ));ffmpeg -y -loglevel error $in -filter_complex "$(for i in $(seq 0 $((n-1)));do printf "[$i]";done)xstack=inputs=$n:layout=$(for i in $(seq 0 $((n-1)));do c=$((i%cols));r=$((i/cols));x=0;[ $c -gt 0 ]&&x=$(printf 'w0+%.0s' $(seq 1 $c)|sed 's/+$//');y=0;[ $r -gt 0 ]&&y=$(printf 'h0+%.0s' $(seq 1 $r)|sed 's/+$//');printf "%s_%s" $x $y;[ $i -lt $((n-1)) ]&&printf "|";done),scale=2000:-1" $out

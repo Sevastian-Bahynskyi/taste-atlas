@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Yowl, music other people find a bit much</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Yowl is a small independent record label in Leeds. Grab the Y, the O, the W or the L and it sings. Order the records on LP, tape or download.">
+<meta name="theme-color" content="#d3cc6a">
+<meta property="og:title" content="Yowl, music other people find a bit much">
+<meta property="og:description" content="Grab a letter. It sings. Then buy a record.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__OG__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='30' ry='31' fill='%23b5471b'/%3E%3Cellipse cx='32' cy='34' rx='17' ry='21' fill='%23c8453f'/%3E%3Cellipse cx='32' cy='35' rx='13' ry='17' fill='%231b0506'/%3E%3Cpath d='M21 25h7v9h-6zM29 20h7v11h-7zM37 25h6l-1 9h-5z' fill='%23fff0d6'/%3E%3C/svg%3E">
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<section id="stage" aria-label="The choir">
+<canvas id="flesh" role="img" aria-label="Four enormous animals shaped like the letters Y, O, W and L, with open mouths, teeth and wet eyes"></canvas>
+<div id="keys"></div>
+<p id="grab"><b>Grab me</b><span>Pull up, pull wide, let go. Tap to shut me up.</span></p>
+<p id="how">Up: higher.<br>Wide: aah.<br>Tap: hush.</p>
+</section>
+<div id="board">
+<h1 class="sr">Yowl, independent record label, Leeds</h1>
+<p id="who">Yowl is a small independent record label in Leeds. We release music other people find a bit much.</p>
+<nav aria-label="Releases">__RELS__</nav>
+<div id="now" aria-live="polite">
+<h2 id="ttl">Teeth for Rent</h2>
+<p class="meta"><span id="by">Mother Ditch.</span> <span id="desc">Slow, filthy gospel</span><span class="pr">LP £22, tape £9, download £7. UK post £4.</span></p>
+</div>
+<button id="order" class="lips" type="button"><span class="lab">Order it</span></button>
+<div id="acts"><button id="demo" class="hum" type="button">Send us a demo</button></div>
+<button id="mute" class="lips" type="button" aria-pressed="false"><span class="lab">Mute</span></button>
+</div>
+</main>
+
+<section id="porder" class="throat" role="dialog" aria-modal="true" aria-labelledby="otitle" hidden>
+<button class="out" type="button">Climb out</button>
+<div class="scroll"><div class="gut">
+<div><h2 id="otitle" tabindex="-1">Teeth for Rent</h2><p class="lead" id="oby">Mother Ditch, YOWL 021</p><p>You write the order here and send it from your own email. We write back about paying, then post it from Leeds.</p></div>
+<div>
+<form id="oform" class="fill" novalidate>
+__FMTS__
+<p id="sum" aria-live="polite"></p><em class="er" id="oerr0" role="alert"></em>
+<label class="fld"><span>Your name</span><input id="oname" autocomplete="name"><em class="er" id="oerr1" role="alert"></em></label>
+<label class="fld" id="addr"><span>Where to post it <small>in the UK</small></span><textarea id="oaddr" autocomplete="street-address" rows="3"></textarea><em class="er" id="oerr2" role="alert"></em></label>
+<button id="owrite" class="lips" type="submit"><span class="lab">Write my order</span></button>
+</form>
+__READY__
+</div></div></div></section>
+
+<section id="pdemo" class="throat" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+<button class="out" type="button">Climb out</button>
+<div class="scroll"><div class="gut">
+<div><h2 id="dtitle" tabindex="-1">Feed us your demo</h2><p class="lead">We listen to everything on the first Monday of the month. <span class="mon"></span></p></div>
+<div>
+<form id="dform" class="fill" novalidate>
+<label class="fld"><span>Band name</span><input id="dname" autocomplete="organization"><em class="er" id="derr1" role="alert"></em></label>
+<label class="fld"><span>A link to the music</span><input id="dlink" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false"><em class="er" id="derr2" role="alert"></em></label>
+<label class="fld"><span>Describe it badly</span><textarea id="dbad" rows="3"></textarea><em class="er" id="derr3" role="alert"></em></label>
+<button class="lips" type="submit"><span class="lab">Write the email</span></button>
+</form>
+__READY__
+</div>
+<div><p>Yowl is a small independent record label in Leeds. We release music other people find a bit much.</p></div></div></div></section>
+<script>__JS__</script>
+</body>
+</html>

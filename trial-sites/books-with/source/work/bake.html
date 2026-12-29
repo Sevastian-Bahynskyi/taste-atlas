@@ -1,0 +1,25 @@
+<canvas id=c width=1440 height=1920></canvas><script src=cloth.js></script><script>
+(async()=>{const folds=new Int16Array(await (await fetch('rumple.i16')).arrayBuffer());
+const cv=document.getElementById('c');const C=Cloth(cv,{folds,keep:true,shadow:4096});const gl=C.gl;gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_color_buffer_half_float');
+C.S.view=[0,0,720,480];C.mesh(0,720,480);C.S.W=[-900,0,80,360];C.S.R=[1,0,0,0];
+const VU=C.COMMON+`uniform int uStep; uniform vec2 uGrid; out vec3 vP,vN; void main(){int cols=int(uGrid.x); ivec2 c=ivec2(gl_VertexID%cols,gl_VertexID/cols)*uStep; vec4 p=sheet(c); vec3 a=sheet(c+ivec2(1,0)).xyz-sheet(c-ivec2(1,0)).xyz,b=sheet(c+ivec2(0,1)).xyz-sheet(c-ivec2(0,1)).xyz; vN=cross(a,b);vP=p.xyz;gl_Position=vec4((vec2(c)+.5)/vec2(720.,480.)*2.-1.,0.,1.);}`;
+const FU=`#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 vP,vN; out vec4 o; uniform sampler2DShadow uS; uniform mat4 uL; uniform vec3 uD; uniform float uM; uniform float uSoft;
+void main(){vec3 N=normalize(vN); vec4 l=uL*vec4(vP+N*sign(dot(N,uD))*.35,1.);vec3 s=l.xyz*.5+.5;float v=0.;for(int i=0;i<4;i++)v+=texture(uS,vec3(s.xy+(vec2(i&1,i>>1)-.5)*uSoft*.5,s.z-.0035));v*=.25;float c=max(dot(N,uD),0.);o=uM>.5?vec4(0.,0.,v,1.)*vec4(1.,1.,1./128.,1.):vec4(v*c/64.,c/64.,0.,1.);}`;
+const PU=C.prog(VU,FU);const W=1440,H=960;const acc=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,acc);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,W,H,0,gl.RGBA,gl.HALF_FLOAT,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+const fa=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fa);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,acc,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!=gl.FRAMEBUFFER_COMPLETE)throw 'fb';gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+const n3=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
+function pass(d,sun){const lm=C.lightM(d,[0,720,-30,480,0,45]);C.setLM(lm);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,null);
+gl.bindFramebuffer(gl.FRAMEBUFFER,C.fb);gl.viewport(0,0,C.SZ,C.SZ);gl.clear(gl.DEPTH_BUFFER_BIT);C.common(C.P2);gl.drawElements(gl.TRIANGLES,C.count,gl.UNSIGNED_INT,0);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fa);gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,C.T.S);gl.bindSampler(3,C.sCmp);C.common(PU);gl.uniform3f(PU.u.uD,...d);gl.uniform1f(PU.u.uM,sun?1:0);gl.drawElements(gl.TRIANGLES,C.count,gl.UNSIGNED_INT,0);gl.disable(gl.BLEND);gl.finish();}
+const S=C.SUN,sx=n3([-S[1],S[0],0]),sy=[-S[2]*S[0]/Math.hypot(S[0],S[1]),-S[2]*S[1]/Math.hypot(S[0],S[1]),Math.hypot(S[0],S[1])];
+for(let i=0;i<128;i++){const a=((i*.7548777)%1-.5)*.16,b=((i*.5698403)%1-.5)*.24;pass(n3([0,1,2].map(k=>S[k]+sx[k]*a+sy[k]*b)),true);}
+for(let i=0;i<420;i++){const z=.04+.95*(i+.5)/420,r=Math.sqrt(1-z*z),a=i*2.399963;pass([r*Math.cos(a),r*Math.sin(a),z],false);if(i%60==0)await new Promise(r=>setTimeout(r));}
+const show=C.prog(`#version 300 es
+out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);u=p;gl_Position=vec4(p*2.-1.,0.,1.);}`,`#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D a;void main(){vec2 q=vec2(u.x,fract(u.y*2.));vec4 t=texture(a,q);float v=u.y<.5?t.b:t.r/max(t.g,1e-4);o=vec4(vec3(v),1.);}`);
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.viewport(0,0,1440,1920);gl.useProgram(show.p);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,acc);gl.uniform1i(show.u.a,5);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+// rows: canvas bottom = sun; file is written so that texture row 0 = hem of sun
+const c2=document.createElement('canvas');c2.width=1440;c2.height=1920;const x=c2.getContext('2d');x.translate(0,1920);x.scale(1,-1);x.drawImage(cv,0,0);
+window.__out=c2.toDataURL('image/png');window.__err=gl.getError();})().catch(e=>window.__out='ERR '+(e.stack||e));
+</script>

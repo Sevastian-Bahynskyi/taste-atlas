@@ -1,0 +1,8 @@
+import {createRequire} from 'module';const pw=createRequire('/Users/seva/Developer/personal/Anna/it-takes-2/package.json')('playwright');
+const b=await pw.chromium.launch({headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});let ok=0,log=[];
+await Promise.all([...Array(14)].map(async(_,i)=>{const w=1440,h=900;const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>log.push(e.message));await p.goto('file://'+process.cwd()+'/../site/index.html');await p.waitForTimeout(900+i*13);
+ if(i%8<4)await p.click('#shake');else{const r=await p.evaluate(()=>{document.querySelector('#hem').scrollIntoView({block:'center',behavior:'instant'});const q=document.querySelector('#hem').getBoundingClientRect();return [q.x+q.width*.6,q.y+q.height*.4]});await p.mouse.move(...r);if(i<8)await p.mouse.click(...r);else{await p.mouse.down();await p.mouse.move(r[0]-10,r[1]-200,{steps:9});await p.mouse.up();}}
+ await p.waitForTimeout(5500);const s=await p.evaluate(()=>document.body.classList.contains('smooth'));ok+=s;if(!s)log.push([i,w]);
+ if(i===13||i===15){/* pull again after smooth */const r=await p.evaluate(()=>{const q=document.querySelector('#hem').getBoundingClientRect();return [q.x+q.width*.5,q.y+q.height*.4]});await p.mouse.move(...r);await p.mouse.down();await p.mouse.move(r[0],r[1]-60,{steps:5});await p.waitForTimeout(200);await p.screenshot({path:'again.png'});await p.mouse.up();await p.waitForTimeout(900);await p.screenshot({path:'again2.png'});log.push('again '+await p.evaluate(()=>document.body.className));}
+ await p.close();}));
+console.log(ok,'of 16',log);await b.close();

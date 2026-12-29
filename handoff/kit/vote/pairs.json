@@ -1,0 +1,50 @@
+[
+ {
+  "key": "arcade",
+  "name": "Arcade bar",
+  "kind": "very wild, long detailed message",
+  "prompt": "prompts/arcade.md"
+ },
+ {
+  "key": "physio",
+  "name": "Physiotherapist",
+  "kind": "calm, one short message",
+  "prompt": "short:physio"
+ },
+ {
+  "key": "label",
+  "name": "Record label",
+  "kind": "very wild, long detailed message",
+  "prompt": "prompts/label.md"
+ },
+ {
+  "key": "circus",
+  "name": "Circus school",
+  "kind": "wild, one short message",
+  "prompt": "short:circus"
+ },
+ {
+  "key": "books",
+  "name": "Bookkeeper",
+  "kind": "calm, long detailed message",
+  "prompt": "prompts/books.md"
+ },
+ {
+  "key": "hearing",
+  "name": "Hearing clinic",
+  "kind": "calm, one short message",
+  "prompt": "short:hearing"
+ },
+ {
+  "key": "bikes",
+  "name": "Bicycle repair shop",
+  "kind": "one short message",
+  "prompt": "short:bikes"
+ },
+ {
+  "key": "cheese",
+  "name": "Cheese shop",
+  "kind": "long detailed message",
+  "prompt": "prompts/cheese.md"
+ }
+]
