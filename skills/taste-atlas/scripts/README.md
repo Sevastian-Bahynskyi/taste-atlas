@@ -99,6 +99,7 @@ verify motion <url>                         # timings, alignment and frame gaps 
 verify motion <url> --sel .menu --do tap    # isolate a tap, hover or scroll in a separate output folder
 verify shoot <url> --steps 6                # phone, desktop, full pages, dark, reduced motion, narrow, sideways and zoom
 verify strip <url> --sel .gallery --do hold # flick, hold, idle, tap, scroll or play
+verify film <url> --press "#open"           # the whole screen while it happens; --drag ".knob" --by 300,0, --key ArrowRight, --at 0.4; no action = the arrival
 verify perf <url>                           # idle and main-thread cost with 4× CPU throttle
 verify ref <url> --steps 6                  # private reference pictures
 ```

@@ -23,7 +23,7 @@ Open the band pictures and both story sheets. Save copies of the sheets for comp
 - What is this and what is good about it? Find a fact or product the design hides.
 - Who visits and what for? Try the main task at 390 × 844. Where did you hesitate?
 - Does the first screen answer their question? Find missing, repeated and misplaced information. Check [what this page needs](sites/page-types.md).
-- What would a stranger think the company does, and how well?
+- Try the [three-second check](brief.md#4-three-seconds) on the original. Which clues to the business should survive the change?
 
 ## 3. Decide about every part
 
@@ -45,7 +45,7 @@ Can you want the thing, compare the collection, trust the proof, understand a pr
 |---|---|
 | Polish, tidy, update | Keep the look. Improve weak sections, pictures, spacing, type and states. |
 | Remove the AI look | Replace [generic choices](slop.md) with decisions from the subject. Look hardest at the opening. |
-| Redesign, make it wow, improve without limits | Steps 2 to 4 of [make.md](make.md), with [directions to choose from](make.md#let-them-choose-by-trying) if the look is open. Keep the facts and functions. |
+| Redesign, make it wow, improve without limits | Steps 2 to 6 of [make.md](make.md), brief first, with [directions to choose from](make.md#let-them-choose-by-trying) if the look is open. Keep the facts and functions. |
 
 Preserve a known brand's name, logo and recognisable colour.
 

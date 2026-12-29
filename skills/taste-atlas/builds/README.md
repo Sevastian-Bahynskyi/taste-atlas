@@ -1,6 +1,6 @@
 # Finished builds
 
-Complete pieces made with this skill. Read one to see how a brief became an idea and a page. Take the method, not the look: yours comes from [your own subject](../make.md#2-find-the-picture-that-makes-people-want-it).
+Complete pieces made with this skill. Read one to see how a brief became an idea and a page. Take the method, not the look: yours comes from [your own subject](../make.md#2-write-the-brief).
 
 | Build | Brief | Idea | Worth learning |
 |---|---|---|---|

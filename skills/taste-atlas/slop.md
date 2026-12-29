@@ -48,6 +48,7 @@ The old signs are easy to avoid; asked for something great, strong models rarely
 - the order as a slightly tilted sheet of paper, with the sum on it
 - the first scene again at dusk as the last screen
 - the typefaces Anybody and Familjen Grotesk
+- red tape, a bow or a ribbon as the thing you undo, and a poster you step out of: they belong to the sites they came from
 
 None is bad, and any of them may be right. But the next page that has four of them is a template again. Keep the one that belongs to the subject and find something else for the rest.
 

@@ -1,6 +1,6 @@
 # Choreography: how the pieces move together
 
-One page is one performance. This is how to plan it, time it and check it. What happens on each screen comes from the [layout of the page](../make.md#4-lay-out-the-whole-page); small controls are in the [kit](../kit/README.md); things to move are in [SVG](svg.md), [scenes](scenes.md) and [the library](../library/README.md).
+One page is one performance. This is how to plan it, time it and check it. What happens on each screen comes from the [layout of the page](../make.md#5-the-rest-of-the-page); small controls are in the [kit](../kit/README.md); things to move are in [SVG](svg.md), [scenes](scenes.md) and [the library](../library/README.md).
 
 **See it:** [`recipes/personalities.html`](recipes/personalities.html) plays the same first screen seven ways with its timing sheet. The numbers live in [`recipes/personalities.js`](recipes/personalities.js) and nowhere else.
 

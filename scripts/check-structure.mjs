@@ -17,7 +17,7 @@ const BUDGET = [ // [path regex relative to ROOT, max lines]
   [/^skills\/taste-atlas\/elements\/.+\.md$/, 90], // generated reference block included
   [/^skills\/taste-atlas\/styles\.md$/, 140],
   [/^skills\/taste-atlas\/styles\/.+\.md$/, 240], // one family per page, read one at a time; digital eras hold 13
-  [/^skills\/taste-atlas\/(make|change|special|bar|slop|sources)\.md$/, 130], // the pages every job goes through: keep them short
+  [/^skills\/taste-atlas\/(make|change|special|bar|slop|sources|brief|small-parts)\.md$/, 130], // the pages every job goes through: keep them short
   [/^skills\/taste-atlas\/mobile\.md$/, 65],
   [/^skills\/taste-atlas\/references\/README\.md$/, 120],
   [/^skills\/taste-atlas\/techniques\/README\.md$/, 120],

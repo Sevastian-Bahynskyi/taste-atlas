@@ -28,6 +28,10 @@
 //       400 ms, release (must not fling); idle = no input (must stop); tap = click the element;
 //       scroll = scroll the page through the element in steps (scroll-driven effects); play = from page load, no input
 //       (auto-play-once effects).
+//   node verify.mjs film <page> [--press <css>[,<css>…] | --drag <css> --by 300,0 | --key ArrowRight] [--at 0.4] [--times 0,120,…]
+//       The WHOLE screen at both sizes while something happens, as one sheet: the arrival when you give no action, or what
+//       a press, a drag or a key does to the picture. Several presses run one after the other and only the last is filmed.
+//       --at scrolls to that share of the page first. strip shows one element; film shows what it does to everything else.
 //
 //   node verify.mjs audit <page>
 //       Checks the page at 390 and 1440. Only broken lines fail. Long lines and style hints are for review.
@@ -55,7 +59,7 @@ const GATE = { idleRaf: 0, mainMsPerS: 100, longTask: 200 }; // healthy numbers
 const [cmd, target, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : rest[i + 1]; };
 const flag = (k) => rest.includes("--" + k);
-if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|motion|strip|perf|ref <page> [options]  (see the header)"); process.exit(2); }
+if (!cmd || !target) { console.error("usage: verify.mjs gate|map|story|beside|audit|shoot|motion|strip|film|perf|ref <page> [options]  (see the header)"); process.exit(2); }
 
 const chromium = findPlaywright();
 function findPlaywright() {
@@ -618,7 +622,62 @@ async function gate() {
   return passed ? 0 : 1;
 }
 
-const run = { gate, ...checks, perf, strip, map, beside, ref: async () => (await ref(), 0) };
+async function film() {
+  const press = (opt("press", "") || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const grab = opt("drag"), by = opt("by", "300,0").split(",").map(Number), key = opt("key");
+  const acts = [press.length, grab, key].filter(Boolean).length;
+  const times = opt("times", acts ? "0,120,240,400,600,850,1200,2000" : "0,200,450,800,1200,1800,2600,4000").split(",").map(Number);
+  if (acts > 1 || (grab && (by.length !== 2 || !by.every(Number.isFinite))) ||
+      times.some((t, i) => !Number.isFinite(t) || t < 0 || t < times[i - 1])) {
+    console.error("film expects one action at most, --by dx,dy and increasing nonnegative times");
+    return 2;
+  }
+  const rows = [];
+  for (const [view, base] of [["desktop", DESK], ["phone", PHONE]]) {
+    const { ctx, page } = await open({ ...base, deviceScaleFactor: 1 });
+    const frames = [];
+    const place = async (css) => { const el = page.locator(css).first(); await el.scrollIntoViewIfNeeded({ timeout: 4000 }); await page.waitForTimeout(300); return el; };
+    try {
+      if (acts) await page.waitForTimeout(3000);
+      if (opt("at")) { await page.evaluate((k) => scrollTo({ top: k * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }), +opt("at")); await page.waitForTimeout(900); }
+      for (const css of press.slice(0, -1)) { await (await place(css)).click({ timeout: 4000 }); await page.waitForTimeout(2200); }
+      const last = press.at(-1) || grab, el = last && await place(last);
+      const shot = async (t) => frames.push({ t, b: (await page.screenshot({ type: "jpeg", quality: 72 })).toString("base64") });
+      if (acts) await shot("before");
+      const t0 = Date.now();
+      let going;
+      if (press.length) going = el.click({ timeout: 4000 });
+      else if (key) going = page.keyboard.press(key);
+      else if (grab) going = (async () => {
+        const b = await el.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+        await page.mouse.move(x, y); await page.mouse.down();
+        for (let i = 1; i <= 24; i++) { await page.mouse.move(x + by[0] * i / 24, y + by[1] * i / 24); await page.waitForTimeout(22); }
+        await page.mouse.up();
+      })();
+      const capture = async () => {
+        for (const t of times) {
+          const rest = t - (Date.now() - t0);
+          if (rest > 0) await page.waitForTimeout(rest);
+          await shot(Date.now() - t0 + " ms");
+        }
+      };
+      await Promise.all([going, capture()]);
+    } catch (e) {
+      console.error(view + ": " + e.message.split("\n")[0]);
+      return 1;
+    } finally { await ctx.close(); }
+    rows.push({ view, frames });
+  }
+  const c2 = await browser.newContext({ viewport: { width: 1860, height: 600 } }), p2 = await c2.newPage();
+  await p2.setContent(`<body style="margin:0;padding:6px;background:#777;color:#fff;font:12px system-ui">` + rows.map(({ view, frames }) => `<div style="display:grid;grid-template-columns:repeat(${view === "phone" ? 9 : 3},1fr);gap:6px;margin-bottom:10px">${frames.map((f) => `<figure style="margin:0"><img src="data:image/jpeg;base64,${f.b}" style="width:100%;display:block"><figcaption>${view} ${f.t}</figcaption></figure>`).join("")}</div>`).join(""));
+  const name = `film-${(press.at(-1) || grab || key || "arrival").replace(/[^a-z0-9]+/gi, "_")}.png`;
+  await picture(p2, name, { fullPage: true });
+  await c2.close();
+  console.log(`${name}: ${rows.map((r) => r.frames.length + " " + r.view).join(", ")} frames`);
+  return rows.every((r) => r.frames.length) ? 0 : 1;
+}
+
+const run = { gate, ...checks, perf, strip, film, map, beside, ref: async () => (await ref(), 0) };
 let code = 2;
 try {
   if (!Object.hasOwn(run, cmd)) throw Error("Unknown command");

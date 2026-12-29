@@ -350,6 +350,21 @@ test("gate checks the pictures and the live revision, never fails on decoration 
   assert.doesNotMatch(fail.stdout, /private debug text/);
 });
 
+test("film captures both screens and rejects a failed input even after taking frames", browserOptions, t => {
+  const dir = mkdtempSync(join(tmpdir(), "taste-film-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const page = join(dir, "page.html");
+  writeFileSync(page, '<meta name="viewport" content="width=device-width"><button id="open" onclick="document.body.style.background=\'red\'">Open</button>');
+  const film = (...args) => run("verify", "film", page, "--out", dir, "--times", "0,150", ...args);
+  const good = film("--press", "#open");
+  assert.equal(good.status, 0, good.stderr);
+  assert.match(good.stdout, /3 desktop, 3 phone/);
+  assert.ok(existsSync(join(dir, "film-_open.png")));
+  const failed = film("--key", "NoSuchKey");
+  assert.equal(failed.status, 1, failed.stderr);
+  assert.ok(!existsSync(join(dir, "film-NoSuchKey.png")));
+});
+
 test("story and beside keep both records when they finish in the same folder", browserOptions, async t => {
   const dir = mkdtempSync(join(tmpdir(), "taste-parallel-"));
   t.after(() => rmSync(dir, { recursive: true }));

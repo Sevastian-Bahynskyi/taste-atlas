@@ -46,7 +46,7 @@ Each type lists two or three versions that differ in **structure**: what carries
 | many good things of equal weight | an index: a list that is the navigation |
 | very little yet | one screen: a sentence, a date, one field |
 
-When the brief is open, offer two versions from different rows, not two looks of one ([make a page](../make.md#2-find-the-picture-that-makes-people-want-it)).
+When the brief is open, offer two versions from different rows, not two looks of one ([make a page](../make.md#let-them-choose-by-trying)).
 
 ## How the examples were checked
 
